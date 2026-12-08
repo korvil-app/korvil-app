@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KORVIL APP — Core View</title>
+<meta name="description" content="KORVIL APP — Core View: a apresentação da marca KORVIL. CENTRAL KORVIL com os setores SISTEMA K, K-TP, K-AFORTUNADO e K-ALMA.">
+<meta name="color-scheme" content="dark">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:#0a0a0f;color:#f4f4f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}
+.topo{background:#000;border-bottom:1px solid #26262e;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.topo .logo{width:44px;height:44px;flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,#8a5f08,#d29922);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff}
+.topo h1{font-size:clamp(26px,6vw,44px);font-weight:900;letter-spacing:.14em;line-height:1}
+.topo h1 span{color:#d29922}
+.topo p{color:#a1a1aa;font-size:13px;margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;background:#0d0d13;border-bottom:1px solid #26262e}
+.flow a{text-decoration:none;font-size:13px;font-weight:700;background:#17171f;border:1px solid #26262e;border-radius:999px;padding:8px 14px}
+.flow a:hover{border-color:#d29922}
+.flow a.aqui{background:#d29922;border-color:#d29922;color:#111}
+.flow .sep{align-self:center;color:#71717a;font-size:13px}
+main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:28px 18px 40px;display:flex;flex-direction:column;gap:26px}
+.hero{text-align:center}
+.hero h2{font-size:clamp(30px,7vw,52px);line-height:1.1;font-weight:900;letter-spacing:.08em}
+.hero h2 span{color:#d29922}
+.hero p{color:#a1a1aa;font-size:16px;line-height:1.6;margin-top:12px;max-width:640px;margin-left:auto;margin-right:auto}
+.secao h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;margin-bottom:12px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cartao{display:block;text-decoration:none;background:#17171f;border:1px solid #26262e;border-radius:14px;padding:18px;text-align:center}
+.cartao:hover{border-color:var(--cor)}
+.cartao .circulo{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--cor);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff}
+.cartao b{display:block;font-size:16px}
+.cartao span{display:block;color:#a1a1aa;font-size:13px;line-height:1.5;margin-top:4px}
+.sobre{background:#17171f;border:1px solid #26262e;border-radius:14px;padding:20px}
+.sobre h3{font-size:16px;margin-bottom:10px}
+.sobre p{color:#d4d4d8;font-size:15px;line-height:1.7}
+.sobre p+p{margin-top:8px}
+footer{border-top:1px solid #26262e;padding:16px 18px;color:#a1a1aa;font-size:13px;text-align:center;line-height:1.7}
+footer a{color:#d29922}
+@media (max-width:520px){.topo p{display:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <span class="logo" aria-hidden="true">K</span>
+  <div>
+    <h1>KORVIL <span>APP</span></h1>
+    <p>Core View — a apresentação da marca</p>
+  </div>
+</header>
+<nav class="flow" aria-label="Fluxo completo — Alfa até Ômega">
+  <a href="https://korvil-app.github.io/alfa/">Alfa</a><span class="sep">→</span>
+  <a href="https://korvil-app.github.io/kai-app/">K-A.I</a><span class="sep">→</span>
+  <a href="https://korvil-app.github.io/kbd/">K-B.D</a><span class="sep">→</span>
+  <a href="https://korvil-app.github.io/kor/">K-O.R</a><span class="sep">→</span>
+  <a href="https://korvil-app.github.io/forja/">Forja</a><span class="sep">→</span>
+  <a href="https://korvil-app.github.io/omega/">Ômega</a><span class="sep">·</span>
+  <a href="https://korvil-app.github.io/sok/">S.O.K. liga tudo</a><span class="sep">·</span>
+  <a href="https://korvil-app.github.io/korvil-app/" class="aqui">KORVIL</a>
+</nav>
+<main>
+  <section class="hero">
+    <h2>CENTRAL <span>KORVIL</span></h2>
+    <p>KORVIL é o Core View: a cara da marca, a apresentação final mostrada aos clientes. Tudo o que você vê aqui é o que a marca é — simples, direto e bonito.</p>
+  </section>
+
+  <section class="secao" aria-label="Serviços">
+    <h3>Serviços</h3>
+    <div class="grade">
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#7c5cff">
+        <span class="circulo" aria-hidden="true">K</span><b>K-ALMA</b><span>Saúde &amp; Bem-estar Holístico</span>
+      </a>
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#3fb950">
+        <span class="circulo" aria-hidden="true">K</span><b>K-AFORTUNADO</b><span>Empreendedorismo &amp; Finanças</span>
+      </a>
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#22d3ee">
+        <span class="circulo" aria-hidden="true">K</span><b>K-TP</b><span>Fitness &amp; Performance Total</span>
+      </a>
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#d29922">
+        <span class="circulo" aria-hidden="true">S</span><b>SISTEMA K</b><span>Serviços Gerais &amp; Profissionais</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="secao" aria-label="Desenvolvimento Humano">
+    <h3>Desenvolvimento Humano</h3>
+    <div class="grade">
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#a371f7">
+        <span class="circulo" aria-hidden="true">C</span><b>Cursos</b><span>Plataforma de cursos completos</span>
+      </a>
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#f778ba">
+        <span class="circulo" aria-hidden="true">N</span><b>Negócios</b><span>Do negócio próprio à escala</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="secao" aria-label="Extensões">
+    <h3>Extensões</h3>
+    <div class="grade">
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#e3b341">
+        <span class="circulo" aria-hidden="true">K</span><b>K.L / KORVIL Loja</b><span>Marketplace oficial</span>
+      </a>
+      <a class="cartao" href="https://korvil-app.github.io/korvil-app/" style="--cor:#f0883e">
+        <span class="circulo" aria-hidden="true">K</span><b>K-OMFOME Delivery</b><span>Peça comida em segundos</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <h3>O que é o KORVIL</h3>
+    <p>O KORVIL é a apresentação da marca: o Core View, a máscara final visionária. Dentro dele mora o S.O.K., o sistema que liga tudo — do Alfa, onde as ideias nascem, até o Ômega, onde a criação fica final.</p>
+    <p>Esta página mostra só a parte do cliente. A estrutura interna não aparece aqui.</p>
+  </section>
+</main>
+<footer>
+  KORVIL — Sistema Operacional Korvil<br>
+  <a href="https://github.com/korvil-app/korvil-app">github.com/korvil-app/korvil-app</a> ·
+  <a href="https://korvil-app.github.io/korvil-app/">korvil-app.github.io/korvil-app</a>
+</footer>
+</body>
+</html>
