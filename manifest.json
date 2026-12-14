@@ -1,0 +1,21 @@
+{
+ "name": "KORVIL APP",
+ "short_name": "KORVIL",
+ "description": "App principal KORVIL para clientes",
+ "id": "./index.html",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#050510",
+ "theme_color": "#050510",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ]
+}

@@ -41,7 +41,7 @@ footer{border-top:1px solid #26262e;padding:16px 18px;color:#a1a1aa;font-size:13
 footer a{color:#d29922}
 @media (max-width:520px){.topo p{display:none}}
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050510"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script></head>
 <body>
 <header class="topo">
   <span class="logo" aria-hidden="true">K</span>
@@ -119,5 +119,11 @@ footer a{color:#d29922}
   <a href="https://github.com/korvil-app/korvil-app">github.com/korvil-app/korvil-app</a> ·
   <a href="https://korvil-app.github.io/korvil-app/">korvil-app.github.io/korvil-app</a>
 </footer>
+<button id="korvil-instalar-app" style="display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:2147483647;background:linear-gradient(135deg,#762ed0,#00b8d9);color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 15px system-ui,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer">Instalar app</button>
+<script>(function(){var p=null,b=document.getElementById('korvil-instalar-app');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.style.display='block';
+if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
+b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
+addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
 </body>
 </html>
