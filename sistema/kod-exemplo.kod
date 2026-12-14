@@ -1,0 +1,4 @@
+# K-O.D no KORVIL APP — foco: app dos clientes, só o liberado
+K-CHAMAR ia="KORVIL APP"
+K-EVOLUIR leve=sim sem-rolagem=sim faixa-topo=compacta
+K-SALVAR destino="sistema/" backup="Alfa" apagar=nunca duplicar=nunca
