@@ -1,0 +1,24 @@
+{
+ "modulo": "inteligencia",
+ "repo": "korvil-app",
+ "foco": "cliente externo: apps liberados pelo Omega",
+ "descricao": "Interpretacao de pedidos e escolha da IA dona da funcao.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "modulo": "interligacao",
+ "repo": "korvil-app",
+ "foco": "cliente externo: apps liberados pelo Omega",
+ "descricao": "As 16 IAs interligadas: cada uma dona da sua funcao, chamando comandos das outras.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}

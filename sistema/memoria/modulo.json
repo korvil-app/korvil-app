@@ -1,0 +1,24 @@
+{
+ "modulo": "memoria",
+ "repo": "korvil-app",
+ "foco": "cliente externo: apps liberados pelo Omega",
+ "descricao": "Memoria auto-salva no aparelho e registros de evolucao, sem dados pessoais em repo publico.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}

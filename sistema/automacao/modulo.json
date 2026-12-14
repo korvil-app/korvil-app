@@ -1,0 +1,24 @@
+{
+ "modulo": "automacao",
+ "repo": "korvil-app",
+ "foco": "cliente externo: apps liberados pelo Omega",
+ "descricao": "Rotinas automaticas leves, sem travar a tela.",
+ "interligado_com": [
+  "kai",
+  "kbd",
+  "kor",
+  "sistemak",
+  "ktp",
+  "kafortunado",
+  "kalma",
+  "sok",
+  "alfa",
+  "omega",
+  "forja",
+  "kloja",
+  "komfome",
+  "konversa",
+  "keditor",
+  "klone"
+ ]
+}
