@@ -15,7 +15,8 @@
       "itens": [
         {
           "nome": "Projeto TRANSFORMAÇÃO",
-          "descricao": "Programa fitness de alta performance de Say Korvil"
+          "descricao": "Programa fitness de alta performance de Say Korvil",
+          "href": "https://korvil-app.github.io/ktp/projeto-transformacao/apresentacao.html"
         },
         {
           "nome": "Fitness",
