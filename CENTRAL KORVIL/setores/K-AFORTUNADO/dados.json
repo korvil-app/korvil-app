@@ -1,0 +1,44 @@
+{
+  "id": "kafortunado",
+  "grupo": "setores",
+  "pasta": "K-AFORTUNADO",
+  "nome": "K-AFORTUNADO",
+  "tagline": "Empreendedorismo & Finanças",
+  "descricao": "Empreendedorismo, livros, cursos, finanças, investimentos e planilhas para construir riqueza.",
+  "cor": "#f59e0b",
+  "logo": "logo.svg",
+  "banner": "https://images.pexels.com/photos/8306403/pexels-photo-8306403.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+  "entrar": "https://korvil-app.github.io/kafortunado/index.html",
+  "categorias": [
+    {
+      "titulo": "Conhecimento",
+      "itens": [
+        {
+          "nome": "Livros",
+          "descricao": "Biblioteca de desenvolvimento financeiro"
+        },
+        {
+          "nome": "Cursos",
+          "descricao": "Formações em negócios e dinheiro"
+        }
+      ]
+    },
+    {
+      "titulo": "Finanças",
+      "itens": [
+        {
+          "nome": "Finanças Pessoais",
+          "descricao": "Controle e planejamento financeiro"
+        },
+        {
+          "nome": "Investimentos",
+          "descricao": "Estratégias de multiplicação de capital"
+        },
+        {
+          "nome": "Planilhas",
+          "descricao": "Ferramentas de gestão financeira"
+        }
+      ]
+    }
+  ]
+}

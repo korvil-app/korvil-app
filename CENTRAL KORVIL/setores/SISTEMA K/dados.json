@@ -1,0 +1,56 @@
+{
+  "id": "sistemak",
+  "grupo": "setores",
+  "pasta": "SISTEMA K",
+  "nome": "SISTEMA K",
+  "tagline": "Serviços Gerais & Profissionais",
+  "descricao": "Serviços gerais, limpeza, segurança, profissionais, advocacia, contabilidade, tecnologias, sites e sistemas.",
+  "cor": "#3b82f6",
+  "logo": "logo.svg",
+  "banner": "https://images.pexels.com/photos/6195290/pexels-photo-6195290.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+  "entrar": "https://korvil-app.github.io/sistemak/index.html",
+  "categorias": [
+    {
+      "titulo": "Serviços",
+      "itens": [
+        {
+          "nome": "Limpeza",
+          "descricao": "Limpeza residencial e comercial"
+        },
+        {
+          "nome": "Segurança",
+          "descricao": "Vigilância e proteção patrimonial"
+        },
+        {
+          "nome": "Profissionais",
+          "descricao": "Mão de obra qualificada"
+        },
+        {
+          "nome": "Advocacia",
+          "descricao": "Consultoria e representação jurídica"
+        },
+        {
+          "nome": "Contabilidade",
+          "descricao": "Gestão fiscal e contábil"
+        }
+      ]
+    },
+    {
+      "titulo": "Tecnologias",
+      "itens": [
+        {
+          "nome": "Sites",
+          "descricao": "Desenvolvimento de websites"
+        },
+        {
+          "nome": "Sistemas",
+          "descricao": "Software sob medida"
+        },
+        {
+          "nome": "SistemaK",
+          "descricao": "Soluções integradas completas"
+        }
+      ]
+    }
+  ]
+}

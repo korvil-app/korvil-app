@@ -1,0 +1,56 @@
+{
+  "id": "kalma",
+  "grupo": "setores",
+  "pasta": "K-ALMA",
+  "nome": "K-ALMA",
+  "tagline": "Saúde & Bem-estar Holístico",
+  "descricao": "Saúde, terapia holística, massoterapia, ortopedista, ortodontia, beleza, barbearia, cabeleireiro, esteticista e manicure.",
+  "cor": "#ec4899",
+  "logo": "logo.svg",
+  "banner": "https://images.pexels.com/photos/7484863/pexels-photo-7484863.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+  "entrar": "https://korvil-app.github.io/kalma/index.html",
+  "categorias": [
+    {
+      "titulo": "Saúde",
+      "itens": [
+        {
+          "nome": "Terapia Holística",
+          "descricao": "Equilíbrio mente, corpo e espírito"
+        },
+        {
+          "nome": "Massoterapia",
+          "descricao": "Massagens terapêuticas e relaxamento"
+        },
+        {
+          "nome": "Ortopedista",
+          "descricao": "Saúde óssea e articular"
+        },
+        {
+          "nome": "Ortodontia",
+          "descricao": "Cuidado e alinhamento dental"
+        }
+      ]
+    },
+    {
+      "titulo": "Beleza",
+      "itens": [
+        {
+          "nome": "Barbearia",
+          "descricao": "Cortes e grooming masculino"
+        },
+        {
+          "nome": "Cabeleireiro",
+          "descricao": "Cortes, cor e tratamento capilar"
+        },
+        {
+          "nome": "Esteticista",
+          "descricao": "Tratamentos estéticos faciais e corporais"
+        },
+        {
+          "nome": "Manicure & Pedicure",
+          "descricao": "Cuidado completo das unhas"
+        }
+      ]
+    }
+  ]
+}

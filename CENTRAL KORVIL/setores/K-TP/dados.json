@@ -1,0 +1,56 @@
+{
+  "id": "ktp",
+  "grupo": "setores",
+  "pasta": "K-TP",
+  "nome": "K-TP",
+  "tagline": "Fitness & Performance Total",
+  "descricao": "Fitness, acessórios, artigos esportivos, equipamentos, suplementos e produtos alimentares para performance total.",
+  "cor": "#22c55e",
+  "logo": "logo.svg",
+  "banner": "https://images.pexels.com/photos/3888405/pexels-photo-3888405.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+  "entrar": "https://korvil-app.github.io/ktp/index.html",
+  "categorias": [
+    {
+      "titulo": "Treino",
+      "itens": [
+        {
+          "nome": "Projeto TRANSFORMAÇÃO",
+          "descricao": "Programa fitness de alta performance de Say Korvil"
+        },
+        {
+          "nome": "Fitness",
+          "descricao": "Planos de treino e acompanhamento"
+        },
+        {
+          "nome": "Acessórios",
+          "descricao": "Equipamentos de apoio ao treino"
+        },
+        {
+          "nome": "Artigos Esportivos",
+          "descricao": "Vestuário e gear esportivo"
+        },
+        {
+          "nome": "Equipamentos & Aparelhos",
+          "descricao": "Máquinas para academia e home"
+        },
+        {
+          "nome": "REFLEX RUN",
+          "descricao": "Corra, pule, chute - Treino com câmera"
+        }
+      ]
+    },
+    {
+      "titulo": "Nutrição",
+      "itens": [
+        {
+          "nome": "Suplementos",
+          "descricao": "Whey, creatina, vitaminas e mais"
+        },
+        {
+          "nome": "Produtos Alimentares",
+          "descricao": "Alimentos funcionais e saudáveis"
+        }
+      ]
+    }
+  ]
+}

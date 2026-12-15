@@ -1,0 +1,13 @@
+{
+  "id": "cursos",
+  "grupo": "SERVIÇOS",
+  "pasta": "Cursos",
+  "nome": "Cursos",
+  "tagline": "",
+  "descricao": "Plataforma de cursos completos",
+  "cor": "#a855f7",
+  "logo": null,
+  "banner": null,
+  "entrar": null,
+  "categorias": []
+}

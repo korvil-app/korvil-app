@@ -1,0 +1,13 @@
+{
+  "id": "komfome",
+  "grupo": "Extensões",
+  "pasta": "K-OMFOME",
+  "nome": "K-OMFOME Delivery",
+  "tagline": "",
+  "descricao": "Peça comida em segundos",
+  "cor": "#a855f7",
+  "logo": "logo.svg",
+  "banner": null,
+  "entrar": "https://korvil-app.github.io/komfome/index.html",
+  "categorias": []
+}

@@ -1,0 +1,29 @@
+{
+  "id": "desenvolvimento",
+  "grupo": "SERVIÇOS",
+  "pasta": "Desenvolvimento Humano",
+  "nome": "Desenvolvimento Humano",
+  "tagline": "",
+  "descricao": "",
+  "cor": "#a855f7",
+  "logo": null,
+  "banner": null,
+  "entrar": null,
+  "categorias": [
+    {
+      "titulo": "Desenvolvimento Humano",
+      "itens": [
+        {
+          "nome": "Cursos",
+          "descricao": "Plataforma de cursos completos",
+          "href": "../Cursos/"
+        },
+        {
+          "nome": "Negócios",
+          "descricao": "Do negócio próprio à escala",
+          "href": "../Negócios/"
+        }
+      ]
+    }
+  ]
+}
