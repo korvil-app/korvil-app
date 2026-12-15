@@ -1,0 +1,12 @@
+{
+  "versao": "korvil-whatsapp-v1",
+  "telinhas": [
+    {"id": "acesso", "titulo": "PROJETO TRANSFORMAÇÃO", "campos": ["E-mail", "ID"],
+     "botoes": ["ACESSAR PROJETO", "COMEÇAR INSCRIÇÃO"],
+     "regra": "Aluno ATIVO entra; DESATIVADO vê aviso e pode continuar para atualizar a inscrição."},
+    {"id": "inscricao", "titulo": "Inscrição", "regra": "Mesmos dados da inscrição atual, salvos no padrão já definido; nada da versão atual é alterado."},
+    {"id": "cronograma", "titulo": "Cronograma / ADM",
+     "mostra": ["aluno", "status", "mensalidade", "vencimento", "pagamentos", "notificações"],
+     "regra": "ADM vê todos; aluno vê só o dele."}
+  ]
+}

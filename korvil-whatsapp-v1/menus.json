@@ -1,0 +1,39 @@
+{
+  "versao": "korvil-whatsapp-v1",
+  "origem": "CENTRAL KORVIL (somente leitura; nada existente foi alterado)",
+  "abertura": {
+    "card": "cards/central.png",
+    "texto": "CENTRAL KORVIL — Centro de comando do ecossistema",
+    "botoes": ["Abrir menu", "Todas as IAs", "Abrir KORVIL APP"]
+  },
+  "menu_principal": {
+    "tipo": "lista",
+    "secoes": [
+      {"titulo": "SETORES", "itens": [
+        {"id": "k-alma", "nome": "K-ALMA", "descricao": "Saúde & Bem-estar Holístico"},
+        {"id": "k-afortunado", "nome": "K-AFORTUNADO", "descricao": "Empreendedorismo & Finanças"},
+        {"id": "k-tp", "nome": "K-TP", "descricao": "Fitness & Performance Total"},
+        {"id": "sistema-k", "nome": "SISTEMA K", "descricao": "Serviços Gerais & Profissionais"}
+      ]},
+      {"titulo": "SERVIÇOS", "itens": [
+        {"id": "desenvolvimento-humano", "nome": "Desenvolvimento Humano"},
+        {"id": "cursos", "nome": "Cursos", "descricao": "Plataforma de cursos completos"},
+        {"id": "negocios", "nome": "Negócios", "descricao": "Do negócio próprio à escala"}
+      ]},
+      {"titulo": "ECOSSISTEMA", "itens": [
+        {"id": "k-l", "nome": "K.L KORVIL Loja", "descricao": "Marketplace oficial"},
+        {"id": "k-omfome", "nome": "K-OMFOME", "descricao": "Peça comida em segundos"},
+        {"id": "abrir-app", "nome": "Abrir KORVIL APP", "descricao": "Abre a Central no navegador"}
+      ]}
+    ]
+  },
+  "k_tp": {
+    "card": "cards/k-tp.png",
+    "texto": "K-TP — Fitness & Performance Total",
+    "categorias": {
+      "Treino": ["Projeto TRANSFORMAÇÃO", "Fitness", "Acessórios", "Artigos Esportivos", "Equipamentos & Aparelhos", "REFLEX RUN"],
+      "Nutrição": ["Suplementos", "Produtos Alimentares"]
+    },
+    "botoes": ["Projeto TRANSFORMAÇÃO", "Ver serviços", "ENTRAR no app"]
+  }
+}

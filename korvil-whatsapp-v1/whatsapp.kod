@@ -1,0 +1,9 @@
+# KORVIL WhatsApp v1 — linguagem K-O.D (comandos K-, selo no lugar do K-)
+K-definir versao = "KORVIL WhatsApp v1, nova e separada, sem mexer nas versões certas"
+K-mostrar "CENTRAL KORVIL: SETORES K-ALMA, K-AFORTUNADO, K-TP, SISTEMA K"
+K-mostrar "SERVIÇOS: Desenvolvimento Humano, Cursos, Negócios"
+K-mostrar "ECOSSISTEMA: K.L KORVIL Loja, K-OMFOME"
+K-para cada ia em ["K-A.I","K-B.D","K-O.R","SISTEMA K","K-TP","K-ALMA","K-AFORTUNADO","S.O.K.","Ômega","Alfa","Forja","K-ONVERSA","K.L","K-EDITOR","K-OD","K-LONE"]:
+    K-mostrar ia + ": chamar pelo menu, texto ou áudio; quem executa é a IA dona"
+K-mostrar "K-TP abre serviços; Projeto TRANSFORMAÇÃO abre acesso, inscrição e cronograma/ADM"
+K-mostrar "Central original mudou: esta versão atualiza junto, adaptada ao WhatsApp"
