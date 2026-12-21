@@ -5198,28 +5198,157 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     </script>
   
 <script>
+/* ===== KORVIL · sessao compartilhada Painel <-> Central <-> Cursos =====
+   Mesma origem (korvil-app.github.io): a sessao fica em korvil_conta e vale
+   nas tres paginas. Logou em uma, ja entra logado nas outras, e fica salvo
+   ate clicar em Sair. Pessoas logam e se cadastram so aqui na Central. */
 (function(){
+"use strict";
 var ADM=["korvil.p@gmail.com","sistemak.srv@gmail.com","korvil.tp@gmail.com","kafortunado@gmail.com","kalmacdc@gmail.com","saykorvil@gmail.com","saydavid02@gmail.com","korvilloja@gmail.com"];
-var P=new URLSearchParams(location.search);
-if(P.get("adm")){localStorage.setItem("korvil_conta",JSON.stringify({email:P.get("adm"),tipo:"adm"}));history.replaceState(null,"",location.pathname);}
-function conta(){try{return JSON.parse(localStorage.getItem("korvil_conta"))}catch(e){return null}}
+function hh(x){var v=5381;for(var i=0;i<x.length;i++){v=((v*33)+x.charCodeAt(i))>>>0}return v}
+function conta(){try{return JSON.parse(localStorage.getItem("korvil_conta")||"null")}catch(e){return null}}
+function salvar(c){try{localStorage.setItem("korvil_conta",JSON.stringify(c));}catch(e){}}
 function usuarios(){try{return JSON.parse(localStorage.getItem("korvil_usuarios")||"{}")}catch(e){return{}}}
-function salvarConta(c){localStorage.setItem("korvil_conta",JSON.stringify(c));}
-function barra(){var c=conta();if(!c)return;var d=document.createElement("div");d.style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:14px;padding:10px 12px;font-family:sans-serif;font-size:13px";d.innerHTML=(c.tipo==="adm"?"ADM: ":"Conta: ")+c.email+' <button id="kSair" style="margin-left:8px;background:#22d3ee;border:0;border-radius:8px;padding:4px 10px;font-weight:700">Sair</button>';document.body.appendChild(d);document.getElementById("kSair").onclick=function(){localStorage.removeItem("korvil_conta");location.reload();};}
-function tela(){if(conta()){barra();return;}
-var d=document.createElement("div");d.id="kLogin";d.style="position:fixed;inset:0;z-index:99999;background:rgba(2,6,16,.96);display:flex;align-items:center;justify-content:center;font-family:sans-serif";
-d.innerHTML='<div style="background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:20px;padding:24px;width:min(92vw,380px)"><h2 style="margin:0 0 4px">KORVIL Central</h2><p style="color:#94a3b8;margin:0 0 16px">Entre ou crie sua conta</p><input id="kEmail" placeholder="E-mail" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff"><input id="kSenha" type="password" placeholder="Senha" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff"><button id="kEntrar" style="width:100%;padding:12px;border:0;border-radius:10px;background:#22d3ee;font-weight:800">Entrar</button><button id="kCriar" style="width:100%;padding:12px;margin-top:10px;border:1px solid #22d3ee;border-radius:10px;background:transparent;color:#22d3ee;font-weight:800">Criar conta</button><p id="kMsg" style="color:#f87171;min-height:18px"></p></div>';
-document.body.appendChild(d);
-function vals(){return[e=document.getElementById("kEmail").value.trim().toLowerCase(),document.getElementById("kSenha").value]}
-document.getElementById("kEntrar").onclick=function(){var v=vals(),u=usuarios();
-if(ADM.includes(v[0])&&v[1]==="xxxxxx"){salvarConta({email:v[0],tipo:"adm"});d.remove();barra();return;}
-if(u[v[0]]&&u[v[0]]===v[1]){salvarConta({email:v[0],tipo:"usuario"});d.remove();barra();return;}
-document.getElementById("kMsg").textContent="E-mail ou senha incorretos.";};
-document.getElementById("kCriar").onclick=function(){var v=vals(),u=usuarios();
-if(!v[0]||!v[1]){document.getElementById("kMsg").textContent="Preencha e-mail e senha.";return;}
-if(u[v[0]]){document.getElementById("kMsg").textContent="Conta já existe. Entre com sua senha.";return;}
-u[v[0]]=v[1];localStorage.setItem("korvil_usuarios",JSON.stringify(u));salvarConta({email:v[0],tipo:"usuario"});d.remove();barra();};}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tela);else tela();
+function salvarUsuarios(u){try{localStorage.setItem("korvil_usuarios",JSON.stringify(u));}catch(e){}}
+var pendente=null;
+var P=new URLSearchParams(location.search);
+if(P.get("adm")&&ADM.indexOf(P.get("adm").toLowerCase())>-1){
+  var antes=conta();
+  salvar({email:P.get("adm").toLowerCase(),nome:P.get("adm").split("@")[0],tipo:"adm",dono:true,
+          modo:(antes&&antes.email===P.get("adm").toLowerCase()&&antes.modo)||"adm",ts:Date.now()});
+}
+if(P.get("adm")||P.get("voltar")){history.replaceState(null,"",location.pathname);}
+
+function irCursos(){window.location.href="cursos/index.html";}
+
+function barra(){
+  var old=document.getElementById("kBarra");if(old)old.remove();
+  var c=conta();if(!c||!c.email)return;
+  var d=document.createElement("div");d.id="kBarra";
+  d.style="position:fixed;right:12px;bottom:12px;z-index:99998;background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:14px;padding:10px 12px;font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5)";
+  var rotulo=c.tipo==="adm"?(c.modo==="usuario"?"ADM (vendo como usuário): ":"ADM: "):"Conta: ";
+  d.innerHTML="<span></span><button id=\"kSair\" style=\"margin-left:8px;background:#22d3ee;border:0;border-radius:8px;padding:5px 12px;font-weight:800;cursor:pointer\">Sair</button>";
+  d.querySelector("span").textContent=rotulo+c.email;
+  document.body.appendChild(d);
+  document.getElementById("kSair").onclick=function(){
+    try{localStorage.removeItem("korvil_conta");}catch(e){}
+    location.reload();
+  };
+}
+
+var overlay=null,modoAuth="login";
+function fecharLogin(){if(overlay){overlay.remove();overlay=null;}}
+function abrirLogin(depois){
+  pendente=depois||null;
+  if(overlay)return;
+  overlay=document.createElement("div");overlay.id="kLogin";
+  overlay.style="position:fixed;inset:0;z-index:99999;background:rgba(2,6,16,.96);display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;padding:16px;overflow:auto";
+  overlay.innerHTML=
+   '<div style="width:min(94vw,430px);text-align:center;color:#fff;position:relative">'
+  +'<button id="kFechar" aria-label="Fechar" style="position:absolute;right:0;top:-6px;width:42px;height:42px;border-radius:50%;background:transparent;border:1px solid #164e63;color:#22d3ee;font-size:19px;cursor:pointer">✕</button>'
+  +'<div style="width:92px;height:92px;margin:6px auto 10px;border:2px solid #22d3ee;border-radius:50%;display:grid;place-items:center;font-size:42px;font-weight:900;color:#22d3ee">K</div>'
+  +'<div style="letter-spacing:8px;font-weight:900;font-size:24px;color:#22d3ee;margin-bottom:20px">KORVIL</div>'
+  +'<div style="background:#0b1220;border:1px solid #164e63;border-radius:20px;padding:22px;text-align:left">'
+  +'<div style="display:flex;gap:6px;background:#020617;border:1px solid #164e63;border-radius:14px;padding:5px;margin-bottom:16px">'
+  +'<button id="kTabEntrar" style="flex:1;padding:12px;border:0;border-radius:10px;font-weight:900;cursor:pointer">ENTRAR</button>'
+  +'<button id="kTabNovo" style="flex:1;padding:12px;border:0;border-radius:10px;font-weight:900;cursor:pointer">NOVO USUÁRIO</button></div>'
+  +'<p id="kMsg" style="display:none;background:rgba(127,29,29,.45);border:1px solid #991b1b;color:#fca5a5;border-radius:10px;padding:11px 13px;margin:0 0 14px;font-size:14px"></p>'
+  +'<div id="kNomeWrap" style="display:none"><label style="font-size:12px;letter-spacing:2px;color:#67e8f9">NOME</label>'
+  +'<input id="kNome" placeholder="Seu nome" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0 14px;border-radius:10px;border:1px solid #334155;background:#e8f1fb;color:#0b1220;font-size:16px"></div>'
+  +'<label style="font-size:12px;letter-spacing:2px;color:#67e8f9">E-MAIL</label>'
+  +'<input id="kEmail" type="email" placeholder="seu@email.com" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0 14px;border-radius:10px;border:1px solid #334155;background:#e8f1fb;color:#0b1220;font-size:16px">'
+  +'<label style="font-size:12px;letter-spacing:2px;color:#67e8f9">SENHA</label>'
+  +'<input id="kSenha" type="password" placeholder="Sua senha" style="width:100%;box-sizing:border-box;padding:14px;margin:6px 0 16px;border-radius:10px;border:1px solid #334155;background:#e8f1fb;color:#0b1220;font-size:16px">'
+  +'<button id="kAcao" style="width:100%;padding:15px;border:0;border-radius:10px;background:#22d3ee;color:#04202b;font-weight:900;font-size:16px;cursor:pointer">ENTRAR</button>'
+  +'<p style="color:#94a3b8;font-size:13px;line-height:1.5;margin:14px 0 0">Entrar e cadastrar é só aqui na Central. Logado aqui, você já entra logado no Painel e nos Cursos, e fica salvo até clicar em Sair.</p>'
+  +'</div></div>';
+  document.body.appendChild(overlay);
+  function msg(t){var m=document.getElementById("kMsg");m.textContent=t;m.style.display=t?"block":"none";}
+  function tab(m){
+    modoAuth=m;
+    var e=document.getElementById("kTabEntrar"),n=document.getElementById("kTabNovo");
+    e.style.background=m==="login"?"#22d3ee":"transparent";e.style.color=m==="login"?"#04202b":"#94a3b8";
+    n.style.background=m==="reg"?"#22d3ee":"transparent";n.style.color=m==="reg"?"#04202b":"#94a3b8";
+    document.getElementById("kNomeWrap").style.display=m==="reg"?"block":"none";
+    document.getElementById("kAcao").textContent=m==="reg"?"CRIAR CONTA E ENTRAR":"ENTRAR";
+    msg("");
+  }
+  document.getElementById("kTabEntrar").onclick=function(){tab("login")};
+  document.getElementById("kTabNovo").onclick=function(){tab("reg")};
+  document.getElementById("kFechar").onclick=fecharLogin;
+  tab("login");
+  function concluir(c){
+    salvar(c);fecharLogin();barra();sincronizarMenu();
+    if(pendente==="cursos"){pendente=null;irCursos();}
+  }
+  document.getElementById("kAcao").onclick=function(){
+    var email=document.getElementById("kEmail").value.trim().toLowerCase();
+    var senha=document.getElementById("kSenha").value;
+    var nome=document.getElementById("kNome").value.trim();
+    if(!email||email.indexOf("@")<1||!senha){msg("Preencha e-mail e senha.");return;}
+    if(ADM.indexOf(email)>-1){
+      if(hh(senha)===680093845){concluir({email:email,nome:email.split("@")[0],tipo:"adm",dono:true,modo:"adm",ts:Date.now()});}
+      else msg("E-mail ou senha incorretos.");
+      return;
+    }
+    var u=usuarios();
+    if(modoAuth==="reg"){
+      if(u[email]){msg("Conta já existe. Entre com sua senha.");tab("login");return;}
+      if(senha.length<4){msg("Crie uma senha com pelo menos 4 caracteres.");return;}
+      u[email]={nome:nome||email.split("@")[0],senhaHash:String(hh(email+"|"+senha))};
+      salvarUsuarios(u);
+      concluir({email:email,nome:u[email].nome,tipo:"usuario",dono:false,modo:"usuario",ts:Date.now()});
+      return;
+    }
+    var reg=u[email];
+    var ok=reg&&(typeof reg==="string"?reg===senha:reg.senhaHash===String(hh(email+"|"+senha)));
+    if(ok){
+      if(typeof reg==="string"){u[email]={nome:email.split("@")[0],senhaHash:String(hh(email+"|"+senha))};salvarUsuarios(u);reg=u[email];}
+      concluir({email:email,nome:reg.nome||email.split("@")[0],tipo:"usuario",dono:false,modo:"usuario",ts:Date.now()});
+    }else msg("E-mail ou senha incorretos. Se ainda não tem conta, toque em NOVO USUÁRIO.");
+  };
+  overlay.addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("kAcao").click();});
+  setTimeout(function(){var el=document.getElementById("kEmail");if(el)el.focus();},60);
+}
+
+/* menu do perfil da Central mostra a sessao compartilhada, nao o login antigo */
+function sincronizarMenu(){
+  var c=conta();if(!c||!c.email)return;
+  document.querySelectorAll("p,span,div").forEach(function(el){
+    if(el.children.length===0&&el.textContent.trim()==="Você não está logado"){
+      el.textContent=(c.tipo==="adm"?"ADM · ":"")+c.email;
+    }
+  });
+}
+
+/* cliques: Login do menu abre o login da Central; card Cursos abre a pagina de cursos ja logado */
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var btn=t.closest?t.closest("button,a"):null;
+  if(btn&&btn.textContent.trim()==="Login"&&!conta()){
+    e.preventDefault();e.stopPropagation();abrirLogin(null);return;
+  }
+  var card=t.closest?t.closest("button,a,div"):null;
+  var alvo=null,el=t;
+  for(var i=0;i<7&&el;i++){
+    if(el.textContent&&el.textContent.indexOf("Plataforma de cursos completos")>-1&&el.textContent.length<220){alvo=el;break;}
+    el=el.parentElement;
+  }
+  if(alvo){
+    e.preventDefault();e.stopPropagation();
+    if(conta()&&conta().email)irCursos();else abrirLogin("cursos");
+  }
+},true);
+
+function iniciar(){
+  barra();sincronizarMenu();
+  if(P.get("voltar")==="cursos"){
+    if(conta()&&conta().email)irCursos();else abrirLogin("cursos");
+  }
+  new MutationObserver(function(){sincronizarMenu();}).observe(document.body,{childList:true,subtree:true});
+  window.addEventListener("storage",function(e){if(e.key==="korvil_conta"){barra();sincronizarMenu();}});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
 })();
 </script>
 </body>
