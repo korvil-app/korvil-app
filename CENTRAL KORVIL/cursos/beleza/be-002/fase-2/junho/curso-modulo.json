@@ -1,0 +1,195 @@
+{
+ "curso": "be-002",
+ "mes": "junho",
+ "titulo": "Lábios e harmonização",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de lábios e harmonização",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "contorno",
+     "titulo": "Conceitos e diagnóstico: contorno"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "delineado",
+     "titulo": "Ferramentas e preparo: delineado"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "harmonização do rosto",
+     "titulo": "Execução passo a passo: harmonização do rosto"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "maquiagem editorial",
+     "titulo": "Prática, erros e ajustes: maquiagem editorial"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Aplicação completa: portfólio e redes sociais"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de lábios e harmonização",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "lábios",
+     "titulo": "Conceitos e diagnóstico: lábios"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "maquiagem de festa",
+     "titulo": "Ferramentas e preparo: maquiagem de festa"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "base e corretivo",
+     "titulo": "Prática, erros e ajustes: base e corretivo"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "iluminação",
+     "titulo": "Aplicação completa: iluminação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de lábios e harmonização",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "kit profissional",
+     "titulo": "Conceitos e diagnóstico: kit profissional"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "preparação de pele",
+     "titulo": "Ferramentas e preparo: preparação de pele"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "contorno",
+     "titulo": "Execução passo a passo: contorno"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "delineado",
+     "titulo": "Prática, erros e ajustes: delineado"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "harmonização do rosto",
+     "titulo": "Aplicação completa: harmonização do rosto"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de lábios e harmonização",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "selagem",
+     "titulo": "Conceitos e diagnóstico: selagem"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "esfumado",
+     "titulo": "Ferramentas e preparo: esfumado"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "lábios",
+     "titulo": "Execução passo a passo: lábios"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "maquiagem de festa",
+     "titulo": "Prática, erros e ajustes: maquiagem de festa"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "be-002",
+ "mes": "maio",
+ "titulo": "Delineado e cílios",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de delineado e cílios",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "maquiagem editorial",
+     "titulo": "Conceitos e diagnóstico: maquiagem editorial"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Ferramentas e preparo: portfólio e redes sociais"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "selagem",
+     "titulo": "Execução passo a passo: selagem"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "esfumado",
+     "titulo": "Prática, erros e ajustes: esfumado"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "lábios",
+     "titulo": "Aplicação completa: lábios"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de delineado e cílios",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "base e corretivo",
+     "titulo": "Conceitos e diagnóstico: base e corretivo"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "iluminação",
+     "titulo": "Ferramentas e preparo: iluminação"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "cílios postiços",
+     "titulo": "Execução passo a passo: cílios postiços"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "maquiagem de noiva",
+     "titulo": "Prática, erros e ajustes: maquiagem de noiva"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "kit profissional",
+     "titulo": "Aplicação completa: kit profissional"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de delineado e cílios",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "delineado",
+     "titulo": "Conceitos e diagnóstico: delineado"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "harmonização do rosto",
+     "titulo": "Ferramentas e preparo: harmonização do rosto"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "maquiagem editorial",
+     "titulo": "Execução passo a passo: maquiagem editorial"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Prática, erros e ajustes: portfólio e redes sociais"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "selagem",
+     "titulo": "Aplicação completa: selagem"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de delineado e cílios",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "maquiagem de festa",
+     "titulo": "Conceitos e diagnóstico: maquiagem de festa"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "base e corretivo",
+     "titulo": "Execução passo a passo: base e corretivo"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "iluminação",
+     "titulo": "Prática, erros e ajustes: iluminação"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "cílios postiços",
+     "titulo": "Aplicação completa: cílios postiços"
+    }
+   ]
+  }
+ ]
+}

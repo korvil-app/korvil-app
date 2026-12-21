@@ -1,0 +1,17 @@
+{
+ "id": "be-002",
+ "titulo": "Maquiagem Profissional e Social",
+ "area": "beleza",
+ "descricao": "Maquiagem social, noivas, festas e editorial. Técnicas de contorno, iluminação, pincéis e produtos. Portfólio e certificação inclusos.",
+ "duracao": "6 meses",
+ "nivel": "Iniciante",
+ "preco": 347,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

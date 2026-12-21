@@ -1,0 +1,195 @@
+{
+ "curso": "be-002",
+ "mes": "janeiro",
+ "titulo": "Pele perfeita: preparação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de pele perfeita: preparação",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "preparação de pele",
+     "titulo": "Conceitos e diagnóstico: preparação de pele"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "contorno",
+     "titulo": "Ferramentas e preparo: contorno"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "delineado",
+     "titulo": "Execução passo a passo: delineado"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "harmonização do rosto",
+     "titulo": "Prática, erros e ajustes: harmonização do rosto"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "maquiagem editorial",
+     "titulo": "Aplicação completa: maquiagem editorial"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de pele perfeita: preparação",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "esfumado",
+     "titulo": "Conceitos e diagnóstico: esfumado"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "lábios",
+     "titulo": "Ferramentas e preparo: lábios"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "maquiagem de festa",
+     "titulo": "Execução passo a passo: maquiagem de festa"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "precificação",
+     "titulo": "Prática, erros e ajustes: precificação"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "base e corretivo",
+     "titulo": "Aplicação completa: base e corretivo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de pele perfeita: preparação",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "maquiagem de noiva",
+     "titulo": "Conceitos e diagnóstico: maquiagem de noiva"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "kit profissional",
+     "titulo": "Ferramentas e preparo: kit profissional"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "preparação de pele",
+     "titulo": "Execução passo a passo: preparação de pele"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "contorno",
+     "titulo": "Prática, erros e ajustes: contorno"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "delineado",
+     "titulo": "Aplicação completa: delineado"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de pele perfeita: preparação",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "selagem",
+     "titulo": "Ferramentas e preparo: selagem"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "esfumado",
+     "titulo": "Execução passo a passo: esfumado"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "lábios",
+     "titulo": "Prática, erros e ajustes: lábios"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "maquiagem de festa",
+     "titulo": "Aplicação completa: maquiagem de festa"
+    }
+   ]
+  }
+ ]
+}

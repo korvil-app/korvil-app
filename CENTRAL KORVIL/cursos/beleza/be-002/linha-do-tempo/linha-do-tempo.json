@@ -1,0 +1,2223 @@
+{
+ "curso": "be-002",
+ "titulo": "Maquiagem Profissional e Social",
+ "formacao": {
+  "curso": {
+   "id": "be-002",
+   "t": "Maquiagem Profissional e Social",
+   "a": "beleza",
+   "p": 347,
+   "d": "6 meses",
+   "n": "Iniciante",
+   "desc": "Maquiagem social, noivas, festas e editorial. Técnicas de contorno, iluminação, pincéis e produtos. Portfólio e certificação inclusos.",
+   "mods": [
+    [
+     "Pele perfeita",
+     [
+      "Preparação de pele",
+      "Base, corretivo e selagem",
+      "Contorno e iluminação"
+     ]
+    ],
+    [
+     "Olhos e lábios",
+     [
+      "Esfumado clássico e marcante",
+      "Delineado e cílios",
+      "Lábios e harmonização"
+     ]
+    ],
+    [
+     "Maquiagem por ocasião",
+     [
+      "Noivas e madrinhas",
+      "Festas e formaturas",
+      "Editorial e fotografia"
+     ]
+    ],
+    [
+     "Profissão maquiador",
+     [
+      "Kit profissional",
+      "Precificação e contratos",
+      "Portfólio e redes sociais"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Pele perfeita: preparação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pele perfeita: preparação",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "preparação de pele",
+        "titulo": "Conceitos e diagnóstico: preparação de pele"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "contorno",
+        "titulo": "Ferramentas e preparo: contorno"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "delineado",
+        "titulo": "Execução passo a passo: delineado"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "harmonização do rosto",
+        "titulo": "Prática, erros e ajustes: harmonização do rosto"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "maquiagem editorial",
+        "titulo": "Aplicação completa: maquiagem editorial"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pele perfeita: preparação",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "esfumado",
+        "titulo": "Conceitos e diagnóstico: esfumado"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "lábios",
+        "titulo": "Ferramentas e preparo: lábios"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "maquiagem de festa",
+        "titulo": "Execução passo a passo: maquiagem de festa"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "base e corretivo",
+        "titulo": "Aplicação completa: base e corretivo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pele perfeita: preparação",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "maquiagem de noiva",
+        "titulo": "Conceitos e diagnóstico: maquiagem de noiva"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "kit profissional",
+        "titulo": "Ferramentas e preparo: kit profissional"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "preparação de pele",
+        "titulo": "Execução passo a passo: preparação de pele"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "contorno",
+        "titulo": "Prática, erros e ajustes: contorno"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "delineado",
+        "titulo": "Aplicação completa: delineado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pele perfeita: preparação",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "selagem",
+        "titulo": "Ferramentas e preparo: selagem"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "esfumado",
+        "titulo": "Execução passo a passo: esfumado"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "lábios",
+        "titulo": "Prática, erros e ajustes: lábios"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "maquiagem de festa",
+        "titulo": "Aplicação completa: maquiagem de festa"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Base, corretivo e selagem",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de base, corretivo e selagem",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cílios postiços",
+        "titulo": "Conceitos e diagnóstico: cílios postiços"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "maquiagem de noiva",
+        "titulo": "Ferramentas e preparo: maquiagem de noiva"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "kit profissional",
+        "titulo": "Execução passo a passo: kit profissional"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "preparação de pele",
+        "titulo": "Prática, erros e ajustes: preparação de pele"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "contorno",
+        "titulo": "Aplicação completa: contorno"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de base, corretivo e selagem",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "maquiagem editorial",
+        "titulo": "Conceitos e diagnóstico: maquiagem editorial"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Ferramentas e preparo: portfólio e redes sociais"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "selagem",
+        "titulo": "Execução passo a passo: selagem"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "esfumado",
+        "titulo": "Prática, erros e ajustes: esfumado"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "lábios",
+        "titulo": "Aplicação completa: lábios"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de base, corretivo e selagem",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "base e corretivo",
+        "titulo": "Conceitos e diagnóstico: base e corretivo"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "iluminação",
+        "titulo": "Ferramentas e preparo: iluminação"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cílios postiços",
+        "titulo": "Execução passo a passo: cílios postiços"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "maquiagem de noiva",
+        "titulo": "Prática, erros e ajustes: maquiagem de noiva"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "kit profissional",
+        "titulo": "Aplicação completa: kit profissional"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de base, corretivo e selagem",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "delineado",
+        "titulo": "Conceitos e diagnóstico: delineado"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "harmonização do rosto",
+        "titulo": "Ferramentas e preparo: harmonização do rosto"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "maquiagem editorial",
+        "titulo": "Execução passo a passo: maquiagem editorial"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Prática, erros e ajustes: portfólio e redes sociais"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "selagem",
+        "titulo": "Aplicação completa: selagem"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Contorno e iluminação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de contorno e iluminação",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "base e corretivo",
+        "titulo": "Ferramentas e preparo: base e corretivo"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "iluminação",
+        "titulo": "Execução passo a passo: iluminação"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cílios postiços",
+        "titulo": "Prática, erros e ajustes: cílios postiços"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "maquiagem de noiva",
+        "titulo": "Aplicação completa: maquiagem de noiva"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de contorno e iluminação",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "contorno",
+        "titulo": "Conceitos e diagnóstico: contorno"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "delineado",
+        "titulo": "Ferramentas e preparo: delineado"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "harmonização do rosto",
+        "titulo": "Execução passo a passo: harmonização do rosto"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "maquiagem editorial",
+        "titulo": "Prática, erros e ajustes: maquiagem editorial"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Aplicação completa: portfólio e redes sociais"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de contorno e iluminação",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "lábios",
+        "titulo": "Conceitos e diagnóstico: lábios"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "maquiagem de festa",
+        "titulo": "Ferramentas e preparo: maquiagem de festa"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "base e corretivo",
+        "titulo": "Prática, erros e ajustes: base e corretivo"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "iluminação",
+        "titulo": "Aplicação completa: iluminação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de contorno e iluminação",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "kit profissional",
+        "titulo": "Conceitos e diagnóstico: kit profissional"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "preparação de pele",
+        "titulo": "Ferramentas e preparo: preparação de pele"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "contorno",
+        "titulo": "Execução passo a passo: contorno"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "delineado",
+        "titulo": "Prática, erros e ajustes: delineado"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "harmonização do rosto",
+        "titulo": "Aplicação completa: harmonização do rosto"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Esfumado clássico e marcante",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de esfumado clássico e marcante",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "esfumado",
+        "titulo": "Conceitos e diagnóstico: esfumado"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "lábios",
+        "titulo": "Ferramentas e preparo: lábios"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "maquiagem de festa",
+        "titulo": "Execução passo a passo: maquiagem de festa"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "base e corretivo",
+        "titulo": "Aplicação completa: base e corretivo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de esfumado clássico e marcante",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "maquiagem de noiva",
+        "titulo": "Conceitos e diagnóstico: maquiagem de noiva"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "kit profissional",
+        "titulo": "Ferramentas e preparo: kit profissional"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "preparação de pele",
+        "titulo": "Execução passo a passo: preparação de pele"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "contorno",
+        "titulo": "Prática, erros e ajustes: contorno"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "delineado",
+        "titulo": "Aplicação completa: delineado"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de esfumado clássico e marcante",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "selagem",
+        "titulo": "Ferramentas e preparo: selagem"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "esfumado",
+        "titulo": "Execução passo a passo: esfumado"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "lábios",
+        "titulo": "Prática, erros e ajustes: lábios"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "maquiagem de festa",
+        "titulo": "Aplicação completa: maquiagem de festa"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de esfumado clássico e marcante",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "iluminação",
+        "titulo": "Conceitos e diagnóstico: iluminação"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cílios postiços",
+        "titulo": "Ferramentas e preparo: cílios postiços"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "maquiagem de noiva",
+        "titulo": "Execução passo a passo: maquiagem de noiva"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "kit profissional",
+        "titulo": "Prática, erros e ajustes: kit profissional"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "preparação de pele",
+        "titulo": "Aplicação completa: preparação de pele"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Delineado e cílios",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de delineado e cílios",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "maquiagem editorial",
+        "titulo": "Conceitos e diagnóstico: maquiagem editorial"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Ferramentas e preparo: portfólio e redes sociais"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "selagem",
+        "titulo": "Execução passo a passo: selagem"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "esfumado",
+        "titulo": "Prática, erros e ajustes: esfumado"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "lábios",
+        "titulo": "Aplicação completa: lábios"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de delineado e cílios",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "base e corretivo",
+        "titulo": "Conceitos e diagnóstico: base e corretivo"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "iluminação",
+        "titulo": "Ferramentas e preparo: iluminação"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cílios postiços",
+        "titulo": "Execução passo a passo: cílios postiços"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "maquiagem de noiva",
+        "titulo": "Prática, erros e ajustes: maquiagem de noiva"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "kit profissional",
+        "titulo": "Aplicação completa: kit profissional"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de delineado e cílios",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "delineado",
+        "titulo": "Conceitos e diagnóstico: delineado"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "harmonização do rosto",
+        "titulo": "Ferramentas e preparo: harmonização do rosto"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "maquiagem editorial",
+        "titulo": "Execução passo a passo: maquiagem editorial"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Prática, erros e ajustes: portfólio e redes sociais"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "selagem",
+        "titulo": "Aplicação completa: selagem"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de delineado e cílios",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "maquiagem de festa",
+        "titulo": "Conceitos e diagnóstico: maquiagem de festa"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "base e corretivo",
+        "titulo": "Execução passo a passo: base e corretivo"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "iluminação",
+        "titulo": "Prática, erros e ajustes: iluminação"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cílios postiços",
+        "titulo": "Aplicação completa: cílios postiços"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Lábios e harmonização",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de lábios e harmonização",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "contorno",
+        "titulo": "Conceitos e diagnóstico: contorno"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "delineado",
+        "titulo": "Ferramentas e preparo: delineado"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "harmonização do rosto",
+        "titulo": "Execução passo a passo: harmonização do rosto"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "maquiagem editorial",
+        "titulo": "Prática, erros e ajustes: maquiagem editorial"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Aplicação completa: portfólio e redes sociais"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de lábios e harmonização",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "lábios",
+        "titulo": "Conceitos e diagnóstico: lábios"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "maquiagem de festa",
+        "titulo": "Ferramentas e preparo: maquiagem de festa"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "base e corretivo",
+        "titulo": "Prática, erros e ajustes: base e corretivo"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "iluminação",
+        "titulo": "Aplicação completa: iluminação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de lábios e harmonização",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "kit profissional",
+        "titulo": "Conceitos e diagnóstico: kit profissional"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "preparação de pele",
+        "titulo": "Ferramentas e preparo: preparação de pele"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "contorno",
+        "titulo": "Execução passo a passo: contorno"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "delineado",
+        "titulo": "Prática, erros e ajustes: delineado"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "harmonização do rosto",
+        "titulo": "Aplicação completa: harmonização do rosto"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de lábios e harmonização",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "selagem",
+        "titulo": "Conceitos e diagnóstico: selagem"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "esfumado",
+        "titulo": "Ferramentas e preparo: esfumado"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "lábios",
+        "titulo": "Execução passo a passo: lábios"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "maquiagem de festa",
+        "titulo": "Prática, erros e ajustes: maquiagem de festa"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Maquiagem de noivas e madrinhas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de maquiagem de noivas e madrinhas",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "maquiagem de noiva",
+        "titulo": "Conceitos e diagnóstico: maquiagem de noiva"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "kit profissional",
+        "titulo": "Ferramentas e preparo: kit profissional"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "preparação de pele",
+        "titulo": "Execução passo a passo: preparação de pele"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "contorno",
+        "titulo": "Prática, erros e ajustes: contorno"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "delineado",
+        "titulo": "Aplicação completa: delineado"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de maquiagem de noivas e madrinhas",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "selagem",
+        "titulo": "Ferramentas e preparo: selagem"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "esfumado",
+        "titulo": "Execução passo a passo: esfumado"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "lábios",
+        "titulo": "Prática, erros e ajustes: lábios"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "maquiagem de festa",
+        "titulo": "Aplicação completa: maquiagem de festa"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de maquiagem de noivas e madrinhas",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "iluminação",
+        "titulo": "Conceitos e diagnóstico: iluminação"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cílios postiços",
+        "titulo": "Ferramentas e preparo: cílios postiços"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "maquiagem de noiva",
+        "titulo": "Execução passo a passo: maquiagem de noiva"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "kit profissional",
+        "titulo": "Prática, erros e ajustes: kit profissional"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "preparação de pele",
+        "titulo": "Aplicação completa: preparação de pele"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de maquiagem de noivas e madrinhas",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "harmonização do rosto",
+        "titulo": "Conceitos e diagnóstico: harmonização do rosto"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "maquiagem editorial",
+        "titulo": "Ferramentas e preparo: maquiagem editorial"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Execução passo a passo: portfólio e redes sociais"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "selagem",
+        "titulo": "Prática, erros e ajustes: selagem"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "esfumado",
+        "titulo": "Aplicação completa: esfumado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Festas e formaturas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de festas e formaturas",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "base e corretivo",
+        "titulo": "Conceitos e diagnóstico: base e corretivo"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "iluminação",
+        "titulo": "Ferramentas e preparo: iluminação"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cílios postiços",
+        "titulo": "Execução passo a passo: cílios postiços"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "maquiagem de noiva",
+        "titulo": "Prática, erros e ajustes: maquiagem de noiva"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "kit profissional",
+        "titulo": "Aplicação completa: kit profissional"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de festas e formaturas",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "delineado",
+        "titulo": "Conceitos e diagnóstico: delineado"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "harmonização do rosto",
+        "titulo": "Ferramentas e preparo: harmonização do rosto"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "maquiagem editorial",
+        "titulo": "Execução passo a passo: maquiagem editorial"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Prática, erros e ajustes: portfólio e redes sociais"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "selagem",
+        "titulo": "Aplicação completa: selagem"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de festas e formaturas",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "maquiagem de festa",
+        "titulo": "Conceitos e diagnóstico: maquiagem de festa"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "base e corretivo",
+        "titulo": "Execução passo a passo: base e corretivo"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "iluminação",
+        "titulo": "Prática, erros e ajustes: iluminação"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cílios postiços",
+        "titulo": "Aplicação completa: cílios postiços"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de festas e formaturas",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "preparação de pele",
+        "titulo": "Conceitos e diagnóstico: preparação de pele"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "contorno",
+        "titulo": "Ferramentas e preparo: contorno"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "delineado",
+        "titulo": "Execução passo a passo: delineado"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "harmonização do rosto",
+        "titulo": "Prática, erros e ajustes: harmonização do rosto"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "maquiagem editorial",
+        "titulo": "Aplicação completa: maquiagem editorial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Editorial e fotografia",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de editorial e fotografia",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "lábios",
+        "titulo": "Conceitos e diagnóstico: lábios"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "maquiagem de festa",
+        "titulo": "Ferramentas e preparo: maquiagem de festa"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "base e corretivo",
+        "titulo": "Prática, erros e ajustes: base e corretivo"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "iluminação",
+        "titulo": "Aplicação completa: iluminação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de editorial e fotografia",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "kit profissional",
+        "titulo": "Conceitos e diagnóstico: kit profissional"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "preparação de pele",
+        "titulo": "Ferramentas e preparo: preparação de pele"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "contorno",
+        "titulo": "Execução passo a passo: contorno"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "delineado",
+        "titulo": "Prática, erros e ajustes: delineado"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "harmonização do rosto",
+        "titulo": "Aplicação completa: harmonização do rosto"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de editorial e fotografia",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "selagem",
+        "titulo": "Conceitos e diagnóstico: selagem"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "esfumado",
+        "titulo": "Ferramentas e preparo: esfumado"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "lábios",
+        "titulo": "Execução passo a passo: lábios"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "maquiagem de festa",
+        "titulo": "Prática, erros e ajustes: maquiagem de festa"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de editorial e fotografia",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cílios postiços",
+        "titulo": "Conceitos e diagnóstico: cílios postiços"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "maquiagem de noiva",
+        "titulo": "Ferramentas e preparo: maquiagem de noiva"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "kit profissional",
+        "titulo": "Execução passo a passo: kit profissional"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "preparação de pele",
+        "titulo": "Prática, erros e ajustes: preparação de pele"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "contorno",
+        "titulo": "Aplicação completa: contorno"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Kit profissional do maquiador",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de kit profissional do maquiador",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "selagem",
+        "titulo": "Ferramentas e preparo: selagem"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "esfumado",
+        "titulo": "Execução passo a passo: esfumado"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "lábios",
+        "titulo": "Prática, erros e ajustes: lábios"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "maquiagem de festa",
+        "titulo": "Aplicação completa: maquiagem de festa"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de kit profissional do maquiador",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "iluminação",
+        "titulo": "Conceitos e diagnóstico: iluminação"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cílios postiços",
+        "titulo": "Ferramentas e preparo: cílios postiços"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "maquiagem de noiva",
+        "titulo": "Execução passo a passo: maquiagem de noiva"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "kit profissional",
+        "titulo": "Prática, erros e ajustes: kit profissional"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "preparação de pele",
+        "titulo": "Aplicação completa: preparação de pele"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de kit profissional do maquiador",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "harmonização do rosto",
+        "titulo": "Conceitos e diagnóstico: harmonização do rosto"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "maquiagem editorial",
+        "titulo": "Ferramentas e preparo: maquiagem editorial"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Execução passo a passo: portfólio e redes sociais"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "selagem",
+        "titulo": "Prática, erros e ajustes: selagem"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "esfumado",
+        "titulo": "Aplicação completa: esfumado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de kit profissional do maquiador",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "base e corretivo",
+        "titulo": "Ferramentas e preparo: base e corretivo"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "iluminação",
+        "titulo": "Execução passo a passo: iluminação"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cílios postiços",
+        "titulo": "Prática, erros e ajustes: cílios postiços"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "maquiagem de noiva",
+        "titulo": "Aplicação completa: maquiagem de noiva"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Precificação, contratos e portfólio",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de precificação, contratos e portfólio",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "delineado",
+        "titulo": "Conceitos e diagnóstico: delineado"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "harmonização do rosto",
+        "titulo": "Ferramentas e preparo: harmonização do rosto"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "maquiagem editorial",
+        "titulo": "Execução passo a passo: maquiagem editorial"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "portfólio e redes sociais",
+        "titulo": "Prática, erros e ajustes: portfólio e redes sociais"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "selagem",
+        "titulo": "Aplicação completa: selagem"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de precificação, contratos e portfólio",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "maquiagem de festa",
+        "titulo": "Conceitos e diagnóstico: maquiagem de festa"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "base e corretivo",
+        "titulo": "Execução passo a passo: base e corretivo"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "iluminação",
+        "titulo": "Prática, erros e ajustes: iluminação"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "cílios postiços",
+        "titulo": "Aplicação completa: cílios postiços"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de precificação, contratos e portfólio",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "preparação de pele",
+        "titulo": "Conceitos e diagnóstico: preparação de pele"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "contorno",
+        "titulo": "Ferramentas e preparo: contorno"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "delineado",
+        "titulo": "Execução passo a passo: delineado"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "harmonização do rosto",
+        "titulo": "Prática, erros e ajustes: harmonização do rosto"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "maquiagem editorial",
+        "titulo": "Aplicação completa: maquiagem editorial"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de precificação, contratos e portfólio",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "esfumado",
+        "titulo": "Conceitos e diagnóstico: esfumado"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "lábios",
+        "titulo": "Ferramentas e preparo: lábios"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "maquiagem de festa",
+        "titulo": "Execução passo a passo: maquiagem de festa"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "base e corretivo",
+        "titulo": "Aplicação completa: base e corretivo"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

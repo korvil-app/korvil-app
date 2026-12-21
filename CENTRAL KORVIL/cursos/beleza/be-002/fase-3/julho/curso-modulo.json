@@ -1,0 +1,195 @@
+{
+ "curso": "be-002",
+ "mes": "julho",
+ "titulo": "Maquiagem de noivas e madrinhas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de maquiagem de noivas e madrinhas",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "maquiagem de noiva",
+     "titulo": "Conceitos e diagnóstico: maquiagem de noiva"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "kit profissional",
+     "titulo": "Ferramentas e preparo: kit profissional"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "preparação de pele",
+     "titulo": "Execução passo a passo: preparação de pele"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "contorno",
+     "titulo": "Prática, erros e ajustes: contorno"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "delineado",
+     "titulo": "Aplicação completa: delineado"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de maquiagem de noivas e madrinhas",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "selagem",
+     "titulo": "Ferramentas e preparo: selagem"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "esfumado",
+     "titulo": "Execução passo a passo: esfumado"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "lábios",
+     "titulo": "Prática, erros e ajustes: lábios"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "maquiagem de festa",
+     "titulo": "Aplicação completa: maquiagem de festa"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de maquiagem de noivas e madrinhas",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "iluminação",
+     "titulo": "Conceitos e diagnóstico: iluminação"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cílios postiços",
+     "titulo": "Ferramentas e preparo: cílios postiços"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "maquiagem de noiva",
+     "titulo": "Execução passo a passo: maquiagem de noiva"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "kit profissional",
+     "titulo": "Prática, erros e ajustes: kit profissional"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "preparação de pele",
+     "titulo": "Aplicação completa: preparação de pele"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de maquiagem de noivas e madrinhas",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "harmonização do rosto",
+     "titulo": "Conceitos e diagnóstico: harmonização do rosto"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "maquiagem editorial",
+     "titulo": "Ferramentas e preparo: maquiagem editorial"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Execução passo a passo: portfólio e redes sociais"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "selagem",
+     "titulo": "Prática, erros e ajustes: selagem"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "esfumado",
+     "titulo": "Aplicação completa: esfumado"
+    }
+   ]
+  }
+ ]
+}

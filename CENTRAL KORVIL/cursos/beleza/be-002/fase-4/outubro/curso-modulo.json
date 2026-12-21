@@ -1,0 +1,195 @@
+{
+ "curso": "be-002",
+ "mes": "outubro",
+ "titulo": "Kit profissional do maquiador",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de kit profissional do maquiador",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Conceitos e diagnóstico: portfólio e redes sociais"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "selagem",
+     "titulo": "Ferramentas e preparo: selagem"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "esfumado",
+     "titulo": "Execução passo a passo: esfumado"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "lábios",
+     "titulo": "Prática, erros e ajustes: lábios"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "maquiagem de festa",
+     "titulo": "Aplicação completa: maquiagem de festa"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de kit profissional do maquiador",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "iluminação",
+     "titulo": "Conceitos e diagnóstico: iluminação"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "cílios postiços",
+     "titulo": "Ferramentas e preparo: cílios postiços"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "maquiagem de noiva",
+     "titulo": "Execução passo a passo: maquiagem de noiva"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "kit profissional",
+     "titulo": "Prática, erros e ajustes: kit profissional"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "preparação de pele",
+     "titulo": "Aplicação completa: preparação de pele"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de kit profissional do maquiador",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "harmonização do rosto",
+     "titulo": "Conceitos e diagnóstico: harmonização do rosto"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "maquiagem editorial",
+     "titulo": "Ferramentas e preparo: maquiagem editorial"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "portfólio e redes sociais",
+     "titulo": "Execução passo a passo: portfólio e redes sociais"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "selagem",
+     "titulo": "Prática, erros e ajustes: selagem"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "esfumado",
+     "titulo": "Aplicação completa: esfumado"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de kit profissional do maquiador",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "base e corretivo",
+     "titulo": "Ferramentas e preparo: base e corretivo"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "iluminação",
+     "titulo": "Execução passo a passo: iluminação"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "cílios postiços",
+     "titulo": "Prática, erros e ajustes: cílios postiços"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "maquiagem de noiva",
+     "titulo": "Aplicação completa: maquiagem de noiva"
+    }
+   ]
+  }
+ ]
+}
