@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "fevereiro",
+ "titulo": "Separar pessoa física e jurídica",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de separar pessoa física e jurídica",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "DAS mensal",
+     "titulo": "Conceitos e diagnóstico: DAS mensal"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "quando virar ME",
+     "titulo": "Ferramentas e preparo: quando virar ME"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "capital de giro",
+     "titulo": "Execução passo a passo: capital de giro"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "conta separada do negócio",
+     "titulo": "Prática, erros e ajustes: conta separada do negócio"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Aplicação completa: custos fixos e variáveis"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de separar pessoa física e jurídica",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "reserva de emergência",
+     "titulo": "Conceitos e diagnóstico: reserva de emergência"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "plano financeiro anual",
+     "titulo": "Ferramentas e preparo: plano financeiro anual"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "fluxo de caixa",
+     "titulo": "Execução passo a passo: fluxo de caixa"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "precificação",
+     "titulo": "Prática, erros e ajustes: precificação"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "obrigações do MEI",
+     "titulo": "Aplicação completa: obrigações do MEI"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de separar pessoa física e jurídica",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "entradas e saídas",
+     "titulo": "Conceitos e diagnóstico: entradas e saídas"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "margem de lucro",
+     "titulo": "Ferramentas e preparo: margem de lucro"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "DAS mensal",
+     "titulo": "Execução passo a passo: DAS mensal"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "quando virar ME",
+     "titulo": "Prática, erros e ajustes: quando virar ME"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "capital de giro",
+     "titulo": "Aplicação completa: capital de giro"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de separar pessoa física e jurídica",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "promoções",
+     "titulo": "Conceitos e diagnóstico: promoções"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "limite de faturamento",
+     "titulo": "Ferramentas e preparo: limite de faturamento"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "reserva de emergência",
+     "titulo": "Execução passo a passo: reserva de emergência"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "plano financeiro anual",
+     "titulo": "Prática, erros e ajustes: plano financeiro anual"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "fluxo de caixa",
+     "titulo": "Aplicação completa: fluxo de caixa"
+    }
+   ]
+  }
+ ]
+}

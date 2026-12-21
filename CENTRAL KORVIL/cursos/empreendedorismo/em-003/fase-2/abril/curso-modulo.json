@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "abril",
+ "titulo": "Fluxo de caixa",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de fluxo de caixa",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "obrigações do MEI",
+     "titulo": "Ferramentas e preparo: obrigações do MEI"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "DRE simplificado",
+     "titulo": "Execução passo a passo: DRE simplificado"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "indicadores do mês",
+     "titulo": "Prática, erros e ajustes: indicadores do mês"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "entradas e saídas",
+     "titulo": "Aplicação completa: entradas e saídas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de fluxo de caixa",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "quando virar ME",
+     "titulo": "Conceitos e diagnóstico: quando virar ME"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "capital de giro",
+     "titulo": "Ferramentas e preparo: capital de giro"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "conta separada do negócio",
+     "titulo": "Execução passo a passo: conta separada do negócio"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "promoções",
+     "titulo": "Aplicação completa: promoções"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de fluxo de caixa",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "plano financeiro anual",
+     "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "fluxo de caixa",
+     "titulo": "Ferramentas e preparo: fluxo de caixa"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "obrigações do MEI",
+     "titulo": "Prática, erros e ajustes: obrigações do MEI"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "DRE simplificado",
+     "titulo": "Aplicação completa: DRE simplificado"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de fluxo de caixa",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "margem de lucro",
+     "titulo": "Conceitos e diagnóstico: margem de lucro"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "DAS mensal",
+     "titulo": "Ferramentas e preparo: DAS mensal"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "quando virar ME",
+     "titulo": "Execução passo a passo: quando virar ME"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "capital de giro",
+     "titulo": "Prática, erros e ajustes: capital de giro"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "conta separada do negócio",
+     "titulo": "Aplicação completa: conta separada do negócio"
+    }
+   ]
+  }
+ ]
+}

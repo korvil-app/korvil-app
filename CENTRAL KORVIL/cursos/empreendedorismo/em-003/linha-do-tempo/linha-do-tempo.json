@@ -1,0 +1,2223 @@
+{
+ "curso": "em-003",
+ "titulo": "Gestão Financeira para MEIs",
+ "formacao": {
+  "curso": {
+   "id": "em-003",
+   "t": "Gestão Financeira para MEIs",
+   "a": "empreendedorismo",
+   "p": 197,
+   "d": "4 meses",
+   "n": "Iniciante",
+   "desc": "Controle financeiro, precificação, impostos, fluxo de caixa e DRE simplificado para microempreendedores. Planilhas e ferramentas inclusas.",
+   "mods": [
+    [
+     "Organização financeira",
+     [
+      "Separar pessoa física e jurídica",
+      "Controle de entradas e saídas",
+      "Fluxo de caixa"
+     ]
+    ],
+    [
+     "Precificação",
+     [
+      "Custos e margem",
+      "Preço certo sem prejuízo",
+      "Promoções inteligentes"
+     ]
+    ],
+    [
+     "Impostos do MEI",
+     [
+      "DAS e obrigações",
+      "Limite de faturamento",
+      "Quando virar ME"
+     ]
+    ],
+    [
+     "DRE e crescimento",
+     [
+      "DRE simplificado",
+      "Reserva e capital de giro",
+      "Plano financeiro anual"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Organização financeira do MEI",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de organização financeira do MEI",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "conta separada do negócio",
+        "titulo": "Conceitos e diagnóstico: conta separada do negócio"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Ferramentas e preparo: custos fixos e variáveis"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "promoções",
+        "titulo": "Execução passo a passo: promoções"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "limite de faturamento",
+        "titulo": "Prática, erros e ajustes: limite de faturamento"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "reserva de emergência",
+        "titulo": "Aplicação completa: reserva de emergência"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de organização financeira do MEI",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "obrigações do MEI",
+        "titulo": "Ferramentas e preparo: obrigações do MEI"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "DRE simplificado",
+        "titulo": "Execução passo a passo: DRE simplificado"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "indicadores do mês",
+        "titulo": "Prática, erros e ajustes: indicadores do mês"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "entradas e saídas",
+        "titulo": "Aplicação completa: entradas e saídas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de organização financeira do MEI",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "quando virar ME",
+        "titulo": "Conceitos e diagnóstico: quando virar ME"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "capital de giro",
+        "titulo": "Ferramentas e preparo: capital de giro"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "conta separada do negócio",
+        "titulo": "Execução passo a passo: conta separada do negócio"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "promoções",
+        "titulo": "Aplicação completa: promoções"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de organização financeira do MEI",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "plano financeiro anual",
+        "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "fluxo de caixa",
+        "titulo": "Ferramentas e preparo: fluxo de caixa"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "obrigações do MEI",
+        "titulo": "Prática, erros e ajustes: obrigações do MEI"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "DRE simplificado",
+        "titulo": "Aplicação completa: DRE simplificado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Separar pessoa física e jurídica",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de separar pessoa física e jurídica",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "DAS mensal",
+        "titulo": "Conceitos e diagnóstico: DAS mensal"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "quando virar ME",
+        "titulo": "Ferramentas e preparo: quando virar ME"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "capital de giro",
+        "titulo": "Execução passo a passo: capital de giro"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "conta separada do negócio",
+        "titulo": "Prática, erros e ajustes: conta separada do negócio"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Aplicação completa: custos fixos e variáveis"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de separar pessoa física e jurídica",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "reserva de emergência",
+        "titulo": "Conceitos e diagnóstico: reserva de emergência"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "plano financeiro anual",
+        "titulo": "Ferramentas e preparo: plano financeiro anual"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "fluxo de caixa",
+        "titulo": "Execução passo a passo: fluxo de caixa"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "obrigações do MEI",
+        "titulo": "Aplicação completa: obrigações do MEI"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de separar pessoa física e jurídica",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "entradas e saídas",
+        "titulo": "Conceitos e diagnóstico: entradas e saídas"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "margem de lucro",
+        "titulo": "Ferramentas e preparo: margem de lucro"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "DAS mensal",
+        "titulo": "Execução passo a passo: DAS mensal"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "quando virar ME",
+        "titulo": "Prática, erros e ajustes: quando virar ME"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "capital de giro",
+        "titulo": "Aplicação completa: capital de giro"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de separar pessoa física e jurídica",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "promoções",
+        "titulo": "Conceitos e diagnóstico: promoções"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "limite de faturamento",
+        "titulo": "Ferramentas e preparo: limite de faturamento"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "reserva de emergência",
+        "titulo": "Execução passo a passo: reserva de emergência"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "plano financeiro anual",
+        "titulo": "Prática, erros e ajustes: plano financeiro anual"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "fluxo de caixa",
+        "titulo": "Aplicação completa: fluxo de caixa"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Controle de entradas e saídas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de controle de entradas e saídas",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "indicadores do mês",
+        "titulo": "Conceitos e diagnóstico: indicadores do mês"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "entradas e saídas",
+        "titulo": "Ferramentas e preparo: entradas e saídas"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "margem de lucro",
+        "titulo": "Execução passo a passo: margem de lucro"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "DAS mensal",
+        "titulo": "Prática, erros e ajustes: DAS mensal"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "quando virar ME",
+        "titulo": "Aplicação completa: quando virar ME"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de controle de entradas e saídas",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Conceitos e diagnóstico: custos fixos e variáveis"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "promoções",
+        "titulo": "Ferramentas e preparo: promoções"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "limite de faturamento",
+        "titulo": "Execução passo a passo: limite de faturamento"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "reserva de emergência",
+        "titulo": "Prática, erros e ajustes: reserva de emergência"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "plano financeiro anual",
+        "titulo": "Aplicação completa: plano financeiro anual"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de controle de entradas e saídas",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "obrigações do MEI",
+        "titulo": "Conceitos e diagnóstico: obrigações do MEI"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "DRE simplificado",
+        "titulo": "Ferramentas e preparo: DRE simplificado"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "indicadores do mês",
+        "titulo": "Execução passo a passo: indicadores do mês"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "entradas e saídas",
+        "titulo": "Prática, erros e ajustes: entradas e saídas"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "margem de lucro",
+        "titulo": "Aplicação completa: margem de lucro"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de controle de entradas e saídas",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "capital de giro",
+        "titulo": "Conceitos e diagnóstico: capital de giro"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "conta separada do negócio",
+        "titulo": "Ferramentas e preparo: conta separada do negócio"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Execução passo a passo: custos fixos e variáveis"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "promoções",
+        "titulo": "Prática, erros e ajustes: promoções"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "limite de faturamento",
+        "titulo": "Aplicação completa: limite de faturamento"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Fluxo de caixa",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fluxo de caixa",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "obrigações do MEI",
+        "titulo": "Ferramentas e preparo: obrigações do MEI"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "DRE simplificado",
+        "titulo": "Execução passo a passo: DRE simplificado"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "indicadores do mês",
+        "titulo": "Prática, erros e ajustes: indicadores do mês"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "entradas e saídas",
+        "titulo": "Aplicação completa: entradas e saídas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fluxo de caixa",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "quando virar ME",
+        "titulo": "Conceitos e diagnóstico: quando virar ME"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "capital de giro",
+        "titulo": "Ferramentas e preparo: capital de giro"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "conta separada do negócio",
+        "titulo": "Execução passo a passo: conta separada do negócio"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "promoções",
+        "titulo": "Aplicação completa: promoções"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fluxo de caixa",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "plano financeiro anual",
+        "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "fluxo de caixa",
+        "titulo": "Ferramentas e preparo: fluxo de caixa"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "obrigações do MEI",
+        "titulo": "Prática, erros e ajustes: obrigações do MEI"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "DRE simplificado",
+        "titulo": "Aplicação completa: DRE simplificado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fluxo de caixa",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "margem de lucro",
+        "titulo": "Conceitos e diagnóstico: margem de lucro"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "DAS mensal",
+        "titulo": "Ferramentas e preparo: DAS mensal"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "quando virar ME",
+        "titulo": "Execução passo a passo: quando virar ME"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "capital de giro",
+        "titulo": "Prática, erros e ajustes: capital de giro"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "conta separada do negócio",
+        "titulo": "Aplicação completa: conta separada do negócio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Custos e margem",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de custos e margem",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "reserva de emergência",
+        "titulo": "Conceitos e diagnóstico: reserva de emergência"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "plano financeiro anual",
+        "titulo": "Ferramentas e preparo: plano financeiro anual"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "fluxo de caixa",
+        "titulo": "Execução passo a passo: fluxo de caixa"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "obrigações do MEI",
+        "titulo": "Aplicação completa: obrigações do MEI"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de custos e margem",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "entradas e saídas",
+        "titulo": "Conceitos e diagnóstico: entradas e saídas"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "margem de lucro",
+        "titulo": "Ferramentas e preparo: margem de lucro"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "DAS mensal",
+        "titulo": "Execução passo a passo: DAS mensal"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "quando virar ME",
+        "titulo": "Prática, erros e ajustes: quando virar ME"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "capital de giro",
+        "titulo": "Aplicação completa: capital de giro"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de custos e margem",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "promoções",
+        "titulo": "Conceitos e diagnóstico: promoções"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "limite de faturamento",
+        "titulo": "Ferramentas e preparo: limite de faturamento"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "reserva de emergência",
+        "titulo": "Execução passo a passo: reserva de emergência"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "plano financeiro anual",
+        "titulo": "Prática, erros e ajustes: plano financeiro anual"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "fluxo de caixa",
+        "titulo": "Aplicação completa: fluxo de caixa"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de custos e margem",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "DRE simplificado",
+        "titulo": "Conceitos e diagnóstico: DRE simplificado"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "indicadores do mês",
+        "titulo": "Ferramentas e preparo: indicadores do mês"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "entradas e saídas",
+        "titulo": "Execução passo a passo: entradas e saídas"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "margem de lucro",
+        "titulo": "Prática, erros e ajustes: margem de lucro"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "DAS mensal",
+        "titulo": "Aplicação completa: DAS mensal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Preço certo sem prejuízo",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de preço certo sem prejuízo",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Conceitos e diagnóstico: custos fixos e variáveis"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "promoções",
+        "titulo": "Ferramentas e preparo: promoções"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "limite de faturamento",
+        "titulo": "Execução passo a passo: limite de faturamento"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "reserva de emergência",
+        "titulo": "Prática, erros e ajustes: reserva de emergência"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "plano financeiro anual",
+        "titulo": "Aplicação completa: plano financeiro anual"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de preço certo sem prejuízo",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "obrigações do MEI",
+        "titulo": "Conceitos e diagnóstico: obrigações do MEI"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "DRE simplificado",
+        "titulo": "Ferramentas e preparo: DRE simplificado"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "indicadores do mês",
+        "titulo": "Execução passo a passo: indicadores do mês"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "entradas e saídas",
+        "titulo": "Prática, erros e ajustes: entradas e saídas"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "margem de lucro",
+        "titulo": "Aplicação completa: margem de lucro"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de preço certo sem prejuízo",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "capital de giro",
+        "titulo": "Conceitos e diagnóstico: capital de giro"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "conta separada do negócio",
+        "titulo": "Ferramentas e preparo: conta separada do negócio"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Execução passo a passo: custos fixos e variáveis"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "promoções",
+        "titulo": "Prática, erros e ajustes: promoções"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "limite de faturamento",
+        "titulo": "Aplicação completa: limite de faturamento"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de preço certo sem prejuízo",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "fluxo de caixa",
+        "titulo": "Conceitos e diagnóstico: fluxo de caixa"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "obrigações do MEI",
+        "titulo": "Execução passo a passo: obrigações do MEI"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "DRE simplificado",
+        "titulo": "Prática, erros e ajustes: DRE simplificado"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "indicadores do mês",
+        "titulo": "Aplicação completa: indicadores do mês"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Promoções inteligentes",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de promoções inteligentes",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "quando virar ME",
+        "titulo": "Conceitos e diagnóstico: quando virar ME"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "capital de giro",
+        "titulo": "Ferramentas e preparo: capital de giro"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "conta separada do negócio",
+        "titulo": "Execução passo a passo: conta separada do negócio"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "promoções",
+        "titulo": "Aplicação completa: promoções"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de promoções inteligentes",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "plano financeiro anual",
+        "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "fluxo de caixa",
+        "titulo": "Ferramentas e preparo: fluxo de caixa"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "obrigações do MEI",
+        "titulo": "Prática, erros e ajustes: obrigações do MEI"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "DRE simplificado",
+        "titulo": "Aplicação completa: DRE simplificado"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de promoções inteligentes",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "margem de lucro",
+        "titulo": "Conceitos e diagnóstico: margem de lucro"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "DAS mensal",
+        "titulo": "Ferramentas e preparo: DAS mensal"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "quando virar ME",
+        "titulo": "Execução passo a passo: quando virar ME"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "capital de giro",
+        "titulo": "Prática, erros e ajustes: capital de giro"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "conta separada do negócio",
+        "titulo": "Aplicação completa: conta separada do negócio"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de promoções inteligentes",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "limite de faturamento",
+        "titulo": "Conceitos e diagnóstico: limite de faturamento"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "reserva de emergência",
+        "titulo": "Ferramentas e preparo: reserva de emergência"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "plano financeiro anual",
+        "titulo": "Execução passo a passo: plano financeiro anual"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "fluxo de caixa",
+        "titulo": "Prática, erros e ajustes: fluxo de caixa"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Impostos e DAS do MEI",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de impostos e DAS do MEI",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "entradas e saídas",
+        "titulo": "Conceitos e diagnóstico: entradas e saídas"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "margem de lucro",
+        "titulo": "Ferramentas e preparo: margem de lucro"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "DAS mensal",
+        "titulo": "Execução passo a passo: DAS mensal"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "quando virar ME",
+        "titulo": "Prática, erros e ajustes: quando virar ME"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "capital de giro",
+        "titulo": "Aplicação completa: capital de giro"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de impostos e DAS do MEI",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "promoções",
+        "titulo": "Conceitos e diagnóstico: promoções"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "limite de faturamento",
+        "titulo": "Ferramentas e preparo: limite de faturamento"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "reserva de emergência",
+        "titulo": "Execução passo a passo: reserva de emergência"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "plano financeiro anual",
+        "titulo": "Prática, erros e ajustes: plano financeiro anual"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "fluxo de caixa",
+        "titulo": "Aplicação completa: fluxo de caixa"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de impostos e DAS do MEI",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "DRE simplificado",
+        "titulo": "Conceitos e diagnóstico: DRE simplificado"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "indicadores do mês",
+        "titulo": "Ferramentas e preparo: indicadores do mês"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "entradas e saídas",
+        "titulo": "Execução passo a passo: entradas e saídas"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "margem de lucro",
+        "titulo": "Prática, erros e ajustes: margem de lucro"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "DAS mensal",
+        "titulo": "Aplicação completa: DAS mensal"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de impostos e DAS do MEI",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "conta separada do negócio",
+        "titulo": "Conceitos e diagnóstico: conta separada do negócio"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Ferramentas e preparo: custos fixos e variáveis"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "promoções",
+        "titulo": "Execução passo a passo: promoções"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "limite de faturamento",
+        "titulo": "Prática, erros e ajustes: limite de faturamento"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "reserva de emergência",
+        "titulo": "Aplicação completa: reserva de emergência"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Limite de faturamento",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de limite de faturamento",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "obrigações do MEI",
+        "titulo": "Conceitos e diagnóstico: obrigações do MEI"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "DRE simplificado",
+        "titulo": "Ferramentas e preparo: DRE simplificado"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "indicadores do mês",
+        "titulo": "Execução passo a passo: indicadores do mês"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "entradas e saídas",
+        "titulo": "Prática, erros e ajustes: entradas e saídas"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "margem de lucro",
+        "titulo": "Aplicação completa: margem de lucro"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de limite de faturamento",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "capital de giro",
+        "titulo": "Conceitos e diagnóstico: capital de giro"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "conta separada do negócio",
+        "titulo": "Ferramentas e preparo: conta separada do negócio"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Execução passo a passo: custos fixos e variáveis"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "promoções",
+        "titulo": "Prática, erros e ajustes: promoções"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "limite de faturamento",
+        "titulo": "Aplicação completa: limite de faturamento"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de limite de faturamento",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "fluxo de caixa",
+        "titulo": "Conceitos e diagnóstico: fluxo de caixa"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "obrigações do MEI",
+        "titulo": "Execução passo a passo: obrigações do MEI"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "DRE simplificado",
+        "titulo": "Prática, erros e ajustes: DRE simplificado"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "indicadores do mês",
+        "titulo": "Aplicação completa: indicadores do mês"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de limite de faturamento",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "DAS mensal",
+        "titulo": "Conceitos e diagnóstico: DAS mensal"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "quando virar ME",
+        "titulo": "Ferramentas e preparo: quando virar ME"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "capital de giro",
+        "titulo": "Execução passo a passo: capital de giro"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "conta separada do negócio",
+        "titulo": "Prática, erros e ajustes: conta separada do negócio"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Aplicação completa: custos fixos e variáveis"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "DRE simplificado",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de dRE simplificado",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "plano financeiro anual",
+        "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "fluxo de caixa",
+        "titulo": "Ferramentas e preparo: fluxo de caixa"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "obrigações do MEI",
+        "titulo": "Prática, erros e ajustes: obrigações do MEI"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "DRE simplificado",
+        "titulo": "Aplicação completa: DRE simplificado"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de dRE simplificado",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "margem de lucro",
+        "titulo": "Conceitos e diagnóstico: margem de lucro"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "DAS mensal",
+        "titulo": "Ferramentas e preparo: DAS mensal"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "quando virar ME",
+        "titulo": "Execução passo a passo: quando virar ME"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "capital de giro",
+        "titulo": "Prática, erros e ajustes: capital de giro"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "conta separada do negócio",
+        "titulo": "Aplicação completa: conta separada do negócio"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de dRE simplificado",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "limite de faturamento",
+        "titulo": "Conceitos e diagnóstico: limite de faturamento"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "reserva de emergência",
+        "titulo": "Ferramentas e preparo: reserva de emergência"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "plano financeiro anual",
+        "titulo": "Execução passo a passo: plano financeiro anual"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "fluxo de caixa",
+        "titulo": "Prática, erros e ajustes: fluxo de caixa"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de dRE simplificado",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "indicadores do mês",
+        "titulo": "Conceitos e diagnóstico: indicadores do mês"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "entradas e saídas",
+        "titulo": "Ferramentas e preparo: entradas e saídas"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "margem de lucro",
+        "titulo": "Execução passo a passo: margem de lucro"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "DAS mensal",
+        "titulo": "Prática, erros e ajustes: DAS mensal"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "quando virar ME",
+        "titulo": "Aplicação completa: quando virar ME"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Reserva, capital de giro e plano anual",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de reserva, capital de giro e plano anual",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "promoções",
+        "titulo": "Conceitos e diagnóstico: promoções"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "limite de faturamento",
+        "titulo": "Ferramentas e preparo: limite de faturamento"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "reserva de emergência",
+        "titulo": "Execução passo a passo: reserva de emergência"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "plano financeiro anual",
+        "titulo": "Prática, erros e ajustes: plano financeiro anual"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "fluxo de caixa",
+        "titulo": "Aplicação completa: fluxo de caixa"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de reserva, capital de giro e plano anual",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "DRE simplificado",
+        "titulo": "Conceitos e diagnóstico: DRE simplificado"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "indicadores do mês",
+        "titulo": "Ferramentas e preparo: indicadores do mês"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "entradas e saídas",
+        "titulo": "Execução passo a passo: entradas e saídas"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "margem de lucro",
+        "titulo": "Prática, erros e ajustes: margem de lucro"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "DAS mensal",
+        "titulo": "Aplicação completa: DAS mensal"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de reserva, capital de giro e plano anual",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "conta separada do negócio",
+        "titulo": "Conceitos e diagnóstico: conta separada do negócio"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "custos fixos e variáveis",
+        "titulo": "Ferramentas e preparo: custos fixos e variáveis"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "promoções",
+        "titulo": "Execução passo a passo: promoções"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "limite de faturamento",
+        "titulo": "Prática, erros e ajustes: limite de faturamento"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "reserva de emergência",
+        "titulo": "Aplicação completa: reserva de emergência"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de reserva, capital de giro e plano anual",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "obrigações do MEI",
+        "titulo": "Ferramentas e preparo: obrigações do MEI"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "DRE simplificado",
+        "titulo": "Execução passo a passo: DRE simplificado"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "indicadores do mês",
+        "titulo": "Prática, erros e ajustes: indicadores do mês"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "entradas e saídas",
+        "titulo": "Aplicação completa: entradas e saídas"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

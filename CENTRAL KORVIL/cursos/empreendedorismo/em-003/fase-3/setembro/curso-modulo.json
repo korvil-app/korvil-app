@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "setembro",
+ "titulo": "Limite de faturamento",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de limite de faturamento",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "obrigações do MEI",
+     "titulo": "Conceitos e diagnóstico: obrigações do MEI"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "DRE simplificado",
+     "titulo": "Ferramentas e preparo: DRE simplificado"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "indicadores do mês",
+     "titulo": "Execução passo a passo: indicadores do mês"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "entradas e saídas",
+     "titulo": "Prática, erros e ajustes: entradas e saídas"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "margem de lucro",
+     "titulo": "Aplicação completa: margem de lucro"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de limite de faturamento",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "capital de giro",
+     "titulo": "Conceitos e diagnóstico: capital de giro"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "conta separada do negócio",
+     "titulo": "Ferramentas e preparo: conta separada do negócio"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Execução passo a passo: custos fixos e variáveis"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "promoções",
+     "titulo": "Prática, erros e ajustes: promoções"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "limite de faturamento",
+     "titulo": "Aplicação completa: limite de faturamento"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de limite de faturamento",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "fluxo de caixa",
+     "titulo": "Conceitos e diagnóstico: fluxo de caixa"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "obrigações do MEI",
+     "titulo": "Execução passo a passo: obrigações do MEI"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "DRE simplificado",
+     "titulo": "Prática, erros e ajustes: DRE simplificado"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "indicadores do mês",
+     "titulo": "Aplicação completa: indicadores do mês"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de limite de faturamento",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "DAS mensal",
+     "titulo": "Conceitos e diagnóstico: DAS mensal"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "quando virar ME",
+     "titulo": "Ferramentas e preparo: quando virar ME"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "capital de giro",
+     "titulo": "Execução passo a passo: capital de giro"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "conta separada do negócio",
+     "titulo": "Prática, erros e ajustes: conta separada do negócio"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Aplicação completa: custos fixos e variáveis"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "outubro",
+ "titulo": "DRE simplificado",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de dRE simplificado",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "plano financeiro anual",
+     "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "fluxo de caixa",
+     "titulo": "Ferramentas e preparo: fluxo de caixa"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "obrigações do MEI",
+     "titulo": "Prática, erros e ajustes: obrigações do MEI"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "DRE simplificado",
+     "titulo": "Aplicação completa: DRE simplificado"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de dRE simplificado",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "margem de lucro",
+     "titulo": "Conceitos e diagnóstico: margem de lucro"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "DAS mensal",
+     "titulo": "Ferramentas e preparo: DAS mensal"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "quando virar ME",
+     "titulo": "Execução passo a passo: quando virar ME"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "capital de giro",
+     "titulo": "Prática, erros e ajustes: capital de giro"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "conta separada do negócio",
+     "titulo": "Aplicação completa: conta separada do negócio"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de dRE simplificado",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "limite de faturamento",
+     "titulo": "Conceitos e diagnóstico: limite de faturamento"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "reserva de emergência",
+     "titulo": "Ferramentas e preparo: reserva de emergência"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "plano financeiro anual",
+     "titulo": "Execução passo a passo: plano financeiro anual"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "fluxo de caixa",
+     "titulo": "Prática, erros e ajustes: fluxo de caixa"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de dRE simplificado",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "indicadores do mês",
+     "titulo": "Conceitos e diagnóstico: indicadores do mês"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "entradas e saídas",
+     "titulo": "Ferramentas e preparo: entradas e saídas"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "margem de lucro",
+     "titulo": "Execução passo a passo: margem de lucro"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "DAS mensal",
+     "titulo": "Prática, erros e ajustes: DAS mensal"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "quando virar ME",
+     "titulo": "Aplicação completa: quando virar ME"
+    }
+   ]
+  }
+ ]
+}

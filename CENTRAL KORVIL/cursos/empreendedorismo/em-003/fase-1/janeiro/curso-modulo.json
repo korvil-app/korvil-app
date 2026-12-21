@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "janeiro",
+ "titulo": "Organização financeira do MEI",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de organização financeira do MEI",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "conta separada do negócio",
+     "titulo": "Conceitos e diagnóstico: conta separada do negócio"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Ferramentas e preparo: custos fixos e variáveis"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "promoções",
+     "titulo": "Execução passo a passo: promoções"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "limite de faturamento",
+     "titulo": "Prática, erros e ajustes: limite de faturamento"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "reserva de emergência",
+     "titulo": "Aplicação completa: reserva de emergência"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de organização financeira do MEI",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "obrigações do MEI",
+     "titulo": "Ferramentas e preparo: obrigações do MEI"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "DRE simplificado",
+     "titulo": "Execução passo a passo: DRE simplificado"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "indicadores do mês",
+     "titulo": "Prática, erros e ajustes: indicadores do mês"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "entradas e saídas",
+     "titulo": "Aplicação completa: entradas e saídas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de organização financeira do MEI",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "quando virar ME",
+     "titulo": "Conceitos e diagnóstico: quando virar ME"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "capital de giro",
+     "titulo": "Ferramentas e preparo: capital de giro"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "conta separada do negócio",
+     "titulo": "Execução passo a passo: conta separada do negócio"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "promoções",
+     "titulo": "Aplicação completa: promoções"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de organização financeira do MEI",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "plano financeiro anual",
+     "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "fluxo de caixa",
+     "titulo": "Ferramentas e preparo: fluxo de caixa"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "obrigações do MEI",
+     "titulo": "Prática, erros e ajustes: obrigações do MEI"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "DRE simplificado",
+     "titulo": "Aplicação completa: DRE simplificado"
+    }
+   ]
+  }
+ ]
+}

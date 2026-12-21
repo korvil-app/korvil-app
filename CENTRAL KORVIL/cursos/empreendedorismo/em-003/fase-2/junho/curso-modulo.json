@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "junho",
+ "titulo": "Preço certo sem prejuízo",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de preço certo sem prejuízo",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Conceitos e diagnóstico: custos fixos e variáveis"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "promoções",
+     "titulo": "Ferramentas e preparo: promoções"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "limite de faturamento",
+     "titulo": "Execução passo a passo: limite de faturamento"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "reserva de emergência",
+     "titulo": "Prática, erros e ajustes: reserva de emergência"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "plano financeiro anual",
+     "titulo": "Aplicação completa: plano financeiro anual"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de preço certo sem prejuízo",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "obrigações do MEI",
+     "titulo": "Conceitos e diagnóstico: obrigações do MEI"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "DRE simplificado",
+     "titulo": "Ferramentas e preparo: DRE simplificado"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "indicadores do mês",
+     "titulo": "Execução passo a passo: indicadores do mês"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "entradas e saídas",
+     "titulo": "Prática, erros e ajustes: entradas e saídas"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "margem de lucro",
+     "titulo": "Aplicação completa: margem de lucro"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de preço certo sem prejuízo",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "capital de giro",
+     "titulo": "Conceitos e diagnóstico: capital de giro"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "conta separada do negócio",
+     "titulo": "Ferramentas e preparo: conta separada do negócio"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Execução passo a passo: custos fixos e variáveis"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "promoções",
+     "titulo": "Prática, erros e ajustes: promoções"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "limite de faturamento",
+     "titulo": "Aplicação completa: limite de faturamento"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de preço certo sem prejuízo",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "fluxo de caixa",
+     "titulo": "Conceitos e diagnóstico: fluxo de caixa"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "obrigações do MEI",
+     "titulo": "Execução passo a passo: obrigações do MEI"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "DRE simplificado",
+     "titulo": "Prática, erros e ajustes: DRE simplificado"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "indicadores do mês",
+     "titulo": "Aplicação completa: indicadores do mês"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "em-003",
+ "mes": "julho",
+ "titulo": "Promoções inteligentes",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de promoções inteligentes",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "quando virar ME",
+     "titulo": "Conceitos e diagnóstico: quando virar ME"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "capital de giro",
+     "titulo": "Ferramentas e preparo: capital de giro"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "conta separada do negócio",
+     "titulo": "Execução passo a passo: conta separada do negócio"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "custos fixos e variáveis",
+     "titulo": "Prática, erros e ajustes: custos fixos e variáveis"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "promoções",
+     "titulo": "Aplicação completa: promoções"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de promoções inteligentes",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "plano financeiro anual",
+     "titulo": "Conceitos e diagnóstico: plano financeiro anual"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "fluxo de caixa",
+     "titulo": "Ferramentas e preparo: fluxo de caixa"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "obrigações do MEI",
+     "titulo": "Prática, erros e ajustes: obrigações do MEI"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "DRE simplificado",
+     "titulo": "Aplicação completa: DRE simplificado"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de promoções inteligentes",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "margem de lucro",
+     "titulo": "Conceitos e diagnóstico: margem de lucro"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "DAS mensal",
+     "titulo": "Ferramentas e preparo: DAS mensal"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "quando virar ME",
+     "titulo": "Execução passo a passo: quando virar ME"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "capital de giro",
+     "titulo": "Prática, erros e ajustes: capital de giro"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "conta separada do negócio",
+     "titulo": "Aplicação completa: conta separada do negócio"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de promoções inteligentes",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "limite de faturamento",
+     "titulo": "Conceitos e diagnóstico: limite de faturamento"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "reserva de emergência",
+     "titulo": "Ferramentas e preparo: reserva de emergência"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "plano financeiro anual",
+     "titulo": "Execução passo a passo: plano financeiro anual"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "fluxo de caixa",
+     "titulo": "Prática, erros e ajustes: fluxo de caixa"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  }
+ ]
+}

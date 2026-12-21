@@ -1,0 +1,17 @@
+{
+ "id": "em-003",
+ "titulo": "Gestão Financeira para MEIs",
+ "area": "empreendedorismo",
+ "descricao": "Controle financeiro, precificação, impostos, fluxo de caixa e DRE simplificado para microempreendedores. Planilhas e ferramentas inclusas.",
+ "duracao": "4 meses",
+ "nivel": "Iniciante",
+ "preco": 197,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}
