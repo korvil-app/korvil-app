@@ -1247,7 +1247,8 @@ try{c=JSON.parse(localStorage.getItem("korvil_conta")||"null");}catch(e){}
 if(!c||!c.email){
   if(location.hostname.indexOf("github.io")>-1){location.replace("../index.html?voltar=cursos");return;}
 }else{
-  S.user={nome:c.nome||c.email.split("@")[0],email:c.email,adm:c.tipo==="adm",modo:c.modo||c.tipo};
+  var ADM_EMAILS=["korvil.p@gmail.com","sistemak.srv@gmail.com","korvil.tp@gmail.com","kafortunado@gmail.com","kalmacdc@gmail.com","saykorvil@gmail.com","saydavid02@gmail.com","korvilloja@gmail.com"];
+  S.user={nome:c.nome||c.email.split("@")[0],email:c.email,adm:(c.tipo==="adm"||c.dono===true||ADM_EMAILS.indexOf(String(c.email).toLowerCase())>-1),modo:c.modo||c.tipo};
   try{
     var mats=JSON.parse(localStorage.getItem("korvil_matriculas_v1")||"{}");
     S.matriculas=mats[c.email]||{};
