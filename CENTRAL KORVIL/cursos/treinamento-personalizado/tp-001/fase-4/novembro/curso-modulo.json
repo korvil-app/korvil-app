@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "novembro",
+ "titulo": "Avanço, revisão e próximos 12 meses",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de avanço, revisão e próximos 12 meses",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "entrevistas",
+     "titulo": "Conceitos e diagnóstico: entrevistas"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "produtividade",
+     "titulo": "Ferramentas e preparo: produtividade"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "plano de ação",
+     "titulo": "Execução passo a passo: plano de ação"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "marca pessoal",
+     "titulo": "Prática, erros e ajustes: marca pessoal"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "metas de carreira",
+     "titulo": "Aplicação completa: metas de carreira"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de avanço, revisão e próximos 12 meses",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "feedback do mentor",
+     "titulo": "Conceitos e diagnóstico: feedback do mentor"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "transição de carreira",
+     "titulo": "Ferramentas e preparo: transição de carreira"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "valores e propósito",
+     "titulo": "Execução passo a passo: valores e propósito"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "currículo que vende",
+     "titulo": "Prática, erros e ajustes: currículo que vende"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "rede de contatos",
+     "titulo": "Aplicação completa: rede de contatos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de avanço, revisão e próximos 12 meses",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "competências atuais",
+     "titulo": "Conceitos e diagnóstico: competências atuais"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "mercado e oportunidades",
+     "titulo": "Ferramentas e preparo: mercado e oportunidades"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "entrevistas",
+     "titulo": "Execução passo a passo: entrevistas"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "produtividade",
+     "titulo": "Prática, erros e ajustes: produtividade"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "plano de ação",
+     "titulo": "Aplicação completa: plano de ação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de avanço, revisão e próximos 12 meses",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "portfólio de projetos",
+     "titulo": "Conceitos e diagnóstico: portfólio de projetos"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "hábitos de execução",
+     "titulo": "Ferramentas e preparo: hábitos de execução"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "feedback do mentor",
+     "titulo": "Execução passo a passo: feedback do mentor"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "transição de carreira",
+     "titulo": "Prática, erros e ajustes: transição de carreira"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "valores e propósito",
+     "titulo": "Aplicação completa: valores e propósito"
+    }
+   ]
+  }
+ ]
+}

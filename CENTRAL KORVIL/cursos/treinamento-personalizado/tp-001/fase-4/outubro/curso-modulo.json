@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "outubro",
+ "titulo": "Rede de contatos e entrevistas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de rede de contatos e entrevistas",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "marca pessoal",
+     "titulo": "Conceitos e diagnóstico: marca pessoal"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "metas de carreira",
+     "titulo": "Ferramentas e preparo: metas de carreira"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "portfólio de projetos",
+     "titulo": "Execução passo a passo: portfólio de projetos"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "hábitos de execução",
+     "titulo": "Prática, erros e ajustes: hábitos de execução"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "feedback do mentor",
+     "titulo": "Aplicação completa: feedback do mentor"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de rede de contatos e entrevistas",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "currículo que vende",
+     "titulo": "Conceitos e diagnóstico: currículo que vende"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "rede de contatos",
+     "titulo": "Ferramentas e preparo: rede de contatos"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "negociação salarial",
+     "titulo": "Execução passo a passo: negociação salarial"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "indicadores de avanço",
+     "titulo": "Prática, erros e ajustes: indicadores de avanço"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "competências atuais",
+     "titulo": "Aplicação completa: competências atuais"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de rede de contatos e entrevistas",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "produtividade",
+     "titulo": "Conceitos e diagnóstico: produtividade"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "plano de ação",
+     "titulo": "Ferramentas e preparo: plano de ação"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "marca pessoal",
+     "titulo": "Execução passo a passo: marca pessoal"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "metas de carreira",
+     "titulo": "Prática, erros e ajustes: metas de carreira"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "portfólio de projetos",
+     "titulo": "Aplicação completa: portfólio de projetos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de rede de contatos e entrevistas",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "transição de carreira",
+     "titulo": "Conceitos e diagnóstico: transição de carreira"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "valores e propósito",
+     "titulo": "Ferramentas e preparo: valores e propósito"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "currículo que vende",
+     "titulo": "Execução passo a passo: currículo que vende"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "rede de contatos",
+     "titulo": "Prática, erros e ajustes: rede de contatos"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "negociação salarial",
+     "titulo": "Aplicação completa: negociação salarial"
+    }
+   ]
+  }
+ ]
+}

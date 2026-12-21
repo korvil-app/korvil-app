@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "janeiro",
+ "titulo": "Diagnóstico de carreira",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de diagnóstico de carreira",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "competências atuais",
+     "titulo": "Conceitos e diagnóstico: competências atuais"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "mercado e oportunidades",
+     "titulo": "Ferramentas e preparo: mercado e oportunidades"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "entrevistas",
+     "titulo": "Execução passo a passo: entrevistas"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "produtividade",
+     "titulo": "Prática, erros e ajustes: produtividade"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "plano de ação",
+     "titulo": "Aplicação completa: plano de ação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de diagnóstico de carreira",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "portfólio de projetos",
+     "titulo": "Conceitos e diagnóstico: portfólio de projetos"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "hábitos de execução",
+     "titulo": "Ferramentas e preparo: hábitos de execução"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "feedback do mentor",
+     "titulo": "Execução passo a passo: feedback do mentor"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "transição de carreira",
+     "titulo": "Prática, erros e ajustes: transição de carreira"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "valores e propósito",
+     "titulo": "Aplicação completa: valores e propósito"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de diagnóstico de carreira",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "negociação salarial",
+     "titulo": "Conceitos e diagnóstico: negociação salarial"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "indicadores de avanço",
+     "titulo": "Ferramentas e preparo: indicadores de avanço"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "competências atuais",
+     "titulo": "Execução passo a passo: competências atuais"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "mercado e oportunidades",
+     "titulo": "Prática, erros e ajustes: mercado e oportunidades"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "entrevistas",
+     "titulo": "Aplicação completa: entrevistas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de diagnóstico de carreira",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "marca pessoal",
+     "titulo": "Conceitos e diagnóstico: marca pessoal"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "metas de carreira",
+     "titulo": "Ferramentas e preparo: metas de carreira"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "portfólio de projetos",
+     "titulo": "Execução passo a passo: portfólio de projetos"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "hábitos de execução",
+     "titulo": "Prática, erros e ajustes: hábitos de execução"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "feedback do mentor",
+     "titulo": "Aplicação completa: feedback do mentor"
+    }
+   ]
+  }
+ ]
+}

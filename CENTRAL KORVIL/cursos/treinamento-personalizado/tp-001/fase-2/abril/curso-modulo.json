@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "abril",
+ "titulo": "Mercado e oportunidades",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de mercado e oportunidades",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "portfólio de projetos",
+     "titulo": "Conceitos e diagnóstico: portfólio de projetos"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "hábitos de execução",
+     "titulo": "Ferramentas e preparo: hábitos de execução"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "feedback do mentor",
+     "titulo": "Execução passo a passo: feedback do mentor"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "transição de carreira",
+     "titulo": "Prática, erros e ajustes: transição de carreira"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "valores e propósito",
+     "titulo": "Aplicação completa: valores e propósito"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de mercado e oportunidades",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "negociação salarial",
+     "titulo": "Conceitos e diagnóstico: negociação salarial"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "indicadores de avanço",
+     "titulo": "Ferramentas e preparo: indicadores de avanço"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "competências atuais",
+     "titulo": "Execução passo a passo: competências atuais"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "mercado e oportunidades",
+     "titulo": "Prática, erros e ajustes: mercado e oportunidades"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "entrevistas",
+     "titulo": "Aplicação completa: entrevistas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de mercado e oportunidades",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "marca pessoal",
+     "titulo": "Conceitos e diagnóstico: marca pessoal"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "metas de carreira",
+     "titulo": "Ferramentas e preparo: metas de carreira"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "portfólio de projetos",
+     "titulo": "Execução passo a passo: portfólio de projetos"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "hábitos de execução",
+     "titulo": "Prática, erros e ajustes: hábitos de execução"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "feedback do mentor",
+     "titulo": "Aplicação completa: feedback do mentor"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de mercado e oportunidades",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "currículo que vende",
+     "titulo": "Conceitos e diagnóstico: currículo que vende"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "rede de contatos",
+     "titulo": "Ferramentas e preparo: rede de contatos"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "negociação salarial",
+     "titulo": "Execução passo a passo: negociação salarial"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "indicadores de avanço",
+     "titulo": "Prática, erros e ajustes: indicadores de avanço"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "competências atuais",
+     "titulo": "Aplicação completa: competências atuais"
+    }
+   ]
+  }
+ ]
+}

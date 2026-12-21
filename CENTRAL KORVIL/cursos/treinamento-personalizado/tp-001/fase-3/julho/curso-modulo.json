@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "julho",
+ "titulo": "Trilha de estudos e projetos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de trilha de estudos e projetos",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "negociação salarial",
+     "titulo": "Conceitos e diagnóstico: negociação salarial"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "indicadores de avanço",
+     "titulo": "Ferramentas e preparo: indicadores de avanço"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "competências atuais",
+     "titulo": "Execução passo a passo: competências atuais"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "mercado e oportunidades",
+     "titulo": "Prática, erros e ajustes: mercado e oportunidades"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "entrevistas",
+     "titulo": "Aplicação completa: entrevistas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de trilha de estudos e projetos",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "marca pessoal",
+     "titulo": "Conceitos e diagnóstico: marca pessoal"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "metas de carreira",
+     "titulo": "Ferramentas e preparo: metas de carreira"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "portfólio de projetos",
+     "titulo": "Execução passo a passo: portfólio de projetos"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "hábitos de execução",
+     "titulo": "Prática, erros e ajustes: hábitos de execução"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "feedback do mentor",
+     "titulo": "Aplicação completa: feedback do mentor"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de trilha de estudos e projetos",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "currículo que vende",
+     "titulo": "Conceitos e diagnóstico: currículo que vende"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "rede de contatos",
+     "titulo": "Ferramentas e preparo: rede de contatos"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "negociação salarial",
+     "titulo": "Execução passo a passo: negociação salarial"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "indicadores de avanço",
+     "titulo": "Prática, erros e ajustes: indicadores de avanço"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "competências atuais",
+     "titulo": "Aplicação completa: competências atuais"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de trilha de estudos e projetos",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "produtividade",
+     "titulo": "Conceitos e diagnóstico: produtividade"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "plano de ação",
+     "titulo": "Ferramentas e preparo: plano de ação"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "marca pessoal",
+     "titulo": "Execução passo a passo: marca pessoal"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "metas de carreira",
+     "titulo": "Prática, erros e ajustes: metas de carreira"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "portfólio de projetos",
+     "titulo": "Aplicação completa: portfólio de projetos"
+    }
+   ]
+  }
+ ]
+}

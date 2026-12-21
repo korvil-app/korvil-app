@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "fevereiro",
+ "titulo": "Autoconhecimento e valores",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de autoconhecimento e valores",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "rede de contatos",
+     "titulo": "Conceitos e diagnóstico: rede de contatos"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "negociação salarial",
+     "titulo": "Ferramentas e preparo: negociação salarial"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "indicadores de avanço",
+     "titulo": "Execução passo a passo: indicadores de avanço"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "competências atuais",
+     "titulo": "Prática, erros e ajustes: competências atuais"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "mercado e oportunidades",
+     "titulo": "Aplicação completa: mercado e oportunidades"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de autoconhecimento e valores",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "plano de ação",
+     "titulo": "Conceitos e diagnóstico: plano de ação"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "marca pessoal",
+     "titulo": "Ferramentas e preparo: marca pessoal"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "metas de carreira",
+     "titulo": "Execução passo a passo: metas de carreira"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "portfólio de projetos",
+     "titulo": "Prática, erros e ajustes: portfólio de projetos"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "hábitos de execução",
+     "titulo": "Aplicação completa: hábitos de execução"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de autoconhecimento e valores",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "valores e propósito",
+     "titulo": "Conceitos e diagnóstico: valores e propósito"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "currículo que vende",
+     "titulo": "Ferramentas e preparo: currículo que vende"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "rede de contatos",
+     "titulo": "Execução passo a passo: rede de contatos"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "negociação salarial",
+     "titulo": "Prática, erros e ajustes: negociação salarial"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "indicadores de avanço",
+     "titulo": "Aplicação completa: indicadores de avanço"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de autoconhecimento e valores",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "entrevistas",
+     "titulo": "Conceitos e diagnóstico: entrevistas"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "produtividade",
+     "titulo": "Ferramentas e preparo: produtividade"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "plano de ação",
+     "titulo": "Execução passo a passo: plano de ação"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "marca pessoal",
+     "titulo": "Prática, erros e ajustes: marca pessoal"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "metas de carreira",
+     "titulo": "Aplicação completa: metas de carreira"
+    }
+   ]
+  }
+ ]
+}

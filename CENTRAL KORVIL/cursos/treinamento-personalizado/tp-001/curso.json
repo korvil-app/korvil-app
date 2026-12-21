@@ -1,0 +1,17 @@
+{
+ "id": "tp-001",
+ "titulo": "Mentoria de Carreira Individual",
+ "area": "treinamento-personalizado",
+ "descricao": "Mentoria one-to-one com acompanhamento personalizado. Definimos seus objetivos, mapeamos competências e criamos um plano de desenvolvimento sob medida. Inclui 12 sessões mensais, materiais exclusivos e acesso direto ao mentor.",
+ "duracao": "12 meses",
+ "nivel": "Todos os níveis",
+ "preco": 297,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

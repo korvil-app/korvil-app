@@ -1,0 +1,195 @@
+{
+ "curso": "tp-001",
+ "mes": "maio",
+ "titulo": "Objetivos de 12 meses",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de objetivos de 12 meses",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "plano de ação",
+     "titulo": "Conceitos e diagnóstico: plano de ação"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "marca pessoal",
+     "titulo": "Ferramentas e preparo: marca pessoal"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "metas de carreira",
+     "titulo": "Execução passo a passo: metas de carreira"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "portfólio de projetos",
+     "titulo": "Prática, erros e ajustes: portfólio de projetos"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "hábitos de execução",
+     "titulo": "Aplicação completa: hábitos de execução"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de objetivos de 12 meses",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "valores e propósito",
+     "titulo": "Conceitos e diagnóstico: valores e propósito"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "currículo que vende",
+     "titulo": "Ferramentas e preparo: currículo que vende"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "rede de contatos",
+     "titulo": "Execução passo a passo: rede de contatos"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "negociação salarial",
+     "titulo": "Prática, erros e ajustes: negociação salarial"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "indicadores de avanço",
+     "titulo": "Aplicação completa: indicadores de avanço"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de objetivos de 12 meses",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "entrevistas",
+     "titulo": "Conceitos e diagnóstico: entrevistas"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "produtividade",
+     "titulo": "Ferramentas e preparo: produtividade"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "plano de ação",
+     "titulo": "Execução passo a passo: plano de ação"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "marca pessoal",
+     "titulo": "Prática, erros e ajustes: marca pessoal"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "metas de carreira",
+     "titulo": "Aplicação completa: metas de carreira"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de objetivos de 12 meses",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "feedback do mentor",
+     "titulo": "Conceitos e diagnóstico: feedback do mentor"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "transição de carreira",
+     "titulo": "Ferramentas e preparo: transição de carreira"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "valores e propósito",
+     "titulo": "Execução passo a passo: valores e propósito"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "currículo que vende",
+     "titulo": "Prática, erros e ajustes: currículo que vende"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "rede de contatos",
+     "titulo": "Aplicação completa: rede de contatos"
+    }
+   ]
+  }
+ ]
+}
