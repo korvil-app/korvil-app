@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "setembro",
+ "titulo": "Detecção de vazamentos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de detecção de vazamentos",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "boia e reservatório",
+     "titulo": "Conceitos e diagnóstico: boia e reservatório"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "desentupimento",
+     "titulo": "Ferramentas e preparo: desentupimento"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "manutenção preventiva",
+     "titulo": "Execução passo a passo: manutenção preventiva"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "tubos e conexões",
+     "titulo": "Prática, erros e ajustes: tubos e conexões"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "água fria",
+     "titulo": "Aplicação completa: água fria"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de detecção de vazamentos",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "teste de estanqueidade",
+     "titulo": "Conceitos e diagnóstico: teste de estanqueidade"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "pressão e vazão",
+     "titulo": "Ferramentas e preparo: pressão e vazão"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "projeto hidráulico",
+     "titulo": "Execução passo a passo: projeto hidráulico"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "esgoto e ventilação",
+     "titulo": "Prática, erros e ajustes: esgoto e ventilação"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "detecção de vazamentos",
+     "titulo": "Aplicação completa: detecção de vazamentos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de detecção de vazamentos",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "ferramentas do encanador",
+     "titulo": "Conceitos e diagnóstico: ferramentas do encanador"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "água quente",
+     "titulo": "Ferramentas e preparo: água quente"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "boia e reservatório",
+     "titulo": "Execução passo a passo: boia e reservatório"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "desentupimento",
+     "titulo": "Prática, erros e ajustes: desentupimento"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "manutenção preventiva",
+     "titulo": "Aplicação completa: manutenção preventiva"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de detecção de vazamentos",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "caixa d'água",
+     "titulo": "Conceitos e diagnóstico: caixa d'água"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "registros e válvulas",
+     "titulo": "Ferramentas e preparo: registros e válvulas"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "teste de estanqueidade",
+     "titulo": "Execução passo a passo: teste de estanqueidade"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "pressão e vazão",
+     "titulo": "Prática, erros e ajustes: pressão e vazão"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "projeto hidráulico",
+     "titulo": "Aplicação completa: projeto hidráulico"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "novembro",
+ "titulo": "Manutenção preventiva e profissão",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de manutenção preventiva e profissão",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "esgoto e ventilação",
+     "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "detecção de vazamentos",
+     "titulo": "Ferramentas e preparo: detecção de vazamentos"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "soldagem de tubos",
+     "titulo": "Execução passo a passo: soldagem de tubos"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "orçamento e clientes",
+     "titulo": "Prática, erros e ajustes: orçamento e clientes"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "ferramentas do encanador",
+     "titulo": "Aplicação completa: ferramentas do encanador"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de manutenção preventiva e profissão",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "desentupimento",
+     "titulo": "Conceitos e diagnóstico: desentupimento"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "manutenção preventiva",
+     "titulo": "Ferramentas e preparo: manutenção preventiva"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "tubos e conexões",
+     "titulo": "Execução passo a passo: tubos e conexões"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "água fria",
+     "titulo": "Prática, erros e ajustes: água fria"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "caixa d'água",
+     "titulo": "Aplicação completa: caixa d'água"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de manutenção preventiva e profissão",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "pressão e vazão",
+     "titulo": "Conceitos e diagnóstico: pressão e vazão"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "projeto hidráulico",
+     "titulo": "Ferramentas e preparo: projeto hidráulico"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "esgoto e ventilação",
+     "titulo": "Execução passo a passo: esgoto e ventilação"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "detecção de vazamentos",
+     "titulo": "Prática, erros e ajustes: detecção de vazamentos"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "soldagem de tubos",
+     "titulo": "Aplicação completa: soldagem de tubos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de manutenção preventiva e profissão",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "água quente",
+     "titulo": "Conceitos e diagnóstico: água quente"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "boia e reservatório",
+     "titulo": "Ferramentas e preparo: boia e reservatório"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "desentupimento",
+     "titulo": "Execução passo a passo: desentupimento"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "manutenção preventiva",
+     "titulo": "Prática, erros e ajustes: manutenção preventiva"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "tubos e conexões",
+     "titulo": "Aplicação completa: tubos e conexões"
+    }
+   ]
+  }
+ ]
+}

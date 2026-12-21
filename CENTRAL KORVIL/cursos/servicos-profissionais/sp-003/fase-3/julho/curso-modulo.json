@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "julho",
+ "titulo": "Esgoto e ventilação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de esgoto e ventilação",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "registros e válvulas",
+     "titulo": "Conceitos e diagnóstico: registros e válvulas"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "teste de estanqueidade",
+     "titulo": "Ferramentas e preparo: teste de estanqueidade"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "pressão e vazão",
+     "titulo": "Execução passo a passo: pressão e vazão"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "projeto hidráulico",
+     "titulo": "Prática, erros e ajustes: projeto hidráulico"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "esgoto e ventilação",
+     "titulo": "Aplicação completa: esgoto e ventilação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de esgoto e ventilação",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "orçamento e clientes",
+     "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "ferramentas do encanador",
+     "titulo": "Ferramentas e preparo: ferramentas do encanador"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "água quente",
+     "titulo": "Execução passo a passo: água quente"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "boia e reservatório",
+     "titulo": "Prática, erros e ajustes: boia e reservatório"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "desentupimento",
+     "titulo": "Aplicação completa: desentupimento"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de esgoto e ventilação",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "água fria",
+     "titulo": "Conceitos e diagnóstico: água fria"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "caixa d'água",
+     "titulo": "Ferramentas e preparo: caixa d'água"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "registros e válvulas",
+     "titulo": "Execução passo a passo: registros e válvulas"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "teste de estanqueidade",
+     "titulo": "Prática, erros e ajustes: teste de estanqueidade"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "pressão e vazão",
+     "titulo": "Aplicação completa: pressão e vazão"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de esgoto e ventilação",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "detecção de vazamentos",
+     "titulo": "Conceitos e diagnóstico: detecção de vazamentos"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "soldagem de tubos",
+     "titulo": "Ferramentas e preparo: soldagem de tubos"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "orçamento e clientes",
+     "titulo": "Execução passo a passo: orçamento e clientes"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "ferramentas do encanador",
+     "titulo": "Prática, erros e ajustes: ferramentas do encanador"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "água quente",
+     "titulo": "Aplicação completa: água quente"
+    }
+   ]
+  }
+ ]
+}

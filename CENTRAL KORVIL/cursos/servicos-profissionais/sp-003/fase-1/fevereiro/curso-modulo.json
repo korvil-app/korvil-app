@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "fevereiro",
+ "titulo": "Pressão, vazão e materiais",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de pressão, vazão e materiais",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "caixa d'água",
+     "titulo": "Conceitos e diagnóstico: caixa d'água"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "registros e válvulas",
+     "titulo": "Ferramentas e preparo: registros e válvulas"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "teste de estanqueidade",
+     "titulo": "Execução passo a passo: teste de estanqueidade"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "pressão e vazão",
+     "titulo": "Prática, erros e ajustes: pressão e vazão"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "projeto hidráulico",
+     "titulo": "Aplicação completa: projeto hidráulico"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de pressão, vazão e materiais",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "soldagem de tubos",
+     "titulo": "Conceitos e diagnóstico: soldagem de tubos"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "orçamento e clientes",
+     "titulo": "Ferramentas e preparo: orçamento e clientes"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "ferramentas do encanador",
+     "titulo": "Execução passo a passo: ferramentas do encanador"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "água quente",
+     "titulo": "Prática, erros e ajustes: água quente"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "boia e reservatório",
+     "titulo": "Aplicação completa: boia e reservatório"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de pressão, vazão e materiais",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "tubos e conexões",
+     "titulo": "Conceitos e diagnóstico: tubos e conexões"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "água fria",
+     "titulo": "Ferramentas e preparo: água fria"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "caixa d'água",
+     "titulo": "Execução passo a passo: caixa d'água"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "registros e válvulas",
+     "titulo": "Prática, erros e ajustes: registros e válvulas"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "teste de estanqueidade",
+     "titulo": "Aplicação completa: teste de estanqueidade"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de pressão, vazão e materiais",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "esgoto e ventilação",
+     "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "detecção de vazamentos",
+     "titulo": "Ferramentas e preparo: detecção de vazamentos"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "soldagem de tubos",
+     "titulo": "Execução passo a passo: soldagem de tubos"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "orçamento e clientes",
+     "titulo": "Prática, erros e ajustes: orçamento e clientes"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "ferramentas do encanador",
+     "titulo": "Aplicação completa: ferramentas do encanador"
+    }
+   ]
+  }
+ ]
+}

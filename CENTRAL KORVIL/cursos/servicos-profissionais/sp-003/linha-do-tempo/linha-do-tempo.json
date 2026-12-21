@@ -1,0 +1,2223 @@
+{
+ "curso": "sp-003",
+ "titulo": "Encanador e Hidráulica Predial",
+ "formacao": {
+  "curso": {
+   "id": "sp-003",
+   "t": "Encanador e Hidráulica Predial",
+   "a": "servicos-profissionais",
+   "p": 397,
+   "d": "6 meses",
+   "n": "Iniciante",
+   "desc": "Hidráulica predial do básico ao avançado: projetos, instalação, reparos, detecção de vazamentos e manutenção preventiva. Normas técnicas e boas práticas.",
+   "mods": [
+    [
+     "Fundamentos hidráulicos",
+     [
+      "Pressão, vazão e materiais",
+      "Ferramentas do encanador",
+      "Leitura de projeto hidráulico"
+     ]
+    ],
+    [
+     "Instalação predial",
+     [
+      "Água fria e quente",
+      "Esgoto e ventilação",
+      "Caixa d'água e reservatórios"
+     ]
+    ],
+    [
+     "Reparos e vazamentos",
+     [
+      "Detecção de vazamentos",
+      "Troca de registros e válvulas",
+      "Desentupimento profissional"
+     ]
+    ],
+    [
+     "Manutenção e profissão",
+     [
+      "Manutenção preventiva",
+      "Normas técnicas",
+      "Orçamento e clientes"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos hidráulicos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos hidráulicos",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "pressão e vazão",
+        "titulo": "Conceitos e diagnóstico: pressão e vazão"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "projeto hidráulico",
+        "titulo": "Ferramentas e preparo: projeto hidráulico"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "esgoto e ventilação",
+        "titulo": "Execução passo a passo: esgoto e ventilação"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "detecção de vazamentos",
+        "titulo": "Prática, erros e ajustes: detecção de vazamentos"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "soldagem de tubos",
+        "titulo": "Aplicação completa: soldagem de tubos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos hidráulicos",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "água quente",
+        "titulo": "Conceitos e diagnóstico: água quente"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "boia e reservatório",
+        "titulo": "Ferramentas e preparo: boia e reservatório"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "desentupimento",
+        "titulo": "Execução passo a passo: desentupimento"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "tubos e conexões",
+        "titulo": "Aplicação completa: tubos e conexões"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos hidráulicos",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "registros e válvulas",
+        "titulo": "Conceitos e diagnóstico: registros e válvulas"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "teste de estanqueidade",
+        "titulo": "Ferramentas e preparo: teste de estanqueidade"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "pressão e vazão",
+        "titulo": "Execução passo a passo: pressão e vazão"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "projeto hidráulico",
+        "titulo": "Prática, erros e ajustes: projeto hidráulico"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "esgoto e ventilação",
+        "titulo": "Aplicação completa: esgoto e ventilação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos hidráulicos",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "orçamento e clientes",
+        "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "ferramentas do encanador",
+        "titulo": "Ferramentas e preparo: ferramentas do encanador"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "água quente",
+        "titulo": "Execução passo a passo: água quente"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "boia e reservatório",
+        "titulo": "Prática, erros e ajustes: boia e reservatório"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "desentupimento",
+        "titulo": "Aplicação completa: desentupimento"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Pressão, vazão e materiais",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pressão, vazão e materiais",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "caixa d'água",
+        "titulo": "Conceitos e diagnóstico: caixa d'água"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "registros e válvulas",
+        "titulo": "Ferramentas e preparo: registros e válvulas"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "teste de estanqueidade",
+        "titulo": "Execução passo a passo: teste de estanqueidade"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "pressão e vazão",
+        "titulo": "Prática, erros e ajustes: pressão e vazão"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "projeto hidráulico",
+        "titulo": "Aplicação completa: projeto hidráulico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pressão, vazão e materiais",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "soldagem de tubos",
+        "titulo": "Conceitos e diagnóstico: soldagem de tubos"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "orçamento e clientes",
+        "titulo": "Ferramentas e preparo: orçamento e clientes"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "ferramentas do encanador",
+        "titulo": "Execução passo a passo: ferramentas do encanador"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "água quente",
+        "titulo": "Prática, erros e ajustes: água quente"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "boia e reservatório",
+        "titulo": "Aplicação completa: boia e reservatório"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pressão, vazão e materiais",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "tubos e conexões",
+        "titulo": "Conceitos e diagnóstico: tubos e conexões"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "água fria",
+        "titulo": "Ferramentas e preparo: água fria"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "caixa d'água",
+        "titulo": "Execução passo a passo: caixa d'água"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "registros e válvulas",
+        "titulo": "Prática, erros e ajustes: registros e válvulas"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "teste de estanqueidade",
+        "titulo": "Aplicação completa: teste de estanqueidade"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pressão, vazão e materiais",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "esgoto e ventilação",
+        "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "detecção de vazamentos",
+        "titulo": "Ferramentas e preparo: detecção de vazamentos"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "soldagem de tubos",
+        "titulo": "Execução passo a passo: soldagem de tubos"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "orçamento e clientes",
+        "titulo": "Prática, erros e ajustes: orçamento e clientes"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "ferramentas do encanador",
+        "titulo": "Aplicação completa: ferramentas do encanador"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Ferramentas do encanador",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ferramentas do encanador",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "manutenção preventiva",
+        "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "tubos e conexões",
+        "titulo": "Ferramentas e preparo: tubos e conexões"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "água fria",
+        "titulo": "Execução passo a passo: água fria"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "caixa d'água",
+        "titulo": "Prática, erros e ajustes: caixa d'água"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "registros e válvulas",
+        "titulo": "Aplicação completa: registros e válvulas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ferramentas do encanador",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "projeto hidráulico",
+        "titulo": "Conceitos e diagnóstico: projeto hidráulico"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "esgoto e ventilação",
+        "titulo": "Ferramentas e preparo: esgoto e ventilação"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "detecção de vazamentos",
+        "titulo": "Execução passo a passo: detecção de vazamentos"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "soldagem de tubos",
+        "titulo": "Prática, erros e ajustes: soldagem de tubos"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "orçamento e clientes",
+        "titulo": "Aplicação completa: orçamento e clientes"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ferramentas do encanador",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "boia e reservatório",
+        "titulo": "Conceitos e diagnóstico: boia e reservatório"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "desentupimento",
+        "titulo": "Ferramentas e preparo: desentupimento"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "manutenção preventiva",
+        "titulo": "Execução passo a passo: manutenção preventiva"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "tubos e conexões",
+        "titulo": "Prática, erros e ajustes: tubos e conexões"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "água fria",
+        "titulo": "Aplicação completa: água fria"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ferramentas do encanador",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "teste de estanqueidade",
+        "titulo": "Conceitos e diagnóstico: teste de estanqueidade"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pressão e vazão",
+        "titulo": "Ferramentas e preparo: pressão e vazão"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "projeto hidráulico",
+        "titulo": "Execução passo a passo: projeto hidráulico"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "esgoto e ventilação",
+        "titulo": "Prática, erros e ajustes: esgoto e ventilação"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "detecção de vazamentos",
+        "titulo": "Aplicação completa: detecção de vazamentos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Leitura de projeto hidráulico",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de leitura de projeto hidráulico",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "água quente",
+        "titulo": "Conceitos e diagnóstico: água quente"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "boia e reservatório",
+        "titulo": "Ferramentas e preparo: boia e reservatório"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "desentupimento",
+        "titulo": "Execução passo a passo: desentupimento"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "tubos e conexões",
+        "titulo": "Aplicação completa: tubos e conexões"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de leitura de projeto hidráulico",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "registros e válvulas",
+        "titulo": "Conceitos e diagnóstico: registros e válvulas"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "teste de estanqueidade",
+        "titulo": "Ferramentas e preparo: teste de estanqueidade"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pressão e vazão",
+        "titulo": "Execução passo a passo: pressão e vazão"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "projeto hidráulico",
+        "titulo": "Prática, erros e ajustes: projeto hidráulico"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "esgoto e ventilação",
+        "titulo": "Aplicação completa: esgoto e ventilação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de leitura de projeto hidráulico",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "orçamento e clientes",
+        "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "ferramentas do encanador",
+        "titulo": "Ferramentas e preparo: ferramentas do encanador"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "água quente",
+        "titulo": "Execução passo a passo: água quente"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "boia e reservatório",
+        "titulo": "Prática, erros e ajustes: boia e reservatório"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "desentupimento",
+        "titulo": "Aplicação completa: desentupimento"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de leitura de projeto hidráulico",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "água fria",
+        "titulo": "Conceitos e diagnóstico: água fria"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "caixa d'água",
+        "titulo": "Ferramentas e preparo: caixa d'água"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "registros e válvulas",
+        "titulo": "Execução passo a passo: registros e válvulas"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "teste de estanqueidade",
+        "titulo": "Prática, erros e ajustes: teste de estanqueidade"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pressão e vazão",
+        "titulo": "Aplicação completa: pressão e vazão"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Água fria predial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de água fria predial",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "soldagem de tubos",
+        "titulo": "Conceitos e diagnóstico: soldagem de tubos"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "orçamento e clientes",
+        "titulo": "Ferramentas e preparo: orçamento e clientes"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "ferramentas do encanador",
+        "titulo": "Execução passo a passo: ferramentas do encanador"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "água quente",
+        "titulo": "Prática, erros e ajustes: água quente"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "boia e reservatório",
+        "titulo": "Aplicação completa: boia e reservatório"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de água fria predial",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "tubos e conexões",
+        "titulo": "Conceitos e diagnóstico: tubos e conexões"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "água fria",
+        "titulo": "Ferramentas e preparo: água fria"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "caixa d'água",
+        "titulo": "Execução passo a passo: caixa d'água"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "registros e válvulas",
+        "titulo": "Prática, erros e ajustes: registros e válvulas"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "teste de estanqueidade",
+        "titulo": "Aplicação completa: teste de estanqueidade"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de água fria predial",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "esgoto e ventilação",
+        "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "detecção de vazamentos",
+        "titulo": "Ferramentas e preparo: detecção de vazamentos"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "soldagem de tubos",
+        "titulo": "Execução passo a passo: soldagem de tubos"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "orçamento e clientes",
+        "titulo": "Prática, erros e ajustes: orçamento e clientes"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "ferramentas do encanador",
+        "titulo": "Aplicação completa: ferramentas do encanador"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de água fria predial",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "desentupimento",
+        "titulo": "Conceitos e diagnóstico: desentupimento"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "tubos e conexões",
+        "titulo": "Execução passo a passo: tubos e conexões"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "água fria",
+        "titulo": "Prática, erros e ajustes: água fria"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "caixa d'água",
+        "titulo": "Aplicação completa: caixa d'água"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Água quente e aquecimento",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de água quente e aquecimento",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "projeto hidráulico",
+        "titulo": "Conceitos e diagnóstico: projeto hidráulico"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "esgoto e ventilação",
+        "titulo": "Ferramentas e preparo: esgoto e ventilação"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "detecção de vazamentos",
+        "titulo": "Execução passo a passo: detecção de vazamentos"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "soldagem de tubos",
+        "titulo": "Prática, erros e ajustes: soldagem de tubos"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "orçamento e clientes",
+        "titulo": "Aplicação completa: orçamento e clientes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de água quente e aquecimento",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "boia e reservatório",
+        "titulo": "Conceitos e diagnóstico: boia e reservatório"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "desentupimento",
+        "titulo": "Ferramentas e preparo: desentupimento"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "manutenção preventiva",
+        "titulo": "Execução passo a passo: manutenção preventiva"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "tubos e conexões",
+        "titulo": "Prática, erros e ajustes: tubos e conexões"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "água fria",
+        "titulo": "Aplicação completa: água fria"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de água quente e aquecimento",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "teste de estanqueidade",
+        "titulo": "Conceitos e diagnóstico: teste de estanqueidade"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "pressão e vazão",
+        "titulo": "Ferramentas e preparo: pressão e vazão"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "projeto hidráulico",
+        "titulo": "Execução passo a passo: projeto hidráulico"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "esgoto e ventilação",
+        "titulo": "Prática, erros e ajustes: esgoto e ventilação"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "detecção de vazamentos",
+        "titulo": "Aplicação completa: detecção de vazamentos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de água quente e aquecimento",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "ferramentas do encanador",
+        "titulo": "Conceitos e diagnóstico: ferramentas do encanador"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "água quente",
+        "titulo": "Ferramentas e preparo: água quente"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "boia e reservatório",
+        "titulo": "Execução passo a passo: boia e reservatório"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "desentupimento",
+        "titulo": "Prática, erros e ajustes: desentupimento"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "manutenção preventiva",
+        "titulo": "Aplicação completa: manutenção preventiva"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Esgoto e ventilação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de esgoto e ventilação",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "registros e válvulas",
+        "titulo": "Conceitos e diagnóstico: registros e válvulas"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "teste de estanqueidade",
+        "titulo": "Ferramentas e preparo: teste de estanqueidade"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "pressão e vazão",
+        "titulo": "Execução passo a passo: pressão e vazão"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "projeto hidráulico",
+        "titulo": "Prática, erros e ajustes: projeto hidráulico"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "esgoto e ventilação",
+        "titulo": "Aplicação completa: esgoto e ventilação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de esgoto e ventilação",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "orçamento e clientes",
+        "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "ferramentas do encanador",
+        "titulo": "Ferramentas e preparo: ferramentas do encanador"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "água quente",
+        "titulo": "Execução passo a passo: água quente"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "boia e reservatório",
+        "titulo": "Prática, erros e ajustes: boia e reservatório"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "desentupimento",
+        "titulo": "Aplicação completa: desentupimento"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de esgoto e ventilação",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "água fria",
+        "titulo": "Conceitos e diagnóstico: água fria"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "caixa d'água",
+        "titulo": "Ferramentas e preparo: caixa d'água"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "registros e válvulas",
+        "titulo": "Execução passo a passo: registros e válvulas"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "teste de estanqueidade",
+        "titulo": "Prática, erros e ajustes: teste de estanqueidade"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "pressão e vazão",
+        "titulo": "Aplicação completa: pressão e vazão"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de esgoto e ventilação",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "detecção de vazamentos",
+        "titulo": "Conceitos e diagnóstico: detecção de vazamentos"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "soldagem de tubos",
+        "titulo": "Ferramentas e preparo: soldagem de tubos"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "orçamento e clientes",
+        "titulo": "Execução passo a passo: orçamento e clientes"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "ferramentas do encanador",
+        "titulo": "Prática, erros e ajustes: ferramentas do encanador"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "água quente",
+        "titulo": "Aplicação completa: água quente"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Caixa d'água e reservatórios",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de caixa d'água e reservatórios",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "tubos e conexões",
+        "titulo": "Conceitos e diagnóstico: tubos e conexões"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "água fria",
+        "titulo": "Ferramentas e preparo: água fria"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "caixa d'água",
+        "titulo": "Execução passo a passo: caixa d'água"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "registros e válvulas",
+        "titulo": "Prática, erros e ajustes: registros e válvulas"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "teste de estanqueidade",
+        "titulo": "Aplicação completa: teste de estanqueidade"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de caixa d'água e reservatórios",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "esgoto e ventilação",
+        "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "detecção de vazamentos",
+        "titulo": "Ferramentas e preparo: detecção de vazamentos"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "soldagem de tubos",
+        "titulo": "Execução passo a passo: soldagem de tubos"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "orçamento e clientes",
+        "titulo": "Prática, erros e ajustes: orçamento e clientes"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "ferramentas do encanador",
+        "titulo": "Aplicação completa: ferramentas do encanador"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de caixa d'água e reservatórios",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "desentupimento",
+        "titulo": "Conceitos e diagnóstico: desentupimento"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "tubos e conexões",
+        "titulo": "Execução passo a passo: tubos e conexões"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "água fria",
+        "titulo": "Prática, erros e ajustes: água fria"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "caixa d'água",
+        "titulo": "Aplicação completa: caixa d'água"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de caixa d'água e reservatórios",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "pressão e vazão",
+        "titulo": "Conceitos e diagnóstico: pressão e vazão"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "projeto hidráulico",
+        "titulo": "Ferramentas e preparo: projeto hidráulico"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "esgoto e ventilação",
+        "titulo": "Execução passo a passo: esgoto e ventilação"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "detecção de vazamentos",
+        "titulo": "Prática, erros e ajustes: detecção de vazamentos"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "soldagem de tubos",
+        "titulo": "Aplicação completa: soldagem de tubos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Detecção de vazamentos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de detecção de vazamentos",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "boia e reservatório",
+        "titulo": "Conceitos e diagnóstico: boia e reservatório"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "desentupimento",
+        "titulo": "Ferramentas e preparo: desentupimento"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "manutenção preventiva",
+        "titulo": "Execução passo a passo: manutenção preventiva"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "tubos e conexões",
+        "titulo": "Prática, erros e ajustes: tubos e conexões"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "água fria",
+        "titulo": "Aplicação completa: água fria"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de detecção de vazamentos",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "teste de estanqueidade",
+        "titulo": "Conceitos e diagnóstico: teste de estanqueidade"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pressão e vazão",
+        "titulo": "Ferramentas e preparo: pressão e vazão"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "projeto hidráulico",
+        "titulo": "Execução passo a passo: projeto hidráulico"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "esgoto e ventilação",
+        "titulo": "Prática, erros e ajustes: esgoto e ventilação"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "detecção de vazamentos",
+        "titulo": "Aplicação completa: detecção de vazamentos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de detecção de vazamentos",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "ferramentas do encanador",
+        "titulo": "Conceitos e diagnóstico: ferramentas do encanador"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "água quente",
+        "titulo": "Ferramentas e preparo: água quente"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "boia e reservatório",
+        "titulo": "Execução passo a passo: boia e reservatório"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "desentupimento",
+        "titulo": "Prática, erros e ajustes: desentupimento"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "manutenção preventiva",
+        "titulo": "Aplicação completa: manutenção preventiva"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de detecção de vazamentos",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "caixa d'água",
+        "titulo": "Conceitos e diagnóstico: caixa d'água"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "registros e válvulas",
+        "titulo": "Ferramentas e preparo: registros e válvulas"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "teste de estanqueidade",
+        "titulo": "Execução passo a passo: teste de estanqueidade"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pressão e vazão",
+        "titulo": "Prática, erros e ajustes: pressão e vazão"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "projeto hidráulico",
+        "titulo": "Aplicação completa: projeto hidráulico"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Registros, válvulas e reparos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de registros, válvulas e reparos",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "orçamento e clientes",
+        "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "ferramentas do encanador",
+        "titulo": "Ferramentas e preparo: ferramentas do encanador"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "água quente",
+        "titulo": "Execução passo a passo: água quente"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "boia e reservatório",
+        "titulo": "Prática, erros e ajustes: boia e reservatório"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "desentupimento",
+        "titulo": "Aplicação completa: desentupimento"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de registros, válvulas e reparos",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "água fria",
+        "titulo": "Conceitos e diagnóstico: água fria"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "caixa d'água",
+        "titulo": "Ferramentas e preparo: caixa d'água"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "registros e válvulas",
+        "titulo": "Execução passo a passo: registros e válvulas"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "teste de estanqueidade",
+        "titulo": "Prática, erros e ajustes: teste de estanqueidade"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pressão e vazão",
+        "titulo": "Aplicação completa: pressão e vazão"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de registros, válvulas e reparos",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "detecção de vazamentos",
+        "titulo": "Conceitos e diagnóstico: detecção de vazamentos"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "soldagem de tubos",
+        "titulo": "Ferramentas e preparo: soldagem de tubos"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "orçamento e clientes",
+        "titulo": "Execução passo a passo: orçamento e clientes"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "ferramentas do encanador",
+        "titulo": "Prática, erros e ajustes: ferramentas do encanador"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "água quente",
+        "titulo": "Aplicação completa: água quente"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de registros, válvulas e reparos",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "manutenção preventiva",
+        "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "tubos e conexões",
+        "titulo": "Ferramentas e preparo: tubos e conexões"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "água fria",
+        "titulo": "Execução passo a passo: água fria"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "caixa d'água",
+        "titulo": "Prática, erros e ajustes: caixa d'água"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "registros e válvulas",
+        "titulo": "Aplicação completa: registros e válvulas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Manutenção preventiva e profissão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de manutenção preventiva e profissão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "esgoto e ventilação",
+        "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "detecção de vazamentos",
+        "titulo": "Ferramentas e preparo: detecção de vazamentos"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "soldagem de tubos",
+        "titulo": "Execução passo a passo: soldagem de tubos"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "orçamento e clientes",
+        "titulo": "Prática, erros e ajustes: orçamento e clientes"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "ferramentas do encanador",
+        "titulo": "Aplicação completa: ferramentas do encanador"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de manutenção preventiva e profissão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "desentupimento",
+        "titulo": "Conceitos e diagnóstico: desentupimento"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "tubos e conexões",
+        "titulo": "Execução passo a passo: tubos e conexões"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "água fria",
+        "titulo": "Prática, erros e ajustes: água fria"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "caixa d'água",
+        "titulo": "Aplicação completa: caixa d'água"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de manutenção preventiva e profissão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pressão e vazão",
+        "titulo": "Conceitos e diagnóstico: pressão e vazão"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "projeto hidráulico",
+        "titulo": "Ferramentas e preparo: projeto hidráulico"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "esgoto e ventilação",
+        "titulo": "Execução passo a passo: esgoto e ventilação"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "detecção de vazamentos",
+        "titulo": "Prática, erros e ajustes: detecção de vazamentos"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "soldagem de tubos",
+        "titulo": "Aplicação completa: soldagem de tubos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de manutenção preventiva e profissão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "água quente",
+        "titulo": "Conceitos e diagnóstico: água quente"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "boia e reservatório",
+        "titulo": "Ferramentas e preparo: boia e reservatório"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "desentupimento",
+        "titulo": "Execução passo a passo: desentupimento"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "tubos e conexões",
+        "titulo": "Aplicação completa: tubos e conexões"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

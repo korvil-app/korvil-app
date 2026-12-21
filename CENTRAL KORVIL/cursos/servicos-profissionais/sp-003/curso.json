@@ -1,0 +1,17 @@
+{
+ "id": "sp-003",
+ "titulo": "Encanador e Hidráulica Predial",
+ "area": "servicos-profissionais",
+ "descricao": "Hidráulica predial do básico ao avançado: projetos, instalação, reparos, detecção de vazamentos e manutenção preventiva. Normas técnicas e boas práticas.",
+ "duracao": "6 meses",
+ "nivel": "Iniciante",
+ "preco": 397,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

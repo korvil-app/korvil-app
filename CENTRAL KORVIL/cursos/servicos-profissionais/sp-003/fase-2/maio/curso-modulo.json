@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "maio",
+ "titulo": "Água fria predial",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de água fria predial",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "soldagem de tubos",
+     "titulo": "Conceitos e diagnóstico: soldagem de tubos"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "orçamento e clientes",
+     "titulo": "Ferramentas e preparo: orçamento e clientes"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "ferramentas do encanador",
+     "titulo": "Execução passo a passo: ferramentas do encanador"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "água quente",
+     "titulo": "Prática, erros e ajustes: água quente"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "boia e reservatório",
+     "titulo": "Aplicação completa: boia e reservatório"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de água fria predial",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "tubos e conexões",
+     "titulo": "Conceitos e diagnóstico: tubos e conexões"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "água fria",
+     "titulo": "Ferramentas e preparo: água fria"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "caixa d'água",
+     "titulo": "Execução passo a passo: caixa d'água"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "registros e válvulas",
+     "titulo": "Prática, erros e ajustes: registros e válvulas"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "teste de estanqueidade",
+     "titulo": "Aplicação completa: teste de estanqueidade"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de água fria predial",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "esgoto e ventilação",
+     "titulo": "Conceitos e diagnóstico: esgoto e ventilação"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "detecção de vazamentos",
+     "titulo": "Ferramentas e preparo: detecção de vazamentos"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "soldagem de tubos",
+     "titulo": "Execução passo a passo: soldagem de tubos"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "orçamento e clientes",
+     "titulo": "Prática, erros e ajustes: orçamento e clientes"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "ferramentas do encanador",
+     "titulo": "Aplicação completa: ferramentas do encanador"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de água fria predial",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "desentupimento",
+     "titulo": "Conceitos e diagnóstico: desentupimento"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "manutenção preventiva",
+     "titulo": "Ferramentas e preparo: manutenção preventiva"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "tubos e conexões",
+     "titulo": "Execução passo a passo: tubos e conexões"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "água fria",
+     "titulo": "Prática, erros e ajustes: água fria"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "caixa d'água",
+     "titulo": "Aplicação completa: caixa d'água"
+    }
+   ]
+  }
+ ]
+}

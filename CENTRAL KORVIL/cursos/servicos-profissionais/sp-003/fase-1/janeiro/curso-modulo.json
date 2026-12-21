@@ -1,0 +1,195 @@
+{
+ "curso": "sp-003",
+ "mes": "janeiro",
+ "titulo": "Fundamentos hidráulicos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de fundamentos hidráulicos",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "pressão e vazão",
+     "titulo": "Conceitos e diagnóstico: pressão e vazão"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "projeto hidráulico",
+     "titulo": "Ferramentas e preparo: projeto hidráulico"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "esgoto e ventilação",
+     "titulo": "Execução passo a passo: esgoto e ventilação"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "detecção de vazamentos",
+     "titulo": "Prática, erros e ajustes: detecção de vazamentos"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "soldagem de tubos",
+     "titulo": "Aplicação completa: soldagem de tubos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de fundamentos hidráulicos",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "água quente",
+     "titulo": "Conceitos e diagnóstico: água quente"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "boia e reservatório",
+     "titulo": "Ferramentas e preparo: boia e reservatório"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "desentupimento",
+     "titulo": "Execução passo a passo: desentupimento"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "manutenção preventiva",
+     "titulo": "Prática, erros e ajustes: manutenção preventiva"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "tubos e conexões",
+     "titulo": "Aplicação completa: tubos e conexões"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de fundamentos hidráulicos",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "registros e válvulas",
+     "titulo": "Conceitos e diagnóstico: registros e válvulas"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "teste de estanqueidade",
+     "titulo": "Ferramentas e preparo: teste de estanqueidade"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "pressão e vazão",
+     "titulo": "Execução passo a passo: pressão e vazão"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "projeto hidráulico",
+     "titulo": "Prática, erros e ajustes: projeto hidráulico"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "esgoto e ventilação",
+     "titulo": "Aplicação completa: esgoto e ventilação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de fundamentos hidráulicos",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "orçamento e clientes",
+     "titulo": "Conceitos e diagnóstico: orçamento e clientes"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "ferramentas do encanador",
+     "titulo": "Ferramentas e preparo: ferramentas do encanador"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "água quente",
+     "titulo": "Execução passo a passo: água quente"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "boia e reservatório",
+     "titulo": "Prática, erros e ajustes: boia e reservatório"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "desentupimento",
+     "titulo": "Aplicação completa: desentupimento"
+    }
+   ]
+  }
+ ]
+}
