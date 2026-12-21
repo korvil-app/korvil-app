@@ -1,0 +1,2224 @@
+{
+ "curso": "sa-001",
+ "titulo": "Terapia Holística Integrativa",
+ "formacao": {
+  "curso": {
+   "id": "sa-001",
+   "t": "Terapia Holística Integrativa",
+   "a": "saude",
+   "p": 397,
+   "d": "8 meses",
+   "n": "Iniciante",
+   "dest": 1,
+   "desc": "Formação em terapias holísticas: Reiki, cristais, florais de Bach, aromaterapia e cromoterapia. Abordagem integrativa para bem-estar físico, mental e espiritual.",
+   "mods": [
+    [
+     "Fundamentos holísticos",
+     [
+      "Visão integrativa do ser",
+      "Energia e chakras",
+      "Ética do terapeuta"
+     ]
+    ],
+    [
+     "Técnicas energéticas",
+     [
+      "Reiki nível 1 e 2",
+      "Cristais e pedras",
+      "Cromoterapia"
+     ]
+    ],
+    [
+     "Terapias naturais",
+     [
+      "Florais de Bach",
+      "Aromaterapia aplicada",
+      "Respiração e meditação"
+     ]
+    ],
+    [
+     "Atendimento profissional",
+     [
+      "Anamnese holística",
+      "Montagem do espaço",
+      "Casos práticos supervisionados"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos holísticos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos holísticos",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "visão integrativa",
+        "titulo": "Conceitos e diagnóstico: visão integrativa"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "ética e limites",
+        "titulo": "Ferramentas e preparo: ética e limites"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cristais",
+        "titulo": "Execução passo a passo: cristais"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "aromaterapia",
+        "titulo": "Prática, erros e ajustes: aromaterapia"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "anamnese holística",
+        "titulo": "Aplicação completa: anamnese holística"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos holísticos",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "símbolos e aplicação",
+        "titulo": "Conceitos e diagnóstico: símbolos e aplicação"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "florais de Bach",
+        "titulo": "Ferramentas e preparo: florais de Bach"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "meditação guiada",
+        "titulo": "Execução passo a passo: meditação guiada"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "registro de evolução",
+        "titulo": "Prática, erros e ajustes: registro de evolução"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "energia vital",
+        "titulo": "Aplicação completa: energia vital"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos holísticos",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "respiração consciente",
+        "titulo": "Conceitos e diagnóstico: respiração consciente"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "ambiente terapêutico",
+        "titulo": "Ferramentas e preparo: ambiente terapêutico"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "visão integrativa",
+        "titulo": "Execução passo a passo: visão integrativa"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "ética e limites",
+        "titulo": "Prática, erros e ajustes: ética e limites"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cristais",
+        "titulo": "Aplicação completa: cristais"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos holísticos",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "chakras",
+        "titulo": "Ferramentas e preparo: chakras"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "símbolos e aplicação",
+        "titulo": "Execução passo a passo: símbolos e aplicação"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "florais de Bach",
+        "titulo": "Prática, erros e ajustes: florais de Bach"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "meditação guiada",
+        "titulo": "Aplicação completa: meditação guiada"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Visão integrativa do ser",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de visão integrativa do ser",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cromoterapia",
+        "titulo": "Conceitos e diagnóstico: cromoterapia"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "respiração consciente",
+        "titulo": "Ferramentas e preparo: respiração consciente"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "ambiente terapêutico",
+        "titulo": "Execução passo a passo: ambiente terapêutico"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "visão integrativa",
+        "titulo": "Prática, erros e ajustes: visão integrativa"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "ética e limites",
+        "titulo": "Aplicação completa: ética e limites"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de visão integrativa do ser",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "anamnese holística",
+        "titulo": "Conceitos e diagnóstico: anamnese holística"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Ferramentas e preparo: acompanhamento do cliente"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "chakras",
+        "titulo": "Execução passo a passo: chakras"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "símbolos e aplicação",
+        "titulo": "Prática, erros e ajustes: símbolos e aplicação"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "florais de Bach",
+        "titulo": "Aplicação completa: florais de Bach"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de visão integrativa do ser",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "energia vital",
+        "titulo": "Conceitos e diagnóstico: energia vital"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "Reiki",
+        "titulo": "Ferramentas e preparo: Reiki"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cromoterapia",
+        "titulo": "Execução passo a passo: cromoterapia"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "respiração consciente",
+        "titulo": "Prática, erros e ajustes: respiração consciente"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "ambiente terapêutico",
+        "titulo": "Aplicação completa: ambiente terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de visão integrativa do ser",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cristais",
+        "titulo": "Conceitos e diagnóstico: cristais"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "aromaterapia",
+        "titulo": "Ferramentas e preparo: aromaterapia"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "anamnese holística",
+        "titulo": "Execução passo a passo: anamnese holística"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "chakras",
+        "titulo": "Aplicação completa: chakras"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Energia e chakras",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de energia e chakras",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "registro de evolução",
+        "titulo": "Conceitos e diagnóstico: registro de evolução"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "energia vital",
+        "titulo": "Ferramentas e preparo: energia vital"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "Reiki",
+        "titulo": "Execução passo a passo: Reiki"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cromoterapia",
+        "titulo": "Prática, erros e ajustes: cromoterapia"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "respiração consciente",
+        "titulo": "Aplicação completa: respiração consciente"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de energia e chakras",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "ética e limites",
+        "titulo": "Conceitos e diagnóstico: ética e limites"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cristais",
+        "titulo": "Ferramentas e preparo: cristais"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "aromaterapia",
+        "titulo": "Execução passo a passo: aromaterapia"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "anamnese holística",
+        "titulo": "Prática, erros e ajustes: anamnese holística"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Aplicação completa: acompanhamento do cliente"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de energia e chakras",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "florais de Bach",
+        "titulo": "Conceitos e diagnóstico: florais de Bach"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "meditação guiada",
+        "titulo": "Ferramentas e preparo: meditação guiada"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "registro de evolução",
+        "titulo": "Execução passo a passo: registro de evolução"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "energia vital",
+        "titulo": "Prática, erros e ajustes: energia vital"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "Reiki",
+        "titulo": "Aplicação completa: Reiki"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de energia e chakras",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "ambiente terapêutico",
+        "titulo": "Conceitos e diagnóstico: ambiente terapêutico"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "visão integrativa",
+        "titulo": "Ferramentas e preparo: visão integrativa"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "ética e limites",
+        "titulo": "Execução passo a passo: ética e limites"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cristais",
+        "titulo": "Prática, erros e ajustes: cristais"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "aromaterapia",
+        "titulo": "Aplicação completa: aromaterapia"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Ética do terapeuta",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ética do terapeuta",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "símbolos e aplicação",
+        "titulo": "Conceitos e diagnóstico: símbolos e aplicação"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "florais de Bach",
+        "titulo": "Ferramentas e preparo: florais de Bach"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "meditação guiada",
+        "titulo": "Execução passo a passo: meditação guiada"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "registro de evolução",
+        "titulo": "Prática, erros e ajustes: registro de evolução"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "energia vital",
+        "titulo": "Aplicação completa: energia vital"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ética do terapeuta",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "respiração consciente",
+        "titulo": "Conceitos e diagnóstico: respiração consciente"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "ambiente terapêutico",
+        "titulo": "Ferramentas e preparo: ambiente terapêutico"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "visão integrativa",
+        "titulo": "Execução passo a passo: visão integrativa"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "ética e limites",
+        "titulo": "Prática, erros e ajustes: ética e limites"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "cristais",
+        "titulo": "Aplicação completa: cristais"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ética do terapeuta",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "chakras",
+        "titulo": "Ferramentas e preparo: chakras"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "símbolos e aplicação",
+        "titulo": "Execução passo a passo: símbolos e aplicação"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "florais de Bach",
+        "titulo": "Prática, erros e ajustes: florais de Bach"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "meditação guiada",
+        "titulo": "Aplicação completa: meditação guiada"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ética do terapeuta",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "Reiki",
+        "titulo": "Conceitos e diagnóstico: Reiki"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cromoterapia",
+        "titulo": "Ferramentas e preparo: cromoterapia"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "respiração consciente",
+        "titulo": "Execução passo a passo: respiração consciente"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "ambiente terapêutico",
+        "titulo": "Prática, erros e ajustes: ambiente terapêutico"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "visão integrativa",
+        "titulo": "Aplicação completa: visão integrativa"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Reiki nível 1",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de reiki nível 1",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "anamnese holística",
+        "titulo": "Conceitos e diagnóstico: anamnese holística"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Ferramentas e preparo: acompanhamento do cliente"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "chakras",
+        "titulo": "Execução passo a passo: chakras"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "símbolos e aplicação",
+        "titulo": "Prática, erros e ajustes: símbolos e aplicação"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "florais de Bach",
+        "titulo": "Aplicação completa: florais de Bach"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de reiki nível 1",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "energia vital",
+        "titulo": "Conceitos e diagnóstico: energia vital"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "Reiki",
+        "titulo": "Ferramentas e preparo: Reiki"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cromoterapia",
+        "titulo": "Execução passo a passo: cromoterapia"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "respiração consciente",
+        "titulo": "Prática, erros e ajustes: respiração consciente"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "ambiente terapêutico",
+        "titulo": "Aplicação completa: ambiente terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de reiki nível 1",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "cristais",
+        "titulo": "Conceitos e diagnóstico: cristais"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "aromaterapia",
+        "titulo": "Ferramentas e preparo: aromaterapia"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "anamnese holística",
+        "titulo": "Execução passo a passo: anamnese holística"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "chakras",
+        "titulo": "Aplicação completa: chakras"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de reiki nível 1",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "meditação guiada",
+        "titulo": "Conceitos e diagnóstico: meditação guiada"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "registro de evolução",
+        "titulo": "Ferramentas e preparo: registro de evolução"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "energia vital",
+        "titulo": "Execução passo a passo: energia vital"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "Reiki",
+        "titulo": "Prática, erros e ajustes: Reiki"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cromoterapia",
+        "titulo": "Aplicação completa: cromoterapia"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Reiki nível 2",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de reiki nível 2",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "ética e limites",
+        "titulo": "Conceitos e diagnóstico: ética e limites"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "cristais",
+        "titulo": "Ferramentas e preparo: cristais"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "aromaterapia",
+        "titulo": "Execução passo a passo: aromaterapia"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "anamnese holística",
+        "titulo": "Prática, erros e ajustes: anamnese holística"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Aplicação completa: acompanhamento do cliente"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de reiki nível 2",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "florais de Bach",
+        "titulo": "Conceitos e diagnóstico: florais de Bach"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "meditação guiada",
+        "titulo": "Ferramentas e preparo: meditação guiada"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "registro de evolução",
+        "titulo": "Execução passo a passo: registro de evolução"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "energia vital",
+        "titulo": "Prática, erros e ajustes: energia vital"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "Reiki",
+        "titulo": "Aplicação completa: Reiki"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de reiki nível 2",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "ambiente terapêutico",
+        "titulo": "Conceitos e diagnóstico: ambiente terapêutico"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "visão integrativa",
+        "titulo": "Ferramentas e preparo: visão integrativa"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "ética e limites",
+        "titulo": "Execução passo a passo: ética e limites"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "cristais",
+        "titulo": "Prática, erros e ajustes: cristais"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "aromaterapia",
+        "titulo": "Aplicação completa: aromaterapia"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de reiki nível 2",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "chakras",
+        "titulo": "Conceitos e diagnóstico: chakras"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "símbolos e aplicação",
+        "titulo": "Ferramentas e preparo: símbolos e aplicação"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "florais de Bach",
+        "titulo": "Execução passo a passo: florais de Bach"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "meditação guiada",
+        "titulo": "Prática, erros e ajustes: meditação guiada"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "registro de evolução",
+        "titulo": "Aplicação completa: registro de evolução"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Cristais e pedras",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de cristais e pedras",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "respiração consciente",
+        "titulo": "Conceitos e diagnóstico: respiração consciente"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "ambiente terapêutico",
+        "titulo": "Ferramentas e preparo: ambiente terapêutico"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "visão integrativa",
+        "titulo": "Execução passo a passo: visão integrativa"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "ética e limites",
+        "titulo": "Prática, erros e ajustes: ética e limites"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "cristais",
+        "titulo": "Aplicação completa: cristais"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de cristais e pedras",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "chakras",
+        "titulo": "Ferramentas e preparo: chakras"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "símbolos e aplicação",
+        "titulo": "Execução passo a passo: símbolos e aplicação"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "florais de Bach",
+        "titulo": "Prática, erros e ajustes: florais de Bach"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "meditação guiada",
+        "titulo": "Aplicação completa: meditação guiada"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de cristais e pedras",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "Reiki",
+        "titulo": "Conceitos e diagnóstico: Reiki"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cromoterapia",
+        "titulo": "Ferramentas e preparo: cromoterapia"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "respiração consciente",
+        "titulo": "Execução passo a passo: respiração consciente"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "ambiente terapêutico",
+        "titulo": "Prática, erros e ajustes: ambiente terapêutico"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "visão integrativa",
+        "titulo": "Aplicação completa: visão integrativa"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de cristais e pedras",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "aromaterapia",
+        "titulo": "Conceitos e diagnóstico: aromaterapia"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "anamnese holística",
+        "titulo": "Ferramentas e preparo: anamnese holística"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Execução passo a passo: acompanhamento do cliente"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "chakras",
+        "titulo": "Prática, erros e ajustes: chakras"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "símbolos e aplicação",
+        "titulo": "Aplicação completa: símbolos e aplicação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Cromoterapia",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de cromoterapia",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "energia vital",
+        "titulo": "Conceitos e diagnóstico: energia vital"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "Reiki",
+        "titulo": "Ferramentas e preparo: Reiki"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cromoterapia",
+        "titulo": "Execução passo a passo: cromoterapia"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "respiração consciente",
+        "titulo": "Prática, erros e ajustes: respiração consciente"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "ambiente terapêutico",
+        "titulo": "Aplicação completa: ambiente terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de cromoterapia",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "cristais",
+        "titulo": "Conceitos e diagnóstico: cristais"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "aromaterapia",
+        "titulo": "Ferramentas e preparo: aromaterapia"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "anamnese holística",
+        "titulo": "Execução passo a passo: anamnese holística"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "chakras",
+        "titulo": "Aplicação completa: chakras"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de cromoterapia",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "meditação guiada",
+        "titulo": "Conceitos e diagnóstico: meditação guiada"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "registro de evolução",
+        "titulo": "Ferramentas e preparo: registro de evolução"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "energia vital",
+        "titulo": "Execução passo a passo: energia vital"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "Reiki",
+        "titulo": "Prática, erros e ajustes: Reiki"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cromoterapia",
+        "titulo": "Aplicação completa: cromoterapia"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de cromoterapia",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "visão integrativa",
+        "titulo": "Conceitos e diagnóstico: visão integrativa"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "ética e limites",
+        "titulo": "Ferramentas e preparo: ética e limites"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "cristais",
+        "titulo": "Execução passo a passo: cristais"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "aromaterapia",
+        "titulo": "Prática, erros e ajustes: aromaterapia"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "anamnese holística",
+        "titulo": "Aplicação completa: anamnese holística"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Florais de Bach",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de florais de Bach",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "florais de Bach",
+        "titulo": "Conceitos e diagnóstico: florais de Bach"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "meditação guiada",
+        "titulo": "Ferramentas e preparo: meditação guiada"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "registro de evolução",
+        "titulo": "Execução passo a passo: registro de evolução"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "energia vital",
+        "titulo": "Prática, erros e ajustes: energia vital"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "Reiki",
+        "titulo": "Aplicação completa: Reiki"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de florais de Bach",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "ambiente terapêutico",
+        "titulo": "Conceitos e diagnóstico: ambiente terapêutico"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "visão integrativa",
+        "titulo": "Ferramentas e preparo: visão integrativa"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "ética e limites",
+        "titulo": "Execução passo a passo: ética e limites"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cristais",
+        "titulo": "Prática, erros e ajustes: cristais"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "aromaterapia",
+        "titulo": "Aplicação completa: aromaterapia"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de florais de Bach",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "chakras",
+        "titulo": "Conceitos e diagnóstico: chakras"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "símbolos e aplicação",
+        "titulo": "Ferramentas e preparo: símbolos e aplicação"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "florais de Bach",
+        "titulo": "Execução passo a passo: florais de Bach"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "meditação guiada",
+        "titulo": "Prática, erros e ajustes: meditação guiada"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "registro de evolução",
+        "titulo": "Aplicação completa: registro de evolução"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de florais de Bach",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cromoterapia",
+        "titulo": "Conceitos e diagnóstico: cromoterapia"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "respiração consciente",
+        "titulo": "Ferramentas e preparo: respiração consciente"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "ambiente terapêutico",
+        "titulo": "Execução passo a passo: ambiente terapêutico"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "visão integrativa",
+        "titulo": "Prática, erros e ajustes: visão integrativa"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "ética e limites",
+        "titulo": "Aplicação completa: ética e limites"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Aromaterapia, respiração e meditação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de aromaterapia, respiração e meditação",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "chakras",
+        "titulo": "Ferramentas e preparo: chakras"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "símbolos e aplicação",
+        "titulo": "Execução passo a passo: símbolos e aplicação"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "florais de Bach",
+        "titulo": "Prática, erros e ajustes: florais de Bach"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "meditação guiada",
+        "titulo": "Aplicação completa: meditação guiada"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de aromaterapia, respiração e meditação",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "Reiki",
+        "titulo": "Conceitos e diagnóstico: Reiki"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cromoterapia",
+        "titulo": "Ferramentas e preparo: cromoterapia"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "respiração consciente",
+        "titulo": "Execução passo a passo: respiração consciente"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "ambiente terapêutico",
+        "titulo": "Prática, erros e ajustes: ambiente terapêutico"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "visão integrativa",
+        "titulo": "Aplicação completa: visão integrativa"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de aromaterapia, respiração e meditação",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "aromaterapia",
+        "titulo": "Conceitos e diagnóstico: aromaterapia"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "anamnese holística",
+        "titulo": "Ferramentas e preparo: anamnese holística"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Execução passo a passo: acompanhamento do cliente"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "chakras",
+        "titulo": "Prática, erros e ajustes: chakras"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "símbolos e aplicação",
+        "titulo": "Aplicação completa: símbolos e aplicação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de aromaterapia, respiração e meditação",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "registro de evolução",
+        "titulo": "Conceitos e diagnóstico: registro de evolução"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "energia vital",
+        "titulo": "Ferramentas e preparo: energia vital"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "Reiki",
+        "titulo": "Execução passo a passo: Reiki"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cromoterapia",
+        "titulo": "Prática, erros e ajustes: cromoterapia"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "respiração consciente",
+        "titulo": "Aplicação completa: respiração consciente"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Atendimento profissional completo",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de atendimento profissional completo",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cristais",
+        "titulo": "Conceitos e diagnóstico: cristais"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "aromaterapia",
+        "titulo": "Ferramentas e preparo: aromaterapia"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "anamnese holística",
+        "titulo": "Execução passo a passo: anamnese holística"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "acompanhamento do cliente",
+        "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "chakras",
+        "titulo": "Aplicação completa: chakras"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de atendimento profissional completo",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "meditação guiada",
+        "titulo": "Conceitos e diagnóstico: meditação guiada"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "registro de evolução",
+        "titulo": "Ferramentas e preparo: registro de evolução"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "energia vital",
+        "titulo": "Execução passo a passo: energia vital"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "Reiki",
+        "titulo": "Prática, erros e ajustes: Reiki"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "cromoterapia",
+        "titulo": "Aplicação completa: cromoterapia"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de atendimento profissional completo",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "visão integrativa",
+        "titulo": "Conceitos e diagnóstico: visão integrativa"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "ética e limites",
+        "titulo": "Ferramentas e preparo: ética e limites"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cristais",
+        "titulo": "Execução passo a passo: cristais"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "aromaterapia",
+        "titulo": "Prática, erros e ajustes: aromaterapia"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "anamnese holística",
+        "titulo": "Aplicação completa: anamnese holística"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de atendimento profissional completo",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "símbolos e aplicação",
+        "titulo": "Conceitos e diagnóstico: símbolos e aplicação"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "florais de Bach",
+        "titulo": "Ferramentas e preparo: florais de Bach"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "meditação guiada",
+        "titulo": "Execução passo a passo: meditação guiada"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "registro de evolução",
+        "titulo": "Prática, erros e ajustes: registro de evolução"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "energia vital",
+        "titulo": "Aplicação completa: energia vital"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

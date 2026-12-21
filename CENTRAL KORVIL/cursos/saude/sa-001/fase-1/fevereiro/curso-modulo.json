@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "fevereiro",
+ "titulo": "Visão integrativa do ser",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de visão integrativa do ser",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "cromoterapia",
+     "titulo": "Conceitos e diagnóstico: cromoterapia"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "respiração consciente",
+     "titulo": "Ferramentas e preparo: respiração consciente"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "ambiente terapêutico",
+     "titulo": "Execução passo a passo: ambiente terapêutico"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "visão integrativa",
+     "titulo": "Prática, erros e ajustes: visão integrativa"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "ética e limites",
+     "titulo": "Aplicação completa: ética e limites"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de visão integrativa do ser",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "anamnese holística",
+     "titulo": "Conceitos e diagnóstico: anamnese holística"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Ferramentas e preparo: acompanhamento do cliente"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "chakras",
+     "titulo": "Execução passo a passo: chakras"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "símbolos e aplicação",
+     "titulo": "Prática, erros e ajustes: símbolos e aplicação"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "florais de Bach",
+     "titulo": "Aplicação completa: florais de Bach"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de visão integrativa do ser",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "energia vital",
+     "titulo": "Conceitos e diagnóstico: energia vital"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "Reiki",
+     "titulo": "Ferramentas e preparo: Reiki"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "cromoterapia",
+     "titulo": "Execução passo a passo: cromoterapia"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "respiração consciente",
+     "titulo": "Prática, erros e ajustes: respiração consciente"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "ambiente terapêutico",
+     "titulo": "Aplicação completa: ambiente terapêutico"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de visão integrativa do ser",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cristais",
+     "titulo": "Conceitos e diagnóstico: cristais"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "aromaterapia",
+     "titulo": "Ferramentas e preparo: aromaterapia"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "anamnese holística",
+     "titulo": "Execução passo a passo: anamnese holística"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "chakras",
+     "titulo": "Aplicação completa: chakras"
+    }
+   ]
+  }
+ ]
+}

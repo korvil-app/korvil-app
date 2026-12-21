@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "outubro",
+ "titulo": "Aromaterapia, respiração e meditação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de aromaterapia, respiração e meditação",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "chakras",
+     "titulo": "Ferramentas e preparo: chakras"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "símbolos e aplicação",
+     "titulo": "Execução passo a passo: símbolos e aplicação"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "florais de Bach",
+     "titulo": "Prática, erros e ajustes: florais de Bach"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "meditação guiada",
+     "titulo": "Aplicação completa: meditação guiada"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de aromaterapia, respiração e meditação",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "Reiki",
+     "titulo": "Conceitos e diagnóstico: Reiki"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "cromoterapia",
+     "titulo": "Ferramentas e preparo: cromoterapia"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "respiração consciente",
+     "titulo": "Execução passo a passo: respiração consciente"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "ambiente terapêutico",
+     "titulo": "Prática, erros e ajustes: ambiente terapêutico"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "visão integrativa",
+     "titulo": "Aplicação completa: visão integrativa"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de aromaterapia, respiração e meditação",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "aromaterapia",
+     "titulo": "Conceitos e diagnóstico: aromaterapia"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "anamnese holística",
+     "titulo": "Ferramentas e preparo: anamnese holística"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Execução passo a passo: acompanhamento do cliente"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "chakras",
+     "titulo": "Prática, erros e ajustes: chakras"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "símbolos e aplicação",
+     "titulo": "Aplicação completa: símbolos e aplicação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de aromaterapia, respiração e meditação",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "registro de evolução",
+     "titulo": "Conceitos e diagnóstico: registro de evolução"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "energia vital",
+     "titulo": "Ferramentas e preparo: energia vital"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "Reiki",
+     "titulo": "Execução passo a passo: Reiki"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "cromoterapia",
+     "titulo": "Prática, erros e ajustes: cromoterapia"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "respiração consciente",
+     "titulo": "Aplicação completa: respiração consciente"
+    }
+   ]
+  }
+ ]
+}

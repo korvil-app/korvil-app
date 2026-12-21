@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "julho",
+ "titulo": "Cristais e pedras",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de cristais e pedras",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "respiração consciente",
+     "titulo": "Conceitos e diagnóstico: respiração consciente"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "ambiente terapêutico",
+     "titulo": "Ferramentas e preparo: ambiente terapêutico"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "visão integrativa",
+     "titulo": "Execução passo a passo: visão integrativa"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "ética e limites",
+     "titulo": "Prática, erros e ajustes: ética e limites"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "cristais",
+     "titulo": "Aplicação completa: cristais"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de cristais e pedras",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Conceitos e diagnóstico: acompanhamento do cliente"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "chakras",
+     "titulo": "Ferramentas e preparo: chakras"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "símbolos e aplicação",
+     "titulo": "Execução passo a passo: símbolos e aplicação"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "florais de Bach",
+     "titulo": "Prática, erros e ajustes: florais de Bach"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "meditação guiada",
+     "titulo": "Aplicação completa: meditação guiada"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de cristais e pedras",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "Reiki",
+     "titulo": "Conceitos e diagnóstico: Reiki"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cromoterapia",
+     "titulo": "Ferramentas e preparo: cromoterapia"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "respiração consciente",
+     "titulo": "Execução passo a passo: respiração consciente"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "ambiente terapêutico",
+     "titulo": "Prática, erros e ajustes: ambiente terapêutico"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "visão integrativa",
+     "titulo": "Aplicação completa: visão integrativa"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de cristais e pedras",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "aromaterapia",
+     "titulo": "Conceitos e diagnóstico: aromaterapia"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "anamnese holística",
+     "titulo": "Ferramentas e preparo: anamnese holística"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Execução passo a passo: acompanhamento do cliente"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "chakras",
+     "titulo": "Prática, erros e ajustes: chakras"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "símbolos e aplicação",
+     "titulo": "Aplicação completa: símbolos e aplicação"
+    }
+   ]
+  }
+ ]
+}

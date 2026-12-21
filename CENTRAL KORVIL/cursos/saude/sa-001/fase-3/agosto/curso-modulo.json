@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "agosto",
+ "titulo": "Cromoterapia",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de cromoterapia",
+   "aulas": [
+    {
+     "idx": 140,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "energia vital",
+     "titulo": "Conceitos e diagnóstico: energia vital"
+    },
+    {
+     "idx": 141,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "Reiki",
+     "titulo": "Ferramentas e preparo: Reiki"
+    },
+    {
+     "idx": 142,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "cromoterapia",
+     "titulo": "Execução passo a passo: cromoterapia"
+    },
+    {
+     "idx": 143,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "respiração consciente",
+     "titulo": "Prática, erros e ajustes: respiração consciente"
+    },
+    {
+     "idx": 144,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "ambiente terapêutico",
+     "titulo": "Aplicação completa: ambiente terapêutico"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de cromoterapia",
+   "aulas": [
+    {
+     "idx": 145,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "cristais",
+     "titulo": "Conceitos e diagnóstico: cristais"
+    },
+    {
+     "idx": 146,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "aromaterapia",
+     "titulo": "Ferramentas e preparo: aromaterapia"
+    },
+    {
+     "idx": 147,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "anamnese holística",
+     "titulo": "Execução passo a passo: anamnese holística"
+    },
+    {
+     "idx": 148,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+    },
+    {
+     "idx": 149,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "chakras",
+     "titulo": "Aplicação completa: chakras"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de cromoterapia",
+   "aulas": [
+    {
+     "idx": 150,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "meditação guiada",
+     "titulo": "Conceitos e diagnóstico: meditação guiada"
+    },
+    {
+     "idx": 151,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "registro de evolução",
+     "titulo": "Ferramentas e preparo: registro de evolução"
+    },
+    {
+     "idx": 152,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "energia vital",
+     "titulo": "Execução passo a passo: energia vital"
+    },
+    {
+     "idx": 153,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "Reiki",
+     "titulo": "Prática, erros e ajustes: Reiki"
+    },
+    {
+     "idx": 154,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "cromoterapia",
+     "titulo": "Aplicação completa: cromoterapia"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de cromoterapia",
+   "aulas": [
+    {
+     "idx": 155,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "visão integrativa",
+     "titulo": "Conceitos e diagnóstico: visão integrativa"
+    },
+    {
+     "idx": 156,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "ética e limites",
+     "titulo": "Ferramentas e preparo: ética e limites"
+    },
+    {
+     "idx": 157,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "cristais",
+     "titulo": "Execução passo a passo: cristais"
+    },
+    {
+     "idx": 158,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "aromaterapia",
+     "titulo": "Prática, erros e ajustes: aromaterapia"
+    },
+    {
+     "idx": 159,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "anamnese holística",
+     "titulo": "Aplicação completa: anamnese holística"
+    }
+   ]
+  }
+ ]
+}

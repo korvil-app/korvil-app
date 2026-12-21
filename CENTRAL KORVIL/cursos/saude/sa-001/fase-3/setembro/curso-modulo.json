@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "setembro",
+ "titulo": "Florais de Bach",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de florais de Bach",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "florais de Bach",
+     "titulo": "Conceitos e diagnóstico: florais de Bach"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "meditação guiada",
+     "titulo": "Ferramentas e preparo: meditação guiada"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "registro de evolução",
+     "titulo": "Execução passo a passo: registro de evolução"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "energia vital",
+     "titulo": "Prática, erros e ajustes: energia vital"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "Reiki",
+     "titulo": "Aplicação completa: Reiki"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de florais de Bach",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "ambiente terapêutico",
+     "titulo": "Conceitos e diagnóstico: ambiente terapêutico"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "visão integrativa",
+     "titulo": "Ferramentas e preparo: visão integrativa"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "ética e limites",
+     "titulo": "Execução passo a passo: ética e limites"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "cristais",
+     "titulo": "Prática, erros e ajustes: cristais"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "aromaterapia",
+     "titulo": "Aplicação completa: aromaterapia"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de florais de Bach",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "chakras",
+     "titulo": "Conceitos e diagnóstico: chakras"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "símbolos e aplicação",
+     "titulo": "Ferramentas e preparo: símbolos e aplicação"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "florais de Bach",
+     "titulo": "Execução passo a passo: florais de Bach"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "meditação guiada",
+     "titulo": "Prática, erros e ajustes: meditação guiada"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "registro de evolução",
+     "titulo": "Aplicação completa: registro de evolução"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de florais de Bach",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cromoterapia",
+     "titulo": "Conceitos e diagnóstico: cromoterapia"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "respiração consciente",
+     "titulo": "Ferramentas e preparo: respiração consciente"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "ambiente terapêutico",
+     "titulo": "Execução passo a passo: ambiente terapêutico"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "visão integrativa",
+     "titulo": "Prática, erros e ajustes: visão integrativa"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "ética e limites",
+     "titulo": "Aplicação completa: ética e limites"
+    }
+   ]
+  }
+ ]
+}

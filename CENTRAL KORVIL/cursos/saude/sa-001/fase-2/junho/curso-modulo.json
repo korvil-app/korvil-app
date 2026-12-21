@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "junho",
+ "titulo": "Reiki nível 2",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de reiki nível 2",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "ética e limites",
+     "titulo": "Conceitos e diagnóstico: ética e limites"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "cristais",
+     "titulo": "Ferramentas e preparo: cristais"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "aromaterapia",
+     "titulo": "Execução passo a passo: aromaterapia"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "anamnese holística",
+     "titulo": "Prática, erros e ajustes: anamnese holística"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Aplicação completa: acompanhamento do cliente"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de reiki nível 2",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "florais de Bach",
+     "titulo": "Conceitos e diagnóstico: florais de Bach"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "meditação guiada",
+     "titulo": "Ferramentas e preparo: meditação guiada"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "registro de evolução",
+     "titulo": "Execução passo a passo: registro de evolução"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "energia vital",
+     "titulo": "Prática, erros e ajustes: energia vital"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "Reiki",
+     "titulo": "Aplicação completa: Reiki"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de reiki nível 2",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "ambiente terapêutico",
+     "titulo": "Conceitos e diagnóstico: ambiente terapêutico"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "visão integrativa",
+     "titulo": "Ferramentas e preparo: visão integrativa"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "ética e limites",
+     "titulo": "Execução passo a passo: ética e limites"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "cristais",
+     "titulo": "Prática, erros e ajustes: cristais"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "aromaterapia",
+     "titulo": "Aplicação completa: aromaterapia"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de reiki nível 2",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "chakras",
+     "titulo": "Conceitos e diagnóstico: chakras"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "símbolos e aplicação",
+     "titulo": "Ferramentas e preparo: símbolos e aplicação"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "florais de Bach",
+     "titulo": "Execução passo a passo: florais de Bach"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "meditação guiada",
+     "titulo": "Prática, erros e ajustes: meditação guiada"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "registro de evolução",
+     "titulo": "Aplicação completa: registro de evolução"
+    }
+   ]
+  }
+ ]
+}

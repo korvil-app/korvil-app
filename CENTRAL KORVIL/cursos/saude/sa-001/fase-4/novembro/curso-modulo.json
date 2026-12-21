@@ -1,0 +1,195 @@
+{
+ "curso": "sa-001",
+ "mes": "novembro",
+ "titulo": "Atendimento profissional completo",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de atendimento profissional completo",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "cristais",
+     "titulo": "Conceitos e diagnóstico: cristais"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "aromaterapia",
+     "titulo": "Ferramentas e preparo: aromaterapia"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "anamnese holística",
+     "titulo": "Execução passo a passo: anamnese holística"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "acompanhamento do cliente",
+     "titulo": "Prática, erros e ajustes: acompanhamento do cliente"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "chakras",
+     "titulo": "Aplicação completa: chakras"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de atendimento profissional completo",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "meditação guiada",
+     "titulo": "Conceitos e diagnóstico: meditação guiada"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "registro de evolução",
+     "titulo": "Ferramentas e preparo: registro de evolução"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "energia vital",
+     "titulo": "Execução passo a passo: energia vital"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "Reiki",
+     "titulo": "Prática, erros e ajustes: Reiki"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "cromoterapia",
+     "titulo": "Aplicação completa: cromoterapia"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de atendimento profissional completo",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "visão integrativa",
+     "titulo": "Conceitos e diagnóstico: visão integrativa"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "ética e limites",
+     "titulo": "Ferramentas e preparo: ética e limites"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "cristais",
+     "titulo": "Execução passo a passo: cristais"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "aromaterapia",
+     "titulo": "Prática, erros e ajustes: aromaterapia"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "anamnese holística",
+     "titulo": "Aplicação completa: anamnese holística"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de atendimento profissional completo",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "símbolos e aplicação",
+     "titulo": "Conceitos e diagnóstico: símbolos e aplicação"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "florais de Bach",
+     "titulo": "Ferramentas e preparo: florais de Bach"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "meditação guiada",
+     "titulo": "Execução passo a passo: meditação guiada"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "registro de evolução",
+     "titulo": "Prática, erros e ajustes: registro de evolução"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "energia vital",
+     "titulo": "Aplicação completa: energia vital"
+    }
+   ]
+  }
+ ]
+}

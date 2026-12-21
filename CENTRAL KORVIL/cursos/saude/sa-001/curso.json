@@ -1,0 +1,17 @@
+{
+ "id": "sa-001",
+ "titulo": "Terapia Holística Integrativa",
+ "area": "saude",
+ "descricao": "Formação em terapias holísticas: Reiki, cristais, florais de Bach, aromaterapia e cromoterapia. Abordagem integrativa para bem-estar físico, mental e espiritual.",
+ "duracao": "8 meses",
+ "nivel": "Iniciante",
+ "preco": 397,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}
