@@ -1,0 +1,2223 @@
+{
+ "curso": "tp-002",
+ "titulo": "Coaching de Liderança Executiva",
+ "formacao": {
+  "curso": {
+   "id": "tp-002",
+   "t": "Coaching de Liderança Executiva",
+   "a": "treinamento-personalizado",
+   "p": 397,
+   "d": "6 meses",
+   "n": "Intermediário",
+   "desc": "Desenvolva competências de liderança para gerir equipes de alta performance. Aprenda a delegar, dar feedback, motivar e conduzir reuniões produtivas. Para gerentes, coordenadores e futuros líderes.",
+   "mods": [
+    [
+     "Fundamentos da liderança",
+     [
+      "Estilos de liderança",
+      "Inteligência emocional do líder",
+      "Autoridade sem autoritarismo"
+     ]
+    ],
+    [
+     "Gestão de pessoas",
+     [
+      "Delegação eficaz",
+      "Feedback construtivo",
+      "Conversas difíceis"
+     ]
+    ],
+    [
+     "Performance da equipe",
+     [
+      "Metas e indicadores",
+      "Reuniões produtivas",
+      "Motivação e reconhecimento"
+     ]
+    ],
+    [
+     "Liderança estratégica",
+     [
+      "Tomada de decisão",
+      "Gestão de conflitos",
+      "Plano de sucessão"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos da liderança",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos da liderança",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "estilos de liderança",
+        "titulo": "Conceitos e diagnóstico: estilos de liderança"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "delegação",
+        "titulo": "Ferramentas e preparo: delegação"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "metas da equipe",
+        "titulo": "Execução passo a passo: metas da equipe"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "motivação",
+        "titulo": "Prática, erros e ajustes: motivação"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "tomada de decisão",
+        "titulo": "Aplicação completa: tomada de decisão"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos da liderança",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "conversas difíceis",
+        "titulo": "Conceitos e diagnóstico: conversas difíceis"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "reuniões produtivas",
+        "titulo": "Ferramentas e preparo: reuniões produtivas"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "gestão de conflitos",
+        "titulo": "Execução passo a passo: gestão de conflitos"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "plano de sucessão",
+        "titulo": "Prática, erros e ajustes: plano de sucessão"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "inteligência emocional",
+        "titulo": "Aplicação completa: inteligência emocional"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos da liderança",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "reconhecimento",
+        "titulo": "Conceitos e diagnóstico: reconhecimento"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "estilos de liderança",
+        "titulo": "Execução passo a passo: estilos de liderança"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "delegação",
+        "titulo": "Prática, erros e ajustes: delegação"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "metas da equipe",
+        "titulo": "Aplicação completa: metas da equipe"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos da liderança",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "conversas difíceis",
+        "titulo": "Execução passo a passo: conversas difíceis"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "reuniões produtivas",
+        "titulo": "Prática, erros e ajustes: reuniões produtivas"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "gestão de conflitos",
+        "titulo": "Aplicação completa: gestão de conflitos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Inteligência emocional do líder",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de inteligência emocional do líder",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "indicadores de performance",
+        "titulo": "Conceitos e diagnóstico: indicadores de performance"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "reconhecimento",
+        "titulo": "Ferramentas e preparo: reconhecimento"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cultura da equipe",
+        "titulo": "Execução passo a passo: cultura da equipe"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "estilos de liderança",
+        "titulo": "Prática, erros e ajustes: estilos de liderança"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "delegação",
+        "titulo": "Aplicação completa: delegação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de inteligência emocional do líder",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "tomada de decisão",
+        "titulo": "Conceitos e diagnóstico: tomada de decisão"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Ferramentas e preparo: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Execução passo a passo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "conversas difíceis",
+        "titulo": "Prática, erros e ajustes: conversas difíceis"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "reuniões produtivas",
+        "titulo": "Aplicação completa: reuniões produtivas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de inteligência emocional do líder",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "inteligência emocional",
+        "titulo": "Conceitos e diagnóstico: inteligência emocional"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "feedback construtivo",
+        "titulo": "Ferramentas e preparo: feedback construtivo"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "indicadores de performance",
+        "titulo": "Execução passo a passo: indicadores de performance"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "reconhecimento",
+        "titulo": "Prática, erros e ajustes: reconhecimento"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cultura da equipe",
+        "titulo": "Aplicação completa: cultura da equipe"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de inteligência emocional do líder",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "metas da equipe",
+        "titulo": "Conceitos e diagnóstico: metas da equipe"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "motivação",
+        "titulo": "Ferramentas e preparo: motivação"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "tomada de decisão",
+        "titulo": "Execução passo a passo: tomada de decisão"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Prática, erros e ajustes: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Aplicação completa: autoridade sem autoritarismo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Comunicação e autoridade",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de comunicação e autoridade",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "plano de sucessão",
+        "titulo": "Conceitos e diagnóstico: plano de sucessão"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "inteligência emocional",
+        "titulo": "Ferramentas e preparo: inteligência emocional"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "feedback construtivo",
+        "titulo": "Execução passo a passo: feedback construtivo"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "indicadores de performance",
+        "titulo": "Prática, erros e ajustes: indicadores de performance"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "reconhecimento",
+        "titulo": "Aplicação completa: reconhecimento"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de comunicação e autoridade",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "delegação",
+        "titulo": "Conceitos e diagnóstico: delegação"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "metas da equipe",
+        "titulo": "Ferramentas e preparo: metas da equipe"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "motivação",
+        "titulo": "Execução passo a passo: motivação"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "tomada de decisão",
+        "titulo": "Prática, erros e ajustes: tomada de decisão"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Aplicação completa: desenvolvimento de pessoas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de comunicação e autoridade",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "reuniões produtivas",
+        "titulo": "Conceitos e diagnóstico: reuniões produtivas"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "gestão de conflitos",
+        "titulo": "Ferramentas e preparo: gestão de conflitos"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "plano de sucessão",
+        "titulo": "Execução passo a passo: plano de sucessão"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "inteligência emocional",
+        "titulo": "Prática, erros e ajustes: inteligência emocional"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "feedback construtivo",
+        "titulo": "Aplicação completa: feedback construtivo"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de comunicação e autoridade",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cultura da equipe",
+        "titulo": "Conceitos e diagnóstico: cultura da equipe"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "estilos de liderança",
+        "titulo": "Ferramentas e preparo: estilos de liderança"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "delegação",
+        "titulo": "Execução passo a passo: delegação"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "metas da equipe",
+        "titulo": "Prática, erros e ajustes: metas da equipe"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "motivação",
+        "titulo": "Aplicação completa: motivação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Gestão de pessoas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de gestão de pessoas",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "conversas difíceis",
+        "titulo": "Conceitos e diagnóstico: conversas difíceis"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "reuniões produtivas",
+        "titulo": "Ferramentas e preparo: reuniões produtivas"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "gestão de conflitos",
+        "titulo": "Execução passo a passo: gestão de conflitos"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "plano de sucessão",
+        "titulo": "Prática, erros e ajustes: plano de sucessão"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "inteligência emocional",
+        "titulo": "Aplicação completa: inteligência emocional"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de gestão de pessoas",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "reconhecimento",
+        "titulo": "Conceitos e diagnóstico: reconhecimento"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "estilos de liderança",
+        "titulo": "Execução passo a passo: estilos de liderança"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "delegação",
+        "titulo": "Prática, erros e ajustes: delegação"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "metas da equipe",
+        "titulo": "Aplicação completa: metas da equipe"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de gestão de pessoas",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "conversas difíceis",
+        "titulo": "Execução passo a passo: conversas difíceis"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "reuniões produtivas",
+        "titulo": "Prática, erros e ajustes: reuniões produtivas"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "gestão de conflitos",
+        "titulo": "Aplicação completa: gestão de conflitos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de gestão de pessoas",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "feedback construtivo",
+        "titulo": "Conceitos e diagnóstico: feedback construtivo"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "indicadores de performance",
+        "titulo": "Ferramentas e preparo: indicadores de performance"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "reconhecimento",
+        "titulo": "Execução passo a passo: reconhecimento"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "estilos de liderança",
+        "titulo": "Aplicação completa: estilos de liderança"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Delegação eficaz",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de delegação eficaz",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "tomada de decisão",
+        "titulo": "Conceitos e diagnóstico: tomada de decisão"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Ferramentas e preparo: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Execução passo a passo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "conversas difíceis",
+        "titulo": "Prática, erros e ajustes: conversas difíceis"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "reuniões produtivas",
+        "titulo": "Aplicação completa: reuniões produtivas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de delegação eficaz",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "inteligência emocional",
+        "titulo": "Conceitos e diagnóstico: inteligência emocional"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "feedback construtivo",
+        "titulo": "Ferramentas e preparo: feedback construtivo"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "indicadores de performance",
+        "titulo": "Execução passo a passo: indicadores de performance"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "reconhecimento",
+        "titulo": "Prática, erros e ajustes: reconhecimento"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "cultura da equipe",
+        "titulo": "Aplicação completa: cultura da equipe"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de delegação eficaz",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "metas da equipe",
+        "titulo": "Conceitos e diagnóstico: metas da equipe"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "motivação",
+        "titulo": "Ferramentas e preparo: motivação"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "tomada de decisão",
+        "titulo": "Execução passo a passo: tomada de decisão"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Prática, erros e ajustes: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Aplicação completa: autoridade sem autoritarismo"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de delegação eficaz",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "gestão de conflitos",
+        "titulo": "Conceitos e diagnóstico: gestão de conflitos"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "plano de sucessão",
+        "titulo": "Ferramentas e preparo: plano de sucessão"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "inteligência emocional",
+        "titulo": "Execução passo a passo: inteligência emocional"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "feedback construtivo",
+        "titulo": "Prática, erros e ajustes: feedback construtivo"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "indicadores de performance",
+        "titulo": "Aplicação completa: indicadores de performance"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Feedback e conversas difíceis",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de feedback e conversas difíceis",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "delegação",
+        "titulo": "Conceitos e diagnóstico: delegação"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "metas da equipe",
+        "titulo": "Ferramentas e preparo: metas da equipe"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "motivação",
+        "titulo": "Execução passo a passo: motivação"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "tomada de decisão",
+        "titulo": "Prática, erros e ajustes: tomada de decisão"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Aplicação completa: desenvolvimento de pessoas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de feedback e conversas difíceis",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "reuniões produtivas",
+        "titulo": "Conceitos e diagnóstico: reuniões produtivas"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "gestão de conflitos",
+        "titulo": "Ferramentas e preparo: gestão de conflitos"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "plano de sucessão",
+        "titulo": "Execução passo a passo: plano de sucessão"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "inteligência emocional",
+        "titulo": "Prática, erros e ajustes: inteligência emocional"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "feedback construtivo",
+        "titulo": "Aplicação completa: feedback construtivo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de feedback e conversas difíceis",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "cultura da equipe",
+        "titulo": "Conceitos e diagnóstico: cultura da equipe"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "estilos de liderança",
+        "titulo": "Ferramentas e preparo: estilos de liderança"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "delegação",
+        "titulo": "Execução passo a passo: delegação"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "metas da equipe",
+        "titulo": "Prática, erros e ajustes: metas da equipe"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "motivação",
+        "titulo": "Aplicação completa: motivação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de feedback e conversas difíceis",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Conceitos e diagnóstico: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "conversas difíceis",
+        "titulo": "Ferramentas e preparo: conversas difíceis"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "reuniões produtivas",
+        "titulo": "Execução passo a passo: reuniões produtivas"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "gestão de conflitos",
+        "titulo": "Prática, erros e ajustes: gestão de conflitos"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "plano de sucessão",
+        "titulo": "Aplicação completa: plano de sucessão"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Metas e indicadores da equipe",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de metas e indicadores da equipe",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "reconhecimento",
+        "titulo": "Conceitos e diagnóstico: reconhecimento"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "estilos de liderança",
+        "titulo": "Execução passo a passo: estilos de liderança"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "delegação",
+        "titulo": "Prática, erros e ajustes: delegação"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "metas da equipe",
+        "titulo": "Aplicação completa: metas da equipe"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de metas e indicadores da equipe",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "conversas difíceis",
+        "titulo": "Execução passo a passo: conversas difíceis"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "reuniões produtivas",
+        "titulo": "Prática, erros e ajustes: reuniões produtivas"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "gestão de conflitos",
+        "titulo": "Aplicação completa: gestão de conflitos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de metas e indicadores da equipe",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "feedback construtivo",
+        "titulo": "Conceitos e diagnóstico: feedback construtivo"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "indicadores de performance",
+        "titulo": "Ferramentas e preparo: indicadores de performance"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "reconhecimento",
+        "titulo": "Execução passo a passo: reconhecimento"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "estilos de liderança",
+        "titulo": "Aplicação completa: estilos de liderança"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de metas e indicadores da equipe",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "motivação",
+        "titulo": "Conceitos e diagnóstico: motivação"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "tomada de decisão",
+        "titulo": "Ferramentas e preparo: tomada de decisão"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Execução passo a passo: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Prática, erros e ajustes: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "conversas difíceis",
+        "titulo": "Aplicação completa: conversas difíceis"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Reuniões produtivas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de reuniões produtivas",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "inteligência emocional",
+        "titulo": "Conceitos e diagnóstico: inteligência emocional"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "feedback construtivo",
+        "titulo": "Ferramentas e preparo: feedback construtivo"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "indicadores de performance",
+        "titulo": "Execução passo a passo: indicadores de performance"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "reconhecimento",
+        "titulo": "Prática, erros e ajustes: reconhecimento"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "cultura da equipe",
+        "titulo": "Aplicação completa: cultura da equipe"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de reuniões produtivas",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "metas da equipe",
+        "titulo": "Conceitos e diagnóstico: metas da equipe"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "motivação",
+        "titulo": "Ferramentas e preparo: motivação"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "tomada de decisão",
+        "titulo": "Execução passo a passo: tomada de decisão"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Prática, erros e ajustes: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Aplicação completa: autoridade sem autoritarismo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de reuniões produtivas",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "gestão de conflitos",
+        "titulo": "Conceitos e diagnóstico: gestão de conflitos"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "plano de sucessão",
+        "titulo": "Ferramentas e preparo: plano de sucessão"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "inteligência emocional",
+        "titulo": "Execução passo a passo: inteligência emocional"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "feedback construtivo",
+        "titulo": "Prática, erros e ajustes: feedback construtivo"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "indicadores de performance",
+        "titulo": "Aplicação completa: indicadores de performance"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de reuniões produtivas",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "estilos de liderança",
+        "titulo": "Conceitos e diagnóstico: estilos de liderança"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "delegação",
+        "titulo": "Ferramentas e preparo: delegação"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "metas da equipe",
+        "titulo": "Execução passo a passo: metas da equipe"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "motivação",
+        "titulo": "Prática, erros e ajustes: motivação"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "tomada de decisão",
+        "titulo": "Aplicação completa: tomada de decisão"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Motivação e reconhecimento",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de motivação e reconhecimento",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "reuniões produtivas",
+        "titulo": "Conceitos e diagnóstico: reuniões produtivas"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "gestão de conflitos",
+        "titulo": "Ferramentas e preparo: gestão de conflitos"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "plano de sucessão",
+        "titulo": "Execução passo a passo: plano de sucessão"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "inteligência emocional",
+        "titulo": "Prática, erros e ajustes: inteligência emocional"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "feedback construtivo",
+        "titulo": "Aplicação completa: feedback construtivo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de motivação e reconhecimento",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "cultura da equipe",
+        "titulo": "Conceitos e diagnóstico: cultura da equipe"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "estilos de liderança",
+        "titulo": "Ferramentas e preparo: estilos de liderança"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "delegação",
+        "titulo": "Execução passo a passo: delegação"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "metas da equipe",
+        "titulo": "Prática, erros e ajustes: metas da equipe"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "motivação",
+        "titulo": "Aplicação completa: motivação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de motivação e reconhecimento",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Conceitos e diagnóstico: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "conversas difíceis",
+        "titulo": "Ferramentas e preparo: conversas difíceis"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "reuniões produtivas",
+        "titulo": "Execução passo a passo: reuniões produtivas"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "gestão de conflitos",
+        "titulo": "Prática, erros e ajustes: gestão de conflitos"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "plano de sucessão",
+        "titulo": "Aplicação completa: plano de sucessão"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de motivação e reconhecimento",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "indicadores de performance",
+        "titulo": "Conceitos e diagnóstico: indicadores de performance"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "reconhecimento",
+        "titulo": "Ferramentas e preparo: reconhecimento"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "cultura da equipe",
+        "titulo": "Execução passo a passo: cultura da equipe"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "estilos de liderança",
+        "titulo": "Prática, erros e ajustes: estilos de liderança"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "delegação",
+        "titulo": "Aplicação completa: delegação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Conflitos e tomada de decisão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de conflitos e tomada de decisão",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "conversas difíceis",
+        "titulo": "Execução passo a passo: conversas difíceis"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "reuniões produtivas",
+        "titulo": "Prática, erros e ajustes: reuniões produtivas"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "gestão de conflitos",
+        "titulo": "Aplicação completa: gestão de conflitos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de conflitos e tomada de decisão",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "feedback construtivo",
+        "titulo": "Conceitos e diagnóstico: feedback construtivo"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "indicadores de performance",
+        "titulo": "Ferramentas e preparo: indicadores de performance"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "reconhecimento",
+        "titulo": "Execução passo a passo: reconhecimento"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "estilos de liderança",
+        "titulo": "Aplicação completa: estilos de liderança"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de conflitos e tomada de decisão",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "motivação",
+        "titulo": "Conceitos e diagnóstico: motivação"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "tomada de decisão",
+        "titulo": "Ferramentas e preparo: tomada de decisão"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Execução passo a passo: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Prática, erros e ajustes: autoridade sem autoritarismo"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "conversas difíceis",
+        "titulo": "Aplicação completa: conversas difíceis"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de conflitos e tomada de decisão",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "plano de sucessão",
+        "titulo": "Conceitos e diagnóstico: plano de sucessão"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "inteligência emocional",
+        "titulo": "Ferramentas e preparo: inteligência emocional"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "feedback construtivo",
+        "titulo": "Execução passo a passo: feedback construtivo"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "indicadores de performance",
+        "titulo": "Prática, erros e ajustes: indicadores de performance"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "reconhecimento",
+        "titulo": "Aplicação completa: reconhecimento"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Liderança estratégica e sucessão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de liderança estratégica e sucessão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "metas da equipe",
+        "titulo": "Conceitos e diagnóstico: metas da equipe"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "motivação",
+        "titulo": "Ferramentas e preparo: motivação"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "tomada de decisão",
+        "titulo": "Execução passo a passo: tomada de decisão"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "desenvolvimento de pessoas",
+        "titulo": "Prática, erros e ajustes: desenvolvimento de pessoas"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "autoridade sem autoritarismo",
+        "titulo": "Aplicação completa: autoridade sem autoritarismo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de liderança estratégica e sucessão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "gestão de conflitos",
+        "titulo": "Conceitos e diagnóstico: gestão de conflitos"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "plano de sucessão",
+        "titulo": "Ferramentas e preparo: plano de sucessão"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "inteligência emocional",
+        "titulo": "Execução passo a passo: inteligência emocional"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "feedback construtivo",
+        "titulo": "Prática, erros e ajustes: feedback construtivo"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "indicadores de performance",
+        "titulo": "Aplicação completa: indicadores de performance"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de liderança estratégica e sucessão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "estilos de liderança",
+        "titulo": "Conceitos e diagnóstico: estilos de liderança"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "delegação",
+        "titulo": "Ferramentas e preparo: delegação"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "metas da equipe",
+        "titulo": "Execução passo a passo: metas da equipe"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "motivação",
+        "titulo": "Prática, erros e ajustes: motivação"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "tomada de decisão",
+        "titulo": "Aplicação completa: tomada de decisão"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de liderança estratégica e sucessão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "conversas difíceis",
+        "titulo": "Conceitos e diagnóstico: conversas difíceis"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "reuniões produtivas",
+        "titulo": "Ferramentas e preparo: reuniões produtivas"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "gestão de conflitos",
+        "titulo": "Execução passo a passo: gestão de conflitos"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "plano de sucessão",
+        "titulo": "Prática, erros e ajustes: plano de sucessão"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "inteligência emocional",
+        "titulo": "Aplicação completa: inteligência emocional"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

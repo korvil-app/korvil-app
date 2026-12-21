@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "marco",
+ "titulo": "Comunicação e autoridade",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de comunicação e autoridade",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "plano de sucessão",
+     "titulo": "Conceitos e diagnóstico: plano de sucessão"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "inteligência emocional",
+     "titulo": "Ferramentas e preparo: inteligência emocional"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "feedback construtivo",
+     "titulo": "Execução passo a passo: feedback construtivo"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "indicadores de performance",
+     "titulo": "Prática, erros e ajustes: indicadores de performance"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "reconhecimento",
+     "titulo": "Aplicação completa: reconhecimento"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de comunicação e autoridade",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "delegação",
+     "titulo": "Conceitos e diagnóstico: delegação"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "metas da equipe",
+     "titulo": "Ferramentas e preparo: metas da equipe"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "motivação",
+     "titulo": "Execução passo a passo: motivação"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "tomada de decisão",
+     "titulo": "Prática, erros e ajustes: tomada de decisão"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Aplicação completa: desenvolvimento de pessoas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de comunicação e autoridade",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "reuniões produtivas",
+     "titulo": "Conceitos e diagnóstico: reuniões produtivas"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "gestão de conflitos",
+     "titulo": "Ferramentas e preparo: gestão de conflitos"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "plano de sucessão",
+     "titulo": "Execução passo a passo: plano de sucessão"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "inteligência emocional",
+     "titulo": "Prática, erros e ajustes: inteligência emocional"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "feedback construtivo",
+     "titulo": "Aplicação completa: feedback construtivo"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de comunicação e autoridade",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cultura da equipe",
+     "titulo": "Conceitos e diagnóstico: cultura da equipe"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "estilos de liderança",
+     "titulo": "Ferramentas e preparo: estilos de liderança"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "delegação",
+     "titulo": "Execução passo a passo: delegação"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "metas da equipe",
+     "titulo": "Prática, erros e ajustes: metas da equipe"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "motivação",
+     "titulo": "Aplicação completa: motivação"
+    }
+   ]
+  }
+ ]
+}

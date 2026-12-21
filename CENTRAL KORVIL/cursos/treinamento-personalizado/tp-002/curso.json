@@ -1,0 +1,17 @@
+{
+ "id": "tp-002",
+ "titulo": "Coaching de Liderança Executiva",
+ "area": "treinamento-personalizado",
+ "descricao": "Desenvolva competências de liderança para gerir equipes de alta performance. Aprenda a delegar, dar feedback, motivar e conduzir reuniões produtivas. Para gerentes, coordenadores e futuros líderes.",
+ "duracao": "6 meses",
+ "nivel": "Intermediário",
+ "preco": 397,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

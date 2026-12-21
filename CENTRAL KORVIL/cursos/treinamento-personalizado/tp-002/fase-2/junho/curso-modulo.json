@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "junho",
+ "titulo": "Feedback e conversas difíceis",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de feedback e conversas difíceis",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "delegação",
+     "titulo": "Conceitos e diagnóstico: delegação"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "metas da equipe",
+     "titulo": "Ferramentas e preparo: metas da equipe"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "motivação",
+     "titulo": "Execução passo a passo: motivação"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "tomada de decisão",
+     "titulo": "Prática, erros e ajustes: tomada de decisão"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Aplicação completa: desenvolvimento de pessoas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de feedback e conversas difíceis",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "reuniões produtivas",
+     "titulo": "Conceitos e diagnóstico: reuniões produtivas"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "gestão de conflitos",
+     "titulo": "Ferramentas e preparo: gestão de conflitos"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "plano de sucessão",
+     "titulo": "Execução passo a passo: plano de sucessão"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "inteligência emocional",
+     "titulo": "Prática, erros e ajustes: inteligência emocional"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "feedback construtivo",
+     "titulo": "Aplicação completa: feedback construtivo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de feedback e conversas difíceis",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "cultura da equipe",
+     "titulo": "Conceitos e diagnóstico: cultura da equipe"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "estilos de liderança",
+     "titulo": "Ferramentas e preparo: estilos de liderança"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "delegação",
+     "titulo": "Execução passo a passo: delegação"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "metas da equipe",
+     "titulo": "Prática, erros e ajustes: metas da equipe"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "motivação",
+     "titulo": "Aplicação completa: motivação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de feedback e conversas difíceis",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Conceitos e diagnóstico: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "conversas difíceis",
+     "titulo": "Ferramentas e preparo: conversas difíceis"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "reuniões produtivas",
+     "titulo": "Execução passo a passo: reuniões produtivas"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "gestão de conflitos",
+     "titulo": "Prática, erros e ajustes: gestão de conflitos"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "plano de sucessão",
+     "titulo": "Aplicação completa: plano de sucessão"
+    }
+   ]
+  }
+ ]
+}

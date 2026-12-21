@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "janeiro",
+ "titulo": "Fundamentos da liderança",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de fundamentos da liderança",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "estilos de liderança",
+     "titulo": "Conceitos e diagnóstico: estilos de liderança"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "delegação",
+     "titulo": "Ferramentas e preparo: delegação"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "metas da equipe",
+     "titulo": "Execução passo a passo: metas da equipe"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "motivação",
+     "titulo": "Prática, erros e ajustes: motivação"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "tomada de decisão",
+     "titulo": "Aplicação completa: tomada de decisão"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de fundamentos da liderança",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "conversas difíceis",
+     "titulo": "Conceitos e diagnóstico: conversas difíceis"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "reuniões produtivas",
+     "titulo": "Ferramentas e preparo: reuniões produtivas"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "gestão de conflitos",
+     "titulo": "Execução passo a passo: gestão de conflitos"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "plano de sucessão",
+     "titulo": "Prática, erros e ajustes: plano de sucessão"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "inteligência emocional",
+     "titulo": "Aplicação completa: inteligência emocional"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de fundamentos da liderança",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "reconhecimento",
+     "titulo": "Conceitos e diagnóstico: reconhecimento"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cultura da equipe",
+     "titulo": "Ferramentas e preparo: cultura da equipe"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "estilos de liderança",
+     "titulo": "Execução passo a passo: estilos de liderança"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "delegação",
+     "titulo": "Prática, erros e ajustes: delegação"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "metas da equipe",
+     "titulo": "Aplicação completa: metas da equipe"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de fundamentos da liderança",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "conversas difíceis",
+     "titulo": "Execução passo a passo: conversas difíceis"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "reuniões produtivas",
+     "titulo": "Prática, erros e ajustes: reuniões produtivas"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "gestão de conflitos",
+     "titulo": "Aplicação completa: gestão de conflitos"
+    }
+   ]
+  }
+ ]
+}

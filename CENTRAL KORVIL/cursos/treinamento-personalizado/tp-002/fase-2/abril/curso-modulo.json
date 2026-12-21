@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "abril",
+ "titulo": "Gestão de pessoas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de gestão de pessoas",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "conversas difíceis",
+     "titulo": "Conceitos e diagnóstico: conversas difíceis"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "reuniões produtivas",
+     "titulo": "Ferramentas e preparo: reuniões produtivas"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "gestão de conflitos",
+     "titulo": "Execução passo a passo: gestão de conflitos"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "plano de sucessão",
+     "titulo": "Prática, erros e ajustes: plano de sucessão"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "inteligência emocional",
+     "titulo": "Aplicação completa: inteligência emocional"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de gestão de pessoas",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "reconhecimento",
+     "titulo": "Conceitos e diagnóstico: reconhecimento"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "cultura da equipe",
+     "titulo": "Ferramentas e preparo: cultura da equipe"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "estilos de liderança",
+     "titulo": "Execução passo a passo: estilos de liderança"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "delegação",
+     "titulo": "Prática, erros e ajustes: delegação"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "metas da equipe",
+     "titulo": "Aplicação completa: metas da equipe"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de gestão de pessoas",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "conversas difíceis",
+     "titulo": "Execução passo a passo: conversas difíceis"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "reuniões produtivas",
+     "titulo": "Prática, erros e ajustes: reuniões produtivas"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "gestão de conflitos",
+     "titulo": "Aplicação completa: gestão de conflitos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de gestão de pessoas",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "feedback construtivo",
+     "titulo": "Conceitos e diagnóstico: feedback construtivo"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "indicadores de performance",
+     "titulo": "Ferramentas e preparo: indicadores de performance"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "reconhecimento",
+     "titulo": "Execução passo a passo: reconhecimento"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "cultura da equipe",
+     "titulo": "Prática, erros e ajustes: cultura da equipe"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "estilos de liderança",
+     "titulo": "Aplicação completa: estilos de liderança"
+    }
+   ]
+  }
+ ]
+}

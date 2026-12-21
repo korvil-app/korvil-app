@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "julho",
+ "titulo": "Metas e indicadores da equipe",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de metas e indicadores da equipe",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "reconhecimento",
+     "titulo": "Conceitos e diagnóstico: reconhecimento"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "cultura da equipe",
+     "titulo": "Ferramentas e preparo: cultura da equipe"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "estilos de liderança",
+     "titulo": "Execução passo a passo: estilos de liderança"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "delegação",
+     "titulo": "Prática, erros e ajustes: delegação"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "metas da equipe",
+     "titulo": "Aplicação completa: metas da equipe"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de metas e indicadores da equipe",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Conceitos e diagnóstico: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Ferramentas e preparo: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "conversas difíceis",
+     "titulo": "Execução passo a passo: conversas difíceis"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "reuniões produtivas",
+     "titulo": "Prática, erros e ajustes: reuniões produtivas"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "gestão de conflitos",
+     "titulo": "Aplicação completa: gestão de conflitos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de metas e indicadores da equipe",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "feedback construtivo",
+     "titulo": "Conceitos e diagnóstico: feedback construtivo"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "indicadores de performance",
+     "titulo": "Ferramentas e preparo: indicadores de performance"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "reconhecimento",
+     "titulo": "Execução passo a passo: reconhecimento"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "cultura da equipe",
+     "titulo": "Prática, erros e ajustes: cultura da equipe"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "estilos de liderança",
+     "titulo": "Aplicação completa: estilos de liderança"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de metas e indicadores da equipe",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "motivação",
+     "titulo": "Conceitos e diagnóstico: motivação"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "tomada de decisão",
+     "titulo": "Ferramentas e preparo: tomada de decisão"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Execução passo a passo: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Prática, erros e ajustes: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "conversas difíceis",
+     "titulo": "Aplicação completa: conversas difíceis"
+    }
+   ]
+  }
+ ]
+}

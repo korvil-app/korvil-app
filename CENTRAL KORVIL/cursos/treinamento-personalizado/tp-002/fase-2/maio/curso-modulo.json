@@ -1,0 +1,195 @@
+{
+ "curso": "tp-002",
+ "mes": "maio",
+ "titulo": "Delegação eficaz",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de delegação eficaz",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "tomada de decisão",
+     "titulo": "Conceitos e diagnóstico: tomada de decisão"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Ferramentas e preparo: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Execução passo a passo: autoridade sem autoritarismo"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "conversas difíceis",
+     "titulo": "Prática, erros e ajustes: conversas difíceis"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "reuniões produtivas",
+     "titulo": "Aplicação completa: reuniões produtivas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de delegação eficaz",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "inteligência emocional",
+     "titulo": "Conceitos e diagnóstico: inteligência emocional"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "feedback construtivo",
+     "titulo": "Ferramentas e preparo: feedback construtivo"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "indicadores de performance",
+     "titulo": "Execução passo a passo: indicadores de performance"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "reconhecimento",
+     "titulo": "Prática, erros e ajustes: reconhecimento"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "cultura da equipe",
+     "titulo": "Aplicação completa: cultura da equipe"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de delegação eficaz",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "metas da equipe",
+     "titulo": "Conceitos e diagnóstico: metas da equipe"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "motivação",
+     "titulo": "Ferramentas e preparo: motivação"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "tomada de decisão",
+     "titulo": "Execução passo a passo: tomada de decisão"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "desenvolvimento de pessoas",
+     "titulo": "Prática, erros e ajustes: desenvolvimento de pessoas"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "autoridade sem autoritarismo",
+     "titulo": "Aplicação completa: autoridade sem autoritarismo"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de delegação eficaz",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "gestão de conflitos",
+     "titulo": "Conceitos e diagnóstico: gestão de conflitos"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "plano de sucessão",
+     "titulo": "Ferramentas e preparo: plano de sucessão"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "inteligência emocional",
+     "titulo": "Execução passo a passo: inteligência emocional"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "feedback construtivo",
+     "titulo": "Prática, erros e ajustes: feedback construtivo"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "indicadores de performance",
+     "titulo": "Aplicação completa: indicadores de performance"
+    }
+   ]
+  }
+ ]
+}
