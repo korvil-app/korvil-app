@@ -5196,5 +5196,31 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         });
       }
     </script>
-  </body>
+  
+<script>
+(function(){
+var ADM=["korvil.p@gmail.com","sistemak.srv@gmail.com","korvil.tp@gmail.com","kafortunado@gmail.com","kalmacdc@gmail.com","saykorvil@gmail.com","saydavid02@gmail.com","korvilloja@gmail.com"];
+var P=new URLSearchParams(location.search);
+if(P.get("adm")){localStorage.setItem("korvil_conta",JSON.stringify({email:P.get("adm"),tipo:"adm"}));history.replaceState(null,"",location.pathname);}
+function conta(){try{return JSON.parse(localStorage.getItem("korvil_conta"))}catch(e){return null}}
+function usuarios(){try{return JSON.parse(localStorage.getItem("korvil_usuarios")||"{}")}catch(e){return{}}}
+function salvarConta(c){localStorage.setItem("korvil_conta",JSON.stringify(c));}
+function barra(){var c=conta();if(!c)return;var d=document.createElement("div");d.style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:14px;padding:10px 12px;font-family:sans-serif;font-size:13px";d.innerHTML=(c.tipo==="adm"?"ADM: ":"Conta: ")+c.email+' <button id="kSair" style="margin-left:8px;background:#22d3ee;border:0;border-radius:8px;padding:4px 10px;font-weight:700">Sair</button>';document.body.appendChild(d);document.getElementById("kSair").onclick=function(){localStorage.removeItem("korvil_conta");location.reload();};}
+function tela(){if(conta()){barra();return;}
+var d=document.createElement("div");d.id="kLogin";d.style="position:fixed;inset:0;z-index:99999;background:rgba(2,6,16,.96);display:flex;align-items:center;justify-content:center;font-family:sans-serif";
+d.innerHTML='<div style="background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:20px;padding:24px;width:min(92vw,380px)"><h2 style="margin:0 0 4px">KORVIL Central</h2><p style="color:#94a3b8;margin:0 0 16px">Entre ou crie sua conta</p><input id="kEmail" placeholder="E-mail" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff"><input id="kSenha" type="password" placeholder="Senha" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff"><button id="kEntrar" style="width:100%;padding:12px;border:0;border-radius:10px;background:#22d3ee;font-weight:800">Entrar</button><button id="kCriar" style="width:100%;padding:12px;margin-top:10px;border:1px solid #22d3ee;border-radius:10px;background:transparent;color:#22d3ee;font-weight:800">Criar conta</button><p id="kMsg" style="color:#f87171;min-height:18px"></p></div>';
+document.body.appendChild(d);
+function vals(){return[e=document.getElementById("kEmail").value.trim().toLowerCase(),document.getElementById("kSenha").value]}
+document.getElementById("kEntrar").onclick=function(){var v=vals(),u=usuarios();
+if(ADM.includes(v[0])&&v[1]==="xxxxxx"){salvarConta({email:v[0],tipo:"adm"});d.remove();barra();return;}
+if(u[v[0]]&&u[v[0]]===v[1]){salvarConta({email:v[0],tipo:"usuario"});d.remove();barra();return;}
+document.getElementById("kMsg").textContent="E-mail ou senha incorretos.";};
+document.getElementById("kCriar").onclick=function(){var v=vals(),u=usuarios();
+if(!v[0]||!v[1]){document.getElementById("kMsg").textContent="Preencha e-mail e senha.";return;}
+if(u[v[0]]){document.getElementById("kMsg").textContent="Conta já existe. Entre com sua senha.";return;}
+u[v[0]]=v[1];localStorage.setItem("korvil_usuarios",JSON.stringify(u));salvarConta({email:v[0],tipo:"usuario"});d.remove();barra();};}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tela);else tela();
+})();
+</script>
+</body>
 </html>
