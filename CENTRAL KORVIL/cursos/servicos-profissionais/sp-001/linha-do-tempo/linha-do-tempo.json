@@ -1,0 +1,2224 @@
+{
+ "curso": "sp-001",
+ "titulo": "Eletricista Predial Completo",
+ "formacao": {
+  "curso": {
+   "id": "sp-001",
+   "t": "Eletricista Predial Completo",
+   "a": "servicos-profissionais",
+   "p": 497,
+   "d": "8 meses",
+   "n": "Iniciante",
+   "dest": 1,
+   "desc": "Formação completa em instalações elétricas prediais. Aprenda projetos, execução, manutenção e normas NR-10. Teoria + prática com simuladores. Saída profissional garantida.",
+   "mods": [
+    [
+     "Fundamentos e segurança",
+     [
+      "Grandezas elétricas",
+      "Ferramentas e EPIs",
+      "NR-10 na prática"
+     ]
+    ],
+    [
+     "Instalações prediais",
+     [
+      "Circuitos de iluminação",
+      "Tomadas e pontos de força",
+      "Quadro de distribuição"
+     ]
+    ],
+    [
+     "Projetos e dimensionamento",
+     [
+      "Leitura de planta elétrica",
+      "Dimensionamento de cabos e disjuntores",
+      "Aterramento e proteção"
+     ]
+    ],
+    [
+     "Manutenção e trabalho",
+     [
+      "Diagnóstico de defeitos",
+      "Manutenção preventiva",
+      "Orçamento e atendimento ao cliente"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos e segurança elétrica",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos e segurança elétrica",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Conceitos e diagnóstico: tensão, corrente e potência"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "circuitos de iluminação",
+        "titulo": "Ferramentas e preparo: circuitos de iluminação"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "disjuntores",
+        "titulo": "Execução passo a passo: disjuntores"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "DR e DPS",
+        "titulo": "Prática, erros e ajustes: DR e DPS"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Aplicação completa: diagnóstico de defeitos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos e segurança elétrica",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "quadro de distribuição",
+        "titulo": "Conceitos e diagnóstico: quadro de distribuição"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "aterramento",
+        "titulo": "Ferramentas e preparo: aterramento"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "emendas e conexões",
+        "titulo": "Execução passo a passo: emendas e conexões"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "orçamento do serviço",
+        "titulo": "Prática, erros e ajustes: orçamento do serviço"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "multímetro e medições",
+        "titulo": "Aplicação completa: multímetro e medições"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos e segurança elétrica",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "leitura de planta",
+        "titulo": "Conceitos e diagnóstico: leitura de planta"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Execução passo a passo: tensão, corrente e potência"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "circuitos de iluminação",
+        "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "disjuntores",
+        "titulo": "Aplicação completa: disjuntores"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos e segurança elétrica",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "entrega e garantia",
+        "titulo": "Conceitos e diagnóstico: entrega e garantia"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "EPIs e NR-10",
+        "titulo": "Ferramentas e preparo: EPIs e NR-10"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "quadro de distribuição",
+        "titulo": "Execução passo a passo: quadro de distribuição"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "aterramento",
+        "titulo": "Prática, erros e ajustes: aterramento"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "emendas e conexões",
+        "titulo": "Aplicação completa: emendas e conexões"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Grandezas elétricas e medições",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de grandezas elétricas e medições",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Conceitos e diagnóstico: dimensionamento de cabos"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "leitura de planta",
+        "titulo": "Ferramentas e preparo: leitura de planta"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "manutenção preventiva",
+        "titulo": "Execução passo a passo: manutenção preventiva"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Prática, erros e ajustes: tensão, corrente e potência"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "circuitos de iluminação",
+        "titulo": "Aplicação completa: circuitos de iluminação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de grandezas elétricas e medições",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Conceitos e diagnóstico: diagnóstico de defeitos"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "entrega e garantia",
+        "titulo": "Ferramentas e preparo: entrega e garantia"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "EPIs e NR-10",
+        "titulo": "Execução passo a passo: EPIs e NR-10"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "quadro de distribuição",
+        "titulo": "Prática, erros e ajustes: quadro de distribuição"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "aterramento",
+        "titulo": "Aplicação completa: aterramento"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de grandezas elétricas e medições",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "multímetro e medições",
+        "titulo": "Conceitos e diagnóstico: multímetro e medições"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "interruptores e tomadas",
+        "titulo": "Ferramentas e preparo: interruptores e tomadas"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Execução passo a passo: dimensionamento de cabos"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "leitura de planta",
+        "titulo": "Prática, erros e ajustes: leitura de planta"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "manutenção preventiva",
+        "titulo": "Aplicação completa: manutenção preventiva"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de grandezas elétricas e medições",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "disjuntores",
+        "titulo": "Conceitos e diagnóstico: disjuntores"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "DR e DPS",
+        "titulo": "Ferramentas e preparo: DR e DPS"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Execução passo a passo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "entrega e garantia",
+        "titulo": "Prática, erros e ajustes: entrega e garantia"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "EPIs e NR-10",
+        "titulo": "Aplicação completa: EPIs e NR-10"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Ferramentas, EPIs e NR-10",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ferramentas, EPIs e NR-10",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "orçamento do serviço",
+        "titulo": "Conceitos e diagnóstico: orçamento do serviço"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "multímetro e medições",
+        "titulo": "Ferramentas e preparo: multímetro e medições"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "interruptores e tomadas",
+        "titulo": "Execução passo a passo: interruptores e tomadas"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Prática, erros e ajustes: dimensionamento de cabos"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "leitura de planta",
+        "titulo": "Aplicação completa: leitura de planta"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ferramentas, EPIs e NR-10",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "circuitos de iluminação",
+        "titulo": "Conceitos e diagnóstico: circuitos de iluminação"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "disjuntores",
+        "titulo": "Ferramentas e preparo: disjuntores"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "DR e DPS",
+        "titulo": "Execução passo a passo: DR e DPS"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Prática, erros e ajustes: diagnóstico de defeitos"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "entrega e garantia",
+        "titulo": "Aplicação completa: entrega e garantia"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ferramentas, EPIs e NR-10",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "aterramento",
+        "titulo": "Conceitos e diagnóstico: aterramento"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "emendas e conexões",
+        "titulo": "Ferramentas e preparo: emendas e conexões"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "orçamento do serviço",
+        "titulo": "Execução passo a passo: orçamento do serviço"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "multímetro e medições",
+        "titulo": "Prática, erros e ajustes: multímetro e medições"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "interruptores e tomadas",
+        "titulo": "Aplicação completa: interruptores e tomadas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ferramentas, EPIs e NR-10",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "manutenção preventiva",
+        "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "circuitos de iluminação",
+        "titulo": "Execução passo a passo: circuitos de iluminação"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "disjuntores",
+        "titulo": "Prática, erros e ajustes: disjuntores"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "DR e DPS",
+        "titulo": "Aplicação completa: DR e DPS"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Circuitos de iluminação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de circuitos de iluminação",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "quadro de distribuição",
+        "titulo": "Conceitos e diagnóstico: quadro de distribuição"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "aterramento",
+        "titulo": "Ferramentas e preparo: aterramento"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "emendas e conexões",
+        "titulo": "Execução passo a passo: emendas e conexões"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "orçamento do serviço",
+        "titulo": "Prática, erros e ajustes: orçamento do serviço"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "multímetro e medições",
+        "titulo": "Aplicação completa: multímetro e medições"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de circuitos de iluminação",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "leitura de planta",
+        "titulo": "Conceitos e diagnóstico: leitura de planta"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Execução passo a passo: tensão, corrente e potência"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "circuitos de iluminação",
+        "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "disjuntores",
+        "titulo": "Aplicação completa: disjuntores"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de circuitos de iluminação",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "entrega e garantia",
+        "titulo": "Conceitos e diagnóstico: entrega e garantia"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "EPIs e NR-10",
+        "titulo": "Ferramentas e preparo: EPIs e NR-10"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "quadro de distribuição",
+        "titulo": "Execução passo a passo: quadro de distribuição"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "aterramento",
+        "titulo": "Prática, erros e ajustes: aterramento"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "emendas e conexões",
+        "titulo": "Aplicação completa: emendas e conexões"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de circuitos de iluminação",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "interruptores e tomadas",
+        "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "leitura de planta",
+        "titulo": "Execução passo a passo: leitura de planta"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Aplicação completa: tensão, corrente e potência"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Tomadas e pontos de força",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de tomadas e pontos de força",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Conceitos e diagnóstico: diagnóstico de defeitos"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "entrega e garantia",
+        "titulo": "Ferramentas e preparo: entrega e garantia"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "EPIs e NR-10",
+        "titulo": "Execução passo a passo: EPIs e NR-10"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "quadro de distribuição",
+        "titulo": "Prática, erros e ajustes: quadro de distribuição"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "aterramento",
+        "titulo": "Aplicação completa: aterramento"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de tomadas e pontos de força",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "multímetro e medições",
+        "titulo": "Conceitos e diagnóstico: multímetro e medições"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "interruptores e tomadas",
+        "titulo": "Ferramentas e preparo: interruptores e tomadas"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Execução passo a passo: dimensionamento de cabos"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "leitura de planta",
+        "titulo": "Prática, erros e ajustes: leitura de planta"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "manutenção preventiva",
+        "titulo": "Aplicação completa: manutenção preventiva"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de tomadas e pontos de força",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "disjuntores",
+        "titulo": "Conceitos e diagnóstico: disjuntores"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "DR e DPS",
+        "titulo": "Ferramentas e preparo: DR e DPS"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Execução passo a passo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "entrega e garantia",
+        "titulo": "Prática, erros e ajustes: entrega e garantia"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "EPIs e NR-10",
+        "titulo": "Aplicação completa: EPIs e NR-10"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de tomadas e pontos de força",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "emendas e conexões",
+        "titulo": "Conceitos e diagnóstico: emendas e conexões"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "orçamento do serviço",
+        "titulo": "Ferramentas e preparo: orçamento do serviço"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "multímetro e medições",
+        "titulo": "Execução passo a passo: multímetro e medições"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "interruptores e tomadas",
+        "titulo": "Prática, erros e ajustes: interruptores e tomadas"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Aplicação completa: dimensionamento de cabos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Quadro de distribuição",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de quadro de distribuição",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "circuitos de iluminação",
+        "titulo": "Conceitos e diagnóstico: circuitos de iluminação"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "disjuntores",
+        "titulo": "Ferramentas e preparo: disjuntores"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "DR e DPS",
+        "titulo": "Execução passo a passo: DR e DPS"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Prática, erros e ajustes: diagnóstico de defeitos"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "entrega e garantia",
+        "titulo": "Aplicação completa: entrega e garantia"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de quadro de distribuição",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "aterramento",
+        "titulo": "Conceitos e diagnóstico: aterramento"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "emendas e conexões",
+        "titulo": "Ferramentas e preparo: emendas e conexões"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "orçamento do serviço",
+        "titulo": "Execução passo a passo: orçamento do serviço"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "multímetro e medições",
+        "titulo": "Prática, erros e ajustes: multímetro e medições"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "interruptores e tomadas",
+        "titulo": "Aplicação completa: interruptores e tomadas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de quadro de distribuição",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "manutenção preventiva",
+        "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "circuitos de iluminação",
+        "titulo": "Execução passo a passo: circuitos de iluminação"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "disjuntores",
+        "titulo": "Prática, erros e ajustes: disjuntores"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "DR e DPS",
+        "titulo": "Aplicação completa: DR e DPS"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de quadro de distribuição",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "EPIs e NR-10",
+        "titulo": "Conceitos e diagnóstico: EPIs e NR-10"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "quadro de distribuição",
+        "titulo": "Ferramentas e preparo: quadro de distribuição"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "aterramento",
+        "titulo": "Execução passo a passo: aterramento"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "emendas e conexões",
+        "titulo": "Prática, erros e ajustes: emendas e conexões"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "orçamento do serviço",
+        "titulo": "Aplicação completa: orçamento do serviço"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Leitura de planta elétrica",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de leitura de planta elétrica",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "leitura de planta",
+        "titulo": "Conceitos e diagnóstico: leitura de planta"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "manutenção preventiva",
+        "titulo": "Ferramentas e preparo: manutenção preventiva"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Execução passo a passo: tensão, corrente e potência"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "circuitos de iluminação",
+        "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "disjuntores",
+        "titulo": "Aplicação completa: disjuntores"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de leitura de planta elétrica",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "entrega e garantia",
+        "titulo": "Conceitos e diagnóstico: entrega e garantia"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "EPIs e NR-10",
+        "titulo": "Ferramentas e preparo: EPIs e NR-10"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "quadro de distribuição",
+        "titulo": "Execução passo a passo: quadro de distribuição"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "aterramento",
+        "titulo": "Prática, erros e ajustes: aterramento"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "emendas e conexões",
+        "titulo": "Aplicação completa: emendas e conexões"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de leitura de planta elétrica",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "interruptores e tomadas",
+        "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "leitura de planta",
+        "titulo": "Execução passo a passo: leitura de planta"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Aplicação completa: tensão, corrente e potência"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de leitura de planta elétrica",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "DR e DPS",
+        "titulo": "Conceitos e diagnóstico: DR e DPS"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Ferramentas e preparo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "entrega e garantia",
+        "titulo": "Execução passo a passo: entrega e garantia"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "EPIs e NR-10",
+        "titulo": "Prática, erros e ajustes: EPIs e NR-10"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "quadro de distribuição",
+        "titulo": "Aplicação completa: quadro de distribuição"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Dimensionamento de cabos e disjuntores",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de dimensionamento de cabos e disjuntores",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "multímetro e medições",
+        "titulo": "Conceitos e diagnóstico: multímetro e medições"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "interruptores e tomadas",
+        "titulo": "Ferramentas e preparo: interruptores e tomadas"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Execução passo a passo: dimensionamento de cabos"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "leitura de planta",
+        "titulo": "Prática, erros e ajustes: leitura de planta"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "manutenção preventiva",
+        "titulo": "Aplicação completa: manutenção preventiva"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de dimensionamento de cabos e disjuntores",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "disjuntores",
+        "titulo": "Conceitos e diagnóstico: disjuntores"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "DR e DPS",
+        "titulo": "Ferramentas e preparo: DR e DPS"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Execução passo a passo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "entrega e garantia",
+        "titulo": "Prática, erros e ajustes: entrega e garantia"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "EPIs e NR-10",
+        "titulo": "Aplicação completa: EPIs e NR-10"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de dimensionamento de cabos e disjuntores",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "emendas e conexões",
+        "titulo": "Conceitos e diagnóstico: emendas e conexões"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "orçamento do serviço",
+        "titulo": "Ferramentas e preparo: orçamento do serviço"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "multímetro e medições",
+        "titulo": "Execução passo a passo: multímetro e medições"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "interruptores e tomadas",
+        "titulo": "Prática, erros e ajustes: interruptores e tomadas"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Aplicação completa: dimensionamento de cabos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de dimensionamento de cabos e disjuntores",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Conceitos e diagnóstico: tensão, corrente e potência"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "circuitos de iluminação",
+        "titulo": "Ferramentas e preparo: circuitos de iluminação"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "disjuntores",
+        "titulo": "Execução passo a passo: disjuntores"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "DR e DPS",
+        "titulo": "Prática, erros e ajustes: DR e DPS"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Aplicação completa: diagnóstico de defeitos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Aterramento e proteção",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de aterramento e proteção",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "aterramento",
+        "titulo": "Conceitos e diagnóstico: aterramento"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "emendas e conexões",
+        "titulo": "Ferramentas e preparo: emendas e conexões"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "orçamento do serviço",
+        "titulo": "Execução passo a passo: orçamento do serviço"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "multímetro e medições",
+        "titulo": "Prática, erros e ajustes: multímetro e medições"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "interruptores e tomadas",
+        "titulo": "Aplicação completa: interruptores e tomadas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de aterramento e proteção",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "manutenção preventiva",
+        "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "circuitos de iluminação",
+        "titulo": "Execução passo a passo: circuitos de iluminação"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "disjuntores",
+        "titulo": "Prática, erros e ajustes: disjuntores"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "DR e DPS",
+        "titulo": "Aplicação completa: DR e DPS"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de aterramento e proteção",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "EPIs e NR-10",
+        "titulo": "Conceitos e diagnóstico: EPIs e NR-10"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "quadro de distribuição",
+        "titulo": "Ferramentas e preparo: quadro de distribuição"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "aterramento",
+        "titulo": "Execução passo a passo: aterramento"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "emendas e conexões",
+        "titulo": "Prática, erros e ajustes: emendas e conexões"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "orçamento do serviço",
+        "titulo": "Aplicação completa: orçamento do serviço"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de aterramento e proteção",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Conceitos e diagnóstico: dimensionamento de cabos"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "leitura de planta",
+        "titulo": "Ferramentas e preparo: leitura de planta"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "manutenção preventiva",
+        "titulo": "Execução passo a passo: manutenção preventiva"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Prática, erros e ajustes: tensão, corrente e potência"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "circuitos de iluminação",
+        "titulo": "Aplicação completa: circuitos de iluminação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Diagnóstico e manutenção",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de diagnóstico e manutenção",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "entrega e garantia",
+        "titulo": "Conceitos e diagnóstico: entrega e garantia"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "EPIs e NR-10",
+        "titulo": "Ferramentas e preparo: EPIs e NR-10"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "quadro de distribuição",
+        "titulo": "Execução passo a passo: quadro de distribuição"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "aterramento",
+        "titulo": "Prática, erros e ajustes: aterramento"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "emendas e conexões",
+        "titulo": "Aplicação completa: emendas e conexões"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de diagnóstico e manutenção",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "interruptores e tomadas",
+        "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "leitura de planta",
+        "titulo": "Execução passo a passo: leitura de planta"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "manutenção preventiva",
+        "titulo": "Prática, erros e ajustes: manutenção preventiva"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Aplicação completa: tensão, corrente e potência"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de diagnóstico e manutenção",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "DR e DPS",
+        "titulo": "Conceitos e diagnóstico: DR e DPS"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Ferramentas e preparo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "entrega e garantia",
+        "titulo": "Execução passo a passo: entrega e garantia"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "EPIs e NR-10",
+        "titulo": "Prática, erros e ajustes: EPIs e NR-10"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "quadro de distribuição",
+        "titulo": "Aplicação completa: quadro de distribuição"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de diagnóstico e manutenção",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "orçamento do serviço",
+        "titulo": "Conceitos e diagnóstico: orçamento do serviço"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "multímetro e medições",
+        "titulo": "Ferramentas e preparo: multímetro e medições"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "interruptores e tomadas",
+        "titulo": "Execução passo a passo: interruptores e tomadas"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Prática, erros e ajustes: dimensionamento de cabos"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "leitura de planta",
+        "titulo": "Aplicação completa: leitura de planta"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Orçamento, atendimento e profissão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de orçamento, atendimento e profissão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "disjuntores",
+        "titulo": "Conceitos e diagnóstico: disjuntores"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "DR e DPS",
+        "titulo": "Ferramentas e preparo: DR e DPS"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Execução passo a passo: diagnóstico de defeitos"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "entrega e garantia",
+        "titulo": "Prática, erros e ajustes: entrega e garantia"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "EPIs e NR-10",
+        "titulo": "Aplicação completa: EPIs e NR-10"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de orçamento, atendimento e profissão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "emendas e conexões",
+        "titulo": "Conceitos e diagnóstico: emendas e conexões"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "orçamento do serviço",
+        "titulo": "Ferramentas e preparo: orçamento do serviço"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "multímetro e medições",
+        "titulo": "Execução passo a passo: multímetro e medições"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "interruptores e tomadas",
+        "titulo": "Prática, erros e ajustes: interruptores e tomadas"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "dimensionamento de cabos",
+        "titulo": "Aplicação completa: dimensionamento de cabos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de orçamento, atendimento e profissão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "tensão, corrente e potência",
+        "titulo": "Conceitos e diagnóstico: tensão, corrente e potência"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "circuitos de iluminação",
+        "titulo": "Ferramentas e preparo: circuitos de iluminação"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "disjuntores",
+        "titulo": "Execução passo a passo: disjuntores"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "DR e DPS",
+        "titulo": "Prática, erros e ajustes: DR e DPS"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "diagnóstico de defeitos",
+        "titulo": "Aplicação completa: diagnóstico de defeitos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de orçamento, atendimento e profissão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "quadro de distribuição",
+        "titulo": "Conceitos e diagnóstico: quadro de distribuição"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "aterramento",
+        "titulo": "Ferramentas e preparo: aterramento"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "emendas e conexões",
+        "titulo": "Execução passo a passo: emendas e conexões"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "orçamento do serviço",
+        "titulo": "Prática, erros e ajustes: orçamento do serviço"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "multímetro e medições",
+        "titulo": "Aplicação completa: multímetro e medições"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "junho",
+ "titulo": "Quadro de distribuição",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de quadro de distribuição",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "circuitos de iluminação",
+     "titulo": "Conceitos e diagnóstico: circuitos de iluminação"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "disjuntores",
+     "titulo": "Ferramentas e preparo: disjuntores"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "DR e DPS",
+     "titulo": "Execução passo a passo: DR e DPS"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Prática, erros e ajustes: diagnóstico de defeitos"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "entrega e garantia",
+     "titulo": "Aplicação completa: entrega e garantia"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de quadro de distribuição",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "aterramento",
+     "titulo": "Conceitos e diagnóstico: aterramento"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "emendas e conexões",
+     "titulo": "Ferramentas e preparo: emendas e conexões"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "orçamento do serviço",
+     "titulo": "Execução passo a passo: orçamento do serviço"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "multímetro e medições",
+     "titulo": "Prática, erros e ajustes: multímetro e medições"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "interruptores e tomadas",
+     "titulo": "Aplicação completa: interruptores e tomadas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de quadro de distribuição",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "manutenção preventiva",
+     "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "circuitos de iluminação",
+     "titulo": "Execução passo a passo: circuitos de iluminação"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "disjuntores",
+     "titulo": "Prática, erros e ajustes: disjuntores"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "DR e DPS",
+     "titulo": "Aplicação completa: DR e DPS"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de quadro de distribuição",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "EPIs e NR-10",
+     "titulo": "Conceitos e diagnóstico: EPIs e NR-10"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "quadro de distribuição",
+     "titulo": "Ferramentas e preparo: quadro de distribuição"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "aterramento",
+     "titulo": "Execução passo a passo: aterramento"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "emendas e conexões",
+     "titulo": "Prática, erros e ajustes: emendas e conexões"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "orçamento do serviço",
+     "titulo": "Aplicação completa: orçamento do serviço"
+    }
+   ]
+  }
+ ]
+}

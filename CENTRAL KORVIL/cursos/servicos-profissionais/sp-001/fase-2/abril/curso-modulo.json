@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "abril",
+ "titulo": "Circuitos de iluminação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de circuitos de iluminação",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "quadro de distribuição",
+     "titulo": "Conceitos e diagnóstico: quadro de distribuição"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "aterramento",
+     "titulo": "Ferramentas e preparo: aterramento"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "emendas e conexões",
+     "titulo": "Execução passo a passo: emendas e conexões"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "orçamento do serviço",
+     "titulo": "Prática, erros e ajustes: orçamento do serviço"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "multímetro e medições",
+     "titulo": "Aplicação completa: multímetro e medições"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de circuitos de iluminação",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "leitura de planta",
+     "titulo": "Conceitos e diagnóstico: leitura de planta"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "manutenção preventiva",
+     "titulo": "Ferramentas e preparo: manutenção preventiva"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Execução passo a passo: tensão, corrente e potência"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "circuitos de iluminação",
+     "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "disjuntores",
+     "titulo": "Aplicação completa: disjuntores"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de circuitos de iluminação",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "entrega e garantia",
+     "titulo": "Conceitos e diagnóstico: entrega e garantia"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "EPIs e NR-10",
+     "titulo": "Ferramentas e preparo: EPIs e NR-10"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "quadro de distribuição",
+     "titulo": "Execução passo a passo: quadro de distribuição"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "aterramento",
+     "titulo": "Prática, erros e ajustes: aterramento"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "emendas e conexões",
+     "titulo": "Aplicação completa: emendas e conexões"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de circuitos de iluminação",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "interruptores e tomadas",
+     "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "leitura de planta",
+     "titulo": "Execução passo a passo: leitura de planta"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "manutenção preventiva",
+     "titulo": "Prática, erros e ajustes: manutenção preventiva"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Aplicação completa: tensão, corrente e potência"
+    }
+   ]
+  }
+ ]
+}

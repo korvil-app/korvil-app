@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "setembro",
+ "titulo": "Aterramento e proteção",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de aterramento e proteção",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "aterramento",
+     "titulo": "Conceitos e diagnóstico: aterramento"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "emendas e conexões",
+     "titulo": "Ferramentas e preparo: emendas e conexões"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "orçamento do serviço",
+     "titulo": "Execução passo a passo: orçamento do serviço"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "multímetro e medições",
+     "titulo": "Prática, erros e ajustes: multímetro e medições"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "interruptores e tomadas",
+     "titulo": "Aplicação completa: interruptores e tomadas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de aterramento e proteção",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "manutenção preventiva",
+     "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "circuitos de iluminação",
+     "titulo": "Execução passo a passo: circuitos de iluminação"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "disjuntores",
+     "titulo": "Prática, erros e ajustes: disjuntores"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "DR e DPS",
+     "titulo": "Aplicação completa: DR e DPS"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de aterramento e proteção",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "EPIs e NR-10",
+     "titulo": "Conceitos e diagnóstico: EPIs e NR-10"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "quadro de distribuição",
+     "titulo": "Ferramentas e preparo: quadro de distribuição"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "aterramento",
+     "titulo": "Execução passo a passo: aterramento"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "emendas e conexões",
+     "titulo": "Prática, erros e ajustes: emendas e conexões"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "orçamento do serviço",
+     "titulo": "Aplicação completa: orçamento do serviço"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de aterramento e proteção",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Conceitos e diagnóstico: dimensionamento de cabos"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "leitura de planta",
+     "titulo": "Ferramentas e preparo: leitura de planta"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "manutenção preventiva",
+     "titulo": "Execução passo a passo: manutenção preventiva"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Prática, erros e ajustes: tensão, corrente e potência"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "circuitos de iluminação",
+     "titulo": "Aplicação completa: circuitos de iluminação"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "agosto",
+ "titulo": "Dimensionamento de cabos e disjuntores",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de dimensionamento de cabos e disjuntores",
+   "aulas": [
+    {
+     "idx": 140,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "multímetro e medições",
+     "titulo": "Conceitos e diagnóstico: multímetro e medições"
+    },
+    {
+     "idx": 141,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "interruptores e tomadas",
+     "titulo": "Ferramentas e preparo: interruptores e tomadas"
+    },
+    {
+     "idx": 142,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Execução passo a passo: dimensionamento de cabos"
+    },
+    {
+     "idx": 143,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "leitura de planta",
+     "titulo": "Prática, erros e ajustes: leitura de planta"
+    },
+    {
+     "idx": 144,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "manutenção preventiva",
+     "titulo": "Aplicação completa: manutenção preventiva"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de dimensionamento de cabos e disjuntores",
+   "aulas": [
+    {
+     "idx": 145,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "disjuntores",
+     "titulo": "Conceitos e diagnóstico: disjuntores"
+    },
+    {
+     "idx": 146,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "DR e DPS",
+     "titulo": "Ferramentas e preparo: DR e DPS"
+    },
+    {
+     "idx": 147,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Execução passo a passo: diagnóstico de defeitos"
+    },
+    {
+     "idx": 148,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "entrega e garantia",
+     "titulo": "Prática, erros e ajustes: entrega e garantia"
+    },
+    {
+     "idx": 149,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "EPIs e NR-10",
+     "titulo": "Aplicação completa: EPIs e NR-10"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de dimensionamento de cabos e disjuntores",
+   "aulas": [
+    {
+     "idx": 150,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "emendas e conexões",
+     "titulo": "Conceitos e diagnóstico: emendas e conexões"
+    },
+    {
+     "idx": 151,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "orçamento do serviço",
+     "titulo": "Ferramentas e preparo: orçamento do serviço"
+    },
+    {
+     "idx": 152,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "multímetro e medições",
+     "titulo": "Execução passo a passo: multímetro e medições"
+    },
+    {
+     "idx": 153,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "interruptores e tomadas",
+     "titulo": "Prática, erros e ajustes: interruptores e tomadas"
+    },
+    {
+     "idx": 154,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Aplicação completa: dimensionamento de cabos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de dimensionamento de cabos e disjuntores",
+   "aulas": [
+    {
+     "idx": 155,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Conceitos e diagnóstico: tensão, corrente e potência"
+    },
+    {
+     "idx": 156,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "circuitos de iluminação",
+     "titulo": "Ferramentas e preparo: circuitos de iluminação"
+    },
+    {
+     "idx": 157,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "disjuntores",
+     "titulo": "Execução passo a passo: disjuntores"
+    },
+    {
+     "idx": 158,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "DR e DPS",
+     "titulo": "Prática, erros e ajustes: DR e DPS"
+    },
+    {
+     "idx": 159,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Aplicação completa: diagnóstico de defeitos"
+    }
+   ]
+  }
+ ]
+}

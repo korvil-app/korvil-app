@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "marco",
+ "titulo": "Ferramentas, EPIs e NR-10",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de ferramentas, EPIs e NR-10",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "orçamento do serviço",
+     "titulo": "Conceitos e diagnóstico: orçamento do serviço"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "multímetro e medições",
+     "titulo": "Ferramentas e preparo: multímetro e medições"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "interruptores e tomadas",
+     "titulo": "Execução passo a passo: interruptores e tomadas"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Prática, erros e ajustes: dimensionamento de cabos"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "leitura de planta",
+     "titulo": "Aplicação completa: leitura de planta"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de ferramentas, EPIs e NR-10",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "circuitos de iluminação",
+     "titulo": "Conceitos e diagnóstico: circuitos de iluminação"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "disjuntores",
+     "titulo": "Ferramentas e preparo: disjuntores"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "DR e DPS",
+     "titulo": "Execução passo a passo: DR e DPS"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Prática, erros e ajustes: diagnóstico de defeitos"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "entrega e garantia",
+     "titulo": "Aplicação completa: entrega e garantia"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de ferramentas, EPIs e NR-10",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "aterramento",
+     "titulo": "Conceitos e diagnóstico: aterramento"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "emendas e conexões",
+     "titulo": "Ferramentas e preparo: emendas e conexões"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "orçamento do serviço",
+     "titulo": "Execução passo a passo: orçamento do serviço"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "multímetro e medições",
+     "titulo": "Prática, erros e ajustes: multímetro e medições"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "interruptores e tomadas",
+     "titulo": "Aplicação completa: interruptores e tomadas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de ferramentas, EPIs e NR-10",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "manutenção preventiva",
+     "titulo": "Conceitos e diagnóstico: manutenção preventiva"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Ferramentas e preparo: tensão, corrente e potência"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "circuitos de iluminação",
+     "titulo": "Execução passo a passo: circuitos de iluminação"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "disjuntores",
+     "titulo": "Prática, erros e ajustes: disjuntores"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "DR e DPS",
+     "titulo": "Aplicação completa: DR e DPS"
+    }
+   ]
+  }
+ ]
+}

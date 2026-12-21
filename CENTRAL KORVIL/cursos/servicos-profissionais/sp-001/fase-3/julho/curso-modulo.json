@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "julho",
+ "titulo": "Leitura de planta elétrica",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de leitura de planta elétrica",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "leitura de planta",
+     "titulo": "Conceitos e diagnóstico: leitura de planta"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "manutenção preventiva",
+     "titulo": "Ferramentas e preparo: manutenção preventiva"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Execução passo a passo: tensão, corrente e potência"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "circuitos de iluminação",
+     "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "disjuntores",
+     "titulo": "Aplicação completa: disjuntores"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de leitura de planta elétrica",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "entrega e garantia",
+     "titulo": "Conceitos e diagnóstico: entrega e garantia"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "EPIs e NR-10",
+     "titulo": "Ferramentas e preparo: EPIs e NR-10"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "quadro de distribuição",
+     "titulo": "Execução passo a passo: quadro de distribuição"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "aterramento",
+     "titulo": "Prática, erros e ajustes: aterramento"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "emendas e conexões",
+     "titulo": "Aplicação completa: emendas e conexões"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de leitura de planta elétrica",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "interruptores e tomadas",
+     "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "leitura de planta",
+     "titulo": "Execução passo a passo: leitura de planta"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "manutenção preventiva",
+     "titulo": "Prática, erros e ajustes: manutenção preventiva"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Aplicação completa: tensão, corrente e potência"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de leitura de planta elétrica",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "DR e DPS",
+     "titulo": "Conceitos e diagnóstico: DR e DPS"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Ferramentas e preparo: diagnóstico de defeitos"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "entrega e garantia",
+     "titulo": "Execução passo a passo: entrega e garantia"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "EPIs e NR-10",
+     "titulo": "Prática, erros e ajustes: EPIs e NR-10"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "quadro de distribuição",
+     "titulo": "Aplicação completa: quadro de distribuição"
+    }
+   ]
+  }
+ ]
+}

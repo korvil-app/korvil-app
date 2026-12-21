@@ -1,0 +1,17 @@
+{
+ "id": "sp-001",
+ "titulo": "Eletricista Predial Completo",
+ "area": "servicos-profissionais",
+ "descricao": "Formação completa em instalações elétricas prediais. Aprenda projetos, execução, manutenção e normas NR-10. Teoria + prática com simuladores. Saída profissional garantida.",
+ "duracao": "8 meses",
+ "nivel": "Iniciante",
+ "preco": 497,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

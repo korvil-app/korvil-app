@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "maio",
+ "titulo": "Tomadas e pontos de força",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de tomadas e pontos de força",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Conceitos e diagnóstico: diagnóstico de defeitos"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "entrega e garantia",
+     "titulo": "Ferramentas e preparo: entrega e garantia"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "EPIs e NR-10",
+     "titulo": "Execução passo a passo: EPIs e NR-10"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "quadro de distribuição",
+     "titulo": "Prática, erros e ajustes: quadro de distribuição"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "aterramento",
+     "titulo": "Aplicação completa: aterramento"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de tomadas e pontos de força",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "multímetro e medições",
+     "titulo": "Conceitos e diagnóstico: multímetro e medições"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "interruptores e tomadas",
+     "titulo": "Ferramentas e preparo: interruptores e tomadas"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Execução passo a passo: dimensionamento de cabos"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "leitura de planta",
+     "titulo": "Prática, erros e ajustes: leitura de planta"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "manutenção preventiva",
+     "titulo": "Aplicação completa: manutenção preventiva"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de tomadas e pontos de força",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "disjuntores",
+     "titulo": "Conceitos e diagnóstico: disjuntores"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "DR e DPS",
+     "titulo": "Ferramentas e preparo: DR e DPS"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Execução passo a passo: diagnóstico de defeitos"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "entrega e garantia",
+     "titulo": "Prática, erros e ajustes: entrega e garantia"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "EPIs e NR-10",
+     "titulo": "Aplicação completa: EPIs e NR-10"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de tomadas e pontos de força",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "emendas e conexões",
+     "titulo": "Conceitos e diagnóstico: emendas e conexões"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "orçamento do serviço",
+     "titulo": "Ferramentas e preparo: orçamento do serviço"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "multímetro e medições",
+     "titulo": "Execução passo a passo: multímetro e medições"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "interruptores e tomadas",
+     "titulo": "Prática, erros e ajustes: interruptores e tomadas"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Aplicação completa: dimensionamento de cabos"
+    }
+   ]
+  }
+ ]
+}

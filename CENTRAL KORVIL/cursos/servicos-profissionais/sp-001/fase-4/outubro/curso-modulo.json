@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "outubro",
+ "titulo": "Diagnóstico e manutenção",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de diagnóstico e manutenção",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "entrega e garantia",
+     "titulo": "Conceitos e diagnóstico: entrega e garantia"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "EPIs e NR-10",
+     "titulo": "Ferramentas e preparo: EPIs e NR-10"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "quadro de distribuição",
+     "titulo": "Execução passo a passo: quadro de distribuição"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "aterramento",
+     "titulo": "Prática, erros e ajustes: aterramento"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "emendas e conexões",
+     "titulo": "Aplicação completa: emendas e conexões"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de diagnóstico e manutenção",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "interruptores e tomadas",
+     "titulo": "Conceitos e diagnóstico: interruptores e tomadas"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Ferramentas e preparo: dimensionamento de cabos"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "leitura de planta",
+     "titulo": "Execução passo a passo: leitura de planta"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "manutenção preventiva",
+     "titulo": "Prática, erros e ajustes: manutenção preventiva"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Aplicação completa: tensão, corrente e potência"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de diagnóstico e manutenção",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "DR e DPS",
+     "titulo": "Conceitos e diagnóstico: DR e DPS"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Ferramentas e preparo: diagnóstico de defeitos"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "entrega e garantia",
+     "titulo": "Execução passo a passo: entrega e garantia"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "EPIs e NR-10",
+     "titulo": "Prática, erros e ajustes: EPIs e NR-10"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "quadro de distribuição",
+     "titulo": "Aplicação completa: quadro de distribuição"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de diagnóstico e manutenção",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "orçamento do serviço",
+     "titulo": "Conceitos e diagnóstico: orçamento do serviço"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "multímetro e medições",
+     "titulo": "Ferramentas e preparo: multímetro e medições"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "interruptores e tomadas",
+     "titulo": "Execução passo a passo: interruptores e tomadas"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "dimensionamento de cabos",
+     "titulo": "Prática, erros e ajustes: dimensionamento de cabos"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "leitura de planta",
+     "titulo": "Aplicação completa: leitura de planta"
+    }
+   ]
+  }
+ ]
+}

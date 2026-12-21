@@ -1,0 +1,195 @@
+{
+ "curso": "sp-001",
+ "mes": "janeiro",
+ "titulo": "Fundamentos e segurança elétrica",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de fundamentos e segurança elétrica",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Conceitos e diagnóstico: tensão, corrente e potência"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "circuitos de iluminação",
+     "titulo": "Ferramentas e preparo: circuitos de iluminação"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "disjuntores",
+     "titulo": "Execução passo a passo: disjuntores"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "DR e DPS",
+     "titulo": "Prática, erros e ajustes: DR e DPS"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "diagnóstico de defeitos",
+     "titulo": "Aplicação completa: diagnóstico de defeitos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de fundamentos e segurança elétrica",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "quadro de distribuição",
+     "titulo": "Conceitos e diagnóstico: quadro de distribuição"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "aterramento",
+     "titulo": "Ferramentas e preparo: aterramento"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "emendas e conexões",
+     "titulo": "Execução passo a passo: emendas e conexões"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "orçamento do serviço",
+     "titulo": "Prática, erros e ajustes: orçamento do serviço"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "multímetro e medições",
+     "titulo": "Aplicação completa: multímetro e medições"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de fundamentos e segurança elétrica",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "leitura de planta",
+     "titulo": "Conceitos e diagnóstico: leitura de planta"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "manutenção preventiva",
+     "titulo": "Ferramentas e preparo: manutenção preventiva"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "tensão, corrente e potência",
+     "titulo": "Execução passo a passo: tensão, corrente e potência"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "circuitos de iluminação",
+     "titulo": "Prática, erros e ajustes: circuitos de iluminação"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "disjuntores",
+     "titulo": "Aplicação completa: disjuntores"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de fundamentos e segurança elétrica",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "entrega e garantia",
+     "titulo": "Conceitos e diagnóstico: entrega e garantia"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "EPIs e NR-10",
+     "titulo": "Ferramentas e preparo: EPIs e NR-10"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "quadro de distribuição",
+     "titulo": "Execução passo a passo: quadro de distribuição"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "aterramento",
+     "titulo": "Prática, erros e ajustes: aterramento"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "emendas e conexões",
+     "titulo": "Aplicação completa: emendas e conexões"
+    }
+   ]
+  }
+ ]
+}
