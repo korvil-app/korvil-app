@@ -1,0 +1,195 @@
+{
+ "curso": "sp-002",
+ "mes": "outubro",
+ "titulo": "Combinação de cores e acabamento",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de combinação de cores e acabamento",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "orçamento por m²",
+     "titulo": "Conceitos e diagnóstico: orçamento por m²"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "correção de trincas",
+     "titulo": "Ferramentas e preparo: correção de trincas"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "escolha da tinta",
+     "titulo": "Execução passo a passo: escolha da tinta"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "pistola e compressor",
+     "titulo": "Prática, erros e ajustes: pistola e compressor"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "grafiato",
+     "titulo": "Aplicação completa: grafiato"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de combinação de cores e acabamento",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "seladores e fundos",
+     "titulo": "Conceitos e diagnóstico: seladores e fundos"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "recortes com pincel",
+     "titulo": "Ferramentas e preparo: recortes com pincel"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "texturas",
+     "titulo": "Execução passo a passo: texturas"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "combinação de cores",
+     "titulo": "Prática, erros e ajustes: combinação de cores"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "preparo da parede",
+     "titulo": "Aplicação completa: preparo da parede"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de combinação de cores e acabamento",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "fachadas",
+     "titulo": "Conceitos e diagnóstico: fachadas"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cimento queimado",
+     "titulo": "Ferramentas e preparo: cimento queimado"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "orçamento por m²",
+     "titulo": "Execução passo a passo: orçamento por m²"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "correção de trincas",
+     "titulo": "Prática, erros e ajustes: correção de trincas"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "escolha da tinta",
+     "titulo": "Aplicação completa: escolha da tinta"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de combinação de cores e acabamento",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cálculo de material",
+     "titulo": "Conceitos e diagnóstico: cálculo de material"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "lixamento",
+     "titulo": "Ferramentas e preparo: lixamento"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "seladores e fundos",
+     "titulo": "Execução passo a passo: seladores e fundos"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "recortes com pincel",
+     "titulo": "Prática, erros e ajustes: recortes com pincel"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "texturas",
+     "titulo": "Aplicação completa: texturas"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sp-002",
+ "mes": "abril",
+ "titulo": "Tintas, fundos e materiais",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de tintas, fundos e materiais",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "escolha da tinta",
+     "titulo": "Conceitos e diagnóstico: escolha da tinta"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "pistola e compressor",
+     "titulo": "Ferramentas e preparo: pistola e compressor"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "grafiato",
+     "titulo": "Execução passo a passo: grafiato"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "cálculo de material",
+     "titulo": "Prática, erros e ajustes: cálculo de material"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "lixamento",
+     "titulo": "Aplicação completa: lixamento"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de tintas, fundos e materiais",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "texturas",
+     "titulo": "Conceitos e diagnóstico: texturas"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "combinação de cores",
+     "titulo": "Ferramentas e preparo: combinação de cores"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "preparo da parede",
+     "titulo": "Execução passo a passo: preparo da parede"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "tratamento de umidade",
+     "titulo": "Prática, erros e ajustes: tratamento de umidade"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "técnica de rolo",
+     "titulo": "Aplicação completa: técnica de rolo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de tintas, fundos e materiais",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "orçamento por m²",
+     "titulo": "Conceitos e diagnóstico: orçamento por m²"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "correção de trincas",
+     "titulo": "Ferramentas e preparo: correção de trincas"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "escolha da tinta",
+     "titulo": "Execução passo a passo: escolha da tinta"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "pistola e compressor",
+     "titulo": "Prática, erros e ajustes: pistola e compressor"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "grafiato",
+     "titulo": "Aplicação completa: grafiato"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de tintas, fundos e materiais",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "seladores e fundos",
+     "titulo": "Conceitos e diagnóstico: seladores e fundos"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "recortes com pincel",
+     "titulo": "Ferramentas e preparo: recortes com pincel"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "texturas",
+     "titulo": "Execução passo a passo: texturas"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "combinação de cores",
+     "titulo": "Prática, erros e ajustes: combinação de cores"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "preparo da parede",
+     "titulo": "Aplicação completa: preparo da parede"
+    }
+   ]
+  }
+ ]
+}

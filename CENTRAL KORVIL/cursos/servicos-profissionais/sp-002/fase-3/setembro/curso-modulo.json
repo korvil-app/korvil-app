@@ -1,0 +1,195 @@
+{
+ "curso": "sp-002",
+ "mes": "setembro",
+ "titulo": "Efeito cimento queimado",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de efeito cimento queimado",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "pistola e compressor",
+     "titulo": "Conceitos e diagnóstico: pistola e compressor"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "grafiato",
+     "titulo": "Ferramentas e preparo: grafiato"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "cálculo de material",
+     "titulo": "Execução passo a passo: cálculo de material"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "lixamento",
+     "titulo": "Prática, erros e ajustes: lixamento"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "seladores e fundos",
+     "titulo": "Aplicação completa: seladores e fundos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de efeito cimento queimado",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "combinação de cores",
+     "titulo": "Conceitos e diagnóstico: combinação de cores"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "preparo da parede",
+     "titulo": "Ferramentas e preparo: preparo da parede"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "tratamento de umidade",
+     "titulo": "Execução passo a passo: tratamento de umidade"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "técnica de rolo",
+     "titulo": "Prática, erros e ajustes: técnica de rolo"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "fachadas",
+     "titulo": "Aplicação completa: fachadas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de efeito cimento queimado",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "correção de trincas",
+     "titulo": "Conceitos e diagnóstico: correção de trincas"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "escolha da tinta",
+     "titulo": "Ferramentas e preparo: escolha da tinta"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "pistola e compressor",
+     "titulo": "Execução passo a passo: pistola e compressor"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "grafiato",
+     "titulo": "Prática, erros e ajustes: grafiato"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "cálculo de material",
+     "titulo": "Aplicação completa: cálculo de material"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de efeito cimento queimado",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "recortes com pincel",
+     "titulo": "Conceitos e diagnóstico: recortes com pincel"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "texturas",
+     "titulo": "Ferramentas e preparo: texturas"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "combinação de cores",
+     "titulo": "Execução passo a passo: combinação de cores"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "preparo da parede",
+     "titulo": "Prática, erros e ajustes: preparo da parede"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "tratamento de umidade",
+     "titulo": "Aplicação completa: tratamento de umidade"
+    }
+   ]
+  }
+ ]
+}

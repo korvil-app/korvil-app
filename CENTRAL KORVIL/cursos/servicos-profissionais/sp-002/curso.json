@@ -1,0 +1,17 @@
+{
+ "id": "sp-002",
+ "titulo": "Pintura Predial e Decorativa",
+ "area": "servicos-profissionais",
+ "descricao": "Curso completo de pintura: preparo de superfície, técnicas de rolo, pistola e pincel, efeitos decorativos, texturas e orçamento. Inclui apostila e certificado.",
+ "duracao": "4 meses",
+ "nivel": "Iniciante",
+ "preco": 297,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

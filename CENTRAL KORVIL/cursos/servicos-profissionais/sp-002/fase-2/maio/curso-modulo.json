@@ -1,0 +1,195 @@
+{
+ "curso": "sp-002",
+ "mes": "maio",
+ "titulo": "Rolo e pincel sem marcas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de rolo e pincel sem marcas",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "cimento queimado",
+     "titulo": "Conceitos e diagnóstico: cimento queimado"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "orçamento por m²",
+     "titulo": "Ferramentas e preparo: orçamento por m²"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "correção de trincas",
+     "titulo": "Execução passo a passo: correção de trincas"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "escolha da tinta",
+     "titulo": "Prática, erros e ajustes: escolha da tinta"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "pistola e compressor",
+     "titulo": "Aplicação completa: pistola e compressor"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de rolo e pincel sem marcas",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "lixamento",
+     "titulo": "Conceitos e diagnóstico: lixamento"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "seladores e fundos",
+     "titulo": "Ferramentas e preparo: seladores e fundos"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "recortes com pincel",
+     "titulo": "Execução passo a passo: recortes com pincel"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "texturas",
+     "titulo": "Prática, erros e ajustes: texturas"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "combinação de cores",
+     "titulo": "Aplicação completa: combinação de cores"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de rolo e pincel sem marcas",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "técnica de rolo",
+     "titulo": "Conceitos e diagnóstico: técnica de rolo"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "fachadas",
+     "titulo": "Ferramentas e preparo: fachadas"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "cimento queimado",
+     "titulo": "Execução passo a passo: cimento queimado"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "orçamento por m²",
+     "titulo": "Prática, erros e ajustes: orçamento por m²"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "correção de trincas",
+     "titulo": "Aplicação completa: correção de trincas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de rolo e pincel sem marcas",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "grafiato",
+     "titulo": "Conceitos e diagnóstico: grafiato"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "cálculo de material",
+     "titulo": "Ferramentas e preparo: cálculo de material"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "lixamento",
+     "titulo": "Execução passo a passo: lixamento"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "seladores e fundos",
+     "titulo": "Prática, erros e ajustes: seladores e fundos"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "recortes com pincel",
+     "titulo": "Aplicação completa: recortes com pincel"
+    }
+   ]
+  }
+ ]
+}

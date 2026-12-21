@@ -1,0 +1,2223 @@
+{
+ "curso": "sp-002",
+ "titulo": "Pintura Predial e Decorativa",
+ "formacao": {
+  "curso": {
+   "id": "sp-002",
+   "t": "Pintura Predial e Decorativa",
+   "a": "servicos-profissionais",
+   "p": 297,
+   "d": "4 meses",
+   "n": "Iniciante",
+   "desc": "Curso completo de pintura: preparo de superfície, técnicas de rolo, pistola e pincel, efeitos decorativos, texturas e orçamento. Inclui apostila e certificado.",
+   "mods": [
+    [
+     "Preparo de superfície",
+     [
+      "Limpeza e lixamento",
+      "Correção de trincas e umidade",
+      "Seladores e fundos"
+     ]
+    ],
+    [
+     "Técnicas de aplicação",
+     [
+      "Rolo e pincel sem marcas",
+      "Pistola e compressor",
+      "Pintura de fachadas"
+     ]
+    ],
+    [
+     "Efeitos decorativos",
+     [
+      "Texturas e grafiato",
+      "Efeito cimento queimado",
+      "Combinação de cores"
+     ]
+    ],
+    [
+     "Profissão e orçamento",
+     [
+      "Cálculo de material",
+      "Orçamento por m²",
+      "Entrega e garantia do serviço"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Preparo de superfície",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de preparo de superfície",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "preparo da parede",
+        "titulo": "Conceitos e diagnóstico: preparo da parede"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "tratamento de umidade",
+        "titulo": "Ferramentas e preparo: tratamento de umidade"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "técnica de rolo",
+        "titulo": "Execução passo a passo: técnica de rolo"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "fachadas",
+        "titulo": "Prática, erros e ajustes: fachadas"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "cimento queimado",
+        "titulo": "Aplicação completa: cimento queimado"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de preparo de superfície",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "escolha da tinta",
+        "titulo": "Conceitos e diagnóstico: escolha da tinta"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pistola e compressor",
+        "titulo": "Ferramentas e preparo: pistola e compressor"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "grafiato",
+        "titulo": "Execução passo a passo: grafiato"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cálculo de material",
+        "titulo": "Prática, erros e ajustes: cálculo de material"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "lixamento",
+        "titulo": "Aplicação completa: lixamento"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de preparo de superfície",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "texturas",
+        "titulo": "Conceitos e diagnóstico: texturas"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "combinação de cores",
+        "titulo": "Ferramentas e preparo: combinação de cores"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "preparo da parede",
+        "titulo": "Execução passo a passo: preparo da parede"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "tratamento de umidade",
+        "titulo": "Prática, erros e ajustes: tratamento de umidade"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "técnica de rolo",
+        "titulo": "Aplicação completa: técnica de rolo"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de preparo de superfície",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "orçamento por m²",
+        "titulo": "Conceitos e diagnóstico: orçamento por m²"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "correção de trincas",
+        "titulo": "Ferramentas e preparo: correção de trincas"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "escolha da tinta",
+        "titulo": "Execução passo a passo: escolha da tinta"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pistola e compressor",
+        "titulo": "Prática, erros e ajustes: pistola e compressor"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "grafiato",
+        "titulo": "Aplicação completa: grafiato"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Limpeza, lixamento e correção",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de limpeza, lixamento e correção",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "recortes com pincel",
+        "titulo": "Conceitos e diagnóstico: recortes com pincel"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "texturas",
+        "titulo": "Ferramentas e preparo: texturas"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "combinação de cores",
+        "titulo": "Execução passo a passo: combinação de cores"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "preparo da parede",
+        "titulo": "Prática, erros e ajustes: preparo da parede"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "tratamento de umidade",
+        "titulo": "Aplicação completa: tratamento de umidade"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de limpeza, lixamento e correção",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "cimento queimado",
+        "titulo": "Conceitos e diagnóstico: cimento queimado"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "orçamento por m²",
+        "titulo": "Ferramentas e preparo: orçamento por m²"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "correção de trincas",
+        "titulo": "Execução passo a passo: correção de trincas"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "escolha da tinta",
+        "titulo": "Prática, erros e ajustes: escolha da tinta"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pistola e compressor",
+        "titulo": "Aplicação completa: pistola e compressor"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de limpeza, lixamento e correção",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "lixamento",
+        "titulo": "Conceitos e diagnóstico: lixamento"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "seladores e fundos",
+        "titulo": "Ferramentas e preparo: seladores e fundos"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "recortes com pincel",
+        "titulo": "Execução passo a passo: recortes com pincel"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "texturas",
+        "titulo": "Prática, erros e ajustes: texturas"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "combinação de cores",
+        "titulo": "Aplicação completa: combinação de cores"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de limpeza, lixamento e correção",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "técnica de rolo",
+        "titulo": "Conceitos e diagnóstico: técnica de rolo"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "fachadas",
+        "titulo": "Ferramentas e preparo: fachadas"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "cimento queimado",
+        "titulo": "Execução passo a passo: cimento queimado"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "orçamento por m²",
+        "titulo": "Prática, erros e ajustes: orçamento por m²"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "correção de trincas",
+        "titulo": "Aplicação completa: correção de trincas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Trincas, umidade e seladores",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de trincas, umidade e seladores",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cálculo de material",
+        "titulo": "Conceitos e diagnóstico: cálculo de material"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "lixamento",
+        "titulo": "Ferramentas e preparo: lixamento"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "seladores e fundos",
+        "titulo": "Execução passo a passo: seladores e fundos"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "recortes com pincel",
+        "titulo": "Prática, erros e ajustes: recortes com pincel"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "texturas",
+        "titulo": "Aplicação completa: texturas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de trincas, umidade e seladores",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "tratamento de umidade",
+        "titulo": "Conceitos e diagnóstico: tratamento de umidade"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "técnica de rolo",
+        "titulo": "Ferramentas e preparo: técnica de rolo"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "fachadas",
+        "titulo": "Execução passo a passo: fachadas"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cimento queimado",
+        "titulo": "Prática, erros e ajustes: cimento queimado"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "orçamento por m²",
+        "titulo": "Aplicação completa: orçamento por m²"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de trincas, umidade e seladores",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pistola e compressor",
+        "titulo": "Conceitos e diagnóstico: pistola e compressor"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "grafiato",
+        "titulo": "Ferramentas e preparo: grafiato"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cálculo de material",
+        "titulo": "Execução passo a passo: cálculo de material"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "lixamento",
+        "titulo": "Prática, erros e ajustes: lixamento"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "seladores e fundos",
+        "titulo": "Aplicação completa: seladores e fundos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de trincas, umidade e seladores",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "combinação de cores",
+        "titulo": "Conceitos e diagnóstico: combinação de cores"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "preparo da parede",
+        "titulo": "Ferramentas e preparo: preparo da parede"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "tratamento de umidade",
+        "titulo": "Execução passo a passo: tratamento de umidade"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "técnica de rolo",
+        "titulo": "Prática, erros e ajustes: técnica de rolo"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "fachadas",
+        "titulo": "Aplicação completa: fachadas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Tintas, fundos e materiais",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de tintas, fundos e materiais",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "escolha da tinta",
+        "titulo": "Conceitos e diagnóstico: escolha da tinta"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pistola e compressor",
+        "titulo": "Ferramentas e preparo: pistola e compressor"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "grafiato",
+        "titulo": "Execução passo a passo: grafiato"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cálculo de material",
+        "titulo": "Prática, erros e ajustes: cálculo de material"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "lixamento",
+        "titulo": "Aplicação completa: lixamento"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de tintas, fundos e materiais",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "texturas",
+        "titulo": "Conceitos e diagnóstico: texturas"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "combinação de cores",
+        "titulo": "Ferramentas e preparo: combinação de cores"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "preparo da parede",
+        "titulo": "Execução passo a passo: preparo da parede"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "tratamento de umidade",
+        "titulo": "Prática, erros e ajustes: tratamento de umidade"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "técnica de rolo",
+        "titulo": "Aplicação completa: técnica de rolo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de tintas, fundos e materiais",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "orçamento por m²",
+        "titulo": "Conceitos e diagnóstico: orçamento por m²"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "correção de trincas",
+        "titulo": "Ferramentas e preparo: correção de trincas"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "escolha da tinta",
+        "titulo": "Execução passo a passo: escolha da tinta"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pistola e compressor",
+        "titulo": "Prática, erros e ajustes: pistola e compressor"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "grafiato",
+        "titulo": "Aplicação completa: grafiato"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de tintas, fundos e materiais",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "seladores e fundos",
+        "titulo": "Conceitos e diagnóstico: seladores e fundos"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "recortes com pincel",
+        "titulo": "Ferramentas e preparo: recortes com pincel"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "texturas",
+        "titulo": "Execução passo a passo: texturas"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "combinação de cores",
+        "titulo": "Prática, erros e ajustes: combinação de cores"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "preparo da parede",
+        "titulo": "Aplicação completa: preparo da parede"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Rolo e pincel sem marcas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de rolo e pincel sem marcas",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cimento queimado",
+        "titulo": "Conceitos e diagnóstico: cimento queimado"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "orçamento por m²",
+        "titulo": "Ferramentas e preparo: orçamento por m²"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "correção de trincas",
+        "titulo": "Execução passo a passo: correção de trincas"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "escolha da tinta",
+        "titulo": "Prática, erros e ajustes: escolha da tinta"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "pistola e compressor",
+        "titulo": "Aplicação completa: pistola e compressor"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de rolo e pincel sem marcas",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "lixamento",
+        "titulo": "Conceitos e diagnóstico: lixamento"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "seladores e fundos",
+        "titulo": "Ferramentas e preparo: seladores e fundos"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "recortes com pincel",
+        "titulo": "Execução passo a passo: recortes com pincel"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "texturas",
+        "titulo": "Prática, erros e ajustes: texturas"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "combinação de cores",
+        "titulo": "Aplicação completa: combinação de cores"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de rolo e pincel sem marcas",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "técnica de rolo",
+        "titulo": "Conceitos e diagnóstico: técnica de rolo"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "fachadas",
+        "titulo": "Ferramentas e preparo: fachadas"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cimento queimado",
+        "titulo": "Execução passo a passo: cimento queimado"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "orçamento por m²",
+        "titulo": "Prática, erros e ajustes: orçamento por m²"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "correção de trincas",
+        "titulo": "Aplicação completa: correção de trincas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de rolo e pincel sem marcas",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "grafiato",
+        "titulo": "Conceitos e diagnóstico: grafiato"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cálculo de material",
+        "titulo": "Ferramentas e preparo: cálculo de material"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "lixamento",
+        "titulo": "Execução passo a passo: lixamento"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "seladores e fundos",
+        "titulo": "Prática, erros e ajustes: seladores e fundos"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "recortes com pincel",
+        "titulo": "Aplicação completa: recortes com pincel"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Pistola e compressor",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pistola e compressor",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "tratamento de umidade",
+        "titulo": "Conceitos e diagnóstico: tratamento de umidade"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "técnica de rolo",
+        "titulo": "Ferramentas e preparo: técnica de rolo"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "fachadas",
+        "titulo": "Execução passo a passo: fachadas"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cimento queimado",
+        "titulo": "Prática, erros e ajustes: cimento queimado"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "orçamento por m²",
+        "titulo": "Aplicação completa: orçamento por m²"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pistola e compressor",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "pistola e compressor",
+        "titulo": "Conceitos e diagnóstico: pistola e compressor"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "grafiato",
+        "titulo": "Ferramentas e preparo: grafiato"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cálculo de material",
+        "titulo": "Execução passo a passo: cálculo de material"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "lixamento",
+        "titulo": "Prática, erros e ajustes: lixamento"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "seladores e fundos",
+        "titulo": "Aplicação completa: seladores e fundos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pistola e compressor",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "combinação de cores",
+        "titulo": "Conceitos e diagnóstico: combinação de cores"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "preparo da parede",
+        "titulo": "Ferramentas e preparo: preparo da parede"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "tratamento de umidade",
+        "titulo": "Execução passo a passo: tratamento de umidade"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "técnica de rolo",
+        "titulo": "Prática, erros e ajustes: técnica de rolo"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "fachadas",
+        "titulo": "Aplicação completa: fachadas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pistola e compressor",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "correção de trincas",
+        "titulo": "Conceitos e diagnóstico: correção de trincas"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "escolha da tinta",
+        "titulo": "Ferramentas e preparo: escolha da tinta"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "pistola e compressor",
+        "titulo": "Execução passo a passo: pistola e compressor"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "grafiato",
+        "titulo": "Prática, erros e ajustes: grafiato"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cálculo de material",
+        "titulo": "Aplicação completa: cálculo de material"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Pintura de fachadas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pintura de fachadas",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "texturas",
+        "titulo": "Conceitos e diagnóstico: texturas"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "combinação de cores",
+        "titulo": "Ferramentas e preparo: combinação de cores"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "preparo da parede",
+        "titulo": "Execução passo a passo: preparo da parede"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "tratamento de umidade",
+        "titulo": "Prática, erros e ajustes: tratamento de umidade"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "técnica de rolo",
+        "titulo": "Aplicação completa: técnica de rolo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pintura de fachadas",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "orçamento por m²",
+        "titulo": "Conceitos e diagnóstico: orçamento por m²"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "correção de trincas",
+        "titulo": "Ferramentas e preparo: correção de trincas"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "escolha da tinta",
+        "titulo": "Execução passo a passo: escolha da tinta"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "pistola e compressor",
+        "titulo": "Prática, erros e ajustes: pistola e compressor"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "grafiato",
+        "titulo": "Aplicação completa: grafiato"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pintura de fachadas",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "seladores e fundos",
+        "titulo": "Conceitos e diagnóstico: seladores e fundos"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "recortes com pincel",
+        "titulo": "Ferramentas e preparo: recortes com pincel"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "texturas",
+        "titulo": "Execução passo a passo: texturas"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "combinação de cores",
+        "titulo": "Prática, erros e ajustes: combinação de cores"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "preparo da parede",
+        "titulo": "Aplicação completa: preparo da parede"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pintura de fachadas",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "fachadas",
+        "titulo": "Conceitos e diagnóstico: fachadas"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cimento queimado",
+        "titulo": "Ferramentas e preparo: cimento queimado"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "orçamento por m²",
+        "titulo": "Execução passo a passo: orçamento por m²"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "correção de trincas",
+        "titulo": "Prática, erros e ajustes: correção de trincas"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "escolha da tinta",
+        "titulo": "Aplicação completa: escolha da tinta"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Texturas e grafiato",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de texturas e grafiato",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "lixamento",
+        "titulo": "Conceitos e diagnóstico: lixamento"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "seladores e fundos",
+        "titulo": "Ferramentas e preparo: seladores e fundos"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "recortes com pincel",
+        "titulo": "Execução passo a passo: recortes com pincel"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "texturas",
+        "titulo": "Prática, erros e ajustes: texturas"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "combinação de cores",
+        "titulo": "Aplicação completa: combinação de cores"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de texturas e grafiato",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "técnica de rolo",
+        "titulo": "Conceitos e diagnóstico: técnica de rolo"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "fachadas",
+        "titulo": "Ferramentas e preparo: fachadas"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cimento queimado",
+        "titulo": "Execução passo a passo: cimento queimado"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "orçamento por m²",
+        "titulo": "Prática, erros e ajustes: orçamento por m²"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "correção de trincas",
+        "titulo": "Aplicação completa: correção de trincas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de texturas e grafiato",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "grafiato",
+        "titulo": "Conceitos e diagnóstico: grafiato"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cálculo de material",
+        "titulo": "Ferramentas e preparo: cálculo de material"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "lixamento",
+        "titulo": "Execução passo a passo: lixamento"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "seladores e fundos",
+        "titulo": "Prática, erros e ajustes: seladores e fundos"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "recortes com pincel",
+        "titulo": "Aplicação completa: recortes com pincel"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de texturas e grafiato",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "preparo da parede",
+        "titulo": "Conceitos e diagnóstico: preparo da parede"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "tratamento de umidade",
+        "titulo": "Ferramentas e preparo: tratamento de umidade"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "técnica de rolo",
+        "titulo": "Execução passo a passo: técnica de rolo"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "fachadas",
+        "titulo": "Prática, erros e ajustes: fachadas"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cimento queimado",
+        "titulo": "Aplicação completa: cimento queimado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Efeito cimento queimado",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de efeito cimento queimado",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "pistola e compressor",
+        "titulo": "Conceitos e diagnóstico: pistola e compressor"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "grafiato",
+        "titulo": "Ferramentas e preparo: grafiato"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cálculo de material",
+        "titulo": "Execução passo a passo: cálculo de material"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "lixamento",
+        "titulo": "Prática, erros e ajustes: lixamento"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "seladores e fundos",
+        "titulo": "Aplicação completa: seladores e fundos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de efeito cimento queimado",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "combinação de cores",
+        "titulo": "Conceitos e diagnóstico: combinação de cores"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "preparo da parede",
+        "titulo": "Ferramentas e preparo: preparo da parede"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "tratamento de umidade",
+        "titulo": "Execução passo a passo: tratamento de umidade"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "técnica de rolo",
+        "titulo": "Prática, erros e ajustes: técnica de rolo"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "fachadas",
+        "titulo": "Aplicação completa: fachadas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de efeito cimento queimado",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "correção de trincas",
+        "titulo": "Conceitos e diagnóstico: correção de trincas"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "escolha da tinta",
+        "titulo": "Ferramentas e preparo: escolha da tinta"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "pistola e compressor",
+        "titulo": "Execução passo a passo: pistola e compressor"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "grafiato",
+        "titulo": "Prática, erros e ajustes: grafiato"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cálculo de material",
+        "titulo": "Aplicação completa: cálculo de material"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de efeito cimento queimado",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "recortes com pincel",
+        "titulo": "Conceitos e diagnóstico: recortes com pincel"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "texturas",
+        "titulo": "Ferramentas e preparo: texturas"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "combinação de cores",
+        "titulo": "Execução passo a passo: combinação de cores"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "preparo da parede",
+        "titulo": "Prática, erros e ajustes: preparo da parede"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "tratamento de umidade",
+        "titulo": "Aplicação completa: tratamento de umidade"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Combinação de cores e acabamento",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de combinação de cores e acabamento",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "orçamento por m²",
+        "titulo": "Conceitos e diagnóstico: orçamento por m²"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "correção de trincas",
+        "titulo": "Ferramentas e preparo: correção de trincas"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "escolha da tinta",
+        "titulo": "Execução passo a passo: escolha da tinta"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "pistola e compressor",
+        "titulo": "Prática, erros e ajustes: pistola e compressor"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "grafiato",
+        "titulo": "Aplicação completa: grafiato"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de combinação de cores e acabamento",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "seladores e fundos",
+        "titulo": "Conceitos e diagnóstico: seladores e fundos"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "recortes com pincel",
+        "titulo": "Ferramentas e preparo: recortes com pincel"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "texturas",
+        "titulo": "Execução passo a passo: texturas"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "combinação de cores",
+        "titulo": "Prática, erros e ajustes: combinação de cores"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "preparo da parede",
+        "titulo": "Aplicação completa: preparo da parede"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de combinação de cores e acabamento",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "fachadas",
+        "titulo": "Conceitos e diagnóstico: fachadas"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cimento queimado",
+        "titulo": "Ferramentas e preparo: cimento queimado"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "orçamento por m²",
+        "titulo": "Execução passo a passo: orçamento por m²"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "correção de trincas",
+        "titulo": "Prática, erros e ajustes: correção de trincas"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "escolha da tinta",
+        "titulo": "Aplicação completa: escolha da tinta"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de combinação de cores e acabamento",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cálculo de material",
+        "titulo": "Conceitos e diagnóstico: cálculo de material"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "lixamento",
+        "titulo": "Ferramentas e preparo: lixamento"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "seladores e fundos",
+        "titulo": "Execução passo a passo: seladores e fundos"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "recortes com pincel",
+        "titulo": "Prática, erros e ajustes: recortes com pincel"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "texturas",
+        "titulo": "Aplicação completa: texturas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Orçamento por m² e profissão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de orçamento por m² e profissão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "técnica de rolo",
+        "titulo": "Conceitos e diagnóstico: técnica de rolo"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "fachadas",
+        "titulo": "Ferramentas e preparo: fachadas"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cimento queimado",
+        "titulo": "Execução passo a passo: cimento queimado"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "orçamento por m²",
+        "titulo": "Prática, erros e ajustes: orçamento por m²"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "correção de trincas",
+        "titulo": "Aplicação completa: correção de trincas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de orçamento por m² e profissão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "grafiato",
+        "titulo": "Conceitos e diagnóstico: grafiato"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cálculo de material",
+        "titulo": "Ferramentas e preparo: cálculo de material"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "lixamento",
+        "titulo": "Execução passo a passo: lixamento"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "seladores e fundos",
+        "titulo": "Prática, erros e ajustes: seladores e fundos"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "recortes com pincel",
+        "titulo": "Aplicação completa: recortes com pincel"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de orçamento por m² e profissão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "preparo da parede",
+        "titulo": "Conceitos e diagnóstico: preparo da parede"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "tratamento de umidade",
+        "titulo": "Ferramentas e preparo: tratamento de umidade"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "técnica de rolo",
+        "titulo": "Execução passo a passo: técnica de rolo"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "fachadas",
+        "titulo": "Prática, erros e ajustes: fachadas"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cimento queimado",
+        "titulo": "Aplicação completa: cimento queimado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de orçamento por m² e profissão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "escolha da tinta",
+        "titulo": "Conceitos e diagnóstico: escolha da tinta"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pistola e compressor",
+        "titulo": "Ferramentas e preparo: pistola e compressor"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "grafiato",
+        "titulo": "Execução passo a passo: grafiato"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cálculo de material",
+        "titulo": "Prática, erros e ajustes: cálculo de material"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "lixamento",
+        "titulo": "Aplicação completa: lixamento"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

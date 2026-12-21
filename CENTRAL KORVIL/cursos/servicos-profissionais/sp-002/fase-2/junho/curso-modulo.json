@@ -1,0 +1,195 @@
+{
+ "curso": "sp-002",
+ "mes": "junho",
+ "titulo": "Pistola e compressor",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de pistola e compressor",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "tratamento de umidade",
+     "titulo": "Conceitos e diagnóstico: tratamento de umidade"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "técnica de rolo",
+     "titulo": "Ferramentas e preparo: técnica de rolo"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "fachadas",
+     "titulo": "Execução passo a passo: fachadas"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "cimento queimado",
+     "titulo": "Prática, erros e ajustes: cimento queimado"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "orçamento por m²",
+     "titulo": "Aplicação completa: orçamento por m²"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de pistola e compressor",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "pistola e compressor",
+     "titulo": "Conceitos e diagnóstico: pistola e compressor"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "grafiato",
+     "titulo": "Ferramentas e preparo: grafiato"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "cálculo de material",
+     "titulo": "Execução passo a passo: cálculo de material"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "lixamento",
+     "titulo": "Prática, erros e ajustes: lixamento"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "seladores e fundos",
+     "titulo": "Aplicação completa: seladores e fundos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de pistola e compressor",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "combinação de cores",
+     "titulo": "Conceitos e diagnóstico: combinação de cores"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "preparo da parede",
+     "titulo": "Ferramentas e preparo: preparo da parede"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "tratamento de umidade",
+     "titulo": "Execução passo a passo: tratamento de umidade"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "técnica de rolo",
+     "titulo": "Prática, erros e ajustes: técnica de rolo"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "fachadas",
+     "titulo": "Aplicação completa: fachadas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de pistola e compressor",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "correção de trincas",
+     "titulo": "Conceitos e diagnóstico: correção de trincas"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "escolha da tinta",
+     "titulo": "Ferramentas e preparo: escolha da tinta"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "pistola e compressor",
+     "titulo": "Execução passo a passo: pistola e compressor"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "grafiato",
+     "titulo": "Prática, erros e ajustes: grafiato"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "cálculo de material",
+     "titulo": "Aplicação completa: cálculo de material"
+    }
+   ]
+  }
+ ]
+}
