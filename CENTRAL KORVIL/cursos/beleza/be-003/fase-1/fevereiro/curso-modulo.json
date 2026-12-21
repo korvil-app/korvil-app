@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "fevereiro",
+ "titulo": "Anatomia da unha",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de anatomia da unha",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "spa dos pés",
+     "titulo": "Conceitos e diagnóstico: spa dos pés"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "gel moldado",
+     "titulo": "Ferramentas e preparo: gel moldado"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "decoração em gel",
+     "titulo": "Execução passo a passo: decoração em gel"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "anatomia da unha",
+     "titulo": "Prática, erros e ajustes: anatomia da unha"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "atendimento",
+     "titulo": "Aplicação completa: atendimento"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de anatomia da unha",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "esmaltação permanente",
+     "titulo": "Conceitos e diagnóstico: esmaltação permanente"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "fidelização de clientes",
+     "titulo": "Ferramentas e preparo: fidelização de clientes"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "esterilização",
+     "titulo": "Execução passo a passo: esterilização"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "lixamento e formato",
+     "titulo": "Prática, erros e ajustes: lixamento e formato"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "spa das mãos",
+     "titulo": "Aplicação completa: spa das mãos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de anatomia da unha",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "biossegurança",
+     "titulo": "Conceitos e diagnóstico: biossegurança"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cutilagem",
+     "titulo": "Ferramentas e preparo: cutilagem"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "spa dos pés",
+     "titulo": "Execução passo a passo: spa dos pés"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "gel moldado",
+     "titulo": "Prática, erros e ajustes: gel moldado"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "decoração em gel",
+     "titulo": "Aplicação completa: decoração em gel"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de anatomia da unha",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "esmaltação",
+     "titulo": "Conceitos e diagnóstico: esmaltação"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "fibra de vidro",
+     "titulo": "Ferramentas e preparo: fibra de vidro"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "esmaltação permanente",
+     "titulo": "Execução passo a passo: esmaltação permanente"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "fidelização de clientes",
+     "titulo": "Prática, erros e ajustes: fidelização de clientes"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "esterilização",
+     "titulo": "Aplicação completa: esterilização"
+    }
+   ]
+  }
+ ]
+}

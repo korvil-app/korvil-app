@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "junho",
+ "titulo": "Esmaltação sem falhas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de esmaltação sem falhas",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "atendimento",
+     "titulo": "Conceitos e diagnóstico: atendimento"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "esmaltação",
+     "titulo": "Ferramentas e preparo: esmaltação"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "fibra de vidro",
+     "titulo": "Execução passo a passo: fibra de vidro"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "esmaltação permanente",
+     "titulo": "Prática, erros e ajustes: esmaltação permanente"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "fidelização de clientes",
+     "titulo": "Aplicação completa: fidelização de clientes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de esmaltação sem falhas",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "spa das mãos",
+     "titulo": "Conceitos e diagnóstico: spa das mãos"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "manutenção do alongamento",
+     "titulo": "Ferramentas e preparo: manutenção do alongamento"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "tabela de preços",
+     "titulo": "Execução passo a passo: tabela de preços"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "biossegurança",
+     "titulo": "Prática, erros e ajustes: biossegurança"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "cutilagem",
+     "titulo": "Aplicação completa: cutilagem"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de esmaltação sem falhas",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "decoração em gel",
+     "titulo": "Conceitos e diagnóstico: decoração em gel"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "anatomia da unha",
+     "titulo": "Ferramentas e preparo: anatomia da unha"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "atendimento",
+     "titulo": "Execução passo a passo: atendimento"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "esmaltação",
+     "titulo": "Prática, erros e ajustes: esmaltação"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "fibra de vidro",
+     "titulo": "Aplicação completa: fibra de vidro"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de esmaltação sem falhas",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "esterilização",
+     "titulo": "Conceitos e diagnóstico: esterilização"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "lixamento e formato",
+     "titulo": "Ferramentas e preparo: lixamento e formato"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "spa das mãos",
+     "titulo": "Execução passo a passo: spa das mãos"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "manutenção do alongamento",
+     "titulo": "Prática, erros e ajustes: manutenção do alongamento"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "tabela de preços",
+     "titulo": "Aplicação completa: tabela de preços"
+    }
+   ]
+  }
+ ]
+}

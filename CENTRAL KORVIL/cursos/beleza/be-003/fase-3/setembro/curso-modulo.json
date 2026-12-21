@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "setembro",
+ "titulo": "Unhas de gel",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de unhas de gel",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "spa das mãos",
+     "titulo": "Conceitos e diagnóstico: spa das mãos"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "manutenção do alongamento",
+     "titulo": "Ferramentas e preparo: manutenção do alongamento"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "tabela de preços",
+     "titulo": "Execução passo a passo: tabela de preços"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "biossegurança",
+     "titulo": "Prática, erros e ajustes: biossegurança"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "cutilagem",
+     "titulo": "Aplicação completa: cutilagem"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de unhas de gel",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "decoração em gel",
+     "titulo": "Conceitos e diagnóstico: decoração em gel"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "anatomia da unha",
+     "titulo": "Ferramentas e preparo: anatomia da unha"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "atendimento",
+     "titulo": "Execução passo a passo: atendimento"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "esmaltação",
+     "titulo": "Prática, erros e ajustes: esmaltação"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "fibra de vidro",
+     "titulo": "Aplicação completa: fibra de vidro"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de unhas de gel",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "esterilização",
+     "titulo": "Conceitos e diagnóstico: esterilização"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "lixamento e formato",
+     "titulo": "Ferramentas e preparo: lixamento e formato"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "spa das mãos",
+     "titulo": "Execução passo a passo: spa das mãos"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "manutenção do alongamento",
+     "titulo": "Prática, erros e ajustes: manutenção do alongamento"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "tabela de preços",
+     "titulo": "Aplicação completa: tabela de preços"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de unhas de gel",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "spa dos pés",
+     "titulo": "Conceitos e diagnóstico: spa dos pés"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "gel moldado",
+     "titulo": "Ferramentas e preparo: gel moldado"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "decoração em gel",
+     "titulo": "Execução passo a passo: decoração em gel"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "anatomia da unha",
+     "titulo": "Prática, erros e ajustes: anatomia da unha"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "atendimento",
+     "titulo": "Aplicação completa: atendimento"
+    }
+   ]
+  }
+ ]
+}

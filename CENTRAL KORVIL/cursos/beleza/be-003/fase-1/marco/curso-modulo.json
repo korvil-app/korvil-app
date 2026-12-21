@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "marco",
+ "titulo": "Esterilização de instrumentos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de esterilização de instrumentos",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "tabela de preços",
+     "titulo": "Conceitos e diagnóstico: tabela de preços"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "biossegurança",
+     "titulo": "Ferramentas e preparo: biossegurança"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "cutilagem",
+     "titulo": "Execução passo a passo: cutilagem"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "spa dos pés",
+     "titulo": "Prática, erros e ajustes: spa dos pés"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "gel moldado",
+     "titulo": "Aplicação completa: gel moldado"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de esterilização de instrumentos",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "atendimento",
+     "titulo": "Conceitos e diagnóstico: atendimento"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "esmaltação",
+     "titulo": "Ferramentas e preparo: esmaltação"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "fibra de vidro",
+     "titulo": "Execução passo a passo: fibra de vidro"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "esmaltação permanente",
+     "titulo": "Prática, erros e ajustes: esmaltação permanente"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "fidelização de clientes",
+     "titulo": "Aplicação completa: fidelização de clientes"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de esterilização de instrumentos",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "spa das mãos",
+     "titulo": "Conceitos e diagnóstico: spa das mãos"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "manutenção do alongamento",
+     "titulo": "Ferramentas e preparo: manutenção do alongamento"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "tabela de preços",
+     "titulo": "Execução passo a passo: tabela de preços"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "biossegurança",
+     "titulo": "Prática, erros e ajustes: biossegurança"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "cutilagem",
+     "titulo": "Aplicação completa: cutilagem"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de esterilização de instrumentos",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "decoração em gel",
+     "titulo": "Conceitos e diagnóstico: decoração em gel"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "anatomia da unha",
+     "titulo": "Ferramentas e preparo: anatomia da unha"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "atendimento",
+     "titulo": "Execução passo a passo: atendimento"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "esmaltação",
+     "titulo": "Prática, erros e ajustes: esmaltação"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "fibra de vidro",
+     "titulo": "Aplicação completa: fibra de vidro"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "maio",
+ "titulo": "Cutilagem perfeita",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de cutilagem perfeita",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "esmaltação permanente",
+     "titulo": "Conceitos e diagnóstico: esmaltação permanente"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "fidelização de clientes",
+     "titulo": "Ferramentas e preparo: fidelização de clientes"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "esterilização",
+     "titulo": "Execução passo a passo: esterilização"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "lixamento e formato",
+     "titulo": "Prática, erros e ajustes: lixamento e formato"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "spa das mãos",
+     "titulo": "Aplicação completa: spa das mãos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de cutilagem perfeita",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "biossegurança",
+     "titulo": "Conceitos e diagnóstico: biossegurança"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "cutilagem",
+     "titulo": "Ferramentas e preparo: cutilagem"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "spa dos pés",
+     "titulo": "Execução passo a passo: spa dos pés"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "gel moldado",
+     "titulo": "Prática, erros e ajustes: gel moldado"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "decoração em gel",
+     "titulo": "Aplicação completa: decoração em gel"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de cutilagem perfeita",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "esmaltação",
+     "titulo": "Conceitos e diagnóstico: esmaltação"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "fibra de vidro",
+     "titulo": "Ferramentas e preparo: fibra de vidro"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "esmaltação permanente",
+     "titulo": "Execução passo a passo: esmaltação permanente"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "fidelização de clientes",
+     "titulo": "Prática, erros e ajustes: fidelização de clientes"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "esterilização",
+     "titulo": "Aplicação completa: esterilização"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de cutilagem perfeita",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "manutenção do alongamento",
+     "titulo": "Conceitos e diagnóstico: manutenção do alongamento"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "tabela de preços",
+     "titulo": "Ferramentas e preparo: tabela de preços"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "biossegurança",
+     "titulo": "Execução passo a passo: biossegurança"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "cutilagem",
+     "titulo": "Prática, erros e ajustes: cutilagem"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "spa dos pés",
+     "titulo": "Aplicação completa: spa dos pés"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "novembro",
+ "titulo": "Agenda, preços e fidelização",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de agenda, preços e fidelização",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "esmaltação",
+     "titulo": "Conceitos e diagnóstico: esmaltação"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "fibra de vidro",
+     "titulo": "Ferramentas e preparo: fibra de vidro"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "esmaltação permanente",
+     "titulo": "Execução passo a passo: esmaltação permanente"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "fidelização de clientes",
+     "titulo": "Prática, erros e ajustes: fidelização de clientes"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "esterilização",
+     "titulo": "Aplicação completa: esterilização"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de agenda, preços e fidelização",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "manutenção do alongamento",
+     "titulo": "Conceitos e diagnóstico: manutenção do alongamento"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "tabela de preços",
+     "titulo": "Ferramentas e preparo: tabela de preços"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "biossegurança",
+     "titulo": "Execução passo a passo: biossegurança"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "cutilagem",
+     "titulo": "Prática, erros e ajustes: cutilagem"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "spa dos pés",
+     "titulo": "Aplicação completa: spa dos pés"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de agenda, preços e fidelização",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "anatomia da unha",
+     "titulo": "Conceitos e diagnóstico: anatomia da unha"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "atendimento",
+     "titulo": "Ferramentas e preparo: atendimento"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "esmaltação",
+     "titulo": "Execução passo a passo: esmaltação"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "fibra de vidro",
+     "titulo": "Prática, erros e ajustes: fibra de vidro"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "esmaltação permanente",
+     "titulo": "Aplicação completa: esmaltação permanente"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de agenda, preços e fidelização",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "lixamento e formato",
+     "titulo": "Conceitos e diagnóstico: lixamento e formato"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "spa das mãos",
+     "titulo": "Ferramentas e preparo: spa das mãos"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "manutenção do alongamento",
+     "titulo": "Execução passo a passo: manutenção do alongamento"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "tabela de preços",
+     "titulo": "Prática, erros e ajustes: tabela de preços"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "biossegurança",
+     "titulo": "Aplicação completa: biossegurança"
+    }
+   ]
+  }
+ ]
+}

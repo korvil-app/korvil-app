@@ -1,0 +1,17 @@
+{
+ "id": "be-003",
+ "titulo": "Manicure e Pedicure Completo",
+ "area": "beleza",
+ "descricao": "Curso completo: básico, decoração em gel, esmaltação permanente, spa dos pés e unhas de fibra. Montagem de agenda e preços.",
+ "duracao": "4 meses",
+ "nivel": "Iniciante",
+ "preco": 247,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

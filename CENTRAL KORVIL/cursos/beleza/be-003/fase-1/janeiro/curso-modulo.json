@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "janeiro",
+ "titulo": "Base e biossegurança das unhas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de base e biossegurança das unhas",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "anatomia da unha",
+     "titulo": "Conceitos e diagnóstico: anatomia da unha"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "atendimento",
+     "titulo": "Ferramentas e preparo: atendimento"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "esmaltação",
+     "titulo": "Execução passo a passo: esmaltação"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "fibra de vidro",
+     "titulo": "Prática, erros e ajustes: fibra de vidro"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "esmaltação permanente",
+     "titulo": "Aplicação completa: esmaltação permanente"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de base e biossegurança das unhas",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "lixamento e formato",
+     "titulo": "Conceitos e diagnóstico: lixamento e formato"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "spa das mãos",
+     "titulo": "Ferramentas e preparo: spa das mãos"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "manutenção do alongamento",
+     "titulo": "Execução passo a passo: manutenção do alongamento"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "tabela de preços",
+     "titulo": "Prática, erros e ajustes: tabela de preços"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "biossegurança",
+     "titulo": "Aplicação completa: biossegurança"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de base e biossegurança das unhas",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "gel moldado",
+     "titulo": "Conceitos e diagnóstico: gel moldado"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "decoração em gel",
+     "titulo": "Ferramentas e preparo: decoração em gel"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "anatomia da unha",
+     "titulo": "Execução passo a passo: anatomia da unha"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "atendimento",
+     "titulo": "Prática, erros e ajustes: atendimento"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "esmaltação",
+     "titulo": "Aplicação completa: esmaltação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de base e biossegurança das unhas",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "esterilização",
+     "titulo": "Ferramentas e preparo: esterilização"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "lixamento e formato",
+     "titulo": "Execução passo a passo: lixamento e formato"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "spa das mãos",
+     "titulo": "Prática, erros e ajustes: spa das mãos"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "manutenção do alongamento",
+     "titulo": "Aplicação completa: manutenção do alongamento"
+    }
+   ]
+  }
+ ]
+}

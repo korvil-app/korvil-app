@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "julho",
+ "titulo": "Spa dos pés e mãos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de spa dos pés e mãos",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "gel moldado",
+     "titulo": "Conceitos e diagnóstico: gel moldado"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "decoração em gel",
+     "titulo": "Ferramentas e preparo: decoração em gel"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "anatomia da unha",
+     "titulo": "Execução passo a passo: anatomia da unha"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "atendimento",
+     "titulo": "Prática, erros e ajustes: atendimento"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "esmaltação",
+     "titulo": "Aplicação completa: esmaltação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de spa dos pés e mãos",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "esterilização",
+     "titulo": "Ferramentas e preparo: esterilização"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "lixamento e formato",
+     "titulo": "Execução passo a passo: lixamento e formato"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "spa das mãos",
+     "titulo": "Prática, erros e ajustes: spa das mãos"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "manutenção do alongamento",
+     "titulo": "Aplicação completa: manutenção do alongamento"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de spa dos pés e mãos",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "cutilagem",
+     "titulo": "Conceitos e diagnóstico: cutilagem"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "spa dos pés",
+     "titulo": "Ferramentas e preparo: spa dos pés"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "gel moldado",
+     "titulo": "Execução passo a passo: gel moldado"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "decoração em gel",
+     "titulo": "Prática, erros e ajustes: decoração em gel"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "anatomia da unha",
+     "titulo": "Aplicação completa: anatomia da unha"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de spa dos pés e mãos",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "fibra de vidro",
+     "titulo": "Conceitos e diagnóstico: fibra de vidro"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "esmaltação permanente",
+     "titulo": "Ferramentas e preparo: esmaltação permanente"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "fidelização de clientes",
+     "titulo": "Execução passo a passo: fidelização de clientes"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "esterilização",
+     "titulo": "Prática, erros e ajustes: esterilização"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "lixamento e formato",
+     "titulo": "Aplicação completa: lixamento e formato"
+    }
+   ]
+  }
+ ]
+}

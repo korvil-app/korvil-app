@@ -1,0 +1,195 @@
+{
+ "curso": "be-003",
+ "mes": "abril",
+ "titulo": "Atendimento e higiene",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de atendimento e higiene",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "lixamento e formato",
+     "titulo": "Conceitos e diagnóstico: lixamento e formato"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "spa das mãos",
+     "titulo": "Ferramentas e preparo: spa das mãos"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "manutenção do alongamento",
+     "titulo": "Execução passo a passo: manutenção do alongamento"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "tabela de preços",
+     "titulo": "Prática, erros e ajustes: tabela de preços"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "biossegurança",
+     "titulo": "Aplicação completa: biossegurança"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de atendimento e higiene",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "gel moldado",
+     "titulo": "Conceitos e diagnóstico: gel moldado"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "decoração em gel",
+     "titulo": "Ferramentas e preparo: decoração em gel"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "anatomia da unha",
+     "titulo": "Execução passo a passo: anatomia da unha"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "atendimento",
+     "titulo": "Prática, erros e ajustes: atendimento"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "esmaltação",
+     "titulo": "Aplicação completa: esmaltação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de atendimento e higiene",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "esterilização",
+     "titulo": "Ferramentas e preparo: esterilização"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "lixamento e formato",
+     "titulo": "Execução passo a passo: lixamento e formato"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "spa das mãos",
+     "titulo": "Prática, erros e ajustes: spa das mãos"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "manutenção do alongamento",
+     "titulo": "Aplicação completa: manutenção do alongamento"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de atendimento e higiene",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cutilagem",
+     "titulo": "Conceitos e diagnóstico: cutilagem"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "spa dos pés",
+     "titulo": "Ferramentas e preparo: spa dos pés"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "gel moldado",
+     "titulo": "Execução passo a passo: gel moldado"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "decoração em gel",
+     "titulo": "Prática, erros e ajustes: decoração em gel"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "anatomia da unha",
+     "titulo": "Aplicação completa: anatomia da unha"
+    }
+   ]
+  }
+ ]
+}
