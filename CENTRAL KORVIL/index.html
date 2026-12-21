@@ -5319,14 +5319,22 @@ function sincronizarMenu(){
       el.textContent=(c.tipo==="adm"?"ADM · ":"")+c.email;
     }
   });
+  document.querySelectorAll("button").forEach(function(b){
+    if(b.textContent.trim()==="Login"){b.textContent="Sair da conta";b.setAttribute("data-k-sair","1");}
+  });
 }
 
 /* cliques: Login do menu abre o login da Central; card Cursos abre a pagina de cursos ja logado */
 document.addEventListener("click",function(e){
   var t=e.target;
   var btn=t.closest?t.closest("button,a"):null;
-  if(btn&&btn.textContent.trim()==="Login"&&!conta()){
-    e.preventDefault();e.stopPropagation();abrirLogin(null);return;
+  if(btn&&(btn.textContent.trim()==="Login"||btn.getAttribute("data-k-sair")==="1")){
+    e.preventDefault();e.stopPropagation();
+    if(conta()&&conta().email){
+      try{localStorage.removeItem("korvil_conta");}catch(err){}
+      location.reload();
+    }else abrirLogin(null);
+    return;
   }
   var card=t.closest?t.closest("button,a,div"):null;
   var alvo=null,el=t;
