@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL — Prompt Cloudflare</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0618;color:#f4f1ff;margin:0;padding:20px;line-height:1.5}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:#c9c2e8;margin:0 0 18px}
+  .alerta{background:#2a1030;border:1px solid #a855f7;border-radius:14px;padding:14px 16px;margin:16px 0}
+  textarea{width:100%;min-height:430px;box-sizing:border-box;background:#150b2e;color:#fff;border:1px solid #6d28d9;border-radius:14px;padding:16px;font-size:15px;line-height:1.55}
+  button{width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;background:#7c3aed;color:#fff;margin:14px 0;cursor:pointer}
+  button:active{transform:scale(.99)}
+  #ok{text-align:center;color:#86efac;min-height:24px;font-weight:700}
+  li{margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prompt pro Cloudflare — KORVIL</h1>
+  <p class="sub">Uma API central do KORVIL, com ponte pros 4 setores interligados. Versão corrigida e segura.</p>
+
+  <div class="alerta"><strong>Não cole nenhuma chave nesse prompt.</strong> As chaves entram depois, só na tela de Secrets do Cloudflare. O cofre usa as chaves lá dentro e nunca entrega a chave pro navegador nem pro aplicativo.</div>
+
+  <textarea id="prompt" readonly>Crie um Worker no Cloudflare chamado korvil-cofre, como a API central do KORVIL, com ponte para os 4 setores interligados: K-ALMA, K-TP, K-AFORTUNADO e Sistema K.
+
+Regras obrigatórias:
+1. Não altere, não apague e não sobrescreva nenhum arquivo dos meus repositórios no GitHub (conta korvil-app: kalma, ktp, kafortunado e sistemak). Por enquanto use os repositórios só como referência de nome e link, sem escrever neles.
+2. Nenhuma chave de API pode ficar no código, no prompt, em log ou ser devolvida para o navegador/aplicativo. As chaves ficam somente em Secrets do Cloudflare e só o próprio Worker usa elas por dentro, como uma ponte (proxy).
+3. O acesso é protegido pelo meu código pessoal, guardado como Secret chamado KORVIL_CODIGO. Sem esse código, o Worker recusa. Não me peça para colar chave nenhuma no chat.
+4. Use o Workers AI como a IA dos setores, com o modelo em variável de configuração, fácil de trocar depois. Se o limite grátis acabar, responda com um aviso claro, sem travar.
+5. Crie estas rotas: GET /saude (só para testar se está no ar, sem mostrar segredo nenhum) e POST /k-alma, POST /k-tp, POST /k-afortunado e POST /sistema-k. Cada rota recebe { "mensagem": "..." } e responde no papel do seu setor, sabendo que os 4 setores são interligados e fazem parte do KORVIL.
+6. Libere o acesso (CORS) somente para https://korvil-app.github.io.
+7. No final, me mostre: o endereço (URL) do Worker publicado, o passo a passo simples de onde cadastrar os Secrets depois, e como testar cada rota. Não publique nenhuma chave e não conecte escrita no GitHub sem eu pedir.</textarea>
+
+  <button id="copiar" type="button">Copiar o prompt</button>
+  <div id="ok" role="status"></div>
+
+  <h2>Depois de colar lá, confira só isto</h2>
+  <ol>
+    <li>Ele criou o Worker <strong>korvil-cofre</strong> e mostrou a URL dele.</li>
+    <li>Ele <strong>não</strong> pediu pra colar chave no chat nem mexeu nos repositórios.</li>
+    <li>A rota <strong>/saude</strong> abre e responde que está no ar.</li>
+  </ol>
+  <p>Se ele pedir alguma chave, para e me manda foto da tela. A gente cadastra junto, no lugar certo.</p>
+</main>
+<script>
+  var btn = document.getElementById('copiar');
+  var area = document.getElementById('prompt');
+  var ok = document.getElementById('ok');
+  btn.addEventListener('click', function () {
+    area.focus();
+    area.select();
+    function feito(){ ok.textContent = 'Copiado. Agora cola lá no Cloudflare.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(area.value).then(feito, function(){ document.execCommand('copy'); feito(); });
+    } else {
+      document.execCommand('copy');
+      feito();
+    }
+  });
+</script>
+</body>
+</html>

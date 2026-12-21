@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL — Guia das APIs por IA</title>
+<style>
+  :root{color-scheme:dark;--bg:#070812;--card:#12122a;--line:#2b2b55;--txt:#f2f2ff;--mut:#b9b9d9;--acc:#7c5cff;--ok:#22c55e;--warn:#f59e0b}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:16px;max-width:760px;margin-inline:auto}
+  h1{font-size:24px;margin:8px 0 4px} h2{font-size:18px;margin:26px 0 10px} p,li{line-height:1.5;color:var(--mut)} b{color:var(--txt)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+  .warn{border-color:var(--warn)} .warn b{color:var(--warn)}
+  .row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)} .row:last-child{border-bottom:0}
+  .row .name{flex:1;min-width:0} .row code{display:block;color:var(--mut);font-size:13px;word-break:break-all;margin-top:2px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;white-space:nowrap}
+  button:active{opacity:.8} label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);white-space:nowrap}
+  input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
+  a.big{display:block;text-align:center;background:var(--ok);color:#04150a;font-weight:700;text-decoration:none;border-radius:12px;padding:14px;margin:14px 0;font-size:16px}
+  #progress{font-weight:700;color:var(--txt)}
+  @media(max-width:560px){.row{flex-wrap:wrap}.row .name{flex-basis:100%}}
+</style>
+</head>
+<body>
+<h1>KORVIL — APIs, uma para cada IA</h1>
+<p>Guia pronto para você só <b>copiar, colar e confirmar</b>. Nenhuma chave fica nesta página.</p>
+
+<div class="card warn">
+  <b>Quem cria o quê, resumido</b>
+  <p><b>Cloudflare não cria projeto nem chave do Google.</b> Ele é só o cofre onde as chaves vão morar depois.
+  Quem cria projeto e chave é a <b>sua conta Google</b>, no AI Studio — por isso nenhuma IA pode fazer isso sozinha no seu nome.
+  O que eu já deixei pronto é a lista com os nomes certos, na ordem, para não virar trabalho um por um sem rumo.</p>
+  <p><b>Não cole chave nenhuma no chat, nesta página ou em arquivo.</b> A chave nasce no AI Studio e, quando o cofre estiver pronto, vai direto da tela do Google para a tela do cofre.</p>
+</div>
+
+<h2>Comece só pelo Kai (teste)</h2>
+<div class="card">
+  <ol>
+    <li>Abra o Google AI Studio e entre com a sua conta Google.</li>
+    <li>Toque em <b>Dashboard</b> e depois em <b>API Keys</b>.</li>
+    <li>Toque em <b>Create API key</b> e escolha criar um <b>projeto novo</b>.</li>
+    <li>Cole o nome <b>korvil-kai</b> (botão Copiar aqui embaixo) e confirme.</li>
+    <li>Se pedir verificação do projeto, faça pelo QR code no celular — é o próprio Google pedindo.</li>
+    <li>Pronto por agora: a chave fica guardada na sua conta do AI Studio até o cofre existir. Não precisa copiar para lugar nenhum ainda.</li>
+  </ol>
+  <a class="big" href="https://aistudio.google.com/docs/api-key?hl=pt" target="_blank" rel="noopener">Abrir a página oficial de chaves do AI Studio</a>
+  <p>Funcionou com o Kai? Aí é só repetir o mesmo passo para os outros 9 nomes do Gemini, um de cada vez, marcando aqui. As marcações ficam salvas neste aparelho.</p>
+  <p id="progress"></p>
+</div>
+
+<h2>Gemini — 10 projetos, 1 para cada IA principal</h2>
+<div class="card" id="gemini"></div>
+
+<h2>Groq — chave própria para as próximas</h2>
+<div class="card" id="groq"></div>
+
+<h2>Reserva — OpenRouter / Cerebras / Mistral</h2>
+<div class="card" id="reserva"></div>
+<p>Se a API de uma IA acabar o limite ou der erro, o cofre troca sozinho para a reserva, sem você mexer.
+A S.O.K guarda só esta lista (IA → provedor → modelo), sem chave nenhuma.
+Sem ativar a API, cada IA roda com a memória interna dos repositórios, tudo interligado.</p>
+
+<script>
+const groups = {
+  gemini: [["Kai","korvil-kai"],["Kor","korvil-kor"],["K-ONVERSA","korvil-konversa"],["K-B.D","korvil-kbd"],["Forja","korvil-forja"],["ALFA","korvil-alfa"],["Ômega","korvil-omega"],["S.O.K","korvil-sok"],["K-EDITOR","korvil-keditor"],["K-LONE","korvil-klone"]],
+  groq: [["KOD","korvil-kod"],["Estrutuário","korvil-estrutuario"],["K.L","korvil-kl"],["K-OMFOME","korvil-komfome"],["K-ALMA","korvil-kalma"],["K-TP","korvil-ktp"]],
+  reserva: [["K-AFORTUNADO","korvil-kafortunado"],["Sistema K","korvil-sistemak"]]
+};
+const saved = JSON.parse(localStorage.getItem("korvil-apis-guia") || "{}");
+function progress(){
+  const all = Object.values(groups).flat().length;
+  const done = Object.values(saved).filter(Boolean).length;
+  document.getElementById("progress").textContent = "Progresso: " + done + " de " + all + " marcados neste aparelho.";
+}
+for (const [id, items] of Object.entries(groups)) {
+  const box = document.getElementById(id);
+  for (const [ia, nome] of items) {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<div class="name"><b></b><code></code></div>';
+    row.querySelector("b").textContent = ia;
+    row.querySelector("code").textContent = nome;
+    const btn = document.createElement("button"); btn.textContent = "Copiar nome";
+    btn.onclick = async () => { try { await navigator.clipboard.writeText(nome); btn.textContent = "Copiado ✓"; } catch(e){ btn.textContent = nome; } setTimeout(()=>btn.textContent="Copiar nome",1600); };
+    const lab = document.createElement("label");
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!saved[nome];
+    cb.onchange = () => { saved[nome] = cb.checked; localStorage.setItem("korvil-apis-guia", JSON.stringify(saved)); progress(); };
+    lab.append(cb, document.createTextNode("feito"));
+    row.append(btn, lab); box.append(row);
+  }
+}
+progress();
+</script>
+</body>
+</html>

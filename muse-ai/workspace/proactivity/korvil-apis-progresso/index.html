@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORVIL — Progresso das APIs</title>
+<style>
+:root{color-scheme:dark;--bg:#070812;--card:#12122a;--line:#2b2b55;--txt:#f2f2ff;--mut:#b9b9d9;--acc:#7c5cff;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:16px;max-width:760px;margin-inline:auto}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:24px 0 8px}p{line-height:1.5;color:var(--mut)}b{color:var(--txt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.bar{height:14px;background:#23234a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:42%;transition:width .3s}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.name{flex:1;min-width:0}.name code{display:block;color:var(--mut);font-size:13px;margin-top:2px;word-break:break-word}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;white-space:nowrap}
+input{width:22px;height:22px;accent-color:var(--ok)}
+.done{color:var(--ok);font-weight:700}.warn{border-color:var(--warn)}.warn b{color:var(--warn)}
+@media(max-width:560px){.row{flex-wrap:wrap}.name{flex-basis:100%}}
+</style>
+</head>
+<body>
+<h1>KORVIL — APIs por IA</h1>
+<p>Atualizado com o que você já criou. <b>Nenhuma chave fica nesta página.</b></p>
+<div class="card">
+  <p><b id="count">8 de 19 prontas</b></p>
+  <div class="bar"><i id="fill"></i></div>
+  <p class="done">✓ SOK &nbsp; ✓ KAI &nbsp; ✓ KBD &nbsp; ✓ KOR<br>✓ ALFA &nbsp; ✓ FORJA &nbsp; ✓ OMEGA &nbsp; ✓ KONVERSA</p>
+  <p>O “Default Gemini Project” fica só de reserva.</p>
+</div>
+
+<div class="card warn"><b>Gemini parou em 8</b><p>Você bateu o limite criando as 8. Não tente K-EDITOR e K-LONE no Gemini agora — eles foram para o Groq no plano novo.</p></div>
+<h2>Cloudflare — KORVIL + ponte dos 4 setores</h2>
+<p>5 tokens na mesma conta, um nome para cada um. O limite grátis é da conta inteira, não de cada token. Os outros setores usam essa ponte, sem token separado por enquanto.</p>
+<div class="card" id="cloudflare"></div>
+<h2>Groq</h2><div class="card" id="groq"></div>
+<h2>OpenRouter</h2><div class="card" id="openrouter"></div>
+<h2>Cerebras</h2><div class="card" id="cerebras"></div>
+<p>Mistral fica de reserva, sem criar agora.</p>
+
+<div class="card warn">
+  <b>Cuidado com a chave inteira</b>
+  <p>Você mandou só os nomes e os finais das chaves — assim está certo. Não cole a chave inteira no chat nem em foto. Ela só vai, depois, direto na tela segura do cofre.</p>
+</div>
+
+<script>
+const grupos = {
+  cloudflare: [
+    ["KORVIL","","KORVIL API Key"],
+    ["K-ALMA","","KALMA API Key"],
+    ["K-TP","","KTP API Key"],
+    ["K-AFORTUNADO","","KAFORTUNADO API Key"],
+    ["Sistema K","","SISTEMAK API Key"]
+  ],
+  groq: [
+    ["K-EDITOR","","KEDITOR API Key"],
+    ["K-LONE","","KLONE API Key"]
+  ],
+  openrouter: [
+    ["K.L","","KL API Key"],
+    ["K-OMFOME","","KOMFOME API Key"]
+  ],
+  cerebras: [
+    ["KOD","","KOD API Key"],
+    ["Estrutuário / Escrituário","","ESTRUTUARIO API Key"]
+  ]
+};
+const saved = JSON.parse(localStorage.getItem("korvil-apis-progresso") || "{}");
+function copiar(txt, btn){
+  const done = () => { btn.textContent = "Copiado ✓"; setTimeout(()=>btn.textContent = btn.dataset.label, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());
+  else fallback();
+  function fallback(){
+    const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t);
+    t.select(); try{document.execCommand("copy")}catch(e){} t.remove(); done();
+  }
+}
+function atualizar(){
+  const marcados = document.querySelectorAll("input[type=checkbox]:checked").length;
+  const total = 8 + marcados;
+  document.getElementById("count").textContent = total + " de 19 prontas";
+  document.getElementById("fill").style.width = Math.round(total/19*100) + "%";
+}
+for (const [id, itens] of Object.entries(grupos)) {
+  const box = document.getElementById(id);
+  itens.forEach(([nome, projeto, chave]) => {
+    const row = document.createElement("div"); row.className = "row";
+    const name = document.createElement("div"); name.className = "name";
+    name.innerHTML = "<b></b><code></code>";
+    name.querySelector("b").textContent = nome;
+    name.querySelector("code").textContent = projeto ? projeto + "  •  " + chave : chave;
+    row.appendChild(name);
+    if (projeto && id === "gemini") {
+      const b1 = document.createElement("button"); b1.textContent = "Copiar projeto"; b1.dataset.label = b1.textContent;
+      b1.onclick = () => copiar(projeto, b1); row.appendChild(b1);
+    }
+    const b2 = document.createElement("button"); b2.textContent = "Copiar nome"; b2.dataset.label = b2.textContent;
+    b2.onclick = () => copiar(chave, b2); row.appendChild(b2);
+    const lab = document.createElement("label");
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!saved[nome];
+    cb.onchange = () => { saved[nome] = cb.checked; localStorage.setItem("korvil-apis-progresso", JSON.stringify(saved)); atualizar(); };
+    lab.append(cb, document.createTextNode("pronta")); row.appendChild(lab);
+    box.appendChild(row);
+  });
+}
+atualizar();
+</script>
+</body>
+</html>

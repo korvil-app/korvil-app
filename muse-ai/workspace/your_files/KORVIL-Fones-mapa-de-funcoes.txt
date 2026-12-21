@@ -1,0 +1,60 @@
+KORVIL FONES — UM PARA CADA FUNÇÃO
+====================================
+
+Dois pares de fones Bluetooth = quatro peças diferentes de automação.
+Cada fone ganha um trabalho próprio, diferente do uso tradicional.
+
+FONE 1 — OUVIDO DA IA (microfone de comando)
+- Fica na orelha e só escuta a sua voz.
+- Você fala o comando: "liga a lâmpada", "grava a câmera", "descreve a cena".
+- Não toca música nem resposta, para não confundir a captação.
+
+FONE 2 — BOCA DA IA (resposta no ouvido)
+- Fica na outra orelha e só toca a voz da IA e os avisos.
+- Respostas curtas, alertas e confirmações: "lâmpada ligada", "pessoa detectada".
+- Separado do microfone, a IA não escuta a própria voz.
+
+FONE 3 — SENSOR DE MOVIMENTO (obrigatório no projeto)
+- É a peça de movimento: detecta mexer, levantar, sacudir, tirar/colocar
+  na orelha e mudança de proximidade Bluetooth.
+- Gestos com ele viram comandos: levantar = ligar, abaixar = desligar,
+  sacudir = alerta/gravar, aproximar/afastar = mudar de cômodo/cena.
+- Combinado com a câmera, confirma se o movimento é pessoa, animal ou objeto.
+- Limite: a maioria dos fones não entrega o acelerômetro interno ao Android;
+  o movimento é lido por toque, uso na orelha, sinal Bluetooth e câmera.
+  Se o modelo do fone expuser sensor, o programa usa o sensor real.
+
+FONE 4 — LIGAR/DESLIGAR DISPOSITIVOS DA CASA (obrigatório no projeto)
+- Toque: liga/desliga a Lâmpada Steck.
+- Toque duplo: liga/desliga o Plug: TV Sala.
+- Toque longo: liga/desliga a cena inteira (luz + TV + câmera).
+- Tirar da orelha: pausa. Colocar de volta: continua.
+- Força do sinal Bluetooth: presença para acender luz ao entrar no cômodo.
+- Os outros fones também podem disparar liga/desliga por voz (Fone 1)
+  e por movimento (Fone 3); o Fone 4 é o botão físico dedicado da casa.
+
+COMBINAÇÕES (automações diferentes do tradicional)
+- Super audição dividida: um ouvido escuta o ambiente amplificado,
+  o outro recebe a explicação/tradução da IA.
+- Alerta direcional: barulho na sala toca só num lado; a IA explica no outro.
+- Modo vigia: Fone 3 escuta a casa, câmera confirma com imagem,
+  IA avisa no Fone 2 e acende a luz se for pessoa.
+- Modo comando silencioso: você sussurra no Fone 1, a IA responde só no Fone 2.
+
+LIMITES HONESTOS
+- A maioria dos fones não entrega o sensor de movimento interno ao Android;
+  movimento é detectado por toque, tirar/colocar na orelha, proximidade
+  Bluetooth e combinação com câmera/celular.
+- Alguns aparelhos só aceitam um fone Bluetooth de áudio por vez;
+  o teste no aparelho real decide. Plano B: um fone Bluetooth +
+  microfone USB ou celular como microfone.
+- Fone deixado em outro cômodo depende de alcance Bluetooth e bateria.
+
+PRÓXIMO PASSO
+Testar no aparelho real: parear os dois pares, separar as funções
+(chamadas x mídia) e confirmar quais fones o Android enxerga ao mesmo tempo.
+
+ATUALIZAÇÃO 2026-12-18
+- Primeira função criada: KORVIL Fone Casa (Ômega executa liga/desliga).
+- Usuário vai enviar vídeo mostrando os modelos dos dois pares de fones
+  para configurar toques/sensores conforme cada modelo real.

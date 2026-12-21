@@ -1,0 +1,20 @@
+KORVIL — ONDE INTEGRAR O KIT DAS IAs (conferido em 2026-12-18)
+
+VERDADE SOBRE O KIT (114 MB)
+O ZIP traz os MODELOS, mas modelo sozinho não roda:
+- K-ONVERSA: modelo Vosk pt (ouvir) + voz Piper Faber (falar) — falta o motor dentro do app
+- KOR: modelos MediaPipe rosto/mão/gesto/objeto + OCR pt — falta o motor dentro do app
+- Kai: sem cérebro offline no ZIP (491 MB, só script p/ notebook); na TV Box segue por API
+- As pontes HTML usam a voz do navegador (SpeechRecognition/SpeechSynthesis), não Vosk/Piper
+
+ONDE INTEGRAR: KORVIL CENTRAL (não o Ômega)
+- Central já é app Android nativo: Camera2/webcam, SpeechRecognizer, TextToSpeech e cliente de IA (Gemini/Groq/OpenAI). É onde Vosk e MediaPipe conseguem rodar de verdade na TV Box.
+- Ômega é casca WebView que abre as páginas dos repositórios e se atualiza pelo GitHub. Enfiar 114 MB de modelos nele incha a atualização e a WebView não roda .task/.onnx direito. Ômega continua leve, só abrindo as IAs.
+
+ORDEM SUGERIDA (um passo real de cada vez, testando na TV Box)
+1. KOR primeiro: MediaPipe gesto/mão no Central (substitui o gesto só por movimento; reconhece dedos)
+2. K-ONVERSA offline: Vosk ouvir sem internet (o SpeechRecognizer atual depende do serviço do Android)
+3. Voz Piper Faber falando offline, se o TTS do Android da TV Box falhar
+4. Kai continua por API na TV Box; cérebro offline só no notebook
+
+Nada vai para o GitHub sem você pedir. Primeiro confirmamos se o Central v1.2 abre na TV Box.
