@@ -1,0 +1,17 @@
+{
+ "id": "be-001",
+ "titulo": "Cabeleireiro Unissex Profissional",
+ "area": "beleza",
+ "descricao": "Corte masculino e feminino, coloração, mechas, progressiva, hidratação e finalizações. Gestão de salão e atendimento. Saída profissional com diploma.",
+ "duracao": "10 meses",
+ "nivel": "Iniciante",
+ "preco": 597,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

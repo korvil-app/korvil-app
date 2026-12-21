@@ -1,0 +1,195 @@
+{
+ "curso": "be-001",
+ "mes": "junho",
+ "titulo": "Escova e finalização",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de escova e finalização",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "atendimento ao cliente",
+     "titulo": "Conceitos e diagnóstico: atendimento ao cliente"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "degradê",
+     "titulo": "Ferramentas e preparo: degradê"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "coloração",
+     "titulo": "Execução passo a passo: coloração"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "hidratação",
+     "titulo": "Prática, erros e ajustes: hidratação"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "portfólio profissional",
+     "titulo": "Aplicação completa: portfólio profissional"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de escova e finalização",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "finalização",
+     "titulo": "Conceitos e diagnóstico: finalização"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "progressiva",
+     "titulo": "Ferramentas e preparo: progressiva"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "agenda e preços",
+     "titulo": "Execução passo a passo: agenda e preços"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "diagnóstico capilar",
+     "titulo": "Prática, erros e ajustes: diagnóstico capilar"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "corte feminino",
+     "titulo": "Aplicação completa: corte feminino"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de escova e finalização",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "reconstrução",
+     "titulo": "Conceitos e diagnóstico: reconstrução"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "estrutura do fio",
+     "titulo": "Ferramentas e preparo: estrutura do fio"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "atendimento ao cliente",
+     "titulo": "Execução passo a passo: atendimento ao cliente"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "degradê",
+     "titulo": "Prática, erros e ajustes: degradê"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "coloração",
+     "titulo": "Aplicação completa: coloração"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de escova e finalização",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "biossegurança",
+     "titulo": "Conceitos e diagnóstico: biossegurança"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "corte masculino",
+     "titulo": "Ferramentas e preparo: corte masculino"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "finalização",
+     "titulo": "Execução passo a passo: finalização"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "progressiva",
+     "titulo": "Prática, erros e ajustes: progressiva"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "agenda e preços",
+     "titulo": "Aplicação completa: agenda e preços"
+    }
+   ]
+  }
+ ]
+}

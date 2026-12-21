@@ -1,0 +1,195 @@
+{
+ "curso": "be-001",
+ "mes": "agosto",
+ "titulo": "Mechas e luzes",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de mechas e luzes",
+   "aulas": [
+    {
+     "idx": 140,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "diagnóstico capilar",
+     "titulo": "Conceitos e diagnóstico: diagnóstico capilar"
+    },
+    {
+     "idx": 141,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "corte feminino",
+     "titulo": "Ferramentas e preparo: corte feminino"
+    },
+    {
+     "idx": 142,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "escova modelada",
+     "titulo": "Execução passo a passo: escova modelada"
+    },
+    {
+     "idx": 143,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "mechas",
+     "titulo": "Prática, erros e ajustes: mechas"
+    },
+    {
+     "idx": 144,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "reconstrução",
+     "titulo": "Aplicação completa: reconstrução"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de mechas e luzes",
+   "aulas": [
+    {
+     "idx": 145,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "degradê",
+     "titulo": "Conceitos e diagnóstico: degradê"
+    },
+    {
+     "idx": 146,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "coloração",
+     "titulo": "Ferramentas e preparo: coloração"
+    },
+    {
+     "idx": 147,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "hidratação",
+     "titulo": "Execução passo a passo: hidratação"
+    },
+    {
+     "idx": 148,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "portfólio profissional",
+     "titulo": "Prática, erros e ajustes: portfólio profissional"
+    },
+    {
+     "idx": 149,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "biossegurança",
+     "titulo": "Aplicação completa: biossegurança"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de mechas e luzes",
+   "aulas": [
+    {
+     "idx": 150,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "progressiva",
+     "titulo": "Conceitos e diagnóstico: progressiva"
+    },
+    {
+     "idx": 151,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "agenda e preços",
+     "titulo": "Ferramentas e preparo: agenda e preços"
+    },
+    {
+     "idx": 152,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "diagnóstico capilar",
+     "titulo": "Execução passo a passo: diagnóstico capilar"
+    },
+    {
+     "idx": 153,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "corte feminino",
+     "titulo": "Prática, erros e ajustes: corte feminino"
+    },
+    {
+     "idx": 154,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "escova modelada",
+     "titulo": "Aplicação completa: escova modelada"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de mechas e luzes",
+   "aulas": [
+    {
+     "idx": 155,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "estrutura do fio",
+     "titulo": "Conceitos e diagnóstico: estrutura do fio"
+    },
+    {
+     "idx": 156,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "atendimento ao cliente",
+     "titulo": "Ferramentas e preparo: atendimento ao cliente"
+    },
+    {
+     "idx": 157,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "degradê",
+     "titulo": "Execução passo a passo: degradê"
+    },
+    {
+     "idx": 158,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "coloração",
+     "titulo": "Prática, erros e ajustes: coloração"
+    },
+    {
+     "idx": 159,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "hidratação",
+     "titulo": "Aplicação completa: hidratação"
+    }
+   ]
+  }
+ ]
+}

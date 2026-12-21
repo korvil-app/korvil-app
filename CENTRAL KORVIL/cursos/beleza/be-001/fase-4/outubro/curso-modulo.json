@@ -1,0 +1,195 @@
+{
+ "curso": "be-001",
+ "mes": "outubro",
+ "titulo": "Hidratação e reconstrução",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de hidratação e reconstrução",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "portfólio profissional",
+     "titulo": "Conceitos e diagnóstico: portfólio profissional"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "biossegurança",
+     "titulo": "Ferramentas e preparo: biossegurança"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "corte masculino",
+     "titulo": "Execução passo a passo: corte masculino"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "finalização",
+     "titulo": "Prática, erros e ajustes: finalização"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "progressiva",
+     "titulo": "Aplicação completa: progressiva"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de hidratação e reconstrução",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "corte feminino",
+     "titulo": "Conceitos e diagnóstico: corte feminino"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "escova modelada",
+     "titulo": "Ferramentas e preparo: escova modelada"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "mechas",
+     "titulo": "Execução passo a passo: mechas"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "reconstrução",
+     "titulo": "Prática, erros e ajustes: reconstrução"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "estrutura do fio",
+     "titulo": "Aplicação completa: estrutura do fio"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de hidratação e reconstrução",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "coloração",
+     "titulo": "Conceitos e diagnóstico: coloração"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "hidratação",
+     "titulo": "Ferramentas e preparo: hidratação"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "portfólio profissional",
+     "titulo": "Execução passo a passo: portfólio profissional"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "biossegurança",
+     "titulo": "Prática, erros e ajustes: biossegurança"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "corte masculino",
+     "titulo": "Aplicação completa: corte masculino"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de hidratação e reconstrução",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "agenda e preços",
+     "titulo": "Conceitos e diagnóstico: agenda e preços"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "diagnóstico capilar",
+     "titulo": "Ferramentas e preparo: diagnóstico capilar"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "corte feminino",
+     "titulo": "Execução passo a passo: corte feminino"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "escova modelada",
+     "titulo": "Prática, erros e ajustes: escova modelada"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "mechas",
+     "titulo": "Aplicação completa: mechas"
+    }
+   ]
+  }
+ ]
+}

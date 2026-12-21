@@ -1,0 +1,195 @@
+{
+ "curso": "be-001",
+ "mes": "marco",
+ "titulo": "Higiene, esterilização e atendimento",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de higiene, esterilização e atendimento",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "agenda e preços",
+     "titulo": "Conceitos e diagnóstico: agenda e preços"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "diagnóstico capilar",
+     "titulo": "Ferramentas e preparo: diagnóstico capilar"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "corte feminino",
+     "titulo": "Execução passo a passo: corte feminino"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "escova modelada",
+     "titulo": "Prática, erros e ajustes: escova modelada"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "mechas",
+     "titulo": "Aplicação completa: mechas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de higiene, esterilização e atendimento",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "atendimento ao cliente",
+     "titulo": "Conceitos e diagnóstico: atendimento ao cliente"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "degradê",
+     "titulo": "Ferramentas e preparo: degradê"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "coloração",
+     "titulo": "Execução passo a passo: coloração"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "hidratação",
+     "titulo": "Prática, erros e ajustes: hidratação"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "portfólio profissional",
+     "titulo": "Aplicação completa: portfólio profissional"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de higiene, esterilização e atendimento",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "finalização",
+     "titulo": "Conceitos e diagnóstico: finalização"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "progressiva",
+     "titulo": "Ferramentas e preparo: progressiva"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "agenda e preços",
+     "titulo": "Execução passo a passo: agenda e preços"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "diagnóstico capilar",
+     "titulo": "Prática, erros e ajustes: diagnóstico capilar"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "corte feminino",
+     "titulo": "Aplicação completa: corte feminino"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de higiene, esterilização e atendimento",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "reconstrução",
+     "titulo": "Conceitos e diagnóstico: reconstrução"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "estrutura do fio",
+     "titulo": "Ferramentas e preparo: estrutura do fio"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "atendimento ao cliente",
+     "titulo": "Execução passo a passo: atendimento ao cliente"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "degradê",
+     "titulo": "Prática, erros e ajustes: degradê"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "coloração",
+     "titulo": "Aplicação completa: coloração"
+    }
+   ]
+  }
+ ]
+}

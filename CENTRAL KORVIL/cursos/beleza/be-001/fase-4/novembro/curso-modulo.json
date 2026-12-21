@@ -1,0 +1,195 @@
+{
+ "curso": "be-001",
+ "mes": "novembro",
+ "titulo": "Salão, agenda, preços e portfólio",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de salão, agenda, preços e portfólio",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "degradê",
+     "titulo": "Conceitos e diagnóstico: degradê"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "coloração",
+     "titulo": "Ferramentas e preparo: coloração"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "hidratação",
+     "titulo": "Execução passo a passo: hidratação"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "portfólio profissional",
+     "titulo": "Prática, erros e ajustes: portfólio profissional"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "biossegurança",
+     "titulo": "Aplicação completa: biossegurança"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de salão, agenda, preços e portfólio",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "progressiva",
+     "titulo": "Conceitos e diagnóstico: progressiva"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "agenda e preços",
+     "titulo": "Ferramentas e preparo: agenda e preços"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "diagnóstico capilar",
+     "titulo": "Execução passo a passo: diagnóstico capilar"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "corte feminino",
+     "titulo": "Prática, erros e ajustes: corte feminino"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "escova modelada",
+     "titulo": "Aplicação completa: escova modelada"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de salão, agenda, preços e portfólio",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "estrutura do fio",
+     "titulo": "Conceitos e diagnóstico: estrutura do fio"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "atendimento ao cliente",
+     "titulo": "Ferramentas e preparo: atendimento ao cliente"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "degradê",
+     "titulo": "Execução passo a passo: degradê"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "coloração",
+     "titulo": "Prática, erros e ajustes: coloração"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "hidratação",
+     "titulo": "Aplicação completa: hidratação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de salão, agenda, preços e portfólio",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "corte masculino",
+     "titulo": "Conceitos e diagnóstico: corte masculino"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "finalização",
+     "titulo": "Ferramentas e preparo: finalização"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "progressiva",
+     "titulo": "Execução passo a passo: progressiva"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "agenda e preços",
+     "titulo": "Prática, erros e ajustes: agenda e preços"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "diagnóstico capilar",
+     "titulo": "Aplicação completa: diagnóstico capilar"
+    }
+   ]
+  }
+ ]
+}
