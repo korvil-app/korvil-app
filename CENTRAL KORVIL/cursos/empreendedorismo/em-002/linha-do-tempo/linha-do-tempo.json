@@ -1,0 +1,2223 @@
+{
+ "curso": "em-002",
+ "titulo": "Marketing Digital para Negócios",
+ "formacao": {
+  "curso": {
+   "id": "em-002",
+   "t": "Marketing Digital para Negócios",
+   "a": "empreendedorismo",
+   "p": 297,
+   "d": "6 meses",
+   "n": "Iniciante",
+   "desc": "Instagram, WhatsApp Business, Google Ads e E-mail Marketing do zero. Criação de conteúdo, copywriting, funil de vendas e métricas que importam.",
+   "mods": [
+    [
+     "Presença digital",
+     [
+      "Perfil que vende no Instagram",
+      "WhatsApp Business profissional",
+      "Google Meu Negócio"
+     ]
+    ],
+    [
+     "Conteúdo e copy",
+     [
+      "Calendário de conteúdo",
+      "Copywriting que converte",
+      "Vídeos curtos que vendem"
+     ]
+    ],
+    [
+     "Tráfego pago",
+     [
+      "Meta Ads do zero",
+      "Google Ads essencial",
+      "Orçamento e testes"
+     ]
+    ],
+    [
+     "Funil e métricas",
+     [
+      "Funil de vendas simples",
+      "E-mail marketing",
+      "Métricas que importam"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Presença digital que vende",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de presença digital que vende",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "perfil que vende",
+        "titulo": "Conceitos e diagnóstico: perfil que vende"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "Google Meu Negócio",
+        "titulo": "Ferramentas e preparo: Google Meu Negócio"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "vídeos curtos",
+        "titulo": "Execução passo a passo: vídeos curtos"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "orçamento de tráfego",
+        "titulo": "Prática, erros e ajustes: orçamento de tráfego"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "página de captura",
+        "titulo": "Aplicação completa: página de captura"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de presença digital que vende",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "copywriting",
+        "titulo": "Conceitos e diagnóstico: copywriting"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "Google Ads",
+        "titulo": "Ferramentas e preparo: Google Ads"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "funil de vendas",
+        "titulo": "Execução passo a passo: funil de vendas"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "métricas que importam",
+        "titulo": "Prática, erros e ajustes: métricas que importam"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "Instagram para negócios",
+        "titulo": "Aplicação completa: Instagram para negócios"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de presença digital que vende",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "testes de anúncio",
+        "titulo": "Conceitos e diagnóstico: testes de anúncio"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "e-mail marketing",
+        "titulo": "Ferramentas e preparo: e-mail marketing"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "perfil que vende",
+        "titulo": "Execução passo a passo: perfil que vende"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "Google Meu Negócio",
+        "titulo": "Prática, erros e ajustes: Google Meu Negócio"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "vídeos curtos",
+        "titulo": "Aplicação completa: vídeos curtos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de presença digital que vende",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "remarketing",
+        "titulo": "Conceitos e diagnóstico: remarketing"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "WhatsApp Business",
+        "titulo": "Ferramentas e preparo: WhatsApp Business"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "copywriting",
+        "titulo": "Execução passo a passo: copywriting"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "Google Ads",
+        "titulo": "Prática, erros e ajustes: Google Ads"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Perfil no Instagram",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de perfil no Instagram",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "anúncios no Meta",
+        "titulo": "Conceitos e diagnóstico: anúncios no Meta"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "testes de anúncio",
+        "titulo": "Ferramentas e preparo: testes de anúncio"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "e-mail marketing",
+        "titulo": "Execução passo a passo: e-mail marketing"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "perfil que vende",
+        "titulo": "Prática, erros e ajustes: perfil que vende"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "Google Meu Negócio",
+        "titulo": "Aplicação completa: Google Meu Negócio"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de perfil no Instagram",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "página de captura",
+        "titulo": "Conceitos e diagnóstico: página de captura"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "remarketing",
+        "titulo": "Ferramentas e preparo: remarketing"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "WhatsApp Business",
+        "titulo": "Execução passo a passo: WhatsApp Business"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "copywriting",
+        "titulo": "Prática, erros e ajustes: copywriting"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "Google Ads",
+        "titulo": "Aplicação completa: Google Ads"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de perfil no Instagram",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "Instagram para negócios",
+        "titulo": "Conceitos e diagnóstico: Instagram para negócios"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "calendário de conteúdo",
+        "titulo": "Ferramentas e preparo: calendário de conteúdo"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "anúncios no Meta",
+        "titulo": "Execução passo a passo: anúncios no Meta"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "testes de anúncio",
+        "titulo": "Prática, erros e ajustes: testes de anúncio"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "e-mail marketing",
+        "titulo": "Aplicação completa: e-mail marketing"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de perfil no Instagram",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "vídeos curtos",
+        "titulo": "Conceitos e diagnóstico: vídeos curtos"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "orçamento de tráfego",
+        "titulo": "Ferramentas e preparo: orçamento de tráfego"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "página de captura",
+        "titulo": "Execução passo a passo: página de captura"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "remarketing",
+        "titulo": "Prática, erros e ajustes: remarketing"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "WhatsApp Business",
+        "titulo": "Aplicação completa: WhatsApp Business"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "WhatsApp Business profissional",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de whatsApp Business profissional",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "métricas que importam",
+        "titulo": "Conceitos e diagnóstico: métricas que importam"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "Instagram para negócios",
+        "titulo": "Ferramentas e preparo: Instagram para negócios"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "calendário de conteúdo",
+        "titulo": "Execução passo a passo: calendário de conteúdo"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "anúncios no Meta",
+        "titulo": "Prática, erros e ajustes: anúncios no Meta"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "testes de anúncio",
+        "titulo": "Aplicação completa: testes de anúncio"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de whatsApp Business profissional",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "Google Meu Negócio",
+        "titulo": "Conceitos e diagnóstico: Google Meu Negócio"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "vídeos curtos",
+        "titulo": "Ferramentas e preparo: vídeos curtos"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "orçamento de tráfego",
+        "titulo": "Execução passo a passo: orçamento de tráfego"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "página de captura",
+        "titulo": "Prática, erros e ajustes: página de captura"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "remarketing",
+        "titulo": "Aplicação completa: remarketing"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de whatsApp Business profissional",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "Google Ads",
+        "titulo": "Conceitos e diagnóstico: Google Ads"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "métricas que importam",
+        "titulo": "Execução passo a passo: métricas que importam"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "Instagram para negócios",
+        "titulo": "Prática, erros e ajustes: Instagram para negócios"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "calendário de conteúdo",
+        "titulo": "Aplicação completa: calendário de conteúdo"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de whatsApp Business profissional",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "e-mail marketing",
+        "titulo": "Conceitos e diagnóstico: e-mail marketing"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "perfil que vende",
+        "titulo": "Ferramentas e preparo: perfil que vende"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "Google Meu Negócio",
+        "titulo": "Execução passo a passo: Google Meu Negócio"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "vídeos curtos",
+        "titulo": "Prática, erros e ajustes: vídeos curtos"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "orçamento de tráfego",
+        "titulo": "Aplicação completa: orçamento de tráfego"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Google Meu Negócio",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de google Meu Negócio",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "copywriting",
+        "titulo": "Conceitos e diagnóstico: copywriting"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "Google Ads",
+        "titulo": "Ferramentas e preparo: Google Ads"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "funil de vendas",
+        "titulo": "Execução passo a passo: funil de vendas"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "métricas que importam",
+        "titulo": "Prática, erros e ajustes: métricas que importam"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "Instagram para negócios",
+        "titulo": "Aplicação completa: Instagram para negócios"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de google Meu Negócio",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "testes de anúncio",
+        "titulo": "Conceitos e diagnóstico: testes de anúncio"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "e-mail marketing",
+        "titulo": "Ferramentas e preparo: e-mail marketing"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "perfil que vende",
+        "titulo": "Execução passo a passo: perfil que vende"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "Google Meu Negócio",
+        "titulo": "Prática, erros e ajustes: Google Meu Negócio"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "vídeos curtos",
+        "titulo": "Aplicação completa: vídeos curtos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de google Meu Negócio",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "remarketing",
+        "titulo": "Conceitos e diagnóstico: remarketing"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "WhatsApp Business",
+        "titulo": "Ferramentas e preparo: WhatsApp Business"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "copywriting",
+        "titulo": "Execução passo a passo: copywriting"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "Google Ads",
+        "titulo": "Prática, erros e ajustes: Google Ads"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de google Meu Negócio",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "calendário de conteúdo",
+        "titulo": "Conceitos e diagnóstico: calendário de conteúdo"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "anúncios no Meta",
+        "titulo": "Ferramentas e preparo: anúncios no Meta"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "testes de anúncio",
+        "titulo": "Execução passo a passo: testes de anúncio"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "e-mail marketing",
+        "titulo": "Prática, erros e ajustes: e-mail marketing"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "perfil que vende",
+        "titulo": "Aplicação completa: perfil que vende"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Calendário de conteúdo",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de calendário de conteúdo",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "página de captura",
+        "titulo": "Conceitos e diagnóstico: página de captura"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "remarketing",
+        "titulo": "Ferramentas e preparo: remarketing"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "WhatsApp Business",
+        "titulo": "Execução passo a passo: WhatsApp Business"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "copywriting",
+        "titulo": "Prática, erros e ajustes: copywriting"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "Google Ads",
+        "titulo": "Aplicação completa: Google Ads"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de calendário de conteúdo",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "Instagram para negócios",
+        "titulo": "Conceitos e diagnóstico: Instagram para negócios"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "calendário de conteúdo",
+        "titulo": "Ferramentas e preparo: calendário de conteúdo"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "anúncios no Meta",
+        "titulo": "Execução passo a passo: anúncios no Meta"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "testes de anúncio",
+        "titulo": "Prática, erros e ajustes: testes de anúncio"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "e-mail marketing",
+        "titulo": "Aplicação completa: e-mail marketing"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de calendário de conteúdo",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "vídeos curtos",
+        "titulo": "Conceitos e diagnóstico: vídeos curtos"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "orçamento de tráfego",
+        "titulo": "Ferramentas e preparo: orçamento de tráfego"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "página de captura",
+        "titulo": "Execução passo a passo: página de captura"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "remarketing",
+        "titulo": "Prática, erros e ajustes: remarketing"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "WhatsApp Business",
+        "titulo": "Aplicação completa: WhatsApp Business"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de calendário de conteúdo",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "funil de vendas",
+        "titulo": "Conceitos e diagnóstico: funil de vendas"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "métricas que importam",
+        "titulo": "Ferramentas e preparo: métricas que importam"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "Instagram para negócios",
+        "titulo": "Execução passo a passo: Instagram para negócios"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "calendário de conteúdo",
+        "titulo": "Prática, erros e ajustes: calendário de conteúdo"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "anúncios no Meta",
+        "titulo": "Aplicação completa: anúncios no Meta"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Copywriting que converte",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de copywriting que converte",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "Google Meu Negócio",
+        "titulo": "Conceitos e diagnóstico: Google Meu Negócio"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "vídeos curtos",
+        "titulo": "Ferramentas e preparo: vídeos curtos"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "orçamento de tráfego",
+        "titulo": "Execução passo a passo: orçamento de tráfego"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "página de captura",
+        "titulo": "Prática, erros e ajustes: página de captura"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "remarketing",
+        "titulo": "Aplicação completa: remarketing"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de copywriting que converte",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "Google Ads",
+        "titulo": "Conceitos e diagnóstico: Google Ads"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "métricas que importam",
+        "titulo": "Execução passo a passo: métricas que importam"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "Instagram para negócios",
+        "titulo": "Prática, erros e ajustes: Instagram para negócios"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "calendário de conteúdo",
+        "titulo": "Aplicação completa: calendário de conteúdo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de copywriting que converte",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "e-mail marketing",
+        "titulo": "Conceitos e diagnóstico: e-mail marketing"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "perfil que vende",
+        "titulo": "Ferramentas e preparo: perfil que vende"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "Google Meu Negócio",
+        "titulo": "Execução passo a passo: Google Meu Negócio"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "vídeos curtos",
+        "titulo": "Prática, erros e ajustes: vídeos curtos"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "orçamento de tráfego",
+        "titulo": "Aplicação completa: orçamento de tráfego"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de copywriting que converte",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "WhatsApp Business",
+        "titulo": "Conceitos e diagnóstico: WhatsApp Business"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "copywriting",
+        "titulo": "Ferramentas e preparo: copywriting"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "Google Ads",
+        "titulo": "Execução passo a passo: Google Ads"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "funil de vendas",
+        "titulo": "Prática, erros e ajustes: funil de vendas"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "métricas que importam",
+        "titulo": "Aplicação completa: métricas que importam"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Vídeos curtos que vendem",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de vídeos curtos que vendem",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "testes de anúncio",
+        "titulo": "Conceitos e diagnóstico: testes de anúncio"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "e-mail marketing",
+        "titulo": "Ferramentas e preparo: e-mail marketing"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "perfil que vende",
+        "titulo": "Execução passo a passo: perfil que vende"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "Google Meu Negócio",
+        "titulo": "Prática, erros e ajustes: Google Meu Negócio"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "vídeos curtos",
+        "titulo": "Aplicação completa: vídeos curtos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de vídeos curtos que vendem",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "remarketing",
+        "titulo": "Conceitos e diagnóstico: remarketing"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "WhatsApp Business",
+        "titulo": "Ferramentas e preparo: WhatsApp Business"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "copywriting",
+        "titulo": "Execução passo a passo: copywriting"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "Google Ads",
+        "titulo": "Prática, erros e ajustes: Google Ads"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de vídeos curtos que vendem",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "calendário de conteúdo",
+        "titulo": "Conceitos e diagnóstico: calendário de conteúdo"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "anúncios no Meta",
+        "titulo": "Ferramentas e preparo: anúncios no Meta"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "testes de anúncio",
+        "titulo": "Execução passo a passo: testes de anúncio"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "e-mail marketing",
+        "titulo": "Prática, erros e ajustes: e-mail marketing"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "perfil que vende",
+        "titulo": "Aplicação completa: perfil que vende"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de vídeos curtos que vendem",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "orçamento de tráfego",
+        "titulo": "Conceitos e diagnóstico: orçamento de tráfego"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "página de captura",
+        "titulo": "Ferramentas e preparo: página de captura"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "remarketing",
+        "titulo": "Execução passo a passo: remarketing"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "WhatsApp Business",
+        "titulo": "Prática, erros e ajustes: WhatsApp Business"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "copywriting",
+        "titulo": "Aplicação completa: copywriting"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Meta Ads do zero",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de meta Ads do zero",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "Instagram para negócios",
+        "titulo": "Conceitos e diagnóstico: Instagram para negócios"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "calendário de conteúdo",
+        "titulo": "Ferramentas e preparo: calendário de conteúdo"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "anúncios no Meta",
+        "titulo": "Execução passo a passo: anúncios no Meta"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "testes de anúncio",
+        "titulo": "Prática, erros e ajustes: testes de anúncio"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "e-mail marketing",
+        "titulo": "Aplicação completa: e-mail marketing"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de meta Ads do zero",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "vídeos curtos",
+        "titulo": "Conceitos e diagnóstico: vídeos curtos"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "orçamento de tráfego",
+        "titulo": "Ferramentas e preparo: orçamento de tráfego"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "página de captura",
+        "titulo": "Execução passo a passo: página de captura"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "remarketing",
+        "titulo": "Prática, erros e ajustes: remarketing"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "WhatsApp Business",
+        "titulo": "Aplicação completa: WhatsApp Business"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de meta Ads do zero",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "funil de vendas",
+        "titulo": "Conceitos e diagnóstico: funil de vendas"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "métricas que importam",
+        "titulo": "Ferramentas e preparo: métricas que importam"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "Instagram para negócios",
+        "titulo": "Execução passo a passo: Instagram para negócios"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "calendário de conteúdo",
+        "titulo": "Prática, erros e ajustes: calendário de conteúdo"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "anúncios no Meta",
+        "titulo": "Aplicação completa: anúncios no Meta"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de meta Ads do zero",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "perfil que vende",
+        "titulo": "Conceitos e diagnóstico: perfil que vende"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "Google Meu Negócio",
+        "titulo": "Ferramentas e preparo: Google Meu Negócio"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "vídeos curtos",
+        "titulo": "Execução passo a passo: vídeos curtos"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "orçamento de tráfego",
+        "titulo": "Prática, erros e ajustes: orçamento de tráfego"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "página de captura",
+        "titulo": "Aplicação completa: página de captura"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Google Ads essencial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de google Ads essencial",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "Google Ads",
+        "titulo": "Conceitos e diagnóstico: Google Ads"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "métricas que importam",
+        "titulo": "Execução passo a passo: métricas que importam"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "Instagram para negócios",
+        "titulo": "Prática, erros e ajustes: Instagram para negócios"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "calendário de conteúdo",
+        "titulo": "Aplicação completa: calendário de conteúdo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de google Ads essencial",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "e-mail marketing",
+        "titulo": "Conceitos e diagnóstico: e-mail marketing"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "perfil que vende",
+        "titulo": "Ferramentas e preparo: perfil que vende"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "Google Meu Negócio",
+        "titulo": "Execução passo a passo: Google Meu Negócio"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "vídeos curtos",
+        "titulo": "Prática, erros e ajustes: vídeos curtos"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "orçamento de tráfego",
+        "titulo": "Aplicação completa: orçamento de tráfego"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de google Ads essencial",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "WhatsApp Business",
+        "titulo": "Conceitos e diagnóstico: WhatsApp Business"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "copywriting",
+        "titulo": "Ferramentas e preparo: copywriting"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "Google Ads",
+        "titulo": "Execução passo a passo: Google Ads"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "funil de vendas",
+        "titulo": "Prática, erros e ajustes: funil de vendas"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "métricas que importam",
+        "titulo": "Aplicação completa: métricas que importam"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de google Ads essencial",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "anúncios no Meta",
+        "titulo": "Conceitos e diagnóstico: anúncios no Meta"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "testes de anúncio",
+        "titulo": "Ferramentas e preparo: testes de anúncio"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "e-mail marketing",
+        "titulo": "Execução passo a passo: e-mail marketing"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "perfil que vende",
+        "titulo": "Prática, erros e ajustes: perfil que vende"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "Google Meu Negócio",
+        "titulo": "Aplicação completa: Google Meu Negócio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Funil de vendas simples",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de funil de vendas simples",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "remarketing",
+        "titulo": "Conceitos e diagnóstico: remarketing"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "WhatsApp Business",
+        "titulo": "Ferramentas e preparo: WhatsApp Business"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "copywriting",
+        "titulo": "Execução passo a passo: copywriting"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "Google Ads",
+        "titulo": "Prática, erros e ajustes: Google Ads"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de funil de vendas simples",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "calendário de conteúdo",
+        "titulo": "Conceitos e diagnóstico: calendário de conteúdo"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "anúncios no Meta",
+        "titulo": "Ferramentas e preparo: anúncios no Meta"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "testes de anúncio",
+        "titulo": "Execução passo a passo: testes de anúncio"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "e-mail marketing",
+        "titulo": "Prática, erros e ajustes: e-mail marketing"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "perfil que vende",
+        "titulo": "Aplicação completa: perfil que vende"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de funil de vendas simples",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "orçamento de tráfego",
+        "titulo": "Conceitos e diagnóstico: orçamento de tráfego"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "página de captura",
+        "titulo": "Ferramentas e preparo: página de captura"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "remarketing",
+        "titulo": "Execução passo a passo: remarketing"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "WhatsApp Business",
+        "titulo": "Prática, erros e ajustes: WhatsApp Business"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "copywriting",
+        "titulo": "Aplicação completa: copywriting"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de funil de vendas simples",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "métricas que importam",
+        "titulo": "Conceitos e diagnóstico: métricas que importam"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "Instagram para negócios",
+        "titulo": "Ferramentas e preparo: Instagram para negócios"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "calendário de conteúdo",
+        "titulo": "Execução passo a passo: calendário de conteúdo"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "anúncios no Meta",
+        "titulo": "Prática, erros e ajustes: anúncios no Meta"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "testes de anúncio",
+        "titulo": "Aplicação completa: testes de anúncio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "E-mail marketing e métricas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de e-mail marketing e métricas",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "vídeos curtos",
+        "titulo": "Conceitos e diagnóstico: vídeos curtos"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "orçamento de tráfego",
+        "titulo": "Ferramentas e preparo: orçamento de tráfego"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "página de captura",
+        "titulo": "Execução passo a passo: página de captura"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "remarketing",
+        "titulo": "Prática, erros e ajustes: remarketing"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "WhatsApp Business",
+        "titulo": "Aplicação completa: WhatsApp Business"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de e-mail marketing e métricas",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "funil de vendas",
+        "titulo": "Conceitos e diagnóstico: funil de vendas"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "métricas que importam",
+        "titulo": "Ferramentas e preparo: métricas que importam"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "Instagram para negócios",
+        "titulo": "Execução passo a passo: Instagram para negócios"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "calendário de conteúdo",
+        "titulo": "Prática, erros e ajustes: calendário de conteúdo"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "anúncios no Meta",
+        "titulo": "Aplicação completa: anúncios no Meta"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de e-mail marketing e métricas",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "perfil que vende",
+        "titulo": "Conceitos e diagnóstico: perfil que vende"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "Google Meu Negócio",
+        "titulo": "Ferramentas e preparo: Google Meu Negócio"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "vídeos curtos",
+        "titulo": "Execução passo a passo: vídeos curtos"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "orçamento de tráfego",
+        "titulo": "Prática, erros e ajustes: orçamento de tráfego"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "página de captura",
+        "titulo": "Aplicação completa: página de captura"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de e-mail marketing e métricas",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "copywriting",
+        "titulo": "Conceitos e diagnóstico: copywriting"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "Google Ads",
+        "titulo": "Ferramentas e preparo: Google Ads"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "funil de vendas",
+        "titulo": "Execução passo a passo: funil de vendas"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "métricas que importam",
+        "titulo": "Prática, erros e ajustes: métricas que importam"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "Instagram para negócios",
+        "titulo": "Aplicação completa: Instagram para negócios"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

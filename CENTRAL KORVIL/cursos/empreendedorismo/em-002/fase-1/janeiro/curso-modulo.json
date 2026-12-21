@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "janeiro",
+ "titulo": "Presença digital que vende",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de presença digital que vende",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "perfil que vende",
+     "titulo": "Conceitos e diagnóstico: perfil que vende"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "Google Meu Negócio",
+     "titulo": "Ferramentas e preparo: Google Meu Negócio"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "vídeos curtos",
+     "titulo": "Execução passo a passo: vídeos curtos"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "orçamento de tráfego",
+     "titulo": "Prática, erros e ajustes: orçamento de tráfego"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "página de captura",
+     "titulo": "Aplicação completa: página de captura"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de presença digital que vende",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "copywriting",
+     "titulo": "Conceitos e diagnóstico: copywriting"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "Google Ads",
+     "titulo": "Ferramentas e preparo: Google Ads"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "funil de vendas",
+     "titulo": "Execução passo a passo: funil de vendas"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "métricas que importam",
+     "titulo": "Prática, erros e ajustes: métricas que importam"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "Instagram para negócios",
+     "titulo": "Aplicação completa: Instagram para negócios"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de presença digital que vende",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "testes de anúncio",
+     "titulo": "Conceitos e diagnóstico: testes de anúncio"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "e-mail marketing",
+     "titulo": "Ferramentas e preparo: e-mail marketing"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "perfil que vende",
+     "titulo": "Execução passo a passo: perfil que vende"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "Google Meu Negócio",
+     "titulo": "Prática, erros e ajustes: Google Meu Negócio"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "vídeos curtos",
+     "titulo": "Aplicação completa: vídeos curtos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de presença digital que vende",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "remarketing",
+     "titulo": "Conceitos e diagnóstico: remarketing"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "WhatsApp Business",
+     "titulo": "Ferramentas e preparo: WhatsApp Business"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "copywriting",
+     "titulo": "Execução passo a passo: copywriting"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "Google Ads",
+     "titulo": "Prática, erros e ajustes: Google Ads"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "funil de vendas",
+     "titulo": "Aplicação completa: funil de vendas"
+    }
+   ]
+  }
+ ]
+}

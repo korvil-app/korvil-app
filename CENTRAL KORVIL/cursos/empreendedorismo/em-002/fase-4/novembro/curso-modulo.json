@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "novembro",
+ "titulo": "E-mail marketing e métricas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de e-mail marketing e métricas",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "vídeos curtos",
+     "titulo": "Conceitos e diagnóstico: vídeos curtos"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "orçamento de tráfego",
+     "titulo": "Ferramentas e preparo: orçamento de tráfego"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "página de captura",
+     "titulo": "Execução passo a passo: página de captura"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "remarketing",
+     "titulo": "Prática, erros e ajustes: remarketing"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "WhatsApp Business",
+     "titulo": "Aplicação completa: WhatsApp Business"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de e-mail marketing e métricas",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "funil de vendas",
+     "titulo": "Conceitos e diagnóstico: funil de vendas"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "métricas que importam",
+     "titulo": "Ferramentas e preparo: métricas que importam"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "Instagram para negócios",
+     "titulo": "Execução passo a passo: Instagram para negócios"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "calendário de conteúdo",
+     "titulo": "Prática, erros e ajustes: calendário de conteúdo"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "anúncios no Meta",
+     "titulo": "Aplicação completa: anúncios no Meta"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de e-mail marketing e métricas",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "perfil que vende",
+     "titulo": "Conceitos e diagnóstico: perfil que vende"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "Google Meu Negócio",
+     "titulo": "Ferramentas e preparo: Google Meu Negócio"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "vídeos curtos",
+     "titulo": "Execução passo a passo: vídeos curtos"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "orçamento de tráfego",
+     "titulo": "Prática, erros e ajustes: orçamento de tráfego"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "página de captura",
+     "titulo": "Aplicação completa: página de captura"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de e-mail marketing e métricas",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "copywriting",
+     "titulo": "Conceitos e diagnóstico: copywriting"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "Google Ads",
+     "titulo": "Ferramentas e preparo: Google Ads"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "funil de vendas",
+     "titulo": "Execução passo a passo: funil de vendas"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "métricas que importam",
+     "titulo": "Prática, erros e ajustes: métricas que importam"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "Instagram para negócios",
+     "titulo": "Aplicação completa: Instagram para negócios"
+    }
+   ]
+  }
+ ]
+}

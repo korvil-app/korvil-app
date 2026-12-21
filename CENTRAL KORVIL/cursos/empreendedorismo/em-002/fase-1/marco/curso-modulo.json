@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "marco",
+ "titulo": "WhatsApp Business profissional",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de whatsApp Business profissional",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "métricas que importam",
+     "titulo": "Conceitos e diagnóstico: métricas que importam"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "Instagram para negócios",
+     "titulo": "Ferramentas e preparo: Instagram para negócios"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "calendário de conteúdo",
+     "titulo": "Execução passo a passo: calendário de conteúdo"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "anúncios no Meta",
+     "titulo": "Prática, erros e ajustes: anúncios no Meta"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "testes de anúncio",
+     "titulo": "Aplicação completa: testes de anúncio"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de whatsApp Business profissional",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "Google Meu Negócio",
+     "titulo": "Conceitos e diagnóstico: Google Meu Negócio"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "vídeos curtos",
+     "titulo": "Ferramentas e preparo: vídeos curtos"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "orçamento de tráfego",
+     "titulo": "Execução passo a passo: orçamento de tráfego"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "página de captura",
+     "titulo": "Prática, erros e ajustes: página de captura"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "remarketing",
+     "titulo": "Aplicação completa: remarketing"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de whatsApp Business profissional",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "Google Ads",
+     "titulo": "Conceitos e diagnóstico: Google Ads"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "funil de vendas",
+     "titulo": "Ferramentas e preparo: funil de vendas"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "métricas que importam",
+     "titulo": "Execução passo a passo: métricas que importam"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "Instagram para negócios",
+     "titulo": "Prática, erros e ajustes: Instagram para negócios"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "calendário de conteúdo",
+     "titulo": "Aplicação completa: calendário de conteúdo"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de whatsApp Business profissional",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "e-mail marketing",
+     "titulo": "Conceitos e diagnóstico: e-mail marketing"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "perfil que vende",
+     "titulo": "Ferramentas e preparo: perfil que vende"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "Google Meu Negócio",
+     "titulo": "Execução passo a passo: Google Meu Negócio"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "vídeos curtos",
+     "titulo": "Prática, erros e ajustes: vídeos curtos"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "orçamento de tráfego",
+     "titulo": "Aplicação completa: orçamento de tráfego"
+    }
+   ]
+  }
+ ]
+}

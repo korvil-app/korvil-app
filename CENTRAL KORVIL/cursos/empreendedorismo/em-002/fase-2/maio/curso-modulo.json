@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "maio",
+ "titulo": "Calendário de conteúdo",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de calendário de conteúdo",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "página de captura",
+     "titulo": "Conceitos e diagnóstico: página de captura"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "remarketing",
+     "titulo": "Ferramentas e preparo: remarketing"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "WhatsApp Business",
+     "titulo": "Execução passo a passo: WhatsApp Business"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "copywriting",
+     "titulo": "Prática, erros e ajustes: copywriting"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "Google Ads",
+     "titulo": "Aplicação completa: Google Ads"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de calendário de conteúdo",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "Instagram para negócios",
+     "titulo": "Conceitos e diagnóstico: Instagram para negócios"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "calendário de conteúdo",
+     "titulo": "Ferramentas e preparo: calendário de conteúdo"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "anúncios no Meta",
+     "titulo": "Execução passo a passo: anúncios no Meta"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "testes de anúncio",
+     "titulo": "Prática, erros e ajustes: testes de anúncio"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "e-mail marketing",
+     "titulo": "Aplicação completa: e-mail marketing"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de calendário de conteúdo",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "vídeos curtos",
+     "titulo": "Conceitos e diagnóstico: vídeos curtos"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "orçamento de tráfego",
+     "titulo": "Ferramentas e preparo: orçamento de tráfego"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "página de captura",
+     "titulo": "Execução passo a passo: página de captura"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "remarketing",
+     "titulo": "Prática, erros e ajustes: remarketing"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "WhatsApp Business",
+     "titulo": "Aplicação completa: WhatsApp Business"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de calendário de conteúdo",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "funil de vendas",
+     "titulo": "Conceitos e diagnóstico: funil de vendas"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "métricas que importam",
+     "titulo": "Ferramentas e preparo: métricas que importam"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "Instagram para negócios",
+     "titulo": "Execução passo a passo: Instagram para negócios"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "calendário de conteúdo",
+     "titulo": "Prática, erros e ajustes: calendário de conteúdo"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "anúncios no Meta",
+     "titulo": "Aplicação completa: anúncios no Meta"
+    }
+   ]
+  }
+ ]
+}

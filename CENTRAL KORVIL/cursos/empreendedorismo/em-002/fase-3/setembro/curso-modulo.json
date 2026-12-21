@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "setembro",
+ "titulo": "Google Ads essencial",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de google Ads essencial",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "Google Ads",
+     "titulo": "Conceitos e diagnóstico: Google Ads"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "funil de vendas",
+     "titulo": "Ferramentas e preparo: funil de vendas"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "métricas que importam",
+     "titulo": "Execução passo a passo: métricas que importam"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "Instagram para negócios",
+     "titulo": "Prática, erros e ajustes: Instagram para negócios"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "calendário de conteúdo",
+     "titulo": "Aplicação completa: calendário de conteúdo"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de google Ads essencial",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "e-mail marketing",
+     "titulo": "Conceitos e diagnóstico: e-mail marketing"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "perfil que vende",
+     "titulo": "Ferramentas e preparo: perfil que vende"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "Google Meu Negócio",
+     "titulo": "Execução passo a passo: Google Meu Negócio"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "vídeos curtos",
+     "titulo": "Prática, erros e ajustes: vídeos curtos"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "orçamento de tráfego",
+     "titulo": "Aplicação completa: orçamento de tráfego"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de google Ads essencial",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "WhatsApp Business",
+     "titulo": "Conceitos e diagnóstico: WhatsApp Business"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "copywriting",
+     "titulo": "Ferramentas e preparo: copywriting"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "Google Ads",
+     "titulo": "Execução passo a passo: Google Ads"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "funil de vendas",
+     "titulo": "Prática, erros e ajustes: funil de vendas"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "métricas que importam",
+     "titulo": "Aplicação completa: métricas que importam"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de google Ads essencial",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "anúncios no Meta",
+     "titulo": "Conceitos e diagnóstico: anúncios no Meta"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "testes de anúncio",
+     "titulo": "Ferramentas e preparo: testes de anúncio"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "e-mail marketing",
+     "titulo": "Execução passo a passo: e-mail marketing"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "perfil que vende",
+     "titulo": "Prática, erros e ajustes: perfil que vende"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "Google Meu Negócio",
+     "titulo": "Aplicação completa: Google Meu Negócio"
+    }
+   ]
+  }
+ ]
+}

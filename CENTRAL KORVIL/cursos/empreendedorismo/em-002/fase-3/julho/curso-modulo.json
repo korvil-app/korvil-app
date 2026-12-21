@@ -1,0 +1,195 @@
+{
+ "curso": "em-002",
+ "mes": "julho",
+ "titulo": "Vídeos curtos que vendem",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de vídeos curtos que vendem",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "testes de anúncio",
+     "titulo": "Conceitos e diagnóstico: testes de anúncio"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "e-mail marketing",
+     "titulo": "Ferramentas e preparo: e-mail marketing"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "perfil que vende",
+     "titulo": "Execução passo a passo: perfil que vende"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "Google Meu Negócio",
+     "titulo": "Prática, erros e ajustes: Google Meu Negócio"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "vídeos curtos",
+     "titulo": "Aplicação completa: vídeos curtos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de vídeos curtos que vendem",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "remarketing",
+     "titulo": "Conceitos e diagnóstico: remarketing"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "WhatsApp Business",
+     "titulo": "Ferramentas e preparo: WhatsApp Business"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "copywriting",
+     "titulo": "Execução passo a passo: copywriting"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "Google Ads",
+     "titulo": "Prática, erros e ajustes: Google Ads"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "funil de vendas",
+     "titulo": "Aplicação completa: funil de vendas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de vídeos curtos que vendem",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "calendário de conteúdo",
+     "titulo": "Conceitos e diagnóstico: calendário de conteúdo"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "anúncios no Meta",
+     "titulo": "Ferramentas e preparo: anúncios no Meta"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "testes de anúncio",
+     "titulo": "Execução passo a passo: testes de anúncio"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "e-mail marketing",
+     "titulo": "Prática, erros e ajustes: e-mail marketing"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "perfil que vende",
+     "titulo": "Aplicação completa: perfil que vende"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de vídeos curtos que vendem",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "orçamento de tráfego",
+     "titulo": "Conceitos e diagnóstico: orçamento de tráfego"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "página de captura",
+     "titulo": "Ferramentas e preparo: página de captura"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "remarketing",
+     "titulo": "Execução passo a passo: remarketing"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "WhatsApp Business",
+     "titulo": "Prática, erros e ajustes: WhatsApp Business"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "copywriting",
+     "titulo": "Aplicação completa: copywriting"
+    }
+   ]
+  }
+ ]
+}
