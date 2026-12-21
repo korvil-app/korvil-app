@@ -516,6 +516,298 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeAuth()
 ["aEmail","aSenha","aNome","aConf"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter")submitAuth()})});
 render();
 </script>
+<script>
+/* ===== Conteudo completo de cada curso: videoaula, texto, atividade,
+   materiais, sobre e linha do tempo de todas as aulas ===== */
+(function(){
+"use strict";
+var AREA_INFO={
+ "treinamento-personalizado":{foco:"desenvolvimento humano, metas e performance",ferramentas:"avaliação inicial, plano de ação, agenda de acompanhamento e registro de evolução",seguranca:"respeitar limites, sigilo das informações e ajustar a intensidade ao momento de cada pessoa",exemplo:"uma pessoa que quer sair do lugar: diagnóstico, meta clara, rotina semanal e revisão de progresso"},
+ "servicos-profissionais":{foco:"execução técnica predial com qualidade e segurança",ferramentas:"ferramentas manuais e elétricas da área, EPIs, instrumentos de medição e materiais certificados",seguranca:"desligar energia/água quando necessário, usar EPI, testar antes de entregar e seguir as normas técnicas",exemplo:"um serviço real em uma casa: vistoria, orçamento, execução, teste final e garantia"},
+ "form-pro-manut":{foco:"manutenção, diagnóstico e confiabilidade de sistemas",ferramentas:"instrumentos de medição, ferramentas de bancada, manuais técnicos e plano de manutenção",seguranca:"bloqueio e etiquetagem, EPI completo, procedimentos de partida e parada e registro de intervenções",exemplo:"uma máquina que parou: diagnóstico por sintomas, teste de componentes, reparo e teste de retorno"},
+ "saude":{foco:"cuidado integral do corpo, da mente e da energia",ferramentas:"anamnese, ambiente acolhedor, técnicas manuais/energéticas da área e registro de evolução",seguranca:"verificar contraindicações, higiene, limites éticos e nunca substituir tratamento médico",exemplo:"um atendimento completo: acolhimento, anamnese, sessão, orientações e acompanhamento"},
+ "empreendedorismo":{foco:"negócio próprio, vendas, dinheiro e crescimento",ferramentas:"planilha de caixa, canais de venda, redes sociais, precificação e indicadores simples",seguranca:"separar dinheiro pessoal do negócio, validar antes de investir alto e registrar tudo",exemplo:"um pequeno negócio vendendo toda semana: oferta, preço certo, divulgação e caixa organizado"},
+ "beleza":{foco:"beleza profissional, técnica, atendimento e agenda cheia",ferramentas:"produtos profissionais, instrumentos esterilizados, espelho/boa luz e ficha do cliente",seguranca:"biossegurança, teste de mecha/pele quando indicado, higiene e produtos dentro da validade",exemplo:"uma cliente real: avaliação, técnica escolhida, acabamento, foto do resultado e retorno agendado"}
+};
+function hashStr(s){var v=5381;for(var i=0;i<s.length;i++){v=((v*33)+s.charCodeAt(i))>>>0}return v}
+function durAula(c,i){return 8+(hashStr(c.id+"-"+i)%9)} /* 8 a 16 min */
+function tipoAula(i){return ["Videoaula + texto","Videoaula + prática","Texto + atividade","Videoaula + checklist"][i%4]}
+function fmtTempo(seg){var m=Math.floor(seg/60),s=seg%60;return m+":"+(s<10?"0":"")+s}
+function capitulos(c,atual,i){
+  var base=durAula(c,i)*60;
+  var partes=[
+    ["Abertura e objetivo","O que você vai dominar nesta aula e por que ela importa dentro de "+c.t+"."],
+    ["Conceitos essenciais","Os fundamentos de "+atual.titulo.toLowerCase()+" explicados de forma direta, sem enrolação."],
+    ["Passo a passo","A execução completa, na ordem certa, do começo ao acabamento."],
+    ["Erros comuns e cuidados","O que mais dá errado, como evitar e como corrigir se acontecer."],
+    ["Exemplo prático","Aplicação em um caso real, do diagnóstico ao resultado."],
+    ["Atividade e resumo","Sua tarefa prática, checklist de conferência e fechamento da aula."]
+  ];
+  var pesos=[0.10,0.24,0.30,0.14,0.14,0.08],acc=0;
+  return partes.map(function(p,k){
+    var ini=Math.round(base*acc);acc+=pesos[k];
+    return {titulo:p[0],texto:p[1],inicio:ini,fim:Math.round(base*acc)};
+  });
+}
+function conteudo(c,atual,i){
+  var ai=AREA_INFO[c.a]||AREA_INFO["empreendedorismo"];
+  var t=atual.titulo,tl=t.toLowerCase();
+  return {
+    objetivo:"Dominar "+tl+" dentro do módulo “"+atual.mod+"”, entendendo o porquê de cada etapa antes de executar, com padrão profissional de "+ai.foco+".",
+    intro:[
+      "Nesta aula de "+c.t+", você estuda "+tl+" do zero ao acabamento. Primeiro entenda o cenário completo: onde essa etapa entra no processo, o que ela recebe da aula anterior e o que ela entrega para a próxima.",
+      "O segredo dos profissionais não é fazer rápido, é fazer na ordem certa, conferindo cada ponto. Ao longo da aula você vai ver os conceitos, o passo a passo, os erros mais comuns e um exemplo prático completo."
+    ],
+    conceitos:[
+      ["O que é",""+t+" é a etapa responsável por garantir qualidade e segurança dentro de “"+atual.mod+"”. Sem ela bem feita, o restante do trabalho perde padrão."],
+      ["Quando aplicar","Sempre que o caso pedir "+tl+", depois da avaliação inicial e antes do acabamento/entrega."],
+      ["Ferramentas e materiais","Você vai usar: "+ai.ferramentas+". Separe tudo antes de começar para não interromper o fluxo."],
+      ["Padrão de qualidade","Resultado limpo, conferido, registrado e explicado para o cliente/aluno. Qualidade é o que se repete igual toda vez."]
+    ],
+    passos:[
+      "Prepare o ambiente e separe ferramentas e materiais de "+tl+".",
+      "Avalie o caso: observe, pergunte, meça e registre o ponto de partida.",
+      "Explique o plano: o que será feito, em que ordem e qual resultado esperar.",
+      "Execute a primeira etapa de "+tl+" com calma, conferindo o padrão a cada avanço.",
+      "Execute a etapa principal, mantendo técnica, postura e segurança o tempo todo.",
+      "Faça os ajustes finos e corrija qualquer desvio antes do acabamento.",
+      "Confira o resultado final item por item, como um profissional conferiria.",
+      "Registre o que foi feito e oriente os próximos passos e cuidados."
+    ],
+    erros:[
+      "Pular a avaliação inicial e começar direto na execução.",
+      "Usar material/ferramenta errada ou sem conferir antes.",
+      "Querer terminar rápido e perder o padrão no acabamento.",
+      "Não registrar o resultado nem orientar a pessoa atendida."
+    ],
+    seguranca:ai.seguranca,
+    exemplo:"Imagine "+ai.exemplo+". Aplicando "+tl+" do jeito desta aula, o trabalho sai organizado, o resultado aparece e a pessoa entende o valor do que foi feito.",
+    atividade:"Reproduza o passo a passo de "+tl+" em um caso real ou simulado. Registre foto/anotações do antes, durante e depois, compare com o padrão da aula e repita até executar sem consultar o roteiro.",
+    checklist:["Ambiente e materiais preparados","Avaliação inicial registrada","Passo a passo executado na ordem","Segurança e cuidados respeitados","Resultado conferido item por item","Registro e orientação final feitos"],
+    revisao:[
+      "Qual é o objetivo principal de "+tl+"?",
+      "Quais são as três primeiras etapas do passo a passo?",
+      "Qual erro comum você vai evitar a partir de agora?",
+      "Como você confere se o resultado ficou no padrão?"
+    ],
+    resumo:t+" é uma base de “"+atual.mod+"”. Dominando esta etapa com técnica, segurança e registro, você avança com confiança para o restante de "+c.t+" e chega preparado para a avaliação e para atender de verdade."
+  };
+}
+
+/* ---------- videoaula em slides narrados, com capitulos e linha do tempo ---------- */
+var vid={timer:null,seg:0,tocando:false,vel:1,capitulos:[],total:0};
+function pararVideo(){if(vid.timer){clearInterval(vid.timer);vid.timer=null;}vid.tocando=false;
+  if(window.speechSynthesis)speechSynthesis.cancel();}
+function slideAtual(){
+  var idx=0;
+  vid.capitulos.forEach(function(cp,i){if(vid.seg>=cp.inicio)idx=i;});
+  return idx;
+}
+function desenharVideo(c,atual){
+  var idx=slideAtual(),cp=vid.capitulos[idx],ar=AREAS[c.a];
+  var slide=document.getElementById("vidSlide");
+  if(slide){
+    slide.innerHTML='<span class="chip" style="background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.4)">'+esc(c.t)+' • '+esc(atual.mod)+'</span>'
+      +'<h3 style="font-size:clamp(24px,3.4vw,40px);margin:16px 0 10px;line-height:1.15">'+esc(cp.titulo)+'</h3>'
+      +'<p style="font-size:clamp(15px,1.8vw,19px);line-height:1.6;max-width:640px;margin:0 auto">'+esc(cp.texto)+'</p>'
+      +'<p style="margin-top:18px;opacity:.85;font-weight:800;letter-spacing:2px">KORVIL • INSTITUTO DE FORMAÇÃO</p>';
+    slide.style.background="linear-gradient(135deg,"+ar.cor+",#0b101c 130%)";
+  }
+  var bar=document.getElementById("vidBar");
+  if(bar)bar.style.width=(vid.total?Math.min(100,vid.seg/vid.total*100):0)+"%";
+  var tempo=document.getElementById("vidTempo");
+  if(tempo)tempo.textContent=fmtTempo(vid.seg)+" / "+fmtTempo(vid.total);
+  document.querySelectorAll(".vid-cap").forEach(function(el,i){
+    el.classList.toggle("on",i===idx);
+  });
+  var btn=document.getElementById("vidPlay");
+  if(btn)btn.textContent=vid.tocando?"⏸ Pausar":"▶ Assistir videoaula";
+}
+window.korvilVideo=function(acao,arg){
+  if(acao==="play"){
+    if(vid.tocando){pararVideo();}
+    else{
+      vid.tocando=true;
+      vid.timer=setInterval(function(){
+        vid.seg+=vid.vel;
+        if(vid.seg>=vid.total){vid.seg=vid.total;pararVideo();}
+        var c=curso(S.curso);desenharVideo(c,aulas(c)[S.aula]);
+      },1000);
+      narrar();
+    }
+  }else if(acao==="cap"){
+    vid.seg=vid.capitulos[arg].inicio;narrar();
+  }else if(acao==="vel"){
+    vid.vel=vid.vel===1?1.5:(vid.vel===1.5?2:1);
+    var b=document.getElementById("vidVel");if(b)b.textContent=vid.vel+"x";
+  }else if(acao==="restart"){
+    vid.seg=0;narrar();
+  }
+  var c=curso(S.curso);if(c)desenharVideo(c,aulas(c)[S.aula]);
+};
+function narrar(){
+  var chk=document.getElementById("vidNarrar");
+  if(!chk||!chk.checked||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  var cp=vid.capitulos[slideAtual()];
+  var u=new SpeechSynthesisUtterance(cp.titulo+". "+cp.texto);
+  u.lang="pt-BR";u.rate=1;
+  speechSynthesis.speak(u);
+}
+function baixarTexto(nome,texto){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([texto],{type:"text/plain;charset=utf-8"}));
+  a.download=nome;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+window.korvilMaterial=function(tipo){
+  var c=curso(S.curso),atual=aulas(c)[S.aula],ct=conteudo(c,atual,S.aula);
+  var base="INSTITUTO DE FORMAÇÃO KORVIL\n"+c.t+" • "+atual.mod+"\nAula "+(S.aula+1)+": "+atual.titulo+"\n\n";
+  if(tipo==="apostila"){
+    baixarTexto("apostila-"+c.id+"-aula"+(S.aula+1)+".txt",base
+      +"OBJETIVO\n"+ct.objetivo+"\n\n"+ct.intro.join("\n\n")+"\n\nCONCEITOS\n"
+      +ct.conceitos.map(function(x){return x[0]+": "+x[1]}).join("\n")
+      +"\n\nPASSO A PASSO\n"+ct.passos.map(function(p,i){return (i+1)+". "+p}).join("\n")
+      +"\n\nERROS COMUNS\n"+ct.erros.map(function(e){return "- "+e}).join("\n")
+      +"\n\nSEGURANÇA E CUIDADOS\n"+ct.seguranca
+      +"\n\nEXEMPLO PRÁTICO\n"+ct.exemplo
+      +"\n\nATIVIDADE\n"+ct.atividade
+      +"\n\nCHECKLIST\n"+ct.checklist.map(function(x){return "[ ] "+x}).join("\n")
+      +"\n\nPERGUNTAS DE REVISÃO\n"+ct.revisao.map(function(q,i){return (i+1)+". "+q}).join("\n")
+      +"\n\nRESUMO\n"+ct.resumo+"\n");
+    toast("Apostila da aula baixada.");
+  }else{
+    baixarTexto("checklist-"+c.id+"-aula"+(S.aula+1)+".txt",base
+      +"CHECKLIST DA AULA\n"+ct.checklist.map(function(x){return "[ ] "+x}).join("\n")+"\n");
+    toast("Checklist da aula baixado.");
+  }
+};
+
+/* ---------- plataforma com abas: Aulas, Linha do tempo, Sobre, Avaliação, Notas, Certificado ---------- */
+vPlataforma=function(){
+  pararVideo();
+  var c=curso(S.curso);if(!c){go("cursos");return}
+  if(!matriculado(c.id)){S.view="detalhe";vDetalhe();return}
+  var ar=AREAS[c.a],p=prog(c.id),nota=S.notas[c.id];
+  var tabs=[["aulas","Aulas"],["tempo","Linha do tempo"],["sobre","Sobre o curso"],["avaliacao","Avaliação"],["notas","Notas e progresso"],["certificado","Certificado"]];
+  var h='<button class="btn ghost" onclick="go(\'cursos\')">← Todos os cursos</button>'
+  +'<div class="banner" style="margin-top:14px"><span class="chip">'+ar.label+'</span>'+(isAdm()?' <span class="chip adm">ADM • acesso total</span>':"")
+  +'<h2 style="margin-top:12px">'+esc(c.t)+'</h2><p>Plataforma do aluno • '+esc(S.user.nome)+' • '+c.d+' • '+c.n+' • '+aulas(c).length+' aulas</p>'
+  +'<div class="bar" style="margin-top:16px"><i style="width:'+p+'%"></i></div><p style="margin-top:8px">'+p+'% concluído'+(nota!=null?' • Nota da avaliação: <b style="color:var(--txt)">'+nota.toFixed(1)+'</b>':"")+'</p></div>'
+  +'<div class="ptabs">'+tabs.map(function(t){return '<button class="'+(S.ptab===t[0]?"on":"")+'" onclick="S.ptab=\''+t[0]+'\';vPlataforma()">'+t[1]+'</button>'}).join("")+'</div>'
+  +'<div id="pbody"></div>';
+  $("app").innerHTML=h;
+  if(S.ptab==="aulas")pAulas(c);
+  else if(S.ptab==="tempo")pTempo(c);
+  else if(S.ptab==="sobre")pSobre(c);
+  else if(S.ptab==="avaliacao")pAvaliacao(c);
+  else if(S.ptab==="notas")pNotas(c);
+  else pCertificado(c);
+};
+
+pAulas=function(c){
+  var list=aulas(c),done=S.progresso[c.id]||[],atual=list[S.aula],ct=conteudo(c,atual,S.aula);
+  vid.capitulos=capitulos(c,atual,S.aula);
+  vid.total=vid.capitulos[vid.capitulos.length-1].fim;
+  vid.seg=0;vid.tocando=false;vid.vel=1;
+  var side='<aside class="side"><b>Conteúdo do curso</b>';
+  var mi=-1;
+  list.forEach(function(a,i){
+    if(a.mi!==mi){mi=a.mi;side+='<h4>Módulo '+(mi+1)+' — '+esc(a.mod)+'</h4>'}
+    side+='<button class="lesson '+(i===S.aula?"on":"")+' '+(done.indexOf(i)>-1?"done":"")+'" onclick="S.aula='+i+';vPlataforma()"><span class="dot">'+(done.indexOf(i)>-1?"✓":(i+1))+'</span><span>'+esc(a.titulo)+'<br><small style="opacity:.75">'+durAula(c,i)+' min • '+tipoAula(i)+'</small></span></button>';
+  });
+  side+='</aside>';
+  var caps=vid.capitulos.map(function(cp,i){
+    return '<button class="vid-cap" onclick="korvilVideo(\'cap\','+i+')" style="display:flex;gap:12px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;margin-top:8px"><b style="color:var(--cy)">'+fmtTempo(cp.inicio)+'</b><span>'+esc(cp.titulo)+'</span></button>';
+  }).join("");
+  var main='<div class="main"><span class="chip">'+esc(atual.mod)+' • Aula '+(S.aula+1)+' de '+list.length+' • '+durAula(c,S.aula)+' min • '+tipoAula(S.aula)+'</span>'
+  +'<h2>'+esc(atual.titulo)+'</h2>'
+  +'<div id="vidSlide" style="border-radius:18px;padding:34px 26px;text-align:center;color:#fff;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>'
+  +'<div class="bar" style="margin-top:14px"><i id="vidBar" style="width:0%"></i></div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">'
+  +'<button class="btn primary" id="vidPlay" onclick="korvilVideo(\'play\')">▶ Assistir videoaula</button>'
+  +'<button class="btn" onclick="korvilVideo(\'restart\')">↺ Reiniciar</button>'
+  +'<button class="btn" id="vidVel" onclick="korvilVideo(\'vel\')">1x</button>'
+  +'<span id="vidTempo" style="color:var(--mut);font-weight:700">0:00 / '+fmtTempo(vid.total)+'</span>'
+  +'<label style="display:flex;gap:7px;align-items:center;color:var(--mut)"><input type="checkbox" id="vidNarrar"> Narração por voz</label></div>'
+  +'<h3>Capítulos da videoaula</h3>'+caps
+  +'<h3>Objetivo da aula</h3><p>'+esc(ct.objetivo)+'</p>'
+  +ct.intro.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")
+  +'<h3>Conceitos essenciais</h3>'+ct.conceitos.map(function(x){return '<p><b style="color:var(--txt)">'+esc(x[0])+':</b> '+esc(x[1])+'</p>'}).join("")
+  +'<h3>Passo a passo completo</h3><ol style="line-height:1.9;padding-left:22px">'
+  +ct.passos.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ol>'
+  +'<h3>Erros comuns e como evitar</h3><ul>'+ct.erros.map(function(e){return '<li>'+esc(e)+'</li>'}).join("")+'</ul>'
+  +'<h3>Segurança e cuidados</h3><p>'+esc(ct.seguranca)+'</p>'
+  +'<h3>Exemplo prático</h3><p>'+esc(ct.exemplo)+'</p>'
+  +'<h3>Atividade prática</h3><p>'+esc(ct.atividade)+'</p>'
+  +'<h3>Checklist da aula</h3><ul>'+ct.checklist.map(function(x){return '<li>☐ '+esc(x)+'</li>'}).join("")+'</ul>'
+  +'<h3>Perguntas de revisão</h3><ol style="line-height:1.9;padding-left:22px">'
+  +ct.revisao.map(function(q){return '<li>'+esc(q)+'</li>'}).join("")+'</ol>'
+  +'<h3>Materiais da aula</h3><div style="display:flex;gap:10px;flex-wrap:wrap">'
+  +'<button class="btn" onclick="korvilMaterial(\'apostila\')">⬇ Apostila completa da aula</button>'
+  +'<button class="btn" onclick="korvilMaterial(\'checklist\')">⬇ Checklist da aula</button></div>'
+  +'<h3>Resumo</h3><p>'+esc(ct.resumo)+'</p>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">'
+  +'<button class="btn" '+(S.aula===0?"disabled":"")+' onclick="S.aula--;vPlataforma()">← Aula anterior</button>'
+  +'<button class="btn green" onclick="concluirAula()">'+(done.indexOf(S.aula)>-1?"✓ Aula concluída":"Marcar como concluída")+'</button>'
+  +(S.aula<list.length-1?'<button class="btn primary" onclick="S.aula++;vPlataforma()">Próxima aula →</button>'
+    :'<button class="btn primary" onclick="S.ptab=\'avaliacao\';vPlataforma()">Ir para a avaliação →</button>')
+  +'</div></div>';
+  $("pbody").innerHTML='<div class="plat">'+side+main+'</div>';
+  desenharVideo(c,atual);
+};
+
+function pTempo(c){
+  var list=aulas(c),done=S.progresso[c.id]||[];
+  var meses=parseInt(c.d,10)||6;
+  var h='<div class="main" style="margin-top:18px"><h2>Linha do tempo — '+esc(c.t)+'</h2>'
+  +'<p>Tudo o que acontece neste curso, na ordem: matrícula, cada módulo e aula com duração e formato, avaliação e certificado. Duração total estimada: <b style="color:var(--txt)">'+c.d+'</b> no seu ritmo.</p>';
+  h+='<div style="border-left:3px solid var(--cy);margin:22px 0 0 10px;padding-left:24px;display:flex;flex-direction:column;gap:20px">';
+  h+='<div><b style="color:var(--gr)">● Matrícula ativa</b><p style="margin:4px 0 0">Acesso liberado à plataforma do aluno'+(isAdm()?" (ADM: acesso total, sem pagar)":"")+'.</p></div>';
+  var mi=-1;
+  list.forEach(function(a,i){
+    if(a.mi!==mi){
+      mi=a.mi;
+      var semana=Math.max(1,Math.round((mi+1)/c.mods.length*meses*4));
+      h+='<div><b style="color:var(--cy)">● Módulo '+(mi+1)+' — '+esc(a.mod)+'</b>'
+        +'<p style="margin:4px 0 0;color:var(--mut)">Previsão: até a semana '+semana+' do curso.</p></div>';
+    }
+    var feito=done.indexOf(i)>-1;
+    h+='<div style="margin-left:18px"><button onclick="S.ptab=\'aulas\';S.aula='+i+';vPlataforma()" style="background:transparent;border:0;color:var(--txt);cursor:pointer;text-align:left;padding:0;font-size:16px">'
+      +(feito?"✓ ":"○ ")+'<b>Aula '+(i+1)+' — '+esc(a.titulo)+'</b></button>'
+      +'<p style="margin:4px 0 0;color:var(--mut)">'+durAula(c,i)+' min • '+tipoAula(i)+' • videoaula com capítulos, texto completo, atividade e materiais'+(feito?" • concluída":"")+'</p></div>';
+  });
+  h+='<div><b style="color:var(--am)">● Avaliação final</b><p style="margin:4px 0 0">Prova do curso com nota mínima 7,0. Pode refazer quando quiser.</p></div>';
+  h+='<div><b style="color:var(--gr)">● Certificado de conclusão</b><p style="margin:4px 0 0">Liberado ao aprovar na avaliação, com código de verificação.</p></div>';
+  h+='</div></div>';
+  $("pbody").innerHTML=h;
+}
+function pSobre(c){
+  var ar=AREAS[c.a],list=aulas(c);
+  var h='<div class="main" style="margin-top:18px"><span class="chip">'+ar.label+'</span>'
+  +'<h2 style="margin-top:12px">Sobre — '+esc(c.t)+'</h2><p>'+esc(c.desc)+'</p>'
+  +'<div class="kv"><span>Área</span><b>'+ar.label+'</b></div>'
+  +'<div class="kv"><span>Duração</span><b>'+c.d+'</b></div>'
+  +'<div class="kv"><span>Nível</span><b>'+c.n+'</b></div>'
+  +'<div class="kv"><span>Módulos</span><b>'+c.mods.length+'</b></div>'
+  +'<div class="kv"><span>Aulas</span><b>'+list.length+' aulas completas</b></div>'
+  +'<div class="kv"><span>Formatos</span><b>Videoaula com capítulos, texto, atividade, apostila e checklist</b></div>'
+  +'<div class="kv"><span>Avaliação</span><b>Prova com nota mínima 7,0</b></div>'
+  +'<div class="kv"><span>Certificado</span><b>Incluso após aprovação</b></div>'
+  +'<h3>Grade completa do curso</h3>';
+  var mi=-1;
+  list.forEach(function(a,i){
+    if(a.mi!==mi){mi=a.mi;h+='<h4 style="color:var(--cy);margin:20px 0 8px">Módulo '+(mi+1)+' — '+esc(a.mod)+'</h4>'}
+    h+='<p style="margin:6px 0">Aula '+(i+1)+' — '+esc(a.titulo)+' <span style="color:var(--mut)">• '+durAula(c,i)+' min • '+tipoAula(i)+'</span></p>';
+  });
+  h+='<h3>Como funciona</h3><ul><li>Matrícula única neste curso, com acesso só a ele.</li>'
+  +'<li>Estude no seu ritmo: videoaulas, textos completos, atividades e materiais para baixar.</li>'
+  +'<li>Marque cada aula como concluída e acompanhe seu progresso.</li>'
+  +'<li>Faça a avaliação final e, aprovando com 7,0 ou mais, baixe seu certificado.</li></ul></div>';
+  $("pbody").innerHTML=h;
+}
+})();
+</script>
+
 
 <script>
 /* Sessao compartilhada com Painel e Central (mesma origem).
