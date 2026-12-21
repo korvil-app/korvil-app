@@ -291,13 +291,14 @@ function vCursos(){
   +(!S.user?'<div class="herocta" style="justify-content:flex-start"><button class="btn primary" onclick="openAuth(\'reg\')">Criar conta grátis</button><button class="btn" onclick="openAuth(\'login\')">Já tenho conta</button></div>'
     :'<p style="margin-top:14px">Olá, <b style="color:var(--txt)">'+esc(S.user.nome)+'</b>'+(S.user.adm?' — acesso ADM liberado em todos os cursos.':'.')+'</p>')
   +'</div>'
-  +'<input class="search" id="busca" type="search" name="busca-curso-korvil" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Buscar curso…" value="'+esc(S.busca)+'" oninput="S.busca=this.value;listaCursos()">'
+  +'<input class="search" id="busca" type="search" name="busca-curso-korvil" autocomplete="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute(\'readonly\')" placeholder="Buscar curso…" value="" oninput="S.busca=this.value;listaCursos()">'
   +'<div class="filters"><button class="'+(S.area==="all"?"on":"")+'" onclick="S.area=\'all\';vCursos()">Todos</button>';
   Object.keys(AREAS).forEach(function(k){h+='<button class="'+(S.area===k?"on":"")+'" onclick="S.area=\''+k+'\';vCursos()">'+AREAS[k].label+'</button>'});
   h+='</div><div id="lista"></div>';
   $("app").innerHTML=h;listaCursos();
 }
 function listaCursos(){
+  if(S.busca&&S.busca.indexOf("@")>-1)S.busca="";
   var q=S.busca.toLowerCase();
   var list=CURSOS.filter(function(c){return (S.area==="all"||c.a===S.area)&&(!q||(c.t+" "+c.desc).toLowerCase().indexOf(q)>-1)});
   $("lista").innerHTML=list.length?'<div class="grid">'+list.map(cardCurso).join("")+'</div>'
