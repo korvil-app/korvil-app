@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "setembro",
+ "titulo": "Prédios comerciais inteligentes",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de prédios comerciais inteligentes",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "climatização automática",
+     "titulo": "Conceitos e diagnóstico: climatização automática"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "controle de acesso",
+     "titulo": "Ferramentas e preparo: controle de acesso"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "testes de implantação",
+     "titulo": "Execução passo a passo: testes de implantação"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "atuadores",
+     "titulo": "Prática, erros e ajustes: atuadores"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "CLP",
+     "titulo": "Aplicação completa: CLP"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de prédios comerciais inteligentes",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "integração de sistemas",
+     "titulo": "Conceitos e diagnóstico: integração de sistemas"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "sensores",
+     "titulo": "Ferramentas e preparo: sensores"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "rede IoT",
+     "titulo": "Execução passo a passo: rede IoT"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "dashboards",
+     "titulo": "Prática, erros e ajustes: dashboards"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "automação residencial",
+     "titulo": "Aplicação completa: automação residencial"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de prédios comerciais inteligentes",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "protocolos de comunicação",
+     "titulo": "Conceitos e diagnóstico: protocolos de comunicação"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "lógica ladder",
+     "titulo": "Ferramentas e preparo: lógica ladder"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "climatização automática",
+     "titulo": "Execução passo a passo: climatização automática"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "controle de acesso",
+     "titulo": "Prática, erros e ajustes: controle de acesso"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "testes de implantação",
+     "titulo": "Aplicação completa: testes de implantação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de prédios comerciais inteligentes",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "controle de iluminação",
+     "titulo": "Conceitos e diagnóstico: controle de iluminação"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "prédio inteligente",
+     "titulo": "Ferramentas e preparo: prédio inteligente"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "integração de sistemas",
+     "titulo": "Execução passo a passo: integração de sistemas"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "sensores",
+     "titulo": "Prática, erros e ajustes: sensores"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "rede IoT",
+     "titulo": "Aplicação completa: rede IoT"
+    }
+   ]
+  }
+ ]
+}

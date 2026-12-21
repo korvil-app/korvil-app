@@ -1,0 +1,17 @@
+{
+ "id": "fp-003",
+ "titulo": "Automação Predial e IoT",
+ "area": "form-pro-manut",
+ "descricao": "Integração de sistemas prediais com IoT. Sensores, atuadores, CLP, supervisão e controle remoto. Plataformas de automação residencial e comercial.",
+ "duracao": "12 meses",
+ "nivel": "Avançado",
+ "preco": 697,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

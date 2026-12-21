@@ -1,0 +1,2223 @@
+{
+ "curso": "fp-003",
+ "titulo": "Automação Predial e IoT",
+ "formacao": {
+  "curso": {
+   "id": "fp-003",
+   "t": "Automação Predial e IoT",
+   "a": "form-pro-manut",
+   "p": 697,
+   "d": "12 meses",
+   "n": "Avançado",
+   "desc": "Integração de sistemas prediais com IoT. Sensores, atuadores, CLP, supervisão e controle remoto. Plataformas de automação residencial e comercial.",
+   "mods": [
+    [
+     "Fundamentos de automação",
+     [
+      "Sensores e atuadores",
+      "Protocolos de comunicação",
+      "Arquitetura IoT predial"
+     ]
+    ],
+    [
+     "Controle e CLP",
+     [
+      "Lógica de programação CLP",
+      "Supervisório e dashboards",
+      "Controle de iluminação e clima"
+     ]
+    ],
+    [
+     "Integração de sistemas",
+     [
+      "Automação residencial",
+      "Prédios comerciais inteligentes",
+      "Segurança e acesso"
+     ]
+    ],
+    [
+     "Projeto final",
+     [
+      "Levantamento e projeto",
+      "Implantação e testes",
+      "Entrega e suporte"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos de automação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos de automação",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "sensores",
+        "titulo": "Conceitos e diagnóstico: sensores"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "rede IoT",
+        "titulo": "Ferramentas e preparo: rede IoT"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "dashboards",
+        "titulo": "Execução passo a passo: dashboards"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "automação residencial",
+        "titulo": "Prática, erros e ajustes: automação residencial"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "câmeras e alarmes",
+        "titulo": "Aplicação completa: câmeras e alarmes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos de automação",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "lógica ladder",
+        "titulo": "Conceitos e diagnóstico: lógica ladder"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "climatização automática",
+        "titulo": "Ferramentas e preparo: climatização automática"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "controle de acesso",
+        "titulo": "Execução passo a passo: controle de acesso"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "testes de implantação",
+        "titulo": "Prática, erros e ajustes: testes de implantação"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "atuadores",
+        "titulo": "Aplicação completa: atuadores"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos de automação",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "prédio inteligente",
+        "titulo": "Conceitos e diagnóstico: prédio inteligente"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "integração de sistemas",
+        "titulo": "Ferramentas e preparo: integração de sistemas"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "sensores",
+        "titulo": "Execução passo a passo: sensores"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "rede IoT",
+        "titulo": "Prática, erros e ajustes: rede IoT"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "dashboards",
+        "titulo": "Aplicação completa: dashboards"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos de automação",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "suporte e entrega",
+        "titulo": "Conceitos e diagnóstico: suporte e entrega"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "protocolos de comunicação",
+        "titulo": "Ferramentas e preparo: protocolos de comunicação"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "lógica ladder",
+        "titulo": "Execução passo a passo: lógica ladder"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "climatização automática",
+        "titulo": "Prática, erros e ajustes: climatização automática"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "controle de acesso",
+        "titulo": "Aplicação completa: controle de acesso"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Sensores e atuadores",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de sensores e atuadores",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "controle de iluminação",
+        "titulo": "Conceitos e diagnóstico: controle de iluminação"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "prédio inteligente",
+        "titulo": "Ferramentas e preparo: prédio inteligente"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "integração de sistemas",
+        "titulo": "Execução passo a passo: integração de sistemas"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "sensores",
+        "titulo": "Prática, erros e ajustes: sensores"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "rede IoT",
+        "titulo": "Aplicação completa: rede IoT"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de sensores e atuadores",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "câmeras e alarmes",
+        "titulo": "Conceitos e diagnóstico: câmeras e alarmes"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "suporte e entrega",
+        "titulo": "Ferramentas e preparo: suporte e entrega"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "protocolos de comunicação",
+        "titulo": "Execução passo a passo: protocolos de comunicação"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "lógica ladder",
+        "titulo": "Prática, erros e ajustes: lógica ladder"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "climatização automática",
+        "titulo": "Aplicação completa: climatização automática"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de sensores e atuadores",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "atuadores",
+        "titulo": "Conceitos e diagnóstico: atuadores"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "CLP",
+        "titulo": "Ferramentas e preparo: CLP"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "controle de iluminação",
+        "titulo": "Execução passo a passo: controle de iluminação"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "prédio inteligente",
+        "titulo": "Prática, erros e ajustes: prédio inteligente"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "integração de sistemas",
+        "titulo": "Aplicação completa: integração de sistemas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de sensores e atuadores",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "dashboards",
+        "titulo": "Conceitos e diagnóstico: dashboards"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "automação residencial",
+        "titulo": "Ferramentas e preparo: automação residencial"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "câmeras e alarmes",
+        "titulo": "Execução passo a passo: câmeras e alarmes"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "suporte e entrega",
+        "titulo": "Prática, erros e ajustes: suporte e entrega"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "protocolos de comunicação",
+        "titulo": "Aplicação completa: protocolos de comunicação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Protocolos de comunicação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de protocolos de comunicação",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "testes de implantação",
+        "titulo": "Conceitos e diagnóstico: testes de implantação"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "atuadores",
+        "titulo": "Ferramentas e preparo: atuadores"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "CLP",
+        "titulo": "Execução passo a passo: CLP"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "controle de iluminação",
+        "titulo": "Prática, erros e ajustes: controle de iluminação"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "prédio inteligente",
+        "titulo": "Aplicação completa: prédio inteligente"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de protocolos de comunicação",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "rede IoT",
+        "titulo": "Conceitos e diagnóstico: rede IoT"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "dashboards",
+        "titulo": "Ferramentas e preparo: dashboards"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "automação residencial",
+        "titulo": "Execução passo a passo: automação residencial"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "câmeras e alarmes",
+        "titulo": "Prática, erros e ajustes: câmeras e alarmes"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "suporte e entrega",
+        "titulo": "Aplicação completa: suporte e entrega"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de protocolos de comunicação",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "climatização automática",
+        "titulo": "Conceitos e diagnóstico: climatização automática"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "controle de acesso",
+        "titulo": "Ferramentas e preparo: controle de acesso"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "testes de implantação",
+        "titulo": "Execução passo a passo: testes de implantação"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "atuadores",
+        "titulo": "Prática, erros e ajustes: atuadores"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "CLP",
+        "titulo": "Aplicação completa: CLP"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de protocolos de comunicação",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "integração de sistemas",
+        "titulo": "Conceitos e diagnóstico: integração de sistemas"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "sensores",
+        "titulo": "Ferramentas e preparo: sensores"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "rede IoT",
+        "titulo": "Execução passo a passo: rede IoT"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "dashboards",
+        "titulo": "Prática, erros e ajustes: dashboards"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "automação residencial",
+        "titulo": "Aplicação completa: automação residencial"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Arquitetura IoT predial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de arquitetura IoT predial",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "lógica ladder",
+        "titulo": "Conceitos e diagnóstico: lógica ladder"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "climatização automática",
+        "titulo": "Ferramentas e preparo: climatização automática"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "controle de acesso",
+        "titulo": "Execução passo a passo: controle de acesso"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "testes de implantação",
+        "titulo": "Prática, erros e ajustes: testes de implantação"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "atuadores",
+        "titulo": "Aplicação completa: atuadores"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de arquitetura IoT predial",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "prédio inteligente",
+        "titulo": "Conceitos e diagnóstico: prédio inteligente"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "integração de sistemas",
+        "titulo": "Ferramentas e preparo: integração de sistemas"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "sensores",
+        "titulo": "Execução passo a passo: sensores"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "rede IoT",
+        "titulo": "Prática, erros e ajustes: rede IoT"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "dashboards",
+        "titulo": "Aplicação completa: dashboards"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de arquitetura IoT predial",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "suporte e entrega",
+        "titulo": "Conceitos e diagnóstico: suporte e entrega"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "protocolos de comunicação",
+        "titulo": "Ferramentas e preparo: protocolos de comunicação"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "lógica ladder",
+        "titulo": "Execução passo a passo: lógica ladder"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "climatização automática",
+        "titulo": "Prática, erros e ajustes: climatização automática"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "controle de acesso",
+        "titulo": "Aplicação completa: controle de acesso"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de arquitetura IoT predial",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "CLP",
+        "titulo": "Conceitos e diagnóstico: CLP"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "controle de iluminação",
+        "titulo": "Ferramentas e preparo: controle de iluminação"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "prédio inteligente",
+        "titulo": "Execução passo a passo: prédio inteligente"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "integração de sistemas",
+        "titulo": "Prática, erros e ajustes: integração de sistemas"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "sensores",
+        "titulo": "Aplicação completa: sensores"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Lógica de programação CLP",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de lógica de programação CLP",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "câmeras e alarmes",
+        "titulo": "Conceitos e diagnóstico: câmeras e alarmes"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "suporte e entrega",
+        "titulo": "Ferramentas e preparo: suporte e entrega"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "protocolos de comunicação",
+        "titulo": "Execução passo a passo: protocolos de comunicação"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "lógica ladder",
+        "titulo": "Prática, erros e ajustes: lógica ladder"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "climatização automática",
+        "titulo": "Aplicação completa: climatização automática"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de lógica de programação CLP",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "atuadores",
+        "titulo": "Conceitos e diagnóstico: atuadores"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "CLP",
+        "titulo": "Ferramentas e preparo: CLP"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "controle de iluminação",
+        "titulo": "Execução passo a passo: controle de iluminação"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "prédio inteligente",
+        "titulo": "Prática, erros e ajustes: prédio inteligente"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "integração de sistemas",
+        "titulo": "Aplicação completa: integração de sistemas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de lógica de programação CLP",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "dashboards",
+        "titulo": "Conceitos e diagnóstico: dashboards"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "automação residencial",
+        "titulo": "Ferramentas e preparo: automação residencial"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "câmeras e alarmes",
+        "titulo": "Execução passo a passo: câmeras e alarmes"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "suporte e entrega",
+        "titulo": "Prática, erros e ajustes: suporte e entrega"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "protocolos de comunicação",
+        "titulo": "Aplicação completa: protocolos de comunicação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de lógica de programação CLP",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "controle de acesso",
+        "titulo": "Conceitos e diagnóstico: controle de acesso"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "testes de implantação",
+        "titulo": "Ferramentas e preparo: testes de implantação"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "atuadores",
+        "titulo": "Execução passo a passo: atuadores"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "CLP",
+        "titulo": "Prática, erros e ajustes: CLP"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "controle de iluminação",
+        "titulo": "Aplicação completa: controle de iluminação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Supervisório e dashboards",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de supervisório e dashboards",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "rede IoT",
+        "titulo": "Conceitos e diagnóstico: rede IoT"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "dashboards",
+        "titulo": "Ferramentas e preparo: dashboards"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "automação residencial",
+        "titulo": "Execução passo a passo: automação residencial"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "câmeras e alarmes",
+        "titulo": "Prática, erros e ajustes: câmeras e alarmes"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "suporte e entrega",
+        "titulo": "Aplicação completa: suporte e entrega"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de supervisório e dashboards",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "climatização automática",
+        "titulo": "Conceitos e diagnóstico: climatização automática"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "controle de acesso",
+        "titulo": "Ferramentas e preparo: controle de acesso"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "testes de implantação",
+        "titulo": "Execução passo a passo: testes de implantação"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "atuadores",
+        "titulo": "Prática, erros e ajustes: atuadores"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "CLP",
+        "titulo": "Aplicação completa: CLP"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de supervisório e dashboards",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "integração de sistemas",
+        "titulo": "Conceitos e diagnóstico: integração de sistemas"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "sensores",
+        "titulo": "Ferramentas e preparo: sensores"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "rede IoT",
+        "titulo": "Execução passo a passo: rede IoT"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "dashboards",
+        "titulo": "Prática, erros e ajustes: dashboards"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "automação residencial",
+        "titulo": "Aplicação completa: automação residencial"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de supervisório e dashboards",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "protocolos de comunicação",
+        "titulo": "Conceitos e diagnóstico: protocolos de comunicação"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "lógica ladder",
+        "titulo": "Ferramentas e preparo: lógica ladder"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "climatização automática",
+        "titulo": "Execução passo a passo: climatização automática"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "controle de acesso",
+        "titulo": "Prática, erros e ajustes: controle de acesso"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "testes de implantação",
+        "titulo": "Aplicação completa: testes de implantação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Controle de iluminação e clima",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de controle de iluminação e clima",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "prédio inteligente",
+        "titulo": "Conceitos e diagnóstico: prédio inteligente"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "integração de sistemas",
+        "titulo": "Ferramentas e preparo: integração de sistemas"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "sensores",
+        "titulo": "Execução passo a passo: sensores"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "rede IoT",
+        "titulo": "Prática, erros e ajustes: rede IoT"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "dashboards",
+        "titulo": "Aplicação completa: dashboards"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de controle de iluminação e clima",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "suporte e entrega",
+        "titulo": "Conceitos e diagnóstico: suporte e entrega"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "protocolos de comunicação",
+        "titulo": "Ferramentas e preparo: protocolos de comunicação"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "lógica ladder",
+        "titulo": "Execução passo a passo: lógica ladder"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "climatização automática",
+        "titulo": "Prática, erros e ajustes: climatização automática"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "controle de acesso",
+        "titulo": "Aplicação completa: controle de acesso"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de controle de iluminação e clima",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "CLP",
+        "titulo": "Conceitos e diagnóstico: CLP"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "controle de iluminação",
+        "titulo": "Ferramentas e preparo: controle de iluminação"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "prédio inteligente",
+        "titulo": "Execução passo a passo: prédio inteligente"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "integração de sistemas",
+        "titulo": "Prática, erros e ajustes: integração de sistemas"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "sensores",
+        "titulo": "Aplicação completa: sensores"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de controle de iluminação e clima",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "automação residencial",
+        "titulo": "Conceitos e diagnóstico: automação residencial"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "câmeras e alarmes",
+        "titulo": "Ferramentas e preparo: câmeras e alarmes"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "suporte e entrega",
+        "titulo": "Execução passo a passo: suporte e entrega"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "protocolos de comunicação",
+        "titulo": "Prática, erros e ajustes: protocolos de comunicação"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "lógica ladder",
+        "titulo": "Aplicação completa: lógica ladder"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Automação residencial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de automação residencial",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "atuadores",
+        "titulo": "Conceitos e diagnóstico: atuadores"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "CLP",
+        "titulo": "Ferramentas e preparo: CLP"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "controle de iluminação",
+        "titulo": "Execução passo a passo: controle de iluminação"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "prédio inteligente",
+        "titulo": "Prática, erros e ajustes: prédio inteligente"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "integração de sistemas",
+        "titulo": "Aplicação completa: integração de sistemas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de automação residencial",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "dashboards",
+        "titulo": "Conceitos e diagnóstico: dashboards"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "automação residencial",
+        "titulo": "Ferramentas e preparo: automação residencial"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "câmeras e alarmes",
+        "titulo": "Execução passo a passo: câmeras e alarmes"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "suporte e entrega",
+        "titulo": "Prática, erros e ajustes: suporte e entrega"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "protocolos de comunicação",
+        "titulo": "Aplicação completa: protocolos de comunicação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de automação residencial",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "controle de acesso",
+        "titulo": "Conceitos e diagnóstico: controle de acesso"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "testes de implantação",
+        "titulo": "Ferramentas e preparo: testes de implantação"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "atuadores",
+        "titulo": "Execução passo a passo: atuadores"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "CLP",
+        "titulo": "Prática, erros e ajustes: CLP"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "controle de iluminação",
+        "titulo": "Aplicação completa: controle de iluminação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de automação residencial",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "sensores",
+        "titulo": "Conceitos e diagnóstico: sensores"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "rede IoT",
+        "titulo": "Ferramentas e preparo: rede IoT"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "dashboards",
+        "titulo": "Execução passo a passo: dashboards"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "automação residencial",
+        "titulo": "Prática, erros e ajustes: automação residencial"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "câmeras e alarmes",
+        "titulo": "Aplicação completa: câmeras e alarmes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Prédios comerciais inteligentes",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de prédios comerciais inteligentes",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "climatização automática",
+        "titulo": "Conceitos e diagnóstico: climatização automática"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "controle de acesso",
+        "titulo": "Ferramentas e preparo: controle de acesso"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "testes de implantação",
+        "titulo": "Execução passo a passo: testes de implantação"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "atuadores",
+        "titulo": "Prática, erros e ajustes: atuadores"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "CLP",
+        "titulo": "Aplicação completa: CLP"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de prédios comerciais inteligentes",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "integração de sistemas",
+        "titulo": "Conceitos e diagnóstico: integração de sistemas"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "sensores",
+        "titulo": "Ferramentas e preparo: sensores"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "rede IoT",
+        "titulo": "Execução passo a passo: rede IoT"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "dashboards",
+        "titulo": "Prática, erros e ajustes: dashboards"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "automação residencial",
+        "titulo": "Aplicação completa: automação residencial"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de prédios comerciais inteligentes",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "protocolos de comunicação",
+        "titulo": "Conceitos e diagnóstico: protocolos de comunicação"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "lógica ladder",
+        "titulo": "Ferramentas e preparo: lógica ladder"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "climatização automática",
+        "titulo": "Execução passo a passo: climatização automática"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "controle de acesso",
+        "titulo": "Prática, erros e ajustes: controle de acesso"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "testes de implantação",
+        "titulo": "Aplicação completa: testes de implantação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de prédios comerciais inteligentes",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "controle de iluminação",
+        "titulo": "Conceitos e diagnóstico: controle de iluminação"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "prédio inteligente",
+        "titulo": "Ferramentas e preparo: prédio inteligente"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "integração de sistemas",
+        "titulo": "Execução passo a passo: integração de sistemas"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "sensores",
+        "titulo": "Prática, erros e ajustes: sensores"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "rede IoT",
+        "titulo": "Aplicação completa: rede IoT"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Segurança, acesso e integração",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de segurança, acesso e integração",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "suporte e entrega",
+        "titulo": "Conceitos e diagnóstico: suporte e entrega"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "protocolos de comunicação",
+        "titulo": "Ferramentas e preparo: protocolos de comunicação"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "lógica ladder",
+        "titulo": "Execução passo a passo: lógica ladder"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "climatização automática",
+        "titulo": "Prática, erros e ajustes: climatização automática"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "controle de acesso",
+        "titulo": "Aplicação completa: controle de acesso"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de segurança, acesso e integração",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "CLP",
+        "titulo": "Conceitos e diagnóstico: CLP"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "controle de iluminação",
+        "titulo": "Ferramentas e preparo: controle de iluminação"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "prédio inteligente",
+        "titulo": "Execução passo a passo: prédio inteligente"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "integração de sistemas",
+        "titulo": "Prática, erros e ajustes: integração de sistemas"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "sensores",
+        "titulo": "Aplicação completa: sensores"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de segurança, acesso e integração",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "automação residencial",
+        "titulo": "Conceitos e diagnóstico: automação residencial"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "câmeras e alarmes",
+        "titulo": "Ferramentas e preparo: câmeras e alarmes"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "suporte e entrega",
+        "titulo": "Execução passo a passo: suporte e entrega"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "protocolos de comunicação",
+        "titulo": "Prática, erros e ajustes: protocolos de comunicação"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "lógica ladder",
+        "titulo": "Aplicação completa: lógica ladder"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de segurança, acesso e integração",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "testes de implantação",
+        "titulo": "Conceitos e diagnóstico: testes de implantação"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "atuadores",
+        "titulo": "Ferramentas e preparo: atuadores"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "CLP",
+        "titulo": "Execução passo a passo: CLP"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "controle de iluminação",
+        "titulo": "Prática, erros e ajustes: controle de iluminação"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "prédio inteligente",
+        "titulo": "Aplicação completa: prédio inteligente"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Projeto final: implantação e entrega",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de projeto final: implantação e entrega",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "dashboards",
+        "titulo": "Conceitos e diagnóstico: dashboards"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "automação residencial",
+        "titulo": "Ferramentas e preparo: automação residencial"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "câmeras e alarmes",
+        "titulo": "Execução passo a passo: câmeras e alarmes"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "suporte e entrega",
+        "titulo": "Prática, erros e ajustes: suporte e entrega"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "protocolos de comunicação",
+        "titulo": "Aplicação completa: protocolos de comunicação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de projeto final: implantação e entrega",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "controle de acesso",
+        "titulo": "Conceitos e diagnóstico: controle de acesso"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "testes de implantação",
+        "titulo": "Ferramentas e preparo: testes de implantação"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "atuadores",
+        "titulo": "Execução passo a passo: atuadores"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "CLP",
+        "titulo": "Prática, erros e ajustes: CLP"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "controle de iluminação",
+        "titulo": "Aplicação completa: controle de iluminação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de projeto final: implantação e entrega",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "sensores",
+        "titulo": "Conceitos e diagnóstico: sensores"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "rede IoT",
+        "titulo": "Ferramentas e preparo: rede IoT"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "dashboards",
+        "titulo": "Execução passo a passo: dashboards"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "automação residencial",
+        "titulo": "Prática, erros e ajustes: automação residencial"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "câmeras e alarmes",
+        "titulo": "Aplicação completa: câmeras e alarmes"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de projeto final: implantação e entrega",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "lógica ladder",
+        "titulo": "Conceitos e diagnóstico: lógica ladder"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "climatização automática",
+        "titulo": "Ferramentas e preparo: climatização automática"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "controle de acesso",
+        "titulo": "Execução passo a passo: controle de acesso"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "testes de implantação",
+        "titulo": "Prática, erros e ajustes: testes de implantação"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "atuadores",
+        "titulo": "Aplicação completa: atuadores"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

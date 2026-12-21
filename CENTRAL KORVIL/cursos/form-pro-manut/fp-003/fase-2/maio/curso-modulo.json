@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "maio",
+ "titulo": "Lógica de programação CLP",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de lógica de programação CLP",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "câmeras e alarmes",
+     "titulo": "Conceitos e diagnóstico: câmeras e alarmes"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "suporte e entrega",
+     "titulo": "Ferramentas e preparo: suporte e entrega"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "protocolos de comunicação",
+     "titulo": "Execução passo a passo: protocolos de comunicação"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "lógica ladder",
+     "titulo": "Prática, erros e ajustes: lógica ladder"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "climatização automática",
+     "titulo": "Aplicação completa: climatização automática"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de lógica de programação CLP",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "atuadores",
+     "titulo": "Conceitos e diagnóstico: atuadores"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "CLP",
+     "titulo": "Ferramentas e preparo: CLP"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "controle de iluminação",
+     "titulo": "Execução passo a passo: controle de iluminação"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "prédio inteligente",
+     "titulo": "Prática, erros e ajustes: prédio inteligente"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "integração de sistemas",
+     "titulo": "Aplicação completa: integração de sistemas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de lógica de programação CLP",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "dashboards",
+     "titulo": "Conceitos e diagnóstico: dashboards"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "automação residencial",
+     "titulo": "Ferramentas e preparo: automação residencial"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "câmeras e alarmes",
+     "titulo": "Execução passo a passo: câmeras e alarmes"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "suporte e entrega",
+     "titulo": "Prática, erros e ajustes: suporte e entrega"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "protocolos de comunicação",
+     "titulo": "Aplicação completa: protocolos de comunicação"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de lógica de programação CLP",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "controle de acesso",
+     "titulo": "Conceitos e diagnóstico: controle de acesso"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "testes de implantação",
+     "titulo": "Ferramentas e preparo: testes de implantação"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "atuadores",
+     "titulo": "Execução passo a passo: atuadores"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "CLP",
+     "titulo": "Prática, erros e ajustes: CLP"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "controle de iluminação",
+     "titulo": "Aplicação completa: controle de iluminação"
+    }
+   ]
+  }
+ ]
+}

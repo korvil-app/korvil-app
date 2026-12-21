@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "janeiro",
+ "titulo": "Fundamentos de automação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de fundamentos de automação",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "sensores",
+     "titulo": "Conceitos e diagnóstico: sensores"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "rede IoT",
+     "titulo": "Ferramentas e preparo: rede IoT"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "dashboards",
+     "titulo": "Execução passo a passo: dashboards"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "automação residencial",
+     "titulo": "Prática, erros e ajustes: automação residencial"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "câmeras e alarmes",
+     "titulo": "Aplicação completa: câmeras e alarmes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de fundamentos de automação",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "lógica ladder",
+     "titulo": "Conceitos e diagnóstico: lógica ladder"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "climatização automática",
+     "titulo": "Ferramentas e preparo: climatização automática"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "controle de acesso",
+     "titulo": "Execução passo a passo: controle de acesso"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "testes de implantação",
+     "titulo": "Prática, erros e ajustes: testes de implantação"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "atuadores",
+     "titulo": "Aplicação completa: atuadores"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de fundamentos de automação",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "prédio inteligente",
+     "titulo": "Conceitos e diagnóstico: prédio inteligente"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "integração de sistemas",
+     "titulo": "Ferramentas e preparo: integração de sistemas"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "sensores",
+     "titulo": "Execução passo a passo: sensores"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "rede IoT",
+     "titulo": "Prática, erros e ajustes: rede IoT"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "dashboards",
+     "titulo": "Aplicação completa: dashboards"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de fundamentos de automação",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "suporte e entrega",
+     "titulo": "Conceitos e diagnóstico: suporte e entrega"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "protocolos de comunicação",
+     "titulo": "Ferramentas e preparo: protocolos de comunicação"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "lógica ladder",
+     "titulo": "Execução passo a passo: lógica ladder"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "climatização automática",
+     "titulo": "Prática, erros e ajustes: climatização automática"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "controle de acesso",
+     "titulo": "Aplicação completa: controle de acesso"
+    }
+   ]
+  }
+ ]
+}

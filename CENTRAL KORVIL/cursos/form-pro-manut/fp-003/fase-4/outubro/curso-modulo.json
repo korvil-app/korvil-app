@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "outubro",
+ "titulo": "Segurança, acesso e integração",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de segurança, acesso e integração",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "suporte e entrega",
+     "titulo": "Conceitos e diagnóstico: suporte e entrega"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "protocolos de comunicação",
+     "titulo": "Ferramentas e preparo: protocolos de comunicação"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "lógica ladder",
+     "titulo": "Execução passo a passo: lógica ladder"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "climatização automática",
+     "titulo": "Prática, erros e ajustes: climatização automática"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "controle de acesso",
+     "titulo": "Aplicação completa: controle de acesso"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de segurança, acesso e integração",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "CLP",
+     "titulo": "Conceitos e diagnóstico: CLP"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "controle de iluminação",
+     "titulo": "Ferramentas e preparo: controle de iluminação"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "prédio inteligente",
+     "titulo": "Execução passo a passo: prédio inteligente"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "integração de sistemas",
+     "titulo": "Prática, erros e ajustes: integração de sistemas"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "sensores",
+     "titulo": "Aplicação completa: sensores"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de segurança, acesso e integração",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "automação residencial",
+     "titulo": "Conceitos e diagnóstico: automação residencial"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "câmeras e alarmes",
+     "titulo": "Ferramentas e preparo: câmeras e alarmes"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "suporte e entrega",
+     "titulo": "Execução passo a passo: suporte e entrega"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "protocolos de comunicação",
+     "titulo": "Prática, erros e ajustes: protocolos de comunicação"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "lógica ladder",
+     "titulo": "Aplicação completa: lógica ladder"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de segurança, acesso e integração",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "testes de implantação",
+     "titulo": "Conceitos e diagnóstico: testes de implantação"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "atuadores",
+     "titulo": "Ferramentas e preparo: atuadores"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "CLP",
+     "titulo": "Execução passo a passo: CLP"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "controle de iluminação",
+     "titulo": "Prática, erros e ajustes: controle de iluminação"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "prédio inteligente",
+     "titulo": "Aplicação completa: prédio inteligente"
+    }
+   ]
+  }
+ ]
+}

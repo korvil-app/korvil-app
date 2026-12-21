@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "julho",
+ "titulo": "Controle de iluminação e clima",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de controle de iluminação e clima",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "prédio inteligente",
+     "titulo": "Conceitos e diagnóstico: prédio inteligente"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "integração de sistemas",
+     "titulo": "Ferramentas e preparo: integração de sistemas"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "sensores",
+     "titulo": "Execução passo a passo: sensores"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "rede IoT",
+     "titulo": "Prática, erros e ajustes: rede IoT"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "dashboards",
+     "titulo": "Aplicação completa: dashboards"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de controle de iluminação e clima",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "suporte e entrega",
+     "titulo": "Conceitos e diagnóstico: suporte e entrega"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "protocolos de comunicação",
+     "titulo": "Ferramentas e preparo: protocolos de comunicação"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "lógica ladder",
+     "titulo": "Execução passo a passo: lógica ladder"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "climatização automática",
+     "titulo": "Prática, erros e ajustes: climatização automática"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "controle de acesso",
+     "titulo": "Aplicação completa: controle de acesso"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de controle de iluminação e clima",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "CLP",
+     "titulo": "Conceitos e diagnóstico: CLP"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "controle de iluminação",
+     "titulo": "Ferramentas e preparo: controle de iluminação"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "prédio inteligente",
+     "titulo": "Execução passo a passo: prédio inteligente"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "integração de sistemas",
+     "titulo": "Prática, erros e ajustes: integração de sistemas"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "sensores",
+     "titulo": "Aplicação completa: sensores"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de controle de iluminação e clima",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "automação residencial",
+     "titulo": "Conceitos e diagnóstico: automação residencial"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "câmeras e alarmes",
+     "titulo": "Ferramentas e preparo: câmeras e alarmes"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "suporte e entrega",
+     "titulo": "Execução passo a passo: suporte e entrega"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "protocolos de comunicação",
+     "titulo": "Prática, erros e ajustes: protocolos de comunicação"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "lógica ladder",
+     "titulo": "Aplicação completa: lógica ladder"
+    }
+   ]
+  }
+ ]
+}

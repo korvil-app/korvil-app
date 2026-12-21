@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "novembro",
+ "titulo": "Projeto final: implantação e entrega",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de projeto final: implantação e entrega",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "dashboards",
+     "titulo": "Conceitos e diagnóstico: dashboards"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "automação residencial",
+     "titulo": "Ferramentas e preparo: automação residencial"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "câmeras e alarmes",
+     "titulo": "Execução passo a passo: câmeras e alarmes"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "suporte e entrega",
+     "titulo": "Prática, erros e ajustes: suporte e entrega"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "protocolos de comunicação",
+     "titulo": "Aplicação completa: protocolos de comunicação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de projeto final: implantação e entrega",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "controle de acesso",
+     "titulo": "Conceitos e diagnóstico: controle de acesso"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "testes de implantação",
+     "titulo": "Ferramentas e preparo: testes de implantação"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "atuadores",
+     "titulo": "Execução passo a passo: atuadores"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "CLP",
+     "titulo": "Prática, erros e ajustes: CLP"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "controle de iluminação",
+     "titulo": "Aplicação completa: controle de iluminação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de projeto final: implantação e entrega",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "sensores",
+     "titulo": "Conceitos e diagnóstico: sensores"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "rede IoT",
+     "titulo": "Ferramentas e preparo: rede IoT"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "dashboards",
+     "titulo": "Execução passo a passo: dashboards"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "automação residencial",
+     "titulo": "Prática, erros e ajustes: automação residencial"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "câmeras e alarmes",
+     "titulo": "Aplicação completa: câmeras e alarmes"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de projeto final: implantação e entrega",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "lógica ladder",
+     "titulo": "Conceitos e diagnóstico: lógica ladder"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "climatização automática",
+     "titulo": "Ferramentas e preparo: climatização automática"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "controle de acesso",
+     "titulo": "Execução passo a passo: controle de acesso"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "testes de implantação",
+     "titulo": "Prática, erros e ajustes: testes de implantação"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "atuadores",
+     "titulo": "Aplicação completa: atuadores"
+    }
+   ]
+  }
+ ]
+}

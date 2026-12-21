@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "abril",
+ "titulo": "Arquitetura IoT predial",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de arquitetura IoT predial",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "lógica ladder",
+     "titulo": "Conceitos e diagnóstico: lógica ladder"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "climatização automática",
+     "titulo": "Ferramentas e preparo: climatização automática"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "controle de acesso",
+     "titulo": "Execução passo a passo: controle de acesso"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "testes de implantação",
+     "titulo": "Prática, erros e ajustes: testes de implantação"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "atuadores",
+     "titulo": "Aplicação completa: atuadores"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de arquitetura IoT predial",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "prédio inteligente",
+     "titulo": "Conceitos e diagnóstico: prédio inteligente"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "integração de sistemas",
+     "titulo": "Ferramentas e preparo: integração de sistemas"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "sensores",
+     "titulo": "Execução passo a passo: sensores"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "rede IoT",
+     "titulo": "Prática, erros e ajustes: rede IoT"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "dashboards",
+     "titulo": "Aplicação completa: dashboards"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de arquitetura IoT predial",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "suporte e entrega",
+     "titulo": "Conceitos e diagnóstico: suporte e entrega"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "protocolos de comunicação",
+     "titulo": "Ferramentas e preparo: protocolos de comunicação"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "lógica ladder",
+     "titulo": "Execução passo a passo: lógica ladder"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "climatização automática",
+     "titulo": "Prática, erros e ajustes: climatização automática"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "controle de acesso",
+     "titulo": "Aplicação completa: controle de acesso"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de arquitetura IoT predial",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "CLP",
+     "titulo": "Conceitos e diagnóstico: CLP"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "controle de iluminação",
+     "titulo": "Ferramentas e preparo: controle de iluminação"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "prédio inteligente",
+     "titulo": "Execução passo a passo: prédio inteligente"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "integração de sistemas",
+     "titulo": "Prática, erros e ajustes: integração de sistemas"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "sensores",
+     "titulo": "Aplicação completa: sensores"
+    }
+   ]
+  }
+ ]
+}

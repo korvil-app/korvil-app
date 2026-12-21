@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "marco",
+ "titulo": "Protocolos de comunicação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de protocolos de comunicação",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "testes de implantação",
+     "titulo": "Conceitos e diagnóstico: testes de implantação"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "atuadores",
+     "titulo": "Ferramentas e preparo: atuadores"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "CLP",
+     "titulo": "Execução passo a passo: CLP"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "controle de iluminação",
+     "titulo": "Prática, erros e ajustes: controle de iluminação"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "prédio inteligente",
+     "titulo": "Aplicação completa: prédio inteligente"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de protocolos de comunicação",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "rede IoT",
+     "titulo": "Conceitos e diagnóstico: rede IoT"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "dashboards",
+     "titulo": "Ferramentas e preparo: dashboards"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "automação residencial",
+     "titulo": "Execução passo a passo: automação residencial"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "câmeras e alarmes",
+     "titulo": "Prática, erros e ajustes: câmeras e alarmes"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "suporte e entrega",
+     "titulo": "Aplicação completa: suporte e entrega"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de protocolos de comunicação",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "climatização automática",
+     "titulo": "Conceitos e diagnóstico: climatização automática"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "controle de acesso",
+     "titulo": "Ferramentas e preparo: controle de acesso"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "testes de implantação",
+     "titulo": "Execução passo a passo: testes de implantação"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "atuadores",
+     "titulo": "Prática, erros e ajustes: atuadores"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "CLP",
+     "titulo": "Aplicação completa: CLP"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de protocolos de comunicação",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "integração de sistemas",
+     "titulo": "Conceitos e diagnóstico: integração de sistemas"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "sensores",
+     "titulo": "Ferramentas e preparo: sensores"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "rede IoT",
+     "titulo": "Execução passo a passo: rede IoT"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "dashboards",
+     "titulo": "Prática, erros e ajustes: dashboards"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "automação residencial",
+     "titulo": "Aplicação completa: automação residencial"
+    }
+   ]
+  }
+ ]
+}

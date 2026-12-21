@@ -1,0 +1,195 @@
+{
+ "curso": "fp-003",
+ "mes": "fevereiro",
+ "titulo": "Sensores e atuadores",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de sensores e atuadores",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "controle de iluminação",
+     "titulo": "Conceitos e diagnóstico: controle de iluminação"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "prédio inteligente",
+     "titulo": "Ferramentas e preparo: prédio inteligente"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "integração de sistemas",
+     "titulo": "Execução passo a passo: integração de sistemas"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "sensores",
+     "titulo": "Prática, erros e ajustes: sensores"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "rede IoT",
+     "titulo": "Aplicação completa: rede IoT"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de sensores e atuadores",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "câmeras e alarmes",
+     "titulo": "Conceitos e diagnóstico: câmeras e alarmes"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "suporte e entrega",
+     "titulo": "Ferramentas e preparo: suporte e entrega"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "protocolos de comunicação",
+     "titulo": "Execução passo a passo: protocolos de comunicação"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "lógica ladder",
+     "titulo": "Prática, erros e ajustes: lógica ladder"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "climatização automática",
+     "titulo": "Aplicação completa: climatização automática"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de sensores e atuadores",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "atuadores",
+     "titulo": "Conceitos e diagnóstico: atuadores"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "CLP",
+     "titulo": "Ferramentas e preparo: CLP"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "controle de iluminação",
+     "titulo": "Execução passo a passo: controle de iluminação"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "prédio inteligente",
+     "titulo": "Prática, erros e ajustes: prédio inteligente"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "integração de sistemas",
+     "titulo": "Aplicação completa: integração de sistemas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de sensores e atuadores",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "dashboards",
+     "titulo": "Conceitos e diagnóstico: dashboards"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "automação residencial",
+     "titulo": "Ferramentas e preparo: automação residencial"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "câmeras e alarmes",
+     "titulo": "Execução passo a passo: câmeras e alarmes"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "suporte e entrega",
+     "titulo": "Prática, erros e ajustes: suporte e entrega"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "protocolos de comunicação",
+     "titulo": "Aplicação completa: protocolos de comunicação"
+    }
+   ]
+  }
+ ]
+}
