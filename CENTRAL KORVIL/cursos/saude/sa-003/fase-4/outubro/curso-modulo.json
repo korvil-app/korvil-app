@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "outubro",
+ "titulo": "Recuperação muscular e atletas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de recuperação muscular e atletas",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "contraindicações",
+     "titulo": "Ferramentas e preparo: contraindicações"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Execução passo a passo: deslizamento e amassamento"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "massagem desportiva",
+     "titulo": "Prática, erros e ajustes: massagem desportiva"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "recuperação muscular",
+     "titulo": "Aplicação completa: recuperação muscular"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de recuperação muscular e atletas",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "massagem sueca",
+     "titulo": "Conceitos e diagnóstico: massagem sueca"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "trigger points",
+     "titulo": "Ferramentas e preparo: trigger points"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "pós-treino",
+     "titulo": "Execução passo a passo: pós-treino"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "montagem do espaço",
+     "titulo": "Prática, erros e ajustes: montagem do espaço"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "anatomia palpatória",
+     "titulo": "Aplicação completa: anatomia palpatória"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de recuperação muscular e atletas",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "pré-treino",
+     "titulo": "Conceitos e diagnóstico: pré-treino"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "óleos e cremes",
+     "titulo": "Ferramentas e preparo: óleos e cremes"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "fidelização de clientes",
+     "titulo": "Execução passo a passo: fidelização de clientes"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "contraindicações",
+     "titulo": "Prática, erros e ajustes: contraindicações"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Aplicação completa: deslizamento e amassamento"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de recuperação muscular e atletas",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "grupos musculares",
+     "titulo": "Ferramentas e preparo: grupos musculares"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "massagem sueca",
+     "titulo": "Execução passo a passo: massagem sueca"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "trigger points",
+     "titulo": "Prática, erros e ajustes: trigger points"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "pós-treino",
+     "titulo": "Aplicação completa: pós-treino"
+    }
+   ]
+  }
+ ]
+}

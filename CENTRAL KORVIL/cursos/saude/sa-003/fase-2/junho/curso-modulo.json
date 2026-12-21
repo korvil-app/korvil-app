@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "junho",
+ "titulo": "Drenagem linfática",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de drenagem linfática",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "postura do terapeuta",
+     "titulo": "Conceitos e diagnóstico: postura do terapeuta"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "drenagem linfática",
+     "titulo": "Ferramentas e preparo: drenagem linfática"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "pré-treino",
+     "titulo": "Execução passo a passo: pré-treino"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "óleos e cremes",
+     "titulo": "Prática, erros e ajustes: óleos e cremes"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "fidelização de clientes",
+     "titulo": "Aplicação completa: fidelização de clientes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de drenagem linfática",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "massagem desportiva",
+     "titulo": "Conceitos e diagnóstico: massagem desportiva"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "recuperação muscular",
+     "titulo": "Ferramentas e preparo: recuperação muscular"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "grupos musculares",
+     "titulo": "Prática, erros e ajustes: grupos musculares"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "massagem sueca",
+     "titulo": "Aplicação completa: massagem sueca"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de drenagem linfática",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "montagem do espaço",
+     "titulo": "Conceitos e diagnóstico: montagem do espaço"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "anatomia palpatória",
+     "titulo": "Ferramentas e preparo: anatomia palpatória"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "postura do terapeuta",
+     "titulo": "Execução passo a passo: postura do terapeuta"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "drenagem linfática",
+     "titulo": "Prática, erros e ajustes: drenagem linfática"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "pré-treino",
+     "titulo": "Aplicação completa: pré-treino"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de drenagem linfática",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "contraindicações",
+     "titulo": "Conceitos e diagnóstico: contraindicações"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Ferramentas e preparo: deslizamento e amassamento"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "massagem desportiva",
+     "titulo": "Execução passo a passo: massagem desportiva"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "recuperação muscular",
+     "titulo": "Prática, erros e ajustes: recuperação muscular"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  }
+ ]
+}

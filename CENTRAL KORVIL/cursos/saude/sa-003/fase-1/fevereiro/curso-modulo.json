@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "fevereiro",
+ "titulo": "Anatomia palpatória",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de anatomia palpatória",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "trigger points",
+     "titulo": "Conceitos e diagnóstico: trigger points"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "pós-treino",
+     "titulo": "Ferramentas e preparo: pós-treino"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "montagem do espaço",
+     "titulo": "Execução passo a passo: montagem do espaço"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "anatomia palpatória",
+     "titulo": "Prática, erros e ajustes: anatomia palpatória"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "postura do terapeuta",
+     "titulo": "Aplicação completa: postura do terapeuta"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de anatomia palpatória",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "óleos e cremes",
+     "titulo": "Conceitos e diagnóstico: óleos e cremes"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "fidelização de clientes",
+     "titulo": "Ferramentas e preparo: fidelização de clientes"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "contraindicações",
+     "titulo": "Execução passo a passo: contraindicações"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Prática, erros e ajustes: deslizamento e amassamento"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "massagem desportiva",
+     "titulo": "Aplicação completa: massagem desportiva"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de anatomia palpatória",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "grupos musculares",
+     "titulo": "Conceitos e diagnóstico: grupos musculares"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "massagem sueca",
+     "titulo": "Ferramentas e preparo: massagem sueca"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "trigger points",
+     "titulo": "Execução passo a passo: trigger points"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "pós-treino",
+     "titulo": "Prática, erros e ajustes: pós-treino"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "montagem do espaço",
+     "titulo": "Aplicação completa: montagem do espaço"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de anatomia palpatória",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "drenagem linfática",
+     "titulo": "Conceitos e diagnóstico: drenagem linfática"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "pré-treino",
+     "titulo": "Ferramentas e preparo: pré-treino"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "óleos e cremes",
+     "titulo": "Execução passo a passo: óleos e cremes"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "fidelização de clientes",
+     "titulo": "Prática, erros e ajustes: fidelização de clientes"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "contraindicações",
+     "titulo": "Aplicação completa: contraindicações"
+    }
+   ]
+  }
+ ]
+}

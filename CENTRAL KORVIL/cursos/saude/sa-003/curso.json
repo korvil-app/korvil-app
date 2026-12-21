@@ -1,0 +1,17 @@
+{
+ "id": "sa-003",
+ "titulo": "Massagem Terapêutica",
+ "area": "saude",
+ "descricao": "Técnicas de massagem terapêutica: sueca, desportiva, drenagem linfática e trigger points. Anatomia palpatória, ética profissional e montagem de consultório.",
+ "duracao": "6 meses",
+ "nivel": "Iniciante",
+ "preco": 447,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

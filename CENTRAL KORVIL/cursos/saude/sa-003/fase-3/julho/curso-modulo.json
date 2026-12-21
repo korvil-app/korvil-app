@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "julho",
+ "titulo": "Trigger points",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de trigger points",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "pós-treino",
+     "titulo": "Conceitos e diagnóstico: pós-treino"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "montagem do espaço",
+     "titulo": "Ferramentas e preparo: montagem do espaço"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "anatomia palpatória",
+     "titulo": "Execução passo a passo: anatomia palpatória"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "postura do terapeuta",
+     "titulo": "Prática, erros e ajustes: postura do terapeuta"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "drenagem linfática",
+     "titulo": "Aplicação completa: drenagem linfática"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de trigger points",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "contraindicações",
+     "titulo": "Ferramentas e preparo: contraindicações"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Execução passo a passo: deslizamento e amassamento"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "massagem desportiva",
+     "titulo": "Prática, erros e ajustes: massagem desportiva"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "recuperação muscular",
+     "titulo": "Aplicação completa: recuperação muscular"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de trigger points",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "massagem sueca",
+     "titulo": "Conceitos e diagnóstico: massagem sueca"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "trigger points",
+     "titulo": "Ferramentas e preparo: trigger points"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "pós-treino",
+     "titulo": "Execução passo a passo: pós-treino"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "montagem do espaço",
+     "titulo": "Prática, erros e ajustes: montagem do espaço"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "anatomia palpatória",
+     "titulo": "Aplicação completa: anatomia palpatória"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de trigger points",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "pré-treino",
+     "titulo": "Conceitos e diagnóstico: pré-treino"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "óleos e cremes",
+     "titulo": "Ferramentas e preparo: óleos e cremes"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "fidelização de clientes",
+     "titulo": "Execução passo a passo: fidelização de clientes"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "contraindicações",
+     "titulo": "Prática, erros e ajustes: contraindicações"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Aplicação completa: deslizamento e amassamento"
+    }
+   ]
+  }
+ ]
+}

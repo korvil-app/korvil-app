@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "marco",
+ "titulo": "Contraindicações e ética",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de contraindicações e ética",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "grupos musculares",
+     "titulo": "Ferramentas e preparo: grupos musculares"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "massagem sueca",
+     "titulo": "Execução passo a passo: massagem sueca"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "trigger points",
+     "titulo": "Prática, erros e ajustes: trigger points"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "pós-treino",
+     "titulo": "Aplicação completa: pós-treino"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de contraindicações e ética",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "postura do terapeuta",
+     "titulo": "Conceitos e diagnóstico: postura do terapeuta"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "drenagem linfática",
+     "titulo": "Ferramentas e preparo: drenagem linfática"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "pré-treino",
+     "titulo": "Execução passo a passo: pré-treino"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "óleos e cremes",
+     "titulo": "Prática, erros e ajustes: óleos e cremes"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "fidelização de clientes",
+     "titulo": "Aplicação completa: fidelização de clientes"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de contraindicações e ética",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "massagem desportiva",
+     "titulo": "Conceitos e diagnóstico: massagem desportiva"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "recuperação muscular",
+     "titulo": "Ferramentas e preparo: recuperação muscular"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "grupos musculares",
+     "titulo": "Prática, erros e ajustes: grupos musculares"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "massagem sueca",
+     "titulo": "Aplicação completa: massagem sueca"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de contraindicações e ética",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "montagem do espaço",
+     "titulo": "Conceitos e diagnóstico: montagem do espaço"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "anatomia palpatória",
+     "titulo": "Ferramentas e preparo: anatomia palpatória"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "postura do terapeuta",
+     "titulo": "Execução passo a passo: postura do terapeuta"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "drenagem linfática",
+     "titulo": "Prática, erros e ajustes: drenagem linfática"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "pré-treino",
+     "titulo": "Aplicação completa: pré-treino"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "janeiro",
+ "titulo": "Anatomia e base da massagem",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de anatomia e base da massagem",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "anatomia palpatória",
+     "titulo": "Conceitos e diagnóstico: anatomia palpatória"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "postura do terapeuta",
+     "titulo": "Ferramentas e preparo: postura do terapeuta"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "drenagem linfática",
+     "titulo": "Execução passo a passo: drenagem linfática"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "pré-treino",
+     "titulo": "Prática, erros e ajustes: pré-treino"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "óleos e cremes",
+     "titulo": "Aplicação completa: óleos e cremes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de anatomia e base da massagem",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Conceitos e diagnóstico: deslizamento e amassamento"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "massagem desportiva",
+     "titulo": "Ferramentas e preparo: massagem desportiva"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "recuperação muscular",
+     "titulo": "Execução passo a passo: recuperação muscular"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "precificação",
+     "titulo": "Prática, erros e ajustes: precificação"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "grupos musculares",
+     "titulo": "Aplicação completa: grupos musculares"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de anatomia e base da massagem",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "pós-treino",
+     "titulo": "Conceitos e diagnóstico: pós-treino"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "montagem do espaço",
+     "titulo": "Ferramentas e preparo: montagem do espaço"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "anatomia palpatória",
+     "titulo": "Execução passo a passo: anatomia palpatória"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "postura do terapeuta",
+     "titulo": "Prática, erros e ajustes: postura do terapeuta"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "drenagem linfática",
+     "titulo": "Aplicação completa: drenagem linfática"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de anatomia e base da massagem",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "fidelização de clientes",
+     "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "contraindicações",
+     "titulo": "Ferramentas e preparo: contraindicações"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Execução passo a passo: deslizamento e amassamento"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "massagem desportiva",
+     "titulo": "Prática, erros e ajustes: massagem desportiva"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "recuperação muscular",
+     "titulo": "Aplicação completa: recuperação muscular"
+    }
+   ]
+  }
+ ]
+}

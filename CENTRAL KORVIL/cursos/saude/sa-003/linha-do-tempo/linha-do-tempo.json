@@ -1,0 +1,2223 @@
+{
+ "curso": "sa-003",
+ "titulo": "Massagem Terapêutica",
+ "formacao": {
+  "curso": {
+   "id": "sa-003",
+   "t": "Massagem Terapêutica",
+   "a": "saude",
+   "p": 447,
+   "d": "6 meses",
+   "n": "Iniciante",
+   "desc": "Técnicas de massagem terapêutica: sueca, desportiva, drenagem linfática e trigger points. Anatomia palpatória, ética profissional e montagem de consultório.",
+   "mods": [
+    [
+     "Anatomia e base",
+     [
+      "Anatomia palpatória",
+      "Contraindicações",
+      "Postura do terapeuta"
+     ]
+    ],
+    [
+     "Técnicas clássicas",
+     [
+      "Massagem sueca",
+      "Drenagem linfática",
+      "Trigger points"
+     ]
+    ],
+    [
+     "Massagem desportiva",
+     [
+      "Pré e pós-treino",
+      "Recuperação muscular",
+      "Atendimento a atletas"
+     ]
+    ],
+    [
+     "Consultório e profissão",
+     [
+      "Montagem do espaço",
+      "Precificação e agenda",
+      "Fidelização de clientes"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Anatomia e base da massagem",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de anatomia e base da massagem",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "anatomia palpatória",
+        "titulo": "Conceitos e diagnóstico: anatomia palpatória"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "postura do terapeuta",
+        "titulo": "Ferramentas e preparo: postura do terapeuta"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "drenagem linfática",
+        "titulo": "Execução passo a passo: drenagem linfática"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "pré-treino",
+        "titulo": "Prática, erros e ajustes: pré-treino"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "óleos e cremes",
+        "titulo": "Aplicação completa: óleos e cremes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de anatomia e base da massagem",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Conceitos e diagnóstico: deslizamento e amassamento"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "massagem desportiva",
+        "titulo": "Ferramentas e preparo: massagem desportiva"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "recuperação muscular",
+        "titulo": "Execução passo a passo: recuperação muscular"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "grupos musculares",
+        "titulo": "Aplicação completa: grupos musculares"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de anatomia e base da massagem",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pós-treino",
+        "titulo": "Conceitos e diagnóstico: pós-treino"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "montagem do espaço",
+        "titulo": "Ferramentas e preparo: montagem do espaço"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "anatomia palpatória",
+        "titulo": "Execução passo a passo: anatomia palpatória"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "postura do terapeuta",
+        "titulo": "Prática, erros e ajustes: postura do terapeuta"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "drenagem linfática",
+        "titulo": "Aplicação completa: drenagem linfática"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de anatomia e base da massagem",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "fidelização de clientes",
+        "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "contraindicações",
+        "titulo": "Ferramentas e preparo: contraindicações"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Execução passo a passo: deslizamento e amassamento"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "massagem desportiva",
+        "titulo": "Prática, erros e ajustes: massagem desportiva"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "recuperação muscular",
+        "titulo": "Aplicação completa: recuperação muscular"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Anatomia palpatória",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de anatomia palpatória",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "trigger points",
+        "titulo": "Conceitos e diagnóstico: trigger points"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pós-treino",
+        "titulo": "Ferramentas e preparo: pós-treino"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "montagem do espaço",
+        "titulo": "Execução passo a passo: montagem do espaço"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "anatomia palpatória",
+        "titulo": "Prática, erros e ajustes: anatomia palpatória"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "postura do terapeuta",
+        "titulo": "Aplicação completa: postura do terapeuta"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de anatomia palpatória",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "óleos e cremes",
+        "titulo": "Conceitos e diagnóstico: óleos e cremes"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "fidelização de clientes",
+        "titulo": "Ferramentas e preparo: fidelização de clientes"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "contraindicações",
+        "titulo": "Execução passo a passo: contraindicações"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Prática, erros e ajustes: deslizamento e amassamento"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "massagem desportiva",
+        "titulo": "Aplicação completa: massagem desportiva"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de anatomia palpatória",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "grupos musculares",
+        "titulo": "Conceitos e diagnóstico: grupos musculares"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "massagem sueca",
+        "titulo": "Ferramentas e preparo: massagem sueca"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "trigger points",
+        "titulo": "Execução passo a passo: trigger points"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pós-treino",
+        "titulo": "Prática, erros e ajustes: pós-treino"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "montagem do espaço",
+        "titulo": "Aplicação completa: montagem do espaço"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de anatomia palpatória",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "drenagem linfática",
+        "titulo": "Conceitos e diagnóstico: drenagem linfática"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pré-treino",
+        "titulo": "Ferramentas e preparo: pré-treino"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "óleos e cremes",
+        "titulo": "Execução passo a passo: óleos e cremes"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "fidelização de clientes",
+        "titulo": "Prática, erros e ajustes: fidelização de clientes"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "contraindicações",
+        "titulo": "Aplicação completa: contraindicações"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Contraindicações e ética",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de contraindicações e ética",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "grupos musculares",
+        "titulo": "Ferramentas e preparo: grupos musculares"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "massagem sueca",
+        "titulo": "Execução passo a passo: massagem sueca"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "trigger points",
+        "titulo": "Prática, erros e ajustes: trigger points"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "pós-treino",
+        "titulo": "Aplicação completa: pós-treino"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de contraindicações e ética",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "postura do terapeuta",
+        "titulo": "Conceitos e diagnóstico: postura do terapeuta"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "drenagem linfática",
+        "titulo": "Ferramentas e preparo: drenagem linfática"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pré-treino",
+        "titulo": "Execução passo a passo: pré-treino"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "óleos e cremes",
+        "titulo": "Prática, erros e ajustes: óleos e cremes"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "fidelização de clientes",
+        "titulo": "Aplicação completa: fidelização de clientes"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de contraindicações e ética",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "massagem desportiva",
+        "titulo": "Conceitos e diagnóstico: massagem desportiva"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "recuperação muscular",
+        "titulo": "Ferramentas e preparo: recuperação muscular"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "grupos musculares",
+        "titulo": "Prática, erros e ajustes: grupos musculares"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "massagem sueca",
+        "titulo": "Aplicação completa: massagem sueca"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de contraindicações e ética",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "montagem do espaço",
+        "titulo": "Conceitos e diagnóstico: montagem do espaço"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "anatomia palpatória",
+        "titulo": "Ferramentas e preparo: anatomia palpatória"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "postura do terapeuta",
+        "titulo": "Execução passo a passo: postura do terapeuta"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "drenagem linfática",
+        "titulo": "Prática, erros e ajustes: drenagem linfática"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pré-treino",
+        "titulo": "Aplicação completa: pré-treino"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Postura do terapeuta",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de postura do terapeuta",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Conceitos e diagnóstico: deslizamento e amassamento"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "massagem desportiva",
+        "titulo": "Ferramentas e preparo: massagem desportiva"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "recuperação muscular",
+        "titulo": "Execução passo a passo: recuperação muscular"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "grupos musculares",
+        "titulo": "Aplicação completa: grupos musculares"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de postura do terapeuta",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "pós-treino",
+        "titulo": "Conceitos e diagnóstico: pós-treino"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "montagem do espaço",
+        "titulo": "Ferramentas e preparo: montagem do espaço"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "anatomia palpatória",
+        "titulo": "Execução passo a passo: anatomia palpatória"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "postura do terapeuta",
+        "titulo": "Prática, erros e ajustes: postura do terapeuta"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "drenagem linfática",
+        "titulo": "Aplicação completa: drenagem linfática"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de postura do terapeuta",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "fidelização de clientes",
+        "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "contraindicações",
+        "titulo": "Ferramentas e preparo: contraindicações"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Execução passo a passo: deslizamento e amassamento"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "massagem desportiva",
+        "titulo": "Prática, erros e ajustes: massagem desportiva"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "recuperação muscular",
+        "titulo": "Aplicação completa: recuperação muscular"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de postura do terapeuta",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "massagem sueca",
+        "titulo": "Conceitos e diagnóstico: massagem sueca"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "trigger points",
+        "titulo": "Ferramentas e preparo: trigger points"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "pós-treino",
+        "titulo": "Execução passo a passo: pós-treino"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "montagem do espaço",
+        "titulo": "Prática, erros e ajustes: montagem do espaço"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "anatomia palpatória",
+        "titulo": "Aplicação completa: anatomia palpatória"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Massagem sueca",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de massagem sueca",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "óleos e cremes",
+        "titulo": "Conceitos e diagnóstico: óleos e cremes"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "fidelização de clientes",
+        "titulo": "Ferramentas e preparo: fidelização de clientes"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "contraindicações",
+        "titulo": "Execução passo a passo: contraindicações"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Prática, erros e ajustes: deslizamento e amassamento"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "massagem desportiva",
+        "titulo": "Aplicação completa: massagem desportiva"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de massagem sueca",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "grupos musculares",
+        "titulo": "Conceitos e diagnóstico: grupos musculares"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "massagem sueca",
+        "titulo": "Ferramentas e preparo: massagem sueca"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "trigger points",
+        "titulo": "Execução passo a passo: trigger points"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "pós-treino",
+        "titulo": "Prática, erros e ajustes: pós-treino"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "montagem do espaço",
+        "titulo": "Aplicação completa: montagem do espaço"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de massagem sueca",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "drenagem linfática",
+        "titulo": "Conceitos e diagnóstico: drenagem linfática"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "pré-treino",
+        "titulo": "Ferramentas e preparo: pré-treino"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "óleos e cremes",
+        "titulo": "Execução passo a passo: óleos e cremes"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "fidelização de clientes",
+        "titulo": "Prática, erros e ajustes: fidelização de clientes"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "contraindicações",
+        "titulo": "Aplicação completa: contraindicações"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de massagem sueca",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "recuperação muscular",
+        "titulo": "Conceitos e diagnóstico: recuperação muscular"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "grupos musculares",
+        "titulo": "Execução passo a passo: grupos musculares"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "massagem sueca",
+        "titulo": "Prática, erros e ajustes: massagem sueca"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "trigger points",
+        "titulo": "Aplicação completa: trigger points"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Drenagem linfática",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de drenagem linfática",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "postura do terapeuta",
+        "titulo": "Conceitos e diagnóstico: postura do terapeuta"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "drenagem linfática",
+        "titulo": "Ferramentas e preparo: drenagem linfática"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "pré-treino",
+        "titulo": "Execução passo a passo: pré-treino"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "óleos e cremes",
+        "titulo": "Prática, erros e ajustes: óleos e cremes"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "fidelização de clientes",
+        "titulo": "Aplicação completa: fidelização de clientes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de drenagem linfática",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "massagem desportiva",
+        "titulo": "Conceitos e diagnóstico: massagem desportiva"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "recuperação muscular",
+        "titulo": "Ferramentas e preparo: recuperação muscular"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "grupos musculares",
+        "titulo": "Prática, erros e ajustes: grupos musculares"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "massagem sueca",
+        "titulo": "Aplicação completa: massagem sueca"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de drenagem linfática",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "montagem do espaço",
+        "titulo": "Conceitos e diagnóstico: montagem do espaço"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "anatomia palpatória",
+        "titulo": "Ferramentas e preparo: anatomia palpatória"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "postura do terapeuta",
+        "titulo": "Execução passo a passo: postura do terapeuta"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "drenagem linfática",
+        "titulo": "Prática, erros e ajustes: drenagem linfática"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "pré-treino",
+        "titulo": "Aplicação completa: pré-treino"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de drenagem linfática",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "contraindicações",
+        "titulo": "Conceitos e diagnóstico: contraindicações"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Ferramentas e preparo: deslizamento e amassamento"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "massagem desportiva",
+        "titulo": "Execução passo a passo: massagem desportiva"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "recuperação muscular",
+        "titulo": "Prática, erros e ajustes: recuperação muscular"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Trigger points",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de trigger points",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "pós-treino",
+        "titulo": "Conceitos e diagnóstico: pós-treino"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "montagem do espaço",
+        "titulo": "Ferramentas e preparo: montagem do espaço"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "anatomia palpatória",
+        "titulo": "Execução passo a passo: anatomia palpatória"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "postura do terapeuta",
+        "titulo": "Prática, erros e ajustes: postura do terapeuta"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "drenagem linfática",
+        "titulo": "Aplicação completa: drenagem linfática"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de trigger points",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "fidelização de clientes",
+        "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "contraindicações",
+        "titulo": "Ferramentas e preparo: contraindicações"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Execução passo a passo: deslizamento e amassamento"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "massagem desportiva",
+        "titulo": "Prática, erros e ajustes: massagem desportiva"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "recuperação muscular",
+        "titulo": "Aplicação completa: recuperação muscular"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de trigger points",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "massagem sueca",
+        "titulo": "Conceitos e diagnóstico: massagem sueca"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "trigger points",
+        "titulo": "Ferramentas e preparo: trigger points"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "pós-treino",
+        "titulo": "Execução passo a passo: pós-treino"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "montagem do espaço",
+        "titulo": "Prática, erros e ajustes: montagem do espaço"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "anatomia palpatória",
+        "titulo": "Aplicação completa: anatomia palpatória"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de trigger points",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "pré-treino",
+        "titulo": "Conceitos e diagnóstico: pré-treino"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "óleos e cremes",
+        "titulo": "Ferramentas e preparo: óleos e cremes"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "fidelização de clientes",
+        "titulo": "Execução passo a passo: fidelização de clientes"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "contraindicações",
+        "titulo": "Prática, erros e ajustes: contraindicações"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Aplicação completa: deslizamento e amassamento"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Massagem desportiva",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de massagem desportiva",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "grupos musculares",
+        "titulo": "Conceitos e diagnóstico: grupos musculares"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "massagem sueca",
+        "titulo": "Ferramentas e preparo: massagem sueca"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "trigger points",
+        "titulo": "Execução passo a passo: trigger points"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "pós-treino",
+        "titulo": "Prática, erros e ajustes: pós-treino"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "montagem do espaço",
+        "titulo": "Aplicação completa: montagem do espaço"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de massagem desportiva",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "drenagem linfática",
+        "titulo": "Conceitos e diagnóstico: drenagem linfática"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pré-treino",
+        "titulo": "Ferramentas e preparo: pré-treino"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "óleos e cremes",
+        "titulo": "Execução passo a passo: óleos e cremes"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "fidelização de clientes",
+        "titulo": "Prática, erros e ajustes: fidelização de clientes"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "contraindicações",
+        "titulo": "Aplicação completa: contraindicações"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de massagem desportiva",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "recuperação muscular",
+        "titulo": "Conceitos e diagnóstico: recuperação muscular"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "grupos musculares",
+        "titulo": "Execução passo a passo: grupos musculares"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "massagem sueca",
+        "titulo": "Prática, erros e ajustes: massagem sueca"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "trigger points",
+        "titulo": "Aplicação completa: trigger points"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de massagem desportiva",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "anatomia palpatória",
+        "titulo": "Conceitos e diagnóstico: anatomia palpatória"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "postura do terapeuta",
+        "titulo": "Ferramentas e preparo: postura do terapeuta"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "drenagem linfática",
+        "titulo": "Execução passo a passo: drenagem linfática"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pré-treino",
+        "titulo": "Prática, erros e ajustes: pré-treino"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "óleos e cremes",
+        "titulo": "Aplicação completa: óleos e cremes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Pré e pós-treino",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pré e pós-treino",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "massagem desportiva",
+        "titulo": "Conceitos e diagnóstico: massagem desportiva"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "recuperação muscular",
+        "titulo": "Ferramentas e preparo: recuperação muscular"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "grupos musculares",
+        "titulo": "Prática, erros e ajustes: grupos musculares"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "massagem sueca",
+        "titulo": "Aplicação completa: massagem sueca"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pré e pós-treino",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "montagem do espaço",
+        "titulo": "Conceitos e diagnóstico: montagem do espaço"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "anatomia palpatória",
+        "titulo": "Ferramentas e preparo: anatomia palpatória"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "postura do terapeuta",
+        "titulo": "Execução passo a passo: postura do terapeuta"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "drenagem linfática",
+        "titulo": "Prática, erros e ajustes: drenagem linfática"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pré-treino",
+        "titulo": "Aplicação completa: pré-treino"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pré e pós-treino",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "contraindicações",
+        "titulo": "Conceitos e diagnóstico: contraindicações"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Ferramentas e preparo: deslizamento e amassamento"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "massagem desportiva",
+        "titulo": "Execução passo a passo: massagem desportiva"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "recuperação muscular",
+        "titulo": "Prática, erros e ajustes: recuperação muscular"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pré e pós-treino",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "trigger points",
+        "titulo": "Conceitos e diagnóstico: trigger points"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pós-treino",
+        "titulo": "Ferramentas e preparo: pós-treino"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "montagem do espaço",
+        "titulo": "Execução passo a passo: montagem do espaço"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "anatomia palpatória",
+        "titulo": "Prática, erros e ajustes: anatomia palpatória"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "postura do terapeuta",
+        "titulo": "Aplicação completa: postura do terapeuta"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Recuperação muscular e atletas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de recuperação muscular e atletas",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "fidelização de clientes",
+        "titulo": "Conceitos e diagnóstico: fidelização de clientes"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "contraindicações",
+        "titulo": "Ferramentas e preparo: contraindicações"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Execução passo a passo: deslizamento e amassamento"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "massagem desportiva",
+        "titulo": "Prática, erros e ajustes: massagem desportiva"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "recuperação muscular",
+        "titulo": "Aplicação completa: recuperação muscular"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de recuperação muscular e atletas",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "massagem sueca",
+        "titulo": "Conceitos e diagnóstico: massagem sueca"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "trigger points",
+        "titulo": "Ferramentas e preparo: trigger points"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pós-treino",
+        "titulo": "Execução passo a passo: pós-treino"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "montagem do espaço",
+        "titulo": "Prática, erros e ajustes: montagem do espaço"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "anatomia palpatória",
+        "titulo": "Aplicação completa: anatomia palpatória"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de recuperação muscular e atletas",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pré-treino",
+        "titulo": "Conceitos e diagnóstico: pré-treino"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "óleos e cremes",
+        "titulo": "Ferramentas e preparo: óleos e cremes"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "fidelização de clientes",
+        "titulo": "Execução passo a passo: fidelização de clientes"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "contraindicações",
+        "titulo": "Prática, erros e ajustes: contraindicações"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Aplicação completa: deslizamento e amassamento"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de recuperação muscular e atletas",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "grupos musculares",
+        "titulo": "Ferramentas e preparo: grupos musculares"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "massagem sueca",
+        "titulo": "Execução passo a passo: massagem sueca"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "trigger points",
+        "titulo": "Prática, erros e ajustes: trigger points"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pós-treino",
+        "titulo": "Aplicação completa: pós-treino"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Consultório, agenda e profissão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de consultório, agenda e profissão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "drenagem linfática",
+        "titulo": "Conceitos e diagnóstico: drenagem linfática"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pré-treino",
+        "titulo": "Ferramentas e preparo: pré-treino"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "óleos e cremes",
+        "titulo": "Execução passo a passo: óleos e cremes"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "fidelização de clientes",
+        "titulo": "Prática, erros e ajustes: fidelização de clientes"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "contraindicações",
+        "titulo": "Aplicação completa: contraindicações"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de consultório, agenda e profissão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "recuperação muscular",
+        "titulo": "Conceitos e diagnóstico: recuperação muscular"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "grupos musculares",
+        "titulo": "Execução passo a passo: grupos musculares"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "massagem sueca",
+        "titulo": "Prática, erros e ajustes: massagem sueca"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "trigger points",
+        "titulo": "Aplicação completa: trigger points"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de consultório, agenda e profissão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "anatomia palpatória",
+        "titulo": "Conceitos e diagnóstico: anatomia palpatória"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "postura do terapeuta",
+        "titulo": "Ferramentas e preparo: postura do terapeuta"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "drenagem linfática",
+        "titulo": "Execução passo a passo: drenagem linfática"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pré-treino",
+        "titulo": "Prática, erros e ajustes: pré-treino"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "óleos e cremes",
+        "titulo": "Aplicação completa: óleos e cremes"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de consultório, agenda e profissão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "deslizamento e amassamento",
+        "titulo": "Conceitos e diagnóstico: deslizamento e amassamento"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "massagem desportiva",
+        "titulo": "Ferramentas e preparo: massagem desportiva"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "recuperação muscular",
+        "titulo": "Execução passo a passo: recuperação muscular"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "grupos musculares",
+        "titulo": "Aplicação completa: grupos musculares"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

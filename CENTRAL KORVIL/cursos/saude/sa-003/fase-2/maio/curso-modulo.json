@@ -1,0 +1,195 @@
+{
+ "curso": "sa-003",
+ "mes": "maio",
+ "titulo": "Massagem sueca",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de massagem sueca",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "óleos e cremes",
+     "titulo": "Conceitos e diagnóstico: óleos e cremes"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "fidelização de clientes",
+     "titulo": "Ferramentas e preparo: fidelização de clientes"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "contraindicações",
+     "titulo": "Execução passo a passo: contraindicações"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "deslizamento e amassamento",
+     "titulo": "Prática, erros e ajustes: deslizamento e amassamento"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "massagem desportiva",
+     "titulo": "Aplicação completa: massagem desportiva"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de massagem sueca",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "grupos musculares",
+     "titulo": "Conceitos e diagnóstico: grupos musculares"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "massagem sueca",
+     "titulo": "Ferramentas e preparo: massagem sueca"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "trigger points",
+     "titulo": "Execução passo a passo: trigger points"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "pós-treino",
+     "titulo": "Prática, erros e ajustes: pós-treino"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "montagem do espaço",
+     "titulo": "Aplicação completa: montagem do espaço"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de massagem sueca",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "drenagem linfática",
+     "titulo": "Conceitos e diagnóstico: drenagem linfática"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "pré-treino",
+     "titulo": "Ferramentas e preparo: pré-treino"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "óleos e cremes",
+     "titulo": "Execução passo a passo: óleos e cremes"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "fidelização de clientes",
+     "titulo": "Prática, erros e ajustes: fidelização de clientes"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "contraindicações",
+     "titulo": "Aplicação completa: contraindicações"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de massagem sueca",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "recuperação muscular",
+     "titulo": "Conceitos e diagnóstico: recuperação muscular"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "grupos musculares",
+     "titulo": "Execução passo a passo: grupos musculares"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "massagem sueca",
+     "titulo": "Prática, erros e ajustes: massagem sueca"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "trigger points",
+     "titulo": "Aplicação completa: trigger points"
+    }
+   ]
+  }
+ ]
+}
