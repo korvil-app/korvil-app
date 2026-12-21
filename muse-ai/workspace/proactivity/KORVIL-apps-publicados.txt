@@ -1,0 +1,27 @@
+KORVIL — apps publicados (abrir no navegador, sem instalar)
+
+Primeiros três
+- K.L: https://korvil-app.github.io/kloja/app/
+- K-OMFOME: https://korvil-app.github.io/komfome/app/
+- K-ONVERSA: https://korvil-app.github.io/konversa/app/
+
+Clones e apps próprios
+- Kai: https://korvil-app.github.io/kai/app/
+- Kor: https://korvil-app.github.io/kor/app/
+- K-B.D: https://korvil-app.github.io/kbd/app/
+- Forja: https://korvil-app.github.io/forja/app/
+- K-LONE: https://korvil-app.github.io/klone/app/
+- S.O.K: https://korvil-app.github.io/sok/app/
+- KOD: https://korvil-app.github.io/kod/app/
+- K-EDITOR: https://korvil-app.github.io/keditor/app/
+- ALFA: https://korvil-app.github.io/alfa/app/
+- Ômega: https://korvil-app.github.io/omega/app/
+- Estrutuário (Escrituário dentro): https://korvil-app.github.io/alfa/estrutuario/
+
+4 setores (apps de serviço)
+- K-ALMA: https://korvil-app.github.io/kalma/app/
+- K-TP: https://korvil-app.github.io/ktp/app/
+- K-AFORTUNADO: https://korvil-app.github.io/kafortunado/app/
+- Sistema K: https://korvil-app.github.io/sistemak/app/ (pode ainda estar propagando no GitHub Pages; se não abrir de primeira, tenta de novo depois)
+
+Limite honesto: são páginas de aplicativo; conversas, agendamentos e projetos ficam na sessão aberta, sem servidor por trás ainda.

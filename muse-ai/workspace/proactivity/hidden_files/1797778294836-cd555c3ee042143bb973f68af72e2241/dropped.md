@@ -1,0 +1,31 @@
+## Not sent 2026-12-18T17:05:03.575874-03:00
+
+Prepared: 2026-12-18T17:04:14.862353-03:00
+Started by: the end of a conversation
+Why: When it came up for delivery, you decided not to send it.
+
+- chat id: c4e139a5-c2a2-4fd6-b088-3885c11f70fa
+- check:
+  1. 
+    - chat id: c4e139a5-c2a2-4fd6-b088-3885c11f70fa
+    - kind: chat
+- connection:
+  - kind: reply_to
+  - message id: 8db1018a-bad0-8c6c-b0b0-33afdc07d4f8
+- content cards:
+  1. 
+    - description: Preparei o Omega.apk com botão Receber arquivos: a TV Box mostra endereço e código, e o celular envia programas direto pelo Wi-Fi da casa, sem pendrive depois desta instalação.
+    - prompt: Quero instalar o Ômega v1.1 com receber arquivos pelo Wi-Fi. Me passa o passo a passo.
+    - title: Ômega v1.1 com receber arquivos pelo Wi-Fi
+- decision:
+  - question: Quer instalar esta versão do Ômega com o botão de receber arquivos pelo Wi-Fi, no lugar da anterior?
+  - replies:
+    - Sim, vou instalar essa versão nova do Ômega pelo pendrive
+    - Não, prefiro ficar com a versão anterior por enquanto
+- pieces:
+  1. 
+    - kind: document
+    - link: workspace/proactivity/Omega.apk
+- result: Já montei a função que eu tinha oferecido, sem enviar nada ao GitHub: Ômega v1.1 (Omega.apk, mesma assinatura da v1.0, compatível com o Android 10 da TV Box) com botão "Receber arquivos". Ao tocar, a TV Box mostra um endereço tipo http://192.168.x.x:8088 e um código de 6 dígitos; no celular ou notebook no mesmo Wi-Fi da casa (KZA FUNDOS), ele abre o endereço, digita o código, escolhe qualquer arquivo ou programa e envia direto para a TV Box (pasta Downloads/Omega). Se for .apk, o Ômega pergunta na tela se quer instalar. Assim, depois de instalar esta versão uma última vez pelo pendrive (no lugar do Omega.apk anterior), ele transfere outros programas sem pendrive. Ainda não foi testado na TV Box real dele, e ainda não sabemos se ele já instalou o Ômega v1.0 ou o KORVIL Central v1.2. Não mexer no repositório sem ele pedir.
+- urgent: false
+- why now: Ele acabou de perguntar como transferir outros programas direto para a TV Box sem pendrive e ficou aguardando a resposta sobre montar essa função; a versão pronta evita uma ida e volta e ele ainda está no meio da instalação pelo pendrive, então pode já instalar esta versão em vez da anterior.

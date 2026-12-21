@@ -1,0 +1,31 @@
+KORVIL — PLANO DE APIs POR IA (sem nenhuma chave neste arquivo)
+
+Correção importante: no Gemini, o limite grátis é por PROJETO, não por chave.
+Várias chaves no mesmo projeto dividem o mesmo limite.
+E pelo Google AI Studio dá para criar no máximo 10 projetos por vez.
+Então 22 projetos Gemini numa conta só não fecha. O jeito que não pesa:
+
+1) GEMINI — 10 projetos, 1 para cada IA principal
+   korvil-kai, korvil-kor, korvil-konversa, korvil-kbd, korvil-forja,
+   korvil-alfa, korvil-omega, korvil-sok, korvil-keditor, korvil-klone
+   (projeto extra pode pedir verificação por QR code no celular)
+
+2) GROQ (grátis, rápido) — chave própria para as próximas
+   KOD, Estrutuário, K.L, K-OMFOME, K-ALMA, K-TP
+
+3) OPENROUTER / CEREBRAS / MISTRAL (grátis com limite) — restante e reserva
+   K-AFORTUNADO, Sistema K + vagas para IAs novas
+
+4) RESERVA AUTOMÁTICA
+   Se a API de uma IA acabar o limite ou der erro, o cofre troca sozinho
+   para a chave de reserva (Groq/OpenRouter) sem você mexer.
+
+5) ONDE GUARDAR
+   - Chaves: só no cofre fora do repositório (backend grátis, ex. Cloudflare).
+     Nunca em comentário, nunca no GitHub público, nunca no chat.
+   - S.O.K: guarda só esta lista (IA -> provedor -> modelo), sem chave.
+   - Você digita seu código uma vez em qualquer IA e ela puxa a API ativa.
+   - Sem ativar: roda com a memória interna dos repositórios, tudo interligado.
+
+Próximo passo quando você quiser: eu monto o cofre vazio e a lista na S.O.K,
+e você só cola cada chave direto na tela segura do cofre, uma por IA.

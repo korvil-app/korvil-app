@@ -1,0 +1,108 @@
+## [source:1] Ômega v1.2 na TV Box
+
+active · Updated: 2026-12-18T22:36:10Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_3891022d8f33"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Casca Ômega instalada na TV Box Android 10, abrindo as IAs dos repositórios sem instalar cada uma. A v1.2 junta correção roundRect, recebimento de arquivos pelo Wi-Fi da casa e teste de microfone. Não publicar nova versão no GitHub sem ele pedir explicitamente.
+- **Goal id:** goal_3891022d8f33
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** v1.2 publicada no repositório; aguardando confirmar atualização na TV Box e os testes do ALFA, Receber arquivos e microfone
+- **Updated at:** 2026-12-18T22:36:10Z (UTC)
+
+## [source:2] KORVIL Central na TV Box
+
+active · Updated: 2026-12-18T22:35:23Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_3a868f46f31d"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Programa único com rede Wi-Fi própria, webcam, gestos por movimento, voz pt-BR treinável e conectores Gemini/Groq/OpenAI com modelos escolhíveis e chaves criptografadas no aparelho. Instalação é pelo pendrive, com TV Box no projetor e mouse USB (sem controle); ainda não testado no aparelho real.
+- **Goal id:** goal_3a868f46f31d
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** v1.2 compatível com Android 10 entregue; falta instalar por cima e confirmar se abre
+- **Updated at:** 2026-12-18T22:35:23Z (UTC)
+
+## [source:3] KORVIL Áudio Virtual
+
+active · Updated: 2026-12-19T00:40:58Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_53d3951adc6f"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Sistema virtual fácil com os dois pares de fones Bluetooth, qualquer um servindo para cada função, com reconhecimento automático e conexão rápida sem configuração difícil. Um fone fica como microfone e o outro como saída de áudio, com interface index para celular e computador. Fica na pasta audio-virtual/ do repositório korvil-app/omega, mantido o original na K-ONVERSA; alguns aparelhos só aceitam um fone Bluetooth de áudio por vez, o que o teste vai mostrar.
+- **Goal id:** goal_53d3951adc6f
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Página publicada para abrir sem instalar; falta testar microfone e saída com os fones Redmi e H'Maston
+- **Updated at:** 2026-12-19T00:40:58Z (UTC)
+
+## [source:4] Apps KORVIL — clones e apps próprios
+
+active · Updated: 2026-12-20T03:33:06Z · Changed since checkpoint: true · Item details: `tracking.get({"goal_id":"goal_5a0e7abfc214"})`
+
+- **Changed since checkpoint:** true
+- **Description:** Todos os apps da lista em formato de aplicativo, interligados: K.L, K-OMFOME e K-ONVERSA; clones Kai (Gemini), Kor (AI Studio), K-B.D (Supabase), Forja (Bolt), K-LONE (navegador), S.O.K (GitHub de computador), KOD (Cloud Shell/terminal) e K-EDITOR (KineMaster girando a tela); ALFA, Ômega e Estrutuário com Escrituário dentro, sem clone; e os 4 setores como apps de serviço próprios. Nos clones, copiar tudo do app de referência trocando só cores, conteúdo e imagem/logo original de cada IA, com o ícone dela no canto. Publicar cada um no repositório dele só com arquivos novos, sem excluir o existente; a KOD, linguagem do KORVIL, não tem repositório separado.
+- **Goal id:** goal_5a0e7abfc214
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Restauração do estrutuario/index.html aguarda decisão dele; mapa K da Torre-K conferido intacto
+- **Updated at:** 2026-12-20T03:33:06Z (UTC)
+
+## [source:5] Pontes sincronizadas das IAs KORVIL
+
+active · Updated: 2026-12-18T22:52:28Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_77c585980b76"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Arquivo/chat único das três primeiras IAs, com ícones na tela: K-ONVERSA ouve e fala, Kai pensa e decide, Kor cuida da câmera e do visual, para ouvir, pensar e responder com precisão. Em separado, outro chat sincronizado em que a Forja gera a criação, o K-EDITOR edita e o Ômega refina, organiza e executa. Criar e mostrar aqui primeiro, sem enviar a repositório do GitHub sem ele pedir explicitamente.
+- **Goal id:** goal_77c585980b76
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Kit das IAs entregue; aguardando confirmação para integrar no KORVIL Central, começando pelo Kor/MediaPipe
+- **Updated at:** 2026-12-18T22:52:28Z (UTC)
+
+## [source:6] KORVIL Fone Casa
+
+active · Updated: 2026-12-19T03:33:09Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_ad52fb6d517d"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Primeira função dos fones, só o básico: um toque alterna a Lâmpada Steck, dois toques o Plug: TV Sala e três toques os dois, com a Ômega executando. Fica na pasta fone-casa/ do repositório korvil-app/omega, com página para abrir no navegador; as outras funções dos fones, como sensor de movimento, ficaram para depois. A lâmpada e o plugue Steck/Tuya ainda precisam de ponte ou URL de comando para obedecer de verdade.
+- **Goal id:** goal_ad52fb6d517d
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Ponte pela Alexa escolhida; aguardando confirmar que ela obedece à lâmpada e ao plugue com a skill Voice Monkey ativada
+- **Updated at:** 2026-12-19T03:33:09Z (UTC)
+
+## [source:7] KORVIL Controle Universal
+
+active · Updated: 2026-12-19T00:40:58Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_d17ca808e3ac"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Controle por toque, voz e gestos de mão na câmera, com reconhecimento automático de Wi-Fi, Bluetooth e aparelhos da rede da casa. Fica na pasta controle-universal/ do repositório korvil-app/omega, com página para abrir no navegador sem depender da TV Box. O navegador não varre Wi-Fi e a rede como o APK, e aparelhos Steck/Tuya ainda precisam de ponte ou URL de comando para obedecer de verdade.
+- **Goal id:** goal_d17ca808e3ac
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Página publicada para abrir sem instalar; falta testar na casa e ligar as pontes reais dos aparelhos
+- **Updated at:** 2026-12-19T00:40:58Z (UTC)
+
+## [source:8] Controle real da casa no KORVIL Casa
+
+active · Updated: 2026-12-19T03:33:28Z · Changed since checkpoint: false · Item details: `tracking.get({"goal_id":"goal_d6bf0eb2adb7"})`
+
+- **Changed since checkpoint:** false
+- **Description:** Aplicativo próprio para controlar qualquer dispositivo inteligente da casa, começando pela Lâmpada Steck e pelo Plug: TV Sala, já testados no app original, com a Alexa como central de voz. A interface remodelada foi entregue com os estados do print dele; para os aparelhos obedecerem de verdade, ele escolheu a ponte pela Alexa (Voice Monkey), com URLs de comando, em vez de depender só de ponte local ou da TV Box.
+- **Goal id:** goal_d6bf0eb2adb7
+- **Momentum status:** on_track
+- **Status:** active
+- **Summary:** Controle real aguarda ativar e testar a ponte pela Alexa (Voice Monkey) para lâmpada e plugue Steck
+- **Updated at:** 2026-12-19T03:33:28Z (UTC)
+
+## [source:9] Mapa K da Torre-K conferido; Estrutuário aguarda decisão dele
+
+Apps KORVIL — clones e apps próprios · Updated: 2026-12-20T03:33:06Z · Item details: `tracking.get({"goal_id":"goal_5a0e7abfc214"})`
+
+- **Description:** Em 2026-12-20 ele perguntou pelas animações do mapa K da Torre-K no ALFA: conferido intacto em mapa-k/torre-k/ e link publicado mostrado a pedido dele. Na conferência achou-se que estrutuario/index.html já existia e foi substituído ao publicar o app novo (original no histórico do GitHub); ele negou a aprovação da correção e pediu só o link, então nada foi mexido até ele decidir.
+- **Effective at:** 2026-12-20T03:27:15Z (UTC)
+- **Goal:** Apps KORVIL — clones e apps próprios
+- **Goal id:** goal_5a0e7abfc214
+- **Summary:** Mapa K da Torre-K intacto; restauração do estrutuario/index.html original aguarda decisão dele
+- **Update id:** goal_update_bbf2d7c6e655
+- **Updated at:** 2026-12-20T03:33:06Z (UTC)
+

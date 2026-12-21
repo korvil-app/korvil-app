@@ -1,0 +1,32 @@
+MAPA DOS APPS KORVIL — tudo no repositório do Ômega, sem instalar
+Atualizado em 18/12/2026
+
+Esquece TV Box e instalação: abre o link no celular ou computador
+(Chrome funciona melhor para Bluetooth e câmera) e conecta por ali.
+
+1) KORVIL CONTROLE UNIVERSAL
+   Pasta: korvil-app/omega > controle-universal/
+   Abrir: https://korvil-app.github.io/omega/controle-universal/
+   Serve: conectar Bluetooth, adicionar aparelho por IP/URL,
+   controlar por toque, voz e gestos de mão na câmera.
+
+2) KORVIL FONE CASA
+   Pasta: korvil-app/omega > fone-casa/
+   Abrir: https://korvil-app.github.io/omega/fone-casa/
+   Serve: toques no fone ligam/desligam a casa.
+   1 toque = lâmpada Steck | 2 toques = Plug: TV Sala | 3 = os dois
+   Atenção: lâmpada e plugue ainda precisam da ponte Steck/Tuya
+   ou da URL de comando para obedecer de verdade.
+
+3) KORVIL ÁUDIO VIRTUAL
+   Pasta: korvil-app/omega > audio-virtual/
+   Abrir: https://korvil-app.github.io/omega/audio-virtual/
+   Serve: reconhecer os dois fones (Redmi e H'Maston) e testar
+   microfone/saída. A cópia original na K-ONVERSA continua lá.
+
+NÃO CONFUNDE OS DOIS FONES:
+- Áudio Virtual = reconhecer e testar os fones.
+- Fone Casa = usar os toques do fone para ligar/desligar a casa.
+
+Os APKs continuam guardados nas pastas de cada app no repositório,
+mas não precisa instalar nada para abrir e conectar.
