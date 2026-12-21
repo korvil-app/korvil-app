@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "junho",
+ "titulo": "Toque terapêutico e liberação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de toque terapêutico e liberação",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "quem pode aplicar",
+     "titulo": "Conceitos e diagnóstico: quem pode aplicar"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "aterramento e centralização",
+     "titulo": "Ferramentas e preparo: aterramento e centralização"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "pontos de bloqueio",
+     "titulo": "Execução passo a passo: pontos de bloqueio"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Prática, erros e ajustes: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "certificação KTH",
+     "titulo": "Aplicação completa: certificação KTH"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de toque terapêutico e liberação",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "técnicas de anamnese",
+     "titulo": "Conceitos e diagnóstico: técnicas de anamnese"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "toque terapêutico",
+     "titulo": "Ferramentas e preparo: toque terapêutico"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "atendimento supervisionado",
+     "titulo": "Execução passo a passo: atendimento supervisionado"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "origem do método",
+     "titulo": "Prática, erros e ajustes: origem do método"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "princípios energéticos",
+     "titulo": "Aplicação completa: princípios energéticos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de toque terapêutico e liberação",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "registro do caso",
+     "titulo": "Conceitos e diagnóstico: registro do caso"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "o que é o KTH",
+     "titulo": "Ferramentas e preparo: o que é o KTH"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "quem pode aplicar",
+     "titulo": "Execução passo a passo: quem pode aplicar"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "aterramento e centralização",
+     "titulo": "Prática, erros e ajustes: aterramento e centralização"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "pontos de bloqueio",
+     "titulo": "Aplicação completa: pontos de bloqueio"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de toque terapêutico e liberação",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Conceitos e diagnóstico: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "campo energético do cliente",
+     "titulo": "Ferramentas e preparo: campo energético do cliente"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "técnicas de anamnese",
+     "titulo": "Execução passo a passo: técnicas de anamnese"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "toque terapêutico",
+     "titulo": "Prática, erros e ajustes: toque terapêutico"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "atendimento supervisionado",
+     "titulo": "Aplicação completa: atendimento supervisionado"
+    }
+   ]
+  }
+ ]
+}

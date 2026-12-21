@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "fevereiro",
+ "titulo": "O método KTH e seus pilares",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de o método KTH e seus pilares",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "ética na terapia",
+     "titulo": "Conceitos e diagnóstico: ética na terapia"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "aplicação KTH completa",
+     "titulo": "Ferramentas e preparo: aplicação KTH completa"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "registro do caso",
+     "titulo": "Execução passo a passo: registro do caso"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "o que é o KTH",
+     "titulo": "Prática, erros e ajustes: o que é o KTH"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "quem pode aplicar",
+     "titulo": "Aplicação completa: quem pode aplicar"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de o método KTH e seus pilares",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Conceitos e diagnóstico: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "certificação KTH",
+     "titulo": "Ferramentas e preparo: certificação KTH"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Execução passo a passo: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "campo energético do cliente",
+     "titulo": "Prática, erros e ajustes: campo energético do cliente"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "técnicas de anamnese",
+     "titulo": "Aplicação completa: técnicas de anamnese"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de o método KTH e seus pilares",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "origem do método",
+     "titulo": "Conceitos e diagnóstico: origem do método"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "princípios energéticos",
+     "titulo": "Ferramentas e preparo: princípios energéticos"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "ética na terapia",
+     "titulo": "Execução passo a passo: ética na terapia"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "aplicação KTH completa",
+     "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "registro do caso",
+     "titulo": "Aplicação completa: registro do caso"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de o método KTH e seus pilares",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "aterramento e centralização",
+     "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "pontos de bloqueio",
+     "titulo": "Ferramentas e preparo: pontos de bloqueio"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "certificação KTH",
+     "titulo": "Prática, erros e ajustes: certificação KTH"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+    }
+   ]
+  }
+ ]
+}

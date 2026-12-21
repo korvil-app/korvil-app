@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "maio",
+ "titulo": "Técnicas corporais KTH",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de técnicas corporais KTH",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Conceitos e diagnóstico: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "certificação KTH",
+     "titulo": "Ferramentas e preparo: certificação KTH"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Execução passo a passo: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "campo energético do cliente",
+     "titulo": "Prática, erros e ajustes: campo energético do cliente"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "técnicas de anamnese",
+     "titulo": "Aplicação completa: técnicas de anamnese"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de técnicas corporais KTH",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "origem do método",
+     "titulo": "Conceitos e diagnóstico: origem do método"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "princípios energéticos",
+     "titulo": "Ferramentas e preparo: princípios energéticos"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "ética na terapia",
+     "titulo": "Execução passo a passo: ética na terapia"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "aplicação KTH completa",
+     "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "registro do caso",
+     "titulo": "Aplicação completa: registro do caso"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de técnicas corporais KTH",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "aterramento e centralização",
+     "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "pontos de bloqueio",
+     "titulo": "Ferramentas e preparo: pontos de bloqueio"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "certificação KTH",
+     "titulo": "Prática, erros e ajustes: certificação KTH"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de técnicas corporais KTH",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "toque terapêutico",
+     "titulo": "Conceitos e diagnóstico: toque terapêutico"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "atendimento supervisionado",
+     "titulo": "Ferramentas e preparo: atendimento supervisionado"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "origem do método",
+     "titulo": "Execução passo a passo: origem do método"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "princípios energéticos",
+     "titulo": "Prática, erros e ajustes: princípios energéticos"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "ética na terapia",
+     "titulo": "Aplicação completa: ética na terapia"
+    }
+   ]
+  }
+ ]
+}

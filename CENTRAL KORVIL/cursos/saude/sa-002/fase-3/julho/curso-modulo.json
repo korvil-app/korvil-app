@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "julho",
+ "titulo": "Postura, respiração e presença",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de postura, respiração e presença",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "aplicação KTH completa",
+     "titulo": "Conceitos e diagnóstico: aplicação KTH completa"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "registro do caso",
+     "titulo": "Ferramentas e preparo: registro do caso"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "o que é o KTH",
+     "titulo": "Execução passo a passo: o que é o KTH"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "quem pode aplicar",
+     "titulo": "Prática, erros e ajustes: quem pode aplicar"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "aterramento e centralização",
+     "titulo": "Aplicação completa: aterramento e centralização"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de postura, respiração e presença",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "certificação KTH",
+     "titulo": "Conceitos e diagnóstico: certificação KTH"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "campo energético do cliente",
+     "titulo": "Execução passo a passo: campo energético do cliente"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "técnicas de anamnese",
+     "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "toque terapêutico",
+     "titulo": "Aplicação completa: toque terapêutico"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de postura, respiração e presença",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "princípios energéticos",
+     "titulo": "Conceitos e diagnóstico: princípios energéticos"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "ética na terapia",
+     "titulo": "Ferramentas e preparo: ética na terapia"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "aplicação KTH completa",
+     "titulo": "Execução passo a passo: aplicação KTH completa"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "registro do caso",
+     "titulo": "Prática, erros e ajustes: registro do caso"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "o que é o KTH",
+     "titulo": "Aplicação completa: o que é o KTH"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de postura, respiração e presença",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "pontos de bloqueio",
+     "titulo": "Conceitos e diagnóstico: pontos de bloqueio"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Ferramentas e preparo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "certificação KTH",
+     "titulo": "Execução passo a passo: certificação KTH"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Prática, erros e ajustes: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "campo energético do cliente",
+     "titulo": "Aplicação completa: campo energético do cliente"
+    }
+   ]
+  }
+ ]
+}

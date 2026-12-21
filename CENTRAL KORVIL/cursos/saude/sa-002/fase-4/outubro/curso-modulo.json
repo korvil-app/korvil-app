@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "outubro",
+ "titulo": "Combinação de técnicas e casos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de combinação de técnicas e casos",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "certificação KTH",
+     "titulo": "Conceitos e diagnóstico: certificação KTH"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "campo energético do cliente",
+     "titulo": "Execução passo a passo: campo energético do cliente"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "técnicas de anamnese",
+     "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "toque terapêutico",
+     "titulo": "Aplicação completa: toque terapêutico"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de combinação de técnicas e casos",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "princípios energéticos",
+     "titulo": "Conceitos e diagnóstico: princípios energéticos"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "ética na terapia",
+     "titulo": "Ferramentas e preparo: ética na terapia"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "aplicação KTH completa",
+     "titulo": "Execução passo a passo: aplicação KTH completa"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "registro do caso",
+     "titulo": "Prática, erros e ajustes: registro do caso"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "o que é o KTH",
+     "titulo": "Aplicação completa: o que é o KTH"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de combinação de técnicas e casos",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "pontos de bloqueio",
+     "titulo": "Conceitos e diagnóstico: pontos de bloqueio"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Ferramentas e preparo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "certificação KTH",
+     "titulo": "Execução passo a passo: certificação KTH"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Prática, erros e ajustes: pilares Presença, Escuta e Campo"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "campo energético do cliente",
+     "titulo": "Aplicação completa: campo energético do cliente"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de combinação de técnicas e casos",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "atendimento supervisionado",
+     "titulo": "Conceitos e diagnóstico: atendimento supervisionado"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "origem do método",
+     "titulo": "Ferramentas e preparo: origem do método"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "princípios energéticos",
+     "titulo": "Execução passo a passo: princípios energéticos"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "ética na terapia",
+     "titulo": "Prática, erros e ajustes: ética na terapia"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "aplicação KTH completa",
+     "titulo": "Aplicação completa: aplicação KTH completa"
+    }
+   ]
+  }
+ ]
+}

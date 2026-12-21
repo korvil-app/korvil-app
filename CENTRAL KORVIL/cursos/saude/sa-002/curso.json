@@ -1,0 +1,17 @@
+{
+ "id": "sa-002",
+ "titulo": "KTH — Korvil Terapia Holística",
+ "area": "saude",
+ "descricao": "Certificação exclusiva KTH. Programa avançado com 4 fases: fundamentos, técnicas corporais, terapia energética e casos práticos. Supervisão clínica inclusa.",
+ "duracao": "12 meses",
+ "nivel": "Avançado",
+ "preco": 897,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

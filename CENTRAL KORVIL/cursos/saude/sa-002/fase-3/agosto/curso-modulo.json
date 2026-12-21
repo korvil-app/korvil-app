@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "agosto",
+ "titulo": "Terapia energética KTH",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de terapia energética KTH",
+   "aulas": [
+    {
+     "idx": 140,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "origem do método",
+     "titulo": "Conceitos e diagnóstico: origem do método"
+    },
+    {
+     "idx": 141,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "princípios energéticos",
+     "titulo": "Ferramentas e preparo: princípios energéticos"
+    },
+    {
+     "idx": 142,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "ética na terapia",
+     "titulo": "Execução passo a passo: ética na terapia"
+    },
+    {
+     "idx": 143,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "aplicação KTH completa",
+     "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+    },
+    {
+     "idx": 144,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "registro do caso",
+     "titulo": "Aplicação completa: registro do caso"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de terapia energética KTH",
+   "aulas": [
+    {
+     "idx": 145,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "aterramento e centralização",
+     "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+    },
+    {
+     "idx": 146,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "pontos de bloqueio",
+     "titulo": "Ferramentas e preparo: pontos de bloqueio"
+    },
+    {
+     "idx": 147,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 148,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "certificação KTH",
+     "titulo": "Prática, erros e ajustes: certificação KTH"
+    },
+    {
+     "idx": 149,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de terapia energética KTH",
+   "aulas": [
+    {
+     "idx": 150,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "toque terapêutico",
+     "titulo": "Conceitos e diagnóstico: toque terapêutico"
+    },
+    {
+     "idx": 151,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "atendimento supervisionado",
+     "titulo": "Ferramentas e preparo: atendimento supervisionado"
+    },
+    {
+     "idx": 152,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "origem do método",
+     "titulo": "Execução passo a passo: origem do método"
+    },
+    {
+     "idx": 153,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "princípios energéticos",
+     "titulo": "Prática, erros e ajustes: princípios energéticos"
+    },
+    {
+     "idx": 154,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "ética na terapia",
+     "titulo": "Aplicação completa: ética na terapia"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de terapia energética KTH",
+   "aulas": [
+    {
+     "idx": 155,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "o que é o KTH",
+     "titulo": "Conceitos e diagnóstico: o que é o KTH"
+    },
+    {
+     "idx": 156,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "quem pode aplicar",
+     "titulo": "Ferramentas e preparo: quem pode aplicar"
+    },
+    {
+     "idx": 157,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "aterramento e centralização",
+     "titulo": "Execução passo a passo: aterramento e centralização"
+    },
+    {
+     "idx": 158,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "pontos de bloqueio",
+     "titulo": "Prática, erros e ajustes: pontos de bloqueio"
+    },
+    {
+     "idx": 159,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Aplicação completa: equilíbrio dos centros de energia"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "sa-002",
+ "mes": "novembro",
+ "titulo": "Atendimentos supervisionados e certificação",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de atendimentos supervisionados e certificação",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "aterramento e centralização",
+     "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "pontos de bloqueio",
+     "titulo": "Ferramentas e preparo: pontos de bloqueio"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "certificação KTH",
+     "titulo": "Prática, erros e ajustes: certificação KTH"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "pilares Presença, Escuta e Campo",
+     "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de atendimentos supervisionados e certificação",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "toque terapêutico",
+     "titulo": "Conceitos e diagnóstico: toque terapêutico"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "atendimento supervisionado",
+     "titulo": "Ferramentas e preparo: atendimento supervisionado"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "origem do método",
+     "titulo": "Execução passo a passo: origem do método"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "princípios energéticos",
+     "titulo": "Prática, erros e ajustes: princípios energéticos"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "ética na terapia",
+     "titulo": "Aplicação completa: ética na terapia"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de atendimentos supervisionados e certificação",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "o que é o KTH",
+     "titulo": "Conceitos e diagnóstico: o que é o KTH"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "quem pode aplicar",
+     "titulo": "Ferramentas e preparo: quem pode aplicar"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "aterramento e centralização",
+     "titulo": "Execução passo a passo: aterramento e centralização"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "pontos de bloqueio",
+     "titulo": "Prática, erros e ajustes: pontos de bloqueio"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "equilíbrio dos centros de energia",
+     "titulo": "Aplicação completa: equilíbrio dos centros de energia"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de atendimentos supervisionados e certificação",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "campo energético do cliente",
+     "titulo": "Conceitos e diagnóstico: campo energético do cliente"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "técnicas de anamnese",
+     "titulo": "Ferramentas e preparo: técnicas de anamnese"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "toque terapêutico",
+     "titulo": "Execução passo a passo: toque terapêutico"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "atendimento supervisionado",
+     "titulo": "Prática, erros e ajustes: atendimento supervisionado"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "origem do método",
+     "titulo": "Aplicação completa: origem do método"
+    }
+   ]
+  }
+ ]
+}

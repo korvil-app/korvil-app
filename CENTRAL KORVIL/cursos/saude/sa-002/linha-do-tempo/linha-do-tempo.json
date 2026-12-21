@@ -1,0 +1,2224 @@
+{
+ "curso": "sa-002",
+ "titulo": "KTH — Korvil Terapia Holística",
+ "formacao": {
+  "curso": {
+   "id": "sa-002",
+   "t": "KTH — Korvil Terapia Holística",
+   "a": "saude",
+   "p": 897,
+   "d": "12 meses",
+   "n": "Avançado",
+   "dest": 1,
+   "desc": "Certificação exclusiva KTH. Programa avançado com 4 fases: fundamentos, técnicas corporais, terapia energética e casos práticos. Supervisão clínica inclusa.",
+   "mods": [
+    [
+     "Fase 1 — Fundamentos KTH",
+     [
+      "Método KTH e seus pilares",
+      "Anatomia energética",
+      "Avaliação do cliente"
+     ]
+    ],
+    [
+     "Fase 2 — Técnicas corporais",
+     [
+      "Toque terapêutico KTH",
+      "Liberação de tensões",
+      "Postura e respiração"
+     ]
+    ],
+    [
+     "Fase 3 — Terapia energética",
+     [
+      "Protocolos avançados",
+      "Equilíbrio dos centros de energia",
+      "Combinação de técnicas"
+     ]
+    ],
+    [
+     "Fase 4 — Casos práticos",
+     [
+      "Atendimentos supervisionados",
+      "Registro e evolução do caso",
+      "Certificação KTH"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Fundamentos KTH",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fundamentos KTH",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "o que é o KTH",
+        "titulo": "Conceitos e diagnóstico: o que é o KTH"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "quem pode aplicar",
+        "titulo": "Ferramentas e preparo: quem pode aplicar"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "aterramento e centralização",
+        "titulo": "Execução passo a passo: aterramento e centralização"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "pontos de bloqueio",
+        "titulo": "Prática, erros e ajustes: pontos de bloqueio"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Aplicação completa: equilíbrio dos centros de energia"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fundamentos KTH",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "campo energético do cliente",
+        "titulo": "Conceitos e diagnóstico: campo energético do cliente"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "técnicas de anamnese",
+        "titulo": "Ferramentas e preparo: técnicas de anamnese"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "toque terapêutico",
+        "titulo": "Execução passo a passo: toque terapêutico"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "atendimento supervisionado",
+        "titulo": "Prática, erros e ajustes: atendimento supervisionado"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "origem do método",
+        "titulo": "Aplicação completa: origem do método"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fundamentos KTH",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "aplicação KTH completa",
+        "titulo": "Conceitos e diagnóstico: aplicação KTH completa"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "registro do caso",
+        "titulo": "Ferramentas e preparo: registro do caso"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "o que é o KTH",
+        "titulo": "Execução passo a passo: o que é o KTH"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "quem pode aplicar",
+        "titulo": "Prática, erros e ajustes: quem pode aplicar"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "aterramento e centralização",
+        "titulo": "Aplicação completa: aterramento e centralização"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fundamentos KTH",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "certificação KTH",
+        "titulo": "Conceitos e diagnóstico: certificação KTH"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "campo energético do cliente",
+        "titulo": "Execução passo a passo: campo energético do cliente"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "técnicas de anamnese",
+        "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "toque terapêutico",
+        "titulo": "Aplicação completa: toque terapêutico"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "O método KTH e seus pilares",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de o método KTH e seus pilares",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "ética na terapia",
+        "titulo": "Conceitos e diagnóstico: ética na terapia"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "aplicação KTH completa",
+        "titulo": "Ferramentas e preparo: aplicação KTH completa"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "registro do caso",
+        "titulo": "Execução passo a passo: registro do caso"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "o que é o KTH",
+        "titulo": "Prática, erros e ajustes: o que é o KTH"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "quem pode aplicar",
+        "titulo": "Aplicação completa: quem pode aplicar"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de o método KTH e seus pilares",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Conceitos e diagnóstico: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "certificação KTH",
+        "titulo": "Ferramentas e preparo: certificação KTH"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Execução passo a passo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "campo energético do cliente",
+        "titulo": "Prática, erros e ajustes: campo energético do cliente"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "técnicas de anamnese",
+        "titulo": "Aplicação completa: técnicas de anamnese"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de o método KTH e seus pilares",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "origem do método",
+        "titulo": "Conceitos e diagnóstico: origem do método"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "princípios energéticos",
+        "titulo": "Ferramentas e preparo: princípios energéticos"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "ética na terapia",
+        "titulo": "Execução passo a passo: ética na terapia"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "aplicação KTH completa",
+        "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "registro do caso",
+        "titulo": "Aplicação completa: registro do caso"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de o método KTH e seus pilares",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "aterramento e centralização",
+        "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pontos de bloqueio",
+        "titulo": "Ferramentas e preparo: pontos de bloqueio"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "certificação KTH",
+        "titulo": "Prática, erros e ajustes: certificação KTH"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Anatomia energética",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de anatomia energética",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "atendimento supervisionado",
+        "titulo": "Conceitos e diagnóstico: atendimento supervisionado"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "origem do método",
+        "titulo": "Ferramentas e preparo: origem do método"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "princípios energéticos",
+        "titulo": "Execução passo a passo: princípios energéticos"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "ética na terapia",
+        "titulo": "Prática, erros e ajustes: ética na terapia"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "aplicação KTH completa",
+        "titulo": "Aplicação completa: aplicação KTH completa"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de anatomia energética",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "quem pode aplicar",
+        "titulo": "Conceitos e diagnóstico: quem pode aplicar"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "aterramento e centralização",
+        "titulo": "Ferramentas e preparo: aterramento e centralização"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pontos de bloqueio",
+        "titulo": "Execução passo a passo: pontos de bloqueio"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Prática, erros e ajustes: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "certificação KTH",
+        "titulo": "Aplicação completa: certificação KTH"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de anatomia energética",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "técnicas de anamnese",
+        "titulo": "Conceitos e diagnóstico: técnicas de anamnese"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "toque terapêutico",
+        "titulo": "Ferramentas e preparo: toque terapêutico"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "atendimento supervisionado",
+        "titulo": "Execução passo a passo: atendimento supervisionado"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "origem do método",
+        "titulo": "Prática, erros e ajustes: origem do método"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "princípios energéticos",
+        "titulo": "Aplicação completa: princípios energéticos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de anatomia energética",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "registro do caso",
+        "titulo": "Conceitos e diagnóstico: registro do caso"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "o que é o KTH",
+        "titulo": "Ferramentas e preparo: o que é o KTH"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "quem pode aplicar",
+        "titulo": "Execução passo a passo: quem pode aplicar"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "aterramento e centralização",
+        "titulo": "Prática, erros e ajustes: aterramento e centralização"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pontos de bloqueio",
+        "titulo": "Aplicação completa: pontos de bloqueio"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Avaliação do cliente",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de avaliação do cliente",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "campo energético do cliente",
+        "titulo": "Conceitos e diagnóstico: campo energético do cliente"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "técnicas de anamnese",
+        "titulo": "Ferramentas e preparo: técnicas de anamnese"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "toque terapêutico",
+        "titulo": "Execução passo a passo: toque terapêutico"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "atendimento supervisionado",
+        "titulo": "Prática, erros e ajustes: atendimento supervisionado"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "origem do método",
+        "titulo": "Aplicação completa: origem do método"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de avaliação do cliente",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "aplicação KTH completa",
+        "titulo": "Conceitos e diagnóstico: aplicação KTH completa"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "registro do caso",
+        "titulo": "Ferramentas e preparo: registro do caso"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "o que é o KTH",
+        "titulo": "Execução passo a passo: o que é o KTH"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "quem pode aplicar",
+        "titulo": "Prática, erros e ajustes: quem pode aplicar"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "aterramento e centralização",
+        "titulo": "Aplicação completa: aterramento e centralização"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de avaliação do cliente",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "certificação KTH",
+        "titulo": "Conceitos e diagnóstico: certificação KTH"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "campo energético do cliente",
+        "titulo": "Execução passo a passo: campo energético do cliente"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "técnicas de anamnese",
+        "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "toque terapêutico",
+        "titulo": "Aplicação completa: toque terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de avaliação do cliente",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "princípios energéticos",
+        "titulo": "Conceitos e diagnóstico: princípios energéticos"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "ética na terapia",
+        "titulo": "Ferramentas e preparo: ética na terapia"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "aplicação KTH completa",
+        "titulo": "Execução passo a passo: aplicação KTH completa"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "registro do caso",
+        "titulo": "Prática, erros e ajustes: registro do caso"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "o que é o KTH",
+        "titulo": "Aplicação completa: o que é o KTH"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Técnicas corporais KTH",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de técnicas corporais KTH",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Conceitos e diagnóstico: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "certificação KTH",
+        "titulo": "Ferramentas e preparo: certificação KTH"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Execução passo a passo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "campo energético do cliente",
+        "titulo": "Prática, erros e ajustes: campo energético do cliente"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "técnicas de anamnese",
+        "titulo": "Aplicação completa: técnicas de anamnese"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de técnicas corporais KTH",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "origem do método",
+        "titulo": "Conceitos e diagnóstico: origem do método"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "princípios energéticos",
+        "titulo": "Ferramentas e preparo: princípios energéticos"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "ética na terapia",
+        "titulo": "Execução passo a passo: ética na terapia"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "aplicação KTH completa",
+        "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "registro do caso",
+        "titulo": "Aplicação completa: registro do caso"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de técnicas corporais KTH",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "aterramento e centralização",
+        "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "pontos de bloqueio",
+        "titulo": "Ferramentas e preparo: pontos de bloqueio"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "certificação KTH",
+        "titulo": "Prática, erros e ajustes: certificação KTH"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de técnicas corporais KTH",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "toque terapêutico",
+        "titulo": "Conceitos e diagnóstico: toque terapêutico"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "atendimento supervisionado",
+        "titulo": "Ferramentas e preparo: atendimento supervisionado"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "origem do método",
+        "titulo": "Execução passo a passo: origem do método"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "princípios energéticos",
+        "titulo": "Prática, erros e ajustes: princípios energéticos"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "ética na terapia",
+        "titulo": "Aplicação completa: ética na terapia"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Toque terapêutico e liberação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de toque terapêutico e liberação",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "quem pode aplicar",
+        "titulo": "Conceitos e diagnóstico: quem pode aplicar"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "aterramento e centralização",
+        "titulo": "Ferramentas e preparo: aterramento e centralização"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "pontos de bloqueio",
+        "titulo": "Execução passo a passo: pontos de bloqueio"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Prática, erros e ajustes: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "certificação KTH",
+        "titulo": "Aplicação completa: certificação KTH"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de toque terapêutico e liberação",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "técnicas de anamnese",
+        "titulo": "Conceitos e diagnóstico: técnicas de anamnese"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "toque terapêutico",
+        "titulo": "Ferramentas e preparo: toque terapêutico"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "atendimento supervisionado",
+        "titulo": "Execução passo a passo: atendimento supervisionado"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "origem do método",
+        "titulo": "Prática, erros e ajustes: origem do método"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "princípios energéticos",
+        "titulo": "Aplicação completa: princípios energéticos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de toque terapêutico e liberação",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "registro do caso",
+        "titulo": "Conceitos e diagnóstico: registro do caso"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "o que é o KTH",
+        "titulo": "Ferramentas e preparo: o que é o KTH"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "quem pode aplicar",
+        "titulo": "Execução passo a passo: quem pode aplicar"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "aterramento e centralização",
+        "titulo": "Prática, erros e ajustes: aterramento e centralização"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "pontos de bloqueio",
+        "titulo": "Aplicação completa: pontos de bloqueio"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de toque terapêutico e liberação",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Conceitos e diagnóstico: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "campo energético do cliente",
+        "titulo": "Ferramentas e preparo: campo energético do cliente"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "técnicas de anamnese",
+        "titulo": "Execução passo a passo: técnicas de anamnese"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "toque terapêutico",
+        "titulo": "Prática, erros e ajustes: toque terapêutico"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "atendimento supervisionado",
+        "titulo": "Aplicação completa: atendimento supervisionado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Postura, respiração e presença",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de postura, respiração e presença",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "aplicação KTH completa",
+        "titulo": "Conceitos e diagnóstico: aplicação KTH completa"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "registro do caso",
+        "titulo": "Ferramentas e preparo: registro do caso"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "o que é o KTH",
+        "titulo": "Execução passo a passo: o que é o KTH"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "quem pode aplicar",
+        "titulo": "Prática, erros e ajustes: quem pode aplicar"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "aterramento e centralização",
+        "titulo": "Aplicação completa: aterramento e centralização"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de postura, respiração e presença",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "certificação KTH",
+        "titulo": "Conceitos e diagnóstico: certificação KTH"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "campo energético do cliente",
+        "titulo": "Execução passo a passo: campo energético do cliente"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "técnicas de anamnese",
+        "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "toque terapêutico",
+        "titulo": "Aplicação completa: toque terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de postura, respiração e presença",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "princípios energéticos",
+        "titulo": "Conceitos e diagnóstico: princípios energéticos"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "ética na terapia",
+        "titulo": "Ferramentas e preparo: ética na terapia"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "aplicação KTH completa",
+        "titulo": "Execução passo a passo: aplicação KTH completa"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "registro do caso",
+        "titulo": "Prática, erros e ajustes: registro do caso"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "o que é o KTH",
+        "titulo": "Aplicação completa: o que é o KTH"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de postura, respiração e presença",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "pontos de bloqueio",
+        "titulo": "Conceitos e diagnóstico: pontos de bloqueio"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Ferramentas e preparo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "certificação KTH",
+        "titulo": "Execução passo a passo: certificação KTH"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Prática, erros e ajustes: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "campo energético do cliente",
+        "titulo": "Aplicação completa: campo energético do cliente"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Terapia energética KTH",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de terapia energética KTH",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "origem do método",
+        "titulo": "Conceitos e diagnóstico: origem do método"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "princípios energéticos",
+        "titulo": "Ferramentas e preparo: princípios energéticos"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "ética na terapia",
+        "titulo": "Execução passo a passo: ética na terapia"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "aplicação KTH completa",
+        "titulo": "Prática, erros e ajustes: aplicação KTH completa"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "registro do caso",
+        "titulo": "Aplicação completa: registro do caso"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de terapia energética KTH",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "aterramento e centralização",
+        "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pontos de bloqueio",
+        "titulo": "Ferramentas e preparo: pontos de bloqueio"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "certificação KTH",
+        "titulo": "Prática, erros e ajustes: certificação KTH"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de terapia energética KTH",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "toque terapêutico",
+        "titulo": "Conceitos e diagnóstico: toque terapêutico"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "atendimento supervisionado",
+        "titulo": "Ferramentas e preparo: atendimento supervisionado"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "origem do método",
+        "titulo": "Execução passo a passo: origem do método"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "princípios energéticos",
+        "titulo": "Prática, erros e ajustes: princípios energéticos"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "ética na terapia",
+        "titulo": "Aplicação completa: ética na terapia"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de terapia energética KTH",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "o que é o KTH",
+        "titulo": "Conceitos e diagnóstico: o que é o KTH"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "quem pode aplicar",
+        "titulo": "Ferramentas e preparo: quem pode aplicar"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "aterramento e centralização",
+        "titulo": "Execução passo a passo: aterramento e centralização"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pontos de bloqueio",
+        "titulo": "Prática, erros e ajustes: pontos de bloqueio"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Aplicação completa: equilíbrio dos centros de energia"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Protocolos avançados",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de protocolos avançados",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "técnicas de anamnese",
+        "titulo": "Conceitos e diagnóstico: técnicas de anamnese"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "toque terapêutico",
+        "titulo": "Ferramentas e preparo: toque terapêutico"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "atendimento supervisionado",
+        "titulo": "Execução passo a passo: atendimento supervisionado"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "origem do método",
+        "titulo": "Prática, erros e ajustes: origem do método"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "princípios energéticos",
+        "titulo": "Aplicação completa: princípios energéticos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de protocolos avançados",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "registro do caso",
+        "titulo": "Conceitos e diagnóstico: registro do caso"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "o que é o KTH",
+        "titulo": "Ferramentas e preparo: o que é o KTH"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "quem pode aplicar",
+        "titulo": "Execução passo a passo: quem pode aplicar"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "aterramento e centralização",
+        "titulo": "Prática, erros e ajustes: aterramento e centralização"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pontos de bloqueio",
+        "titulo": "Aplicação completa: pontos de bloqueio"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de protocolos avançados",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Conceitos e diagnóstico: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "campo energético do cliente",
+        "titulo": "Ferramentas e preparo: campo energético do cliente"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "técnicas de anamnese",
+        "titulo": "Execução passo a passo: técnicas de anamnese"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "toque terapêutico",
+        "titulo": "Prática, erros e ajustes: toque terapêutico"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "atendimento supervisionado",
+        "titulo": "Aplicação completa: atendimento supervisionado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de protocolos avançados",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "ética na terapia",
+        "titulo": "Conceitos e diagnóstico: ética na terapia"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "aplicação KTH completa",
+        "titulo": "Ferramentas e preparo: aplicação KTH completa"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "registro do caso",
+        "titulo": "Execução passo a passo: registro do caso"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "o que é o KTH",
+        "titulo": "Prática, erros e ajustes: o que é o KTH"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "quem pode aplicar",
+        "titulo": "Aplicação completa: quem pode aplicar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Combinação de técnicas e casos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de combinação de técnicas e casos",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "certificação KTH",
+        "titulo": "Conceitos e diagnóstico: certificação KTH"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Ferramentas e preparo: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "campo energético do cliente",
+        "titulo": "Execução passo a passo: campo energético do cliente"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "técnicas de anamnese",
+        "titulo": "Prática, erros e ajustes: técnicas de anamnese"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "toque terapêutico",
+        "titulo": "Aplicação completa: toque terapêutico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de combinação de técnicas e casos",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "princípios energéticos",
+        "titulo": "Conceitos e diagnóstico: princípios energéticos"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "ética na terapia",
+        "titulo": "Ferramentas e preparo: ética na terapia"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "aplicação KTH completa",
+        "titulo": "Execução passo a passo: aplicação KTH completa"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "registro do caso",
+        "titulo": "Prática, erros e ajustes: registro do caso"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "o que é o KTH",
+        "titulo": "Aplicação completa: o que é o KTH"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de combinação de técnicas e casos",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pontos de bloqueio",
+        "titulo": "Conceitos e diagnóstico: pontos de bloqueio"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Ferramentas e preparo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "certificação KTH",
+        "titulo": "Execução passo a passo: certificação KTH"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Prática, erros e ajustes: pilares Presença, Escuta e Campo"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "campo energético do cliente",
+        "titulo": "Aplicação completa: campo energético do cliente"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de combinação de técnicas e casos",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "atendimento supervisionado",
+        "titulo": "Conceitos e diagnóstico: atendimento supervisionado"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "origem do método",
+        "titulo": "Ferramentas e preparo: origem do método"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "princípios energéticos",
+        "titulo": "Execução passo a passo: princípios energéticos"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "ética na terapia",
+        "titulo": "Prática, erros e ajustes: ética na terapia"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "aplicação KTH completa",
+        "titulo": "Aplicação completa: aplicação KTH completa"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Atendimentos supervisionados e certificação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de atendimentos supervisionados e certificação",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "aterramento e centralização",
+        "titulo": "Conceitos e diagnóstico: aterramento e centralização"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pontos de bloqueio",
+        "titulo": "Ferramentas e preparo: pontos de bloqueio"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Execução passo a passo: equilíbrio dos centros de energia"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "certificação KTH",
+        "titulo": "Prática, erros e ajustes: certificação KTH"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "pilares Presença, Escuta e Campo",
+        "titulo": "Aplicação completa: pilares Presença, Escuta e Campo"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de atendimentos supervisionados e certificação",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "toque terapêutico",
+        "titulo": "Conceitos e diagnóstico: toque terapêutico"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "atendimento supervisionado",
+        "titulo": "Ferramentas e preparo: atendimento supervisionado"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "origem do método",
+        "titulo": "Execução passo a passo: origem do método"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "princípios energéticos",
+        "titulo": "Prática, erros e ajustes: princípios energéticos"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "ética na terapia",
+        "titulo": "Aplicação completa: ética na terapia"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de atendimentos supervisionados e certificação",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "o que é o KTH",
+        "titulo": "Conceitos e diagnóstico: o que é o KTH"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "quem pode aplicar",
+        "titulo": "Ferramentas e preparo: quem pode aplicar"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "aterramento e centralização",
+        "titulo": "Execução passo a passo: aterramento e centralização"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pontos de bloqueio",
+        "titulo": "Prática, erros e ajustes: pontos de bloqueio"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "equilíbrio dos centros de energia",
+        "titulo": "Aplicação completa: equilíbrio dos centros de energia"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de atendimentos supervisionados e certificação",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "campo energético do cliente",
+        "titulo": "Conceitos e diagnóstico: campo energético do cliente"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "técnicas de anamnese",
+        "titulo": "Ferramentas e preparo: técnicas de anamnese"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "toque terapêutico",
+        "titulo": "Execução passo a passo: toque terapêutico"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "atendimento supervisionado",
+        "titulo": "Prática, erros e ajustes: atendimento supervisionado"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "origem do método",
+        "titulo": "Aplicação completa: origem do método"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}
