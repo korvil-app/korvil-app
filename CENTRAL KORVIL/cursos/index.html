@@ -810,6 +810,431 @@ function pSobre(c){
 
 
 <script>
+/* ===== Estrutura original KORVIL dentro de cada curso (correção de 2026-12-21) =====
+   Cada curso atual é uma formação de 1 ano com vários cursos dentro de um só:
+   cada módulo é um curso completo. Janeiro a novembro, dezembro formação
+   certificada; 4 fases; 11 cursos-módulo (1 por mês); por mês 4 métodos
+   (1 por semana); por semana 5 aulas (seg-sex); 20 aulas/mês; cada aula com
+   5 páginas/5 temas (pág. 4 exercício prático, pág. 5 resumo + próxima aula)
+   e videoaula em slides explicando os 5 temas.
+   Total por formação: 44 métodos, 220 aulas, 1.100 páginas de tema.
+   Isto muda SOMENTE o conteúdo interno do curso já matriculado. Plataforma/
+   marketplace, listagem, página sobre pré-matrícula, checkout, login, Painel
+   e Central ficam exatamente como estavam. ADM clica e já abre o curso ativo
+   por dentro, sem matricular/pagar, navegando livre; aluno segue a ordem
+   (aula seguinte libera ao concluir a anterior). */
+(function(){
+"use strict";
+var MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro"];
+var FASES=[[0,2,"Fase 1 — Jan a Mar"],[3,5,"Fase 2 — Abr a Jun"],[6,8,"Fase 3 — Jul a Set"],[9,10,"Fase 4 — Out a Nov"]];
+var DIAS=["Segunda","Terça","Quarta","Quinta","Sexta"];
+function hashEst(x){var v=5381;for(var i=0;i<x.length;i++){v=((v*33)+x.charCodeAt(i))>>>0}return v}
+function fmtTempoEst(seg){var m=Math.floor(seg/60),s2=seg%60;return m+":"+(s2<10?"0":"")+s2}
+function baixarTextoEst(nome,texto){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:"text/plain;charset=utf-8"}));a.download=nome;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function faseDoMes(m){for(var i=0;i<4;i++)if(m>=FASES[i][0]&&m<=FASES[i][1])return i;return 3}
+
+/* Cursos-módulo (11 por formação, progressão fundamentos -> prática -> avançado
+   -> profissionalização) e vocabulário próprio de cada assunto. Os módulos e
+   aulas já existentes entraram como semente; no KTH, os nomes originais
+   conhecidos (fundamentos, pilares Presença/Escuta/Campo, anamnese, aplicação)
+   foram mantidos. */
+var EST={
+"tp-001":{m:["Diagnóstico de carreira","Autoconhecimento e valores","Mapa de competências","Mercado e oportunidades","Objetivos de 12 meses","Plano de desenvolvimento","Trilha de estudos e projetos","Currículo e posicionamento","Comunicação e marca pessoal","Rede de contatos e entrevistas","Avanço, revisão e próximos 12 meses"],
+v:["competências atuais","valores e propósito","metas de carreira","mercado e oportunidades","currículo que vende","portfólio de projetos","entrevistas","rede de contatos","hábitos de execução","produtividade","negociação salarial","feedback do mentor","plano de ação","indicadores de avanço","transição de carreira","marca pessoal"],
+f:"avaliação inicial, mapa de competências, plano de ação, agenda de acompanhamento e registro de evolução",ctx:"o profissional em mentoria",res:"um plano de carreira executável, com metas, prazos e revisões mensais",cui:"sigilo das informações, metas realistas e respeito ao ritmo e aos limites de cada pessoa"},
+"tp-002":{m:["Fundamentos da liderança","Inteligência emocional do líder","Comunicação e autoridade","Gestão de pessoas","Delegação eficaz","Feedback e conversas difíceis","Metas e indicadores da equipe","Reuniões produtivas","Motivação e reconhecimento","Conflitos e tomada de decisão","Liderança estratégica e sucessão"],
+v:["estilos de liderança","inteligência emocional","autoridade sem autoritarismo","delegação","feedback construtivo","conversas difíceis","metas da equipe","indicadores de performance","reuniões produtivas","motivação","reconhecimento","gestão de conflitos","tomada de decisão","cultura da equipe","plano de sucessão","desenvolvimento de pessoas"],
+f:"avaliação de perfil, plano de metas da equipe, roteiro de feedback e registro de reuniões",ctx:"o líder e sua equipe",res:"uma equipe com metas claras, delegação funcionando e reuniões que decidem",cui:"respeito às pessoas, feedback sobre comportamento (nunca sobre a pessoa) e sigilo do que é conversado"},
+"tp-003":{m:["Clareza e direção","Valores e propósito","Roda da vida","Visão de 1, 3 e 5 anos","Metas SMART","OKRs pessoais","Quebrando metas em tarefas","Construção de hábitos","Gestão de tempo GTD","Foco e eliminação de distrações","Revisão, constância e recomeço"],
+v:["valores pessoais","propósito","roda da vida","visão de futuro","metas SMART","OKRs pessoais","tarefas semanais","hábitos sustentáveis","gestão de tempo","foco profundo","distrações","revisão semanal","métricas pessoais","constância","energia e descanso","recomeçar sem culpa"],
+f:"roda da vida, quadro de metas, agenda semanal e registro de revisão",ctx:"a pessoa que quer organizar a própria vida",res:"metas claras quebradas em tarefas semanais, com hábito e revisão funcionando",cui:"metas do tamanho da vida real, sem culpa em semanas difíceis e ajuste de rota sem abandonar o objetivo"},
+"sp-001":{m:["Fundamentos e segurança elétrica","Grandezas elétricas e medições","Ferramentas, EPIs e NR-10","Circuitos de iluminação","Tomadas e pontos de força","Quadro de distribuição","Leitura de planta elétrica","Dimensionamento de cabos e disjuntores","Aterramento e proteção","Diagnóstico e manutenção","Orçamento, atendimento e profissão"],
+v:["tensão, corrente e potência","multímetro e medições","EPIs e NR-10","circuitos de iluminação","interruptores e tomadas","quadro de distribuição","disjuntores","dimensionamento de cabos","aterramento","DR e DPS","leitura de planta","emendas e conexões","diagnóstico de defeitos","manutenção preventiva","orçamento do serviço","entrega e garantia"],
+f:"multímetro, alicate amperímetro, ferramentas isoladas, EPIs completos e materiais certificados",ctx:"a instalação elétrica predial do cliente",res:"circuito seguro, dimensionado, testado e entregue com garantia",cui:"desenergizar antes de trabalhar, testar ausência de tensão, usar EPI e seguir a NR-10 e as normas técnicas; serviço regulamentado exige profissional habilitado"},
+"sp-002":{m:["Preparo de superfície","Limpeza, lixamento e correção","Trincas, umidade e seladores","Tintas, fundos e materiais","Rolo e pincel sem marcas","Pistola e compressor","Pintura de fachadas","Texturas e grafiato","Efeito cimento queimado","Combinação de cores e acabamento","Orçamento por m² e profissão"],
+v:["preparo da parede","lixamento","correção de trincas","tratamento de umidade","seladores e fundos","escolha da tinta","técnica de rolo","recortes com pincel","pistola e compressor","fachadas","texturas","grafiato","cimento queimado","combinação de cores","cálculo de material","orçamento por m²"],
+f:"lixas, desempenadeiras, rolos, pincéis, pistola e compressor, fitas de proteção e EPIs",ctx:"o ambiente ou fachada do cliente",res:"superfície preparada, pintura uniforme, sem marcas, com acabamento e garantia",cui:"ventilar o ambiente, usar máscara e óculos no lixamento e na pistola, proteger móveis e pisos e descartar restos de tinta corretamente"},
+"sp-003":{m:["Fundamentos hidráulicos","Pressão, vazão e materiais","Ferramentas do encanador","Leitura de projeto hidráulico","Água fria predial","Água quente e aquecimento","Esgoto e ventilação","Caixa d'água e reservatórios","Detecção de vazamentos","Registros, válvulas e reparos","Manutenção preventiva e profissão"],
+v:["pressão e vazão","tubos e conexões","ferramentas do encanador","projeto hidráulico","água fria","água quente","esgoto e ventilação","caixa d'água","boia e reservatório","detecção de vazamentos","registros e válvulas","desentupimento","soldagem de tubos","teste de estanqueidade","manutenção preventiva","orçamento e clientes"],
+f:"chaves de grifo e inglesa, corta-tubos, termofusora, manômetro, veda-rosca e EPIs",ctx:"a instalação hidráulica da casa ou do prédio",res:"rede sem vazamento, pressão correta, testada e entregue com garantia",cui:"fechar o registro geral antes de abrir a rede, aliviar a pressão, testar estanqueidade e seguir as normas técnicas"},
+"fp-001":{m:["Base mecânica industrial","Elementos de máquinas","Leitura de desenho técnico","NR-12 e segurança em máquinas","Lubrificação industrial","Rolamentos: montagem e troca","Alinhamento de eixos","Manutenção preventiva","Manutenção preditiva e vibração","Plano de manutenção","Indicadores, estoque e relatórios"],
+v:["elementos de máquinas","desenho técnico","NR-12","bloqueio e etiquetagem","lubrificantes","rolamentos","alinhamento de eixos","acoplamentos","correias e correntes","preventiva","preditiva","análise de vibração","plano de manutenção","MTBF e MTTR","peças críticas","relatório técnico"],
+f:"instrumentos de medição, ferramentas de bancada, extratores, lubrificantes especificados e EPIs",ctx:"a máquina ou linha de produção",res:"equipamento confiável, com plano de manutenção e histórico registrado",cui:"bloqueio e etiquetagem antes de intervir, EPI completo, procedimentos de partida e parada e registro de cada intervenção"},
+"fp-002":{m:["Ciclo de refrigeração","Componentes do sistema","Fluidos refrigerantes","Ferramentas e instrumentos","Dimensionamento de BTUs","Instalação de split","Vácuo e carga de gás","Limpeza e higienização","Diagnóstico de defeitos","Soldagem em tubulação","Sistemas comerciais, PMOC e profissão"],
+v:["ciclo de refrigeração","compressor","condensadora e evaporadora","fluidos refrigerantes","manifold e vacuômetro","dimensionamento de BTUs","instalação do split","tubulação de cobre","vácuo do sistema","carga de gás","higienização","diagnóstico elétrico","soldagem","placas eletrônicas","PMOC","orçamento e contratos"],
+f:"manifold, bomba de vácuo, balança de carga, maçarico de soldagem, multímetro e EPIs",ctx:"o aparelho de ar condicionado ou sistema de refrigeração",res:"sistema gelando no padrão, sem vazamento, com vácuo e carga corretos",cui:"não liberar fluido refrigerante na atmosfera, trabalhar com a rede desenergizada e seguir as normas de segurança e meio ambiente"},
+"fp-003":{m:["Fundamentos de automação","Sensores e atuadores","Protocolos de comunicação","Arquitetura IoT predial","Lógica de programação CLP","Supervisório e dashboards","Controle de iluminação e clima","Automação residencial","Prédios comerciais inteligentes","Segurança, acesso e integração","Projeto final: implantação e entrega"],
+v:["sensores","atuadores","protocolos de comunicação","rede IoT","CLP","lógica ladder","dashboards","controle de iluminação","climatização automática","automação residencial","prédio inteligente","controle de acesso","câmeras e alarmes","integração de sistemas","testes de implantação","suporte e entrega"],
+f:"sensores, atuadores, CLP ou controlador, rede local, ferramentas de configuração e EPIs",ctx:"a casa ou o prédio que será automatizado",res:"sistema integrado, testado, com controle local e remoto funcionando",cui:"segurança elétrica nas ligações, senhas fortes nos dispositivos e funcionamento manual garantido se a rede cair"},
+"sa-001":{m:["Fundamentos holísticos","Visão integrativa do ser","Energia e chakras","Ética do terapeuta","Reiki nível 1","Reiki nível 2","Cristais e pedras","Cromoterapia","Florais de Bach","Aromaterapia, respiração e meditação","Atendimento profissional completo"],
+v:["visão integrativa","energia vital","chakras","ética e limites","Reiki","símbolos e aplicação","cristais","cromoterapia","florais de Bach","aromaterapia","respiração consciente","meditação guiada","anamnese holística","ambiente terapêutico","registro de evolução","acompanhamento do cliente"],
+f:"anamnese, ambiente acolhedor, cristais, óleos essenciais, florais e registro de evolução",ctx:"o cliente em atendimento holístico",res:"sessão completa, acolhedora e registrada, com orientações de continuidade",cui:"verificar contraindicações, higiene, limites éticos, sigilo e nunca substituir tratamento médico nem prometer cura"},
+"sa-002":{m:["Fundamentos KTH","O método KTH e seus pilares","Anatomia energética","Avaliação do cliente","Técnicas corporais KTH","Toque terapêutico e liberação","Postura, respiração e presença","Terapia energética KTH","Protocolos avançados","Combinação de técnicas e casos","Atendimentos supervisionados e certificação"],
+v:["o que é o KTH","origem do método","pilares Presença, Escuta e Campo","quem pode aplicar","princípios energéticos","campo energético do cliente","aterramento e centralização","ética na terapia","técnicas de anamnese","pontos de bloqueio","aplicação KTH completa","toque terapêutico","equilíbrio dos centros de energia","registro do caso","atendimento supervisionado","certificação KTH"],
+f:"anamnese KTH, ambiente acolhedor, maca, registro de evolução e supervisão de casos",ctx:"o cliente atendido pelo método KTH",res:"sessão KTH completa, do acolhimento ao fechamento, com evolução registrada",cui:"limites, sigilo e postura do terapeuta, contraindicações verificadas e nunca substituir tratamento médico"},
+"sa-003":{m:["Anatomia e base da massagem","Anatomia palpatória","Contraindicações e ética","Postura do terapeuta","Massagem sueca","Drenagem linfática","Trigger points","Massagem desportiva","Pré e pós-treino","Recuperação muscular e atletas","Consultório, agenda e profissão"],
+v:["anatomia palpatória","grupos musculares","contraindicações","postura do terapeuta","massagem sueca","deslizamento e amassamento","drenagem linfática","trigger points","massagem desportiva","pré-treino","pós-treino","recuperação muscular","óleos e cremes","montagem do espaço","precificação","fidelização de clientes"],
+f:"maca, óleos e cremes adequados, toalhas higienizadas, ficha do cliente e ambiente acolhedor",ctx:"o cliente na maca de massagem",res:"sessão segura e eficaz, com técnica certa para cada objetivo e retorno agendado",cui:"verificar contraindicações, higiene das mãos e dos materiais, limites éticos e encaminhar ao médico quando houver sinal de alerta"},
+"em-001":{m:["Modelo de negócio","Proposta de valor","Canvas do negócio","Pesquisa de mercado","Validação da oferta","Produto mínimo viável (MVP)","Primeiras vendas","Ajuste produto-mercado","Canais de aquisição","Funil de vendas e métricas","Escala, equipe e expansão"],
+v:["proposta de valor","canvas","pesquisa de mercado","cliente ideal","validação","MVP","primeiras vendas","produto-mercado","canais de aquisição","funil de vendas","métricas de crescimento","precificação","processos","contratação","cultura da equipe","plano de expansão"],
+f:"canvas, planilha de caixa, canais de venda, redes sociais e indicadores simples",ctx:"o negócio próprio em construção",res:"oferta validada vendendo toda semana, com canal e processo para crescer",cui:"separar dinheiro pessoal do negócio, validar antes de investir alto e registrar tudo"},
+"em-002":{m:["Presença digital que vende","Perfil no Instagram","WhatsApp Business profissional","Google Meu Negócio","Calendário de conteúdo","Copywriting que converte","Vídeos curtos que vendem","Meta Ads do zero","Google Ads essencial","Funil de vendas simples","E-mail marketing e métricas"],
+v:["perfil que vende","Instagram para negócios","WhatsApp Business","Google Meu Negócio","calendário de conteúdo","copywriting","vídeos curtos","anúncios no Meta","Google Ads","orçamento de tráfego","testes de anúncio","funil de vendas","página de captura","e-mail marketing","métricas que importam","remarketing"],
+f:"celular, redes sociais do negócio, WhatsApp Business, planilha de métricas e verba de teste",ctx:"o negócio que precisa vender pela internet",res:"presença profissional, conteúdo constante e anúncios testados com métrica",cui:"não prometer resultado garantido, respeitar as regras das plataformas e medir antes de aumentar a verba"},
+"em-003":{m:["Organização financeira do MEI","Separar pessoa física e jurídica","Controle de entradas e saídas","Fluxo de caixa","Custos e margem","Preço certo sem prejuízo","Promoções inteligentes","Impostos e DAS do MEI","Limite de faturamento","DRE simplificado","Reserva, capital de giro e plano anual"],
+v:["conta separada do negócio","entradas e saídas","fluxo de caixa","custos fixos e variáveis","margem de lucro","precificação","promoções","DAS mensal","obrigações do MEI","limite de faturamento","quando virar ME","DRE simplificado","reserva de emergência","capital de giro","indicadores do mês","plano financeiro anual"],
+f:"planilha de caixa, conta separada, calculadora de preço e calendário de obrigações",ctx:"o microempreendedor individual",res:"caixa organizado, preço com margem, imposto em dia e reserva crescendo",cui:"registrar tudo, não misturar dinheiro pessoal com o do negócio e acompanhar o limite do MEI"},
+"be-001":{m:["Base e biossegurança capilar","Estrutura do fio e diagnóstico","Higiene, esterilização e atendimento","Corte feminino clássico e moderno","Corte masculino e degradê","Escova e finalização","Coloração profissional","Mechas e luzes","Progressiva e alisamento","Hidratação e reconstrução","Salão, agenda, preços e portfólio"],
+v:["estrutura do fio","diagnóstico capilar","biossegurança","atendimento ao cliente","corte feminino","corte masculino","degradê","escova modelada","finalização","coloração","mechas","progressiva","hidratação","reconstrução","agenda e preços","portfólio profissional"],
+f:"tesouras, máquinas, produtos profissionais, instrumentos esterilizados, espelho e boa luz",ctx:"a cliente ou o cliente na cadeira do salão",res:"corte e química no padrão, fio saudável, acabamento fotografável e retorno agendado",cui:"biossegurança, teste de mecha antes de química, produtos dentro da validade e ficha do cliente atualizada"},
+"be-002":{m:["Pele perfeita: preparação","Base, corretivo e selagem","Contorno e iluminação","Esfumado clássico e marcante","Delineado e cílios","Lábios e harmonização","Maquiagem de noivas e madrinhas","Festas e formaturas","Editorial e fotografia","Kit profissional do maquiador","Precificação, contratos e portfólio"],
+v:["preparação de pele","base e corretivo","selagem","contorno","iluminação","esfumado","delineado","cílios postiços","lábios","harmonização do rosto","maquiagem de noiva","maquiagem de festa","maquiagem editorial","kit profissional","precificação","portfólio e redes sociais"],
+f:"kit profissional completo, pincéis higienizados, boa luz, espelho e ficha da cliente",ctx:"a cliente maquiada para a ocasião",res:"maquiagem durável, harmoniosa e fotografável, com contrato e retorno combinados",cui:"higiene de pincéis e produtos, teste de pele quando indicado e produtos dentro da validade"},
+"be-003":{m:["Base e biossegurança das unhas","Anatomia da unha","Esterilização de instrumentos","Atendimento e higiene","Cutilagem perfeita","Esmaltação sem falhas","Spa dos pés e mãos","Unhas de fibra","Unhas de gel","Esmaltação permanente e decoração","Agenda, preços e fidelização"],
+v:["anatomia da unha","biossegurança","esterilização","atendimento","cutilagem","lixamento e formato","esmaltação","spa dos pés","spa das mãos","fibra de vidro","gel moldado","manutenção do alongamento","esmaltação permanente","decoração em gel","tabela de preços","fidelização de clientes"],
+f:"alicates e espátulas esterilizados, lixas, esmaltes, cabine LED/UV, produtos de gel e ficha da cliente",ctx:"a cliente atendida na mesa de manicure",res:"unhas saudáveis, acabamento sem falhas e manutenção agendada",cui:"esterilização completa, material descartável de uso único e atenção a sinais de micose ou inflamação"}
+};
+var METODO_ANGULO=["Fundamentos de ","Técnicas de ","Prática aplicada de ","Domínio profissional de "];
+var DIA_ANGULO=["Conceitos e diagnóstico: ","Ferramentas e preparo: ","Execução passo a passo: ","Prática, erros e ajustes: ","Aplicação completa: "];
+var cache={};
+function dados(c){return EST[c.id]||EST["em-001"]}
+function minus(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function formacao(c){
+  if(cache[c.id])return cache[c.id];
+  var d=dados(c),mods=[],idx=0;
+  for(var m=0;m<11;m++){
+    var titulo=d.m[m],metodos=[];
+    for(var s=0;s<4;s++){
+      var aulas=[];
+      for(var dia=0;dia<5;dia++){
+        var termo=d.v[(m*7+s*5+dia*3)%d.v.length];
+        aulas.push({idx:idx,mes:m,metodo:s,dia:dia,termo:termo,
+          titulo:DIA_ANGULO[dia]+termo});
+        idx++;
+      }
+      metodos.push({n:s+1,semana:s+1,titulo:METODO_ANGULO[s]+minus(titulo),aulas:aulas});
+    }
+    mods.push({n:m+1,mes:m,mesNome:MESES[m],fase:faseDoMes(m),titulo:titulo,metodos:metodos});
+  }
+  var f={curso:c,modulos:mods,totalAulas:idx,
+    dezembro:{titulo:"Dezembro — Formação certificada",texto:"Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."}};
+  cache[c.id]=f;return f;
+}
+function aulaDe(c,i){
+  var f=formacao(c),m=Math.floor(i/20),r=i%20,s=Math.floor(r/5),dia=r%5;
+  var mod=f.modulos[m],met=mod.metodos[s],a=met.aulas[dia];
+  return {idx:i,mod:mod,met:met,aula:a,titulo:a.titulo,termo:a.termo};
+}
+function contagens(c){
+  var f=formacao(c),met=0,aulas=0;
+  f.modulos.forEach(function(m){met+=m.metodos.length;m.metodos.forEach(function(x){aulas+=x.aulas.length})});
+  return {fases:4,cursosModulo:f.modulos.length,metodos:met,aulas:aulas,paginas:aulas*5,dezembro:f.dezembro.titulo};
+}
+function paginas(c,i){
+  var d=dados(c),at=aulaDe(c,i),prox=i<219?aulaDe(c,i+1):null;
+  var termo=at.termo,mod=at.mod.titulo,met=at.met.titulo;
+  return [
+   {titulo:"Entendendo "+termo,tipo:"tema",texto:[
+     "Nesta primeira página você entende o que é "+termo+" dentro do curso-módulo “"+mod+"”, do método “"+met+"”. Antes de executar qualquer coisa, enxergue o cenário completo: onde "+termo+" entra no trabalho de "+c.t+", o que ele recebe das aulas anteriores e o que entrega para as próximas.",
+     "O objetivo desta aula é dominar "+termo+" com padrão profissional, pensando em "+d.ctx+". Quem entende o porquê executa melhor, erra menos e sabe explicar o valor do que fez. Guarde a ideia central: qualidade é o que se repete igual toda vez, com técnica, segurança e registro."]},
+   {titulo:"Preparo e diagnóstico de "+termo,tipo:"tema",texto:[
+     "Segunda página: preparar e diagnosticar antes de agir. Separe "+d.f+". Ambiente organizado e material conferido evitam interrupção no meio do trabalho e protegem "+d.ctx+".",
+     "Avalie o caso com calma: observe, pergunte, meça quando couber e registre o ponto de partida de "+termo+". Diagnóstico bem feito decide a técnica certa; pular esta etapa é o erro mais comum de quem está começando em "+c.t+". Cuidados desta etapa: "+d.cui+"."]},
+   {titulo:"Execução guiada de "+termo,tipo:"tema",texto:[
+     "Terceira página: a execução de "+termo+", na ordem certa. Primeiro explique o plano para "+d.ctx+": o que será feito, em que ordem e qual resultado esperar. Depois execute a etapa inicial com calma, conferindo o padrão a cada avanço, e só então avance para a etapa principal mantendo técnica e segurança o tempo todo.",
+     "Durante a execução, compare o que está saindo com o padrão do curso-módulo “"+mod+"”. Se algo desviar, pare, corrija a causa e continue — ajuste fino feito na hora custa pouco; retrabalho no fim custa caro. Feche conferindo item por item, como um profissional conferiria antes de entregar."]},
+   {titulo:"Exercício prático — "+termo,tipo:"exercicio",texto:[
+     "Quarta página, exercício prático: reproduza o passo a passo de "+termo+" em um caso real ou simulado, do preparo ao acabamento, sem pular o diagnóstico. Registre foto ou anotações do antes, durante e depois e compare com o padrão apresentado nas páginas anteriores.",
+     "Critério de aprovação do exercício: ambiente e materiais preparados, avaliação registrada, execução na ordem certa, cuidados respeitados ("+d.cui+") e resultado conferido item por item. Repita até executar sem consultar o roteiro; só então marque a aula como concluída."]},
+   {titulo:"Resumo de "+termo+" e próxima aula",tipo:"resumo",texto:[
+     "Quinta página, resumo: "+termo+" é uma peça do método “"+met+"”, dentro do curso-módulo “"+mod+"” de "+MESES[at.mod.mes]+". Você aprendeu o conceito, o preparo e diagnóstico, a execução guiada e treinou no exercício prático. O resultado esperado deste trabalho é "+d.res+".",
+     prox?("Próxima aula: “"+prox.titulo+"”, no curso-módulo “"+prox.mod.titulo+"” ("+MESES[prox.mod.mes]+"). Ela continua exatamente daqui, então chegue com o exercício desta aula feito e suas dúvidas anotadas.")
+         :"Esta foi a última aula de novembro. O próximo passo é dezembro, a formação certificada: avaliação final dos 11 cursos-módulo e certificado para quem aprovar com nota a partir de 7,0."]}
+  ];
+}
+function sobreModulo(c,m){
+  var d=dados(c),mod=formacao(c).modulos[m];
+  return "Curso-módulo "+mod.n+" de 11 da formação "+c.t+", em "+mod.mesNome+" ("+FASES[mod.fase][2]+"). São 4 métodos, um por semana, 20 aulas de segunda a sexta e 100 páginas de tema, todos sobre "+minus(mod.titulo)+", com videoaula em slides em cada aula. Ao fechar este mês, você avança para o próximo curso-módulo rumo a "+d.res+".";
+}
+function feitos(c){return S.progresso[c.id]||[]}
+function podeAbrir(c,i){return isAdm()||i===0||feitos(c).indexOf(i)>-1||feitos(c).indexOf(i-1)>-1}
+function progEst(c){return Math.round(feitos(c).filter(function(i){return i>=0&&i<220}).length/220*100)}
+function modsConcluidos(c){var f=feitos(c),n=0;for(var m=0;m<11;m++){var ok=true;for(var i=m*20;i<m*20+20;i++)if(f.indexOf(i)<0){ok=false;break}if(ok)n++}return n}
+
+S.pagina=0;S.modAberto=null;S.tempoMod=null;S.sobreMod=null;
+window.korvilAbrirAula=function(i){
+  var c=curso(S.curso);
+  if(!podeAbrir(c,i)){toast("Conclua a aula anterior para liberar esta. (ADM navega livre em tudo.)");return}
+  S.aula=i;S.pagina=0;S.modAberto=Math.floor(i/20);vPlataforma();window.scrollTo(0,0);
+};
+window.korvilPagina=function(p){S.pagina=p;vPlataforma()};
+window.korvilModulo=function(m,onde){
+  if(onde==="tempo")S.tempoMod=(S.tempoMod===m?null:m);
+  else if(onde==="sobre")S.sobreMod=(S.sobreMod===m?null:m);
+  else S.modAberto=(S.modAberto===m?null:m);
+  vPlataforma();
+};
+var _abrirCurso=abrirCurso;
+abrirCurso=function(id){S.pagina=0;S.modAberto=null;S.tempoMod=null;S.sobreMod=null;_abrirCurso(id)};
+
+vPlataforma=function(){
+  pararVideoEst();
+  var c=curso(S.curso);if(!c){go("cursos");return}
+  if(!matriculado(c.id)){S.view="detalhe";vDetalhe();return}
+  var ar=AREAS[c.a],p=progEst(c),nota=S.notas[c.id];
+  var tabs=[["aulas","Aulas"],["tempo","Linha do tempo"],["sobre","Sobre o curso"],["avaliacao","Avaliação"],["notas","Notas e progresso"],["certificado","Certificado"]];
+  var h='<button class="btn ghost" onclick="go(\'cursos\')">← Todos os cursos</button>'
+  +'<div class="banner" style="margin-top:14px"><span class="chip">'+ar.label+'</span>'+(isAdm()?' <span class="chip adm">ADM • acesso total</span>':"")
+  +'<h2 style="margin-top:12px">'+esc(c.t)+'</h2><p>Formação de 1 ano • vários cursos dentro de um só: 11 cursos-módulo (jan–nov), dezembro formação certificada • 44 métodos • 220 aulas • 1.100 páginas de tema</p>'
+  +'<div class="bar" style="margin-top:16px"><i style="width:'+p+'%"></i></div><p style="margin-top:8px">'+p+'% concluído • '+feitos(c).filter(function(i){return i<220}).length+' de 220 aulas • '+modsConcluidos(c)+' de 11 cursos-módulo fechados'
+  +(nota!=null?' • Nota da avaliação: <b style="color:var(--txt)">'+nota.toFixed(1)+'</b>':"")+'</p></div>'
+  +'<div class="ptabs">'+tabs.map(function(t){return '<button class="'+(S.ptab===t[0]?"on":"")+'" onclick="S.ptab=\''+t[0]+'\';vPlataforma()">'+t[1]+'</button>'}).join("")+'</div>'
+  +'<div id="pbody"></div>';
+  $("app").innerHTML=h;
+  if(S.ptab==="aulas")pAulasEst(c);
+  else if(S.ptab==="tempo")pTempoEst(c);
+  else if(S.ptab==="sobre")pSobreEst(c);
+  else if(S.ptab==="avaliacao"){pAvaliacao(c);dezembroBanner("Avaliação final da formação — dezembro, formação certificada. Nota mínima 7,0 para o certificado.")}
+  else if(S.ptab==="notas")pNotasEst(c);
+  else{pCertificado(c);dezembroBanner("Dezembro — formação certificada: certificado de conclusão da formação de 1 ano (11 cursos-módulo, 220 aulas).")}
+};
+function dezembroBanner(txt){
+  var b=$("pbody");if(b)b.innerHTML='<div class="banner" style="margin-top:18px"><span class="chip">Dezembro</span><p style="margin-top:10px">'+esc(txt)+'</p></div>'+b.innerHTML;
+}
+
+/* ---------- videoaula em slides: capítulos = 5 páginas/temas da aula ---------- */
+var vidE={timer:null,seg:0,tocando:false,vel:1,caps:[],total:0};
+function durEst(c,i){return 10+(hashEst(c.id+"-est-"+i)%7)}
+function capitulosEst(c,i){
+  var base=durEst(c,i)*60,pgs=paginas(c,i),acc=0;
+  return pgs.map(function(pg,k){
+    var ini=Math.round(base*k/5);
+    return {titulo:"Página "+(k+1)+" — "+pg.titulo,texto:pg.texto[0],inicio:ini,fim:Math.round(base*(k+1)/5)};
+  });
+}
+function pararVideoEst(){if(vidE.timer){clearInterval(vidE.timer);vidE.timer=null}vidE.tocando=false;
+  if(window.speechSynthesis)speechSynthesis.cancel()}
+function slideEst(){var idx=0;vidE.caps.forEach(function(cp,i){if(vidE.seg>=cp.inicio)idx=i});return idx}
+function desenharVideoEst(c,at){
+  var idx=slideEst(),cp=vidE.caps[idx],ar=AREAS[c.a],slide=document.getElementById("vidSlide");
+  if(slide&&cp){
+    slide.innerHTML='<span class="chip" style="background:rgba(0,0,0,.35);color:#fff;border-color:rgba(255,255,255,.4)">'+esc(c.t)+' • '+esc(at.mod.titulo)+'</span>'
+      +'<h3 style="font-size:clamp(24px,3.4vw,40px);margin:16px 0 10px;line-height:1.15">'+esc(cp.titulo)+'</h3>'
+      +'<p style="font-size:clamp(15px,1.8vw,19px);line-height:1.6;max-width:640px;margin:0 auto">'+esc(cp.texto)+'</p>'
+      +'<p style="margin-top:18px;opacity:.85;font-weight:800;letter-spacing:2px">KORVIL • INSTITUTO DE FORMAÇÃO</p>';
+    slide.style.background="linear-gradient(135deg,"+ar.cor+",#0b101c 130%)";
+  }
+  var bar=document.getElementById("vidBar");if(bar)bar.style.width=(vidE.total?Math.min(100,vidE.seg/vidE.total*100):0)+"%";
+  var tempo=document.getElementById("vidTempo");if(tempo)tempo.textContent=fmtTempoEst(vidE.seg)+" / "+fmtTempoEst(vidE.total);
+  document.querySelectorAll(".vid-cap").forEach(function(el,i){el.classList.toggle("on",i===idx)});
+  var btn=document.getElementById("vidPlay");if(btn)btn.textContent=vidE.tocando?"⏸ Pausar":"▶ Assistir videoaula";
+}
+function narrarEst(){
+  var chk=document.getElementById("vidNarrar");
+  if(!chk||!chk.checked||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  var cp=vidE.caps[slideEst()];if(!cp)return;
+  var u=new SpeechSynthesisUtterance(cp.titulo+". "+cp.texto);u.lang="pt-BR";u.rate=1;
+  speechSynthesis.speak(u);
+}
+window.korvilVideo=function(acao,arg){
+  var c=curso(S.curso);if(!c)return;
+  if(acao==="play"){
+    if(vidE.tocando)pararVideoEst();
+    else{
+      vidE.tocando=true;
+      vidE.timer=setInterval(function(){
+        vidE.seg+=vidE.vel;
+        if(vidE.seg>=vidE.total){vidE.seg=vidE.total;pararVideoEst()}
+        desenharVideoEst(c,aulaDe(c,S.aula));
+      },1000);
+      narrarEst();
+    }
+  }else if(acao==="cap"){vidE.seg=vidE.caps[arg].inicio;S.pagina=arg;narrarEst();vPlataforma();return}
+  else if(acao==="vel"){vidE.vel=vidE.vel===1?1.5:(vidE.vel===1.5?2:1);
+    var b=document.getElementById("vidVel");if(b)b.textContent=vidE.vel+"x"}
+  else if(acao==="restart"){vidE.seg=0;narrarEst()}
+  desenharVideoEst(c,aulaDe(c,S.aula));
+};
+window.korvilMaterial=function(tipo){
+  var c=curso(S.curso),at=aulaDe(c,S.aula),pgs=paginas(c,S.aula),d=dados(c);
+  var base="INSTITUTO DE FORMAÇÃO KORVIL\n"+c.t+" • Curso-módulo "+at.mod.n+" ("+at.mod.mesNome+"): "+at.mod.titulo
+    +"\nMétodo "+at.met.n+" (semana "+at.met.semana+"): "+at.met.titulo
+    +"\nAula "+(S.aula+1)+" de 220 ("+DIAS[at.aula.dia]+"): "+at.titulo+"\n\n";
+  if(tipo==="apostila"){
+    baixarTextoEst("apostila-"+c.id+"-aula"+(S.aula+1)+".txt",base
+      +pgs.map(function(pg,k){return "PÁGINA "+(k+1)+" — "+pg.titulo.toUpperCase()+"\n"+pg.texto.join("\n\n")}).join("\n\n")
+      +"\n\nSEGURANÇA E CUIDADOS\n"+d.cui+"\n");
+    toast("Apostila da aula baixada (5 páginas).");
+  }else{
+    baixarTextoEst("checklist-"+c.id+"-aula"+(S.aula+1)+".txt",base
+      +"CHECKLIST DA AULA\n[ ] Página 1 — "+pgs[0].titulo+"\n[ ] Página 2 — "+pgs[1].titulo
+      +"\n[ ] Página 3 — "+pgs[2].titulo+"\n[ ] Página 4 — "+pgs[3].titulo+" (feito e registrado)"
+      +"\n[ ] Página 5 — "+pgs[4].titulo+"\n[ ] Aula marcada como concluída\n");
+    toast("Checklist da aula baixado.");
+  }
+};
+
+function pAulasEst(c){
+  var f=formacao(c),done=feitos(c);
+  if(S.aula<0)S.aula=0;if(S.aula>219)S.aula=219;
+  if(!podeAbrir(c,S.aula))S.aula=0;
+  var at=aulaDe(c,S.aula),pgs=paginas(c,S.aula),d=dados(c);
+  if(S.modAberto===null)S.modAberto=at.mod.n-1;
+  vidE.caps=capitulosEst(c,S.aula);
+  vidE.total=vidE.caps[vidE.caps.length-1].fim;
+  vidE.seg=0;vidE.tocando=false;vidE.vel=1;
+  var side='<aside class="side"><b>11 cursos-módulo da formação</b>'
+    +'<p style="color:var(--mut);font-size:13px;line-height:1.6">Cada módulo é um curso completo: 4 métodos, 20 aulas, 100 páginas. Dezembro: formação certificada.</p>';
+  f.modulos.forEach(function(mod,mi){
+    var feitasMod=mod.metodos.reduce(function(n,met){return n+met.aulas.filter(function(a){return done.indexOf(a.idx)>-1}).length},0);
+    side+='<button class="lesson" onclick="korvilModulo('+mi+')" style="font-weight:800"><span class="dot">'+mod.n+'</span><span>'+esc(mod.mesNome)+' — '+esc(mod.titulo)
+      +'<br><small style="opacity:.75">'+FASES[mod.fase][2]+' • '+feitasMod+'/20 aulas</small></span></button>';
+    if(S.modAberto===mi){
+      mod.metodos.forEach(function(met){
+        side+='<h4>Método '+met.n+' (semana '+met.semana+') — '+esc(met.titulo)+'</h4>';
+        met.aulas.forEach(function(a){
+          var livre=podeAbrir(c,a.idx),feita=done.indexOf(a.idx)>-1;
+          side+='<button class="lesson '+(a.idx===S.aula?"on":"")+' '+(feita?"done":"")+'" '+(livre?'onclick="korvilAbrirAula('+a.idx+')"':"disabled style=\"opacity:.45\"")
+            +'><span class="dot">'+(feita?"✓":(livre?(a.idx+1):"🔒"))+'</span><span>'+DIAS[a.dia]+' — '+esc(a.titulo)
+            +'<br><small style="opacity:.75">Aula '+(a.idx+1)+' de 220 • 5 páginas • videoaula</small></span></button>';
+        });
+      });
+    }
+  });
+  side+='<button class="lesson" onclick="S.ptab=\'avaliacao\';vPlataforma()"><span class="dot">12</span><span>Dezembro — Formação certificada<br><small style="opacity:.75">Avaliação final e certificado</small></span></button></aside>';
+  var caps=vidE.caps.map(function(cp,i){
+    return '<button class="vid-cap" onclick="korvilVideo(\'cap\','+i+')" style="display:flex;gap:12px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;margin-top:8px"><b style="color:var(--cy)">'+fmtTempoEst(cp.inicio)+'</b><span>'+esc(cp.titulo)+'</span></button>';
+  }).join("");
+  var pg=pgs[S.pagina];
+  var main='<div class="main"><span class="chip">'+FASES[at.mod.fase][2]+' • '+at.mod.mesNome+' • Curso-módulo '+at.mod.n+' de 11: '+esc(at.mod.titulo)+'</span>'
+  +'<p style="margin:12px 0 0;color:var(--mut)">Método '+at.met.n+' (semana '+at.met.semana+') — '+esc(at.met.titulo)+' • '+DIAS[at.aula.dia]+'</p>'
+  +'<h2>Aula '+(S.aula+1)+' de 220 — '+esc(at.titulo)+'</h2>'
+  +'<p><b>Sobre esta aula:</b> '+esc(at.titulo)+' dentro de '+esc(c.t)+', com 5 páginas/5 temas e videoaula explicando os 5 temas. Objetivo: dominar '+esc(at.termo)+' com técnica, segurança e registro, pensando em '+esc(d.ctx)+'.</p>'
+  +'<div id="vidSlide" style="border-radius:18px;padding:34px 26px;text-align:center;color:#fff;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center"></div>'
+  +'<div class="bar" style="margin-top:14px"><i id="vidBar" style="width:0%"></i></div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">'
+  +'<button class="btn primary" id="vidPlay" onclick="korvilVideo(\'play\')">▶ Assistir videoaula</button>'
+  +'<button class="btn" onclick="korvilVideo(\'restart\')">↺ Reiniciar</button>'
+  +'<button class="btn" id="vidVel" onclick="korvilVideo(\'vel\')">1x</button>'
+  +'<span id="vidTempo" style="color:var(--mut);font-weight:700">0:00 / '+fmtTempoEst(vidE.total)+'</span>'
+  +'<label style="display:flex;gap:7px;align-items:center;color:var(--mut)"><input type="checkbox" id="vidNarrar"> Narração por voz</label></div>'
+  +'<h3>Capítulos da videoaula (os 5 temas)</h3>'+caps
+  +'<h3>As 5 páginas desta aula</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'
+  +pgs.map(function(p,k){return '<button class="btn '+(k===S.pagina?"primary":"")+'" onclick="korvilPagina('+k+')">Pág. '+(k+1)+(k===3?" • exercício":k===4?" • resumo":"")+'</button>'}).join("")
+  +'</div><h3>Página '+(S.pagina+1)+' de 5 — '+esc(pg.titulo)+'</h3>'
+  +pg.texto.map(function(p){return '<p>'+esc(p)+'</p>'}).join("")
+  +'<h3>Segurança e cuidados</h3><p>'+esc(d.cui.charAt(0).toUpperCase()+d.cui.slice(1))+'.</p>'
+  +'<h3>Materiais da aula</h3><div style="display:flex;gap:10px;flex-wrap:wrap">'
+  +'<button class="btn" onclick="korvilMaterial(\'apostila\')">⬇ Apostila da aula (5 páginas)</button>'
+  +'<button class="btn" onclick="korvilMaterial(\'checklist\')">⬇ Checklist da aula</button></div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">'
+  +'<button class="btn" '+(S.aula===0?"disabled":"")+' onclick="korvilAbrirAula('+(S.aula-1)+')">← Aula anterior</button>'
+  +(S.pagina<4?'<button class="btn" onclick="korvilPagina('+(S.pagina+1)+')">Próxima página →</button>':"")
+  +'<button class="btn green" onclick="concluirAula()">'+(done.indexOf(S.aula)>-1?"✓ Aula concluída":"Marcar como concluída")+'</button>'
+  +(S.aula<219?'<button class="btn primary" onclick="korvilAbrirAula('+(S.aula+1)+')">Próxima aula →</button>'
+    :'<button class="btn primary" onclick="S.ptab=\'avaliacao\';vPlataforma()">Dezembro: avaliação final →</button>')
+  +'</div></div>';
+  $("pbody").innerHTML='<div class="plat">'+side+main+'</div>';
+  desenharVideoEst(c,at);
+}
+concluirAula=function(){
+  var c=curso(S.curso);S.progresso[c.id]=S.progresso[c.id]||[];
+  if(S.progresso[c.id].indexOf(S.aula)<0)S.progresso[c.id].push(S.aula);
+  toast("Aula concluída. Progresso: "+progEst(c)+"% ("+feitos(c).filter(function(i){return i<220}).length+" de 220 aulas)");
+  if(S.aula<219){S.aula++;S.pagina=0;S.modAberto=Math.floor(S.aula/20)}
+  vPlataforma();window.scrollTo(0,0);
+};
+function pTempoEst(c){
+  var f=formacao(c),done=feitos(c);
+  var h='<div class="main" style="margin-top:18px"><h2>Linha do tempo — '+esc(c.t)+'</h2>'
+  +'<p>Formação de 1 ano, vários cursos dentro de um só: janeiro a novembro com 11 cursos-módulo (cada módulo é um curso), dezembro formação certificada. Toque num curso-módulo para abrir seus 4 métodos e 20 aulas.</p>'
+  +'<div style="border-left:3px solid var(--cy);margin:22px 0 0 10px;padding-left:24px;display:flex;flex-direction:column;gap:20px">'
+  +'<div><b style="color:var(--gr)">● Matrícula ativa</b><p style="margin:4px 0 0">Acesso liberado à formação completa'+(isAdm()?" (ADM: acesso total, sem pagar, navegação livre)":"")+'.</p></div>';
+  var faseAtual=-1;
+  f.modulos.forEach(function(mod,mi){
+    if(mod.fase!==faseAtual){faseAtual=mod.fase;
+      h+='<div><b style="color:var(--am);font-size:18px">● '+FASES[faseAtual][2]+'</b></div>'}
+    var feitasMod=mod.metodos.reduce(function(n,met){return n+met.aulas.filter(function(a){return done.indexOf(a.idx)>-1}).length},0);
+    h+='<div><button onclick="korvilModulo('+mi+',\'tempo\')" style="background:transparent;border:0;color:var(--txt);cursor:pointer;text-align:left;padding:0;font-size:17px">'
+      +'<b style="color:var(--cy)">● '+mod.mesNome+' — Curso-módulo '+mod.n+': '+esc(mod.titulo)+'</b></button>'
+      +'<p style="margin:4px 0 0;color:var(--mut)">4 métodos • 20 aulas (seg–sex) • 100 páginas de tema • '+feitasMod+'/20 concluídas</p>';
+    if(S.tempoMod===mi){
+      mod.metodos.forEach(function(met){
+        h+='<div style="margin:14px 0 0 18px"><b>Método '+met.n+' (semana '+met.semana+') — '+esc(met.titulo)+'</b>';
+        met.aulas.forEach(function(a){
+          var livre=podeAbrir(c,a.idx),feita=done.indexOf(a.idx)>-1;
+          h+='<p style="margin:6px 0 0 18px">'+(feita?"✓ ":livre?"○ ":"🔒 ")
+            +(livre?'<button onclick="S.ptab=\'aulas\';korvilAbrirAula('+a.idx+')" style="background:transparent;border:0;color:var(--txt);cursor:pointer;text-align:left;padding:0;font-size:15px"><b>Aula '+(a.idx+1)+' ('+DIAS[a.dia]+') — '+esc(a.titulo)+'</b></button>'
+                   :'<b>Aula '+(a.idx+1)+' ('+DIAS[a.dia]+') — '+esc(a.titulo)+'</b>')
+            +' <span style="color:var(--mut)">• 5 páginas • videoaula'+(feita?" • concluída":"")+'</span></p>';
+        });
+        h+='</div>';
+      });
+    }
+    h+='</div>';
+  });
+  h+='<div><b style="color:var(--am);font-size:18px">● Dezembro — Formação certificada</b>'
+    +'<p style="margin:4px 0 0">Avaliação final da formação (nota mínima 7,0, pode refazer) e certificado de conclusão dos 11 cursos-módulo.</p>'
+    +'<p style="margin:10px 0 0"><button class="btn primary" onclick="S.ptab=\'avaliacao\';vPlataforma()">Ir para a avaliação final</button> '
+    +'<button class="btn" onclick="S.ptab=\'certificado\';vPlataforma()">Ver certificado</button></p></div>'
+    +'</div></div>';
+  $("pbody").innerHTML=h;
+}
+function pSobreEst(c){
+  var ar=AREAS[c.a],f=formacao(c),d=dados(c);
+  var h='<div class="main" style="margin-top:18px"><span class="chip">'+ar.label+'</span>'
+  +'<h2 style="margin-top:12px">Sobre — '+esc(c.t)+'</h2><p>'+esc(c.desc)+'</p>'
+  +'<div class="kv"><span>Estrutura</span><b>Formação de 1 ano: vários cursos dentro de um só, cada módulo é um curso</b></div>'
+  +'<div class="kv"><span>Calendário</span><b>Janeiro a novembro + dezembro formação certificada</b></div>'
+  +'<div class="kv"><span>Fases</span><b>4 fases: Jan–Mar, Abr–Jun, Jul–Set, Out–Nov</b></div>'
+  +'<div class="kv"><span>Cursos-módulo</span><b>11 (1 por mês), 20 aulas e 100 páginas cada</b></div>'
+  +'<div class="kv"><span>Métodos</span><b>44 (4 por mês, 1 por semana)</b></div>'
+  +'<div class="kv"><span>Aulas</span><b>220 (5 por semana, seg–sex), 5 páginas/5 temas cada</b></div>'
+  +'<div class="kv"><span>Páginas de tema</span><b>1.100 no total; pág. 4 exercício prático, pág. 5 resumo + próxima aula</b></div>'
+  +'<div class="kv"><span>Videoaula</span><b>Em slides com capítulos e narração opcional, explicando os 5 temas de cada aula</b></div>'
+  +'<div class="kv"><span>Avaliação e certificado</span><b>Dezembro, formação certificada; nota mínima 7,0</b></div>'
+  +'<h3>Os 11 cursos-módulo da formação</h3><p>Toque num curso-módulo para ver o sobre dele e seus 4 métodos.</p>';
+  f.modulos.forEach(function(mod,mi){
+    h+='<h4 style="color:var(--cy);margin:20px 0 8px"><button onclick="korvilModulo('+mi+',\'sobre\')" style="background:transparent;border:0;color:var(--cy);cursor:pointer;text-align:left;padding:0;font-size:17px;font-weight:800">'
+      +mod.mesNome+' — Curso-módulo '+mod.n+': '+esc(mod.titulo)+'</button></h4>'
+      +'<p style="margin:6px 0;color:var(--mut)">'+FASES[mod.fase][2]+' • 4 métodos • 20 aulas • 100 páginas</p>';
+    if(S.sobreMod===mi){
+      h+='<p>'+esc(sobreModulo(c,mi))+'</p>';
+      mod.metodos.forEach(function(met){
+        h+='<p style="margin:8px 0"><b>Método '+met.n+' (semana '+met.semana+') — '+esc(met.titulo)+'</b><br><span style="color:var(--mut)">'
+          +met.aulas.map(function(a){return DIAS[a.dia]+": "+esc(a.titulo)}).join(" • ")+'</span></p>';
+      });
+      h+='<p><button class="btn primary" onclick="S.ptab=\'aulas\';korvilAbrirAula('+(mi*20)+')">Abrir a primeira aula deste curso-módulo</button></p>';
+    }
+  });
+  h+='<h4 style="color:var(--am);margin:24px 0 8px">Dezembro — Formação certificada</h4>'
+  +'<p>'+esc(f.dezembro.texto)+'</p>'
+  +'<h3>Como funciona</h3><ul><li>Matrícula única nesta formação, com acesso só a ela.</li>'
+  +'<li>Estude na ordem: cada aula libera a seguinte ao ser concluída (ADM navega livre em tudo).</li>'
+  +'<li>Cada aula tem videoaula em slides, 5 páginas de tema, exercício prático, resumo, apostila e checklist.</li>'
+  +'<li>Em dezembro, faça a avaliação final e, aprovando com 7,0 ou mais, baixe seu certificado.</li></ul></div>';
+  $("pbody").innerHTML=h;
+}
+function pNotasEst(c){
+  var done=feitos(c).filter(function(i){return i>=0&&i<220}).length,nota=S.notas[c.id];
+  var h='<div class="main" style="margin-top:18px"><h2>Notas e progresso</h2>'
+  +'<div class="kv"><span>Aluno</span><b>'+esc(S.user.nome)+'</b></div>'
+  +'<div class="kv"><span>Formação</span><b>'+esc(c.t)+' (1 ano, 11 cursos-módulo)</b></div>'
+  +'<div class="kv"><span>Matrícula</span><b>'+(isAdm()?"ADM — acesso total":"Ativa desde "+(S.matriculas[c.id]?S.matriculas[c.id].data:"—"))+'</b></div>'
+  +'<div class="kv"><span>Aulas concluídas</span><b>'+done+' de 220 ('+progEst(c)+'%)</b></div>'
+  +'<div class="kv"><span>Cursos-módulo fechados</span><b>'+modsConcluidos(c)+' de 11</b></div>'
+  +'<div class="kv"><span>Nota da avaliação final (dezembro)</span><b>'+(nota!=null?nota.toFixed(1)+" — "+(nota>=7?"Aprovado":"Reprovado, refaça a prova"):"Ainda não fez a prova")+'</b></div>'
+  +'<div class="kv"><span>Certificado</span><b>'+(nota>=7?"Disponível":"Liberado em dezembro com nota a partir de 7,0")+'</b></div>'
+  +'<div class="bar" style="margin-top:20px"><i style="width:'+progEst(c)+'%"></i></div></div>';
+  $("pbody").innerHTML=h;
+}
+window.KORVIL_ESTRUTURA={formacao:formacao,aulaDe:aulaDe,paginas:paginas,contagens:contagens,podeAbrir:podeAbrir,sobreModulo:sobreModulo,MESES:MESES,FASES:FASES};
+})();
+</script>
+
+
+<script>
 /* Sessao compartilhada com Painel e Central (mesma origem).
    Pessoas logam/cadastram so na Central: sem sessao, volta para a Central.
    ADM (mesmo vendo como usuario) tem acesso total sem pagar.
