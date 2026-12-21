@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "setembro",
+ "titulo": "Gestão de tempo GTD",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de gestão de tempo GTD",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "gestão de tempo",
+     "titulo": "Conceitos e diagnóstico: gestão de tempo"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "revisão semanal",
+     "titulo": "Ferramentas e preparo: revisão semanal"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "energia e descanso",
+     "titulo": "Execução passo a passo: energia e descanso"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "propósito",
+     "titulo": "Prática, erros e ajustes: propósito"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "metas SMART",
+     "titulo": "Aplicação completa: metas SMART"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de gestão de tempo GTD",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "constância",
+     "titulo": "Conceitos e diagnóstico: constância"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "valores pessoais",
+     "titulo": "Ferramentas e preparo: valores pessoais"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "visão de futuro",
+     "titulo": "Execução passo a passo: visão de futuro"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "tarefas semanais",
+     "titulo": "Prática, erros e ajustes: tarefas semanais"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "foco profundo",
+     "titulo": "Aplicação completa: foco profundo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de gestão de tempo GTD",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "roda da vida",
+     "titulo": "Conceitos e diagnóstico: roda da vida"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "OKRs pessoais",
+     "titulo": "Ferramentas e preparo: OKRs pessoais"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "gestão de tempo",
+     "titulo": "Execução passo a passo: gestão de tempo"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "revisão semanal",
+     "titulo": "Prática, erros e ajustes: revisão semanal"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "energia e descanso",
+     "titulo": "Aplicação completa: energia e descanso"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de gestão de tempo GTD",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Conceitos e diagnóstico: hábitos sustentáveis"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "distrações",
+     "titulo": "Ferramentas e preparo: distrações"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "constância",
+     "titulo": "Execução passo a passo: constância"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "valores pessoais",
+     "titulo": "Prática, erros e ajustes: valores pessoais"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "visão de futuro",
+     "titulo": "Aplicação completa: visão de futuro"
+    }
+   ]
+  }
+ ]
+}

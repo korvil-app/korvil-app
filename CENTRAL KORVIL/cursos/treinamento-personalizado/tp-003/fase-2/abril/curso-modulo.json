@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "abril",
+ "titulo": "Visão de 1, 3 e 5 anos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de visão de 1, 3 e 5 anos",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "OKRs pessoais",
+     "titulo": "Conceitos e diagnóstico: OKRs pessoais"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "gestão de tempo",
+     "titulo": "Ferramentas e preparo: gestão de tempo"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "revisão semanal",
+     "titulo": "Execução passo a passo: revisão semanal"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "energia e descanso",
+     "titulo": "Prática, erros e ajustes: energia e descanso"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "propósito",
+     "titulo": "Aplicação completa: propósito"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de visão de 1, 3 e 5 anos",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "distrações",
+     "titulo": "Conceitos e diagnóstico: distrações"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "constância",
+     "titulo": "Ferramentas e preparo: constância"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "valores pessoais",
+     "titulo": "Execução passo a passo: valores pessoais"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "visão de futuro",
+     "titulo": "Prática, erros e ajustes: visão de futuro"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "tarefas semanais",
+     "titulo": "Aplicação completa: tarefas semanais"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de visão de 1, 3 e 5 anos",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Conceitos e diagnóstico: recomeçar sem culpa"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "roda da vida",
+     "titulo": "Ferramentas e preparo: roda da vida"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "OKRs pessoais",
+     "titulo": "Execução passo a passo: OKRs pessoais"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "gestão de tempo",
+     "titulo": "Prática, erros e ajustes: gestão de tempo"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "revisão semanal",
+     "titulo": "Aplicação completa: revisão semanal"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de visão de 1, 3 e 5 anos",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "metas SMART",
+     "titulo": "Conceitos e diagnóstico: metas SMART"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Ferramentas e preparo: hábitos sustentáveis"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "distrações",
+     "titulo": "Execução passo a passo: distrações"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "constância",
+     "titulo": "Prática, erros e ajustes: constância"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "valores pessoais",
+     "titulo": "Aplicação completa: valores pessoais"
+    }
+   ]
+  }
+ ]
+}

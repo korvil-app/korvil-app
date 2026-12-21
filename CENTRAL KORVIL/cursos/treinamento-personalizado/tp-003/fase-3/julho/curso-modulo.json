@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "julho",
+ "titulo": "Quebrando metas em tarefas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de quebrando metas em tarefas",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "distrações",
+     "titulo": "Conceitos e diagnóstico: distrações"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "constância",
+     "titulo": "Ferramentas e preparo: constância"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "valores pessoais",
+     "titulo": "Execução passo a passo: valores pessoais"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "visão de futuro",
+     "titulo": "Prática, erros e ajustes: visão de futuro"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "tarefas semanais",
+     "titulo": "Aplicação completa: tarefas semanais"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de quebrando metas em tarefas",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Conceitos e diagnóstico: recomeçar sem culpa"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "roda da vida",
+     "titulo": "Ferramentas e preparo: roda da vida"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "OKRs pessoais",
+     "titulo": "Execução passo a passo: OKRs pessoais"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "gestão de tempo",
+     "titulo": "Prática, erros e ajustes: gestão de tempo"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "revisão semanal",
+     "titulo": "Aplicação completa: revisão semanal"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de quebrando metas em tarefas",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "metas SMART",
+     "titulo": "Conceitos e diagnóstico: metas SMART"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Ferramentas e preparo: hábitos sustentáveis"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "distrações",
+     "titulo": "Execução passo a passo: distrações"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "constância",
+     "titulo": "Prática, erros e ajustes: constância"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "valores pessoais",
+     "titulo": "Aplicação completa: valores pessoais"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de quebrando metas em tarefas",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "foco profundo",
+     "titulo": "Conceitos e diagnóstico: foco profundo"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "métricas pessoais",
+     "titulo": "Ferramentas e preparo: métricas pessoais"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Execução passo a passo: recomeçar sem culpa"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "roda da vida",
+     "titulo": "Prática, erros e ajustes: roda da vida"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "OKRs pessoais",
+     "titulo": "Aplicação completa: OKRs pessoais"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "fevereiro",
+ "titulo": "Valores e propósito",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de valores e propósito",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Conceitos e diagnóstico: hábitos sustentáveis"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "distrações",
+     "titulo": "Ferramentas e preparo: distrações"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "constância",
+     "titulo": "Execução passo a passo: constância"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "valores pessoais",
+     "titulo": "Prática, erros e ajustes: valores pessoais"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "visão de futuro",
+     "titulo": "Aplicação completa: visão de futuro"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de valores e propósito",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "métricas pessoais",
+     "titulo": "Conceitos e diagnóstico: métricas pessoais"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Ferramentas e preparo: recomeçar sem culpa"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "roda da vida",
+     "titulo": "Execução passo a passo: roda da vida"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "OKRs pessoais",
+     "titulo": "Prática, erros e ajustes: OKRs pessoais"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "gestão de tempo",
+     "titulo": "Aplicação completa: gestão de tempo"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de valores e propósito",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "propósito",
+     "titulo": "Conceitos e diagnóstico: propósito"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "metas SMART",
+     "titulo": "Ferramentas e preparo: metas SMART"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Execução passo a passo: hábitos sustentáveis"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "distrações",
+     "titulo": "Prática, erros e ajustes: distrações"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "constância",
+     "titulo": "Aplicação completa: constância"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de valores e propósito",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "tarefas semanais",
+     "titulo": "Conceitos e diagnóstico: tarefas semanais"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "foco profundo",
+     "titulo": "Ferramentas e preparo: foco profundo"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "métricas pessoais",
+     "titulo": "Execução passo a passo: métricas pessoais"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Prática, erros e ajustes: recomeçar sem culpa"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "roda da vida",
+     "titulo": "Aplicação completa: roda da vida"
+    }
+   ]
+  }
+ ]
+}

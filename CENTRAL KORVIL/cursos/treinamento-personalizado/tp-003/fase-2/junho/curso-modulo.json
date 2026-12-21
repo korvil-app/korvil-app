@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "junho",
+ "titulo": "OKRs pessoais",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de oKRs pessoais",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "visão de futuro",
+     "titulo": "Conceitos e diagnóstico: visão de futuro"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "tarefas semanais",
+     "titulo": "Ferramentas e preparo: tarefas semanais"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "foco profundo",
+     "titulo": "Execução passo a passo: foco profundo"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "métricas pessoais",
+     "titulo": "Prática, erros e ajustes: métricas pessoais"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Aplicação completa: recomeçar sem culpa"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de oKRs pessoais",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "gestão de tempo",
+     "titulo": "Conceitos e diagnóstico: gestão de tempo"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "revisão semanal",
+     "titulo": "Ferramentas e preparo: revisão semanal"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "energia e descanso",
+     "titulo": "Execução passo a passo: energia e descanso"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "propósito",
+     "titulo": "Prática, erros e ajustes: propósito"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "metas SMART",
+     "titulo": "Aplicação completa: metas SMART"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de oKRs pessoais",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "constância",
+     "titulo": "Conceitos e diagnóstico: constância"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "valores pessoais",
+     "titulo": "Ferramentas e preparo: valores pessoais"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "visão de futuro",
+     "titulo": "Execução passo a passo: visão de futuro"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "tarefas semanais",
+     "titulo": "Prática, erros e ajustes: tarefas semanais"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "foco profundo",
+     "titulo": "Aplicação completa: foco profundo"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de oKRs pessoais",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "roda da vida",
+     "titulo": "Conceitos e diagnóstico: roda da vida"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "OKRs pessoais",
+     "titulo": "Ferramentas e preparo: OKRs pessoais"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "gestão de tempo",
+     "titulo": "Execução passo a passo: gestão de tempo"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "revisão semanal",
+     "titulo": "Prática, erros e ajustes: revisão semanal"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "energia e descanso",
+     "titulo": "Aplicação completa: energia e descanso"
+    }
+   ]
+  }
+ ]
+}

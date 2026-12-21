@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "maio",
+ "titulo": "Metas SMART",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de metas SMART",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "métricas pessoais",
+     "titulo": "Conceitos e diagnóstico: métricas pessoais"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Ferramentas e preparo: recomeçar sem culpa"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "roda da vida",
+     "titulo": "Execução passo a passo: roda da vida"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "OKRs pessoais",
+     "titulo": "Prática, erros e ajustes: OKRs pessoais"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "gestão de tempo",
+     "titulo": "Aplicação completa: gestão de tempo"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de metas SMART",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "propósito",
+     "titulo": "Conceitos e diagnóstico: propósito"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "metas SMART",
+     "titulo": "Ferramentas e preparo: metas SMART"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Execução passo a passo: hábitos sustentáveis"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "distrações",
+     "titulo": "Prática, erros e ajustes: distrações"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "constância",
+     "titulo": "Aplicação completa: constância"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de metas SMART",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "tarefas semanais",
+     "titulo": "Conceitos e diagnóstico: tarefas semanais"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "foco profundo",
+     "titulo": "Ferramentas e preparo: foco profundo"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "métricas pessoais",
+     "titulo": "Execução passo a passo: métricas pessoais"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Prática, erros e ajustes: recomeçar sem culpa"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "roda da vida",
+     "titulo": "Aplicação completa: roda da vida"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de metas SMART",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "revisão semanal",
+     "titulo": "Conceitos e diagnóstico: revisão semanal"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "energia e descanso",
+     "titulo": "Ferramentas e preparo: energia e descanso"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "propósito",
+     "titulo": "Execução passo a passo: propósito"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "metas SMART",
+     "titulo": "Prática, erros e ajustes: metas SMART"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Aplicação completa: hábitos sustentáveis"
+    }
+   ]
+  }
+ ]
+}

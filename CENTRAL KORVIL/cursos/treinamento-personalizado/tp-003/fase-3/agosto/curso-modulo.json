@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "agosto",
+ "titulo": "Construção de hábitos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de construção de hábitos",
+   "aulas": [
+    {
+     "idx": 140,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "propósito",
+     "titulo": "Conceitos e diagnóstico: propósito"
+    },
+    {
+     "idx": 141,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "metas SMART",
+     "titulo": "Ferramentas e preparo: metas SMART"
+    },
+    {
+     "idx": 142,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Execução passo a passo: hábitos sustentáveis"
+    },
+    {
+     "idx": 143,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "distrações",
+     "titulo": "Prática, erros e ajustes: distrações"
+    },
+    {
+     "idx": 144,
+     "mes": 7,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "constância",
+     "titulo": "Aplicação completa: constância"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de construção de hábitos",
+   "aulas": [
+    {
+     "idx": 145,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "tarefas semanais",
+     "titulo": "Conceitos e diagnóstico: tarefas semanais"
+    },
+    {
+     "idx": 146,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "foco profundo",
+     "titulo": "Ferramentas e preparo: foco profundo"
+    },
+    {
+     "idx": 147,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "métricas pessoais",
+     "titulo": "Execução passo a passo: métricas pessoais"
+    },
+    {
+     "idx": 148,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Prática, erros e ajustes: recomeçar sem culpa"
+    },
+    {
+     "idx": 149,
+     "mes": 7,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "roda da vida",
+     "titulo": "Aplicação completa: roda da vida"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de construção de hábitos",
+   "aulas": [
+    {
+     "idx": 150,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "revisão semanal",
+     "titulo": "Conceitos e diagnóstico: revisão semanal"
+    },
+    {
+     "idx": 151,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "energia e descanso",
+     "titulo": "Ferramentas e preparo: energia e descanso"
+    },
+    {
+     "idx": 152,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "propósito",
+     "titulo": "Execução passo a passo: propósito"
+    },
+    {
+     "idx": 153,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "metas SMART",
+     "titulo": "Prática, erros e ajustes: metas SMART"
+    },
+    {
+     "idx": 154,
+     "mes": 7,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Aplicação completa: hábitos sustentáveis"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de construção de hábitos",
+   "aulas": [
+    {
+     "idx": 155,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "valores pessoais",
+     "titulo": "Conceitos e diagnóstico: valores pessoais"
+    },
+    {
+     "idx": 156,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "visão de futuro",
+     "titulo": "Ferramentas e preparo: visão de futuro"
+    },
+    {
+     "idx": 157,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "tarefas semanais",
+     "titulo": "Execução passo a passo: tarefas semanais"
+    },
+    {
+     "idx": 158,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "foco profundo",
+     "titulo": "Prática, erros e ajustes: foco profundo"
+    },
+    {
+     "idx": 159,
+     "mes": 7,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "métricas pessoais",
+     "titulo": "Aplicação completa: métricas pessoais"
+    }
+   ]
+  }
+ ]
+}

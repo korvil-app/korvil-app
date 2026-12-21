@@ -1,0 +1,195 @@
+{
+ "curso": "tp-003",
+ "mes": "outubro",
+ "titulo": "Foco e eliminação de distrações",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de foco e eliminação de distrações",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Conceitos e diagnóstico: recomeçar sem culpa"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "roda da vida",
+     "titulo": "Ferramentas e preparo: roda da vida"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "OKRs pessoais",
+     "titulo": "Execução passo a passo: OKRs pessoais"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "gestão de tempo",
+     "titulo": "Prática, erros e ajustes: gestão de tempo"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "revisão semanal",
+     "titulo": "Aplicação completa: revisão semanal"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de foco e eliminação de distrações",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "metas SMART",
+     "titulo": "Conceitos e diagnóstico: metas SMART"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Ferramentas e preparo: hábitos sustentáveis"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "distrações",
+     "titulo": "Execução passo a passo: distrações"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "constância",
+     "titulo": "Prática, erros e ajustes: constância"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "valores pessoais",
+     "titulo": "Aplicação completa: valores pessoais"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de foco e eliminação de distrações",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "foco profundo",
+     "titulo": "Conceitos e diagnóstico: foco profundo"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "métricas pessoais",
+     "titulo": "Ferramentas e preparo: métricas pessoais"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "recomeçar sem culpa",
+     "titulo": "Execução passo a passo: recomeçar sem culpa"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "roda da vida",
+     "titulo": "Prática, erros e ajustes: roda da vida"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "OKRs pessoais",
+     "titulo": "Aplicação completa: OKRs pessoais"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de foco e eliminação de distrações",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "energia e descanso",
+     "titulo": "Conceitos e diagnóstico: energia e descanso"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "propósito",
+     "titulo": "Ferramentas e preparo: propósito"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "metas SMART",
+     "titulo": "Execução passo a passo: metas SMART"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "hábitos sustentáveis",
+     "titulo": "Prática, erros e ajustes: hábitos sustentáveis"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "distrações",
+     "titulo": "Aplicação completa: distrações"
+    }
+   ]
+  }
+ ]
+}
