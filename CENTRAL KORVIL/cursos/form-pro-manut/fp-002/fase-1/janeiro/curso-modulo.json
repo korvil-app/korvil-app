@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "janeiro",
+ "titulo": "Ciclo de refrigeração",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de ciclo de refrigeração",
+   "aulas": [
+    {
+     "idx": 0,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Conceitos e diagnóstico: ciclo de refrigeração"
+    },
+    {
+     "idx": 1,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Ferramentas e preparo: fluidos refrigerantes"
+    },
+    {
+     "idx": 2,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "instalação do split",
+     "titulo": "Execução passo a passo: instalação do split"
+    },
+    {
+     "idx": 3,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "carga de gás",
+     "titulo": "Prática, erros e ajustes: carga de gás"
+    },
+    {
+     "idx": 4,
+     "mes": 0,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "soldagem",
+     "titulo": "Aplicação completa: soldagem"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de ciclo de refrigeração",
+   "aulas": [
+    {
+     "idx": 5,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Conceitos e diagnóstico: dimensionamento de BTUs"
+    },
+    {
+     "idx": 6,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "vácuo do sistema",
+     "titulo": "Ferramentas e preparo: vácuo do sistema"
+    },
+    {
+     "idx": 7,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Execução passo a passo: diagnóstico elétrico"
+    },
+    {
+     "idx": 8,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "PMOC",
+     "titulo": "Prática, erros e ajustes: PMOC"
+    },
+    {
+     "idx": 9,
+     "mes": 0,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "compressor",
+     "titulo": "Aplicação completa: compressor"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de ciclo de refrigeração",
+   "aulas": [
+    {
+     "idx": 10,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "higienização",
+     "titulo": "Conceitos e diagnóstico: higienização"
+    },
+    {
+     "idx": 11,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "placas eletrônicas",
+     "titulo": "Ferramentas e preparo: placas eletrônicas"
+    },
+    {
+     "idx": 12,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Execução passo a passo: ciclo de refrigeração"
+    },
+    {
+     "idx": 13,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Prática, erros e ajustes: fluidos refrigerantes"
+    },
+    {
+     "idx": 14,
+     "mes": 0,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "instalação do split",
+     "titulo": "Aplicação completa: instalação do split"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de ciclo de refrigeração",
+   "aulas": [
+    {
+     "idx": 15,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "orçamento e contratos",
+     "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+    },
+    {
+     "idx": 16,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+    },
+    {
+     "idx": 17,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Execução passo a passo: dimensionamento de BTUs"
+    },
+    {
+     "idx": 18,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "vácuo do sistema",
+     "titulo": "Prática, erros e ajustes: vácuo do sistema"
+    },
+    {
+     "idx": 19,
+     "mes": 0,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Aplicação completa: diagnóstico elétrico"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "fp-002",
+ "titulo": "Refrigeração e Ar Condicionado",
+ "area": "form-pro-manut",
+ "descricao": "Instalação, manutenção e reparo de sistemas de refrigeração. Split, janela, central e comercial. Soldagem, vácuo, carga de gás e diagnóstico de defeitos.",
+ "duracao": "8 meses",
+ "nivel": "Iniciante",
+ "preco": 497,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}

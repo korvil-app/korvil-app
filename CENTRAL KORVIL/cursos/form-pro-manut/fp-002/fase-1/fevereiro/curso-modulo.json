@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "fevereiro",
+ "titulo": "Componentes do sistema",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de componentes do sistema",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "tubulação de cobre",
+     "titulo": "Conceitos e diagnóstico: tubulação de cobre"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "higienização",
+     "titulo": "Ferramentas e preparo: higienização"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "placas eletrônicas",
+     "titulo": "Execução passo a passo: placas eletrônicas"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Prática, erros e ajustes: ciclo de refrigeração"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Aplicação completa: fluidos refrigerantes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de componentes do sistema",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "soldagem",
+     "titulo": "Conceitos e diagnóstico: soldagem"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "orçamento e contratos",
+     "titulo": "Ferramentas e preparo: orçamento e contratos"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Execução passo a passo: condensadora e evaporadora"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Prática, erros e ajustes: dimensionamento de BTUs"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "vácuo do sistema",
+     "titulo": "Aplicação completa: vácuo do sistema"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de componentes do sistema",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "compressor",
+     "titulo": "Conceitos e diagnóstico: compressor"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "manifold e vacuômetro",
+     "titulo": "Ferramentas e preparo: manifold e vacuômetro"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "tubulação de cobre",
+     "titulo": "Execução passo a passo: tubulação de cobre"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "higienização",
+     "titulo": "Prática, erros e ajustes: higienização"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "placas eletrônicas",
+     "titulo": "Aplicação completa: placas eletrônicas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de componentes do sistema",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "instalação do split",
+     "titulo": "Conceitos e diagnóstico: instalação do split"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "carga de gás",
+     "titulo": "Ferramentas e preparo: carga de gás"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "soldagem",
+     "titulo": "Execução passo a passo: soldagem"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "orçamento e contratos",
+     "titulo": "Prática, erros e ajustes: orçamento e contratos"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Aplicação completa: condensadora e evaporadora"
+    }
+   ]
+  }
+ ]
+}

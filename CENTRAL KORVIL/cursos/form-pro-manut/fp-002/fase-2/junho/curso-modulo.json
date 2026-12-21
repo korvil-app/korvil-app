@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "junho",
+ "titulo": "Instalação de split",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de instalação de split",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Conceitos e diagnóstico: fluidos refrigerantes"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "instalação do split",
+     "titulo": "Ferramentas e preparo: instalação do split"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "carga de gás",
+     "titulo": "Execução passo a passo: carga de gás"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "soldagem",
+     "titulo": "Prática, erros e ajustes: soldagem"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "orçamento e contratos",
+     "titulo": "Aplicação completa: orçamento e contratos"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de instalação de split",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "vácuo do sistema",
+     "titulo": "Conceitos e diagnóstico: vácuo do sistema"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Ferramentas e preparo: diagnóstico elétrico"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "PMOC",
+     "titulo": "Execução passo a passo: PMOC"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "compressor",
+     "titulo": "Prática, erros e ajustes: compressor"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "manifold e vacuômetro",
+     "titulo": "Aplicação completa: manifold e vacuômetro"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de instalação de split",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "placas eletrônicas",
+     "titulo": "Conceitos e diagnóstico: placas eletrônicas"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Ferramentas e preparo: ciclo de refrigeração"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Execução passo a passo: fluidos refrigerantes"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "instalação do split",
+     "titulo": "Prática, erros e ajustes: instalação do split"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "carga de gás",
+     "titulo": "Aplicação completa: carga de gás"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de instalação de split",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Conceitos e diagnóstico: condensadora e evaporadora"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Ferramentas e preparo: dimensionamento de BTUs"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "vácuo do sistema",
+     "titulo": "Execução passo a passo: vácuo do sistema"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Prática, erros e ajustes: diagnóstico elétrico"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "PMOC",
+     "titulo": "Aplicação completa: PMOC"
+    }
+   ]
+  }
+ ]
+}

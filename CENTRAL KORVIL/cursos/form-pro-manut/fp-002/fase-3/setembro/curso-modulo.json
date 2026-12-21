@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "setembro",
+ "titulo": "Diagnóstico de defeitos",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de diagnóstico de defeitos",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "vácuo do sistema",
+     "titulo": "Conceitos e diagnóstico: vácuo do sistema"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Ferramentas e preparo: diagnóstico elétrico"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "PMOC",
+     "titulo": "Execução passo a passo: PMOC"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "compressor",
+     "titulo": "Prática, erros e ajustes: compressor"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "manifold e vacuômetro",
+     "titulo": "Aplicação completa: manifold e vacuômetro"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de diagnóstico de defeitos",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "placas eletrônicas",
+     "titulo": "Conceitos e diagnóstico: placas eletrônicas"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Ferramentas e preparo: ciclo de refrigeração"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Execução passo a passo: fluidos refrigerantes"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "instalação do split",
+     "titulo": "Prática, erros e ajustes: instalação do split"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "carga de gás",
+     "titulo": "Aplicação completa: carga de gás"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de diagnóstico de defeitos",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Conceitos e diagnóstico: condensadora e evaporadora"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Ferramentas e preparo: dimensionamento de BTUs"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "vácuo do sistema",
+     "titulo": "Execução passo a passo: vácuo do sistema"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Prática, erros e ajustes: diagnóstico elétrico"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "PMOC",
+     "titulo": "Aplicação completa: PMOC"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de diagnóstico de defeitos",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "tubulação de cobre",
+     "titulo": "Conceitos e diagnóstico: tubulação de cobre"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "higienização",
+     "titulo": "Ferramentas e preparo: higienização"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "placas eletrônicas",
+     "titulo": "Execução passo a passo: placas eletrônicas"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Prática, erros e ajustes: ciclo de refrigeração"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Aplicação completa: fluidos refrigerantes"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "novembro",
+ "titulo": "Sistemas comerciais, PMOC e profissão",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de sistemas comerciais, PMOC e profissão",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "instalação do split",
+     "titulo": "Conceitos e diagnóstico: instalação do split"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "carga de gás",
+     "titulo": "Ferramentas e preparo: carga de gás"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "soldagem",
+     "titulo": "Execução passo a passo: soldagem"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "orçamento e contratos",
+     "titulo": "Prática, erros e ajustes: orçamento e contratos"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Aplicação completa: condensadora e evaporadora"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de sistemas comerciais, PMOC e profissão",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Conceitos e diagnóstico: diagnóstico elétrico"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "PMOC",
+     "titulo": "Ferramentas e preparo: PMOC"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "compressor",
+     "titulo": "Execução passo a passo: compressor"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "manifold e vacuômetro",
+     "titulo": "Prática, erros e ajustes: manifold e vacuômetro"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "tubulação de cobre",
+     "titulo": "Aplicação completa: tubulação de cobre"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de sistemas comerciais, PMOC e profissão",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Conceitos e diagnóstico: ciclo de refrigeração"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Ferramentas e preparo: fluidos refrigerantes"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "instalação do split",
+     "titulo": "Execução passo a passo: instalação do split"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "carga de gás",
+     "titulo": "Prática, erros e ajustes: carga de gás"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "soldagem",
+     "titulo": "Aplicação completa: soldagem"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de sistemas comerciais, PMOC e profissão",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Conceitos e diagnóstico: dimensionamento de BTUs"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "vácuo do sistema",
+     "titulo": "Ferramentas e preparo: vácuo do sistema"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Execução passo a passo: diagnóstico elétrico"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "PMOC",
+     "titulo": "Prática, erros e ajustes: PMOC"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "compressor",
+     "titulo": "Aplicação completa: compressor"
+    }
+   ]
+  }
+ ]
+}

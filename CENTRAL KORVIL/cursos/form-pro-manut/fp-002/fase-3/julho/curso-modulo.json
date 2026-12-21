@@ -1,0 +1,195 @@
+{
+ "curso": "fp-002",
+ "mes": "julho",
+ "titulo": "Vácuo e carga de gás",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de vácuo e carga de gás",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "higienização",
+     "titulo": "Conceitos e diagnóstico: higienização"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "placas eletrônicas",
+     "titulo": "Ferramentas e preparo: placas eletrônicas"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Execução passo a passo: ciclo de refrigeração"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "fluidos refrigerantes",
+     "titulo": "Prática, erros e ajustes: fluidos refrigerantes"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "instalação do split",
+     "titulo": "Aplicação completa: instalação do split"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de vácuo e carga de gás",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "orçamento e contratos",
+     "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Execução passo a passo: dimensionamento de BTUs"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "vácuo do sistema",
+     "titulo": "Prática, erros e ajustes: vácuo do sistema"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "diagnóstico elétrico",
+     "titulo": "Aplicação completa: diagnóstico elétrico"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de vácuo e carga de gás",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "manifold e vacuômetro",
+     "titulo": "Conceitos e diagnóstico: manifold e vacuômetro"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "tubulação de cobre",
+     "titulo": "Ferramentas e preparo: tubulação de cobre"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "higienização",
+     "titulo": "Execução passo a passo: higienização"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "placas eletrônicas",
+     "titulo": "Prática, erros e ajustes: placas eletrônicas"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "ciclo de refrigeração",
+     "titulo": "Aplicação completa: ciclo de refrigeração"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de vácuo e carga de gás",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "carga de gás",
+     "titulo": "Conceitos e diagnóstico: carga de gás"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "soldagem",
+     "titulo": "Ferramentas e preparo: soldagem"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "orçamento e contratos",
+     "titulo": "Execução passo a passo: orçamento e contratos"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "condensadora e evaporadora",
+     "titulo": "Prática, erros e ajustes: condensadora e evaporadora"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "dimensionamento de BTUs",
+     "titulo": "Aplicação completa: dimensionamento de BTUs"
+    }
+   ]
+  }
+ ]
+}

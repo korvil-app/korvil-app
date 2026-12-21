@@ -1,0 +1,2223 @@
+{
+ "curso": "fp-002",
+ "titulo": "Refrigeração e Ar Condicionado",
+ "formacao": {
+  "curso": {
+   "id": "fp-002",
+   "t": "Refrigeração e Ar Condicionado",
+   "a": "form-pro-manut",
+   "p": 497,
+   "d": "8 meses",
+   "n": "Iniciante",
+   "desc": "Instalação, manutenção e reparo de sistemas de refrigeração. Split, janela, central e comercial. Soldagem, vácuo, carga de gás e diagnóstico de defeitos.",
+   "mods": [
+    [
+     "Ciclo de refrigeração",
+     [
+      "Componentes do sistema",
+      "Fluidos refrigerantes",
+      "Ferramentas e instrumentos"
+     ]
+    ],
+    [
+     "Instalação de split",
+     [
+      "Dimensionamento de BTUs",
+      "Instalação passo a passo",
+      "Vácuo e carga de gás"
+     ]
+    ],
+    [
+     "Manutenção e reparo",
+     [
+      "Limpeza e higienização",
+      "Diagnóstico de defeitos",
+      "Soldagem em tubulação"
+     ]
+    ],
+    [
+     "Comercial e profissão",
+     [
+      "Sistemas comerciais",
+      "PMOC e normas",
+      "Orçamento e contratos"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Ciclo de refrigeração",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ciclo de refrigeração",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Conceitos e diagnóstico: ciclo de refrigeração"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Ferramentas e preparo: fluidos refrigerantes"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "instalação do split",
+        "titulo": "Execução passo a passo: instalação do split"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "carga de gás",
+        "titulo": "Prática, erros e ajustes: carga de gás"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "soldagem",
+        "titulo": "Aplicação completa: soldagem"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ciclo de refrigeração",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Conceitos e diagnóstico: dimensionamento de BTUs"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "vácuo do sistema",
+        "titulo": "Ferramentas e preparo: vácuo do sistema"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Execução passo a passo: diagnóstico elétrico"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "PMOC",
+        "titulo": "Prática, erros e ajustes: PMOC"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "compressor",
+        "titulo": "Aplicação completa: compressor"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ciclo de refrigeração",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "higienização",
+        "titulo": "Conceitos e diagnóstico: higienização"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "placas eletrônicas",
+        "titulo": "Ferramentas e preparo: placas eletrônicas"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Execução passo a passo: ciclo de refrigeração"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Prática, erros e ajustes: fluidos refrigerantes"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "instalação do split",
+        "titulo": "Aplicação completa: instalação do split"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ciclo de refrigeração",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "orçamento e contratos",
+        "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Execução passo a passo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "vácuo do sistema",
+        "titulo": "Prática, erros e ajustes: vácuo do sistema"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Aplicação completa: diagnóstico elétrico"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Componentes do sistema",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de componentes do sistema",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "tubulação de cobre",
+        "titulo": "Conceitos e diagnóstico: tubulação de cobre"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "higienização",
+        "titulo": "Ferramentas e preparo: higienização"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "placas eletrônicas",
+        "titulo": "Execução passo a passo: placas eletrônicas"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Prática, erros e ajustes: ciclo de refrigeração"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Aplicação completa: fluidos refrigerantes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de componentes do sistema",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "soldagem",
+        "titulo": "Conceitos e diagnóstico: soldagem"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "orçamento e contratos",
+        "titulo": "Ferramentas e preparo: orçamento e contratos"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Execução passo a passo: condensadora e evaporadora"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Prática, erros e ajustes: dimensionamento de BTUs"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "vácuo do sistema",
+        "titulo": "Aplicação completa: vácuo do sistema"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de componentes do sistema",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "compressor",
+        "titulo": "Conceitos e diagnóstico: compressor"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Ferramentas e preparo: manifold e vacuômetro"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "tubulação de cobre",
+        "titulo": "Execução passo a passo: tubulação de cobre"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "higienização",
+        "titulo": "Prática, erros e ajustes: higienização"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "placas eletrônicas",
+        "titulo": "Aplicação completa: placas eletrônicas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de componentes do sistema",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "instalação do split",
+        "titulo": "Conceitos e diagnóstico: instalação do split"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "carga de gás",
+        "titulo": "Ferramentas e preparo: carga de gás"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "soldagem",
+        "titulo": "Execução passo a passo: soldagem"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "orçamento e contratos",
+        "titulo": "Prática, erros e ajustes: orçamento e contratos"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Aplicação completa: condensadora e evaporadora"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Fluidos refrigerantes",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de fluidos refrigerantes",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "PMOC",
+        "titulo": "Conceitos e diagnóstico: PMOC"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "compressor",
+        "titulo": "Ferramentas e preparo: compressor"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Execução passo a passo: manifold e vacuômetro"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "tubulação de cobre",
+        "titulo": "Prática, erros e ajustes: tubulação de cobre"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "higienização",
+        "titulo": "Aplicação completa: higienização"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de fluidos refrigerantes",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Conceitos e diagnóstico: fluidos refrigerantes"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "instalação do split",
+        "titulo": "Ferramentas e preparo: instalação do split"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "carga de gás",
+        "titulo": "Execução passo a passo: carga de gás"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "soldagem",
+        "titulo": "Prática, erros e ajustes: soldagem"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "orçamento e contratos",
+        "titulo": "Aplicação completa: orçamento e contratos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de fluidos refrigerantes",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "vácuo do sistema",
+        "titulo": "Conceitos e diagnóstico: vácuo do sistema"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Ferramentas e preparo: diagnóstico elétrico"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "PMOC",
+        "titulo": "Execução passo a passo: PMOC"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "compressor",
+        "titulo": "Prática, erros e ajustes: compressor"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Aplicação completa: manifold e vacuômetro"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de fluidos refrigerantes",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "placas eletrônicas",
+        "titulo": "Conceitos e diagnóstico: placas eletrônicas"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Ferramentas e preparo: ciclo de refrigeração"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Execução passo a passo: fluidos refrigerantes"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "instalação do split",
+        "titulo": "Prática, erros e ajustes: instalação do split"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "carga de gás",
+        "titulo": "Aplicação completa: carga de gás"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Ferramentas e instrumentos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ferramentas e instrumentos",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Conceitos e diagnóstico: dimensionamento de BTUs"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "vácuo do sistema",
+        "titulo": "Ferramentas e preparo: vácuo do sistema"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Execução passo a passo: diagnóstico elétrico"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "PMOC",
+        "titulo": "Prática, erros e ajustes: PMOC"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "compressor",
+        "titulo": "Aplicação completa: compressor"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ferramentas e instrumentos",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "higienização",
+        "titulo": "Conceitos e diagnóstico: higienização"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "placas eletrônicas",
+        "titulo": "Ferramentas e preparo: placas eletrônicas"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Execução passo a passo: ciclo de refrigeração"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Prática, erros e ajustes: fluidos refrigerantes"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "instalação do split",
+        "titulo": "Aplicação completa: instalação do split"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ferramentas e instrumentos",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "orçamento e contratos",
+        "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Execução passo a passo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "vácuo do sistema",
+        "titulo": "Prática, erros e ajustes: vácuo do sistema"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Aplicação completa: diagnóstico elétrico"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ferramentas e instrumentos",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Conceitos e diagnóstico: manifold e vacuômetro"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "tubulação de cobre",
+        "titulo": "Ferramentas e preparo: tubulação de cobre"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "higienização",
+        "titulo": "Execução passo a passo: higienização"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "placas eletrônicas",
+        "titulo": "Prática, erros e ajustes: placas eletrônicas"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Aplicação completa: ciclo de refrigeração"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Dimensionamento de BTUs",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de dimensionamento de BTUs",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "soldagem",
+        "titulo": "Conceitos e diagnóstico: soldagem"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "orçamento e contratos",
+        "titulo": "Ferramentas e preparo: orçamento e contratos"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Execução passo a passo: condensadora e evaporadora"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Prática, erros e ajustes: dimensionamento de BTUs"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "vácuo do sistema",
+        "titulo": "Aplicação completa: vácuo do sistema"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de dimensionamento de BTUs",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "compressor",
+        "titulo": "Conceitos e diagnóstico: compressor"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Ferramentas e preparo: manifold e vacuômetro"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "tubulação de cobre",
+        "titulo": "Execução passo a passo: tubulação de cobre"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "higienização",
+        "titulo": "Prática, erros e ajustes: higienização"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "placas eletrônicas",
+        "titulo": "Aplicação completa: placas eletrônicas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de dimensionamento de BTUs",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "instalação do split",
+        "titulo": "Conceitos e diagnóstico: instalação do split"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "carga de gás",
+        "titulo": "Ferramentas e preparo: carga de gás"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "soldagem",
+        "titulo": "Execução passo a passo: soldagem"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "orçamento e contratos",
+        "titulo": "Prática, erros e ajustes: orçamento e contratos"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Aplicação completa: condensadora e evaporadora"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de dimensionamento de BTUs",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Conceitos e diagnóstico: diagnóstico elétrico"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "PMOC",
+        "titulo": "Ferramentas e preparo: PMOC"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "compressor",
+        "titulo": "Execução passo a passo: compressor"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Prática, erros e ajustes: manifold e vacuômetro"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "tubulação de cobre",
+        "titulo": "Aplicação completa: tubulação de cobre"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Instalação de split",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de instalação de split",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Conceitos e diagnóstico: fluidos refrigerantes"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "instalação do split",
+        "titulo": "Ferramentas e preparo: instalação do split"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "carga de gás",
+        "titulo": "Execução passo a passo: carga de gás"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "soldagem",
+        "titulo": "Prática, erros e ajustes: soldagem"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "orçamento e contratos",
+        "titulo": "Aplicação completa: orçamento e contratos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de instalação de split",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "vácuo do sistema",
+        "titulo": "Conceitos e diagnóstico: vácuo do sistema"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Ferramentas e preparo: diagnóstico elétrico"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "PMOC",
+        "titulo": "Execução passo a passo: PMOC"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "compressor",
+        "titulo": "Prática, erros e ajustes: compressor"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Aplicação completa: manifold e vacuômetro"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de instalação de split",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "placas eletrônicas",
+        "titulo": "Conceitos e diagnóstico: placas eletrônicas"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Ferramentas e preparo: ciclo de refrigeração"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Execução passo a passo: fluidos refrigerantes"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "instalação do split",
+        "titulo": "Prática, erros e ajustes: instalação do split"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "carga de gás",
+        "titulo": "Aplicação completa: carga de gás"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de instalação de split",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Conceitos e diagnóstico: condensadora e evaporadora"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Ferramentas e preparo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "vácuo do sistema",
+        "titulo": "Execução passo a passo: vácuo do sistema"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Prática, erros e ajustes: diagnóstico elétrico"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "PMOC",
+        "titulo": "Aplicação completa: PMOC"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Vácuo e carga de gás",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de vácuo e carga de gás",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "higienização",
+        "titulo": "Conceitos e diagnóstico: higienização"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "placas eletrônicas",
+        "titulo": "Ferramentas e preparo: placas eletrônicas"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Execução passo a passo: ciclo de refrigeração"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Prática, erros e ajustes: fluidos refrigerantes"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "instalação do split",
+        "titulo": "Aplicação completa: instalação do split"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de vácuo e carga de gás",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "orçamento e contratos",
+        "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Execução passo a passo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "vácuo do sistema",
+        "titulo": "Prática, erros e ajustes: vácuo do sistema"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Aplicação completa: diagnóstico elétrico"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de vácuo e carga de gás",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Conceitos e diagnóstico: manifold e vacuômetro"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "tubulação de cobre",
+        "titulo": "Ferramentas e preparo: tubulação de cobre"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "higienização",
+        "titulo": "Execução passo a passo: higienização"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "placas eletrônicas",
+        "titulo": "Prática, erros e ajustes: placas eletrônicas"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Aplicação completa: ciclo de refrigeração"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de vácuo e carga de gás",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "carga de gás",
+        "titulo": "Conceitos e diagnóstico: carga de gás"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "soldagem",
+        "titulo": "Ferramentas e preparo: soldagem"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "orçamento e contratos",
+        "titulo": "Execução passo a passo: orçamento e contratos"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Prática, erros e ajustes: condensadora e evaporadora"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Aplicação completa: dimensionamento de BTUs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Limpeza e higienização",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de limpeza e higienização",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "compressor",
+        "titulo": "Conceitos e diagnóstico: compressor"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Ferramentas e preparo: manifold e vacuômetro"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "tubulação de cobre",
+        "titulo": "Execução passo a passo: tubulação de cobre"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "higienização",
+        "titulo": "Prática, erros e ajustes: higienização"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "placas eletrônicas",
+        "titulo": "Aplicação completa: placas eletrônicas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de limpeza e higienização",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "instalação do split",
+        "titulo": "Conceitos e diagnóstico: instalação do split"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "carga de gás",
+        "titulo": "Ferramentas e preparo: carga de gás"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "soldagem",
+        "titulo": "Execução passo a passo: soldagem"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "orçamento e contratos",
+        "titulo": "Prática, erros e ajustes: orçamento e contratos"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Aplicação completa: condensadora e evaporadora"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de limpeza e higienização",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Conceitos e diagnóstico: diagnóstico elétrico"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "PMOC",
+        "titulo": "Ferramentas e preparo: PMOC"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "compressor",
+        "titulo": "Execução passo a passo: compressor"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Prática, erros e ajustes: manifold e vacuômetro"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "tubulação de cobre",
+        "titulo": "Aplicação completa: tubulação de cobre"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de limpeza e higienização",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Conceitos e diagnóstico: ciclo de refrigeração"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Ferramentas e preparo: fluidos refrigerantes"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "instalação do split",
+        "titulo": "Execução passo a passo: instalação do split"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "carga de gás",
+        "titulo": "Prática, erros e ajustes: carga de gás"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "soldagem",
+        "titulo": "Aplicação completa: soldagem"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Diagnóstico de defeitos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de diagnóstico de defeitos",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "vácuo do sistema",
+        "titulo": "Conceitos e diagnóstico: vácuo do sistema"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Ferramentas e preparo: diagnóstico elétrico"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "PMOC",
+        "titulo": "Execução passo a passo: PMOC"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "compressor",
+        "titulo": "Prática, erros e ajustes: compressor"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Aplicação completa: manifold e vacuômetro"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de diagnóstico de defeitos",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "placas eletrônicas",
+        "titulo": "Conceitos e diagnóstico: placas eletrônicas"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Ferramentas e preparo: ciclo de refrigeração"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Execução passo a passo: fluidos refrigerantes"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "instalação do split",
+        "titulo": "Prática, erros e ajustes: instalação do split"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "carga de gás",
+        "titulo": "Aplicação completa: carga de gás"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de diagnóstico de defeitos",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Conceitos e diagnóstico: condensadora e evaporadora"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Ferramentas e preparo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "vácuo do sistema",
+        "titulo": "Execução passo a passo: vácuo do sistema"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Prática, erros e ajustes: diagnóstico elétrico"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "PMOC",
+        "titulo": "Aplicação completa: PMOC"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de diagnóstico de defeitos",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "tubulação de cobre",
+        "titulo": "Conceitos e diagnóstico: tubulação de cobre"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "higienização",
+        "titulo": "Ferramentas e preparo: higienização"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "placas eletrônicas",
+        "titulo": "Execução passo a passo: placas eletrônicas"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Prática, erros e ajustes: ciclo de refrigeração"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Aplicação completa: fluidos refrigerantes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Soldagem em tubulação",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de soldagem em tubulação",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "orçamento e contratos",
+        "titulo": "Conceitos e diagnóstico: orçamento e contratos"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Ferramentas e preparo: condensadora e evaporadora"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Execução passo a passo: dimensionamento de BTUs"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "vácuo do sistema",
+        "titulo": "Prática, erros e ajustes: vácuo do sistema"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Aplicação completa: diagnóstico elétrico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de soldagem em tubulação",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Conceitos e diagnóstico: manifold e vacuômetro"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "tubulação de cobre",
+        "titulo": "Ferramentas e preparo: tubulação de cobre"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "higienização",
+        "titulo": "Execução passo a passo: higienização"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "placas eletrônicas",
+        "titulo": "Prática, erros e ajustes: placas eletrônicas"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Aplicação completa: ciclo de refrigeração"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de soldagem em tubulação",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "carga de gás",
+        "titulo": "Conceitos e diagnóstico: carga de gás"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "soldagem",
+        "titulo": "Ferramentas e preparo: soldagem"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "orçamento e contratos",
+        "titulo": "Execução passo a passo: orçamento e contratos"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Prática, erros e ajustes: condensadora e evaporadora"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Aplicação completa: dimensionamento de BTUs"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de soldagem em tubulação",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "PMOC",
+        "titulo": "Conceitos e diagnóstico: PMOC"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "compressor",
+        "titulo": "Ferramentas e preparo: compressor"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Execução passo a passo: manifold e vacuômetro"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "tubulação de cobre",
+        "titulo": "Prática, erros e ajustes: tubulação de cobre"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "higienização",
+        "titulo": "Aplicação completa: higienização"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Sistemas comerciais, PMOC e profissão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de sistemas comerciais, PMOC e profissão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "instalação do split",
+        "titulo": "Conceitos e diagnóstico: instalação do split"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "carga de gás",
+        "titulo": "Ferramentas e preparo: carga de gás"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "soldagem",
+        "titulo": "Execução passo a passo: soldagem"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "orçamento e contratos",
+        "titulo": "Prática, erros e ajustes: orçamento e contratos"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "condensadora e evaporadora",
+        "titulo": "Aplicação completa: condensadora e evaporadora"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de sistemas comerciais, PMOC e profissão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Conceitos e diagnóstico: diagnóstico elétrico"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "PMOC",
+        "titulo": "Ferramentas e preparo: PMOC"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "compressor",
+        "titulo": "Execução passo a passo: compressor"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "manifold e vacuômetro",
+        "titulo": "Prática, erros e ajustes: manifold e vacuômetro"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "tubulação de cobre",
+        "titulo": "Aplicação completa: tubulação de cobre"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de sistemas comerciais, PMOC e profissão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "ciclo de refrigeração",
+        "titulo": "Conceitos e diagnóstico: ciclo de refrigeração"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "fluidos refrigerantes",
+        "titulo": "Ferramentas e preparo: fluidos refrigerantes"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "instalação do split",
+        "titulo": "Execução passo a passo: instalação do split"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "carga de gás",
+        "titulo": "Prática, erros e ajustes: carga de gás"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "soldagem",
+        "titulo": "Aplicação completa: soldagem"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de sistemas comerciais, PMOC e profissão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "dimensionamento de BTUs",
+        "titulo": "Conceitos e diagnóstico: dimensionamento de BTUs"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "vácuo do sistema",
+        "titulo": "Ferramentas e preparo: vácuo do sistema"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "diagnóstico elétrico",
+        "titulo": "Execução passo a passo: diagnóstico elétrico"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "PMOC",
+        "titulo": "Prática, erros e ajustes: PMOC"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "compressor",
+        "titulo": "Aplicação completa: compressor"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}
