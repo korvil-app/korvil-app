@@ -1,0 +1,2224 @@
+{
+ "curso": "fp-001",
+ "titulo": "Manutenção Industrial Mecânica",
+ "formacao": {
+  "curso": {
+   "id": "fp-001",
+   "t": "Manutenção Industrial Mecânica",
+   "a": "form-pro-manut",
+   "p": 597,
+   "d": "10 meses",
+   "n": "Intermediário",
+   "dest": 1,
+   "desc": "Formação profissional em manutenção mecânica industrial. Lubrificação, alinhamento, troca de rolamentos, planos de manutenção preventiva e preditiva. NR-12 inclusa.",
+   "mods": [
+    [
+     "Base mecânica industrial",
+     [
+      "Elementos de máquinas",
+      "Leitura de desenho técnico",
+      "NR-12 e segurança"
+     ]
+    ],
+    [
+     "Lubrificação e rolamentos",
+     [
+      "Tipos de lubrificantes",
+      "Troca e montagem de rolamentos",
+      "Alinhamento de eixos"
+     ]
+    ],
+    [
+     "Manutenção planejada",
+     [
+      "Preventiva e preditiva",
+      "Análise de vibração",
+      "Plano de manutenção"
+     ]
+    ],
+    [
+     "Gestão da manutenção",
+     [
+      "Indicadores MTBF e MTTR",
+      "Estoque de peças críticas",
+      "Relatórios técnicos"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Base mecânica industrial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de base mecânica industrial",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "elementos de máquinas",
+        "titulo": "Conceitos e diagnóstico: elementos de máquinas"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Ferramentas e preparo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "alinhamento de eixos",
+        "titulo": "Execução passo a passo: alinhamento de eixos"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "preventiva",
+        "titulo": "Prática, erros e ajustes: preventiva"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "plano de manutenção",
+        "titulo": "Aplicação completa: plano de manutenção"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de base mecânica industrial",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "rolamentos",
+        "titulo": "Conceitos e diagnóstico: rolamentos"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "correias e correntes",
+        "titulo": "Ferramentas e preparo: correias e correntes"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "análise de vibração",
+        "titulo": "Execução passo a passo: análise de vibração"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "peças críticas",
+        "titulo": "Prática, erros e ajustes: peças críticas"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "desenho técnico",
+        "titulo": "Aplicação completa: desenho técnico"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de base mecânica industrial",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "preditiva",
+        "titulo": "Conceitos e diagnóstico: preditiva"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "MTBF e MTTR",
+        "titulo": "Ferramentas e preparo: MTBF e MTTR"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "elementos de máquinas",
+        "titulo": "Execução passo a passo: elementos de máquinas"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Prática, erros e ajustes: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "alinhamento de eixos",
+        "titulo": "Aplicação completa: alinhamento de eixos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de base mecânica industrial",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "relatório técnico",
+        "titulo": "Conceitos e diagnóstico: relatório técnico"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "NR-12",
+        "titulo": "Ferramentas e preparo: NR-12"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "rolamentos",
+        "titulo": "Execução passo a passo: rolamentos"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "correias e correntes",
+        "titulo": "Prática, erros e ajustes: correias e correntes"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "análise de vibração",
+        "titulo": "Aplicação completa: análise de vibração"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Elementos de máquinas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de elementos de máquinas",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "acoplamentos",
+        "titulo": "Conceitos e diagnóstico: acoplamentos"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "preditiva",
+        "titulo": "Ferramentas e preparo: preditiva"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "MTBF e MTTR",
+        "titulo": "Execução passo a passo: MTBF e MTTR"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "elementos de máquinas",
+        "titulo": "Prática, erros e ajustes: elementos de máquinas"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Aplicação completa: bloqueio e etiquetagem"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de elementos de máquinas",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "plano de manutenção",
+        "titulo": "Conceitos e diagnóstico: plano de manutenção"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "relatório técnico",
+        "titulo": "Ferramentas e preparo: relatório técnico"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "NR-12",
+        "titulo": "Execução passo a passo: NR-12"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "rolamentos",
+        "titulo": "Prática, erros e ajustes: rolamentos"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "correias e correntes",
+        "titulo": "Aplicação completa: correias e correntes"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de elementos de máquinas",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "desenho técnico",
+        "titulo": "Conceitos e diagnóstico: desenho técnico"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "lubrificantes",
+        "titulo": "Ferramentas e preparo: lubrificantes"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "acoplamentos",
+        "titulo": "Execução passo a passo: acoplamentos"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "preditiva",
+        "titulo": "Prática, erros e ajustes: preditiva"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "MTBF e MTTR",
+        "titulo": "Aplicação completa: MTBF e MTTR"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de elementos de máquinas",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "alinhamento de eixos",
+        "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "preventiva",
+        "titulo": "Ferramentas e preparo: preventiva"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "plano de manutenção",
+        "titulo": "Execução passo a passo: plano de manutenção"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "relatório técnico",
+        "titulo": "Prática, erros e ajustes: relatório técnico"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "NR-12",
+        "titulo": "Aplicação completa: NR-12"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Leitura de desenho técnico",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de leitura de desenho técnico",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "peças críticas",
+        "titulo": "Conceitos e diagnóstico: peças críticas"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "desenho técnico",
+        "titulo": "Ferramentas e preparo: desenho técnico"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "lubrificantes",
+        "titulo": "Execução passo a passo: lubrificantes"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "acoplamentos",
+        "titulo": "Prática, erros e ajustes: acoplamentos"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "preditiva",
+        "titulo": "Aplicação completa: preditiva"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de leitura de desenho técnico",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Conceitos e diagnóstico: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "alinhamento de eixos",
+        "titulo": "Ferramentas e preparo: alinhamento de eixos"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "preventiva",
+        "titulo": "Execução passo a passo: preventiva"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "plano de manutenção",
+        "titulo": "Prática, erros e ajustes: plano de manutenção"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "relatório técnico",
+        "titulo": "Aplicação completa: relatório técnico"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de leitura de desenho técnico",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "correias e correntes",
+        "titulo": "Conceitos e diagnóstico: correias e correntes"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "análise de vibração",
+        "titulo": "Ferramentas e preparo: análise de vibração"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "peças críticas",
+        "titulo": "Execução passo a passo: peças críticas"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "desenho técnico",
+        "titulo": "Prática, erros e ajustes: desenho técnico"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "lubrificantes",
+        "titulo": "Aplicação completa: lubrificantes"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de leitura de desenho técnico",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "MTBF e MTTR",
+        "titulo": "Conceitos e diagnóstico: MTBF e MTTR"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "elementos de máquinas",
+        "titulo": "Ferramentas e preparo: elementos de máquinas"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Execução passo a passo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "alinhamento de eixos",
+        "titulo": "Prática, erros e ajustes: alinhamento de eixos"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "preventiva",
+        "titulo": "Aplicação completa: preventiva"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "NR-12 e segurança em máquinas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de nR-12 e segurança em máquinas",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "rolamentos",
+        "titulo": "Conceitos e diagnóstico: rolamentos"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "correias e correntes",
+        "titulo": "Ferramentas e preparo: correias e correntes"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "análise de vibração",
+        "titulo": "Execução passo a passo: análise de vibração"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "peças críticas",
+        "titulo": "Prática, erros e ajustes: peças críticas"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "desenho técnico",
+        "titulo": "Aplicação completa: desenho técnico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de nR-12 e segurança em máquinas",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "preditiva",
+        "titulo": "Conceitos e diagnóstico: preditiva"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "MTBF e MTTR",
+        "titulo": "Ferramentas e preparo: MTBF e MTTR"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "elementos de máquinas",
+        "titulo": "Execução passo a passo: elementos de máquinas"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Prática, erros e ajustes: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "alinhamento de eixos",
+        "titulo": "Aplicação completa: alinhamento de eixos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de nR-12 e segurança em máquinas",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "relatório técnico",
+        "titulo": "Conceitos e diagnóstico: relatório técnico"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "NR-12",
+        "titulo": "Ferramentas e preparo: NR-12"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "rolamentos",
+        "titulo": "Execução passo a passo: rolamentos"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "correias e correntes",
+        "titulo": "Prática, erros e ajustes: correias e correntes"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "análise de vibração",
+        "titulo": "Aplicação completa: análise de vibração"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de nR-12 e segurança em máquinas",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "lubrificantes",
+        "titulo": "Conceitos e diagnóstico: lubrificantes"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "acoplamentos",
+        "titulo": "Ferramentas e preparo: acoplamentos"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "preditiva",
+        "titulo": "Execução passo a passo: preditiva"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "MTBF e MTTR",
+        "titulo": "Prática, erros e ajustes: MTBF e MTTR"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "elementos de máquinas",
+        "titulo": "Aplicação completa: elementos de máquinas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Lubrificação industrial",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de lubrificação industrial",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "plano de manutenção",
+        "titulo": "Conceitos e diagnóstico: plano de manutenção"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "relatório técnico",
+        "titulo": "Ferramentas e preparo: relatório técnico"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "NR-12",
+        "titulo": "Execução passo a passo: NR-12"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "rolamentos",
+        "titulo": "Prática, erros e ajustes: rolamentos"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "correias e correntes",
+        "titulo": "Aplicação completa: correias e correntes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de lubrificação industrial",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "desenho técnico",
+        "titulo": "Conceitos e diagnóstico: desenho técnico"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "lubrificantes",
+        "titulo": "Ferramentas e preparo: lubrificantes"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "acoplamentos",
+        "titulo": "Execução passo a passo: acoplamentos"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "preditiva",
+        "titulo": "Prática, erros e ajustes: preditiva"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "MTBF e MTTR",
+        "titulo": "Aplicação completa: MTBF e MTTR"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de lubrificação industrial",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "alinhamento de eixos",
+        "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "preventiva",
+        "titulo": "Ferramentas e preparo: preventiva"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "plano de manutenção",
+        "titulo": "Execução passo a passo: plano de manutenção"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "relatório técnico",
+        "titulo": "Prática, erros e ajustes: relatório técnico"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "NR-12",
+        "titulo": "Aplicação completa: NR-12"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de lubrificação industrial",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "análise de vibração",
+        "titulo": "Conceitos e diagnóstico: análise de vibração"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "peças críticas",
+        "titulo": "Ferramentas e preparo: peças críticas"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "desenho técnico",
+        "titulo": "Execução passo a passo: desenho técnico"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "lubrificantes",
+        "titulo": "Prática, erros e ajustes: lubrificantes"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "acoplamentos",
+        "titulo": "Aplicação completa: acoplamentos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Rolamentos: montagem e troca",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de rolamentos: montagem e troca",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Conceitos e diagnóstico: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "alinhamento de eixos",
+        "titulo": "Ferramentas e preparo: alinhamento de eixos"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "preventiva",
+        "titulo": "Execução passo a passo: preventiva"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "plano de manutenção",
+        "titulo": "Prática, erros e ajustes: plano de manutenção"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "relatório técnico",
+        "titulo": "Aplicação completa: relatório técnico"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de rolamentos: montagem e troca",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "correias e correntes",
+        "titulo": "Conceitos e diagnóstico: correias e correntes"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "análise de vibração",
+        "titulo": "Ferramentas e preparo: análise de vibração"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "peças críticas",
+        "titulo": "Execução passo a passo: peças críticas"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "desenho técnico",
+        "titulo": "Prática, erros e ajustes: desenho técnico"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "lubrificantes",
+        "titulo": "Aplicação completa: lubrificantes"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de rolamentos: montagem e troca",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "MTBF e MTTR",
+        "titulo": "Conceitos e diagnóstico: MTBF e MTTR"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "elementos de máquinas",
+        "titulo": "Ferramentas e preparo: elementos de máquinas"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Execução passo a passo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "alinhamento de eixos",
+        "titulo": "Prática, erros e ajustes: alinhamento de eixos"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "preventiva",
+        "titulo": "Aplicação completa: preventiva"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de rolamentos: montagem e troca",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "NR-12",
+        "titulo": "Conceitos e diagnóstico: NR-12"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "rolamentos",
+        "titulo": "Ferramentas e preparo: rolamentos"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "correias e correntes",
+        "titulo": "Execução passo a passo: correias e correntes"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "análise de vibração",
+        "titulo": "Prática, erros e ajustes: análise de vibração"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "peças críticas",
+        "titulo": "Aplicação completa: peças críticas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Alinhamento de eixos",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de alinhamento de eixos",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "preditiva",
+        "titulo": "Conceitos e diagnóstico: preditiva"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "MTBF e MTTR",
+        "titulo": "Ferramentas e preparo: MTBF e MTTR"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "elementos de máquinas",
+        "titulo": "Execução passo a passo: elementos de máquinas"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Prática, erros e ajustes: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "alinhamento de eixos",
+        "titulo": "Aplicação completa: alinhamento de eixos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de alinhamento de eixos",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "relatório técnico",
+        "titulo": "Conceitos e diagnóstico: relatório técnico"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "NR-12",
+        "titulo": "Ferramentas e preparo: NR-12"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "rolamentos",
+        "titulo": "Execução passo a passo: rolamentos"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "correias e correntes",
+        "titulo": "Prática, erros e ajustes: correias e correntes"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "análise de vibração",
+        "titulo": "Aplicação completa: análise de vibração"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de alinhamento de eixos",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "lubrificantes",
+        "titulo": "Conceitos e diagnóstico: lubrificantes"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "acoplamentos",
+        "titulo": "Ferramentas e preparo: acoplamentos"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "preditiva",
+        "titulo": "Execução passo a passo: preditiva"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "MTBF e MTTR",
+        "titulo": "Prática, erros e ajustes: MTBF e MTTR"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "elementos de máquinas",
+        "titulo": "Aplicação completa: elementos de máquinas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de alinhamento de eixos",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "preventiva",
+        "titulo": "Conceitos e diagnóstico: preventiva"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "plano de manutenção",
+        "titulo": "Ferramentas e preparo: plano de manutenção"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "relatório técnico",
+        "titulo": "Execução passo a passo: relatório técnico"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "NR-12",
+        "titulo": "Prática, erros e ajustes: NR-12"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "rolamentos",
+        "titulo": "Aplicação completa: rolamentos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Manutenção preventiva",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de manutenção preventiva",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "desenho técnico",
+        "titulo": "Conceitos e diagnóstico: desenho técnico"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "lubrificantes",
+        "titulo": "Ferramentas e preparo: lubrificantes"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "acoplamentos",
+        "titulo": "Execução passo a passo: acoplamentos"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "preditiva",
+        "titulo": "Prática, erros e ajustes: preditiva"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "MTBF e MTTR",
+        "titulo": "Aplicação completa: MTBF e MTTR"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de manutenção preventiva",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "alinhamento de eixos",
+        "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "preventiva",
+        "titulo": "Ferramentas e preparo: preventiva"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "plano de manutenção",
+        "titulo": "Execução passo a passo: plano de manutenção"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "relatório técnico",
+        "titulo": "Prática, erros e ajustes: relatório técnico"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "NR-12",
+        "titulo": "Aplicação completa: NR-12"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de manutenção preventiva",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "análise de vibração",
+        "titulo": "Conceitos e diagnóstico: análise de vibração"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "peças críticas",
+        "titulo": "Ferramentas e preparo: peças críticas"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "desenho técnico",
+        "titulo": "Execução passo a passo: desenho técnico"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "lubrificantes",
+        "titulo": "Prática, erros e ajustes: lubrificantes"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "acoplamentos",
+        "titulo": "Aplicação completa: acoplamentos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de manutenção preventiva",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "elementos de máquinas",
+        "titulo": "Conceitos e diagnóstico: elementos de máquinas"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Ferramentas e preparo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "alinhamento de eixos",
+        "titulo": "Execução passo a passo: alinhamento de eixos"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "preventiva",
+        "titulo": "Prática, erros e ajustes: preventiva"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "plano de manutenção",
+        "titulo": "Aplicação completa: plano de manutenção"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Manutenção preditiva e vibração",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de manutenção preditiva e vibração",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "correias e correntes",
+        "titulo": "Conceitos e diagnóstico: correias e correntes"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "análise de vibração",
+        "titulo": "Ferramentas e preparo: análise de vibração"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "peças críticas",
+        "titulo": "Execução passo a passo: peças críticas"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "desenho técnico",
+        "titulo": "Prática, erros e ajustes: desenho técnico"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "lubrificantes",
+        "titulo": "Aplicação completa: lubrificantes"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de manutenção preditiva e vibração",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "MTBF e MTTR",
+        "titulo": "Conceitos e diagnóstico: MTBF e MTTR"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "elementos de máquinas",
+        "titulo": "Ferramentas e preparo: elementos de máquinas"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Execução passo a passo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "alinhamento de eixos",
+        "titulo": "Prática, erros e ajustes: alinhamento de eixos"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "preventiva",
+        "titulo": "Aplicação completa: preventiva"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de manutenção preditiva e vibração",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "NR-12",
+        "titulo": "Conceitos e diagnóstico: NR-12"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "rolamentos",
+        "titulo": "Ferramentas e preparo: rolamentos"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "correias e correntes",
+        "titulo": "Execução passo a passo: correias e correntes"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "análise de vibração",
+        "titulo": "Prática, erros e ajustes: análise de vibração"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "peças críticas",
+        "titulo": "Aplicação completa: peças críticas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de manutenção preditiva e vibração",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "acoplamentos",
+        "titulo": "Conceitos e diagnóstico: acoplamentos"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "preditiva",
+        "titulo": "Ferramentas e preparo: preditiva"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "MTBF e MTTR",
+        "titulo": "Execução passo a passo: MTBF e MTTR"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "elementos de máquinas",
+        "titulo": "Prática, erros e ajustes: elementos de máquinas"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Aplicação completa: bloqueio e etiquetagem"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Plano de manutenção",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de plano de manutenção",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "relatório técnico",
+        "titulo": "Conceitos e diagnóstico: relatório técnico"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "NR-12",
+        "titulo": "Ferramentas e preparo: NR-12"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "rolamentos",
+        "titulo": "Execução passo a passo: rolamentos"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "correias e correntes",
+        "titulo": "Prática, erros e ajustes: correias e correntes"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "análise de vibração",
+        "titulo": "Aplicação completa: análise de vibração"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de plano de manutenção",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "lubrificantes",
+        "titulo": "Conceitos e diagnóstico: lubrificantes"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "acoplamentos",
+        "titulo": "Ferramentas e preparo: acoplamentos"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "preditiva",
+        "titulo": "Execução passo a passo: preditiva"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "MTBF e MTTR",
+        "titulo": "Prática, erros e ajustes: MTBF e MTTR"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "elementos de máquinas",
+        "titulo": "Aplicação completa: elementos de máquinas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de plano de manutenção",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "preventiva",
+        "titulo": "Conceitos e diagnóstico: preventiva"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "plano de manutenção",
+        "titulo": "Ferramentas e preparo: plano de manutenção"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "relatório técnico",
+        "titulo": "Execução passo a passo: relatório técnico"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "NR-12",
+        "titulo": "Prática, erros e ajustes: NR-12"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "rolamentos",
+        "titulo": "Aplicação completa: rolamentos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de plano de manutenção",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "peças críticas",
+        "titulo": "Conceitos e diagnóstico: peças críticas"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "desenho técnico",
+        "titulo": "Ferramentas e preparo: desenho técnico"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "lubrificantes",
+        "titulo": "Execução passo a passo: lubrificantes"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "acoplamentos",
+        "titulo": "Prática, erros e ajustes: acoplamentos"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "preditiva",
+        "titulo": "Aplicação completa: preditiva"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Indicadores, estoque e relatórios",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de indicadores, estoque e relatórios",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "alinhamento de eixos",
+        "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "preventiva",
+        "titulo": "Ferramentas e preparo: preventiva"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "plano de manutenção",
+        "titulo": "Execução passo a passo: plano de manutenção"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "relatório técnico",
+        "titulo": "Prática, erros e ajustes: relatório técnico"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "NR-12",
+        "titulo": "Aplicação completa: NR-12"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de indicadores, estoque e relatórios",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "análise de vibração",
+        "titulo": "Conceitos e diagnóstico: análise de vibração"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "peças críticas",
+        "titulo": "Ferramentas e preparo: peças críticas"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "desenho técnico",
+        "titulo": "Execução passo a passo: desenho técnico"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "lubrificantes",
+        "titulo": "Prática, erros e ajustes: lubrificantes"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "acoplamentos",
+        "titulo": "Aplicação completa: acoplamentos"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de indicadores, estoque e relatórios",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "elementos de máquinas",
+        "titulo": "Conceitos e diagnóstico: elementos de máquinas"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "bloqueio e etiquetagem",
+        "titulo": "Ferramentas e preparo: bloqueio e etiquetagem"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "alinhamento de eixos",
+        "titulo": "Execução passo a passo: alinhamento de eixos"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "preventiva",
+        "titulo": "Prática, erros e ajustes: preventiva"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "plano de manutenção",
+        "titulo": "Aplicação completa: plano de manutenção"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de indicadores, estoque e relatórios",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "rolamentos",
+        "titulo": "Conceitos e diagnóstico: rolamentos"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "correias e correntes",
+        "titulo": "Ferramentas e preparo: correias e correntes"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "análise de vibração",
+        "titulo": "Execução passo a passo: análise de vibração"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "peças críticas",
+        "titulo": "Prática, erros e ajustes: peças críticas"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "desenho técnico",
+        "titulo": "Aplicação completa: desenho técnico"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

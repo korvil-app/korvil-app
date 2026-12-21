@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "marco",
+ "titulo": "Leitura de desenho técnico",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de leitura de desenho técnico",
+   "aulas": [
+    {
+     "idx": 40,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "peças críticas",
+     "titulo": "Conceitos e diagnóstico: peças críticas"
+    },
+    {
+     "idx": 41,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "desenho técnico",
+     "titulo": "Ferramentas e preparo: desenho técnico"
+    },
+    {
+     "idx": 42,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "lubrificantes",
+     "titulo": "Execução passo a passo: lubrificantes"
+    },
+    {
+     "idx": 43,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "acoplamentos",
+     "titulo": "Prática, erros e ajustes: acoplamentos"
+    },
+    {
+     "idx": 44,
+     "mes": 2,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "preditiva",
+     "titulo": "Aplicação completa: preditiva"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de leitura de desenho técnico",
+   "aulas": [
+    {
+     "idx": 45,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Conceitos e diagnóstico: bloqueio e etiquetagem"
+    },
+    {
+     "idx": 46,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "alinhamento de eixos",
+     "titulo": "Ferramentas e preparo: alinhamento de eixos"
+    },
+    {
+     "idx": 47,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "preventiva",
+     "titulo": "Execução passo a passo: preventiva"
+    },
+    {
+     "idx": 48,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "plano de manutenção",
+     "titulo": "Prática, erros e ajustes: plano de manutenção"
+    },
+    {
+     "idx": 49,
+     "mes": 2,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "relatório técnico",
+     "titulo": "Aplicação completa: relatório técnico"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de leitura de desenho técnico",
+   "aulas": [
+    {
+     "idx": 50,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "correias e correntes",
+     "titulo": "Conceitos e diagnóstico: correias e correntes"
+    },
+    {
+     "idx": 51,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "análise de vibração",
+     "titulo": "Ferramentas e preparo: análise de vibração"
+    },
+    {
+     "idx": 52,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "peças críticas",
+     "titulo": "Execução passo a passo: peças críticas"
+    },
+    {
+     "idx": 53,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "desenho técnico",
+     "titulo": "Prática, erros e ajustes: desenho técnico"
+    },
+    {
+     "idx": 54,
+     "mes": 2,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "lubrificantes",
+     "titulo": "Aplicação completa: lubrificantes"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de leitura de desenho técnico",
+   "aulas": [
+    {
+     "idx": 55,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "MTBF e MTTR",
+     "titulo": "Conceitos e diagnóstico: MTBF e MTTR"
+    },
+    {
+     "idx": 56,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "elementos de máquinas",
+     "titulo": "Ferramentas e preparo: elementos de máquinas"
+    },
+    {
+     "idx": 57,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Execução passo a passo: bloqueio e etiquetagem"
+    },
+    {
+     "idx": 58,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "alinhamento de eixos",
+     "titulo": "Prática, erros e ajustes: alinhamento de eixos"
+    },
+    {
+     "idx": 59,
+     "mes": 2,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "preventiva",
+     "titulo": "Aplicação completa: preventiva"
+    }
+   ]
+  }
+ ]
+}

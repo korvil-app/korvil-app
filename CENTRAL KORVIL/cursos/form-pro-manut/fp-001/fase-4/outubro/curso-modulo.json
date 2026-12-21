@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "outubro",
+ "titulo": "Plano de manutenção",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de plano de manutenção",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "relatório técnico",
+     "titulo": "Conceitos e diagnóstico: relatório técnico"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "NR-12",
+     "titulo": "Ferramentas e preparo: NR-12"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "rolamentos",
+     "titulo": "Execução passo a passo: rolamentos"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "correias e correntes",
+     "titulo": "Prática, erros e ajustes: correias e correntes"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "análise de vibração",
+     "titulo": "Aplicação completa: análise de vibração"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de plano de manutenção",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "lubrificantes",
+     "titulo": "Conceitos e diagnóstico: lubrificantes"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "acoplamentos",
+     "titulo": "Ferramentas e preparo: acoplamentos"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "preditiva",
+     "titulo": "Execução passo a passo: preditiva"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "MTBF e MTTR",
+     "titulo": "Prática, erros e ajustes: MTBF e MTTR"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "elementos de máquinas",
+     "titulo": "Aplicação completa: elementos de máquinas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de plano de manutenção",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "preventiva",
+     "titulo": "Conceitos e diagnóstico: preventiva"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "plano de manutenção",
+     "titulo": "Ferramentas e preparo: plano de manutenção"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "relatório técnico",
+     "titulo": "Execução passo a passo: relatório técnico"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "NR-12",
+     "titulo": "Prática, erros e ajustes: NR-12"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "rolamentos",
+     "titulo": "Aplicação completa: rolamentos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de plano de manutenção",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "peças críticas",
+     "titulo": "Conceitos e diagnóstico: peças críticas"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "desenho técnico",
+     "titulo": "Ferramentas e preparo: desenho técnico"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "lubrificantes",
+     "titulo": "Execução passo a passo: lubrificantes"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "acoplamentos",
+     "titulo": "Prática, erros e ajustes: acoplamentos"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "preditiva",
+     "titulo": "Aplicação completa: preditiva"
+    }
+   ]
+  }
+ ]
+}

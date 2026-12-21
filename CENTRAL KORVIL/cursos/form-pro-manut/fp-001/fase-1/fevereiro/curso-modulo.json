@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "fevereiro",
+ "titulo": "Elementos de máquinas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de elementos de máquinas",
+   "aulas": [
+    {
+     "idx": 20,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "acoplamentos",
+     "titulo": "Conceitos e diagnóstico: acoplamentos"
+    },
+    {
+     "idx": 21,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "preditiva",
+     "titulo": "Ferramentas e preparo: preditiva"
+    },
+    {
+     "idx": 22,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "MTBF e MTTR",
+     "titulo": "Execução passo a passo: MTBF e MTTR"
+    },
+    {
+     "idx": 23,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "elementos de máquinas",
+     "titulo": "Prática, erros e ajustes: elementos de máquinas"
+    },
+    {
+     "idx": 24,
+     "mes": 1,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Aplicação completa: bloqueio e etiquetagem"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de elementos de máquinas",
+   "aulas": [
+    {
+     "idx": 25,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "plano de manutenção",
+     "titulo": "Conceitos e diagnóstico: plano de manutenção"
+    },
+    {
+     "idx": 26,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "relatório técnico",
+     "titulo": "Ferramentas e preparo: relatório técnico"
+    },
+    {
+     "idx": 27,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "NR-12",
+     "titulo": "Execução passo a passo: NR-12"
+    },
+    {
+     "idx": 28,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "rolamentos",
+     "titulo": "Prática, erros e ajustes: rolamentos"
+    },
+    {
+     "idx": 29,
+     "mes": 1,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "correias e correntes",
+     "titulo": "Aplicação completa: correias e correntes"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de elementos de máquinas",
+   "aulas": [
+    {
+     "idx": 30,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "desenho técnico",
+     "titulo": "Conceitos e diagnóstico: desenho técnico"
+    },
+    {
+     "idx": 31,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "lubrificantes",
+     "titulo": "Ferramentas e preparo: lubrificantes"
+    },
+    {
+     "idx": 32,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "acoplamentos",
+     "titulo": "Execução passo a passo: acoplamentos"
+    },
+    {
+     "idx": 33,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "preditiva",
+     "titulo": "Prática, erros e ajustes: preditiva"
+    },
+    {
+     "idx": 34,
+     "mes": 1,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "MTBF e MTTR",
+     "titulo": "Aplicação completa: MTBF e MTTR"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de elementos de máquinas",
+   "aulas": [
+    {
+     "idx": 35,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "alinhamento de eixos",
+     "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+    },
+    {
+     "idx": 36,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "preventiva",
+     "titulo": "Ferramentas e preparo: preventiva"
+    },
+    {
+     "idx": 37,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "plano de manutenção",
+     "titulo": "Execução passo a passo: plano de manutenção"
+    },
+    {
+     "idx": 38,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "relatório técnico",
+     "titulo": "Prática, erros e ajustes: relatório técnico"
+    },
+    {
+     "idx": 39,
+     "mes": 1,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "NR-12",
+     "titulo": "Aplicação completa: NR-12"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "setembro",
+ "titulo": "Manutenção preditiva e vibração",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de manutenção preditiva e vibração",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "correias e correntes",
+     "titulo": "Conceitos e diagnóstico: correias e correntes"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "análise de vibração",
+     "titulo": "Ferramentas e preparo: análise de vibração"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "peças críticas",
+     "titulo": "Execução passo a passo: peças críticas"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "desenho técnico",
+     "titulo": "Prática, erros e ajustes: desenho técnico"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "lubrificantes",
+     "titulo": "Aplicação completa: lubrificantes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de manutenção preditiva e vibração",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "MTBF e MTTR",
+     "titulo": "Conceitos e diagnóstico: MTBF e MTTR"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "elementos de máquinas",
+     "titulo": "Ferramentas e preparo: elementos de máquinas"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Execução passo a passo: bloqueio e etiquetagem"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "alinhamento de eixos",
+     "titulo": "Prática, erros e ajustes: alinhamento de eixos"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "preventiva",
+     "titulo": "Aplicação completa: preventiva"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de manutenção preditiva e vibração",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "NR-12",
+     "titulo": "Conceitos e diagnóstico: NR-12"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "rolamentos",
+     "titulo": "Ferramentas e preparo: rolamentos"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "correias e correntes",
+     "titulo": "Execução passo a passo: correias e correntes"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "análise de vibração",
+     "titulo": "Prática, erros e ajustes: análise de vibração"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "peças críticas",
+     "titulo": "Aplicação completa: peças críticas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de manutenção preditiva e vibração",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "acoplamentos",
+     "titulo": "Conceitos e diagnóstico: acoplamentos"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "preditiva",
+     "titulo": "Ferramentas e preparo: preditiva"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "MTBF e MTTR",
+     "titulo": "Execução passo a passo: MTBF e MTTR"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "elementos de máquinas",
+     "titulo": "Prática, erros e ajustes: elementos de máquinas"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Aplicação completa: bloqueio e etiquetagem"
+    }
+   ]
+  }
+ ]
+}

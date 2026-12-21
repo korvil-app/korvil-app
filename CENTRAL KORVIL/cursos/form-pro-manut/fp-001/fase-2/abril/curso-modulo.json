@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "abril",
+ "titulo": "NR-12 e segurança em máquinas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de nR-12 e segurança em máquinas",
+   "aulas": [
+    {
+     "idx": 60,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "rolamentos",
+     "titulo": "Conceitos e diagnóstico: rolamentos"
+    },
+    {
+     "idx": 61,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "correias e correntes",
+     "titulo": "Ferramentas e preparo: correias e correntes"
+    },
+    {
+     "idx": 62,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "análise de vibração",
+     "titulo": "Execução passo a passo: análise de vibração"
+    },
+    {
+     "idx": 63,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "peças críticas",
+     "titulo": "Prática, erros e ajustes: peças críticas"
+    },
+    {
+     "idx": 64,
+     "mes": 3,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "desenho técnico",
+     "titulo": "Aplicação completa: desenho técnico"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de nR-12 e segurança em máquinas",
+   "aulas": [
+    {
+     "idx": 65,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "preditiva",
+     "titulo": "Conceitos e diagnóstico: preditiva"
+    },
+    {
+     "idx": 66,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "MTBF e MTTR",
+     "titulo": "Ferramentas e preparo: MTBF e MTTR"
+    },
+    {
+     "idx": 67,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "elementos de máquinas",
+     "titulo": "Execução passo a passo: elementos de máquinas"
+    },
+    {
+     "idx": 68,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "bloqueio e etiquetagem",
+     "titulo": "Prática, erros e ajustes: bloqueio e etiquetagem"
+    },
+    {
+     "idx": 69,
+     "mes": 3,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "alinhamento de eixos",
+     "titulo": "Aplicação completa: alinhamento de eixos"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de nR-12 e segurança em máquinas",
+   "aulas": [
+    {
+     "idx": 70,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "relatório técnico",
+     "titulo": "Conceitos e diagnóstico: relatório técnico"
+    },
+    {
+     "idx": 71,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "NR-12",
+     "titulo": "Ferramentas e preparo: NR-12"
+    },
+    {
+     "idx": 72,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "rolamentos",
+     "titulo": "Execução passo a passo: rolamentos"
+    },
+    {
+     "idx": 73,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "correias e correntes",
+     "titulo": "Prática, erros e ajustes: correias e correntes"
+    },
+    {
+     "idx": 74,
+     "mes": 3,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "análise de vibração",
+     "titulo": "Aplicação completa: análise de vibração"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de nR-12 e segurança em máquinas",
+   "aulas": [
+    {
+     "idx": 75,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "lubrificantes",
+     "titulo": "Conceitos e diagnóstico: lubrificantes"
+    },
+    {
+     "idx": 76,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "acoplamentos",
+     "titulo": "Ferramentas e preparo: acoplamentos"
+    },
+    {
+     "idx": 77,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "preditiva",
+     "titulo": "Execução passo a passo: preditiva"
+    },
+    {
+     "idx": 78,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "MTBF e MTTR",
+     "titulo": "Prática, erros e ajustes: MTBF e MTTR"
+    },
+    {
+     "idx": 79,
+     "mes": 3,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "elementos de máquinas",
+     "titulo": "Aplicação completa: elementos de máquinas"
+    }
+   ]
+  }
+ ]
+}

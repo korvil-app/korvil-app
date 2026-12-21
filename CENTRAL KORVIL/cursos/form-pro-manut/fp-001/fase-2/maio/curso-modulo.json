@@ -1,0 +1,195 @@
+{
+ "curso": "fp-001",
+ "mes": "maio",
+ "titulo": "Lubrificação industrial",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de lubrificação industrial",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "plano de manutenção",
+     "titulo": "Conceitos e diagnóstico: plano de manutenção"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "relatório técnico",
+     "titulo": "Ferramentas e preparo: relatório técnico"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "NR-12",
+     "titulo": "Execução passo a passo: NR-12"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "rolamentos",
+     "titulo": "Prática, erros e ajustes: rolamentos"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "correias e correntes",
+     "titulo": "Aplicação completa: correias e correntes"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de lubrificação industrial",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "desenho técnico",
+     "titulo": "Conceitos e diagnóstico: desenho técnico"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "lubrificantes",
+     "titulo": "Ferramentas e preparo: lubrificantes"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "acoplamentos",
+     "titulo": "Execução passo a passo: acoplamentos"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "preditiva",
+     "titulo": "Prática, erros e ajustes: preditiva"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "MTBF e MTTR",
+     "titulo": "Aplicação completa: MTBF e MTTR"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de lubrificação industrial",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "alinhamento de eixos",
+     "titulo": "Conceitos e diagnóstico: alinhamento de eixos"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "preventiva",
+     "titulo": "Ferramentas e preparo: preventiva"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "plano de manutenção",
+     "titulo": "Execução passo a passo: plano de manutenção"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "relatório técnico",
+     "titulo": "Prática, erros e ajustes: relatório técnico"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "NR-12",
+     "titulo": "Aplicação completa: NR-12"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de lubrificação industrial",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "análise de vibração",
+     "titulo": "Conceitos e diagnóstico: análise de vibração"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "peças críticas",
+     "titulo": "Ferramentas e preparo: peças críticas"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "desenho técnico",
+     "titulo": "Execução passo a passo: desenho técnico"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "lubrificantes",
+     "titulo": "Prática, erros e ajustes: lubrificantes"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "acoplamentos",
+     "titulo": "Aplicação completa: acoplamentos"
+    }
+   ]
+  }
+ ]
+}

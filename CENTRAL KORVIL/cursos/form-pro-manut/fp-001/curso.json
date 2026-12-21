@@ -1,0 +1,17 @@
+{
+ "id": "fp-001",
+ "titulo": "Manutenção Industrial Mecânica",
+ "area": "form-pro-manut",
+ "descricao": "Formação profissional em manutenção mecânica industrial. Lubrificação, alinhamento, troca de rolamentos, planos de manutenção preventiva e preditiva. NR-12 inclusa.",
+ "duracao": "10 meses",
+ "nivel": "Intermediário",
+ "preco": 597,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}
