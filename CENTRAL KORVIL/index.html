@@ -5278,7 +5278,7 @@ function abrirLogin(depois){
   document.getElementById("kFechar").onclick=fecharLogin;
   tab("login");
   function concluir(c){
-    salvar(c);fecharLogin();barra();sincronizarMenu();
+    salvar(c);fecharLogin();barra();iconeConta();sincronizarMenu();
     if(pendente==="cursos"){pendente=null;irCursos();}
   }
   document.getElementById("kAcao").onclick=function(){
@@ -5309,6 +5309,51 @@ function abrirLogin(depois){
   };
   overlay.addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("kAcao").click();});
   setTimeout(function(){var el=document.getElementById("kEmail");if(el)el.focus();},60);
+}
+
+
+/* icone da conta logada no canto superior direito: foto/logo da conta ou inicial do e-mail */
+function iconeConta(){
+  var old=document.getElementById("kIconeConta");if(old)old.remove();
+  var menu=document.getElementById("kMenuConta");if(menu)menu.remove();
+  var c=conta();
+  var b=document.createElement("button");b.id="kIconeConta";b.type="button";
+  b.style="position:fixed;top:8px;right:12px;z-index:99997;width:44px;height:44px;border-radius:50%;border:2px solid #22d3ee;background:#0b1220;color:#fff;padding:0;cursor:pointer;overflow:visible;box-shadow:0 6px 18px rgba(0,0,0,.55);font-family:system-ui,sans-serif";
+  if(c&&c.email){
+    b.title=c.email;b.setAttribute("aria-label","Conta logada: "+c.email);
+    if(c.foto){
+      var img=document.createElement("img");img.src=c.foto;img.alt=c.nome||c.email;
+      img.style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block";
+      b.appendChild(img);
+    }else{
+      var ini=document.createElement("span");
+      ini.textContent=((c.nome||c.email).trim().charAt(0)||"K").toUpperCase();
+      ini.style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#0891b2,#164e63);font-size:20px;font-weight:900";
+      b.appendChild(ini);
+    }
+    var dot=document.createElement("span");
+    dot.style="position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #020617";
+    b.appendChild(dot);
+    b.onclick=function(ev){
+      ev.preventDefault();ev.stopPropagation();
+      var m=document.getElementById("kMenuConta");
+      if(m){m.remove();return;}
+      m=document.createElement("div");m.id="kMenuConta";
+      m.style="position:fixed;top:58px;right:12px;z-index:99997;background:#0b1220;color:#fff;border:1px solid #22d3ee;border-radius:14px;padding:12px;font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:82vw";
+      var t=document.createElement("div");
+      t.textContent=(c.tipo==="adm"?"ADM · ":"")+(c.nome?c.nome+" · ":"")+c.email;
+      t.style="font-weight:700;margin-bottom:8px;word-break:break-all";
+      var sair=document.createElement("button");sair.textContent="Sair da conta";
+      sair.style="background:#22d3ee;border:0;border-radius:8px;padding:7px 14px;font-weight:800;cursor:pointer;width:100%";
+      sair.onclick=function(){try{localStorage.removeItem("korvil_conta");}catch(e){}location.reload();};
+      m.appendChild(t);m.appendChild(sair);document.body.appendChild(m);
+    };
+  }else{
+    b.title="Entrar";b.setAttribute("aria-label","Entrar na conta");
+    b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#22d3ee" stroke-width="2" style="display:block;margin:auto"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
+    b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();abrirLogin(null);};
+  }
+  document.body.appendChild(b);
 }
 
 /* menu do perfil da Central mostra a sessao compartilhada, nao o login antigo */
@@ -5349,12 +5394,12 @@ document.addEventListener("click",function(e){
 },true);
 
 function iniciar(){
-  barra();sincronizarMenu();
+  barra();iconeConta();sincronizarMenu();
   if(P.get("voltar")==="cursos"){
     if(conta()&&conta().email)irCursos();else abrirLogin("cursos");
   }
   new MutationObserver(function(){sincronizarMenu();}).observe(document.body,{childList:true,subtree:true});
-  window.addEventListener("storage",function(e){if(e.key==="korvil_conta"){barra();sincronizarMenu();}});
+  window.addEventListener("storage",function(e){if(e.key==="korvil_conta"){barra();iconeConta();sincronizarMenu();}});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
 })();

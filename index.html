@@ -418,7 +418,7 @@ function applyIdentity(a){
 }
 function saveSession(a,m){
   try{localStorage.setItem("korvil_conta",JSON.stringify({
-    email:a.email||a.mask,nome:a.nome,tipo:a.owner?"adm":"usuario",
+    email:a.email||a.mask,nome:a.nome,foto:(a.logo&&a.logo.length<90000)?a.logo:"",tipo:a.owner?"adm":"usuario",
     modo:m,dono:!!a.owner,ts:Date.now()}));}catch(e){}
 }
 function enterPanel(a,m,welcome){
