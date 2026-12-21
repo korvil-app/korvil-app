@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "maio",
+ "titulo": "Validação da oferta",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de validação da oferta",
+   "aulas": [
+    {
+     "idx": 80,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "processos",
+     "titulo": "Conceitos e diagnóstico: processos"
+    },
+    {
+     "idx": 81,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "plano de expansão",
+     "titulo": "Ferramentas e preparo: plano de expansão"
+    },
+    {
+     "idx": 82,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "pesquisa de mercado",
+     "titulo": "Execução passo a passo: pesquisa de mercado"
+    },
+    {
+     "idx": 83,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "MVP",
+     "titulo": "Prática, erros e ajustes: MVP"
+    },
+    {
+     "idx": 84,
+     "mes": 4,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "canais de aquisição",
+     "titulo": "Aplicação completa: canais de aquisição"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de validação da oferta",
+   "aulas": [
+    {
+     "idx": 85,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "canvas",
+     "titulo": "Conceitos e diagnóstico: canvas"
+    },
+    {
+     "idx": 86,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "validação",
+     "titulo": "Ferramentas e preparo: validação"
+    },
+    {
+     "idx": 87,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "produto-mercado",
+     "titulo": "Execução passo a passo: produto-mercado"
+    },
+    {
+     "idx": 88,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "métricas de crescimento",
+     "titulo": "Prática, erros e ajustes: métricas de crescimento"
+    },
+    {
+     "idx": 89,
+     "mes": 4,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "contratação",
+     "titulo": "Aplicação completa: contratação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de validação da oferta",
+   "aulas": [
+    {
+     "idx": 90,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "primeiras vendas",
+     "titulo": "Conceitos e diagnóstico: primeiras vendas"
+    },
+    {
+     "idx": 91,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "funil de vendas",
+     "titulo": "Ferramentas e preparo: funil de vendas"
+    },
+    {
+     "idx": 92,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "processos",
+     "titulo": "Execução passo a passo: processos"
+    },
+    {
+     "idx": 93,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "plano de expansão",
+     "titulo": "Prática, erros e ajustes: plano de expansão"
+    },
+    {
+     "idx": 94,
+     "mes": 4,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "pesquisa de mercado",
+     "titulo": "Aplicação completa: pesquisa de mercado"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de validação da oferta",
+   "aulas": [
+    {
+     "idx": 95,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 96,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "cultura da equipe",
+     "titulo": "Ferramentas e preparo: cultura da equipe"
+    },
+    {
+     "idx": 97,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "canvas",
+     "titulo": "Execução passo a passo: canvas"
+    },
+    {
+     "idx": 98,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "validação",
+     "titulo": "Prática, erros e ajustes: validação"
+    },
+    {
+     "idx": 99,
+     "mes": 4,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "produto-mercado",
+     "titulo": "Aplicação completa: produto-mercado"
+    }
+   ]
+  }
+ ]
+}

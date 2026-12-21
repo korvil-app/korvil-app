@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "junho",
+ "titulo": "Produto mínimo viável (MVP)",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de produto mínimo viável (MVP)",
+   "aulas": [
+    {
+     "idx": 100,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "cliente ideal",
+     "titulo": "Conceitos e diagnóstico: cliente ideal"
+    },
+    {
+     "idx": 101,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "primeiras vendas",
+     "titulo": "Ferramentas e preparo: primeiras vendas"
+    },
+    {
+     "idx": 102,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "funil de vendas",
+     "titulo": "Execução passo a passo: funil de vendas"
+    },
+    {
+     "idx": 103,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "processos",
+     "titulo": "Prática, erros e ajustes: processos"
+    },
+    {
+     "idx": 104,
+     "mes": 5,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "plano de expansão",
+     "titulo": "Aplicação completa: plano de expansão"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de produto mínimo viável (MVP)",
+   "aulas": [
+    {
+     "idx": 105,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "canais de aquisição",
+     "titulo": "Conceitos e diagnóstico: canais de aquisição"
+    },
+    {
+     "idx": 106,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 107,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "cultura da equipe",
+     "titulo": "Execução passo a passo: cultura da equipe"
+    },
+    {
+     "idx": 108,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "canvas",
+     "titulo": "Prática, erros e ajustes: canvas"
+    },
+    {
+     "idx": 109,
+     "mes": 5,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "validação",
+     "titulo": "Aplicação completa: validação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de produto mínimo viável (MVP)",
+   "aulas": [
+    {
+     "idx": 110,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "contratação",
+     "titulo": "Conceitos e diagnóstico: contratação"
+    },
+    {
+     "idx": 111,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "proposta de valor",
+     "titulo": "Ferramentas e preparo: proposta de valor"
+    },
+    {
+     "idx": 112,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "cliente ideal",
+     "titulo": "Execução passo a passo: cliente ideal"
+    },
+    {
+     "idx": 113,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "primeiras vendas",
+     "titulo": "Prática, erros e ajustes: primeiras vendas"
+    },
+    {
+     "idx": 114,
+     "mes": 5,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "funil de vendas",
+     "titulo": "Aplicação completa: funil de vendas"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de produto mínimo viável (MVP)",
+   "aulas": [
+    {
+     "idx": 115,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "pesquisa de mercado",
+     "titulo": "Conceitos e diagnóstico: pesquisa de mercado"
+    },
+    {
+     "idx": 116,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "MVP",
+     "titulo": "Ferramentas e preparo: MVP"
+    },
+    {
+     "idx": 117,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "canais de aquisição",
+     "titulo": "Execução passo a passo: canais de aquisição"
+    },
+    {
+     "idx": 118,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "precificação",
+     "titulo": "Prática, erros e ajustes: precificação"
+    },
+    {
+     "idx": 119,
+     "mes": 5,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "cultura da equipe",
+     "titulo": "Aplicação completa: cultura da equipe"
+    }
+   ]
+  }
+ ]
+}

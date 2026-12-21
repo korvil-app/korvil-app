@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "outubro",
+ "titulo": "Funil de vendas e métricas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de funil de vendas e métricas",
+   "aulas": [
+    {
+     "idx": 180,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "plano de expansão",
+     "titulo": "Conceitos e diagnóstico: plano de expansão"
+    },
+    {
+     "idx": 181,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "pesquisa de mercado",
+     "titulo": "Ferramentas e preparo: pesquisa de mercado"
+    },
+    {
+     "idx": 182,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "MVP",
+     "titulo": "Execução passo a passo: MVP"
+    },
+    {
+     "idx": 183,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "canais de aquisição",
+     "titulo": "Prática, erros e ajustes: canais de aquisição"
+    },
+    {
+     "idx": 184,
+     "mes": 9,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de funil de vendas e métricas",
+   "aulas": [
+    {
+     "idx": 185,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "validação",
+     "titulo": "Conceitos e diagnóstico: validação"
+    },
+    {
+     "idx": 186,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "produto-mercado",
+     "titulo": "Ferramentas e preparo: produto-mercado"
+    },
+    {
+     "idx": 187,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "métricas de crescimento",
+     "titulo": "Execução passo a passo: métricas de crescimento"
+    },
+    {
+     "idx": 188,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "contratação",
+     "titulo": "Prática, erros e ajustes: contratação"
+    },
+    {
+     "idx": 189,
+     "mes": 9,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "proposta de valor",
+     "titulo": "Aplicação completa: proposta de valor"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de funil de vendas e métricas",
+   "aulas": [
+    {
+     "idx": 190,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "funil de vendas",
+     "titulo": "Conceitos e diagnóstico: funil de vendas"
+    },
+    {
+     "idx": 191,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "processos",
+     "titulo": "Ferramentas e preparo: processos"
+    },
+    {
+     "idx": 192,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "plano de expansão",
+     "titulo": "Execução passo a passo: plano de expansão"
+    },
+    {
+     "idx": 193,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "pesquisa de mercado",
+     "titulo": "Prática, erros e ajustes: pesquisa de mercado"
+    },
+    {
+     "idx": 194,
+     "mes": 9,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "MVP",
+     "titulo": "Aplicação completa: MVP"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de funil de vendas e métricas",
+   "aulas": [
+    {
+     "idx": 195,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "cultura da equipe",
+     "titulo": "Conceitos e diagnóstico: cultura da equipe"
+    },
+    {
+     "idx": 196,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "canvas",
+     "titulo": "Ferramentas e preparo: canvas"
+    },
+    {
+     "idx": 197,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "validação",
+     "titulo": "Execução passo a passo: validação"
+    },
+    {
+     "idx": 198,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "produto-mercado",
+     "titulo": "Prática, erros e ajustes: produto-mercado"
+    },
+    {
+     "idx": 199,
+     "mes": 9,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "métricas de crescimento",
+     "titulo": "Aplicação completa: métricas de crescimento"
+    }
+   ]
+  }
+ ]
+}

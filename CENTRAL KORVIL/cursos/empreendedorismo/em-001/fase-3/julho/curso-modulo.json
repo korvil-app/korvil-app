@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "julho",
+ "titulo": "Primeiras vendas",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de primeiras vendas",
+   "aulas": [
+    {
+     "idx": 120,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "métricas de crescimento",
+     "titulo": "Conceitos e diagnóstico: métricas de crescimento"
+    },
+    {
+     "idx": 121,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "contratação",
+     "titulo": "Ferramentas e preparo: contratação"
+    },
+    {
+     "idx": 122,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "proposta de valor",
+     "titulo": "Execução passo a passo: proposta de valor"
+    },
+    {
+     "idx": 123,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "cliente ideal",
+     "titulo": "Prática, erros e ajustes: cliente ideal"
+    },
+    {
+     "idx": 124,
+     "mes": 6,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "primeiras vendas",
+     "titulo": "Aplicação completa: primeiras vendas"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de primeiras vendas",
+   "aulas": [
+    {
+     "idx": 125,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "plano de expansão",
+     "titulo": "Conceitos e diagnóstico: plano de expansão"
+    },
+    {
+     "idx": 126,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "pesquisa de mercado",
+     "titulo": "Ferramentas e preparo: pesquisa de mercado"
+    },
+    {
+     "idx": 127,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "MVP",
+     "titulo": "Execução passo a passo: MVP"
+    },
+    {
+     "idx": 128,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "canais de aquisição",
+     "titulo": "Prática, erros e ajustes: canais de aquisição"
+    },
+    {
+     "idx": 129,
+     "mes": 6,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "precificação",
+     "titulo": "Aplicação completa: precificação"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de primeiras vendas",
+   "aulas": [
+    {
+     "idx": 130,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "validação",
+     "titulo": "Conceitos e diagnóstico: validação"
+    },
+    {
+     "idx": 131,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "produto-mercado",
+     "titulo": "Ferramentas e preparo: produto-mercado"
+    },
+    {
+     "idx": 132,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "métricas de crescimento",
+     "titulo": "Execução passo a passo: métricas de crescimento"
+    },
+    {
+     "idx": 133,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "contratação",
+     "titulo": "Prática, erros e ajustes: contratação"
+    },
+    {
+     "idx": 134,
+     "mes": 6,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "proposta de valor",
+     "titulo": "Aplicação completa: proposta de valor"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de primeiras vendas",
+   "aulas": [
+    {
+     "idx": 135,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "funil de vendas",
+     "titulo": "Conceitos e diagnóstico: funil de vendas"
+    },
+    {
+     "idx": 136,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "processos",
+     "titulo": "Ferramentas e preparo: processos"
+    },
+    {
+     "idx": 137,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "plano de expansão",
+     "titulo": "Execução passo a passo: plano de expansão"
+    },
+    {
+     "idx": 138,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "pesquisa de mercado",
+     "titulo": "Prática, erros e ajustes: pesquisa de mercado"
+    },
+    {
+     "idx": 139,
+     "mes": 6,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "MVP",
+     "titulo": "Aplicação completa: MVP"
+    }
+   ]
+  }
+ ]
+}

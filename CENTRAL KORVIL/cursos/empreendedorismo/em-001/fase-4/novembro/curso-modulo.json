@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "novembro",
+ "titulo": "Escala, equipe e expansão",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de escala, equipe e expansão",
+   "aulas": [
+    {
+     "idx": 200,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "primeiras vendas",
+     "titulo": "Conceitos e diagnóstico: primeiras vendas"
+    },
+    {
+     "idx": 201,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "funil de vendas",
+     "titulo": "Ferramentas e preparo: funil de vendas"
+    },
+    {
+     "idx": 202,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "processos",
+     "titulo": "Execução passo a passo: processos"
+    },
+    {
+     "idx": 203,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "plano de expansão",
+     "titulo": "Prática, erros e ajustes: plano de expansão"
+    },
+    {
+     "idx": 204,
+     "mes": 10,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "pesquisa de mercado",
+     "titulo": "Aplicação completa: pesquisa de mercado"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de escala, equipe e expansão",
+   "aulas": [
+    {
+     "idx": 205,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "precificação",
+     "titulo": "Conceitos e diagnóstico: precificação"
+    },
+    {
+     "idx": 206,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "cultura da equipe",
+     "titulo": "Ferramentas e preparo: cultura da equipe"
+    },
+    {
+     "idx": 207,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "canvas",
+     "titulo": "Execução passo a passo: canvas"
+    },
+    {
+     "idx": 208,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "validação",
+     "titulo": "Prática, erros e ajustes: validação"
+    },
+    {
+     "idx": 209,
+     "mes": 10,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "produto-mercado",
+     "titulo": "Aplicação completa: produto-mercado"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de escala, equipe e expansão",
+   "aulas": [
+    {
+     "idx": 210,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "proposta de valor",
+     "titulo": "Conceitos e diagnóstico: proposta de valor"
+    },
+    {
+     "idx": 211,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "cliente ideal",
+     "titulo": "Ferramentas e preparo: cliente ideal"
+    },
+    {
+     "idx": 212,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "primeiras vendas",
+     "titulo": "Execução passo a passo: primeiras vendas"
+    },
+    {
+     "idx": 213,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "funil de vendas",
+     "titulo": "Prática, erros e ajustes: funil de vendas"
+    },
+    {
+     "idx": 214,
+     "mes": 10,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "processos",
+     "titulo": "Aplicação completa: processos"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de escala, equipe e expansão",
+   "aulas": [
+    {
+     "idx": 215,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "MVP",
+     "titulo": "Conceitos e diagnóstico: MVP"
+    },
+    {
+     "idx": 216,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "canais de aquisição",
+     "titulo": "Ferramentas e preparo: canais de aquisição"
+    },
+    {
+     "idx": 217,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "precificação",
+     "titulo": "Execução passo a passo: precificação"
+    },
+    {
+     "idx": 218,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "cultura da equipe",
+     "titulo": "Prática, erros e ajustes: cultura da equipe"
+    },
+    {
+     "idx": 219,
+     "mes": 10,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "canvas",
+     "titulo": "Aplicação completa: canvas"
+    }
+   ]
+  }
+ ]
+}

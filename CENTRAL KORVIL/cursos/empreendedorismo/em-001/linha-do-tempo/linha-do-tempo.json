@@ -1,0 +1,2224 @@
+{
+ "curso": "em-001",
+ "titulo": "Do Negócio Próprio à Escala",
+ "formacao": {
+  "curso": {
+   "id": "em-001",
+   "t": "Do Negócio Próprio à Escala",
+   "a": "empreendedorismo",
+   "p": 497,
+   "d": "10 meses",
+   "n": "Intermediário",
+   "dest": 1,
+   "desc": "Do primeiro produto à escalabilidade. Modelo de negócio, validação, MVP, canal de vendas, equipe e crescimento. Inclui mentoria de grupo mensal.",
+   "mods": [
+    [
+     "Modelo de negócio",
+     [
+      "Proposta de valor",
+      "Canvas do negócio",
+      "Pesquisa de mercado"
+     ]
+    ],
+    [
+     "Validação e MVP",
+     [
+      "Produto mínimo viável",
+      "Primeiras vendas",
+      "Ajuste produto-mercado"
+     ]
+    ],
+    [
+     "Canais e crescimento",
+     [
+      "Canais de aquisição",
+      "Funil de vendas",
+      "Métricas de crescimento"
+     ]
+    ],
+    [
+     "Escala e equipe",
+     [
+      "Contratação e cultura",
+      "Processos e automação",
+      "Plano de expansão"
+     ]
+    ]
+   ]
+  },
+  "modulos": [
+   {
+    "n": 1,
+    "mes": 0,
+    "mesNome": "Janeiro",
+    "fase": 0,
+    "titulo": "Modelo de negócio",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de modelo de negócio",
+      "aulas": [
+       {
+        "idx": 0,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "proposta de valor",
+        "titulo": "Conceitos e diagnóstico: proposta de valor"
+       },
+       {
+        "idx": 1,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "cliente ideal",
+        "titulo": "Ferramentas e preparo: cliente ideal"
+       },
+       {
+        "idx": 2,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "primeiras vendas",
+        "titulo": "Execução passo a passo: primeiras vendas"
+       },
+       {
+        "idx": 3,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "funil de vendas",
+        "titulo": "Prática, erros e ajustes: funil de vendas"
+       },
+       {
+        "idx": 4,
+        "mes": 0,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "processos",
+        "titulo": "Aplicação completa: processos"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de modelo de negócio",
+      "aulas": [
+       {
+        "idx": 5,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "MVP",
+        "titulo": "Conceitos e diagnóstico: MVP"
+       },
+       {
+        "idx": 6,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "canais de aquisição",
+        "titulo": "Ferramentas e preparo: canais de aquisição"
+       },
+       {
+        "idx": 7,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 8,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 9,
+        "mes": 0,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "canvas",
+        "titulo": "Aplicação completa: canvas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de modelo de negócio",
+      "aulas": [
+       {
+        "idx": 10,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "métricas de crescimento",
+        "titulo": "Conceitos e diagnóstico: métricas de crescimento"
+       },
+       {
+        "idx": 11,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "contratação",
+        "titulo": "Ferramentas e preparo: contratação"
+       },
+       {
+        "idx": 12,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "proposta de valor",
+        "titulo": "Execução passo a passo: proposta de valor"
+       },
+       {
+        "idx": 13,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "cliente ideal",
+        "titulo": "Prática, erros e ajustes: cliente ideal"
+       },
+       {
+        "idx": 14,
+        "mes": 0,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "primeiras vendas",
+        "titulo": "Aplicação completa: primeiras vendas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de modelo de negócio",
+      "aulas": [
+       {
+        "idx": 15,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "plano de expansão",
+        "titulo": "Conceitos e diagnóstico: plano de expansão"
+       },
+       {
+        "idx": 16,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "pesquisa de mercado",
+        "titulo": "Ferramentas e preparo: pesquisa de mercado"
+       },
+       {
+        "idx": 17,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "MVP",
+        "titulo": "Execução passo a passo: MVP"
+       },
+       {
+        "idx": 18,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "canais de aquisição",
+        "titulo": "Prática, erros e ajustes: canais de aquisição"
+       },
+       {
+        "idx": 19,
+        "mes": 0,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "mes": 1,
+    "mesNome": "Fevereiro",
+    "fase": 0,
+    "titulo": "Proposta de valor",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de proposta de valor",
+      "aulas": [
+       {
+        "idx": 20,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "produto-mercado",
+        "titulo": "Conceitos e diagnóstico: produto-mercado"
+       },
+       {
+        "idx": 21,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "métricas de crescimento",
+        "titulo": "Ferramentas e preparo: métricas de crescimento"
+       },
+       {
+        "idx": 22,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "contratação",
+        "titulo": "Execução passo a passo: contratação"
+       },
+       {
+        "idx": 23,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "proposta de valor",
+        "titulo": "Prática, erros e ajustes: proposta de valor"
+       },
+       {
+        "idx": 24,
+        "mes": 1,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "cliente ideal",
+        "titulo": "Aplicação completa: cliente ideal"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de proposta de valor",
+      "aulas": [
+       {
+        "idx": 25,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "processos",
+        "titulo": "Conceitos e diagnóstico: processos"
+       },
+       {
+        "idx": 26,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "plano de expansão",
+        "titulo": "Ferramentas e preparo: plano de expansão"
+       },
+       {
+        "idx": 27,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "pesquisa de mercado",
+        "titulo": "Execução passo a passo: pesquisa de mercado"
+       },
+       {
+        "idx": 28,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "MVP",
+        "titulo": "Prática, erros e ajustes: MVP"
+       },
+       {
+        "idx": 29,
+        "mes": 1,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "canais de aquisição",
+        "titulo": "Aplicação completa: canais de aquisição"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de proposta de valor",
+      "aulas": [
+       {
+        "idx": 30,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "canvas",
+        "titulo": "Conceitos e diagnóstico: canvas"
+       },
+       {
+        "idx": 31,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "validação",
+        "titulo": "Ferramentas e preparo: validação"
+       },
+       {
+        "idx": 32,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "produto-mercado",
+        "titulo": "Execução passo a passo: produto-mercado"
+       },
+       {
+        "idx": 33,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "métricas de crescimento",
+        "titulo": "Prática, erros e ajustes: métricas de crescimento"
+       },
+       {
+        "idx": 34,
+        "mes": 1,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "contratação",
+        "titulo": "Aplicação completa: contratação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de proposta de valor",
+      "aulas": [
+       {
+        "idx": 35,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "primeiras vendas",
+        "titulo": "Conceitos e diagnóstico: primeiras vendas"
+       },
+       {
+        "idx": 36,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 37,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "processos",
+        "titulo": "Execução passo a passo: processos"
+       },
+       {
+        "idx": 38,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "plano de expansão",
+        "titulo": "Prática, erros e ajustes: plano de expansão"
+       },
+       {
+        "idx": 39,
+        "mes": 1,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "pesquisa de mercado",
+        "titulo": "Aplicação completa: pesquisa de mercado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "mes": 2,
+    "mesNome": "Março",
+    "fase": 0,
+    "titulo": "Canvas do negócio",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de canvas do negócio",
+      "aulas": [
+       {
+        "idx": 40,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cultura da equipe",
+        "titulo": "Conceitos e diagnóstico: cultura da equipe"
+       },
+       {
+        "idx": 41,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "canvas",
+        "titulo": "Ferramentas e preparo: canvas"
+       },
+       {
+        "idx": 42,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "validação",
+        "titulo": "Execução passo a passo: validação"
+       },
+       {
+        "idx": 43,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "produto-mercado",
+        "titulo": "Prática, erros e ajustes: produto-mercado"
+       },
+       {
+        "idx": 44,
+        "mes": 2,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "métricas de crescimento",
+        "titulo": "Aplicação completa: métricas de crescimento"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de canvas do negócio",
+      "aulas": [
+       {
+        "idx": 45,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "cliente ideal",
+        "titulo": "Conceitos e diagnóstico: cliente ideal"
+       },
+       {
+        "idx": 46,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "primeiras vendas",
+        "titulo": "Ferramentas e preparo: primeiras vendas"
+       },
+       {
+        "idx": 47,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "funil de vendas",
+        "titulo": "Execução passo a passo: funil de vendas"
+       },
+       {
+        "idx": 48,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "processos",
+        "titulo": "Prática, erros e ajustes: processos"
+       },
+       {
+        "idx": 49,
+        "mes": 2,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "plano de expansão",
+        "titulo": "Aplicação completa: plano de expansão"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de canvas do negócio",
+      "aulas": [
+       {
+        "idx": 50,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "canais de aquisição",
+        "titulo": "Conceitos e diagnóstico: canais de aquisição"
+       },
+       {
+        "idx": 51,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 52,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cultura da equipe",
+        "titulo": "Execução passo a passo: cultura da equipe"
+       },
+       {
+        "idx": 53,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "canvas",
+        "titulo": "Prática, erros e ajustes: canvas"
+       },
+       {
+        "idx": 54,
+        "mes": 2,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "validação",
+        "titulo": "Aplicação completa: validação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de canvas do negócio",
+      "aulas": [
+       {
+        "idx": 55,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "contratação",
+        "titulo": "Conceitos e diagnóstico: contratação"
+       },
+       {
+        "idx": 56,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "proposta de valor",
+        "titulo": "Ferramentas e preparo: proposta de valor"
+       },
+       {
+        "idx": 57,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "cliente ideal",
+        "titulo": "Execução passo a passo: cliente ideal"
+       },
+       {
+        "idx": 58,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "primeiras vendas",
+        "titulo": "Prática, erros e ajustes: primeiras vendas"
+       },
+       {
+        "idx": 59,
+        "mes": 2,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "mes": 3,
+    "mesNome": "Abril",
+    "fase": 1,
+    "titulo": "Pesquisa de mercado",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de pesquisa de mercado",
+      "aulas": [
+       {
+        "idx": 60,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "MVP",
+        "titulo": "Conceitos e diagnóstico: MVP"
+       },
+       {
+        "idx": 61,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "canais de aquisição",
+        "titulo": "Ferramentas e preparo: canais de aquisição"
+       },
+       {
+        "idx": 62,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 63,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 64,
+        "mes": 3,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "canvas",
+        "titulo": "Aplicação completa: canvas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de pesquisa de mercado",
+      "aulas": [
+       {
+        "idx": 65,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "métricas de crescimento",
+        "titulo": "Conceitos e diagnóstico: métricas de crescimento"
+       },
+       {
+        "idx": 66,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "contratação",
+        "titulo": "Ferramentas e preparo: contratação"
+       },
+       {
+        "idx": 67,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "proposta de valor",
+        "titulo": "Execução passo a passo: proposta de valor"
+       },
+       {
+        "idx": 68,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "cliente ideal",
+        "titulo": "Prática, erros e ajustes: cliente ideal"
+       },
+       {
+        "idx": 69,
+        "mes": 3,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "primeiras vendas",
+        "titulo": "Aplicação completa: primeiras vendas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de pesquisa de mercado",
+      "aulas": [
+       {
+        "idx": 70,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "plano de expansão",
+        "titulo": "Conceitos e diagnóstico: plano de expansão"
+       },
+       {
+        "idx": 71,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "pesquisa de mercado",
+        "titulo": "Ferramentas e preparo: pesquisa de mercado"
+       },
+       {
+        "idx": 72,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "MVP",
+        "titulo": "Execução passo a passo: MVP"
+       },
+       {
+        "idx": 73,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "canais de aquisição",
+        "titulo": "Prática, erros e ajustes: canais de aquisição"
+       },
+       {
+        "idx": 74,
+        "mes": 3,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de pesquisa de mercado",
+      "aulas": [
+       {
+        "idx": 75,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "validação",
+        "titulo": "Conceitos e diagnóstico: validação"
+       },
+       {
+        "idx": 76,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "produto-mercado",
+        "titulo": "Ferramentas e preparo: produto-mercado"
+       },
+       {
+        "idx": 77,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "métricas de crescimento",
+        "titulo": "Execução passo a passo: métricas de crescimento"
+       },
+       {
+        "idx": 78,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "contratação",
+        "titulo": "Prática, erros e ajustes: contratação"
+       },
+       {
+        "idx": 79,
+        "mes": 3,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "proposta de valor",
+        "titulo": "Aplicação completa: proposta de valor"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "mes": 4,
+    "mesNome": "Maio",
+    "fase": 1,
+    "titulo": "Validação da oferta",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de validação da oferta",
+      "aulas": [
+       {
+        "idx": 80,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "processos",
+        "titulo": "Conceitos e diagnóstico: processos"
+       },
+       {
+        "idx": 81,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "plano de expansão",
+        "titulo": "Ferramentas e preparo: plano de expansão"
+       },
+       {
+        "idx": 82,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "pesquisa de mercado",
+        "titulo": "Execução passo a passo: pesquisa de mercado"
+       },
+       {
+        "idx": 83,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "MVP",
+        "titulo": "Prática, erros e ajustes: MVP"
+       },
+       {
+        "idx": 84,
+        "mes": 4,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "canais de aquisição",
+        "titulo": "Aplicação completa: canais de aquisição"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de validação da oferta",
+      "aulas": [
+       {
+        "idx": 85,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "canvas",
+        "titulo": "Conceitos e diagnóstico: canvas"
+       },
+       {
+        "idx": 86,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "validação",
+        "titulo": "Ferramentas e preparo: validação"
+       },
+       {
+        "idx": 87,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "produto-mercado",
+        "titulo": "Execução passo a passo: produto-mercado"
+       },
+       {
+        "idx": 88,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "métricas de crescimento",
+        "titulo": "Prática, erros e ajustes: métricas de crescimento"
+       },
+       {
+        "idx": 89,
+        "mes": 4,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "contratação",
+        "titulo": "Aplicação completa: contratação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de validação da oferta",
+      "aulas": [
+       {
+        "idx": 90,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "primeiras vendas",
+        "titulo": "Conceitos e diagnóstico: primeiras vendas"
+       },
+       {
+        "idx": 91,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 92,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "processos",
+        "titulo": "Execução passo a passo: processos"
+       },
+       {
+        "idx": 93,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "plano de expansão",
+        "titulo": "Prática, erros e ajustes: plano de expansão"
+       },
+       {
+        "idx": 94,
+        "mes": 4,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "pesquisa de mercado",
+        "titulo": "Aplicação completa: pesquisa de mercado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de validação da oferta",
+      "aulas": [
+       {
+        "idx": 95,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 96,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 97,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "canvas",
+        "titulo": "Execução passo a passo: canvas"
+       },
+       {
+        "idx": 98,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "validação",
+        "titulo": "Prática, erros e ajustes: validação"
+       },
+       {
+        "idx": 99,
+        "mes": 4,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "produto-mercado",
+        "titulo": "Aplicação completa: produto-mercado"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "mes": 5,
+    "mesNome": "Junho",
+    "fase": 1,
+    "titulo": "Produto mínimo viável (MVP)",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de produto mínimo viável (MVP)",
+      "aulas": [
+       {
+        "idx": 100,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "cliente ideal",
+        "titulo": "Conceitos e diagnóstico: cliente ideal"
+       },
+       {
+        "idx": 101,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "primeiras vendas",
+        "titulo": "Ferramentas e preparo: primeiras vendas"
+       },
+       {
+        "idx": 102,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "funil de vendas",
+        "titulo": "Execução passo a passo: funil de vendas"
+       },
+       {
+        "idx": 103,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "processos",
+        "titulo": "Prática, erros e ajustes: processos"
+       },
+       {
+        "idx": 104,
+        "mes": 5,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "plano de expansão",
+        "titulo": "Aplicação completa: plano de expansão"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de produto mínimo viável (MVP)",
+      "aulas": [
+       {
+        "idx": 105,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "canais de aquisição",
+        "titulo": "Conceitos e diagnóstico: canais de aquisição"
+       },
+       {
+        "idx": 106,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 107,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cultura da equipe",
+        "titulo": "Execução passo a passo: cultura da equipe"
+       },
+       {
+        "idx": 108,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "canvas",
+        "titulo": "Prática, erros e ajustes: canvas"
+       },
+       {
+        "idx": 109,
+        "mes": 5,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "validação",
+        "titulo": "Aplicação completa: validação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de produto mínimo viável (MVP)",
+      "aulas": [
+       {
+        "idx": 110,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "contratação",
+        "titulo": "Conceitos e diagnóstico: contratação"
+       },
+       {
+        "idx": 111,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "proposta de valor",
+        "titulo": "Ferramentas e preparo: proposta de valor"
+       },
+       {
+        "idx": 112,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "cliente ideal",
+        "titulo": "Execução passo a passo: cliente ideal"
+       },
+       {
+        "idx": 113,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "primeiras vendas",
+        "titulo": "Prática, erros e ajustes: primeiras vendas"
+       },
+       {
+        "idx": 114,
+        "mes": 5,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de produto mínimo viável (MVP)",
+      "aulas": [
+       {
+        "idx": 115,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "pesquisa de mercado",
+        "titulo": "Conceitos e diagnóstico: pesquisa de mercado"
+       },
+       {
+        "idx": 116,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "MVP",
+        "titulo": "Ferramentas e preparo: MVP"
+       },
+       {
+        "idx": 117,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "canais de aquisição",
+        "titulo": "Execução passo a passo: canais de aquisição"
+       },
+       {
+        "idx": 118,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 119,
+        "mes": 5,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cultura da equipe",
+        "titulo": "Aplicação completa: cultura da equipe"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "mes": 6,
+    "mesNome": "Julho",
+    "fase": 2,
+    "titulo": "Primeiras vendas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de primeiras vendas",
+      "aulas": [
+       {
+        "idx": 120,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "métricas de crescimento",
+        "titulo": "Conceitos e diagnóstico: métricas de crescimento"
+       },
+       {
+        "idx": 121,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "contratação",
+        "titulo": "Ferramentas e preparo: contratação"
+       },
+       {
+        "idx": 122,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "proposta de valor",
+        "titulo": "Execução passo a passo: proposta de valor"
+       },
+       {
+        "idx": 123,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "cliente ideal",
+        "titulo": "Prática, erros e ajustes: cliente ideal"
+       },
+       {
+        "idx": 124,
+        "mes": 6,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "primeiras vendas",
+        "titulo": "Aplicação completa: primeiras vendas"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de primeiras vendas",
+      "aulas": [
+       {
+        "idx": 125,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "plano de expansão",
+        "titulo": "Conceitos e diagnóstico: plano de expansão"
+       },
+       {
+        "idx": 126,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "pesquisa de mercado",
+        "titulo": "Ferramentas e preparo: pesquisa de mercado"
+       },
+       {
+        "idx": 127,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "MVP",
+        "titulo": "Execução passo a passo: MVP"
+       },
+       {
+        "idx": 128,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "canais de aquisição",
+        "titulo": "Prática, erros e ajustes: canais de aquisição"
+       },
+       {
+        "idx": 129,
+        "mes": 6,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de primeiras vendas",
+      "aulas": [
+       {
+        "idx": 130,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "validação",
+        "titulo": "Conceitos e diagnóstico: validação"
+       },
+       {
+        "idx": 131,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "produto-mercado",
+        "titulo": "Ferramentas e preparo: produto-mercado"
+       },
+       {
+        "idx": 132,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "métricas de crescimento",
+        "titulo": "Execução passo a passo: métricas de crescimento"
+       },
+       {
+        "idx": 133,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "contratação",
+        "titulo": "Prática, erros e ajustes: contratação"
+       },
+       {
+        "idx": 134,
+        "mes": 6,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "proposta de valor",
+        "titulo": "Aplicação completa: proposta de valor"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de primeiras vendas",
+      "aulas": [
+       {
+        "idx": 135,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "funil de vendas",
+        "titulo": "Conceitos e diagnóstico: funil de vendas"
+       },
+       {
+        "idx": 136,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "processos",
+        "titulo": "Ferramentas e preparo: processos"
+       },
+       {
+        "idx": 137,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "plano de expansão",
+        "titulo": "Execução passo a passo: plano de expansão"
+       },
+       {
+        "idx": 138,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "pesquisa de mercado",
+        "titulo": "Prática, erros e ajustes: pesquisa de mercado"
+       },
+       {
+        "idx": 139,
+        "mes": 6,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "MVP",
+        "titulo": "Aplicação completa: MVP"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "mes": 7,
+    "mesNome": "Agosto",
+    "fase": 2,
+    "titulo": "Ajuste produto-mercado",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de ajuste produto-mercado",
+      "aulas": [
+       {
+        "idx": 140,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "canvas",
+        "titulo": "Conceitos e diagnóstico: canvas"
+       },
+       {
+        "idx": 141,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "validação",
+        "titulo": "Ferramentas e preparo: validação"
+       },
+       {
+        "idx": 142,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "produto-mercado",
+        "titulo": "Execução passo a passo: produto-mercado"
+       },
+       {
+        "idx": 143,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "métricas de crescimento",
+        "titulo": "Prática, erros e ajustes: métricas de crescimento"
+       },
+       {
+        "idx": 144,
+        "mes": 7,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "contratação",
+        "titulo": "Aplicação completa: contratação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de ajuste produto-mercado",
+      "aulas": [
+       {
+        "idx": 145,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "primeiras vendas",
+        "titulo": "Conceitos e diagnóstico: primeiras vendas"
+       },
+       {
+        "idx": 146,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 147,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "processos",
+        "titulo": "Execução passo a passo: processos"
+       },
+       {
+        "idx": 148,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "plano de expansão",
+        "titulo": "Prática, erros e ajustes: plano de expansão"
+       },
+       {
+        "idx": 149,
+        "mes": 7,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "pesquisa de mercado",
+        "titulo": "Aplicação completa: pesquisa de mercado"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de ajuste produto-mercado",
+      "aulas": [
+       {
+        "idx": 150,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 151,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 152,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "canvas",
+        "titulo": "Execução passo a passo: canvas"
+       },
+       {
+        "idx": 153,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "validação",
+        "titulo": "Prática, erros e ajustes: validação"
+       },
+       {
+        "idx": 154,
+        "mes": 7,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "produto-mercado",
+        "titulo": "Aplicação completa: produto-mercado"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de ajuste produto-mercado",
+      "aulas": [
+       {
+        "idx": 155,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "proposta de valor",
+        "titulo": "Conceitos e diagnóstico: proposta de valor"
+       },
+       {
+        "idx": 156,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "cliente ideal",
+        "titulo": "Ferramentas e preparo: cliente ideal"
+       },
+       {
+        "idx": 157,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "primeiras vendas",
+        "titulo": "Execução passo a passo: primeiras vendas"
+       },
+       {
+        "idx": 158,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "funil de vendas",
+        "titulo": "Prática, erros e ajustes: funil de vendas"
+       },
+       {
+        "idx": 159,
+        "mes": 7,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "processos",
+        "titulo": "Aplicação completa: processos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "mes": 8,
+    "mesNome": "Setembro",
+    "fase": 2,
+    "titulo": "Canais de aquisição",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de canais de aquisição",
+      "aulas": [
+       {
+        "idx": 160,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "canais de aquisição",
+        "titulo": "Conceitos e diagnóstico: canais de aquisição"
+       },
+       {
+        "idx": 161,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "precificação",
+        "titulo": "Ferramentas e preparo: precificação"
+       },
+       {
+        "idx": 162,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "cultura da equipe",
+        "titulo": "Execução passo a passo: cultura da equipe"
+       },
+       {
+        "idx": 163,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "canvas",
+        "titulo": "Prática, erros e ajustes: canvas"
+       },
+       {
+        "idx": 164,
+        "mes": 8,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "validação",
+        "titulo": "Aplicação completa: validação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de canais de aquisição",
+      "aulas": [
+       {
+        "idx": 165,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "contratação",
+        "titulo": "Conceitos e diagnóstico: contratação"
+       },
+       {
+        "idx": 166,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "proposta de valor",
+        "titulo": "Ferramentas e preparo: proposta de valor"
+       },
+       {
+        "idx": 167,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "cliente ideal",
+        "titulo": "Execução passo a passo: cliente ideal"
+       },
+       {
+        "idx": 168,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "primeiras vendas",
+        "titulo": "Prática, erros e ajustes: primeiras vendas"
+       },
+       {
+        "idx": 169,
+        "mes": 8,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "funil de vendas",
+        "titulo": "Aplicação completa: funil de vendas"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de canais de aquisição",
+      "aulas": [
+       {
+        "idx": 170,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "pesquisa de mercado",
+        "titulo": "Conceitos e diagnóstico: pesquisa de mercado"
+       },
+       {
+        "idx": 171,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "MVP",
+        "titulo": "Ferramentas e preparo: MVP"
+       },
+       {
+        "idx": 172,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "canais de aquisição",
+        "titulo": "Execução passo a passo: canais de aquisição"
+       },
+       {
+        "idx": 173,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "precificação",
+        "titulo": "Prática, erros e ajustes: precificação"
+       },
+       {
+        "idx": 174,
+        "mes": 8,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "cultura da equipe",
+        "titulo": "Aplicação completa: cultura da equipe"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de canais de aquisição",
+      "aulas": [
+       {
+        "idx": 175,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "produto-mercado",
+        "titulo": "Conceitos e diagnóstico: produto-mercado"
+       },
+       {
+        "idx": 176,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "métricas de crescimento",
+        "titulo": "Ferramentas e preparo: métricas de crescimento"
+       },
+       {
+        "idx": 177,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "contratação",
+        "titulo": "Execução passo a passo: contratação"
+       },
+       {
+        "idx": 178,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "proposta de valor",
+        "titulo": "Prática, erros e ajustes: proposta de valor"
+       },
+       {
+        "idx": 179,
+        "mes": 8,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "cliente ideal",
+        "titulo": "Aplicação completa: cliente ideal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "mes": 9,
+    "mesNome": "Outubro",
+    "fase": 3,
+    "titulo": "Funil de vendas e métricas",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de funil de vendas e métricas",
+      "aulas": [
+       {
+        "idx": 180,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "plano de expansão",
+        "titulo": "Conceitos e diagnóstico: plano de expansão"
+       },
+       {
+        "idx": 181,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "pesquisa de mercado",
+        "titulo": "Ferramentas e preparo: pesquisa de mercado"
+       },
+       {
+        "idx": 182,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "MVP",
+        "titulo": "Execução passo a passo: MVP"
+       },
+       {
+        "idx": 183,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "canais de aquisição",
+        "titulo": "Prática, erros e ajustes: canais de aquisição"
+       },
+       {
+        "idx": 184,
+        "mes": 9,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "precificação",
+        "titulo": "Aplicação completa: precificação"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de funil de vendas e métricas",
+      "aulas": [
+       {
+        "idx": 185,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "validação",
+        "titulo": "Conceitos e diagnóstico: validação"
+       },
+       {
+        "idx": 186,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "produto-mercado",
+        "titulo": "Ferramentas e preparo: produto-mercado"
+       },
+       {
+        "idx": 187,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "métricas de crescimento",
+        "titulo": "Execução passo a passo: métricas de crescimento"
+       },
+       {
+        "idx": 188,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "contratação",
+        "titulo": "Prática, erros e ajustes: contratação"
+       },
+       {
+        "idx": 189,
+        "mes": 9,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "proposta de valor",
+        "titulo": "Aplicação completa: proposta de valor"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de funil de vendas e métricas",
+      "aulas": [
+       {
+        "idx": 190,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "funil de vendas",
+        "titulo": "Conceitos e diagnóstico: funil de vendas"
+       },
+       {
+        "idx": 191,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "processos",
+        "titulo": "Ferramentas e preparo: processos"
+       },
+       {
+        "idx": 192,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "plano de expansão",
+        "titulo": "Execução passo a passo: plano de expansão"
+       },
+       {
+        "idx": 193,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "pesquisa de mercado",
+        "titulo": "Prática, erros e ajustes: pesquisa de mercado"
+       },
+       {
+        "idx": 194,
+        "mes": 9,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "MVP",
+        "titulo": "Aplicação completa: MVP"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de funil de vendas e métricas",
+      "aulas": [
+       {
+        "idx": 195,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "cultura da equipe",
+        "titulo": "Conceitos e diagnóstico: cultura da equipe"
+       },
+       {
+        "idx": 196,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "canvas",
+        "titulo": "Ferramentas e preparo: canvas"
+       },
+       {
+        "idx": 197,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "validação",
+        "titulo": "Execução passo a passo: validação"
+       },
+       {
+        "idx": 198,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "produto-mercado",
+        "titulo": "Prática, erros e ajustes: produto-mercado"
+       },
+       {
+        "idx": 199,
+        "mes": 9,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "métricas de crescimento",
+        "titulo": "Aplicação completa: métricas de crescimento"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "mes": 10,
+    "mesNome": "Novembro",
+    "fase": 3,
+    "titulo": "Escala, equipe e expansão",
+    "metodos": [
+     {
+      "n": 1,
+      "semana": 1,
+      "titulo": "Fundamentos de escala, equipe e expansão",
+      "aulas": [
+       {
+        "idx": 200,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 0,
+        "termo": "primeiras vendas",
+        "titulo": "Conceitos e diagnóstico: primeiras vendas"
+       },
+       {
+        "idx": 201,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 1,
+        "termo": "funil de vendas",
+        "titulo": "Ferramentas e preparo: funil de vendas"
+       },
+       {
+        "idx": 202,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 2,
+        "termo": "processos",
+        "titulo": "Execução passo a passo: processos"
+       },
+       {
+        "idx": 203,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 3,
+        "termo": "plano de expansão",
+        "titulo": "Prática, erros e ajustes: plano de expansão"
+       },
+       {
+        "idx": 204,
+        "mes": 10,
+        "metodo": 0,
+        "dia": 4,
+        "termo": "pesquisa de mercado",
+        "titulo": "Aplicação completa: pesquisa de mercado"
+       }
+      ]
+     },
+     {
+      "n": 2,
+      "semana": 2,
+      "titulo": "Técnicas de escala, equipe e expansão",
+      "aulas": [
+       {
+        "idx": 205,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 0,
+        "termo": "precificação",
+        "titulo": "Conceitos e diagnóstico: precificação"
+       },
+       {
+        "idx": 206,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 1,
+        "termo": "cultura da equipe",
+        "titulo": "Ferramentas e preparo: cultura da equipe"
+       },
+       {
+        "idx": 207,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 2,
+        "termo": "canvas",
+        "titulo": "Execução passo a passo: canvas"
+       },
+       {
+        "idx": 208,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 3,
+        "termo": "validação",
+        "titulo": "Prática, erros e ajustes: validação"
+       },
+       {
+        "idx": 209,
+        "mes": 10,
+        "metodo": 1,
+        "dia": 4,
+        "termo": "produto-mercado",
+        "titulo": "Aplicação completa: produto-mercado"
+       }
+      ]
+     },
+     {
+      "n": 3,
+      "semana": 3,
+      "titulo": "Prática aplicada de escala, equipe e expansão",
+      "aulas": [
+       {
+        "idx": 210,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 0,
+        "termo": "proposta de valor",
+        "titulo": "Conceitos e diagnóstico: proposta de valor"
+       },
+       {
+        "idx": 211,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 1,
+        "termo": "cliente ideal",
+        "titulo": "Ferramentas e preparo: cliente ideal"
+       },
+       {
+        "idx": 212,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 2,
+        "termo": "primeiras vendas",
+        "titulo": "Execução passo a passo: primeiras vendas"
+       },
+       {
+        "idx": 213,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 3,
+        "termo": "funil de vendas",
+        "titulo": "Prática, erros e ajustes: funil de vendas"
+       },
+       {
+        "idx": 214,
+        "mes": 10,
+        "metodo": 2,
+        "dia": 4,
+        "termo": "processos",
+        "titulo": "Aplicação completa: processos"
+       }
+      ]
+     },
+     {
+      "n": 4,
+      "semana": 4,
+      "titulo": "Domínio profissional de escala, equipe e expansão",
+      "aulas": [
+       {
+        "idx": 215,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 0,
+        "termo": "MVP",
+        "titulo": "Conceitos e diagnóstico: MVP"
+       },
+       {
+        "idx": 216,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 1,
+        "termo": "canais de aquisição",
+        "titulo": "Ferramentas e preparo: canais de aquisição"
+       },
+       {
+        "idx": 217,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 2,
+        "termo": "precificação",
+        "titulo": "Execução passo a passo: precificação"
+       },
+       {
+        "idx": 218,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 3,
+        "termo": "cultura da equipe",
+        "titulo": "Prática, erros e ajustes: cultura da equipe"
+       },
+       {
+        "idx": 219,
+        "mes": 10,
+        "metodo": 3,
+        "dia": 4,
+        "termo": "canvas",
+        "titulo": "Aplicação completa: canvas"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "totalAulas": 220,
+  "dezembro": {
+   "titulo": "Dezembro — Formação certificada",
+   "texto": "Avaliação final da formação, revisão dos 11 cursos-módulo e certificado de conclusão para quem aprovar com nota a partir de 7,0."
+  }
+ }
+}

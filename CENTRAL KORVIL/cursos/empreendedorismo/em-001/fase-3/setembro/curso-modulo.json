@@ -1,0 +1,195 @@
+{
+ "curso": "em-001",
+ "mes": "setembro",
+ "titulo": "Canais de aquisição",
+ "metodos": [
+  {
+   "n": 1,
+   "semana": 1,
+   "titulo": "Fundamentos de canais de aquisição",
+   "aulas": [
+    {
+     "idx": 160,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 0,
+     "termo": "canais de aquisição",
+     "titulo": "Conceitos e diagnóstico: canais de aquisição"
+    },
+    {
+     "idx": 161,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 1,
+     "termo": "precificação",
+     "titulo": "Ferramentas e preparo: precificação"
+    },
+    {
+     "idx": 162,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 2,
+     "termo": "cultura da equipe",
+     "titulo": "Execução passo a passo: cultura da equipe"
+    },
+    {
+     "idx": 163,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 3,
+     "termo": "canvas",
+     "titulo": "Prática, erros e ajustes: canvas"
+    },
+    {
+     "idx": 164,
+     "mes": 8,
+     "metodo": 0,
+     "dia": 4,
+     "termo": "validação",
+     "titulo": "Aplicação completa: validação"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "semana": 2,
+   "titulo": "Técnicas de canais de aquisição",
+   "aulas": [
+    {
+     "idx": 165,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 0,
+     "termo": "contratação",
+     "titulo": "Conceitos e diagnóstico: contratação"
+    },
+    {
+     "idx": 166,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 1,
+     "termo": "proposta de valor",
+     "titulo": "Ferramentas e preparo: proposta de valor"
+    },
+    {
+     "idx": 167,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 2,
+     "termo": "cliente ideal",
+     "titulo": "Execução passo a passo: cliente ideal"
+    },
+    {
+     "idx": 168,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 3,
+     "termo": "primeiras vendas",
+     "titulo": "Prática, erros e ajustes: primeiras vendas"
+    },
+    {
+     "idx": 169,
+     "mes": 8,
+     "metodo": 1,
+     "dia": 4,
+     "termo": "funil de vendas",
+     "titulo": "Aplicação completa: funil de vendas"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "semana": 3,
+   "titulo": "Prática aplicada de canais de aquisição",
+   "aulas": [
+    {
+     "idx": 170,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 0,
+     "termo": "pesquisa de mercado",
+     "titulo": "Conceitos e diagnóstico: pesquisa de mercado"
+    },
+    {
+     "idx": 171,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 1,
+     "termo": "MVP",
+     "titulo": "Ferramentas e preparo: MVP"
+    },
+    {
+     "idx": 172,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 2,
+     "termo": "canais de aquisição",
+     "titulo": "Execução passo a passo: canais de aquisição"
+    },
+    {
+     "idx": 173,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 3,
+     "termo": "precificação",
+     "titulo": "Prática, erros e ajustes: precificação"
+    },
+    {
+     "idx": 174,
+     "mes": 8,
+     "metodo": 2,
+     "dia": 4,
+     "termo": "cultura da equipe",
+     "titulo": "Aplicação completa: cultura da equipe"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "semana": 4,
+   "titulo": "Domínio profissional de canais de aquisição",
+   "aulas": [
+    {
+     "idx": 175,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 0,
+     "termo": "produto-mercado",
+     "titulo": "Conceitos e diagnóstico: produto-mercado"
+    },
+    {
+     "idx": 176,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 1,
+     "termo": "métricas de crescimento",
+     "titulo": "Ferramentas e preparo: métricas de crescimento"
+    },
+    {
+     "idx": 177,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 2,
+     "termo": "contratação",
+     "titulo": "Execução passo a passo: contratação"
+    },
+    {
+     "idx": 178,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 3,
+     "termo": "proposta de valor",
+     "titulo": "Prática, erros e ajustes: proposta de valor"
+    },
+    {
+     "idx": 179,
+     "mes": 8,
+     "metodo": 3,
+     "dia": 4,
+     "termo": "cliente ideal",
+     "titulo": "Aplicação completa: cliente ideal"
+    }
+   ]
+  }
+ ]
+}

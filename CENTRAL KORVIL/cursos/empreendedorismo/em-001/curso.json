@@ -1,0 +1,17 @@
+{
+ "id": "em-001",
+ "titulo": "Do Negócio Próprio à Escala",
+ "area": "empreendedorismo",
+ "descricao": "Do primeiro produto à escalabilidade. Modelo de negócio, validação, MVP, canal de vendas, equipe e crescimento. Inclui mentoria de grupo mensal.",
+ "duracao": "10 meses",
+ "nivel": "Intermediário",
+ "preco": 497,
+ "estrutura": {
+  "fases": 4,
+  "cursosModulo": 11,
+  "metodos": 44,
+  "aulas": 220,
+  "paginas": 1100,
+  "dezembro": "Formação certificada"
+ }
+}
