@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>KORVIL Criação — Forja · K-EDITOR · Ômega</title>
+<style>
+:root{
+  --bg:#050b14; --panel:#0a1524; --panel2:#0d1b30; --line:#1c3350;
+  --text:#eaf2ff; --muted:#9db4d0; --cyan:#22d3ee; --orange:#fb923c; --violet:#a78bfa; --gold:#fbbf24;
+  --ok:#34d399; --danger:#f87171; --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(251,146,60,.14),transparent 60%),radial-gradient(900px 500px at 90% -10%,rgba(167,139,250,.16),transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700;transition:transform .12s,border-color .12s,background .12s}
+button:hover{border-color:var(--cyan)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:6px 0 14px}
+.arrow{align-self:center;font-size:26px;color:var(--muted);font-weight:900}
+.ia{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center;position:relative;overflow:hidden}
+.ia::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--accent)}
+.ia.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 0 34px -6px var(--accent)}
+.ia .iconbox{width:84px;height:84px;margin:4px auto 10px;border-radius:22px;background:#071120;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.ia img{width:100%;height:100%;object-fit:contain;padding:6px}
+.ia .fallback{font-size:30px;font-weight:900;color:var(--accent);display:none}
+.ia h2{margin:0;font-size:22px;letter-spacing:.02em}
+.ia .role{color:var(--accent);font-weight:800;margin:4px 0 6px}
+.ia p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:800;color:var(--muted)}
+.dot{width:11px;height:11px;border-radius:50%;background:#475569}
+.ia.active .dot{background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.ia.active .dot{animation:none}html{scroll-behavior:auto}}
+.modebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
+.modebar .grow{flex:1;min-width:220px}
+.modebar strong{color:var(--gold)}
+.modebar span{color:var(--muted);font-size:14px}
+.toggle[aria-pressed="true"]{background:#12324a;border-color:var(--cyan);color:#bff3ff}
+.grid{display:grid;grid-template-columns:minmax(340px,5fr) minmax(0,7fr);gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.45}
+#chat{height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:96%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#071120;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:900}
+.msg .avatar img{width:100%;height:100%;object-fit:contain;padding:3px}
+.msg .bubble{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:11px 13px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user .bubble{background:#123a5c;border-color:#1d5b8a}
+.msg .who{font-size:12px;font-weight:900;letter-spacing:.04em;margin-bottom:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.quick button{min-height:44px;padding:9px 13px;font-size:14px;border-radius:999px}
+.composer{display:grid;grid-template-columns:1fr auto;gap:10px}
+textarea,input[type="text"],input[type="password"],select{width:100%;background:#071120;border:1px solid var(--line);border-radius:14px;padding:13px 14px;line-height:1.5}
+textarea{resize:vertical}
+#prompt{min-height:76px}
+.composer .col{display:flex;flex-direction:column;gap:8px}
+.btn-forja{background:linear-gradient(135deg,#9a3412,#ea580c);border-color:#fb923c;color:#fff}
+.btn-editor{background:linear-gradient(135deg,#155e75,#0891b2);border-color:var(--cyan);color:#fff}
+.btn-omega{background:linear-gradient(135deg,#5b21b6,#7c3aed);border-color:var(--violet);color:#fff}
+.btn-gold{background:linear-gradient(135deg,#92400e,#d97706);border-color:var(--gold);color:#fff}
+#micBtn.listening{background:#7f1d1d;border-color:var(--danger);color:#fff}
+.hint{color:var(--muted);font-size:13px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1}
+.row .auto{flex:0 1 auto}
+label{font-weight:800;font-size:14px;display:block;margin:12px 0 6px}
+#content{min-height:330px;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px;margin:8px 0}
+.stats span{border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.section-title{margin:18px 0 8px;font-size:16px}
+.editgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.editgrid button{min-height:52px}
+#log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
+#log li{background:#071120;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+#log time{color:var(--muted);font-size:12px;font-weight:800;margin-right:8px}
+#previewWrap{display:none;margin-top:12px}
+#preview{width:100%;height:460px;border:1px solid var(--line);border-radius:14px;background:#fff}
+#finalBox{display:none;margin-top:12px;background:#071120;border:1px solid var(--violet);border-radius:14px;padding:14px;white-space:pre-wrap;line-height:1.6;max-height:420px;overflow-y:auto}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:900;min-height:48px;display:flex;align-items:center;padding:8px 2px;font-size:17px}
+.history{display:flex;flex-direction:column;gap:9px}
+.history .item{display:flex;gap:9px;align-items:center;background:#071120;border:1px solid var(--line);border-radius:14px;padding:10px}
+.history .item .grow{flex:1;min-width:0}
+.history .item strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history .item span{color:var(--muted);font-size:13px}
+.history button{min-height:44px;padding:8px 12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#0f2c47;border:1px solid var(--cyan);color:var(--text);padding:13px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  #chat{height:340px}
+}
+@media(max-width:640px){
+  .wrap{padding:12px 10px 34px}
+  .flow{grid-template-columns:1fr;gap:8px}
+  .arrow{transform:rotate(90deg);justify-self:center;font-size:22px;line-height:1}
+  .ia{display:grid;grid-template-columns:64px 1fr;text-align:left;column-gap:12px;align-items:center;padding:13px}
+  .ia .iconbox{width:64px;height:64px;margin:0;grid-row:span 4}
+  .ia h2{font-size:19px}
+  .status{margin-top:7px}
+  .composer{grid-template-columns:1fr}
+  .composer .col{flex-direction:row}
+  .composer .col button{flex:1}
+  #content{min-height:280px}
+  .editgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Pipeline: Forja gera → K-EDITOR edita → Ômega refina, organiza e executa -->
+  <section class="flow" aria-label="Ordem de trabalho das três IAs">
+    <article class="ia" id="card-forja" style="--accent:var(--orange)">
+      <div class="iconbox"><img src="https://korvil-app.github.io/forja/icon.svg" alt="Ícone da Forja" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" aria-hidden="true">F</span></div>
+      <h2>FORJA</h2>
+      <div class="role">1 · Gera a criação</div>
+      <p>Texto, post, roteiro, ideia, anúncio, e-mail ou página em HTML a partir do seu pedido.</p>
+      <span class="status"><span class="dot"></span><span class="status-text">Pronta</span></span>
+    </article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="ia" id="card-editor" style="--accent:var(--cyan)">
+      <div class="iconbox"><img src="https://korvil-app.github.io/keditor/icon.svg" alt="Ícone do K-EDITOR" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" aria-hidden="true">K</span></div>
+      <h2>K-EDITOR</h2>
+      <div class="role">2 · Edita</div>
+      <p>Melhora, corrige, resume, encurta, alonga, muda o tom e cria título sobre o texto atual.</p>
+      <span class="status"><span class="dot"></span><span class="status-text">Pronto</span></span>
+    </article>
+    <div class="arrow" aria-hidden="true">➜</div>
+    <article class="ia" id="card-omega" style="--accent:var(--violet)">
+      <div class="iconbox"><img src="https://korvil-app.github.io/omega/icon.svg" alt="Ícone do Ômega" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" aria-hidden="true">Ω</span></div>
+      <h2>ÔMEGA</h2>
+      <div class="role">3 · Refina, organiza e executa</div>
+      <p>Monta a versão final com título, seções e checklist — e entrega: copiar, baixar e pré-visualizar.</p>
+      <span class="status"><span class="dot"></span><span class="status-text">Pronta</span></span>
+    </article>
+  </section>
+
+  <div class="modebar">
+    <div class="grow"><strong id="modeLabel">Modo local</strong> <span id="modeText">— gera e edita com modelos e regras reais aqui no aparelho. Sem API, ela monta a estrutura a partir do seu pedido e marca [complete aqui] onde falta um fato seu; não inventa dados.</span></div>
+    <button class="toggle" id="voiceToggle" aria-pressed="true">🔊 Vozes: ligadas</button>
+    <button id="fluxoBtn" class="btn-gold">▶ Fluxo completo</button>
+  </div>
+
+  <div class="grid">
+    <!-- Chat único das três -->
+    <section class="card" aria-label="Chat das três IAs">
+      <h3>Chat das três juntas</h3>
+      <p class="sub">Peça a criação por texto ou voz. A Forja gera, o K-EDITOR edita e a Ômega entrega — tudo nesta conversa.</p>
+      <div id="chat" aria-live="polite"></div>
+
+      <div class="quick" aria-label="Pedidos rápidos">
+        <button data-quick="Crie um post sobre ">📣 Post</button>
+        <button data-quick="Crie um roteiro de vídeo sobre ">🎬 Roteiro</button>
+        <button data-quick="Crie uma ideia de negócio sobre ">💡 Ideia</button>
+        <button data-quick="Crie uma página simples em HTML sobre ">🌐 Página HTML</button>
+        <button data-quick="Crie um anúncio sobre ">🛒 Anúncio</button>
+        <button data-quick="Escreva um texto sobre ">✍️ Texto</button>
+      </div>
+
+      <label for="typeSel">Tipo de criação</label>
+      <select id="typeSel">
+        <option value="auto">Automático (entender do pedido)</option>
+        <option value="texto">Texto</option>
+        <option value="post">Post para rede social</option>
+        <option value="roteiro">Roteiro de vídeo</option>
+        <option value="ideia">Ideia / projeto</option>
+        <option value="anuncio">Anúncio</option>
+        <option value="email">E-mail</option>
+        <option value="pagina">Página simples em HTML</option>
+      </select>
+
+      <label for="prompt">Seu pedido para a Forja</label>
+      <div class="composer">
+        <textarea id="prompt" placeholder="Ex.: Crie um post sobre a lâmpada inteligente da sala, para vender no Instagram"></textarea>
+        <div class="col">
+          <button id="micBtn" aria-label="Falar o pedido pelo microfone">🎙️ Ouvir</button>
+          <button id="sendBtn" class="btn-forja">🔥 Forja, criar</button>
+        </div>
+      </div>
+      <p class="hint" id="micHint">O microfone usa o reconhecimento de voz do navegador em português. Se não funcionar aqui, digite o pedido.</p>
+
+      <h4 class="section-title">🌉 Ponte entre as três — o que uma passa para a outra</h4>
+      <ul id="log"></ul>
+    </section>
+
+    <!-- Área de criação -->
+    <section class="card" aria-label="Área de criação">
+      <h3>Área de criação</h3>
+      <p class="sub">O rascunho da Forja aparece aqui e você pode mexer direto no texto. Depois o K-EDITOR edita e a Ômega organiza a entrega.</p>
+
+      <label for="titleInput">Título</label>
+      <input type="text" id="titleInput" placeholder="O título aparece aqui (ou peça ao K-EDITOR para criar)">
+
+      <label for="content">Criação atual (editável)</label>
+      <textarea id="content" placeholder="Peça uma criação no chat e a Forja coloca o rascunho aqui. Você também pode colar ou escrever um texto seu para o K-EDITOR editar."></textarea>
+      <div class="stats">
+        <span id="statWords">0 palavras</span>
+        <span id="statChars">0 caracteres</span>
+        <span id="statType">Tipo: —</span>
+        <span id="statEdits">Edições do K-EDITOR: 0</span>
+      </div>
+
+      <h4 class="section-title" style="color:var(--cyan)">✂️ K-EDITOR — editar o texto atual</h4>
+      <div class="editgrid">
+        <button data-edit="melhorar" class="btn-editor">✨ Melhorar</button>
+        <button data-edit="corrigir">✔️ Corrigir</button>
+        <button data-edit="resumir">📌 Resumir</button>
+        <button data-edit="curto">🤏 Mais curto</button>
+        <button data-edit="longo">📏 Mais longo</button>
+        <button data-edit="titulo">🏷️ Criar título</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <select id="toneSel" aria-label="Tom do texto">
+          <option value="formal">Tom formal</option>
+          <option value="descontraido">Tom descontraído</option>
+          <option value="vendedor">Tom vendedor</option>
+          <option value="inspirador">Tom inspirador</option>
+        </select>
+        <button data-edit="tom" class="auto">🎭 Mudar o tom</button>
+      </div>
+
+      <h4 class="section-title" style="color:var(--violet)">Ω ÔMEGA — refinar, organizar e entregar</h4>
+      <div class="editgrid">
+        <button id="omegaBtn" class="btn-omega">Ω Refinar e organizar</button>
+        <button id="previewBtn">👁️ Pré-visualizar</button>
+        <button id="copyBtn">📋 Copiar final</button>
+        <button id="txtBtn">⬇️ Baixar .txt</button>
+        <button id="htmlBtn">⬇️ Baixar .html</button>
+        <button id="useFinalBtn">↩️ Usar final como texto</button>
+      </div>
+      <div id="finalBox" aria-label="Versão final organizada pela Ômega"></div>
+      <div id="previewWrap">
+        <p class="hint">Pré-visualização da entrega (página HTML ou texto formatado):</p>
+        <iframe id="preview" title="Pré-visualização da criação" sandbox=""></iframe>
+      </div>
+
+      <details>
+        <summary>🗂️ Histórico de criações</summary>
+        <div class="history" id="history"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="newBtn">🆕 Nova criação</button>
+          <button id="clearBtn">🗑️ Limpar tudo</button>
+        </div>
+        <p class="hint">Histórico e criação atual ficam salvos neste aparelho e sincronizam entre abas/telas abertas desta página.</p>
+      </details>
+
+      <details>
+        <summary>⚙️ IA de verdade (opcional) — Gemini, Groq ou OpenAI</summary>
+        <p class="hint">Com uma chave sua, a Forja gera, o K-EDITOR edita e a Ômega refina usando o modelo escolhido. A chave fica salva <strong>só neste aparelho</strong> (nunca vai no código) e é enviada direto ao provedor. Sem chave, tudo funciona no modo local.</p>
+        <label for="providerSel">Provedor</label>
+        <select id="providerSel">
+          <option value="gemini">Gemini (Google)</option>
+          <option value="groq">Groq</option>
+          <option value="openai">OpenAI</option>
+        </select>
+        <label for="modelInput">Modelo</label>
+        <input type="text" id="modelInput" placeholder="Ex.: gemini-2.5-flash">
+        <label for="keyInput">Chave de API (fica só neste aparelho)</label>
+        <input type="password" id="keyInput" placeholder="Cole sua chave aqui" autocomplete="off">
+        <div class="row" style="margin-top:12px">
+          <button id="saveApiBtn" class="btn-gold">💾 Salvar e usar IA</button>
+          <button id="localBtn">🏠 Voltar ao modo local</button>
+        </div>
+        <p class="hint" id="apiStatus">Modo local ativo.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ Identidade das três ============ */
+var IAS = {
+  forja:  { nome:"FORJA",    icon:"https://korvil-app.github.io/forja/icon.svg",   cor:"#fb923c", letra:"F", voz:{pitch:1.22, rate:1.10, genero:"f"} },
+  editor: { nome:"K-EDITOR", icon:"https://korvil-app.github.io/keditor/icon.svg", cor:"#22d3ee", letra:"K", voz:{pitch:1.06, rate:1.00, genero:"m"} },
+  omega:  { nome:"ÔMEGA",    icon:"https://korvil-app.github.io/omega/icon.svg",   cor:"#a78bfa", letra:"Ω", voz:{pitch:0.88, rate:0.86, genero:"f"} }
+};
+var DEFAULT_MODELS = { gemini:"gemini-2.5-flash", groq:"llama-3.3-70b-versatile", openai:"gpt-4o-mini" };
+var LS_STATE = "korvil-criacao-state-v1";
+var LS_KEY = "korvil-criacao-apikey-v1";
+var busy = false;
+
+/* ============ Estado ============ */
+function freshState(){
+  return {
+    messages:[], log:[], history:[],
+    creation:{ title:"", type:"", prompt:"", content:"", final:"", edits:0 },
+    settings:{ provider:"gemini", model:DEFAULT_MODELS.gemini, useApi:false, voice:true }
+  };
+}
+var state = freshState();
+try{
+  var saved = localStorage.getItem(LS_STATE);
+  if(saved){ var parsed = JSON.parse(saved); if(parsed && parsed.creation) state = parsed; }
+}catch(e){}
+var apiKey = "";
+try{ apiKey = localStorage.getItem(LS_KEY) || ""; }catch(e){}
+
+var bc = null;
+try{ if("BroadcastChannel" in window) bc = new BroadcastChannel("korvil-criacao"); }catch(e){}
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function nowTime(){ var d=new Date(); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function delay(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+
+function persist(broadcast){
+  try{ localStorage.setItem(LS_STATE, JSON.stringify(state)); }catch(e){}
+  if(broadcast !== false && bc){ try{ bc.postMessage({type:"state", state:state}); }catch(e){} }
+}
+if(bc){
+  bc.onmessage = function(ev){
+    if(ev.data && ev.data.type === "state" && !busy){
+      state = ev.data.state; renderAll(false);
+    }
+  };
+}
+window.addEventListener("storage", function(ev){
+  if(ev.key === LS_STATE && ev.newValue && !busy){
+    try{ state = JSON.parse(ev.newValue); renderAll(false); }catch(e){}
+  }
+});
+
+/* ============ Vozes (só resumos curtos) ============ */
+var voicesCache = [];
+function loadVoices(){ try{ voicesCache = window.speechSynthesis ? speechSynthesis.getVoices() : []; }catch(e){ voicesCache=[]; } }
+if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(genero){
+  var pt = voicesCache.filter(function(v){ return /^pt/i.test(v.lang); });
+  var pool = pt.length ? pt : voicesCache;
+  var fem = ["maria","luciana","camila","fernanda","francisca","vitoria","vitória","google português","female","mulher"];
+  var masc = ["ricardo","daniel","felipe","antonio","antônio","joao","joão","male","homem"];
+  var names = genero === "f" ? fem : masc;
+  for(var i=0;i<names.length;i++){
+    for(var j=0;j<pool.length;j++){
+      if(pool[j].name.toLowerCase().indexOf(names[i]) !== -1) return pool[j];
+    }
+  }
+  return pool[0] || null;
+}
+function speak(ia, text){
+  if(!state.settings.voice || !("speechSynthesis" in window)) return;
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    u.pitch = IAS[ia].voz.pitch;
+    u.rate = IAS[ia].voz.rate;
+    var v = pickVoice(IAS[ia].voz.genero);
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ============ Status / ponte / chat ============ */
+function setActive(ia, label){
+  ["forja","editor","omega"].forEach(function(k){
+    var card = $("card-"+k);
+    var on = (k === ia);
+    card.classList.toggle("active", on);
+    card.querySelector(".status-text").textContent = on ? (label || "Agindo…") : (k==="editor" ? "Pronto" : "Pronta");
+  });
+}
+function addLog(text){
+  state.log.unshift({ t:nowTime(), text:text });
+  state.log = state.log.slice(0,40);
+  renderLog(); persist();
+}
+function renderLog(){
+  $("log").innerHTML = state.log.map(function(l){
+    return "<li><time>"+esc(l.t)+"</time>"+esc(l.text)+"</li>";
+  }).join("") || "<li>A ponte aparece aqui: cada passo que uma IA passa para a outra fica registrado.</li>";
+}
+function addMsg(who, text){
+  state.messages.push({ id:uid(), who:who, text:text, t:nowTime() });
+  state.messages = state.messages.slice(-80);
+  renderChat(); persist();
+}
+function renderChat(){
+  var box = $("chat");
+  box.innerHTML = state.messages.map(function(m){
+    if(m.who === "user"){
+      return '<div class="msg user"><div class="avatar" aria-hidden="true">👤</div><div class="bubble"><div class="who" style="color:var(--cyan)">VOCÊ · '+esc(m.t)+'</div>'+esc(m.text)+'</div></div>';
+    }
+    var ia = IAS[m.who] || IAS.omega;
+    return '<div class="msg"><div class="avatar"><img src="'+ia.icon+'" alt="" onerror="this.outerHTML=\''+ia.letra+'\'"></div>'+
+      '<div class="bubble"><div class="who" style="color:'+ia.cor+'">'+ia.nome+' · '+esc(m.t)+'</div>'+esc(m.text)+'</div></div>';
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+var toastTimer = null;
+function toast(text){
+  var t = $("toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+
+/* ============ Entender o pedido ============ */
+function detectType(prompt, selected){
+  if(selected && selected !== "auto") return selected;
+  var p = prompt.toLowerCase();
+  if(/(p[aá]gina|site|landing|html)/.test(p)) return "pagina";
+  if(/(roteiro|v[ií]deo|reels|tiktok|youtube|shorts)/.test(p)) return "roteiro";
+  if(/(post|instagram|facebook|legenda|rede social|story|stories)/.test(p)) return "post";
+  if(/(an[uú]ncio|vender|venda|propaganda|oferta|promo)/.test(p)) return "anuncio";
+  if(/(e-?mail|carta|mensagem para)/.test(p)) return "email";
+  if(/(ideia|neg[oó]cio|projeto|app|aplicativo|empresa)/.test(p)) return "ideia";
+  return "texto";
+}
+var TYPE_NAMES = { texto:"Texto", post:"Post", roteiro:"Roteiro", ideia:"Ideia", anuncio:"Anúncio", email:"E-mail", pagina:"Página HTML" };
+function extractTopic(prompt){
+  var t = prompt.trim();
+  t = t.replace(/^(por favor[, ]*)?(crie|cria|gera|gere|fa[çc]a|escreva|escreve|monte|monta|quero|preciso de)\s+/i,"");
+  t = t.replace(/^(um|uma|o|a)\s+/i,"");
+  t = t.replace(/^(post|roteiro( de v[ií]deo)?|ideia( de neg[oó]cio)?|p[aá]gina( simples)?( em html)?|site|landing page|an[uú]ncio|texto|e-?mail)\s+(sobre|de|para|do|da)\s+/i,"");
+  t = t.replace(/\s+(para|pra)\s+(o\s+|a\s+)?(instagram|facebook|tiktok|youtube|vender|rede social).*$/i,"");
+  t = t.replace(/[.!?]+$/,"").trim();
+  return t || prompt.trim();
+}
+function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+function hashtags(topic){
+  var words = topic.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(function(w){ return w.length>3; }).slice(0,4);
+  var tags = words.map(function(w){ return "#"+w; });
+  tags.push("#korvil");
+  return tags.join(" ");
+}
+
+/* ============ Forja — geração local (modelos reais, sem inventar fato) ============ */
+function localGenerate(type, topic, prompt){
+  var T = cap(topic);
+  if(type === "post"){
+    return "Você já conhece "+topic+"?\n\n"+
+      T+" é daquelas coisas que mudam o dia a dia de verdade: simples de usar, direto ao ponto e pensado para quem quer resultado sem complicação.\n\n"+
+      "O que você ganha:\n• Praticidade no uso diário\n• [complete aqui: o principal benefício]\n• [complete aqui: preço, prazo ou condição, se tiver]\n\n"+
+      "Quer saber mais? Chama no direct ou comenta aqui embaixo que eu te explico tudo. 👇\n\n"+hashtags(topic);
+  }
+  if(type === "roteiro"){
+    return "ROTEIRO — "+T+"\nDuração sugerida: 45 a 60 segundos\n\n"+
+      "CENA 1 — Gancho (0–5s)\nImagem: close no assunto, câmera firme.\nFala: \"Você precisa ver isso: "+topic+".\"\n\n"+
+      "CENA 2 — O problema (5–20s)\nImagem: mostre a situação do dia a dia.\nFala: \"[complete aqui: qual problema isso resolve]\"\n\n"+
+      "CENA 3 — A solução (20–45s)\nImagem: demonstre funcionando, passo a passo.\nFala: \"Olha como é simples. [complete aqui: o passo principal]\"\n\n"+
+      "CENA 4 — Chamada final (45–60s)\nImagem: você olhando para a câmera.\nFala: \"Gostou? Segue o perfil e comenta o que você achou.\"";
+  }
+  if(type === "ideia"){
+    return "IDEIA — "+T+"\n\n"+
+      "O conceito\n"+T+": [complete aqui em uma frase o que é e para quem serve].\n\n"+
+      "Como funciona\n1. A pessoa chega com uma necessidade.\n2. [complete aqui: o passo principal da ideia]\n3. Ela recebe o resultado de forma simples e rápida.\n\n"+
+      "Diferenciais\n• Simplicidade: fácil de entender e de usar.\n• [complete aqui: o que só essa ideia tem]\n\n"+
+      "Primeiros passos\n1. Testar com poucas pessoas e ouvir o retorno.\n2. Ajustar o que não funcionou.\n3. Divulgar para o público certo.\n\n"+
+      "Perguntas para responder\n• Quanto custa para começar?\n• Quem é o primeiro cliente?\n• Como as pessoas vão conhecer?";
+  }
+  if(type === "anuncio"){
+    return "🔥 "+T.toUpperCase()+" 🔥\n\n"+
+      "Chegou a hora de aproveitar: "+topic+", com qualidade e preço justo.\n\n"+
+      "✅ [complete aqui: benefício 1]\n✅ [complete aqui: benefício 2]\n✅ [complete aqui: garantia ou condição]\n\n"+
+      "💰 Valor: [complete aqui o preço]\n📲 Peça agora pelo WhatsApp: [complete aqui o número]\n\n"+
+      "Estoque limitado. Garanta o seu hoje!";
+  }
+  if(type === "email"){
+    return "Assunto: "+T+"\n\n"+
+      "Olá, [nome],\n\n"+
+      "Escrevo para falar sobre "+topic+". [Complete aqui: o motivo principal do e-mail em uma ou duas frases.]\n\n"+
+      "[Complete aqui: os detalhes que a pessoa precisa saber — datas, valores ou próximos passos.]\n\n"+
+      "Fico à disposição para qualquer dúvida. É só responder este e-mail.\n\n"+
+      "Atenciosamente,\n[seu nome]";
+  }
+  if(type === "pagina"){
+    return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n"+
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>"+esc(T)+"</title>\n"+
+      "<style>\nbody{font-family:system-ui,sans-serif;margin:0;background:#050b14;color:#eaf2ff}\n"+
+      "main{max-width:760px;margin:0 auto;padding:48px 20px;text-align:center}\n"+
+      "h1{font-size:40px;margin-bottom:12px}\np{color:#9db4d0;line-height:1.6;font-size:18px}\n"+
+      ".btn{display:inline-block;margin-top:24px;background:#0891b2;color:#fff;padding:14px 28px;border-radius:14px;text-decoration:none;font-weight:700}\n"+
+      ".cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px;text-align:left}\n"+
+      ".card{background:#0d1b30;border:1px solid #1c3350;border-radius:16px;padding:18px}\n</style>\n</head>\n<body>\n<main>\n"+
+      "<h1>"+esc(T)+"</h1>\n<p>[Complete aqui: uma frase que explica "+esc(topic)+" e o benefício principal.]</p>\n"+
+      "<a class=\"btn\" href=\"#\">Quero saber mais</a>\n"+
+      "<section class=\"cards\">\n<div class=\"card\"><h2>Simples</h2><p>Fácil de entender e de usar no dia a dia.</p></div>\n"+
+      "<div class=\"card\"><h2>Direto</h2><p>[Complete aqui: o segundo benefício.]</p></div>\n"+
+      "<div class=\"card\"><h2>Para você</h2><p>[Complete aqui: para quem é.]</p></div>\n</section>\n"+
+      "</main>\n</body>\n</html>";
+  }
+  return T+"\n\n"+
+    cap(topic)+" é um tema que merece atenção. Neste texto, você vai entender o essencial de forma simples e direta.\n\n"+
+    "Para começar, vale olhar o contexto: [complete aqui: a situação ou o problema ligado ao tema]. É a partir daí que "+topic+" faz diferença.\n\n"+
+    "Na prática, os pontos principais são:\n• [complete aqui: ponto 1]\n• [complete aqui: ponto 2]\n• [complete aqui: ponto 3]\n\n"+
+    "Em resumo, "+topic+" é um caminho claro para quem busca resultado. O próximo passo é [complete aqui: a ação que o leitor deve tomar].";
+}
+function suggestTitle(type, topic){
+  var T = cap(topic);
+  if(type==="post") return T+" — você precisa conhecer";
+  if(type==="roteiro") return "Roteiro: "+T;
+  if(type==="ideia") return "Ideia: "+T;
+  if(type==="anuncio") return T+" — aproveite";
+  if(type==="email") return T;
+  if(type==="pagina") return T;
+  return T;
+}
+
+/* ============ K-EDITOR — edição local com regras reais ============ */
+var FIXES = [
+  [/\bvc\b/gi,"você"],[/\btbm\b/gi,"também"],[/\bpq\b/gi,"porque"],[/\bhj\b/gi,"hoje"],
+  [/\bvoce\b/gi,"você"],[/\btambem\b/gi,"também"],[/\bentao\b/gi,"então"],[/\bnao\b/gi,"não"],
+  [/\bcriacao\b/gi,"criação"],[/\bpagina\b/gi,"página"],[/\btitulo\b/gi,"título"],
+  [/\bconteudo\b/gi,"conteúdo"],[/\bpublico\b/gi,"público"],[/\bvideo\b/gi,"vídeo"],
+  [/\bta\b/gi,"está"],[/\bpra\b/gi,"para"],[/\bpro\b/gi,"para o"]
+];
+function isHTML(text){ return /^\s*<!doctype html|^\s*<html/i.test(text); }
+function corrigir(text){
+  if(isHTML(text)) return text.replace(/[ \t]+\n/g,"\n").trim();
+  var out = text.replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?;:])/g,"$1").replace(/([,.!?;:])([A-Za-zÀ-ÿ])/g,"$1 $2");
+  FIXES.forEach(function(pair){ out = out.replace(pair[0], pair[1]); });
+  out = out.split("\n").map(function(line){
+    var l = line.trim();
+    if(l && /^[a-zà-ÿ]/.test(l)) l = cap(l);
+    return l;
+  }).join("\n");
+  out = out.replace(/([.!?]\s+)([a-zà-ÿ])/g, function(m,a,b){ return a+b.toUpperCase(); });
+  if(out && !/[.!?:\]]$/.test(out.trim()) && !/#\w+\s*$/.test(out.trim())) out = out.trim()+".";
+  return out.trim();
+}
+function sentences(text){
+  return text.replace(/\n+/g," ").split(/(?<=[.!?])\s+/).map(function(s){return s.trim();}).filter(Boolean);
+}
+function resumir(text){
+  var paras = text.split(/\n{2,}/).filter(Boolean);
+  var picked = paras.map(function(p){
+    var s = sentences(p.replace(/^[-•✅🔥📌\s]+/,""));
+    return s[0] || p.trim();
+  }).filter(Boolean);
+  if(picked.length <= 2){
+    var all = sentences(text);
+    picked = all.slice(0, Math.max(2, Math.ceil(all.length/3)));
+  }
+  return picked.join("\n\n");
+}
+function maisCurto(text){
+  var out = text.replace(/\b(basicamente|literalmente|realmente|simplesmente|muito|bastante|de verdade)\s+/gi,"");
+  out = out.split(/\n{2,}/).map(function(p){
+    var s = sentences(p);
+    if(s.length > 3) s = s.slice(0, Math.ceil(s.length*0.7));
+    return s.join(" ");
+  }).join("\n\n");
+  return corrigir(out);
+}
+function maisLongo(text, topic){
+  var extra = [
+    "Vale detalhar esse ponto: quando a gente olha de perto, percebe que cada detalhe faz diferença no resultado final.",
+    "Um exemplo prático ajuda a enxergar: [complete aqui com um exemplo real seu].",
+    "E tem mais um lado importante: quem já testou costuma destacar justamente a facilidade no dia a dia.",
+    "Por isso, antes de decidir, compare com calma e veja o que realmente importa para você."
+  ];
+  var paras = text.split(/\n{2,}/).filter(Boolean);
+  var out = paras.map(function(p,i){
+    if(p.length < 40 || /^[-•✅]/.test(p.trim())) return p;
+    return p + " " + extra[i % extra.length];
+  });
+  return corrigir(out.join("\n\n"));
+}
+function melhorar(text){
+  var out = corrigir(text);
+  out = out.replace(/\bmuito bom\b/gi,"excelente").replace(/\bmuito legal\b/gi,"ótimo")
+           .replace(/\bcoisa\b/gi,"detalhe").replace(/\bfazer com que\b/gi,"fazer");
+  var paras = out.split(/\n{2,}/).filter(Boolean);
+  if(paras.length >= 2 && !/^(você|olha|chegou|conheça|descubra)/i.test(paras[0])){
+    paras[0] = paras[0];
+  }
+  return paras.join("\n\n");
+}
+function mudarTom(text, tom){
+  var out = corrigir(text);
+  if(tom === "formal"){
+    out = out.replace(/👇|🔥|✅|📲|💰/g,"").replace(/\bchama\b/gi,"entre em contato")
+             .replace(/\bgente\b/gi,"pessoal").replace(/!+/g,".");
+    if(!/^(prezad|olá|bom dia)/i.test(out)) out = "Prezados,\n\n" + out.charAt(0).toLowerCase() + out.slice(1);
+    out += "\n\nAgradecemos a atenção e permanecemos à disposição.";
+  } else if(tom === "descontraido"){
+    out = out.replace(/\bentre em contato\b/gi,"chama a gente").replace(/\bvocê\b/gi,"você");
+    if(!/^(oi|e aí|fala)/i.test(out)) out = "E aí! " + out;
+    out += "\n\nCurtiu? Conta pra gente nos comentários! 😄";
+  } else if(tom === "vendedor"){
+    out = out.replace(/\btalvez\b/gi,"com certeza");
+    out += "\n\n⏰ Não deixe para depois: garanta agora o seu antes que acabe. Chama no direct e feche hoje mesmo!";
+  } else if(tom === "inspirador"){
+    out += "\n\n✨ Cada grande resultado começa com um primeiro passo. O seu pode ser hoje.";
+  }
+  return out.trim();
+}
+function localEdit(action, text, topic, tom){
+  if(action==="corrigir") return corrigir(text);
+  if(action==="resumir") return resumir(text);
+  if(action==="curto") return maisCurto(text);
+  if(action==="longo") return maisLongo(text, topic);
+  if(action==="tom") return mudarTom(text, tom);
+  return melhorar(text);
+}
+var EDIT_NAMES = { melhorar:"melhorou", corrigir:"corrigiu", resumir:"resumiu", curto:"deixou mais curto", longo:"deixou mais longo", tom:"mudou o tom", titulo:"criou o título" };
+
+/* ============ Ômega — refinar e organizar ============ */
+function omegaOrganize(title, content, edits){
+  var clean = corrigir(content);
+  var lines;
+  if(isHTML(content)){
+    lines = [title || "Página criada", "", "Página em HTML pronta para pré-visualizar e baixar como .html.", "",
+      "Checklist da entrega:", "✔ Título definido", "✔ Código HTML gerado pela Forja",
+      "✔ Edições do K-EDITOR: " + edits, "✔ Pré-visualização disponível", "✔ Download .html e .txt disponíveis",
+      "", "Antes de publicar, troque os trechos [complete aqui] pelos seus dados reais."];
+    return lines.join("\n");
+  }
+  var paras = clean.split(/\n{2,}/).map(function(p){return p.trim();}).filter(Boolean);
+  var body = paras.slice();
+  if(title && body[0] && body[0].toLowerCase() === title.toLowerCase()) body.shift();
+  var sections = [];
+  if(body.length <= 2){
+    sections.push("Conteúdo\n" + body.join("\n\n"));
+  } else {
+    sections.push("Abertura\n" + body[0]);
+    sections.push("Desenvolvimento\n" + body.slice(1,-1).join("\n\n"));
+    sections.push("Fechamento\n" + body[body.length-1]);
+  }
+  var pending = (clean.match(/\[complete aqui[^\]]*\]/gi) || []).length;
+  var checklist = [
+    "✔ Título definido: " + (title || "(sem título)"),
+    "✔ Criação gerada pela Forja",
+    "✔ Edições do K-EDITOR: " + edits,
+    "✔ Texto revisado e organizado pela Ômega",
+    pending ? "⚠ Faltam " + pending + " trecho(s) [complete aqui] para você preencher com seus dados" : "✔ Nenhum trecho pendente",
+    "✔ Pronto para copiar ou baixar"
+  ];
+  return (title ? title.toUpperCase() + "\n\n" : "") + sections.join("\n\n") +
+    "\n\n— — —\nChecklist da entrega\n" + checklist.join("\n");
+}
+
+/* ============ API opcional (chave só no aparelho) ============ */
+function aiReady(){ return state.settings.useApi && apiKey.trim().length > 8; }
+async function aiCall(taskPrompt){
+  var provider = state.settings.provider;
+  var model = (state.settings.model || DEFAULT_MODELS[provider]).trim();
+  var system = "Você faz parte do sistema KORVIL e responde em português do Brasil. Seja preciso: nunca invente fatos, preços, datas ou dados pessoais; onde faltar um fato do usuário, escreva [complete aqui: ...]. Entregue somente o conteúdo pedido, sem explicações sobre você.";
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ ctrl.abort(); }, 45000);
+  try{
+    var res, data;
+    if(provider === "gemini"){
+      res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent", {
+        method:"POST", headers:{"Content-Type":"application/json","x-goog-api-key":apiKey.trim()}, signal:ctrl.signal,
+        body:JSON.stringify({ systemInstruction:{parts:[{text:system}]}, contents:[{parts:[{text:taskPrompt}]}] })
+      });
+      data = await res.json();
+      if(!res.ok) throw new Error((data.error && data.error.message) || ("HTTP "+res.status));
+      var parts = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+      var txt = parts ? parts.map(function(p){return p.text||"";}).join("") : "";
+      if(!txt) throw new Error("resposta vazia do Gemini");
+      return txt.trim();
+    }
+    var url = provider === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://api.openai.com/v1/chat/completions";
+    res = await fetch(url, {
+      method:"POST", signal:ctrl.signal,
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+apiKey.trim()},
+      body:JSON.stringify({ model:model, messages:[{role:"system",content:system},{role:"user",content:taskPrompt}] })
+    });
+    data = await res.json();
+    if(!res.ok) throw new Error((data.error && data.error.message) || ("HTTP "+res.status));
+    var out = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if(!out) throw new Error("resposta vazia do provedor");
+    return out.trim();
+  } finally { clearTimeout(timer); }
+}
+async function aiOrLocal(taskPrompt, localFn, iaNome){
+  if(!aiReady()) return { text: localFn(), via:"local" };
+  try{
+    var text = await aiCall(taskPrompt);
+    return { text:text, via:"api" };
+  }catch(err){
+    addLog("⚠ A API falhou para a " + iaNome + " (" + err.message + "). Usei o modo local para não travar você.");
+    addMsg("omega", "A API não respondeu (" + err.message + "). Não travei: fiz no modo local e você pode tentar a IA de novo depois.");
+    return { text: localFn(), via:"local (API falhou)" };
+  }
+}
+
+/* ============ Fluxo principal ============ */
+function syncFromInputs(){
+  state.creation.title = $("titleInput").value;
+  state.creation.content = $("content").value;
+}
+function renderCreation(){
+  if(document.activeElement !== $("titleInput")) $("titleInput").value = state.creation.title || "";
+  if(document.activeElement !== $("content")) $("content").value = state.creation.content || "";
+  var words = (state.creation.content.trim().match(/\S+/g) || []).length;
+  $("statWords").textContent = words + " palavras";
+  $("statChars").textContent = state.creation.content.length + " caracteres";
+  $("statType").textContent = "Tipo: " + (TYPE_NAMES[state.creation.type] || "—");
+  $("statEdits").textContent = "Edições do K-EDITOR: " + (state.creation.edits || 0);
+  var fb = $("finalBox");
+  if(state.creation.final){ fb.style.display = "block"; fb.textContent = state.creation.final; }
+  else { fb.style.display = "none"; fb.textContent = ""; }
+}
+function renderHistory(){
+  var box = $("history");
+  if(!state.history.length){ box.innerHTML = '<p class="hint">Nenhuma criação salva ainda. Quando a Forja gerar, ela entra aqui.</p>'; return; }
+  box.innerHTML = state.history.map(function(h){
+    return '<div class="item"><div class="grow"><strong>'+esc(h.title || "Sem título")+'</strong>'+
+      '<span>'+esc(TYPE_NAMES[h.type] || h.type || "")+' · '+esc(h.t)+'</span></div>'+
+      '<button data-restore="'+h.id+'">Abrir</button><button data-del="'+h.id+'" aria-label="Apagar do histórico">🗑️</button></div>';
+  }).join("");
+}
+function renderSettings(){
+  $("providerSel").value = state.settings.provider;
+  if(document.activeElement !== $("modelInput")) $("modelInput").value = state.settings.model || "";
+  if(document.activeElement !== $("keyInput")) $("keyInput").value = apiKey;
+  var on = aiReady();
+  $("modeLabel").textContent = on ? "IA de verdade ligada" : "Modo local";
+  $("modeText").textContent = on
+    ? "— " + state.settings.provider + " · " + state.settings.model + ". A Forja gera, o K-EDITOR edita e a Ômega refina com esse modelo."
+    : "— gera e edita com modelos e regras reais aqui no aparelho. Sem API, ela monta a estrutura a partir do seu pedido e marca [complete aqui] onde falta um fato seu; não inventa dados.";
+  $("apiStatus").textContent = on
+    ? "IA ativa: " + state.settings.provider + " / " + state.settings.model + ". Chave salva só neste aparelho."
+    : "Modo local ativo.";
+  var vt = $("voiceToggle");
+  vt.setAttribute("aria-pressed", state.settings.voice ? "true" : "false");
+  vt.textContent = state.settings.voice ? "🔊 Vozes: ligadas" : "🔇 Vozes: desligadas";
+}
+function renderAll(save){
+  renderChat(); renderLog(); renderCreation(); renderHistory(); renderSettings();
+  if(save !== false) persist();
+}
+function saveToHistory(){
+  var c = state.creation;
+  if(!c.content.trim()) return;
+  state.history.unshift({ id:uid(), title:c.title, type:c.type, prompt:c.prompt, content:c.content, final:c.final, edits:c.edits, t:nowTime() });
+  state.history = state.history.slice(0,30);
+}
+
+async function runForja(prompt){
+  var type = detectType(prompt, $("typeSel").value);
+  var topic = extractTopic(prompt);
+  setActive("forja", "Gerando criação…");
+  addLog("🔥 FORJA recebeu o pedido e está gerando: " + (TYPE_NAMES[type] || type) + " sobre “" + topic + "”.");
+  await delay(450);
+  var task = "Crie " + (type==="pagina" ? "uma página simples e completa em HTML (só o código, começando com <!doctype html>)" : "um(a) " + TYPE_NAMES[type].toLowerCase()) +
+    " em português do Brasil a partir deste pedido do usuário: \"" + prompt + "\". Tema central: " + topic + ".";
+  var result = await aiOrLocal(task, function(){ return localGenerate(type, topic, prompt); }, "FORJA");
+  state.creation = { title:suggestTitle(type, topic), type:type, prompt:prompt, content:result.text, final:"", edits:0 };
+  saveToHistory();
+  renderAll();
+  addLog("🔥 FORJA ➜ ✂️ K-EDITOR: rascunho pronto (" + result.via + ") e colocado na área de criação para editar.");
+  addMsg("forja", "Criei o rascunho de " + TYPE_NAMES[type].toLowerCase() + " sobre “" + topic + "” e coloquei na área de criação. " +
+    (result.via === "local" ? "No modo local eu monto a estrutura e marco [complete aqui] onde entra um fato seu. " : "") +
+    "Agora o K-EDITOR pode melhorar, corrigir ou mudar o tom — é só tocar nos botões dele.");
+  speak("forja", "Rascunho pronto. Agora o K-Editor pode editar.");
+  setActive(null);
+  $("content").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+async function runEdit(action){
+  syncFromInputs();
+  var text = state.creation.content.trim();
+  if(!text){ toast("Primeiro peça uma criação à Forja ou escreva um texto na área de criação."); return; }
+  if(busy) return; busy = true;
+  try{
+    setActive("editor", "Editando…");
+    var topic = extractTopic(state.creation.prompt || state.creation.title || "o texto");
+    var tom = $("toneSel").value;
+    addLog("✂️ K-EDITOR recebeu o texto atual e vai: " + (EDIT_NAMES[action] || action) + ".");
+    await delay(400);
+    if(action === "titulo"){
+      var taskT = "Crie UM título curto e forte em português para este conteúdo. Responda só o título, sem aspas:\n\n" + text.slice(0,3000);
+      var rT = await aiOrLocal(taskT, function(){ return suggestTitle(state.creation.type || "texto", topic); }, "K-EDITOR");
+      state.creation.title = rT.text.replace(/^["“]|["”]$/g,"").split("\n")[0].trim();
+      state.creation.edits++;
+      renderAll();
+      addLog("✂️ K-EDITOR ➜ Ω ÔMEGA: título criado — “" + state.creation.title + "”.");
+      addMsg("editor", "Título criado: “" + state.creation.title + "”. Se quiser outro, toca em Criar título de novo ou escreve o seu no campo Título.");
+      speak("editor", "Título criado.");
+    } else {
+      var instrucao = {
+        melhorar:"Melhore este texto: clareza, fluidez e força, mantendo o sentido e os trechos [complete aqui]",
+        corrigir:"Corrija ortografia, acentos e pontuação deste texto, sem mudar o sentido",
+        resumir:"Resuma este texto mantendo só o essencial",
+        curto:"Reescreva este texto bem mais curto, mantendo a mensagem principal",
+        longo:"Expanda este texto com mais detalhes e exemplos genéricos marcados [complete aqui] quando precisarem de fato do usuário",
+        tom:"Reescreva este texto em tom " + tom + ", mantendo o conteúdo"
+      }[action];
+      var task = instrucao + ". Responda só com o texto final:\n\n" + text.slice(0,8000);
+      var r = await aiOrLocal(task, function(){ return localEdit(action, text, topic, tom); }, "K-EDITOR");
+      state.creation.content = r.text;
+      state.creation.final = "";
+      state.creation.edits++;
+      renderAll();
+      addLog("✂️ K-EDITOR ➜ Ω ÔMEGA: texto " + EDIT_NAMES[action] + " (" + r.via + "). Pronto para a Ômega organizar.");
+      addMsg("editor", "Pronto: " + EDIT_NAMES[action] + " o texto na área de criação. Pode editar mais ou chamar a Ômega para refinar e entregar.");
+      speak("editor", "Edição pronta.");
+    }
+  } finally { busy = false; setActive(null); }
+}
+
+async function runOmega(){
+  syncFromInputs();
+  var text = state.creation.content.trim();
+  if(!text){ toast("Ainda não há criação. Peça à Forja primeiro."); return; }
+  if(busy) return; busy = true;
+  try{
+    setActive("omega", "Refinando e organizando…");
+    addLog("Ω ÔMEGA recebeu o texto do K-EDITOR e está refinando, organizando e preparando a entrega.");
+    await delay(450);
+    var local = function(){ return omegaOrganize(state.creation.title, text, state.creation.edits || 0); };
+    var task = "Refine e organize esta criação em português: título em destaque, seções claras (Abertura, Desenvolvimento, Fechamento quando fizer sentido) e, no fim, um checklist da entrega. Mantenha os trechos [complete aqui]. Título atual: \"" + state.creation.title + "\". Conteúdo:\n\n" + text.slice(0,8000);
+    var r = isHTML(text) ? { text: local(), via:"local" } : await aiOrLocal(task, local, "ÔMEGA");
+    state.creation.final = r.text;
+    saveToHistory();
+    renderAll();
+    addLog("Ω ÔMEGA executou a entrega (" + r.via + "): versão final organizada, pronta para copiar, baixar ou pré-visualizar.");
+    addMsg("omega", "Versão final refinada e organizada, com checklist no fim. Agora eu executo a entrega: toca em Copiar final, Baixar .txt" +
+      (isHTML(text) ? ", Baixar .html" : "") + " ou Pré-visualizar.");
+    speak("omega", "Versão final pronta para entregar.");
+    $("finalBox").scrollIntoView({behavior:"smooth", block:"center"});
+  } finally { busy = false; setActive(null); }
+}
+
+async function sendPrompt(){
+  var prompt = $("prompt").value.trim();
+  if(!prompt){ toast("Escreva ou fale o pedido primeiro. Ex.: Crie um post sobre…"); $("prompt").focus(); return; }
+  if(busy) return; busy = true;
+  try{
+    addMsg("user", prompt);
+    $("prompt").value = "";
+    await runForja(prompt);
+  } finally { busy = false; setActive(null); }
+}
+
+/* ============ Entrega: copiar, baixar, pré-visualizar ============ */
+function finalText(){
+  syncFromInputs();
+  return state.creation.final || state.creation.content;
+}
+function slugName(){
+  var base = (state.creation.title || "criacao-korvil").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,50);
+  return base || "criacao-korvil";
+}
+function download(name, content, mime){
+  var blob = new Blob([content], {type:mime});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function asHTMLDocument(){
+  syncFromInputs();
+  var content = state.creation.content;
+  if(isHTML(content)) return content;
+  var title = state.creation.title || "Criação KORVIL";
+  var blocks = finalText().split(/\n{2,}/);
+  if(blocks.length > 1 && blocks[0].trim().toLowerCase() === title.toLowerCase()) blocks.shift();
+  var paras = blocks.map(function(p){
+    return "<p>" + esc(p).replace(/\n/g,"<br>") + "</p>";
+  }).join("\n");
+  return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>"+esc(title)+"</title>\n"+
+    "<style>body{font-family:system-ui,sans-serif;margin:0;background:#050b14;color:#eaf2ff}main{max-width:760px;margin:0 auto;padding:40px 20px}h1{font-size:34px}p{line-height:1.7;color:#c7d7ee;font-size:17px}</style>\n</head>\n<body>\n<main>\n<h1>"+esc(title)+"</h1>\n"+paras+"\n</main>\n</body>\n</html>";
+}
+async function copyFinal(){
+  var text = finalText();
+  if(!text.trim()){ toast("Nada para copiar ainda. Peça uma criação à Forja."); return; }
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Versão final copiada. É só colar onde quiser.");
+  }catch(e){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Versão final copiada."); }
+    catch(e2){ toast("Não consegui copiar automaticamente. Selecione o texto e copie manualmente."); }
+    ta.remove();
+  }
+  addLog("Ω ÔMEGA executou: versão final copiada para a área de transferência.");
+  speak("omega", "Copiado.");
+}
+
+/* ============ Microfone (ouvir o pedido) ============ */
+var recognition = null, listening = false;
+function setupMic(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    $("micHint").textContent = "Este navegador não suporta ouvir por voz (SpeechRecognition). Digite o pedido — no Chrome do celular ou da TV Box o microfone costuma funcionar.";
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = "pt-BR";
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.onresult = function(ev){
+    var text = "";
+    for(var i=0;i<ev.results.length;i++) text += ev.results[i][0].transcript;
+    $("prompt").value = text;
+  };
+  recognition.onend = function(){
+    listening = false;
+    $("micBtn").classList.remove("listening");
+    $("micBtn").textContent = "🎙️ Ouvir";
+    if($("prompt").value.trim()){ $("micHint").textContent = "Ouvi você. Confira o pedido e toque em “Forja, criar”."; }
+  };
+  recognition.onerror = function(ev){
+    listening = false;
+    $("micBtn").classList.remove("listening");
+    $("micBtn").textContent = "🎙️ Ouvir";
+    $("micHint").textContent = ev.error === "not-allowed"
+      ? "O microfone foi bloqueado. Libere a permissão do microfone para esta página e tente de novo."
+      : "Não consegui ouvir agora (" + ev.error + "). Tente de novo ou digite o pedido.";
+  };
+}
+$("micBtn").addEventListener("click", function(){
+  if(!recognition){ toast("Este navegador não suporta ouvir por voz. Digite o pedido."); return; }
+  if(listening){ recognition.stop(); return; }
+  try{
+    recognition.start();
+    listening = true;
+    $("micBtn").classList.add("listening");
+    $("micBtn").textContent = "⏹️ Parar";
+    $("micHint").textContent = "Ouvindo… fale o pedido. Ex.: “Crie um roteiro sobre a câmera da sala”.";
+    setActive("forja", "Ouvindo seu pedido…");
+    setTimeout(function(){ if(!busy) setActive(null); }, 6000);
+  }catch(e){ toast("Não consegui abrir o microfone agora."); }
+});
+
+/* ============ Ligações da interface ============ */
+$("sendBtn").addEventListener("click", sendPrompt);
+$("prompt").addEventListener("keydown", function(ev){
+  if(ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) sendPrompt();
+});
+document.querySelectorAll("[data-quick]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    $("prompt").value = btn.getAttribute("data-quick");
+    $("prompt").focus();
+  });
+});
+document.querySelectorAll("[data-edit]").forEach(function(btn){
+  btn.addEventListener("click", function(){ runEdit(btn.getAttribute("data-edit")); });
+});
+$("omegaBtn").addEventListener("click", runOmega);
+$("copyBtn").addEventListener("click", copyFinal);
+$("txtBtn").addEventListener("click", function(){
+  var text = finalText();
+  if(!text.trim()){ toast("Nada para baixar ainda."); return; }
+  download(slugName() + ".txt", text, "text/plain;charset=utf-8");
+  addLog("Ω ÔMEGA executou: baixou " + slugName() + ".txt");
+  speak("omega", "Arquivo de texto baixado.");
+});
+$("htmlBtn").addEventListener("click", function(){
+  syncFromInputs();
+  if(!state.creation.content.trim()){ toast("Nada para baixar ainda."); return; }
+  download(slugName() + ".html", asHTMLDocument(), "text/html;charset=utf-8");
+  addLog("Ω ÔMEGA executou: baixou " + slugName() + ".html" + (isHTML(state.creation.content) ? " (página gerada pela Forja)." : " (texto formatado como página)."));
+  speak("omega", "Página baixada.");
+});
+$("previewBtn").addEventListener("click", function(){
+  syncFromInputs();
+  if(!state.creation.content.trim()){ toast("Nada para pré-visualizar ainda."); return; }
+  var wrap = $("previewWrap");
+  var show = wrap.style.display !== "block";
+  wrap.style.display = show ? "block" : "none";
+  if(show){
+    $("preview").srcdoc = asHTMLDocument();
+    addLog("Ω ÔMEGA executou: pré-visualização aberta.");
+    wrap.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+});
+$("useFinalBtn").addEventListener("click", function(){
+  if(!state.creation.final){ toast("A Ômega ainda não organizou a versão final."); return; }
+  state.creation.content = state.creation.final;
+  state.creation.final = "";
+  renderAll();
+  toast("Versão final virou o texto atual. O K-EDITOR pode editar de novo.");
+});
+$("fluxoBtn").addEventListener("click", async function(){
+  if(busy) return;
+  var prompt = $("prompt").value.trim() || state.creation.prompt;
+  if(!prompt){ toast("Escreva o pedido primeiro; o fluxo completo faz Forja → K-EDITOR → Ômega sozinho."); $("prompt").focus(); return; }
+  busy = true;
+  try{
+    if($("prompt").value.trim()){ addMsg("user", prompt); $("prompt").value = ""; }
+    addLog("▶ Fluxo completo iniciado: FORJA gera → K-EDITOR melhora → ÔMEGA refina, organiza e entrega.");
+    await runForja(prompt);
+    busy = false;
+    await runEdit("melhorar");
+    await runOmega();
+  } finally { busy = false; setActive(null); }
+});
+$("voiceToggle").addEventListener("click", function(){
+  state.settings.voice = !state.settings.voice;
+  if(!state.settings.voice && "speechSynthesis" in window) speechSynthesis.cancel();
+  renderSettings(); persist();
+  if(state.settings.voice) speak("omega", "Vozes ligadas.");
+});
+$("titleInput").addEventListener("input", function(){ syncFromInputs(); renderCreation(); persist(); });
+$("content").addEventListener("input", function(){ syncFromInputs(); state.creation.final = state.creation.final; renderCreation(); persist(); });
+$("history").addEventListener("click", function(ev){
+  var restore = ev.target.getAttribute("data-restore");
+  var del = ev.target.getAttribute("data-del");
+  if(restore){
+    var h = state.history.filter(function(x){ return x.id === restore; })[0];
+    if(h){
+      state.creation = { title:h.title, type:h.type, prompt:h.prompt, content:h.content, final:h.final || "", edits:h.edits || 0 };
+      renderAll();
+      addLog("🗂️ Criação reaberta do histórico: “" + (h.title || "sem título") + "”.");
+      toast("Criação reaberta na área de criação.");
+    }
+  }
+  if(del){
+    state.history = state.history.filter(function(x){ return x.id !== del; });
+    renderAll();
+  }
+});
+$("newBtn").addEventListener("click", function(){
+  state.creation = { title:"", type:"", prompt:"", content:"", final:"", edits:0 };
+  $("previewWrap").style.display = "none";
+  renderAll();
+  $("prompt").focus();
+  toast("Nova criação: peça para a Forja.");
+});
+$("clearBtn").addEventListener("click", function(){
+  var keep = state.settings;
+  state = freshState(); state.settings = keep;
+  $("previewWrap").style.display = "none";
+  renderAll();
+  seedWelcome();
+  toast("Tudo limpo neste aparelho (a chave de API foi mantida).");
+});
+$("providerSel").addEventListener("change", function(){
+  state.settings.provider = $("providerSel").value;
+  state.settings.model = DEFAULT_MODELS[state.settings.provider];
+  renderSettings(); persist();
+});
+$("saveApiBtn").addEventListener("click", function(){
+  state.settings.provider = $("providerSel").value;
+  state.settings.model = $("modelInput").value.trim() || DEFAULT_MODELS[state.settings.provider];
+  apiKey = $("keyInput").value.trim();
+  try{ localStorage.setItem(LS_KEY, apiKey); }catch(e){}
+  state.settings.useApi = apiKey.length > 8;
+  renderSettings(); persist();
+  if(state.settings.useApi){
+    addLog("⚙️ IA de verdade ligada: " + state.settings.provider + " / " + state.settings.model + " (chave só neste aparelho).");
+    addMsg("omega", "IA de verdade ligada (" + state.settings.provider + " · " + state.settings.model + "). Agora a Forja gera, o K-EDITOR edita e eu refino com esse modelo. A chave ficou salva só neste aparelho.");
+    speak("omega", "Inteligência artificial ligada.");
+  } else {
+    toast("Cole uma chave válida para ligar a IA, ou continue no modo local.");
+  }
+});
+$("localBtn").addEventListener("click", function(){
+  state.settings.useApi = false;
+  renderSettings(); persist();
+  addLog("🏠 Modo local ativo de novo (a chave continua guardada só neste aparelho).");
+  toast("Modo local ativo.");
+});
+
+/* ============ Início ============ */
+function seedWelcome(){
+  if(state.messages.length) return;
+  addMsg("forja", "Eu sou a FORJA: gero a criação. Peça por texto ou pelo microfone — post, roteiro, ideia, anúncio, e-mail, texto ou página em HTML.");
+  addMsg("editor", "Eu sou o K-EDITOR: edito o que a Forja criou. Melhorar, corrigir, resumir, encurtar, alongar, mudar o tom e criar título — tudo nos meus botões.");
+  addMsg("omega", "E eu sou a ÔMEGA: refino, organizo a versão final com checklist e executo a entrega — copiar, baixar .txt/.html e pré-visualizar. Ordem de trabalho: Forja → K-EDITOR → Ômega.");
+  addLog("🌉 Ponte ligada: FORJA gera → K-EDITOR edita → ÔMEGA refina, organiza e executa. Chat, criação e histórico sincronizam entre abas.");
+}
+setupMic();
+seedWelcome();
+renderAll();
+</script>
+</body>
+</html>
