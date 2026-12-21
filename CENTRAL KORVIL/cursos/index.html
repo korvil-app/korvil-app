@@ -1285,6 +1285,16 @@ if(S.user&&S.user.adm&&S.user.modo==="usuario"){
   setTimeout(function(){toast("ADM vendo como usuário: acesso total liberado, sem pagar nada.");},600);
 }
 render();
+try{
+  var q=new URLSearchParams(location.search),qc=q.get("curso");
+  if(qc&&CURSOS.some(function(x){return x.id===qc})){
+    abrirCurso(qc);
+    var qa=q.get("aba");
+    if(S.view==="plataforma"&&qa){S.ptab=qa;vPlataforma();}
+    var ql=parseInt(q.get("aula"),10);
+    if(S.view==="plataforma"&&!isNaN(ql)&&ql>=0){S.aula=ql;S.ptab="aulas";vPlataforma();}
+  }
+}catch(e){}
 })();
 </script>
 </body>
