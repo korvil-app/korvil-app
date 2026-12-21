@@ -1,0 +1,7 @@
+{
+  "nome": "KORVIL",
+  "repositorio": "korvil-app/korvil-app",
+  "parte_ou_funcao": "armadura",
+  "regra": "Cada IA tem seus conteúdos, códigos, pastas e arquivos próprios no repositório dela. Nos outros repositórios ficam só pontes e comandos interligados para acompanhar, sem duplicar o mesmo conteúdo.",
+  "pontes": "pontes/todas-ias.json"
+}
