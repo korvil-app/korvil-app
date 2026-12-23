@@ -269,19 +269,25 @@ public class OverlayService extends Service {
             chatWeb.setWebViewClient(new WebViewClient() {
                 @Override
                 public void onPageFinished(WebView v, String url) {
-                    // Mostra só o mini chat do Kai, do mesmo jeito que no index do fluxo.
+                    // Dentro da telinha vai SÓ o mini chat do Kai:
+                    // tira todo o resto do index da janela flutuante.
                     v.evaluateJavascript(
-                        "(function(){var st=document.createElement('style');"
-                        + "st.textContent='html,body{background:#050b14!important}"
-                        + "body>*:not(.board),.board>*:not(.app),.app>*:not(#kaiPanel){display:none!important}"
+                        "(function(){var p=document.getElementById('kaiPanel');"
+                        + "if(!p)return;"
+                        + "var st=document.createElement('style');"
+                        + "st.textContent='html,body{background:#050b14!important;margin:0!important;"
+                        + "padding:0!important;height:100%!important}"
                         + "#kaiPanel{position:fixed!important;inset:0!important;width:auto!important;"
                         + "height:auto!important;transform:none!important;opacity:1!important;"
                         + "pointer-events:auto!important}';"
                         + "document.head.appendChild(st);"
-                        + "var p=document.getElementById('kaiPanel');"
-                        + "if(p){p.classList.add('open');p.setAttribute('aria-hidden','false');}"
-                        + "var m=document.getElementById('kaiMini');"
-                        + "if(m&&p&&!document.getElementById('kaiMsgs').children.length)m.click();"
+                        + "document.body.innerHTML='';document.body.appendChild(p);"
+                        + "p.classList.add('open');p.setAttribute('aria-hidden','false');"
+                        + "var msgs=document.getElementById('kaiMsgs');"
+                        + "if(msgs&&!msgs.children.length){var d=document.createElement('div');"
+                        + "d.className='kai-msg kai';"
+                        + "d.textContent='Fala, Sistema. Sou o Kai. Liga as APIs ali em cima e cola as chaves na engrenagem pra eu responder de verdade, usando todas juntas.';"
+                        + "msgs.appendChild(d);}"
                         + "var x=document.getElementById('kaiClose');"
                         + "if(x&&!x.dataset.telinha){x.dataset.telinha='1';"
                         + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"

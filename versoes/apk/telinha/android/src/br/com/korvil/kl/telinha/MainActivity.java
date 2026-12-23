@@ -28,7 +28,8 @@ import android.widget.Toast;
  * que boia sobre qualquer app e abre o playerzinho flutuante arrastável.
  */
 public class MainActivity extends Activity {
-    static final String INTERNO_URL = "https://korvil-app.github.io/korvil-app/versoes/apk/interno/index.html";
+    static final String INTERNO_URL = "https://korvil-app.github.io/sok/fluxo/index.html";
+    static final String RESERVA_URL = "https://korvil-app.github.io/korvil-app/versoes/apk/interno/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     private static final int REQ_VIDEO = 41;
     private static final int REQ_ARQUIVO_WEB = 42;
@@ -40,6 +41,7 @@ public class MainActivity extends Activity {
     private View bolhaLocal;
     private ValueCallback<Uri[]> retornoArquivoWeb;
     private boolean pediuPermissaoBolha;
+    private boolean telinhaAtivada;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -63,6 +65,15 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 if (status != null) status.setVisibility(View.GONE);
+                // O index do fluxo ocupa a tela toda do app, sem moldura.
+                v.evaluateJavascript(
+                    "(function(){var st=document.createElement('style');"
+                    + "st.textContent='html,body{background:#050607!important;padding:0!important}"
+                    + ".board{width:100%!important;padding:0!important;border-radius:0!important;"
+                    + "background:#050607!important;box-shadow:none!important}"
+                    + ".app{height:100dvh!important;min-height:100dvh!important;border-radius:0!important}"
+                    + ".board-tools{display:none!important}';"
+                    + "document.head.appendChild(st);})()", null);
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req,
@@ -72,8 +83,8 @@ public class MainActivity extends Activity {
                     // Reserva: o index original na pasta fluxo do S.O.K.
                     tentouReserva = true;
                     if (status != null) status.setText(
-                            "Carregando o index do fluxo do S.O.K.…");
-                    v.loadUrl("https://korvil-app.github.io/sok/fluxo/index.html");
+                            "Carregando o index do fluxo…");
+                    v.loadUrl(RESERVA_URL);
                 } else if (status != null) {
                     status.setVisibility(View.VISIBLE);
                     status.setText("Não carregou o index do fluxo. Confere a internet "
@@ -197,11 +208,26 @@ public class MainActivity extends Activity {
     /** Dentro do KORVIL: clicar na bolinha do Kai abre o mesmo mini chat do index
      *  do fluxo (com as APIs já configuradas) e já ativa a bolinha em segundo plano. */
     private void abrirChatKaiDentro() {
+        telinhaAtivada = true;
         web.evaluateJavascript(
                 "(function(){var p=document.getElementById('kaiPanel');"
                 + "if(p&&!p.classList.contains('open')){var m=document.getElementById('kaiMini');"
                 + "if(m)m.click();}})()", null);
-        ligarBolhaDoSistema();
+        if (!Settings.canDrawOverlays(this)) ligarBolhaDoSistema();
+        else Toast.makeText(this,
+                "Kai ativado: ao sair do KORVIL, a bolinha dele fica flutuando.",
+                Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Saiu do app com a telinha ativada: a bolinha do Kai aparece fora.
+        if (telinhaAtivada && Settings.canDrawOverlays(this)) {
+            Intent servico = new Intent(this, OverlayService.class);
+            servico.setAction(OverlayService.ACAO_BOLHA);
+            iniciarServico(servico);
+        }
     }
 
     private void ligarBolhaDoSistema() {
