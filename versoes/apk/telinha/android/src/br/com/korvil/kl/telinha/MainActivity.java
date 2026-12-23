@@ -19,8 +19,8 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 
 /**
- * Kai: abre o interno do KORVIL (index do fluxo) numa WebView.
- * Por cima, a bolinha do Kai: tocar nela liga a bolha do sistema (overlay),
+ * KORVIL (app único): abre o interno (index do fluxo) numa WebView.
+ * Dentro dele, a bolinha do Kai: tocar nela ativa a telinha do Kai,
  * que boia sobre qualquer app e abre o playerzinho flutuante arrastável.
  */
 public class MainActivity extends Activity {

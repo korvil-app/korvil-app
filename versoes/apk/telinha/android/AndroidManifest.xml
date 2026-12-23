@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Kai: abre o interno do KORVIL (index do fluxo) numa WebView e adiciona por cima
-     a bolinha do Kai + player flutuante (overlay). Mesmo pacote da telinha já instalada,
-     para atualizar por cima sem desinstalar e sem perder a permissão já liberada. -->
+<!-- KORVIL (app único): abre o interno (index do fluxo) numa WebView. Dentro dele,
+     ativar a telinha liga a bolinha do Kai flutuando sobre os outros apps.
+     Mesmo pacote do app já instalado, para atualizar por cima sem desinstalar
+     e sem perder a permissão já liberada. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="br.com.korvil.kl.telinha">
 
@@ -14,7 +15,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:label="Kai"
+        android:label="KORVIL"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"

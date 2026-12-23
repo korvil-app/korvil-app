@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a atualização v3 do Kai (ícone e nome do Kai) sem Gradle, só com JDK + Android build-tools/platform.
+# Compila a atualização v4 do KORVIL (app único; telinha flutuante é o Kai) sem Gradle, só com JDK + Android build-tools/platform.
 # Mesmo pacote br.com.korvil.kl.telinha: instala por cima do app já configurado, sem desinstalar.
 # ATENÇÃO: assine com a MESMA chave da v1 (KEYSTORE=...), senão o Android recusa a atualização.
 # Uso: JAVA_HOME=... ANDROID_HOME=... bash compilar.sh
@@ -11,21 +11,20 @@ ANDROID_HOME="${ANDROID_HOME:-$HOME/workspace/tools/android-build/sdk}"
 BT="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 KEYSTORE="${KEYSTORE:-$HOME/.korvil-kl-telinha-teste.keystore}"
-SAIDA="${SAIDA:-../kai-v3.apk}"
+SAIDA="${SAIDA:-../korvil-v4.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # Ícone do Kai: no repositório fica em texto (icon-kai.webp.b64); gera os WEBPs se faltarem.
-mkdir -p res/mipmap-xxxhdpi
-if [ ! -f res/mipmap-xxxhdpi/ic_launcher.webp ]; then
-  base64 -d icon-kai.webp.b64 > res/mipmap-xxxhdpi/ic_launcher.webp
-  cp res/mipmap-xxxhdpi/ic_launcher.webp res/mipmap-xxxhdpi/ic_launcher_round.webp
+mkdir -p res/drawable-nodpi
+if [ ! -f res/drawable-nodpi/kai.webp ]; then
+  base64 -d icon-kai.webp.b64 > res/drawable-nodpi/kai.webp
 fi
 rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 3 --version-name "1.2-kai" \
+  --java build/gen --version-code 4 --version-name "1.3-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \

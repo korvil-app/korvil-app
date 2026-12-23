@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Identidade KORVIL: preto/roxo/azul neon, K dourado e raio ciano. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#762ED0"
+        android:pathData="M14,14 h80 a10,10 0 0 1 10,10 v60 a10,10 0 0 1 -10,10 h-80 a10,10 0 0 1 -10,-10 v-60 a10,10 0 0 1 10,-10 z" />
+    <path android:fillColor="#050b14"
+        android:pathData="M19,19 h70 a5,5 0 0 1 5,5 v60 a5,5 0 0 1 -5,5 h-70 a5,5 0 0 1 -5,-5 v-60 a5,5 0 0 1 5,-5 z" />
+    <!-- K dourado -->
+    <path android:fillColor="#F5C542"
+        android:pathData="M30,30 h10 v19 l15,-19 h12 l-16,20 l17,20 h-12 l-16,-19 v19 h-10 z" />
+    <!-- raio ciano -->
+    <path android:fillColor="#00E5FF"
+        android:pathData="M82,58 l-9,16 h6 l-4,12 l12,-17 h-6 l5,-11 z" />
+</vector>

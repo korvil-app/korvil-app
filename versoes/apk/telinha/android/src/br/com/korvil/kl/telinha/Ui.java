@@ -26,7 +26,7 @@ final class Ui {
     /** Bolinha do Kai: o ícone do Kai boiando sobre a tela. */
     static ImageView bolha(Context c) {
         ImageView t = new ImageView(c);
-        t.setImageResource(R.mipmap.ic_launcher);
+        t.setImageResource(R.drawable.kai);
         t.setScaleType(ImageView.ScaleType.CENTER_CROP);
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
