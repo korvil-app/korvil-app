@@ -3,11 +3,13 @@ package br.com.korvil.kl.telinha;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.view.Gravity;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.widget.Button;
-import android.widget.TextView;
+import android.widget.ImageView;
 
-/** Identidade visual da K.L: roxo #762ED0, preto, K dourado, ponto ciano, L prata. */
+/** Identidade visual do Kai/KORVIL: preto, roxo e ciano neon. */
 final class Ui {
     static final int ROXO = Color.parseColor("#762ED0");
     static final int PRETO = Color.parseColor("#050b14");
@@ -21,21 +23,24 @@ final class Ui {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
     }
 
-    /** Bolha redonda flutuante, igual ícone boiando sobre a tela. */
-    static TextView bolha(Context c) {
-        TextView t = new TextView(c);
-        t.setText("▶");
-        t.setTextColor(Color.WHITE);
-        t.setTextSize(24);
-        t.setGravity(Gravity.CENTER);
-        GradientDrawable g = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{ROXO, Color.parseColor("#1a0050")});
+    /** Bolinha do Kai: o ícone do Kai boiando sobre a tela. */
+    static ImageView bolha(Context c) {
+        ImageView t = new ImageView(c);
+        t.setImageResource(R.mipmap.ic_launcher);
+        t.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
+        g.setColor(PRETO);
         g.setStroke(dp(c, 2), CIANO);
         t.setBackground(g);
+        t.setClipToOutline(true);
+        t.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View v, Outline o) {
+                o.setOval(0, 0, v.getWidth(), v.getHeight());
+            }
+        });
         t.setElevation(dp(c, 8));
-        t.setContentDescription("Abrir player flutuante K.L");
+        t.setContentDescription("Kai flutuante");
         return t;
     }
 

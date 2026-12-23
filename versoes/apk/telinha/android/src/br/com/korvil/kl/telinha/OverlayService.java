@@ -37,7 +37,7 @@ import android.widget.Toast;
  * - Playerzinho: arrasta para qualquer direção e gruda no canto mais perto ao soltar;
  *   botões tocar/pausar, arquivo do celular, link .mp4, PiP nativo,
  *   minimizar (volta para a bolha, o vídeo continua) e fechar.
- * Nada dentro da K.L é alterado: isto é uma camada adicionada por fora.
+ * É a telinha do Kai, por fora, sobre qualquer app.
  */
 public class OverlayService extends Service {
     static final String ACAO_BOLHA = "br.com.korvil.kl.telinha.BOLHA";
@@ -71,14 +71,14 @@ public class OverlayService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(new NotificationChannel(
-                    "telinha", "K.L Telinha", NotificationManager.IMPORTANCE_LOW));
+                    "kai", "Kai", NotificationManager.IMPORTANCE_LOW));
         }
         PendingIntent abrir = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        Notification n = new Notification.Builder(this, "telinha")
-                .setContentTitle("K.L Telinha")
-                .setContentText("Bolha/player flutuante ligado. Toque para abrir a K.L.")
+        Notification n = new Notification.Builder(this, "kai")
+                .setContentTitle("Kai")
+                .setContentText("Kai flutuante ligado. Toque para abrir.")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentIntent(abrir)
                 .setOngoing(true)
@@ -190,7 +190,7 @@ public class OverlayService extends Service {
 
     // ---------- bolha ----------
     private void mostrarBolha() {
-        TextView bolha = Ui.bolha(this);
+        View bolha = Ui.bolha(this);
         int tam = Ui.dp(this, 58);
         WindowManager.LayoutParams p = novosParams(tam, tam, false);
         Point t = tela();
@@ -211,7 +211,7 @@ public class OverlayService extends Service {
         caixa.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 8));
 
         TextView titulo = new TextView(this);
-        titulo.setText("K.L · Telinha  (arraste para mover)");
+        titulo.setText("Kai · Telinha  (arraste para mover)");
         titulo.setTextColor(Ui.PRATA);
         titulo.setTextSize(12);
         caixa.addView(titulo);

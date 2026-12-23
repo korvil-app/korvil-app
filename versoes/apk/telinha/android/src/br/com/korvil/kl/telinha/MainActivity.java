@@ -16,24 +16,22 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Abre a K.L ORIGINAL (a mesma que já está instalada pelo navegador) numa WebView,
- * sem mudar nada dentro da loja. Por cima, só a bolha flutuante de vídeo:
- * tocar nela liga a bolha do sistema (overlay), que boia sobre qualquer app
- * e abre o playerzinho flutuante arrastável.
+ * Kai: abre o interno do KORVIL (index do fluxo) numa WebView.
+ * Por cima, a bolinha do Kai: tocar nela liga a bolha do sistema (overlay),
+ * que boia sobre qualquer app e abre o playerzinho flutuante arrastável.
  */
 public class MainActivity extends Activity {
-    static final String KL_URL = "https://korvil-app.github.io/kloja/";
+    static final String INTERNO_URL = "https://korvil-app.github.io/korvil-app/versoes/apk/interno/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     private static final int REQ_VIDEO = 41;
     private static final int REQ_ARQUIVO_WEB = 42;
     private static final int REQ_NOTIFICACAO = 43;
 
     private WebView web;
-    private TextView bolhaLocal;
+    private View bolhaLocal;
     private ValueCallback<Uri[]> retornoArquivoWeb;
     private boolean pediuPermissaoBolha;
 
@@ -86,7 +84,7 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIFICACAO);
         }
 
-        if (estado == null) web.loadUrl(KL_URL);
+        if (estado == null) web.loadUrl(INTERNO_URL);
         tratarIntent(getIntent());
     }
 
@@ -142,15 +140,13 @@ public class MainActivity extends Activity {
             iniciarServico(servico);
             bolhaLocal.setVisibility(View.GONE);
             Toast.makeText(this,
-                    "Bolha ligada: arraste para qualquer lugar e toque nela para abrir o playerzinho.",
+                    "Kai ligado: arraste a bolinha para qualquer lugar e toque nela para abrir o playerzinho.",
                     Toast.LENGTH_LONG).show();
         } else {
             new AlertDialog.Builder(this)
-                    .setTitle("Bolha flutuante K.L")
-                    .setMessage("Para a bolha boiar por cima da K.L e dos outros apps "
-                            + "(igual ao ícone flutuante que você viu), o Android pede a permissão "
-                            + "\"exibir sobre outros apps\" para o K.L Telinha.\n\n"
-                            + "Nada dentro da K.L muda: é só a bolha adicionada por fora.")
+                    .setTitle("Kai flutuante")
+                    .setMessage("Para o Kai boiar por cima dos outros apps, o Android pede a permissão "
+                            + "\"exibir sobre outros apps\" para o Kai.")
                     .setPositiveButton("Permitir", (d, w) -> {
                         pediuPermissaoBolha = true;
                         Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,

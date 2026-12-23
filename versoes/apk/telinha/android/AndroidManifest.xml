@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- K.L Telinha (teste): abre a K.L original numa WebView, sem alterar nada dentro da loja,
-     e adiciona por cima o botãozinho de vídeo + player flutuante (overlay). -->
+<!-- Kai: abre o interno do KORVIL (index do fluxo) numa WebView e adiciona por cima
+     a bolinha do Kai + player flutuante (overlay). Mesmo pacote da telinha já instalada,
+     para atualizar por cima sem desinstalar e sem perder a permissão já liberada. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="br.com.korvil.kl.telinha">
 
@@ -13,7 +14,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:label="K.L Telinha"
+        android:label="Kai"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
