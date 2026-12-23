@@ -15,8 +15,11 @@ import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 /**
@@ -32,6 +35,8 @@ public class MainActivity extends Activity {
     private static final int REQ_NOTIFICACAO = 43;
 
     private WebView web;
+    private TextView status;
+    private boolean tentouReserva;
     private View bolhaLocal;
     private ValueCallback<Uri[]> retornoArquivoWeb;
     private boolean pediuPermissaoBolha;
@@ -50,12 +55,44 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
-        web.setWebViewClient(new WebViewClient());
+        s.setDatabaseEnabled(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setTextZoom(100);
+        web.setBackgroundColor(Ui.PRETO);
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView v, String url) {
+                if (status != null) status.setVisibility(View.GONE);
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest req,
+                                        WebResourceError erro) {
+                if (!req.isForMainFrame()) return;
+                if (!tentouReserva) {
+                    // Reserva: o index original na pasta fluxo do S.O.K.
+                    tentouReserva = true;
+                    if (status != null) status.setText(
+                            "Carregando o index do fluxo do S.O.K.…");
+                    v.loadUrl("https://korvil-app.github.io/sok/fluxo/index.html");
+                } else if (status != null) {
+                    status.setVisibility(View.VISIBLE);
+                    status.setText("Não carregou o index do fluxo. Confere a internet "
+                            + "e toca aqui para tentar de novo.");
+                }
+            }
+        });
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onPermissionRequest(PermissionRequest pedido) {
                 // Microfone do mini chat do Kai (botão de falar).
                 pedido.grant(pedido.getResources());
+            }
+            @Override
+            public void onProgressChanged(WebView v, int progresso) {
+                if (status != null && progresso < 100
+                        && status.getVisibility() == View.VISIBLE) {
+                    status.setText("Carregando o index do fluxo… " + progresso + "%");
+                }
             }
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> retorno,
@@ -71,6 +108,22 @@ public class MainActivity extends Activity {
             }
         });
         raiz.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        // Aviso de carregamento: nunca tela preta sem explicação.
+        status = new TextView(this);
+        status.setText("Carregando o index do fluxo…");
+        status.setTextColor(0xFFFFFFFF);
+        status.setTextSize(16);
+        status.setGravity(Gravity.CENTER);
+        status.setPadding(Ui.dp(this, 24), Ui.dp(this, 24),
+                Ui.dp(this, 24), Ui.dp(this, 24));
+        status.setOnClickListener(v -> {
+            tentouReserva = false;
+            status.setText("Carregando o index do fluxo…");
+            web.loadUrl(INTERNO_URL);
+        });
+        raiz.addView(status, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         // Bolha dentro do app (aparece até a bolha do sistema ser ligada).
