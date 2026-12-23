@@ -1,0 +1,41 @@
+#!/bin/bash
+# Compila o APK KORVIL (v1) sem Gradle, só com JDK + Android build-tools/platform.
+# Uso: JAVA_HOME=... ANDROID_HOME=... bash compilar.sh
+# A chave de assinatura é de TESTE, gerada localmente fora do repositório. Nunca publique a chave.
+set -euo pipefail
+cd "$(dirname "$0")"
+JAVA_HOME="${JAVA_HOME:-$HOME/workspace/tools/android-build/jdk}"
+ANDROID_HOME="${ANDROID_HOME:-$HOME/workspace/tools/android-build/sdk}"
+BT="$ANDROID_HOME/build-tools/34.0.0"
+ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+KEYSTORE="${KEYSTORE:-$HOME/.korvil-app-teste.keystore}"
+SAIDA="${SAIDA:-../korvil.apk}"
+export JAVA_HOME ANDROID_HOME
+export PATH="$JAVA_HOME/bin:$PATH"
+
+rm -rf build && mkdir -p build/res build/classes build/dex
+"$BT/aapt2" compile --dir res -o build/res.zip
+"$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
+  --manifest AndroidManifest.xml build/res.zip \
+  --java build/gen --version-code 1 --version-name "1.0" \
+  --min-sdk-version 26 --target-sdk-version 34
+find src build/gen -name '*.java' > build/fontes.txt
+javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \
+  -d build/classes @build/fontes.txt
+"$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output build/dex \
+  $(find build/classes -name '*.class')
+cp build/sem-dex.apk build/com-dex.apk
+(cd build/dex && zip -q ../com-dex.apk classes.dex)
+"$BT/zipalign" -f 4 build/com-dex.apk build/alinhado.apk
+if [ ! -f "$KEYSTORE" ]; then
+  keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
+    -alias teste -keyalg RSA -keysize 2048 -validity 3650 \
+    -dname "CN=KORVIL Teste, O=KORVIL, C=BR"
+fi
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
+  --out "$SAIDA" build/alinhado.apk
+"$BT/apksigner" verify --verbose "$SAIDA"
+"$BT/aapt2" dump badging "$SAIDA" | head -5
+ls -lh "$SAIDA"
+sha256sum "$SAIDA"
+echo "APK PRONTO: $SAIDA"

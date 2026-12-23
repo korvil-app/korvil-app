@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>KORVIL — baixar o aplicativo (APK)</title>
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(900px 500px at 85% -10%,rgba(37,99,235,.25),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(118,46,208,.30),transparent 60%),#050b14;color:#eef4ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(520px,100%);background:rgba(10,6,28,.88);border:1px solid #762ED0;border-radius:20px;padding:28px 24px;box-shadow:0 0 40px rgba(118,46,208,.35)}
+.logo{font-size:40px;font-weight:800;letter-spacing:2px;color:#F5C542;text-align:center}
+.logo span{color:#00E5FF}
+.sub{text-align:center;color:#c0c8d4;margin:6px 0 20px;line-height:1.5}
+button{width:100%;min-height:56px;border:0;border-radius:14px;background:linear-gradient(135deg,#762ED0,#2563eb);color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+ol{color:#dbe6ff;line-height:1.65;padding-left:22px}
+.aviso{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.4);border-radius:12px;padding:12px 14px;color:#dbe6ff;line-height:1.55;font-size:14px}
+#status{text-align:center;color:#00E5FF;min-height:22px;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">KORVIL<span>⚡</span></div>
+  <p class="sub">Um aplicativo só, com todas as IAs dentro.<br>
+  Dentro dele você ativa o <b>Kai</b>, e ele vira a bolinha flutuante<br>
+  que navega por cima dos outros apps.</p>
+  <button id="baixar" type="button">⬇ Baixar o APK KORVIL</button>
+  <div id="status"></div>
+  <ol>
+    <li>Toque em <b>Baixar o APK KORVIL</b> e abra o arquivo <b>korvil.apk</b> baixado.</li>
+    <li>Toque em <b>Instalar</b>. Se o celular pedir, permita instalar apps desta origem.</li>
+    <li>Abra o app <b>KORVIL</b>: a Central abre com a bolinha do Kai no canto. Permita as <b>notificações</b> quando ele pedir.</li>
+    <li>Toque na <b>bolinha do Kai</b> e permita <b>“exibir sobre outros apps”</b> — é isso que faz o Kai boiar por cima de tudo.</li>
+    <li>Arraste a bolinha para onde quiser. Toque nela para abrir o painelzinho: <b>Kai</b>, <b>KORVIL</b>, <b>—</b> minimizar e <b>✕</b> fechar.</li>
+  </ol>
+  <p class="aviso"><b>Se o Android bloquear dizendo “permissão restrita”</b> (acontece com aplicativo
+  instalado por arquivo): abra <b>Configurações &gt; Aplicativos &gt; KORVIL</b>, toque nos
+  <b>três pontinhos</b> no canto superior direito da tela de Informações do app e escolha
+  <b>Permitir configurações restritas</b>. Confirme com senha ou digital, volte ao KORVIL
+  e toque na bolinha de novo para liberar o “exibir sobre outros apps”.</p>
+</main>
+<script>
+document.getElementById("baixar").addEventListener("click", function () {
+  var btn = this, status = document.getElementById("status");
+  btn.disabled = true;
+  status.textContent = "Montando o aplicativo…";
+  fetch("./korvil.apk.b64", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (b64) {
+      var bin = atob(b64.replace(/\s+/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes],
+        { type: "application/vnd.android.package-archive" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "korvil.apk";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      status.textContent = "Baixou! Agora abra o arquivo korvil.apk e toque em Instalar.";
+    })
+    .catch(function () {
+      status.textContent = "Não consegui baixar agora. Confira a internet e tente de novo.";
+    })
+    .finally(function () { btn.disabled = false; });
+});
+</script>
+</body>
+</html>
