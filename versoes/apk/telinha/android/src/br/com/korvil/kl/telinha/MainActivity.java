@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
                     + ".board{width:100%!important;padding:0!important;border-radius:0!important;"
                     + "background:#050607!important;box-shadow:none!important}"
                     + ".app{height:100dvh!important;min-height:100dvh!important;border-radius:0!important}"
-                    + ".board-tools{display:none!important}';"
+                    + ".board-tools,.edit-btn,.del-btn{display:none!important}';"
                     + "document.head.appendChild(st);"
                     + "var m=document.getElementById('kaiMini');"
                     + "if(m&&!m.dataset.telinha){m.dataset.telinha='1';"
