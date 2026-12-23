@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
             web.invalidate();
             web.requestLayout();
         }
-        if (telinhaAtivada) {
+        {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_OCULTAR);
             iniciarServico(servico);
@@ -250,8 +250,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        // Saiu do app com a telinha ativada: a bolinha do Kai aparece fora.
-        if (telinhaAtivada && Settings.canDrawOverlays(this)) {
+        // Saiu do app: a bolinha do Kai aparece fora automaticamente,
+        // sem precisar clicar no Kai antes.
+        telinhaAtivada = true;
+        if (Settings.canDrawOverlays(this)) {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_BOLHA);
             iniciarServico(servico);
