@@ -92,6 +92,7 @@ public class MainActivity extends Activity {
         }
 
         if (estado == null) web.loadUrl(INTERNO_URL);
+        Atualizador.verificar(this);
         tratarIntent(getIntent());
     }
 
