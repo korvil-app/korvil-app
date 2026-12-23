@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private TextView status;
     private boolean tentouReserva;
-    private View bolhaLocal;
+    private boolean jaAbriu;
     private ValueCallback<Uri[]> retornoArquivoWeb;
     private boolean pediuPermissaoBolha;
     private boolean telinhaAtivada;
@@ -73,7 +73,12 @@ public class MainActivity extends Activity {
                     + "background:#050607!important;box-shadow:none!important}"
                     + ".app{height:100dvh!important;min-height:100dvh!important;border-radius:0!important}"
                     + ".board-tools{display:none!important}';"
-                    + "document.head.appendChild(st);})()", null);
+                    + "document.head.appendChild(st);"
+                    + "var m=document.getElementById('kaiMini');"
+                    + "if(m&&!m.dataset.telinha){m.dataset.telinha='1';"
+                    + "m.addEventListener('click',function(){"
+                    + "if(window.KorvilApp)KorvilApp.ativarTelinha();});}"
+                    + "})()", null);
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req,
@@ -118,6 +123,12 @@ public class MainActivity extends Activity {
                 }
             }
         });
+        web.addJavascriptInterface(new Object() {
+            @android.webkit.JavascriptInterface
+            public void ativarTelinha() {
+                runOnUiThread(() -> ativarTelinhaDoKai());
+            }
+        }, "KorvilApp");
         raiz.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
@@ -137,16 +148,7 @@ public class MainActivity extends Activity {
         raiz.addView(status, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // Bolha dentro do app (aparece até a bolha do sistema ser ligada).
-        bolhaLocal = Ui.bolha(this);
-        int tam = Ui.dp(this, 58);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(tam, tam);
-        lp.gravity = Gravity.BOTTOM | Gravity.END;
-        lp.rightMargin = Ui.dp(this, 16);
-        lp.bottomMargin = Ui.dp(this, 96);
-        raiz.addView(bolhaLocal, lp);
-        tornarArrastavel(bolhaLocal, lp, raiz);
-        bolhaLocal.setOnClickListener(v -> abrirChatKaiDentro());
+        // Sem bolha nativa duplicada: o Kai é o fixo do index.
 
         setContentView(raiz);
 
@@ -207,16 +209,42 @@ public class MainActivity extends Activity {
 
     /** Dentro do KORVIL: clicar na bolinha do Kai abre o mesmo mini chat do index
      *  do fluxo (com as APIs já configuradas) e já ativa a bolinha em segundo plano. */
-    private void abrirChatKaiDentro() {
+    private void ativarTelinhaDoKai() {
         telinhaAtivada = true;
-        web.evaluateJavascript(
-                "(function(){var p=document.getElementById('kaiPanel');"
-                + "if(p&&!p.classList.contains('open')){var m=document.getElementById('kaiMini');"
-                + "if(m)m.click();}})()", null);
         if (!Settings.canDrawOverlays(this)) ligarBolhaDoSistema();
         else Toast.makeText(this,
-                "Kai ativado: ao sair do KORVIL, a bolinha dele fica flutuando.",
+                "Telinha do Kai ativada: ao sair do KORVIL, a bolinha dele fica flutuando.",
                 Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pediuPermissaoBolha && Settings.canDrawOverlays(this)) {
+            pediuPermissaoBolha = false;
+            ligarBolhaDoSistema();
+        }
+        if (web != null) {
+            web.onResume();
+            if (jaAbriu) {
+                // Voltou para o primeiro plano: a página do index
+                // aparece de novo dentro do aplicativo, sem tela preta.
+                if (status != null) {
+                    status.setVisibility(View.VISIBLE);
+                    status.setText("Carregando o index do fluxo…");
+                }
+                tentouReserva = false;
+                web.loadUrl(INTERNO_URL);
+            }
+            jaAbriu = true;
+            web.invalidate();
+            web.requestLayout();
+        }
+        if (telinhaAtivada) {
+            Intent servico = new Intent(this, OverlayService.class);
+            servico.setAction(OverlayService.ACAO_OCULTAR);
+            iniciarServico(servico);
+        }
     }
 
     @Override
@@ -235,7 +263,6 @@ public class MainActivity extends Activity {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_BOLHA);
             iniciarServico(servico);
-            bolhaLocal.setVisibility(View.GONE);
             Toast.makeText(this,
                     "Kai ligado: fora do KORVIL, toque na bolinha para abrir o mesmo mini chat do Kai.",
                     Toast.LENGTH_LONG).show();
@@ -260,16 +287,6 @@ public class MainActivity extends Activity {
         else startService(i);
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (pediuPermissaoBolha && Settings.canDrawOverlays(this)) {
-            pediuPermissaoBolha = false;
-            ligarBolhaDoSistema();
-        }
-        // Se a bolha do sistema já está boiando, não duplica a bolha de dentro.
-        bolhaLocal.setVisibility(OverlayService.rodando ? View.GONE : View.VISIBLE);
-    }
 
     /** Arrastar a bolha de dentro do app para qualquer lugar; solta grudando na borda mais perto. */
     private void tornarArrastavel(final View v, final FrameLayout.LayoutParams lp,

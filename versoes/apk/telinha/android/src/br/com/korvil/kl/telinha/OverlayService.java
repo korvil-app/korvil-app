@@ -52,6 +52,7 @@ import android.widget.Toast;
 public class OverlayService extends Service {
     static final String ACAO_BOLHA = "br.com.korvil.kl.telinha.BOLHA";
     static final String ACAO_PLAYER = "br.com.korvil.kl.telinha.PLAYER";
+    static final String ACAO_OCULTAR = "br.com.korvil.kl.telinha.OCULTAR";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -111,7 +112,13 @@ public class OverlayService extends Service {
             return START_NOT_STICKY;
         }
         String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
-        if (ACAO_PLAYER.equals(acao)) {
+        if (ACAO_OCULTAR.equals(acao)) {
+            // Voltou para dentro do KORVIL: a telinha de fora se esconde.
+            if (janelaAtual != null) {
+                try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+                janelaAtual = null;
+            }
+        } else if (ACAO_PLAYER.equals(acao)) {
             String uri = intent.getStringExtra(EXTRA_URI);
             int pos = intent.getIntExtra(EXTRA_POSICAO, 0);
             mostrarPlayer();
