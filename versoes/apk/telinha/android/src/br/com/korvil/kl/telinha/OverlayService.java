@@ -14,6 +14,8 @@ import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.text.InputType;
 import android.view.Gravity;
@@ -22,6 +24,12 @@ import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -33,7 +41,9 @@ import android.widget.Toast;
  * A bolha flutuante e o playerzinho, por cima de qualquer app
  * (TYPE_APPLICATION_OVERLAY, com a permissão "exibir sobre outros apps").
  *
- * - Bolha redonda boiando: arrasta para qualquer lugar/borda; tocar abre o playerzinho.
+ * - Bolinha do Kai boiando: arrasta para qualquer lugar/borda; tocar abre o MESMO
+ *   mini chat do Kai do index do fluxo (interno), com as APIs já configuradas
+ *   naquele aparelho (mesma origem, mesmo armazenamento do app).
  * - Playerzinho: arrasta para qualquer direção e gruda no canto mais perto ao soltar;
  *   botões tocar/pausar, arquivo do celular, link .mp4, PiP nativo,
  *   minimizar (volta para a bolha, o vídeo continua) e fechar.
@@ -55,6 +65,8 @@ public class OverlayService extends Service {
     private String uriAtual;
     private int posicaoPendente;
     private boolean preparado;
+    private LinearLayout chatCaixa;
+    private WebView chatWeb;
 
     @Override
     public IBinder onBind(Intent intent) { return null; }
@@ -78,7 +90,7 @@ public class OverlayService extends Service {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, "kai")
                 .setContentTitle("Kai")
-                .setContentText("Kai flutuante ligado. Toque para abrir.")
+                .setContentText("Kai flutuante ligado. Toque na bolinha para abrir o chat do Kai.")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentIntent(abrir)
                 .setOngoing(true)
@@ -197,7 +209,96 @@ public class OverlayService extends Service {
         p.x = t.x - tam - Ui.dp(this, 12);          // canto inferior direito
         p.y = t.y - tam - Ui.dp(this, 140);
         trocarJanela(bolha, p);
-        tornarArrastavel(bolha, false, this::mostrarPlayer);
+        tornarArrastavel(bolha, false, this::mostrarChatKai);
+    }
+
+
+    // ---------- mini chat do Kai (o mesmo do index do fluxo) ----------
+    public class PonteKai {
+        @JavascriptInterface
+        public void minimizar() {
+            new Handler(Looper.getMainLooper()).post(() -> mostrarBolha());
+        }
+    }
+
+    private void mostrarChatKai() {
+        Point t = tela();
+        int largura = Math.min(Ui.dp(this, 340), t.x - Ui.dp(this, 16));
+        int altura = Math.min(Ui.dp(this, 540), t.y - Ui.dp(this, 90));
+
+        if (chatCaixa == null) {
+            chatCaixa = new LinearLayout(this);
+            chatCaixa.setOrientation(LinearLayout.VERTICAL);
+            chatCaixa.setBackground(Ui.painel(this));
+            chatCaixa.setPadding(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
+
+            LinearLayout topo = new LinearLayout(this);
+            topo.setOrientation(LinearLayout.HORIZONTAL);
+            TextView titulo = new TextView(this);
+            titulo.setText("Kai  (arraste para mover)");
+            titulo.setTextColor(Ui.PRATA);
+            titulo.setTextSize(12);
+            titulo.setLayoutParams(new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            Button btnVideo = Ui.botao(this, "Vídeo");
+            Button btnMin = Ui.botao(this, "—");
+            Button btnFechar = Ui.botao(this, "✕");
+            topo.addView(titulo);
+            topo.addView(btnVideo);
+            topo.addView(btnMin);
+            topo.addView(btnFechar);
+            chatCaixa.addView(topo);
+            btnVideo.setOnClickListener(v -> mostrarPlayer());
+            btnMin.setOnClickListener(v -> mostrarBolha());
+            btnFechar.setOnClickListener(v -> fecharTudo());
+            tornarArrastavel(topo, true, null);
+            tornarArrastavel(titulo, true, null);
+
+            chatWeb = new WebView(this);
+            WebSettings s = chatWeb.getSettings();
+            s.setJavaScriptEnabled(true);
+            s.setDomStorageEnabled(true); // mesmas APIs/chaves salvas do interno
+            s.setMediaPlaybackRequiresUserGesture(false);
+            chatWeb.addJavascriptInterface(new PonteKai(), "KorvilTelinha");
+            chatWeb.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public void onPermissionRequest(PermissionRequest pedido) {
+                    pedido.grant(pedido.getResources()); // microfone do Kai
+                }
+            });
+            chatWeb.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onPageFinished(WebView v, String url) {
+                    // Mostra só o mini chat do Kai, do mesmo jeito que no index do fluxo.
+                    v.evaluateJavascript(
+                        "(function(){var st=document.createElement('style');"
+                        + "st.textContent='html,body{background:#050b14!important}"
+                        + "body>*:not(.board),.board>*:not(.app),.app>*:not(#kaiPanel){display:none!important}"
+                        + "#kaiPanel{position:fixed!important;inset:0!important;width:auto!important;"
+                        + "height:auto!important;transform:none!important;opacity:1!important;"
+                        + "pointer-events:auto!important}';"
+                        + "document.head.appendChild(st);"
+                        + "var p=document.getElementById('kaiPanel');"
+                        + "if(p){p.classList.add('open');p.setAttribute('aria-hidden','false');}"
+                        + "var m=document.getElementById('kaiMini');"
+                        + "if(m&&p&&!document.getElementById('kaiMsgs').children.length)m.click();"
+                        + "var x=document.getElementById('kaiClose');"
+                        + "if(x&&!x.dataset.telinha){x.dataset.telinha='1';"
+                        + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"
+                        + "if(window.KorvilTelinha)KorvilTelinha.minimizar();},true);}"
+                        + "})()", null);
+                }
+            });
+            chatCaixa.addView(chatWeb, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+            chatWeb.loadUrl(MainActivity.INTERNO_URL);
+        }
+
+        WindowManager.LayoutParams p = novosParams(largura, altura, true);
+        p.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
+        p.x = t.x - largura - Ui.dp(this, 8);
+        p.y = Math.max(Ui.dp(this, 24), t.y - altura - Ui.dp(this, 70));
+        trocarJanela(chatCaixa, p);
     }
 
     // ---------- playerzinho ----------

@@ -11,6 +11,7 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.webkit.ValueCallback;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -52,6 +53,11 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
+            public void onPermissionRequest(PermissionRequest pedido) {
+                // Microfone do mini chat do Kai (botão de falar).
+                pedido.grant(pedido.getResources());
+            }
+            @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> retorno,
                                              FileChooserParams params) {
                 retornoArquivoWeb = retorno;
@@ -76,12 +82,13 @@ public class MainActivity extends Activity {
         lp.bottomMargin = Ui.dp(this, 96);
         raiz.addView(bolhaLocal, lp);
         tornarArrastavel(bolhaLocal, lp, raiz);
-        bolhaLocal.setOnClickListener(v -> ligarBolhaDoSistema());
+        bolhaLocal.setOnClickListener(v -> abrirChatKaiDentro());
 
         setContentView(raiz);
 
         if (Build.VERSION.SDK_INT >= 33) {
-            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIFICACAO);
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS",
+                    "android.permission.RECORD_AUDIO"}, REQ_NOTIFICACAO);
         }
 
         if (estado == null) web.loadUrl(INTERNO_URL);
@@ -133,6 +140,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Dentro do KORVIL: clicar na bolinha do Kai abre o mesmo mini chat do index
+     *  do fluxo (com as APIs já configuradas) e já ativa a bolinha em segundo plano. */
+    private void abrirChatKaiDentro() {
+        web.evaluateJavascript(
+                "(function(){var p=document.getElementById('kaiPanel');"
+                + "if(p&&!p.classList.contains('open')){var m=document.getElementById('kaiMini');"
+                + "if(m)m.click();}})()", null);
+        ligarBolhaDoSistema();
+    }
+
     private void ligarBolhaDoSistema() {
         if (Settings.canDrawOverlays(this)) {
             Intent servico = new Intent(this, OverlayService.class);
@@ -140,7 +157,7 @@ public class MainActivity extends Activity {
             iniciarServico(servico);
             bolhaLocal.setVisibility(View.GONE);
             Toast.makeText(this,
-                    "Kai ligado: arraste a bolinha para qualquer lugar e toque nela para abrir o playerzinho.",
+                    "Kai ligado: fora do KORVIL, toque na bolinha para abrir o mesmo mini chat do Kai.",
                     Toast.LENGTH_LONG).show();
         } else {
             new AlertDialog.Builder(this)
