@@ -1,0 +1,422 @@
+package br.com.korvil.kl.telinha;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.graphics.PixelFormat;
+import android.graphics.Point;
+import android.graphics.SurfaceTexture;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.os.Build;
+import android.os.IBinder;
+import android.provider.Settings;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+/**
+ * A bolha flutuante e o playerzinho, por cima de qualquer app
+ * (TYPE_APPLICATION_OVERLAY, com a permissão "exibir sobre outros apps").
+ *
+ * - Bolha redonda boiando: arrasta para qualquer lugar/borda; tocar abre o playerzinho.
+ * - Playerzinho: arrasta para qualquer direção e gruda no canto mais perto ao soltar;
+ *   botões tocar/pausar, arquivo do celular, link .mp4, PiP nativo,
+ *   minimizar (volta para a bolha, o vídeo continua) e fechar.
+ * Nada dentro da K.L é alterado: isto é uma camada adicionada por fora.
+ */
+public class OverlayService extends Service {
+    static final String ACAO_BOLHA = "br.com.korvil.kl.telinha.BOLHA";
+    static final String ACAO_PLAYER = "br.com.korvil.kl.telinha.PLAYER";
+    static final String EXTRA_URI = "uri";
+    static final String EXTRA_POSICAO = "posicao";
+    static volatile boolean rodando;
+
+    private WindowManager wm;
+    private View janelaAtual;
+    private WindowManager.LayoutParams params;
+    private MediaPlayer player;
+    private TextureView textura;
+    private Button btnPlay;
+    private String uriAtual;
+    private int posicaoPendente;
+    private boolean preparado;
+
+    @Override
+    public IBinder onBind(Intent intent) { return null; }
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        virarForeground();
+        rodando = true;
+    }
+
+    private void virarForeground() {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(new NotificationChannel(
+                    "telinha", "K.L Telinha", NotificationManager.IMPORTANCE_LOW));
+        }
+        PendingIntent abrir = PendingIntent.getActivity(this, 0,
+                new Intent(this, MainActivity.class),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification n = new Notification.Builder(this, "telinha")
+                .setContentTitle("K.L Telinha")
+                .setContentText("Bolha/player flutuante ligado. Toque para abrir a K.L.")
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentIntent(abrir)
+                .setOngoing(true)
+                .build();
+        if (Build.VERSION.SDK_INT >= 29) {
+            startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        } else {
+            startForeground(1, n);
+        }
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
+                    Toast.LENGTH_LONG).show();
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
+        if (ACAO_PLAYER.equals(acao)) {
+            String uri = intent.getStringExtra(EXTRA_URI);
+            int pos = intent.getIntExtra(EXTRA_POSICAO, 0);
+            mostrarPlayer();
+            if (uri != null) tocar(uri, pos);
+        } else {
+            mostrarBolha();
+        }
+        return START_NOT_STICKY;
+    }
+
+    // ---------- janela ----------
+    private WindowManager.LayoutParams novosParams(int w, int h, boolean focavel) {
+        WindowManager.LayoutParams p = new WindowManager.LayoutParams(
+                w, h,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                focavel ? WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                        : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                PixelFormat.TRANSLUCENT);
+        p.gravity = Gravity.TOP | Gravity.START;
+        return p;
+    }
+
+    private Point tela() {
+        Point pt = new Point();
+        wm.getDefaultDisplay().getRealSize(pt);
+        return pt;
+    }
+
+    private void trocarJanela(View v, WindowManager.LayoutParams p) {
+        if (janelaAtual != null) {
+            try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+        }
+        janelaAtual = v;
+        params = p;
+        wm.addView(v, p);
+    }
+
+    /** Arrastar para qualquer direção. Ao soltar: gruda no canto (player) ou na borda (bolha). */
+    private void tornarArrastavel(final View alvo, final boolean grudarNoCanto,
+                                  final Runnable clique) {
+        alvo.setOnTouchListener(new View.OnTouchListener() {
+            float x0, y0;
+            int px0, py0;
+            boolean moveu;
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        x0 = e.getRawX(); y0 = e.getRawY();
+                        px0 = params.x; py0 = params.y; moveu = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        int dx = (int) (e.getRawX() - x0);
+                        int dy = (int) (e.getRawY() - y0);
+                        if (Math.abs(dx) + Math.abs(dy) > 14) moveu = true;
+                        if (moveu) {
+                            Point t = tela();
+                            params.x = clamp(px0 + dx, 0, t.x - v.getWidth());
+                            params.y = clamp(py0 + dy, 0, t.y - v.getHeight());
+                            wm.updateViewLayout(janelaAtual, params);
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (!moveu) {
+                            if (clique != null) clique.run();
+                        } else {
+                            Point t = tela();
+                            int margem = Ui.dp(OverlayService.this, 10);
+                            boolean esquerda = params.x + v.getWidth() / 2 < t.x / 2;
+                            params.x = esquerda ? margem : t.x - v.getWidth() - margem;
+                            if (grudarNoCanto) {
+                                boolean cima = params.y + v.getHeight() / 2 < t.y / 2;
+                                params.y = cima ? margem : t.y - v.getHeight() - margem;
+                            }
+                            wm.updateViewLayout(janelaAtual, params);
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        });
+    }
+
+    private static int clamp(int v, int min, int max) {
+        return Math.max(min, Math.min(max, v));
+    }
+
+    // ---------- bolha ----------
+    private void mostrarBolha() {
+        TextView bolha = Ui.bolha(this);
+        int tam = Ui.dp(this, 58);
+        WindowManager.LayoutParams p = novosParams(tam, tam, false);
+        Point t = tela();
+        p.x = t.x - tam - Ui.dp(this, 12);          // canto inferior direito
+        p.y = t.y - tam - Ui.dp(this, 140);
+        trocarJanela(bolha, p);
+        tornarArrastavel(bolha, false, this::mostrarPlayer);
+    }
+
+    // ---------- playerzinho ----------
+    private void mostrarPlayer() {
+        Point t = tela();
+        int largura = Math.min(Ui.dp(this, 340), t.x - Ui.dp(this, 24));
+
+        LinearLayout caixa = new LinearLayout(this);
+        caixa.setOrientation(LinearLayout.VERTICAL);
+        caixa.setBackground(Ui.painel(this));
+        caixa.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 8));
+
+        TextView titulo = new TextView(this);
+        titulo.setText("K.L · Telinha  (arraste para mover)");
+        titulo.setTextColor(Ui.PRATA);
+        titulo.setTextSize(12);
+        caixa.addView(titulo);
+
+        textura = new TextureView(this);
+        int alturaVideo = largura * 9 / 16;
+        caixa.addView(textura, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, alturaVideo));
+        textura.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
+            @Override public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) {
+                if (player != null) player.setSurface(new Surface(st));
+            }
+            @Override public void onSurfaceTextureSizeChanged(SurfaceTexture st, int w, int h) { }
+            @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture st) { return true; }
+            @Override public void onSurfaceTextureUpdated(SurfaceTexture st) { }
+        });
+
+        if (uriAtual == null) {
+            TextView ajuda = new TextView(this);
+            ajuda.setText("Escolha um vídeo do celular ou cole um link .mp4 nos botões abaixo.");
+            ajuda.setTextColor(Ui.PRATA);
+            ajuda.setTextSize(13);
+            ajuda.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 4));
+            caixa.addView(ajuda);
+        }
+
+        LinearLayout botoes = new LinearLayout(this);
+        botoes.setOrientation(LinearLayout.HORIZONTAL);
+        btnPlay = Ui.botao(this, (player != null && player.isPlaying()) ? "⏸" : "▶");
+        Button btnArquivo = Ui.botao(this, "Arquivo");
+        Button btnLink = Ui.botao(this, "Link");
+        Button btnPip = Ui.botao(this, "PiP");
+        Button btnBolha = Ui.botao(this, "—");
+        Button btnFechar = Ui.botao(this, "✕");
+        botoes.addView(btnPlay);
+        botoes.addView(btnArquivo);
+        botoes.addView(btnLink);
+        botoes.addView(btnPip);
+        botoes.addView(btnBolha);
+        botoes.addView(btnFechar);
+        caixa.addView(botoes);
+
+        btnPlay.setOnClickListener(v -> {
+            if (player == null) {
+                Toast.makeText(this, "Escolha um vídeo em Arquivo ou Link.", Toast.LENGTH_SHORT).show();
+            } else if (player.isPlaying()) {
+                player.pause();
+                btnPlay.setText("▶");
+            } else {
+                player.start();
+                btnPlay.setText("⏸");
+            }
+        });
+        btnArquivo.setOnClickListener(v -> {
+            Intent i = new Intent(this, MainActivity.class);
+            i.setAction(MainActivity.ACAO_ESCOLHER_VIDEO);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        });
+        btnLink.setOnClickListener(v -> mostrarColarLink());
+        btnPip.setOnClickListener(v -> abrirPipNativo());
+        btnBolha.setOnClickListener(v -> mostrarBolha()); // minimiza; o vídeo continua tocando
+        btnFechar.setOnClickListener(v -> fecharTudo());
+
+        WindowManager.LayoutParams p = novosParams(largura, WindowManager.LayoutParams.WRAP_CONTENT, false);
+        p.x = t.x - largura - Ui.dp(this, 10);       // canto inferior direito, igual ao YouTube
+        p.y = t.y - (alturaVideo + Ui.dp(this, 120));
+        trocarJanela(caixa, p);
+        tornarArrastavel(caixa, true, null);
+        tornarArrastavel(titulo, true, null);
+        tornarArrastavel(textura, true, null);
+    }
+
+    private void mostrarColarLink() {
+        Point t = tela();
+        int largura = Math.min(Ui.dp(this, 340), t.x - Ui.dp(this, 24));
+        LinearLayout caixa = new LinearLayout(this);
+        caixa.setOrientation(LinearLayout.VERTICAL);
+        caixa.setBackground(Ui.painel(this));
+        caixa.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
+
+        TextView titulo = new TextView(this);
+        titulo.setText("Cole o link do vídeo (.mp4)");
+        titulo.setTextColor(Ui.PRATA);
+        caixa.addView(titulo);
+
+        final EditText campo = new EditText(this);
+        campo.setHint("https://…/video.mp4");
+        campo.setTextColor(0xFFFFFFFF);
+        campo.setHintTextColor(0xFF9A8FC7);
+        campo.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
+        campo.setSingleLine(true);
+        caixa.addView(campo);
+
+        LinearLayout botoes = new LinearLayout(this);
+        Button abrir = Ui.botao(this, "Abrir no playerzinho");
+        Button voltar = Ui.botao(this, "Voltar");
+        botoes.addView(abrir);
+        botoes.addView(voltar);
+        caixa.addView(botoes);
+
+        abrir.setOnClickListener(v -> {
+            String url = campo.getText().toString().trim();
+            if (url.isEmpty()) {
+                Toast.makeText(this, "Cole um link primeiro.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            esconderTeclado(campo);
+            mostrarPlayer();
+            tocar(url, 0);
+        });
+        voltar.setOnClickListener(v -> {
+            esconderTeclado(campo);
+            mostrarPlayer();
+        });
+
+        WindowManager.LayoutParams p = novosParams(largura, WindowManager.LayoutParams.WRAP_CONTENT, true);
+        p.x = (t.x - largura) / 2;
+        p.y = t.y / 3;
+        trocarJanela(caixa, p);
+        campo.requestFocus();
+        campo.postDelayed(() -> {
+            InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null) imm.showSoftInput(campo, InputMethodManager.SHOW_IMPLICIT);
+        }, 250);
+    }
+
+    private void esconderTeclado(View v) {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+    }
+
+    private void tocar(String uri, int posicao) {
+        uriAtual = uri;
+        posicaoPendente = posicao;
+        preparado = false;
+        if (player != null) {
+            try { player.release(); } catch (Exception ignorado) { }
+        }
+        player = new MediaPlayer();
+        try {
+            if (uri.startsWith("content://")) player.setDataSource(this, Uri.parse(uri));
+            else player.setDataSource(uri);
+            if (textura != null && textura.isAvailable()) {
+                player.setSurface(new Surface(textura.getSurfaceTexture()));
+            }
+            player.setOnPreparedListener(mp -> {
+                preparado = true;
+                if (posicaoPendente > 0) mp.seekTo(posicaoPendente);
+                mp.start();
+                if (btnPlay != null) btnPlay.setText("⏸");
+            });
+            player.setOnCompletionListener(mp -> {
+                if (btnPlay != null) btnPlay.setText("▶");
+            });
+            player.setOnErrorListener((mp, what, extra) -> {
+                Toast.makeText(this, "Não consegui tocar esse vídeo/link.", Toast.LENGTH_LONG).show();
+                return true;
+            });
+            player.prepareAsync();
+        } catch (Exception e) {
+            Toast.makeText(this, "Não consegui abrir esse vídeo/link.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void abrirPipNativo() {
+        if (uriAtual == null) {
+            Toast.makeText(this, "Escolha um vídeo primeiro para o PiP nativo.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int pos = 0;
+        try { if (player != null && preparado) pos = player.getCurrentPosition(); }
+        catch (Exception ignorado) { }
+        Intent i = new Intent(this, PlayerActivity.class);
+        i.putExtra(EXTRA_URI, uriAtual);
+        i.putExtra(EXTRA_POSICAO, pos);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
+        fecharTudo();
+    }
+
+    private void fecharTudo() {
+        if (player != null) {
+            try { player.release(); } catch (Exception ignorado) { }
+            player = null;
+        }
+        if (janelaAtual != null) {
+            try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+            janelaAtual = null;
+        }
+        rodando = false;
+        stopSelf();
+    }
+
+    @Override
+    public void onDestroy() {
+        rodando = false;
+        if (janelaAtual != null) {
+            try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+            janelaAtual = null;
+        }
+        if (player != null) {
+            try { player.release(); } catch (Exception ignorado) { }
+            player = null;
+        }
+        super.onDestroy();
+    }
+}
