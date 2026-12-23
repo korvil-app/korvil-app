@@ -25,6 +25,14 @@ import android.view.TextureView;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.os.Bundle;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import java.util.ArrayList;
+import java.util.Locale;
 import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -53,6 +61,9 @@ public class OverlayService extends Service {
     static final String ACAO_BOLHA = "br.com.korvil.kl.telinha.BOLHA";
     static final String ACAO_PLAYER = "br.com.korvil.kl.telinha.PLAYER";
     static final String ACAO_OCULTAR = "br.com.korvil.kl.telinha.OCULTAR";
+    static final String ACAO_VOZ = "br.com.korvil.kl.telinha.VOZ";
+    static final String ACAO_FALAR = "br.com.korvil.kl.telinha.FALAR";
+    static final String ACAO_LIVE = "br.com.korvil.kl.telinha.LIVE";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -68,6 +79,12 @@ public class OverlayService extends Service {
     private boolean preparado;
     private LinearLayout chatCaixa;
     private WebView chatWeb;
+    private SpeechRecognizer reconhecedor;
+    private TextToSpeech voz;
+    private boolean ouvindoNome = true;
+    private boolean conversaLive;
+    private boolean aguardandoComando;
+    private boolean falando;
 
     @Override
     public IBinder onBind(Intent intent) { return null; }
@@ -112,7 +129,20 @@ public class OverlayService extends Service {
             return START_NOT_STICKY;
         }
         String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
-        if (ACAO_OCULTAR.equals(acao)) {
+        if (ACAO_VOZ.equals(acao)) {
+            String falar = intent.getStringExtra("falar");
+            if (falar != null) falarTextoKai(falar); else ligarVozDoKai();
+        } else if (ACAO_FALAR.equals(acao)) {
+            aguardandoComando = true; ouvindoNome = false; ligarVozDoKai();
+        } else if (ACAO_LIVE.equals(acao)) {
+            conversaLive = !conversaLive;
+            aguardandoComando = conversaLive; ouvindoNome = !conversaLive;
+            Toast.makeText(this, conversaLive
+                    ? "Conversa ao vivo com o Kai ligada. Fala com ele."
+                    : "Conversa ao vivo desligada. Chama pelo nome: Kai.",
+                    Toast.LENGTH_LONG).show();
+            ligarVozDoKai();
+        } else if (ACAO_OCULTAR.equals(acao)) {
             // Voltou para dentro do KORVIL: a telinha de fora se esconde.
             if (janelaAtual != null) {
                 try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
@@ -226,6 +256,21 @@ public class OverlayService extends Service {
         public void minimizar() {
             new Handler(Looper.getMainLooper()).post(() -> mostrarBolha());
         }
+        @JavascriptInterface public void falar() {
+            new Handler(Looper.getMainLooper()).post(() -> {
+                aguardandoComando = true; ouvindoNome = false; ligarVozDoKai();
+            });
+        }
+        @JavascriptInterface public void conversaLive() {
+            Intent i = new Intent(OverlayService.this, OverlayService.class);
+            i.setAction(ACAO_LIVE); startService(i);
+        }
+        @JavascriptInterface public void verTela() {
+            new Handler(Looper.getMainLooper()).post(() -> pedirVerTela());
+        }
+        @JavascriptInterface public void falarTexto(String texto) {
+            new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
+        }
     }
 
     private void mostrarChatKai() {
@@ -267,6 +312,7 @@ public class OverlayService extends Service {
             s.setDomStorageEnabled(true); // mesmas APIs/chaves salvas do interno
             s.setMediaPlaybackRequiresUserGesture(false);
             chatWeb.addJavascriptInterface(new PonteKai(), "KorvilTelinha");
+            TelaService.webTelinha = chatWeb;
             chatWeb.setWebChromeClient(new WebChromeClient() {
                 @Override
                 public void onPermissionRequest(PermissionRequest pedido) {
@@ -300,6 +346,7 @@ public class OverlayService extends Service {
                         + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"
                         + "if(window.KorvilTelinha)KorvilTelinha.minimizar();},true);}"
                         + "})()", null);
+                    v.evaluateJavascript(Ui.JS_CHAT, null);
                 }
             });
             chatCaixa.addView(chatWeb, new LinearLayout.LayoutParams(
@@ -532,5 +579,118 @@ public class OverlayService extends Service {
             player = null;
         }
         super.onDestroy();
+    }
+
+    // ---------- voz do Kai: nome, microfone, conversa live ----------
+    private void pedirVerTela() {
+        if (TelaService.aoVivo) {
+            Intent parar = new Intent(this, TelaService.class);
+            parar.setAction(TelaService.ACAO_PARAR); startService(parar);
+            if (chatWeb != null) chatWeb.evaluateJavascript(
+                    "window.__korvilTelaParou&&window.__korvilTelaParou()", null);
+            Toast.makeText(this, "Kai parou de ver tua tela.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent i = new Intent(this, MainActivity.class);
+        i.setAction(MainActivity.ACAO_VER_TELA);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
+    }
+
+    private void ligarVozDoKai() {
+        if (voz == null) {
+            voz = new TextToSpeech(this, estado -> {
+                if (estado == TextToSpeech.SUCCESS) {
+                    voz.setLanguage(new Locale("pt", "BR"));
+                    voz.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                        @Override public void onStart(String id) { falando = true; }
+                        @Override public void onDone(String id) {
+                            falando = false;
+                            new Handler(Looper.getMainLooper()).post(() -> escutar());
+                        }
+                        @Override public void onError(String id) {
+                            falando = false;
+                            new Handler(Looper.getMainLooper()).post(() -> escutar());
+                        }
+                    });
+                }
+            });
+        }
+        escutar();
+    }
+
+    private void falarTextoKai(String texto) {
+        if (texto == null || texto.trim().isEmpty()) return;
+        ligarVozDoKai();
+        if (voz != null) {
+            falando = true;
+            voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "kai");
+        }
+    }
+
+    private void escutar() {
+        if (falando) return;
+        if (!SpeechRecognizer.isRecognitionAvailable(this)) return;
+        if (reconhecedor == null) {
+            reconhecedor = SpeechRecognizer.createSpeechRecognizer(this);
+            reconhecedor.setRecognitionListener(new RecognitionListener() {
+                @Override public void onResults(Bundle r) {
+                    ArrayList<String> lista =
+                            r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    if (lista != null && !lista.isEmpty()) ouviu(lista.get(0));
+                    else escutar();
+                }
+                @Override public void onError(int erro) {
+                    new Handler(Looper.getMainLooper())
+                            .postDelayed(() -> escutar(), 700);
+                }
+                @Override public void onReadyForSpeech(Bundle p) { }
+                @Override public void onBeginningOfSpeech() { }
+                @Override public void onRmsChanged(float v) { }
+                @Override public void onBufferReceived(byte[] b) { }
+                @Override public void onEndOfSpeech() { }
+                @Override public void onPartialResults(Bundle p) { }
+                @Override public void onEvent(int t, Bundle p) { }
+            });
+        }
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR");
+        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+        try { reconhecedor.startListening(i); } catch (Exception e) { }
+    }
+
+    private void ouviu(String frase) {
+        String f = frase == null ? "" : frase.trim();
+        String baixa = f.toLowerCase(new Locale("pt", "BR"));
+        if (aguardandoComando || conversaLive) {
+            aguardandoComando = conversaLive;
+            ouvindoNome = !conversaLive;
+            enviarParaChat(f);
+            return;
+        }
+        int pos = baixa.indexOf("kai");
+        if (pos < 0) { escutar(); return; }
+        String resto = f.substring(Math.min(f.length(), pos + 3))
+                .replaceAll("^[\\s,.:;!-]+", "").trim();
+        if (resto.length() > 2) {
+            enviarParaChat(resto);
+        } else {
+            aguardandoComando = true; ouvindoNome = false;
+            mostrarChatKai();
+            falarTextoKai("Fala, Sistema.");
+        }
+    }
+
+    private void enviarParaChat(String texto) {
+        mostrarChatKai();
+        if (chatWeb == null) return;
+        String seguro = texto.replace("\\", "\\\\").replace("'", "\\'");
+        chatWeb.postDelayed(() -> chatWeb.evaluateJavascript(
+                "(function(){var i=document.getElementById('kaiInput');"
+                + "var f=document.getElementById('kaiForm');"
+                + "if(i&&f){i.value='" + seguro + "';"
+                + "f.dispatchEvent(new Event('submit',{cancelable:true}));}})()", null), 900);
     }
 }

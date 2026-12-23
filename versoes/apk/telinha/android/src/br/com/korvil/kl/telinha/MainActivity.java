@@ -31,6 +31,8 @@ public class MainActivity extends Activity {
     static final String INTERNO_URL = "https://korvil-app.github.io/sok/fluxo/index.html";
     static final String RESERVA_URL = "https://korvil-app.github.io/korvil-app/versoes/apk/interno/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
+    static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
+    private static final int REQ_TELA = 44;
     private static final int REQ_VIDEO = 41;
     private static final int REQ_ARQUIVO_WEB = 42;
     private static final int REQ_NOTIFICACAO = 43;
@@ -79,6 +81,7 @@ public class MainActivity extends Activity {
                     + "m.addEventListener('click',function(){"
                     + "if(window.KorvilApp)KorvilApp.ativarTelinha();});}"
                     + "})()", null);
+                v.evaluateJavascript(Ui.JS_CHAT, null);
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req,
@@ -128,6 +131,22 @@ public class MainActivity extends Activity {
             public void ativarTelinha() {
                 runOnUiThread(() -> ativarTelinhaDoKai());
             }
+            @android.webkit.JavascriptInterface public void falar() {
+                runOnUiThread(() -> servicoVoz(OverlayService.ACAO_FALAR));
+            }
+            @android.webkit.JavascriptInterface public void conversaLive() {
+                runOnUiThread(() -> servicoVoz(OverlayService.ACAO_LIVE));
+            }
+            @android.webkit.JavascriptInterface public void verTela() {
+                runOnUiThread(() -> pedirVerTela());
+            }
+            @android.webkit.JavascriptInterface public void falarTexto(String texto) {
+                // A resposta falada sai pelo serviço da telinha (dentro e fora).
+                Intent i = new Intent(MainActivity.this, OverlayService.class);
+                i.setAction(OverlayService.ACAO_VOZ);
+                i.putExtra("falar", texto);
+                runOnUiThread(() -> iniciarServico(i));
+            }
         }, "KorvilApp");
         raiz.addView(web, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -157,7 +176,10 @@ public class MainActivity extends Activity {
                     "android.permission.RECORD_AUDIO"}, REQ_NOTIFICACAO);
         }
 
+        TelaService.webApp = web;
         if (estado == null) web.loadUrl(INTERNO_URL);
+        // Kai ouvindo o nome desde que o aplicativo abre.
+        servicoVoz(OverlayService.ACAO_VOZ);
         Atualizador.verificar(this);
         tratarIntent(getIntent());
     }
@@ -169,8 +191,32 @@ public class MainActivity extends Activity {
         tratarIntent(intent);
     }
 
+    private void servicoVoz(String acao) {
+        if (!Settings.canDrawOverlays(this)) return;
+        Intent i = new Intent(this, OverlayService.class);
+        i.setAction(acao);
+        iniciarServico(i);
+    }
+
+    private void pedirVerTela() {
+        if (TelaService.aoVivo) {
+            Intent parar = new Intent(this, TelaService.class);
+            parar.setAction(TelaService.ACAO_PARAR); startService(parar);
+            web.evaluateJavascript(
+                    "window.__korvilTelaParou&&window.__korvilTelaParou()", null);
+            Toast.makeText(this, "Kai parou de ver tua tela.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        android.media.projection.MediaProjectionManager mpm =
+                (android.media.projection.MediaProjectionManager)
+                        getSystemService(MEDIA_PROJECTION_SERVICE);
+        startActivityForResult(mpm.createScreenCaptureIntent(), REQ_TELA);
+    }
+
     private void tratarIntent(Intent intent) {
-        if (intent != null && ACAO_ESCOLHER_VIDEO.equals(intent.getAction())) {
+        if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
+            pedirVerTela();
+        } else if (intent != null && ACAO_ESCOLHER_VIDEO.equals(intent.getAction())) {
             Intent escolher = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             escolher.addCategory(Intent.CATEGORY_OPENABLE);
             escolher.setType("video/*");
@@ -183,7 +229,17 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int resultado, Intent dados) {
         super.onActivityResult(req, resultado, dados);
-        if (req == REQ_VIDEO) {
+        if (req == REQ_TELA) {
+            if (resultado == RESULT_OK && dados != null) {
+                Intent servico = new Intent(this, TelaService.class);
+                servico.setAction(TelaService.ACAO_INICIAR);
+                servico.putExtra("codigo", resultado);
+                servico.putExtra("dados", dados);
+                iniciarServico(servico);
+                Toast.makeText(this, "Kai está vendo tua tela ao vivo.",
+                        Toast.LENGTH_LONG).show();
+            }
+        } else if (req == REQ_VIDEO) {
             if (resultado == RESULT_OK && dados != null && dados.getData() != null) {
                 Uri uri = dados.getData();
                 try {

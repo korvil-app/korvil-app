@@ -1,0 +1,119 @@
+package br.com.korvil.kl.telinha;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
+import android.graphics.PixelFormat;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.VirtualDisplay;
+import android.media.Image;
+import android.media.ImageReader;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.util.Base64;
+import android.util.DisplayMetrics;
+import android.view.WindowManager;
+import android.webkit.WebView;
+
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+
+/** Kai vendo a tela ao vivo (com permissão do Sistema, botão do olho no chat). */
+public class TelaService extends Service {
+    static final String ACAO_INICIAR = "br.com.korvil.kl.telinha.TELA_INICIAR";
+    static final String ACAO_PARAR = "br.com.korvil.kl.telinha.TELA_PARAR";
+    static volatile boolean aoVivo;
+    static WebView webApp;
+    static WebView webTelinha;
+
+    private MediaProjection projecao;
+    private VirtualDisplay display;
+    private ImageReader leitor;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private Runnable ciclo;
+
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent != null && ACAO_PARAR.equals(intent.getAction())) {
+            parar(); stopSelf(); return START_NOT_STICKY;
+        }
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(new NotificationChannel(
+                "tela", "Kai vendo a tela", NotificationManager.IMPORTANCE_LOW));
+        Notification n = new Notification.Builder(this, "tela")
+                .setContentTitle("Kai").setContentText("Kai está vendo tua tela ao vivo.")
+                .setSmallIcon(android.R.drawable.ic_menu_view).setOngoing(true).build();
+        if (Build.VERSION.SDK_INT >= 29)
+            startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+        else startForeground(2, n);
+
+        int codigo = intent.getIntExtra("codigo", 0);
+        Intent dados = intent.getParcelableExtra("dados");
+        MediaProjectionManager mpm =
+                (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+        projecao = mpm.getMediaProjection(codigo, dados);
+        projecao.registerCallback(new MediaProjection.Callback() {
+            @Override public void onStop() { parar(); }
+        }, handler);
+
+        DisplayMetrics dm = new DisplayMetrics();
+        ((WindowManager) getSystemService(WINDOW_SERVICE)).getDefaultDisplay().getRealMetrics(dm);
+        int largura = 540;
+        int altura = Math.max(1, largura * dm.heightPixels / dm.widthPixels);
+        leitor = ImageReader.newInstance(largura, altura, PixelFormat.RGBA_8888, 2);
+        display = projecao.createVirtualDisplay("korvil-tela", largura, altura, dm.densityDpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, leitor.getSurface(), null, handler);
+        aoVivo = true;
+        ciclo = new Runnable() {
+            @Override public void run() {
+                capturar(largura, altura);
+                if (aoVivo) handler.postDelayed(this, 3000);
+            }
+        };
+        handler.postDelayed(ciclo, 600);
+        return START_NOT_STICKY;
+    }
+
+    private void capturar(int largura, int altura) {
+        try {
+            Image img = leitor.acquireLatestImage();
+            if (img == null) return;
+            Image.Plane plano = img.getPlanes()[0];
+            ByteBuffer buf = plano.getBuffer();
+            int pixel = plano.getPixelStride();
+            int linha = plano.getRowStride();
+            Bitmap bmp = Bitmap.createBitmap(linha / pixel, altura, Bitmap.Config.ARGB_8888);
+            bmp.copyPixelsFromBuffer(buf);
+            img.close();
+            Bitmap corte = Bitmap.createBitmap(bmp, 0, 0, largura, altura);
+            ByteArrayOutputStream saida = new ByteArrayOutputStream();
+            corte.compress(Bitmap.CompressFormat.JPEG, 70, saida);
+            String b64 = Base64.encodeToString(saida.toByteArray(), Base64.NO_WRAP);
+            String js = "window.__korvilFrame&&window.__korvilFrame('data:image/jpeg;base64,"
+                    + b64 + "')";
+            if (webApp != null) webApp.evaluateJavascript(js, null);
+            if (webTelinha != null) webTelinha.evaluateJavascript(js, null);
+        } catch (Exception ignorado) { }
+    }
+
+    private void parar() {
+        aoVivo = false;
+        if (ciclo != null) handler.removeCallbacks(ciclo);
+        try { if (display != null) display.release(); } catch (Exception e) { }
+        try { if (leitor != null) leitor.close(); } catch (Exception e) { }
+        try { if (projecao != null) projecao.stop(); } catch (Exception e) { }
+        display = null; leitor = null; projecao = null;
+    }
+
+    @Override public void onDestroy() { parar(); super.onDestroy(); }
+}
