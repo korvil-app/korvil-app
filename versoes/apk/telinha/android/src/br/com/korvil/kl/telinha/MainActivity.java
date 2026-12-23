@@ -33,6 +33,8 @@ public class MainActivity extends Activity {
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
+    static final String ACAO_ANEXAR = "br.com.korvil.kl.telinha.ANEXAR";
+    private static final int REQ_ANEXO = 45;
     private static final int REQ_VIDEO = 41;
     private static final int REQ_ARQUIVO_WEB = 42;
     private static final int REQ_NOTIFICACAO = 43;
@@ -140,6 +142,9 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public void verTela() {
                 runOnUiThread(() -> pedirVerTela());
             }
+            @android.webkit.JavascriptInterface public void anexar(String tipo) {
+                runOnUiThread(() -> pedirAnexo(tipo));
+            }
             @android.webkit.JavascriptInterface public void falarTexto(String texto) {
                 // A resposta falada sai pelo serviço da telinha (dentro e fora).
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
@@ -213,8 +218,29 @@ public class MainActivity extends Activity {
         startActivityForResult(mpm.createScreenCaptureIntent(), REQ_TELA);
     }
 
+    private void pedirAnexo(String tipo) {
+        Intent i;
+        if ("camera".equals(tipo)) {
+            i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        } else {
+            i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("galeria".equals(tipo) ? "image/*"
+                    : "video".equals(tipo) ? "video/*"
+                    : "audio".equals(tipo) ? "audio/*" : "*/*");
+            i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        }
+        try { startActivityForResult(i, REQ_ANEXO); }
+        catch (Exception e) {
+            Toast.makeText(this, "Não achei aplicativo para abrir isso.",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void tratarIntent(Intent intent) {
-        if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
+        if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
+            pedirAnexo(intent.getStringExtra("tipo"));
+        } else if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
             pedirVerTela();
         } else if (intent != null && ACAO_ESCOLHER_VIDEO.equals(intent.getAction())) {
             Intent escolher = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -229,7 +255,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int resultado, Intent dados) {
         super.onActivityResult(req, resultado, dados);
-        if (req == REQ_TELA) {
+        if (req == REQ_ANEXO) {
+            if (resultado == RESULT_OK && dados != null) entregarAnexo(dados);
+        } else if (req == REQ_TELA) {
             if (resultado == RESULT_OK && dados != null) {
                 Intent servico = new Intent(this, TelaService.class);
                 servico.setAction(TelaService.ACAO_INICIAR);
@@ -397,5 +425,67 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
+    }
+
+    private void entregarAnexo(Intent dados) {
+        new Thread(() -> {
+            try {
+                String nome = "arquivo"; String tipo = "application/octet-stream";
+                String conteudo = "";
+                Uri uri = dados.getData();
+                if (dados.getClipData() != null && dados.getClipData().getItemCount() > 0)
+                    uri = dados.getClipData().getItemAt(0).getUri();
+                if (uri != null) {
+                    tipo = getContentResolver().getType(uri);
+                    if (tipo == null) tipo = "application/octet-stream";
+                    try (android.database.Cursor c = getContentResolver()
+                            .query(uri, null, null, null, null)) {
+                        if (c != null && c.moveToFirst()) {
+                            int idx = c.getColumnIndex(
+                                    android.provider.OpenableColumns.DISPLAY_NAME);
+                            if (idx >= 0) nome = c.getString(idx);
+                        }
+                    }
+                    java.io.InputStream entrada = getContentResolver().openInputStream(uri);
+                    java.io.ByteArrayOutputStream saida = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192]; int lidos; long total = 0;
+                    while ((lidos = entrada.read(buf)) > 0) {
+                        total += lidos;
+                        if (total > 8 * 1024 * 1024) break;
+                        saida.write(buf, 0, lidos);
+                    }
+                    entrada.close();
+                    if (tipo.startsWith("text/") || nome.matches(
+                            "(?i).*\\.(txt|md|html|js|css|json|csv)$")) {
+                        conteudo = new String(saida.toByteArray(), "UTF-8");
+                    } else {
+                        conteudo = "data:" + tipo + ";base64," + android.util.Base64
+                                .encodeToString(saida.toByteArray(),
+                                        android.util.Base64.NO_WRAP);
+                    }
+                } else if (dados.getExtras() != null
+                        && dados.getExtras().get("data") instanceof android.graphics.Bitmap) {
+                    android.graphics.Bitmap bmp =
+                            (android.graphics.Bitmap) dados.getExtras().get("data");
+                    java.io.ByteArrayOutputStream saida = new java.io.ByteArrayOutputStream();
+                    bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, saida);
+                    nome = "foto-da-camera.jpg"; tipo = "image/jpeg";
+                    conteudo = "data:image/jpeg;base64," + android.util.Base64
+                            .encodeToString(saida.toByteArray(), android.util.Base64.NO_WRAP);
+                }
+                String js = "window.__korvilAnexo&&window.__korvilAnexo('"
+                        + nome.replace("\\", "\\\\").replace("'", "\\'") + "','"
+                        + tipo + "','" + conteudo.replace("\\", "\\\\")
+                                .replace("'", "\\'").replace("\n", "\\n") + "')";
+                runOnUiThread(() -> {
+                    web.evaluateJavascript(js, null);
+                    if (TelaService.webTelinha != null)
+                        TelaService.webTelinha.evaluateJavascript(js, null);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this,
+                        "Não consegui importar esse arquivo.", Toast.LENGTH_LONG).show());
+            }
+        }).start();
     }
 }

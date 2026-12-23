@@ -268,6 +268,13 @@ public class OverlayService extends Service {
         @JavascriptInterface public void verTela() {
             new Handler(Looper.getMainLooper()).post(() -> pedirVerTela());
         }
+        @JavascriptInterface public void anexar(String tipo) {
+            Intent i = new Intent(OverlayService.this, MainActivity.class);
+            i.setAction(MainActivity.ACAO_ANEXAR);
+            i.putExtra("tipo", tipo);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        }
         @JavascriptInterface public void falarTexto(String texto) {
             new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
         }
