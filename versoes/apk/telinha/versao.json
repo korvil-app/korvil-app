@@ -1,5 +1,11 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6-korvil",
-  "apk": "korvil-v17.apk.b64"
+  "versionCode": 18,
+  "versionName": "2.7-korvil",
+  "apk": "korvil-v18.apk.b64",
+  "pacote": "br.com.korvil.kl.telinha",
+  "sha256_apk": "53ee5de77c487dd338828b4c98356314656f871f8079564834b36c6e082e342a",
+  "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
+  "notas": "KORVIL v18 final com a nova chave permanente KORVIL. Quem tem a v17 (chave antiga) desinstala uma unica vez e instala a v18; da v18 em diante atualiza sozinho por cima, sem desinstalar, preservando configuracoes/permissoes/chaves. Configuracao central: ../../atualizacao.json",
+  "migracao_unica_v17": "desinstalar v17, instalar v18, abrir e tocar em Liberar em sequencia",
+  "atualizacao_automatica": true
 }

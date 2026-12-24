@@ -1,0 +1,38 @@
+{
+  "nome": "KORVIL - configuracao central de atualizacao e assinatura",
+  "atualizado_em": "2026-12-24",
+  "regra_do_dono": "Atualizar tudo em qualquer lugar onde o KORVIL estiver editando estes programas: acesso de atualizar em todas as contas dele, em todos os lugares e repositorios interligados, sem uma conta unica assinando. Todos os aplicativos e todas as versoes ja instaladas, em todos os dispositivos e nos celulares de qualquer pessoa, se atualizam sozinhos por cima, sem desinstalar/instalar a cada versao.",
+  "limite_do_dono": "So para atualizar, nao para mostrar as coisas que nao e para mostrar para eles: o canal publico de atualizacao leva somente a versao liberada para clientes, sem conteudo do dono, privado ou interno, sem chaves de API, sem senha/chave de assinatura e sem dados de alunos/clientes.",
+  "assinatura": {
+    "tipo": "nova chave permanente KORVIL (RSA 4096, validade ate 2054), clonada com seguranca para todas as contas dele",
+    "impressao_digital_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
+    "confirmacao_antes_de_publicar": "Toda conta/repositorio que assinar confere, antes de publicar, que o certificado do APK tem exatamente esta impressao digital; se nao bater, nao publica.",
+    "onde_fica_a_chave": "Fora de qualquer repositorio, em local privado de cada conta dele (nunca em repo publico, chat ou arquivo publico). Este arquivo guarda so a impressao digital publica, nenhum segredo.",
+    "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
+  },
+  "celular": {
+    "versionCode": 18,
+    "versionName": "2.7-korvil",
+    "pacote": "br.com.korvil.kl.telinha",
+    "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
+    "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
+    "apk_b64": "korvil-v18.apk.b64",
+    "sha256_apk": "53ee5de77c487dd338828b4c98356314656f871f8079564834b36c6e082e342a",
+    "migracao_unica": "Quem tem a v17 (assinatura antiga, conta sem creditos) desinstala a v17 uma unica vez, instala a v18, abre e toca em Liberar em sequencia na restauracao guiada. Da v18 em diante: atualizacao automatica por cima, sem desinstalar, preservando configuracoes, permissoes e chaves no aparelho."
+  },
+  "computador": {
+    "versionCode": 18,
+    "versionName": "2.7-korvil",
+    "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
+    "versao_json": "versao-computador.json",
+    "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais."
+  },
+  "como_publicar_nova_versao": [
+    "1. Editar o programa em qualquer conta/repositorio dele.",
+    "2. Assinar o APK com o clone da mesma chave permanente KORVIL guardado fora do repositorio.",
+    "3. Conferir a impressao digital do certificado contra este arquivo; se nao bater, nao publicar.",
+    "4. Publicar o novo korvil-vNN.apk.b64 nesta pasta e apontar versao.json (celular) e versao-computador.json (computador) para a versao nova, sem apagar versoes antigas.",
+    "5. Os aplicativos instalados reconhecem sozinhos e atualizam por cima; a pessoa so confirma instalar quando o sistema exige.",
+    "6. Nunca incluir no canal publico conteudo do dono/privado/interno, chaves, senhas ou dados de alunos/clientes."
+  ]
+}

@@ -216,7 +216,7 @@ public class MainActivity extends Activity {
                     REQ_NOTIFICACAO);
         }
         CanaisKai.arrumar(this);
-        oferecerAssistentePrimario();
+        if (!oferecerRestauracaoGuiada()) oferecerAssistentePrimario();
 
         TelaService.webApp = web;
         if (estado == null) web.loadUrl(INTERNO_URL);
@@ -412,6 +412,38 @@ public class MainActivity extends Activity {
                     .setNegativeButton("Agora não", null)
                     .show();
         }
+    }
+
+    /** Primeiro uso (migração única v17 -> v18): configurações padrão
+     *  já ligadas e restauração guiada das permissões em sequência.
+     *  O Android exige o toque dele em cada permissão especial. */
+    private boolean oferecerRestauracaoGuiada() {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences("korvil", MODE_PRIVATE);
+        if (prefs.getBoolean("restauracaoGuiadaV18", false)) return false;
+        android.content.SharedPreferences.Editor ed = prefs.edit();
+        String[] padroes = {"atualizacao_auto", "bolinha_auto",
+                "escuta_kai", "bip_kai", "evolucao_3min",
+                "evolucao_voz_hora", "vigia_inteligente"};
+        for (String chave : padroes) {
+            if (!prefs.contains(chave)) ed.putBoolean(chave, true);
+        }
+        ed.putBoolean("restauracaoGuiadaV18", true).apply();
+        new AlertDialog.Builder(this)
+                .setTitle("Restaurar o KORVIL v18")
+                .setMessage("Bem-vindo à v18, Criador. Tuas configurações "
+                        + "padrão já estão ligadas e, daqui pra frente, "
+                        + "toda versão nova atualiza sozinha por cima, "
+                        + "sem desinstalar. Só nesta primeira vez o "
+                        + "Android pede teu toque em cada permissão "
+                        + "especial: toca em Liberar em sequência e vai "
+                        + "confirmando uma por uma, sem caçar nada.")
+                .setPositiveButton("Liberar em sequência", (d, w) ->
+                        startActivity(new Intent(this,
+                                PermissoesActivity.class)))
+                .setNegativeButton("Depois (botão ⚙ K-A.I)", null)
+                .show();
+        return true;
     }
 
     /** Uma vez por versão: oferece deixar o Kai como assistente primário

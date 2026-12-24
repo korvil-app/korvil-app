@@ -1,16 +1,27 @@
 #!/bin/bash
 # Compila a atualização v18 do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
-# Mesmo pacote br.com.korvil.kl.telinha: instala por cima do app já configurado, sem desinstalar.
-# ATENÇÃO: assine com a MESMA chave da v1 (KEYSTORE=...), senão o Android recusa a atualização.
+# Mesmo pacote br.com.korvil.kl.telinha. A partir da v18, a assinatura é a
+# NOVA chave permanente KORVIL (clone seguro em todas as contas dele;
+# impressão digital pública em versoes/atualizacao.json). Migração única:
+# quem tem a v17 (chave antiga) desinstala uma vez e instala a v18;
+# da v18 em diante toda versão atualiza por cima, sem desinstalar.
+# ATENÇÃO: assine sempre com o clone da MESMA chave nova (KEYSTORE=...),
+# senão o Android recusa a atualização por cima.
 # Uso: JAVA_HOME=... ANDROID_HOME=... bash compilar.sh
-# A chave de assinatura é de TESTE, gerada localmente fora do repositório. Nunca publique a chave.
+# A chave de assinatura fica fora do repositório, em local privado de cada
+# conta dele. Nunca publique a chave nem a senha; só a impressão digital.
 set -euo pipefail
 cd "$(dirname "$0")"
 JAVA_HOME="${JAVA_HOME:-$HOME/workspace/tools/android-build/jdk}"
 ANDROID_HOME="${ANDROID_HOME:-$HOME/workspace/tools/android-build/sdk}"
 BT="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
-KEYSTORE="${KEYSTORE:-$HOME/.korvil-kl-telinha-teste.keystore}"
+KEYSTORE="${KEYSTORE:-$HOME/workspace/private/korvil-assinatura/korvil-assinatura.keystore}"
+KS_PASS="${KS_PASS:-}"
+if [ -z "$KS_PASS" ] && [ -f "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt" ]; then
+  KS_PASS="$(cat "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt")"
+fi
+KS_PASS="${KS_PASS:-android}"
 SAIDA="${SAIDA:-../korvil-v18.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
@@ -67,17 +78,17 @@ cp build/sem-dex.apk build/com-dex.apk
 if [ ! -f "$KEYSTORE" ]; then
   if [ "${GERAR_CHAVE_NOVA:-0}" = "1" ]; then
     # Só para teste local: chave nova NÃO atualiza por cima da v17.
-    keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
-      -alias teste -keyalg RSA -keysize 2048 -validity 3650 \
-      -dname "CN=KORVIL Kai Teste, O=KORVIL, C=BR"
+    keytool -genkeypair -keystore "$KEYSTORE" -storetype PKCS12 -storepass "$KS_PASS" -keypass "$KS_PASS" \
+      -alias korvil -keyalg RSA -keysize 4096 -validity 10000 \
+      -dname "CN=KORVIL, O=KORVIL, C=BR"
   else
-    echo "ERRO: chave de assinatura da v17 não encontrada em $KEYSTORE" >&2
-    echo "Sem a MESMA chave, o Android recusa atualizar por cima." >&2
-    echo "Aponte KEYSTORE= para a chave original (fora do repositório)." >&2
+    echo "ERRO: chave permanente KORVIL não encontrada em $KEYSTORE" >&2
+    echo "Sem o clone da MESMA chave, o Android recusa atualizar por cima." >&2
+    echo "Aponte KEYSTORE= para o clone guardado fora do repositório." >&2
     exit 1
   fi
 fi
-"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
   --out "$SAIDA" build/alinhado.apk
 "$BT/apksigner" verify --verbose "$SAIDA"
 "$BT/aapt2" dump badging "$SAIDA" | head -5 || true

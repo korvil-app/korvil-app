@@ -66,6 +66,19 @@ public class PermissoesActivity extends Activity {
         ajuda.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 18));
         lista.addView(ajuda);
 
+        // Restauração guiada (migração v17 -> v18 e primeiro uso):
+        // um toque abre a próxima permissão que falta, na ordem;
+        // ao voltar, toca de novo até acabar. O Android exige o
+        // toque dele em cada tela especial — nenhum app libera sozinho.
+        Button guiado = Ui.botao(this,
+                "▶ Liberar tudo em sequência (restauração automática)");
+        guiado.setOnClickListener(v -> abrirProximaFaltando());
+        LinearLayout.LayoutParams lpGuiado = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpGuiado.bottomMargin = Ui.dp(this, 18);
+        lista.addView(guiado, lpGuiado);
+
         // 1) Assistente principal: quem está hoje e botão para trocar.
         String atual = assistenteAtual();
         item("Kai como assistente principal", assistentePrimario(),
@@ -943,6 +956,83 @@ public class PermissoesActivity extends Activity {
                                            int[] resultados) {
         super.onRequestPermissionsResult(codigo, permissoes, resultados);
         montar();
+    }
+
+    /** Restauração em sequência: abre a tela da primeira permissão
+     *  que ainda falta; quando nenhuma falta, avisa que acabou. */
+    private void abrirProximaFaltando() {
+        String passo = null;
+        Runnable acao = null;
+        if (!assistentePrimario()) {
+            passo = "Kai como assistente principal";
+            acao = this::pedirAssistente;
+        } else if (!notificacoesLigadas()) {
+            passo = "Responder e controlar notificações";
+            acao = () -> abrir(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+        } else if (!acessibilidadeLigada()) {
+            passo = "Acessibilidade do Kai";
+            acao = () -> abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+        } else if (!Settings.canDrawOverlays(this)) {
+            passo = "Exibir sobre outros apps";
+            acao = () -> abrirPacote(Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
+        } else if (!temPermissao(android.Manifest.permission.RECORD_AUDIO)) {
+            passo = "Microfone";
+            acao = () -> requestPermissions(new String[]{
+                    android.Manifest.permission.RECORD_AUDIO}, 61);
+        } else if (!naoPerturbeLiberado()) {
+            passo = "Não perturbe";
+            acao = () -> abrir(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
+        } else if (!Settings.System.canWrite(this)) {
+            passo = "Alterar configurações do sistema";
+            acao = () -> abrirPacote(Settings.ACTION_MANAGE_WRITE_SETTINGS);
+        } else if (!acessoDeUso()) {
+            passo = "Acesso de uso";
+            acao = () -> abrir(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+        } else if (!getPackageManager().canRequestPackageInstalls()) {
+            passo = "Instalar atualizações do KORVIL";
+            acao = () -> abrirPacote(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+        } else if (Build.VERSION.SDK_INT >= 31 && !alarmesLiberados()) {
+            passo = "Alarmes e lembretes";
+            acao = () -> abrirPacote(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+        } else if (Build.VERSION.SDK_INT >= 34 && !telaCheiaLiberada()) {
+            passo = "Notificações em tela cheia";
+            acao = () -> abrirPacote(
+                    Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT);
+        } else if (!bateriaLiberada()) {
+            passo = "Ignorar otimização de bateria";
+            acao = this::pedirBateria;
+        } else if (!dadosIrrestritos()) {
+            passo = "Dados irrestritos";
+            acao = () -> abrirPacote(
+                    Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS);
+        } else if (Build.VERSION.SDK_INT >= 33
+                && !temPermissao(android.Manifest.permission.POST_NOTIFICATIONS)) {
+            passo = "Notificações";
+            acao = () -> requestPermissions(new String[]{
+                    android.Manifest.permission.POST_NOTIFICATIONS}, 62);
+        } else if (!permissoesDoAparelho()) {
+            passo = "Câmera, localização, contatos e demais do aparelho";
+            acao = this::pedirPermissoesDoAparelho;
+        }
+        if (acao == null) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Restauração completa ✅")
+                    .setMessage("Tudo liberado, Criador. Configurações "
+                            + "padrão já ligadas e atualização automática "
+                            + "por cima ativa. Só falta, se quiser, colar "
+                            + "tuas chaves de API uma vez no chat do "
+                            + "K-A.I (botão de chave no topo, uma por "
+                            + "linha NOME = chave) — ficam só no aparelho.")
+                    .setPositiveButton("Beleza", null)
+                    .show();
+            return;
+        }
+        android.widget.Toast.makeText(this,
+                "Passo da restauração: " + passo
+                        + ". Libera aí e volta; toca no botão de novo "
+                        + "para o próximo.",
+                android.widget.Toast.LENGTH_LONG).show();
+        acao.run();
     }
 
     private void abrir(String acao) {
