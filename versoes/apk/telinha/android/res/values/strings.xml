@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acessibilidade_kai_descricao">O Kai usa a acessibilidade para executar os comandos de voz do Criador sem ele tocar na tela: abrir o painel de cima e ligar/desligar Wi-Fi, Bluetooth, dados móveis, modo avião, localização, NFC, ponto de acesso e economia de bateria.</string>
+    <string name="widget_kai_descricao">Kai do KORVIL na tela inicial: tocar abre o Kai.</string>
+</resources>

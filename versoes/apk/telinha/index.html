@@ -16,14 +16,14 @@ small{display:block;margin-top:14px;color:#93a5c4;line-height:1.5}
 <p>O aplicativo único do KORVIL, atualizado por cima do já instalado, sem desinstalar: a permissão continua. Clicar na bolinha do Kai, dentro ou fora do app, abre o mesmo mini chat do Kai do index do fluxo, com as APIs já configuradas.</p>
 <button id="baixar">Baixar o KORVIL (atualização)</button>
 <a class="btn" href="../interno/index.html">Abrir o interno (index do fluxo)</a>
-<small>Versão 2.4-korvil · app único KORVIL com a logo original no ícone e atualização automática; bolinha do Kai abre o mini chat com APIs, dentro e em segundo plano.</small>
+<small>Versão 2.5-korvil · app único KORVIL com a logo original no ícone e atualização automática; bolinha do Kai abre o mini chat com APIs, dentro e em segundo plano.</small>
 </main><script>
 document.getElementById('baixar').onclick=async()=>{
- const r=await fetch('korvil-v15.apk.b64'); const b64=(await r.text()).trim();
+ const r=await fetch('korvil-v16.apk.b64'); const b64=(await r.text()).trim();
  const bin=atob(b64); const bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
- const a=document.createElement('a'); a.href=url; a.download='korvil-v15.apk'; a.click();
+ const a=document.createElement('a'); a.href=url; a.download='korvil-v16.apk'; a.click();
  setTimeout(()=>URL.revokeObjectURL(url),4000);
 };
 </script></body></html>

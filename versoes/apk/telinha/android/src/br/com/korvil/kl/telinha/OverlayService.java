@@ -64,6 +64,8 @@ public class OverlayService extends Service {
     static final String ACAO_VOZ = "br.com.korvil.kl.telinha.VOZ";
     static final String ACAO_FALAR = "br.com.korvil.kl.telinha.FALAR";
     static final String ACAO_LIVE = "br.com.korvil.kl.telinha.LIVE";
+    static final String ACAO_ASSISTENTE = "br.com.korvil.kl.telinha.ASSISTENTE";
+    static final String ACAO_FLASH = "br.com.korvil.kl.telinha.FLASH";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -85,6 +87,17 @@ public class OverlayService extends Service {
     private boolean conversaLive;
     private boolean aguardandoComando;
     private boolean falando;
+    private String falaPendente;
+    private boolean vozPronta;
+    private AnelKai anelBolha;
+    private AnelKai anelChat;
+    private int estadoAnel = AnelKai.PARADO;
+
+    private void definirEstadoAnel(int estado) {
+        estadoAnel = estado;
+        if (anelBolha != null) anelBolha.definirEstado(estado);
+        if (anelChat != null) anelChat.definirEstado(estado);
+    }
 
     @Override
     public IBinder onBind(Intent intent) { return null; }
@@ -114,7 +127,17 @@ public class OverlayService extends Service {
                 .setOngoing(true)
                 .build();
         if (Build.VERSION.SDK_INT >= 29) {
-            startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            int tipo = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
+            if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                tipo |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+            }
+            try {
+                startForeground(1, n, tipo);
+            } catch (Exception e) {
+                startForeground(1, n,
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            }
         } else {
             startForeground(1, n);
         }
@@ -122,13 +145,32 @@ public class OverlayService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (!Settings.canDrawOverlays(this)) {
+        String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
+        boolean precisaJanela = ACAO_BOLHA.equals(acao) || ACAO_PLAYER.equals(acao)
+                || acao == null;
+        if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
-            stopSelf();
             return START_NOT_STICKY;
         }
-        String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
+        if (ACAO_ASSISTENTE.equals(acao)) {
+            // Chamado pelo gesto diagonal / assistente primário:
+            // bolinha + chat já aberto, bip e espera o comando.
+            aguardandoComando = true; ouvindoNome = false;
+            mostrarChatKai();
+            definirEstadoAnel(AnelKai.PULSANDO);
+            ComandosKai.bip();
+            falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
+            return START_NOT_STICKY;
+        }
+        if (ACAO_FLASH.equals(acao)) {
+            boolean ligar = intent.getBooleanExtra("ligar", true);
+            boolean ok = ComandosKai.flash(this, ligar);
+            falarTextoKai(ok ? (ligar ? "Flash ligado, Criador."
+                    : "Flash desligado, Criador.")
+                    : "Não consegui mexer no flash agora, Criador.");
+            return START_NOT_STICKY;
+        }
         if (ACAO_VOZ.equals(acao)) {
             String falar = intent.getStringExtra("falar");
             if (falar != null) falarTextoKai(falar); else ligarVozDoKai();
@@ -239,14 +281,26 @@ public class OverlayService extends Service {
 
     // ---------- bolha ----------
     private void mostrarBolha() {
+        if (!Settings.canDrawOverlays(this)) return;
+        int tam = Ui.dp(this, 62);
+        android.widget.FrameLayout caixa =
+                new android.widget.FrameLayout(this);
         View bolha = Ui.bolha(this);
-        int tam = Ui.dp(this, 58);
+        int dentro = Ui.dp(this, 54);
+        android.widget.FrameLayout.LayoutParams lpBolha =
+                new android.widget.FrameLayout.LayoutParams(dentro, dentro);
+        lpBolha.gravity = Gravity.CENTER;
+        caixa.addView(bolha, lpBolha);
+        anelBolha = new AnelKai(this);
+        anelBolha.definirEstado(estadoAnel);
+        caixa.addView(anelBolha,
+                new android.widget.FrameLayout.LayoutParams(tam, tam));
         WindowManager.LayoutParams p = novosParams(tam, tam, false);
         Point t = tela();
         p.x = t.x - tam - Ui.dp(this, 12);          // canto inferior direito
         p.y = t.y - tam - Ui.dp(this, 140);
-        trocarJanela(bolha, p);
-        tornarArrastavel(bolha, false, this::mostrarChatKai);
+        trocarJanela(caixa, p);
+        tornarArrastavel(caixa, false, this::mostrarChatKai);
     }
 
 
@@ -278,9 +332,21 @@ public class OverlayService extends Service {
         @JavascriptInterface public void falarTexto(String texto) {
             new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
         }
+        @JavascriptInterface public void flash(boolean ligar) {
+            new Handler(Looper.getMainLooper()).post(() -> {
+                boolean ok = ComandosKai.flash(OverlayService.this, ligar);
+                if (!ok) falarTextoKai("Não consegui mexer no flash agora, Criador.");
+            });
+        }
     }
 
     private void mostrarChatKai() {
+        if (!Settings.canDrawOverlays(this)) {
+            Intent app = new Intent(this, MainActivity.class);
+            app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(app);
+            return;
+        }
         Point t = tela();
         int largura = Math.min(Ui.dp(this, 340), t.x - Ui.dp(this, 16));
         int altura = Math.min(Ui.dp(this, 540), t.y - Ui.dp(this, 90));
@@ -293,6 +359,10 @@ public class OverlayService extends Service {
 
             LinearLayout topo = new LinearLayout(this);
             topo.setOrientation(LinearLayout.HORIZONTAL);
+            anelChat = new AnelKai(this);
+            anelChat.definirEstado(estadoAnel);
+            topo.addView(anelChat, new LinearLayout.LayoutParams(
+                    Ui.dp(this, 30), Ui.dp(this, 30)));
             TextView titulo = new TextView(this);
             titulo.setText("Kai  (arraste para mover)");
             titulo.setTextColor(Ui.PRATA);
@@ -346,7 +416,7 @@ public class OverlayService extends Service {
                         + "var msgs=document.getElementById('kaiMsgs');"
                         + "if(msgs&&!msgs.children.length){var d=document.createElement('div');"
                         + "d.className='kai-msg kai';"
-                        + "d.textContent='Fala, Sistema. Sou o Kai. Liga as APIs ali em cima e cola as chaves na engrenagem pra eu responder de verdade, usando todas juntas.';"
+                        + "d.textContent='Fala, Criador. Sou o Kai. Liga as APIs ali em cima e envia todas as chaves de uma vez aqui no chat pra eu responder de verdade, usando todas juntas.';"
                         + "msgs.appendChild(d);}"
                         + "var x=document.getElementById('kaiClose');"
                         + "if(x&&!x.dataset.telinha){x.dataset.telinha='1';"
@@ -585,6 +655,14 @@ public class OverlayService extends Service {
             try { player.release(); } catch (Exception ignorado) { }
             player = null;
         }
+        if (reconhecedor != null) {
+            try { reconhecedor.destroy(); } catch (Exception ignorado) { }
+            reconhecedor = null;
+        }
+        if (voz != null) {
+            try { voz.shutdown(); } catch (Exception ignorado) { }
+            voz = null;
+        }
         super.onDestroy();
     }
 
@@ -608,18 +686,30 @@ public class OverlayService extends Service {
         if (voz == null) {
             voz = new TextToSpeech(this, estado -> {
                 if (estado == TextToSpeech.SUCCESS) {
+                    vozPronta = true;
                     voz.setLanguage(new Locale("pt", "BR"));
                     voz.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                         @Override public void onStart(String id) { falando = true; }
                         @Override public void onDone(String id) {
                             falando = false;
-                            new Handler(Looper.getMainLooper()).post(() -> escutar());
+                            new Handler(Looper.getMainLooper()).post(() -> {
+                                definirEstadoAnel(aguardandoComando
+                                        || conversaLive
+                                        ? AnelKai.PULSANDO : AnelKai.PARADO);
+                                escutar();
+                            });
                         }
                         @Override public void onError(String id) {
                             falando = false;
                             new Handler(Looper.getMainLooper()).post(() -> escutar());
                         }
                     });
+                    if (falaPendente != null) {
+                        String texto = falaPendente;
+                        falaPendente = null;
+                        falarTextoKai(texto);
+                        return;
+                    }
                 }
             });
         }
@@ -629,14 +719,18 @@ public class OverlayService extends Service {
     private void falarTextoKai(String texto) {
         if (texto == null || texto.trim().isEmpty()) return;
         ligarVozDoKai();
-        if (voz != null) {
+        if (voz != null && vozPronta) {
             falando = true;
             voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "kai");
+        } else {
+            falaPendente = texto;
         }
     }
 
     private void escutar() {
         if (falando) return;
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         if (!SpeechRecognizer.isRecognitionAvailable(this)) return;
         if (reconhecedor == null) {
             reconhecedor = SpeechRecognizer.createSpeechRecognizer(this);
@@ -648,14 +742,25 @@ public class OverlayService extends Service {
                     else escutar();
                 }
                 @Override public void onError(int erro) {
+                    long espera = (erro == SpeechRecognizer.ERROR_RECOGNIZER_BUSY
+                            || erro == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS)
+                            ? 2500 : 900;
                     new Handler(Looper.getMainLooper())
-                            .postDelayed(() -> escutar(), 700);
+                            .postDelayed(() -> escutar(), espera);
                 }
                 @Override public void onReadyForSpeech(Bundle p) { }
-                @Override public void onBeginningOfSpeech() { }
+                @Override public void onBeginningOfSpeech() {
+                    if (aguardandoComando || conversaLive) {
+                        definirEstadoAnel(AnelKai.FIXO);
+                    }
+                }
                 @Override public void onRmsChanged(float v) { }
                 @Override public void onBufferReceived(byte[] b) { }
-                @Override public void onEndOfSpeech() { }
+                @Override public void onEndOfSpeech() {
+                    if (aguardandoComando || conversaLive) {
+                        definirEstadoAnel(AnelKai.GIRANDO);
+                    }
+                }
                 @Override public void onPartialResults(Bundle p) { }
                 @Override public void onEvent(int t, Bundle p) { }
             });
@@ -665,29 +770,86 @@ public class OverlayService extends Service {
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR");
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
-        try { reconhecedor.startListening(i); } catch (Exception e) { }
+        try {
+            reconhecedor.cancel();
+            reconhecedor.startListening(i);
+        } catch (Exception e) { }
     }
 
     private void ouviu(String frase) {
         String f = frase == null ? "" : frase.trim();
-        String baixa = f.toLowerCase(new Locale("pt", "BR"));
+        String baixa = ComandosKai.normalizar(f);
         if (aguardandoComando || conversaLive) {
             aguardandoComando = conversaLive;
             ouvindoNome = !conversaLive;
-            enviarParaChat(f);
+            executarComando(f);
             return;
         }
         int pos = baixa.indexOf("kai");
         if (pos < 0) { escutar(); return; }
         String resto = f.substring(Math.min(f.length(), pos + 3))
                 .replaceAll("^[\\s,.:;!-]+", "").trim();
+        // Falou "Kai": bolinha em segundo plano já com o chat aberto.
+        mostrarChatKai();
+        definirEstadoAnel(AnelKai.PULSANDO);
+        ComandosKai.bip();
         if (resto.length() > 2) {
-            enviarParaChat(resto);
+            executarComando(resto);
         } else {
             aguardandoComando = true; ouvindoNome = false;
-            mostrarChatKai();
-            falarTextoKai("Fala, Sistema.");
+            falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
         }
+    }
+
+    /** Comando falado: nativo quando dá (flash, abrir app); o resto vai
+     *  para as APIs configuradas no chat, com resposta falada. */
+    private void executarComando(String comando) {
+        definirEstadoAnel(AnelKai.GIRANDO);
+        String baixa = ComandosKai.normalizar(comando);
+        Boolean flash = ComandosKai.acaoFlash(baixa);
+        if (flash != null) {
+            mostrarChatKai();
+            boolean ok = ComandosKai.flash(this, flash);
+            falarTextoKai(ok ? (flash ? "Flash ligado, Criador."
+                    : "Flash desligado, Criador.")
+                    : "Não consegui mexer no flash agora, Criador.");
+            escutar();
+            return;
+        }
+        if (baixa.contains("permissoes") || baixa.contains("permissao")) {
+            Intent permissoes = new Intent(this, PermissoesActivity.class);
+            permissoes.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(permissoes);
+            falarTextoKai("Abrindo as permissões do Kai, Criador. "
+                    + "Libera cada uma uma vez.");
+            return;
+        }
+        if (ComandosKai.executar(this, baixa, comando, this::falarTextoKai)) {
+            escutar();
+            return;
+        }
+        if (baixa.contains("que horas") || baixa.equals("horas")) {
+            java.text.SimpleDateFormat fmt =
+                    new java.text.SimpleDateFormat("HH:mm", new Locale("pt", "BR"));
+            falarTextoKai("Agora são " + fmt.format(new java.util.Date())
+                    + ", Criador.");
+            return;
+        }
+        if (baixa.startsWith("abre") || baixa.startsWith("abrir")) {
+            String aberto = ComandosKai.abrirApp(this, baixa);
+            if (aberto != null) {
+                falarTextoKai("Abrindo " + aberto + ", Criador.");
+                escutar();
+                return;
+            }
+        }
+        if (baixa.equals("fecha") || baixa.equals("minimiza")
+                || baixa.contains("fecha o chat")) {
+            mostrarBolha();
+            falarTextoKai("Beleza, Criador. Me chama pelo nome.");
+            return;
+        }
+        enviarParaChat(comando);
     }
 
     private void enviarParaChat(String texto) {
@@ -695,9 +857,11 @@ public class OverlayService extends Service {
         if (chatWeb == null) return;
         String seguro = texto.replace("\\", "\\\\").replace("'", "\\'");
         chatWeb.postDelayed(() -> chatWeb.evaluateJavascript(
-                "(function(){var i=document.getElementById('kaiInput');"
+                "(function(){var tentativas=0;function vai(){"
+                + "var i=document.getElementById('kaiInput');"
                 + "var f=document.getElementById('kaiForm');"
                 + "if(i&&f){i.value='" + seguro + "';"
-                + "f.dispatchEvent(new Event('submit',{cancelable:true}));}})()", null), 900);
+                + "f.dispatchEvent(new Event('submit',{cancelable:true}));}"
+                + "else if(tentativas++<20)setTimeout(vai,500);}vai();})()", null), 900);
     }
 }

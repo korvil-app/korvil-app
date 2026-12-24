@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a atualização v15 do KORVIL (sem lápis e excluir no menu esquerdo do app) sem Gradle, só com JDK + Android build-tools/platform.
+# Compila a atualização v16 do KORVIL (chaves das APIs pelo chat do Kai, Kai falando por voz com bip, flash por voz, Kai assistente primário) sem Gradle, só com JDK + Android build-tools/platform.
 # Mesmo pacote br.com.korvil.kl.telinha: instala por cima do app já configurado, sem desinstalar.
 # ATENÇÃO: assine com a MESMA chave da v1 (KEYSTORE=...), senão o Android recusa a atualização.
 # Uso: JAVA_HOME=... ANDROID_HOME=... bash compilar.sh
@@ -11,7 +11,7 @@ ANDROID_HOME="${ANDROID_HOME:-$HOME/workspace/tools/android-build/sdk}"
 BT="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 KEYSTORE="${KEYSTORE:-$HOME/.korvil-kl-telinha-teste.keystore}"
-SAIDA="${SAIDA:-../korvil-v15.apk}"
+SAIDA="${SAIDA:-../korvil-v16.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -36,6 +36,7 @@ if true; then
 fi
 
 base64 -d icon-frente.webp.b64 > res/drawable-nodpi/ic_frente.webp
+base64 -d icon-corvo.webp.b64 > res/drawable-nodpi/kai_corvo.webp
 cat > res/values/cores.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources><color name="ic_fundo">#000000</color></resources>
@@ -53,7 +54,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 15 --version-name "2.4-korvil" \
+  --java build/gen --version-code 16 --version-name "2.5-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \

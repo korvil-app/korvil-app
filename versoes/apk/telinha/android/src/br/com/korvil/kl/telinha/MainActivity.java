@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
     static final String ACAO_ANEXAR = "br.com.korvil.kl.telinha.ANEXAR";
+    static final String ACAO_ASSISTENTE = "br.com.korvil.kl.telinha.ASSISTENTE_APP";
     private static final int REQ_ANEXO = 45;
     private static final int REQ_VIDEO = 41;
     private static final int REQ_ARQUIVO_WEB = 42;
@@ -145,6 +146,12 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public void anexar(String tipo) {
                 runOnUiThread(() -> pedirAnexo(tipo));
             }
+            @android.webkit.JavascriptInterface public void flash(boolean ligar) {
+                Intent i = new Intent(MainActivity.this, OverlayService.class);
+                i.setAction(OverlayService.ACAO_FLASH);
+                i.putExtra("ligar", ligar);
+                runOnUiThread(() -> iniciarServico(i));
+            }
             @android.webkit.JavascriptInterface public void falarTexto(String texto) {
                 // A resposta falada sai pelo serviço da telinha (dentro e fora).
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
@@ -179,7 +186,11 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS",
                     "android.permission.RECORD_AUDIO"}, REQ_NOTIFICACAO);
+        } else {
+            requestPermissions(new String[]{"android.permission.RECORD_AUDIO"},
+                    REQ_NOTIFICACAO);
         }
+        oferecerAssistentePrimario();
 
         TelaService.webApp = web;
         if (estado == null) web.loadUrl(INTERNO_URL);
@@ -197,7 +208,6 @@ public class MainActivity extends Activity {
     }
 
     private void servicoVoz(String acao) {
-        if (!Settings.canDrawOverlays(this)) return;
         Intent i = new Intent(this, OverlayService.class);
         i.setAction(acao);
         iniciarServico(i);
@@ -238,7 +248,12 @@ public class MainActivity extends Activity {
     }
 
     private void tratarIntent(Intent intent) {
-        if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
+        if (intent != null && ACAO_ASSISTENTE.equals(intent.getAction())) {
+            Intent servico = new Intent(this, OverlayService.class);
+            servico.setAction(OverlayService.ACAO_ASSISTENTE);
+            iniciarServico(servico);
+            moveTaskToBack(true);
+        } else if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
             pedirAnexo(intent.getStringExtra("tipo"));
         } else if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
             pedirVerTela();
@@ -366,6 +381,42 @@ public class MainActivity extends Activity {
                     .setNegativeButton("Agora não", null)
                     .show();
         }
+    }
+
+    /** Uma vez por versão: oferece deixar o Kai como assistente primário
+     *  do celular (ele confirma na tela oficial do Android). */
+    private void oferecerAssistentePrimario() {
+        if (Build.VERSION.SDK_INT < 29) return;
+        try {
+            android.app.role.RoleManager rm =
+                    (android.app.role.RoleManager) getSystemService(ROLE_SERVICE);
+            if (rm == null || !rm.isRoleAvailable(android.app.role.RoleManager.ROLE_ASSISTANT)
+                    || rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT)) return;
+            android.content.SharedPreferences prefs =
+                    getSharedPreferences("korvil", MODE_PRIVATE);
+            if (prefs.getBoolean("assistentePedidoV16", false)) return;
+            prefs.edit().putBoolean("assistentePedidoV16", true).apply();
+            new AlertDialog.Builder(this)
+                    .setTitle("Kai assistente primário")
+                    .setMessage("Quer deixar o Kai como o assistente primário do celular, "
+                            + "no lugar do Gemini? Aí falar \"Kai\" ou arrastar da diagonal "
+                            + "para o meio chama ele. Você confirma uma vez na tela do Android.")
+                    .setPositiveButton("Escolher o Kai", (d, w) -> {
+                        try {
+                            startActivity(rm.createRequestRoleIntent(
+                                    android.app.role.RoleManager.ROLE_ASSISTANT));
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Abre Configurações > Aplicativos > "
+                                    + "Aplicativos padrão > Assistente digital e escolhe o Kai.",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .setNegativeButton("Agora não", null)
+                    .setNeutralButton("Permissões do Kai", (d, w) ->
+                            startActivity(new Intent(this,
+                                    PermissoesActivity.class)))
+                    .show();
+        } catch (Exception ignorado) { }
     }
 
     private void iniciarServico(Intent i) {
