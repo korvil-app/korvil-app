@@ -70,6 +70,15 @@ public class OverlayService extends Service {
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
+    static volatile OverlayService instancia;
+    private android.content.BroadcastReceiver receptorSistema;
+    private android.hardware.SensorManager sensores;
+    private android.hardware.SensorEventListener detectorQueda;
+    private long ultimaQueda;
+    private String ultimaHoraAutomacao = "";
+    private int ultimaHoraResumo = -1;
+    private boolean bateriaAvisada;
+    private long ultimoCicloEvolucao;
 
     private WindowManager wm;
     private View janelaAtual;
@@ -90,6 +99,11 @@ public class OverlayService extends Service {
     private boolean falando;
     private String falaPendente;
     private boolean vozPronta;
+    private boolean escutando;
+    private boolean usandoNoAparelho;
+    private int falhasSeguidas;
+    private final Handler agenda = new Handler(Looper.getMainLooper());
+    private final Runnable retomarEscuta = this::escutar;
     private AnelKai anelBolha;
     private AnelKai anelChat;
     private int estadoAnel = AnelKai.PARADO;
@@ -109,20 +123,20 @@ public class OverlayService extends Service {
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         virarForeground();
         rodando = true;
+        instancia = this;
+        registrarGatilhos();
+        agenda.postDelayed(this::verificarPeriodico, 20000);
     }
 
     private void virarForeground() {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel(
-                    "kai", "Kai", NotificationManager.IMPORTANCE_LOW));
-        }
+        CanaisKai.arrumar(this);
         PendingIntent abrir = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, "kai")
-                .setContentTitle("Kai")
-                .setContentText("Kai flutuante ligado. Toque na bolinha para abrir o chat do Kai.")
+                .setContentTitle("K-A.I do KORVIL")
+                .setContentText("K-A.I flutuante ligado. Toque na bolinha para abrir o chat do K-A.I.")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentIntent(abrir)
                 .setOngoing(true)
@@ -152,11 +166,11 @@ public class OverlayService extends Service {
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
-            return START_NOT_STICKY;
+            return START_STICKY;
         }
         if (ACAO_DESLIGAR.equals(acao)) {
             fecharTudo();
-            return START_NOT_STICKY;
+            return START_STICKY;
         }
         if (ACAO_ASSISTENTE.equals(acao)) {
             // Chamado pelo gesto diagonal / assistente primário:
@@ -164,9 +178,10 @@ public class OverlayService extends Service {
             aguardandoComando = true; ouvindoNome = false;
             mostrarChatKai();
             definirEstadoAnel(AnelKai.PULSANDO);
-            ComandosKai.bip();
+            bipar();
+            ligarVozDoKai();
             falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
-            return START_NOT_STICKY;
+            return START_STICKY;
         }
         if (ACAO_FLASH.equals(acao)) {
             boolean ligar = intent.getBooleanExtra("ligar", true);
@@ -174,7 +189,7 @@ public class OverlayService extends Service {
             falarTextoKai(ok ? (ligar ? "Flash ligado, Criador."
                     : "Flash desligado, Criador.")
                     : "Não consegui mexer no flash agora, Criador.");
-            return START_NOT_STICKY;
+            return START_STICKY;
         }
         if (ACAO_VOZ.equals(acao)) {
             String falar = intent.getStringExtra("falar");
@@ -203,7 +218,7 @@ public class OverlayService extends Service {
         } else {
             mostrarBolha();
         }
-        return START_NOT_STICKY;
+        return START_STICKY;
     }
 
     // ---------- janela ----------
@@ -369,7 +384,7 @@ public class OverlayService extends Service {
             topo.addView(anelChat, new LinearLayout.LayoutParams(
                     Ui.dp(this, 30), Ui.dp(this, 30)));
             TextView titulo = new TextView(this);
-            titulo.setText("Kai  (arraste para mover)");
+            titulo.setText("K-A.I  (arraste para mover)");
             titulo.setTextColor(Ui.PRATA);
             titulo.setTextSize(12);
             titulo.setLayoutParams(new LinearLayout.LayoutParams(
@@ -454,7 +469,7 @@ public class OverlayService extends Service {
         caixa.setPadding(Ui.dp(this, 8), Ui.dp(this, 6), Ui.dp(this, 8), Ui.dp(this, 8));
 
         TextView titulo = new TextView(this);
-        titulo.setText("Kai · Telinha  (arraste para mover)");
+        titulo.setText("K-A.I do KORVIL  (arraste para mover)");
         titulo.setTextColor(Ui.PRATA);
         titulo.setTextSize(12);
         caixa.addView(titulo);
@@ -637,6 +652,8 @@ public class OverlayService extends Service {
     }
 
     private void fecharTudo() {
+        agenda.removeCallbacks(retomarEscuta);
+        escutando = false;
         if (player != null) {
             try { player.release(); } catch (Exception ignorado) { }
             player = null;
@@ -652,6 +669,16 @@ public class OverlayService extends Service {
     @Override
     public void onDestroy() {
         rodando = false;
+        if (instancia == this) instancia = null;
+        agenda.removeCallbacksAndMessages(null);
+        if (receptorSistema != null) {
+            try { unregisterReceiver(receptorSistema); }
+            catch (Exception ignorado) { }
+            receptorSistema = null;
+        }
+        if (sensores != null && detectorQueda != null) {
+            sensores.unregisterListener(detectorQueda);
+        }
         if (janelaAtual != null) {
             try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
             janelaAtual = null;
@@ -724,34 +751,83 @@ public class OverlayService extends Service {
     private void falarTextoKai(String texto) {
         if (texto == null || texto.trim().isEmpty()) return;
         ligarVozDoKai();
+        // Para de ouvir enquanto fala, para não ouvir a própria voz;
+        // a escuta volta sozinha quando a fala termina (onDone).
+        agenda.removeCallbacks(retomarEscuta);
+        escutando = false;
+        if (reconhecedor != null) {
+            try { reconhecedor.cancel(); } catch (Exception ignorado) { }
+        }
         if (voz != null && vozPronta) {
             falando = true;
             voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "kai");
         } else {
             falaPendente = texto;
+            agenda.postDelayed(retomarEscuta, 4000);
         }
     }
 
+    /**
+     * Escuta contínua do nome "Kai" (v18): resultados parciais para
+     * pegar o nome curto, reconhecedor no aparelho quando existe com
+     * volta automática para o do sistema, e recuperação de cada erro
+     * sem travar nem ficar surdo. Limite honesto do Android: com a
+     * tela apagada ou outro app usando o microfone, o sistema pode
+     * pausar a escuta; ela rearma sozinha ao voltar.
+     */
     private void escutar() {
-        if (falando) return;
+        if (falando || escutando) return;
+        if (!Automacoes.ajuste(this, "escuta_kai", true)
+                && !aguardandoComando && !conversaLive) return;
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         if (!SpeechRecognizer.isRecognitionAvailable(this)) return;
         if (reconhecedor == null) {
-            reconhecedor = SpeechRecognizer.createSpeechRecognizer(this);
+            usandoNoAparelho = Build.VERSION.SDK_INT >= 31
+                    && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+            reconhecedor = usandoNoAparelho
+                    ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+                    : SpeechRecognizer.createSpeechRecognizer(this);
             reconhecedor.setRecognitionListener(new RecognitionListener() {
                 @Override public void onResults(Bundle r) {
+                    escutando = false;
+                    falhasSeguidas = 0;
                     ArrayList<String> lista =
                             r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     if (lista != null && !lista.isEmpty()) ouviu(lista.get(0));
-                    else escutar();
+                    else agendarEscuta(350);
                 }
                 @Override public void onError(int erro) {
-                    long espera = (erro == SpeechRecognizer.ERROR_RECOGNIZER_BUSY
-                            || erro == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS)
-                            ? 2500 : 900;
-                    new Handler(Looper.getMainLooper())
-                            .postDelayed(() -> escutar(), espera);
+                    escutando = false;
+                    falhasSeguidas++;
+                    if (erro == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
+                        // Microfone barrado agora (outro app/tela apagada):
+                        // espera e tenta de novo, sem loop apertado.
+                        agendarEscuta(5000);
+                        return;
+                    }
+                    if (erro == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+                            || erro == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED) {
+                        // Sem pt-BR no aparelho: volta para o reconhecedor
+                        // do sistema (online) em vez de ficar surdo.
+                        destruirReconhecedor();
+                        usandoNoAparelho = false;
+                        agendarEscuta(600);
+                        return;
+                    }
+                    if (erro == SpeechRecognizer.ERROR_RECOGNIZER_BUSY
+                            || erro == SpeechRecognizer.ERROR_CLIENT
+                            || falhasSeguidas >= 6) {
+                        destruirReconhecedor();
+                        falhasSeguidas = 0;
+                        agendarEscuta(1200);
+                        return;
+                    }
+                    long espera = (erro == SpeechRecognizer.ERROR_NETWORK
+                            || erro == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
+                            || erro == SpeechRecognizer.ERROR_SERVER)
+                            ? 3000 : 400;
+                    agendarEscuta(espera);
                 }
                 @Override public void onReadyForSpeech(Bundle p) { }
                 @Override public void onBeginningOfSpeech() {
@@ -766,7 +842,22 @@ public class OverlayService extends Service {
                         definirEstadoAnel(AnelKai.GIRANDO);
                     }
                 }
-                @Override public void onPartialResults(Bundle p) { }
+                @Override public void onPartialResults(Bundle p) {
+                    if (aguardandoComando || conversaLive) return;
+                    ArrayList<String> lista = p.getStringArrayList(
+                            SpeechRecognizer.RESULTS_RECOGNITION);
+                    if (lista == null) return;
+                    for (String parcial : lista) {
+                        if (parcial != null && chamouKai(
+                                ComandosKai.normalizar(parcial))) {
+                            escutando = false;
+                            try { reconhecedor.cancel(); }
+                            catch (Exception ignorado) { }
+                            ouviu(parcial);
+                            return;
+                        }
+                    }
+                }
                 @Override public void onEvent(int t, Bundle p) { }
             });
         }
@@ -774,11 +865,255 @@ public class OverlayService extends Service {
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR");
-        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1200L);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
+        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
         try {
-            reconhecedor.cancel();
+            escutando = true;
             reconhecedor.startListening(i);
-        } catch (Exception e) { }
+        } catch (Exception e) {
+            escutando = false;
+            destruirReconhecedor();
+            agendarEscuta(1500);
+        }
+    }
+
+    private void agendarEscuta(long esperaMs) {
+        agenda.removeCallbacks(retomarEscuta);
+        agenda.postDelayed(retomarEscuta, esperaMs);
+    }
+
+    private void destruirReconhecedor() {
+        if (reconhecedor != null) {
+            try { reconhecedor.destroy(); } catch (Exception ignorado) { }
+            reconhecedor = null;
+        }
+        escutando = false;
+    }
+
+    /** "Kai" como palavra (aceita o que o reconhecedor costuma ouvir:
+     *  kai, caí/cai, k ai) sem disparar no meio de outra palavra. */
+    static boolean chamouKai(String baixa) {
+        if (baixa == null) return false;
+        for (String palavra : baixa.split("[^a-z0-9]+")) {
+            if (palavra.equals("kai") || palavra.equals("cai")) return true;
+        }
+        return baixa.contains("k ai");
+    }
+
+    private void bipar() {
+        if (Automacoes.ajuste(this, "bip_kai", true)) ComandosKai.bip();
+    }
+
+    void executarComandoPublico(String comando) {
+        aguardandoComando = false;
+        ouvindoNome = true;
+        executarComando(comando);
+    }
+
+    /** Gatilhos das automações: carregador, tela, Wi-Fi, Bluetooth. */
+    private void registrarGatilhos() {
+        receptorSistema = new android.content.BroadcastReceiver() {
+            @Override
+            public void onReceive(android.content.Context c, Intent i) {
+                String a = i.getAction();
+                if (Intent.ACTION_POWER_CONNECTED.equals(a)) {
+                    Automacoes.disparar(c, "carregador conectado", "");
+                } else if (Intent.ACTION_POWER_DISCONNECTED.equals(a)) {
+                    Automacoes.disparar(c, "carregador desconectado", "");
+                } else if (Intent.ACTION_SCREEN_ON.equals(a)) {
+                    Automacoes.disparar(c, "tela ligada", "");
+                    agendarEscuta(800);
+                } else if (Intent.ACTION_SCREEN_OFF.equals(a)) {
+                    Automacoes.disparar(c, "tela desligada", "");
+                } else if ("android.net.wifi.STATE_CHANGE".equals(a)) {
+                    android.net.NetworkInfo info = i.getParcelableExtra(
+                            android.net.wifi.WifiManager.EXTRA_NETWORK_INFO);
+                    boolean conectado = info != null && info.isConnected();
+                    Automacoes.disparar(c, conectado
+                            ? "wifi conectado" : "wifi desconectado", "");
+                } else if (android.bluetooth.BluetoothDevice
+                        .ACTION_ACL_CONNECTED.equals(a)) {
+                    Automacoes.disparar(c, "bluetooth conectado", "");
+                    if (Automacoes.ajuste(c, "modo_direcao", false)) {
+                        Automacoes.executar(c, "nao perturbe ligar", "");
+                        falarTextoKai("Modo direção ligado, Criador. "
+                                + "Eu respondo e cuido das notificações.");
+                    }
+                } else if (android.bluetooth.BluetoothDevice
+                        .ACTION_ACL_DISCONNECTED.equals(a)) {
+                    Automacoes.disparar(c, "bluetooth desconectado", "");
+                }
+            }
+        };
+        android.content.IntentFilter filtro =
+                new android.content.IntentFilter();
+        filtro.addAction(Intent.ACTION_POWER_CONNECTED);
+        filtro.addAction(Intent.ACTION_POWER_DISCONNECTED);
+        filtro.addAction(Intent.ACTION_SCREEN_ON);
+        filtro.addAction(Intent.ACTION_SCREEN_OFF);
+        filtro.addAction("android.net.wifi.STATE_CHANGE");
+        filtro.addAction(android.bluetooth.BluetoothDevice.ACTION_ACL_CONNECTED);
+        filtro.addAction(android.bluetooth.BluetoothDevice.ACTION_ACL_DISCONNECTED);
+        try { registerReceiver(receptorSistema, filtro); }
+        catch (Exception ignorado) { }
+        registrarDetectorQueda();
+    }
+
+    /** SOS: queda forte detectada -> avisa, espera cancelamento por
+     *  voz/toque e só então manda SMS para o número salvo (se houver). */
+    private void registrarDetectorQueda() {
+        if (!Automacoes.ajuste(this, "sos_queda", false)) return;
+        sensores = (android.hardware.SensorManager)
+                getSystemService(SENSOR_SERVICE);
+        if (sensores == null) return;
+        android.hardware.Sensor acelerometro = sensores.getDefaultSensor(
+                android.hardware.Sensor.TYPE_ACCELEROMETER);
+        if (acelerometro == null) return;
+        detectorQueda = new android.hardware.SensorEventListener() {
+            @Override
+            public void onSensorChanged(android.hardware.SensorEvent e) {
+                double forca = Math.sqrt(e.values[0] * e.values[0]
+                        + e.values[1] * e.values[1]
+                        + e.values[2] * e.values[2]);
+                long agora = System.currentTimeMillis();
+                if (forca > 35 && agora - ultimaQueda > 60000) {
+                    ultimaQueda = agora;
+                    mostrarChatKai();
+                    falarTextoKai("Detectei uma queda forte, Criador. "
+                            + "Se estiver bem, fala cancelar. Se não "
+                            + "responder, aviso teu contato de emergência.");
+                    agenda.postDelayed(() -> {
+                        String numero = Automacoes.prefs(OverlayService.this)
+                                .getString("sos_numero", "");
+                        if (numero != null && !numero.trim().isEmpty()
+                                && checkSelfPermission(
+                                        android.Manifest.permission.SEND_SMS)
+                                == android.content.pm.PackageManager
+                                        .PERMISSION_GRANTED) {
+                            try {
+                                android.telephony.SmsManager.getDefault()
+                                        .sendTextMessage(numero.trim(), null,
+                                                "SOS KORVIL: possível queda "
+                                                + "detectada pelo K-A.I. "
+                                                + "Verifica o Criador.",
+                                                null, null);
+                                falarTextoKai("Avisei teu contato de "
+                                        + "emergência, Criador.");
+                            } catch (Exception ignorado) { }
+                        }
+                    }, 30000);
+                }
+            }
+            @Override
+            public void onAccuracyChanged(android.hardware.Sensor sensor,
+                                          int precisao) { }
+        };
+        sensores.registerListener(detectorQueda, acelerometro,
+                android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
+    }
+
+    /** A cada minuto: horário das automações/despertador, bateria e
+     *  vigia inteligente (bateria, espaço). Sem travar o aparelho. */
+    private void verificarPeriodico() {
+        try {
+            java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat(
+                    "HH:mm", new Locale("pt", "BR"));
+            String hora = fmt.format(new java.util.Date());
+            int horaCheia = Integer.parseInt(hora.substring(0, 2));
+            int minuto = Integer.parseInt(hora.substring(3, 5));
+            if (minuto == 0 && horaCheia != ultimaHoraResumo) {
+                ultimaHoraResumo = horaCheia;
+                notificarResumoHora();
+            }
+            if (!hora.equals(ultimaHoraAutomacao)) {
+                ultimaHoraAutomacao = hora;
+                Automacoes.disparar(this, "horario", hora);
+                if (Automacoes.ajuste(this, "despertador_falante", false)
+                        && hora.equals(Automacoes.prefs(this)
+                                .getString("despertador_hora", "07:00"))) {
+                    mostrarChatKai();
+                    bipar();
+                    falarTextoKai("Bom dia, Criador. Despertador do K-A.I: "
+                            + "são " + hora.replace(":", " e ") + ". "
+                            + KaiNotificacoesService.resumoAtual());
+                }
+            }
+            Intent bateria = registerReceiver(null,
+                    new android.content.IntentFilter(
+                            Intent.ACTION_BATTERY_CHANGED));
+            if (bateria != null) {
+                int nivel = bateria.getIntExtra(
+                        android.os.BatteryManager.EXTRA_LEVEL, -1);
+                int escala = bateria.getIntExtra(
+                        android.os.BatteryManager.EXTRA_SCALE, 100);
+                int pct = escala > 0 ? nivel * 100 / escala : nivel;
+                if (pct >= 0 && pct <= 15 && !bateriaAvisada) {
+                    bateriaAvisada = true;
+                    Automacoes.disparar(this, "bateria baixa",
+                            String.valueOf(pct));
+                    if (Automacoes.ajuste(this, "vigia_inteligente", true)) {
+                        falarTextoKai("Vigia do K-A.I: bateria em " + pct
+                                + " por cento, Criador.");
+                    }
+                } else if (pct > 25) {
+                    bateriaAvisada = false;
+                }
+            }
+            if (Automacoes.ajuste(this, "vigia_inteligente", true)) {
+                android.os.StatFs disco = new android.os.StatFs(
+                        android.os.Environment.getDataDirectory().getPath());
+                long livreGb = disco.getAvailableBytes() / (1024L * 1024L * 1024L);
+                if (livreGb < 1) {
+                    falarTextoKai("Vigia do K-A.I: espaço quase acabando, "
+                            + "menos de um giga livre, Criador.");
+                }
+            }
+            // Evolução automática: a cada N minutos (padrão 3),
+            // avança a próxima tarefa pendente da fila.
+            int intervalo = 3;
+            try {
+                intervalo = Math.max(1, Integer.parseInt(
+                        Automacoes.prefs(this).getString(
+                                "evolucao_intervalo_min", "3")));
+            } catch (Exception ignorado) { }
+            long agora = System.currentTimeMillis();
+            if (agora - ultimoCicloEvolucao >= intervalo * 60000L) {
+                ultimoCicloEvolucao = agora;
+                TarefasKai.avancar(this, this);
+            }
+        } catch (Exception ignorado) { }
+        agenda.postDelayed(this::verificarPeriodico, 60000);
+    }
+
+    /** A cada hora exata: notificação com o resumo da evolução da
+     *  última hora; tocar abre a lista completa nas configurações.
+     *  Nos ciclos de 3 em 3 minutos, nenhuma mensagem. */
+    private void notificarResumoHora() {
+        try {
+            CanaisKai.arrumar(this);
+            Intent abrir = new Intent(this, PermissoesActivity.class);
+            abrir.putExtra("mostrar_evolucao", true);
+            abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            PendingIntent pendente = PendingIntent.getActivity(this, 88,
+                    abrir, PendingIntent.FLAG_UPDATE_CURRENT
+                            | PendingIntent.FLAG_IMMUTABLE);
+            String resumo = TarefasKai.resumoUltimaHora(this);
+            Notification n = new Notification.Builder(this, "kai")
+                    .setContentTitle("Evolução do K-A.I na última hora")
+                    .setContentText(resumo.split("\n")[0])
+                    .setStyle(new Notification.BigTextStyle()
+                            .bigText(resumo))
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
+                    .setContentIntent(pendente)
+                    .setAutoCancel(true)
+                    .build();
+            NotificationManager nm = (NotificationManager)
+                    getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) nm.notify(88, n);
+        } catch (Exception ignorado) { }
     }
 
     private void ouviu(String frase) {
@@ -790,14 +1125,15 @@ public class OverlayService extends Service {
             executarComando(f);
             return;
         }
-        int pos = baixa.indexOf("kai");
-        if (pos < 0) { escutar(); return; }
-        String resto = f.substring(Math.min(f.length(), pos + 3))
+        if (!chamouKai(baixa)) { agendarEscuta(300); return; }
+        int pos = Math.max(baixa.indexOf("kai"), baixa.indexOf("cai"));
+        String resto = pos < 0 ? "" : f.substring(
+                Math.min(f.length(), pos + 3))
                 .replaceAll("^[\\s,.:;!-]+", "").trim();
         // Falou "Kai": bolinha em segundo plano já com o chat aberto.
         mostrarChatKai();
         definirEstadoAnel(AnelKai.PULSANDO);
-        ComandosKai.bip();
+        bipar();
         if (resto.length() > 2) {
             executarComando(resto);
         } else {
@@ -819,6 +1155,48 @@ public class OverlayService extends Service {
                     : "Flash desligado, Criador.")
                     : "Não consegui mexer no flash agora, Criador.");
             escutar();
+            return;
+        }
+        if (baixa.startsWith("anota tarefa ")
+                || baixa.startsWith("adiciona tarefa ")
+                || baixa.startsWith("nova tarefa ")) {
+            String tarefa = comando.substring(comando.indexOf("tarefa") + 6)
+                    .replaceAll("^[\\s,.:;!-]+", "").trim();
+            TarefasKai.adicionar(this, tarefa);
+            falarTextoKai("Tarefa anotada na fila, Criador. Eu avanço "
+                    + "ela na evolução automática, de três em três minutos.");
+            return;
+        }
+        if (baixa.equals("tarefas") || baixa.contains("minhas tarefas")
+                || baixa.contains("fila de tarefas")) {
+            mostrarChatKai();
+            falarTextoKai(TarefasKai.resumo(this));
+            return;
+        }
+        if (baixa.startsWith("responde ") || baixa.startsWith("responder ")) {
+            String resposta = comando.substring(comando.indexOf(' ') + 1).trim();
+            boolean ok = KaiNotificacoesService.responderUltima(resposta);
+            falarTextoKai(ok ? "Respondi, Criador."
+                    : "Não achei uma mensagem para responder agora, Criador. "
+                      + "Confere se o acesso a notificações está ligado.");
+            return;
+        }
+        if (baixa.contains("traduz") && baixa.contains("tela")) {
+            enviarParaChat("Traduz para português tudo que está nesta tela "
+                    + "do celular, mantendo os nomes dos botões: "
+                    + KaiAcessibilidadeService.textoDaTela());
+            return;
+        }
+        if ((baixa.contains("resume") || baixa.contains("resumo"))
+                && baixa.contains("tela")) {
+            enviarParaChat("Resume em português, curto e falado, o que "
+                    + "está nesta tela do celular: "
+                    + KaiAcessibilidadeService.textoDaTela());
+            return;
+        }
+        if (baixa.contains("notifica") || baixa.contains("mensagen")) {
+            mostrarChatKai();
+            falarTextoKai(KaiNotificacoesService.resumoAtual());
             return;
         }
         if (baixa.contains("permissoes") || baixa.contains("permissao")) {

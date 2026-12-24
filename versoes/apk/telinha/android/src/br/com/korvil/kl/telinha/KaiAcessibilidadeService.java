@@ -26,8 +26,69 @@ public class KaiAcessibilidadeService extends AccessibilityService {
         instancia = this;
     }
 
+    private String ultimoApp = "";
+
     @Override
-    public void onAccessibilityEvent(AccessibilityEvent evento) { }
+    public void onAccessibilityEvent(AccessibilityEvent evento) {
+        if (evento == null || evento.getEventType()
+                != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+        CharSequence pacote = evento.getPackageName();
+        if (pacote == null) return;
+        String app = pacote.toString();
+        if (app.equals(ultimoApp) || app.equals(getPackageName())) return;
+        ultimoApp = app;
+        Automacoes.disparar(this, "app aberto", app);
+        // Modo foco automático: app da lista dele -> não perturbe.
+        if (Automacoes.ajuste(this, "modo_foco", false)) {
+            String lista = Automacoes.prefs(this)
+                    .getString("foco_apps", "");
+            if (lista != null && !lista.trim().isEmpty()) {
+                for (String nome : lista.split(",")) {
+                    if (app.toLowerCase(java.util.Locale.ROOT)
+                            .contains(nome.trim().toLowerCase(
+                                    java.util.Locale.ROOT))) {
+                        Automacoes.executar(this, "nao perturbe ligar", "");
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Texto visível da tela atual (tradutor/resumo falado de tela). */
+    static String textoDaTela() {
+        KaiAcessibilidadeService s = instancia;
+        if (s == null) {
+            return "(acessibilidade do K-A.I desligada: libera nas "
+                    + "permissões para ele ler a tela)";
+        }
+        StringBuilder sb = new StringBuilder();
+        try {
+            java.util.List<AccessibilityWindowInfo> janelas = s.getWindows();
+            if (janelas != null) {
+                for (AccessibilityWindowInfo janela : janelas) {
+                    coletarTexto(janela.getRoot(), sb, 0);
+                    if (sb.length() > 4000) break;
+                }
+            }
+        } catch (Exception ignorado) { }
+        String texto = sb.toString().trim();
+        return texto.isEmpty() ? "(nenhum texto visível nesta tela)"
+                : texto.substring(0, Math.min(4000, texto.length()));
+    }
+
+    private static void coletarTexto(AccessibilityNodeInfo no,
+                                     StringBuilder sb, int nivel) {
+        if (no == null || nivel > 12 || sb.length() > 4000) return;
+        CharSequence texto = no.getText();
+        if (texto == null) texto = no.getContentDescription();
+        if (texto != null && texto.length() > 0) {
+            sb.append(texto).append("\n");
+        }
+        for (int i = 0; i < no.getChildCount(); i++) {
+            coletarTexto(no.getChild(i), sb, nivel + 1);
+        }
+    }
 
     @Override
     public void onInterrupt() { }

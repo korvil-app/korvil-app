@@ -180,23 +180,51 @@ public class MainActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         // Sem bolha nativa duplicada: o Kai é o fixo do index.
+        // Botão permanente e fácil de achar: configurações e
+        // permissões do Kai (assistente principal, acesso especial...).
+        android.widget.Button btnPermissoes = new android.widget.Button(this);
+        btnPermissoes.setText("⚙ K-A.I");
+        btnPermissoes.setTextColor(0xFF00E5FF);
+        btnPermissoes.setTextSize(12);
+        btnPermissoes.setBackgroundColor(0xCC050B14);
+        btnPermissoes.setPadding(Ui.dp(this, 10), Ui.dp(this, 4),
+                Ui.dp(this, 10), Ui.dp(this, 4));
+        FrameLayout.LayoutParams lpBtn = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT);
+        lpBtn.gravity = Gravity.BOTTOM | Gravity.START;
+        lpBtn.leftMargin = Ui.dp(this, 8);
+        lpBtn.bottomMargin = Ui.dp(this, 8);
+        btnPermissoes.setOnClickListener(v -> startActivity(
+                new Intent(this, PermissoesActivity.class)));
+        raiz.addView(btnPermissoes, lpBtn);
 
         setContentView(raiz);
 
-        if (Build.VERSION.SDK_INT >= 33) {
-            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS",
-                    "android.permission.RECORD_AUDIO"}, REQ_NOTIFICACAO);
-        } else {
-            requestPermissions(new String[]{"android.permission.RECORD_AUDIO"},
+        java.util.ArrayList<String> faltando = new java.util.ArrayList<>();
+        if (checkSelfPermission("android.permission.RECORD_AUDIO")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            faltando.add("android.permission.RECORD_AUDIO");
+        }
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            faltando.add("android.permission.POST_NOTIFICATIONS");
+        }
+        if (!faltando.isEmpty()) {
+            requestPermissions(faltando.toArray(new String[0]),
                     REQ_NOTIFICACAO);
         }
+        CanaisKai.arrumar(this);
         oferecerAssistentePrimario();
 
         TelaService.webApp = web;
         if (estado == null) web.loadUrl(INTERNO_URL);
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
-        Atualizador.verificar(this);
+        if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
+            Atualizador.verificar(this);
+        }
         tratarIntent(getIntent());
     }
 
@@ -312,7 +340,7 @@ public class MainActivity extends Activity {
         telinhaAtivada = true;
         if (!Settings.canDrawOverlays(this)) ligarBolhaDoSistema();
         else Toast.makeText(this,
-                "Telinha do Kai ativada: ao sair do KORVIL, a bolinha dele fica flutuando.",
+                "Kai do KORVIL ativado: ao sair do KORVIL, a bolinha dele fica flutuando.",
                 Toast.LENGTH_LONG).show();
     }
 
@@ -343,6 +371,8 @@ public class MainActivity extends Activity {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_OCULTAR);
             iniciarServico(servico);
+            // Rearma a escuta do nome "Kai" toda vez que volta ao app.
+            servicoVoz(OverlayService.ACAO_VOZ);
         }
     }
 
@@ -352,7 +382,8 @@ public class MainActivity extends Activity {
         // Saiu do app: a bolinha do Kai aparece fora automaticamente,
         // sem precisar clicar no Kai antes.
         telinhaAtivada = true;
-        if (Settings.canDrawOverlays(this)) {
+        if (Settings.canDrawOverlays(this)
+                && Automacoes.ajuste(this, "bolinha_auto", true)) {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_BOLHA);
             iniciarServico(servico);
@@ -394,13 +425,14 @@ public class MainActivity extends Activity {
                     || rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT)) return;
             android.content.SharedPreferences prefs =
                     getSharedPreferences("korvil", MODE_PRIVATE);
-            if (prefs.getBoolean("assistentePedidoV16", false)) return;
-            prefs.edit().putBoolean("assistentePedidoV16", true).apply();
+            if (prefs.getBoolean("assistentePedidoV18", false)) return;
+            prefs.edit().putBoolean("assistentePedidoV18", true).apply();
             new AlertDialog.Builder(this)
-                    .setTitle("Kai assistente primário")
-                    .setMessage("Quer deixar o Kai como o assistente primário do celular, "
-                            + "no lugar do Gemini? Aí falar \"Kai\" ou arrastar da diagonal "
-                            + "para o meio chama ele. Você confirma uma vez na tela do Android.")
+                    .setTitle("Kai assistente principal")
+                    .setMessage("Quer deixar o Kai como o assistente principal do celular, "
+                            + "no lugar do assistente de hoje? Aí arrastar na diagonal da "
+                            + "ponta para o meio e falar \"Kai\" faz ele aparecer. "
+                            + "Você confirma uma vez na tela do Android.")
                     .setPositiveButton("Escolher o Kai", (d, w) -> {
                         try {
                             startActivity(rm.createRequestRoleIntent(

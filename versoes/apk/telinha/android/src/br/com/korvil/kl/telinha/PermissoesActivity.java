@@ -2,19 +2,31 @@ package br.com.korvil.kl.telinha;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.AppOpsManager;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.List;
+
 /**
- * Permissões do Kai: libera cada uma uma vez, aqui, com instrução curta.
- * Depois disso ele executa os comandos de voz sem tocar na tela.
+ * Configurações e permissões do Kai (v18): tela permanente, fácil de
+ * achar (botão no app, atalho segurando o ícone, segurar o botão do
+ * menu superior, falar "Kai, permissões"). Cada item mostra o estado
+ * real e abre a tela certa do sistema para ele liberar uma vez.
+ * Só o KORVIL/Kai com esse acesso, sem desconfigurar o celular:
+ * nada aqui vira launcher, discador ou navegador padrão.
  */
 public class PermissoesActivity extends Activity {
     private LinearLayout lista;
@@ -41,17 +53,41 @@ public class PermissoesActivity extends Activity {
     private void montar() {
         lista.removeAllViews();
         TextView titulo = new TextView(this);
-        titulo.setText("Permissões do Kai");
+        titulo.setText("Configurações e permissões do Kai");
         titulo.setTextColor(0xFFFFFFFF);
         titulo.setTextSize(24);
         lista.addView(titulo);
         TextView ajuda = new TextView(this);
         ajuda.setText("Libera cada uma uma vez, Criador. Depois o Kai "
-                + "executa os comandos de voz sem você tocar na tela.");
+                + "executa os comandos de voz sem você tocar na tela, "
+                + "sem desconfigurar nada do celular.");
         ajuda.setTextColor(Ui.PRATA);
         ajuda.setTextSize(15);
         ajuda.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 18));
         lista.addView(ajuda);
+
+        // 1) Assistente principal: quem está hoje e botão para trocar.
+        String atual = assistenteAtual();
+        item("Kai como assistente principal", assistentePrimario(),
+                assistentePrimario()
+                        ? "O Kai já é o assistente principal: arrastar na "
+                          + "diagonal da ponta para o meio e falar \"Kai\" "
+                          + "faz ele aparecer."
+                        : "Hoje o assistente principal é " + atual + ". "
+                          + "Toca no botão e escolhe o Kai no lugar: aí o "
+                          + "gesto diagonal e falar \"Kai\" chamam ele.",
+                this::pedirAssistente);
+
+        item("Escuta do nome \"Kai\"", OverlayService.rodando,
+                "Deixa o Kai esperando você falar o nome dele. Se estiver "
+                + "desligado, toca para ligar agora.",
+                this::ligarEscuta);
+
+        item("Responder e controlar notificações", notificacoesLigadas(),
+                "Acesso especial de apps: na tela que abrir, toca em "
+                + "KORVIL/Kai e deixa ativo. Aí ele lê e responde tuas "
+                + "notificações por voz.",
+                () -> abrir(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
 
         item("Acessibilidade do Kai", acessibilidadeLigada(),
                 "Para ligar/desligar Wi-Fi, Bluetooth, dados móveis, modo "
@@ -60,19 +96,12 @@ public class PermissoesActivity extends Activity {
                 + "Aplicativos instalados > Kai > ativar.",
                 () -> abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS));
 
-        item("Assistente primário (Kai)", assistentePrimario(),
-                "Para falar \"Kai\" ou arrastar da diagonal para o meio e "
-                + "ele aparecer, no lugar do Gemini.",
-                this::pedirAssistente);
-
         item("Exibir sobre outros apps",
                 Settings.canDrawOverlays(this),
                 "Para a bolinha e o chat do Kai flutuarem em segundo plano.",
                 () -> abrirPacote(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
 
-        item("Microfone",
-                checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
-                        == android.content.pm.PackageManager.PERMISSION_GRANTED,
+        item("Microfone", temPermissao(android.Manifest.permission.RECORD_AUDIO),
                 "Para ele ouvir o nome dele e os comandos de voz.",
                 () -> requestPermissions(new String[]{
                         android.Manifest.permission.RECORD_AUDIO}, 61));
@@ -86,21 +115,81 @@ public class PermissoesActivity extends Activity {
                 "Para brilho, girar a tela e tempo de tela por voz.",
                 () -> abrirPacote(Settings.ACTION_MANAGE_WRITE_SETTINGS));
 
+        item("Acesso de uso", acessoDeUso(),
+                "Para o Kai saber qual app está na frente e executar "
+                + "dentro de qualquer app.",
+                () -> abrir(Settings.ACTION_USAGE_ACCESS_SETTINGS));
+
+        item("Instalar apps desconhecidos",
+                getPackageManager().canRequestPackageInstalls(),
+                "Para ele se atualizar por cima sozinho, só com a tua "
+                + "confirmação, sem desinstalar nem perder nada.",
+                () -> abrirPacote(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES));
+
+        if (Build.VERSION.SDK_INT >= 31) {
+            item("Alarmes e lembretes", alarmesLiberados(),
+                    "Para alarme, timer e lembrete por voz na hora certa.",
+                    () -> abrirPacote(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM));
+        }
+
+        if (Build.VERSION.SDK_INT >= 34) {
+            item("Notificações em tela cheia / ativar a tela",
+                    telaCheiaLiberada(),
+                    "Para o Kai aparecer na tela quando você chamar, "
+                    + "mesmo com o celular bloqueado.",
+                    () -> abrirPacote(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT));
+        }
+
+        item("Ignorar otimização de bateria", bateriaLiberada(),
+                "Para o Android não dormir a escuta do nome \"Kai\".",
+                this::pedirBateria);
+
+        item("Dados irrestritos", dadosIrrestritos(),
+                "Para ele continuar ouvindo e respondendo com economia "
+                + "de dados ligada.",
+                () -> abrirPacote(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS));
+
+        item("Picture-in-picture (janelinha de vídeo)", pipLiberado(),
+                "Para o playerzinho do Kai ficar flutuando.",
+                () -> abrirPacote("android.settings.PICTURE_IN_PICTURE_SETTINGS"));
+
         if (Build.VERSION.SDK_INT >= 33) {
             item("Notificações",
-                    checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                            == android.content.pm.PackageManager.PERMISSION_GRANTED,
+                    temPermissao(android.Manifest.permission.POST_NOTIFICATIONS),
                     "Para o aviso fixo do Kai ligado em segundo plano.",
                     () -> requestPermissions(new String[]{
                             android.Manifest.permission.POST_NOTIFICATIONS}, 62));
         }
+
+        item("Câmera, localização, contatos, calendário, telefone e Bluetooth",
+                permissoesDoAparelho(),
+                "Para foto/vídeo, onde estou, ligar e mandar mensagem "
+                + "para quem você falar, agenda e aparelhos pareados.",
+                this::pedirPermissoesDoAparelho);
+
+        montarAjustesEAutomacoes();
+
+        Button especial = Ui.botao(this, "Abrir Acesso especial de apps");
+        especial.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(
+                        "android.settings.SPECIAL_APP_ACCESS_SETTINGS"));
+            } catch (Exception e) {
+                abrir(Settings.ACTION_SETTINGS);
+            }
+        });
+        LinearLayout.LayoutParams lpEspecial = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpEspecial.topMargin = Ui.dp(this, 22);
+        lista.addView(especial, lpEspecial);
 
         Button voltar = Ui.botao(this, "Voltar para o KORVIL");
         voltar.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = Ui.dp(this, 22);
+        lp.topMargin = Ui.dp(this, 12);
         lista.addView(voltar, lp);
     }
 
@@ -129,10 +218,452 @@ public class PermissoesActivity extends Activity {
         lista.addView(botao, lp);
     }
 
+    // ---------- ajustes por área + automações + novidades ----------
+    private void secao(String nome) {
+        TextView t = new TextView(this);
+        t.setText(nome);
+        t.setTextColor(0xFF00E5FF);
+        t.setTextSize(19);
+        t.setPadding(0, Ui.dp(this, 26), 0, Ui.dp(this, 6));
+        lista.addView(t);
+    }
+
+    private void ajuste(String nome, String chave, boolean padrao,
+                        String explicacao) {
+        android.widget.Switch interruptor = new android.widget.Switch(this);
+        interruptor.setText(nome);
+        interruptor.setTextColor(0xFFFFFFFF);
+        interruptor.setTextSize(16);
+        interruptor.setChecked(Automacoes.ajuste(this, chave, padrao));
+        interruptor.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 2));
+        interruptor.setOnCheckedChangeListener((v, ligado) ->
+                Automacoes.prefs(this).edit()
+                        .putBoolean(chave, ligado).apply());
+        lista.addView(interruptor);
+        TextView texto = new TextView(this);
+        texto.setText(explicacao);
+        texto.setTextColor(Ui.PRATA);
+        texto.setTextSize(13);
+        lista.addView(texto);
+    }
+
+    private void campoTexto(String nome, String chave, String padrao,
+                            String explicacao) {
+        TextView rotulo = new TextView(this);
+        rotulo.setText(nome);
+        rotulo.setTextColor(0xFFFFFFFF);
+        rotulo.setTextSize(16);
+        rotulo.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 2));
+        lista.addView(rotulo);
+        android.widget.EditText campo = new android.widget.EditText(this);
+        campo.setText(Automacoes.prefs(this).getString(chave, padrao));
+        campo.setTextColor(0xFFFFFFFF);
+        campo.setHintTextColor(0xFF9A8FC7);
+        campo.setSingleLine(true);
+        lista.addView(campo);
+        TextView texto = new TextView(this);
+        texto.setText(explicacao);
+        texto.setTextColor(Ui.PRATA);
+        texto.setTextSize(13);
+        lista.addView(texto);
+        Button salvar = Ui.botao(this, "Salvar " + nome);
+        salvar.setOnClickListener(v -> {
+            Automacoes.prefs(this).edit()
+                    .putString(chave, campo.getText().toString().trim())
+                    .apply();
+            android.widget.Toast.makeText(this, "Salvo, Criador.",
+                    android.widget.Toast.LENGTH_SHORT).show();
+        });
+        lista.addView(salvar);
+    }
+
+    private void montarAjustesEAutomacoes() {
+        secao("Voz e chamada \"Kai\" (K-ONVERSA)");
+        ajuste("Escuta contínua do nome Kai", "escuta_kai", true,
+                "Ele fica esperando você falar o nome dele. Depende do "
+                + "microfone liberado e do Android não dormir o app "
+                + "(ignorar otimização de bateria ajuda).");
+        ajuste("Bip ao chamar", "bip_kai", true,
+                "Bipa e responde \"Estou te ouvindo, Criador.\"");
+        ajuste("Ler mensagens e avisos em voz alta", "ler_mensagens", false,
+                "2) Leitura de mensagens: com o acesso a notificações "
+                + "ligado, ele lê cada mensagem nova. Para responder: "
+                + "fala \"Kai, responde ...\".");
+
+        secao("Bolinha, gesto diagonal e botão do menu (K-O.R visual)");
+        ajuste("Bolinha automática ao sair do app", "bolinha_auto", true,
+                "Ao sair do KORVIL, a bolinha do K-A.I fica flutuando.");
+        TextView gesto = new TextView(this);
+        gesto.setText("Gesto diagonal da ponta para o meio: chama quem "
+                + "estiver como assistente principal (item no topo). "
+                + "Botão do menu superior: um toque chama o K-A.I; "
+                + "segurar abre esta tela.");
+        gesto.setTextColor(Ui.PRATA);
+        gesto.setTextSize(13);
+        lista.addView(gesto);
+
+        secao("Despertador, foco, direção, SOS e vigia");
+        ajuste("1) Despertador falante K-A.I", "despertador_falante", false,
+                "Na hora salva abaixo ele bipa, fala bom dia, a hora e "
+                + "o resumo das notificações.");
+        campoTexto("Hora do despertador (HH:MM)", "despertador_hora",
+                "07:00", "Exemplo: 07:00. Salva no aparelho.");
+        ajuste("5) Modo foco automático", "modo_foco", false,
+                "Ao abrir app da lista abaixo, liga o não perturbe "
+                + "(precisa acessibilidade + não perturbe liberados).");
+        campoTexto("Apps do foco (separados por vírgula)", "foco_apps", "",
+                "Exemplo: youtube, instagram. Casa com o nome do pacote.");
+        ajuste("4) Modo direção automático", "modo_direcao", false,
+                "Ao conectar Bluetooth (carro/fone), liga não perturbe "
+                + "e ele cuida das notificações por voz.");
+        ajuste("6) SOS e detector de queda", "sos_queda", false,
+                "Queda forte detectada: ele avisa, espera 30 segundos "
+                + "e manda SMS para o número salvo, se houver. "
+                + "Depende do sensor e do teste no teu aparelho.");
+        campoTexto("Número de emergência do SOS", "sos_numero", "",
+                "Só no aparelho. Sem número, ele só avisa na tela/voz.");
+        ajuste("10) Vigia inteligente do celular", "vigia_inteligente", true,
+                "Avisa bateria baixa e espaço acabando; a escuta se "
+                + "recupera sozinha de travamentos do reconhecedor.");
+
+        secao("Lugar, tela e computador");
+        ajuste("3) Rotinas por lugar (chegar/sair)", "rotinas_lugar", false,
+                "Usa a localização salva abaixo com alerta de "
+                + "proximidade do Android. Depende de localização "
+                + "sempre permitida; teste no aparelho confirma.");
+        campoTexto("Lugar salvo (latitude,longitude)", "lugar_salvo", "",
+                "Cola as coordenadas do lugar. Ao chegar perto, ele "
+                + "fala o aviso da rotina.");
+        Button lugarAtual = Ui.botao(this, "Usar meu lugar atual na rotina");
+        lugarAtual.setOnClickListener(v -> salvarLugarAtual());
+        lista.addView(lugarAtual);
+        TextView tela = new TextView(this);
+        tela.setText("7) Tradutor de tela ao vivo: fala \"Kai, traduz "
+                + "a tela\". 8) Resumo falado de qualquer tela: fala "
+                + "\"Kai, resume a tela\". Os dois leem a tela pela "
+                + "acessibilidade (K-O.R) e respondem no chat/voz "
+                + "(K-ONVERSA), usando as APIs que você configurou.");
+        tela.setTextColor(Ui.PRATA);
+        tela.setTextSize(13);
+        tela.setPadding(0, Ui.dp(this, 10), 0, 0);
+        lista.addView(tela);
+        Button computador = Ui.botao(this,
+                "9) Continuidade: abrir versão computador");
+        computador.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
+                        "https://korvil-app.github.io/korvil-app/versoes/computador/")));
+            } catch (Exception ignorado) { }
+        });
+        lista.addView(computador);
+        TextView cont = new TextView(this);
+        cont.setText("Celular e computador são a mesma coisa, só muda a "
+                + "plataforma; os dois se atualizam por cima pelo "
+                + "repositório, preservando configurações e chaves locais.");
+        cont.setTextColor(Ui.PRATA);
+        cont.setTextSize(13);
+        lista.addView(cont);
+
+        secao("Atualização interna");
+        ajuste("Procurar atualização ao abrir", "atualizacao_auto", true,
+                "Confere a versão nova no repositório e atualiza por "
+                + "cima só com a tua confirmação, sem desinstalar.");
+        Button atualizarAgora = Ui.botao(this, "Procurar atualização agora");
+        atualizarAgora.setOnClickListener(v -> Atualizador.verificar(this));
+        lista.addView(atualizarAgora);
+
+        montarAutomacoes();
+        montarTarefas();
+    }
+
+    private void montarTarefas() {
+        secao("Evolução automática e fila de tarefas do K-A.I");
+        ajuste("Evolução automática ligada", "evolucao_3min", true,
+                "A cada intervalo abaixo, o K-A.I avança a próxima "
+                + "tarefa pendente sem você pedir de novo, auto-salvando. "
+                + "O Android pode pausar com o aparelho dormindo.");
+        campoTexto("Intervalo da evolução (minutos)",
+                "evolucao_intervalo_min", "3", "Padrão dele: 3 minutos.");
+        ajuste("Avisar ao avançar tarefa", "avisar_tarefa", false,
+                "Desligado por padrão: ele trabalha de 3 em 3 minutos "
+                + "sem mandar mensagem. A cada hora exata chega uma "
+                + "notificação com o resumo da evolução daquela hora; "
+                + "tocar nela abre esta lista completa.");
+        TextView evolucaoHora = new TextView(this);
+        evolucaoHora.setText("Evolução da última hora:\n"
+                + TarefasKai.resumoUltimaHora(this));
+        evolucaoHora.setTextColor(Ui.PRATA);
+        evolucaoHora.setTextSize(14);
+        evolucaoHora.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 4));
+        lista.addView(evolucaoHora);
+        TextView resumo = new TextView(this);
+        resumo.setText(TarefasKai.resumo(this));
+        resumo.setTextColor(Ui.PRATA);
+        resumo.setTextSize(14);
+        resumo.setPadding(0, Ui.dp(this, 10), 0, Ui.dp(this, 4));
+        lista.addView(resumo);
+        org.json.JSONArray tarefas = TarefasKai.listar(this);
+        for (int i = 0; i < tarefas.length(); i++) {
+            final int indice = i;
+            org.json.JSONObject t = tarefas.optJSONObject(i);
+            if (t == null) continue;
+            TextView item = new TextView(this);
+            item.setText(("pendente".equals(t.optString("estado"))
+                    ? "⬜ " : "✅ ") + t.optString("texto")
+                    + " — " + t.optString("estado"));
+            item.setTextColor(0xFFFFFFFF);
+            item.setTextSize(15);
+            item.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 2));
+            lista.addView(item);
+            LinearLayout botoes = new LinearLayout(this);
+            botoes.setOrientation(LinearLayout.HORIZONTAL);
+            Button fazerAgora = Ui.botao(this, "Fazer agora");
+            fazerAgora.setOnClickListener(v -> {
+                Automacoes.executar(this, "comando", t.optString("texto"));
+            });
+            Button concluir = Ui.botao(this, "Concluir");
+            concluir.setOnClickListener(v -> {
+                try {
+                    org.json.JSONArray atual = TarefasKai.listar(this);
+                    atual.optJSONObject(indice).put("estado", "concluida");
+                    TarefasKai.salvar(this, atual);
+                    montar();
+                } catch (Exception ignorado) { }
+            });
+            Button excluir = Ui.botao(this, "Excluir");
+            excluir.setOnClickListener(v -> {
+                org.json.JSONArray atual = TarefasKai.listar(this);
+                atual.remove(indice);
+                TarefasKai.salvar(this, atual);
+                montar();
+            });
+            botoes.addView(fazerAgora);
+            botoes.addView(concluir);
+            botoes.addView(excluir);
+            lista.addView(botoes);
+        }
+        android.widget.EditText nova = new android.widget.EditText(this);
+        nova.setHint("Nova tarefa para o K-A.I fazer");
+        nova.setTextColor(0xFFFFFFFF);
+        nova.setHintTextColor(0xFF9A8FC7);
+        lista.addView(nova);
+        Button adicionar = Ui.botao(this, "Adicionar tarefa à fila");
+        adicionar.setOnClickListener(v -> {
+            TarefasKai.adicionar(this, nova.getText().toString());
+            montar();
+        });
+        lista.addView(adicionar);
+        Button avancar = Ui.botao(this, "Avançar uma tarefa agora");
+        avancar.setOnClickListener(v -> {
+            TarefasKai.avancar(this, OverlayService.instancia);
+            montar();
+        });
+        lista.addView(avancar);
+    }
+
+    private void salvarLugarAtual() {
+        if (!temPermissao(android.Manifest.permission.ACCESS_FINE_LOCATION)) {
+            requestPermissions(new String[]{
+                    android.Manifest.permission.ACCESS_FINE_LOCATION,
+                    android.Manifest.permission.ACCESS_BACKGROUND_LOCATION}, 64);
+            return;
+        }
+        try {
+            android.location.LocationManager lm =
+                    (android.location.LocationManager)
+                            getSystemService(LOCATION_SERVICE);
+            android.location.Location local = null;
+            for (String provedor : lm.getProviders(true)) {
+                android.location.Location candidato =
+                        lm.getLastKnownLocation(provedor);
+                if (candidato != null) { local = candidato; break; }
+            }
+            if (local == null) {
+                android.widget.Toast.makeText(this,
+                        "Sem localização agora, Criador. Liga o GPS e "
+                        + "tenta de novo.", android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            String valor = local.getLatitude() + "," + local.getLongitude();
+            Automacoes.prefs(this).edit().putString("lugar_salvo", valor)
+                    .apply();
+            registrarRotinaLugar(local.getLatitude(), local.getLongitude());
+            android.widget.Toast.makeText(this,
+                    "Lugar salvo, Criador: " + valor,
+                    android.widget.Toast.LENGTH_LONG).show();
+            montar();
+        } catch (Exception e) {
+            android.widget.Toast.makeText(this,
+                    "Não consegui pegar o lugar agora, Criador.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void registrarRotinaLugar(double lat, double lng) {
+        try {
+            android.location.LocationManager lm =
+                    (android.location.LocationManager)
+                            getSystemService(LOCATION_SERVICE);
+            Intent aviso = new Intent(this, OverlayService.class);
+            aviso.setAction(OverlayService.ACAO_VOZ);
+            aviso.putExtra("falar", "Você chegou no lugar da rotina, Criador.");
+            android.app.PendingIntent pendente =
+                    android.app.PendingIntent.getService(this, 77, aviso,
+                            android.app.PendingIntent.FLAG_UPDATE_CURRENT
+                                    | android.app.PendingIntent.FLAG_MUTABLE);
+            lm.addProximityAlert(lat, lng, 200f, -1, pendente);
+        } catch (Exception ignorado) { }
+    }
+
+    private void montarAutomacoes() {
+        secao("Automações do K-A.I (gatilho -> ação)");
+        TextView ajuda = new TextView(this);
+        ajuda.setText("Liga/desliga, edita o valor e salva. Gatilhos: "
+                + "horário, carregador, Wi-Fi, Bluetooth, bateria, tela, "
+                + "app aberto e notificação. Ações executadas pelo K-A.I.");
+        ajuda.setTextColor(Ui.PRATA);
+        ajuda.setTextSize(13);
+        lista.addView(ajuda);
+
+        org.json.JSONArray automacoes = Automacoes.listar(this);
+        for (int i = 0; i < automacoes.length(); i++) {
+            final int indice = i;
+            org.json.JSONObject o = automacoes.optJSONObject(i);
+            if (o == null) continue;
+            TextView titulo = new TextView(this);
+            titulo.setText(o.optString("gatilho") + " -> "
+                    + o.optString("acao"));
+            titulo.setTextColor(0xFFFFFFFF);
+            titulo.setTextSize(16);
+            titulo.setPadding(0, Ui.dp(this, 14), 0, Ui.dp(this, 2));
+            lista.addView(titulo);
+
+            android.widget.Switch ligada = new android.widget.Switch(this);
+            ligada.setText("Ligada");
+            ligada.setTextColor(0xFFFFFFFF);
+            ligada.setChecked(o.optBoolean("ligada", false));
+            ligada.setOnCheckedChangeListener((v, valor) -> {
+                try {
+                    org.json.JSONArray atual = Automacoes.listar(this);
+                    atual.optJSONObject(indice).put("ligada", valor);
+                    Automacoes.salvar(this, atual);
+                } catch (Exception ignorado) { }
+            });
+            lista.addView(ligada);
+
+            android.widget.EditText valorGatilho =
+                    new android.widget.EditText(this);
+            valorGatilho.setHint("Valor do gatilho (hora, app, texto...)");
+            valorGatilho.setText(o.optString("valorGatilho", ""));
+            valorGatilho.setTextColor(0xFFFFFFFF);
+            valorGatilho.setHintTextColor(0xFF9A8FC7);
+            valorGatilho.setSingleLine(true);
+            lista.addView(valorGatilho);
+
+            android.widget.EditText valorAcao =
+                    new android.widget.EditText(this);
+            valorAcao.setHint("Valor da ação (texto, app, número...)");
+            valorAcao.setText(o.optString("valorAcao", ""));
+            valorAcao.setTextColor(0xFFFFFFFF);
+            valorAcao.setHintTextColor(0xFF9A8FC7);
+            valorAcao.setSingleLine(true);
+            lista.addView(valorAcao);
+
+            LinearLayout botoes = new LinearLayout(this);
+            botoes.setOrientation(LinearLayout.HORIZONTAL);
+            Button salvar = Ui.botao(this, "Salvar");
+            salvar.setOnClickListener(v -> {
+                try {
+                    org.json.JSONArray atual = Automacoes.listar(this);
+                    org.json.JSONObject item = atual.optJSONObject(indice);
+                    item.put("valorGatilho",
+                            valorGatilho.getText().toString().trim());
+                    item.put("valorAcao",
+                            valorAcao.getText().toString().trim());
+                    Automacoes.salvar(this, atual);
+                    android.widget.Toast.makeText(this, "Automação salva.",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                } catch (Exception ignorado) { }
+            });
+            Button testar = Ui.botao(this, "Testar ação");
+            testar.setOnClickListener(v -> Automacoes.executar(this,
+                    o.optString("acao"),
+                    valorAcao.getText().toString().trim()));
+            Button excluir = Ui.botao(this, "Excluir");
+            excluir.setOnClickListener(v -> {
+                org.json.JSONArray atual = Automacoes.listar(this);
+                atual.remove(indice);
+                Automacoes.salvar(this, atual);
+                montar();
+            });
+            botoes.addView(salvar);
+            botoes.addView(testar);
+            botoes.addView(excluir);
+            lista.addView(botoes);
+        }
+
+        // Nova automação: escolher gatilho e ação nos seletores.
+        TextView novaTitulo = new TextView(this);
+        novaTitulo.setText("Nova automação");
+        novaTitulo.setTextColor(0xFFFFFFFF);
+        novaTitulo.setTextSize(16);
+        novaTitulo.setPadding(0, Ui.dp(this, 18), 0, Ui.dp(this, 2));
+        lista.addView(novaTitulo);
+        android.widget.Spinner seletorGatilho =
+                new android.widget.Spinner(this);
+        seletorGatilho.setAdapter(new android.widget.ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_dropdown_item,
+                Automacoes.GATILHOS));
+        lista.addView(seletorGatilho);
+        android.widget.Spinner seletorAcao = new android.widget.Spinner(this);
+        seletorAcao.setAdapter(new android.widget.ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_dropdown_item,
+                Automacoes.ACOES));
+        lista.addView(seletorAcao);
+        Button adicionar = Ui.botao(this, "Adicionar automação");
+        adicionar.setOnClickListener(v -> {
+            try {
+                org.json.JSONArray atual = Automacoes.listar(this);
+                atual.put(Automacoes.nova(
+                        String.valueOf(seletorGatilho.getSelectedItem()), "",
+                        String.valueOf(seletorAcao.getSelectedItem()), "",
+                        true));
+                Automacoes.salvar(this, atual);
+                montar();
+            } catch (Exception ignorado) { }
+        });
+        lista.addView(adicionar);
+    }
+
+    private boolean temPermissao(String permissao) {
+        return checkSelfPermission(permissao)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void ligarEscuta() {
+        Intent servico = new Intent(this, OverlayService.class);
+        servico.setAction(OverlayService.ACAO_VOZ);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(servico);
+        else startService(servico);
+        if (Settings.canDrawOverlays(this)) {
+            Intent bolha = new Intent(this, OverlayService.class);
+            bolha.setAction(OverlayService.ACAO_BOLHA);
+            startService(bolha);
+        }
+        lista.postDelayed(this::montar, 700);
+    }
+
     private boolean acessibilidadeLigada() {
         if (KaiAcessibilidadeService.instancia != null) return true;
         String ligados = Settings.Secure.getString(getContentResolver(),
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return ligados != null && ligados.contains(getPackageName());
+    }
+
+    private boolean notificacoesLigadas() {
+        if (KaiNotificacoesService.instancia != null) return true;
+        String ligados = Settings.Secure.getString(getContentResolver(),
+                "enabled_notification_listeners");
         return ligados != null && ligados.contains(getPackageName());
     }
 
@@ -151,6 +682,28 @@ public class PermissoesActivity extends Activity {
                 && rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT);
     }
 
+    /** Nome de quem está como assistente principal hoje (ex.: Muse),
+     *  lido do ajuste seguro "assistant" do Android. */
+    private String assistenteAtual() {
+        try {
+            String componente = Settings.Secure.getString(
+                    getContentResolver(), "assistant");
+            if (componente != null && !componente.trim().isEmpty()) {
+                String pacote = componente.split("/")[0];
+                if (pacote.equals(getPackageName())) return "o K-A.I";
+                try {
+                    CharSequence rotulo = getPackageManager()
+                            .getApplicationLabel(getPackageManager()
+                                    .getApplicationInfo(pacote, 0));
+                    return "o " + rotulo;
+                } catch (Exception ignorado) {
+                    return "outro assistente (" + pacote + ")";
+                }
+            }
+        } catch (Exception ignorado) { }
+        return "outro assistente";
+    }
+
     private void pedirAssistente() {
         if (Build.VERSION.SDK_INT >= 29) {
             android.app.role.RoleManager rm =
@@ -164,12 +717,120 @@ public class PermissoesActivity extends Activity {
                 } catch (Exception ignorado) { }
             }
         }
+        try {
+            startActivity(new Intent(Settings.ACTION_VOICE_INPUT_SETTINGS));
+            return;
+        } catch (Exception ignorado) { }
         new AlertDialog.Builder(this)
-                .setTitle("Kai assistente primário")
+                .setTitle("Kai assistente principal")
                 .setMessage("Abre Configurações > Aplicativos > Aplicativos "
                         + "padrão > Assistente digital e escolhe o Kai.")
                 .setPositiveButton("Beleza", null)
                 .show();
+    }
+
+    private boolean acessoDeUso() {
+        try {
+            AppOpsManager ops = (AppOpsManager) getSystemService(APP_OPS_SERVICE);
+            int modo = ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,
+                    android.os.Process.myUid(), getPackageName());
+            return modo == AppOpsManager.MODE_ALLOWED;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean alarmesLiberados() {
+        try {
+            android.app.AlarmManager am =
+                    (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+            return am != null && am.canScheduleExactAlarms();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean telaCheiaLiberada() {
+        try {
+            android.app.NotificationManager nm =
+                    (android.app.NotificationManager)
+                            getSystemService(NOTIFICATION_SERVICE);
+            return nm != null && nm.canUseFullScreenIntent();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean bateriaLiberada() {
+        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+        return pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+    }
+
+    private void pedirBateria() {
+        try {
+            Intent i = new Intent(
+                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+        } catch (Exception e) {
+            abrir(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+        }
+    }
+
+    private boolean dadosIrrestritos() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager)
+                    getSystemService(CONNECTIVITY_SERVICE);
+            return cm != null && cm.getRestrictBackgroundStatus()
+                    == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_DISABLED;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private boolean pipLiberado() {
+        try {
+            AppOpsManager ops = (AppOpsManager) getSystemService(APP_OPS_SERVICE);
+            int modo = ops.checkOpNoThrow(
+                    AppOpsManager.OPSTR_PICTURE_IN_PICTURE,
+                    android.os.Process.myUid(), getPackageName());
+            return modo == AppOpsManager.MODE_ALLOWED;
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private String[] permissoesAparelho() {
+        java.util.ArrayList<String> listaPerms = new java.util.ArrayList<>();
+        listaPerms.add(android.Manifest.permission.CAMERA);
+        listaPerms.add(android.Manifest.permission.ACCESS_FINE_LOCATION);
+        listaPerms.add(android.Manifest.permission.READ_CONTACTS);
+        listaPerms.add(android.Manifest.permission.READ_CALENDAR);
+        listaPerms.add(android.Manifest.permission.WRITE_CALENDAR);
+        listaPerms.add(android.Manifest.permission.CALL_PHONE);
+        listaPerms.add(android.Manifest.permission.SEND_SMS);
+        if (Build.VERSION.SDK_INT >= 31) {
+            listaPerms.add(android.Manifest.permission.BLUETOOTH_CONNECT);
+        }
+        return listaPerms.toArray(new String[0]);
+    }
+
+    private boolean permissoesDoAparelho() {
+        for (String p : permissoesAparelho()) {
+            if (!temPermissao(p)) return false;
+        }
+        return true;
+    }
+
+    private void pedirPermissoesDoAparelho() {
+        requestPermissions(permissoesAparelho(), 63);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int codigo, String[] permissoes,
+                                           int[] resultados) {
+        super.onRequestPermissionsResult(codigo, permissoes, resultados);
+        montar();
     }
 
     private void abrir(String acao) {

@@ -2,4 +2,9 @@
 <resources>
     <string name="acessibilidade_kai_descricao">O Kai usa a acessibilidade para executar os comandos de voz do Criador sem ele tocar na tela: abrir o painel de cima e ligar/desligar Wi-Fi, Bluetooth, dados móveis, modo avião, localização, NFC, ponto de acesso e economia de bateria.</string>
     <string name="widget_kai_descricao">Kai do KORVIL na tela inicial: tocar abre o Kai.</string>
+    <string name="descricao_korvil">KORVIL com o Kai, assistente do Criador: bolinha flutuante, chat e comandos de voz executando no celular.</string>
+    <string name="atalho_permissoes">Permissões do K-A.I</string>
+    <string name="atalho_permissoes_longo">Configurações e permissões do K-A.I</string>
+    <string name="atalho_chamar">Chamar o K-A.I</string>
+    <string name="atalho_chamar_longo">Chamar o K-A.I do KORVIL</string>
 </resources>

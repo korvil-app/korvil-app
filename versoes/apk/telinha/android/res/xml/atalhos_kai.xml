@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="permissoes_kai"
+        android:enabled="true"
+        android:icon="@drawable/kai"
+        android:shortcutShortLabel="@string/atalho_permissoes"
+        android:shortcutLongLabel="@string/atalho_permissoes_longo">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="br.com.korvil.kl.telinha"
+            android:targetClass="br.com.korvil.kl.telinha.PermissoesActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="chamar_kai"
+        android:enabled="true"
+        android:icon="@drawable/kai"
+        android:shortcutShortLabel="@string/atalho_chamar"
+        android:shortcutLongLabel="@string/atalho_chamar_longo">
+        <intent
+            android:action="br.com.korvil.kl.telinha.ASSISTENTE_APP"
+            android:targetPackage="br.com.korvil.kl.telinha"
+            android:targetClass="br.com.korvil.kl.telinha.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

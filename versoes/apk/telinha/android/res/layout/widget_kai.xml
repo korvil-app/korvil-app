@@ -11,11 +11,11 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:src="@drawable/kai"
-        android:contentDescription="Kai" />
+        android:contentDescription="K-A.I" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Kai"
+        android:text="K-A.I"
         android:textColor="#00E5FF"
         android:textSize="15sp"
         android:textStyle="bold" />

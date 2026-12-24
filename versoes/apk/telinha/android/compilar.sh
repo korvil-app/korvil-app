@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a atualização v17 do KORVIL (chaves das APIs pelo chat do Kai, Kai falando por voz com bip, flash por voz, Kai assistente primário) sem Gradle, só com JDK + Android build-tools/platform.
+# Compila a atualização v18 do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
 # Mesmo pacote br.com.korvil.kl.telinha: instala por cima do app já configurado, sem desinstalar.
 # ATENÇÃO: assine com a MESMA chave da v1 (KEYSTORE=...), senão o Android recusa a atualização.
 # Uso: JAVA_HOME=... ANDROID_HOME=... bash compilar.sh
@@ -11,7 +11,7 @@ ANDROID_HOME="${ANDROID_HOME:-$HOME/workspace/tools/android-build/sdk}"
 BT="$ANDROID_HOME/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 KEYSTORE="${KEYSTORE:-$HOME/.korvil-kl-telinha-teste.keystore}"
-SAIDA="${SAIDA:-../korvil-v17.apk}"
+SAIDA="${SAIDA:-../korvil-v18.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -54,7 +54,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 17 --version-name "2.6-korvil" \
+  --java build/gen --version-code 18 --version-name "2.7-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \
@@ -65,9 +65,17 @@ cp build/sem-dex.apk build/com-dex.apk
 (cd build/dex && zip -q ../com-dex.apk classes.dex)
 "$BT/zipalign" -f 4 build/com-dex.apk build/alinhado.apk
 if [ ! -f "$KEYSTORE" ]; then
-  keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
-    -alias teste -keyalg RSA -keysize 2048 -validity 3650 \
-    -dname "CN=KORVIL K.L Telinha Teste, O=KORVIL, C=BR"
+  if [ "${GERAR_CHAVE_NOVA:-0}" = "1" ]; then
+    # Só para teste local: chave nova NÃO atualiza por cima da v17.
+    keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
+      -alias teste -keyalg RSA -keysize 2048 -validity 3650 \
+      -dname "CN=KORVIL Kai Teste, O=KORVIL, C=BR"
+  else
+    echo "ERRO: chave de assinatura da v17 não encontrada em $KEYSTORE" >&2
+    echo "Sem a MESMA chave, o Android recusa atualizar por cima." >&2
+    echo "Aponte KEYSTORE= para a chave original (fora do repositório)." >&2
+    exit 1
+  fi
 fi
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
   --out "$SAIDA" build/alinhado.apk

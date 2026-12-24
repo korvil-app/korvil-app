@@ -48,10 +48,9 @@ public class TelaService extends Service {
             parar(); stopSelf(); return START_NOT_STICKY;
         }
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(new NotificationChannel(
-                "tela", "Kai vendo a tela", NotificationManager.IMPORTANCE_LOW));
+        CanaisKai.arrumar(this);
         Notification n = new Notification.Builder(this, "tela")
-                .setContentTitle("Kai").setContentText("Kai está vendo tua tela ao vivo.")
+                .setContentTitle("K-A.I do KORVIL").setContentText("K-A.I está vendo tua tela ao vivo.")
                 .setSmallIcon(android.R.drawable.ic_menu_view).setOngoing(true).build();
         if (Build.VERSION.SDK_INT >= 29)
             startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);

@@ -3,4 +3,5 @@
     android:sessionService="br.com.korvil.kl.telinha.KaiSessaoService"
     android:recognitionService="br.com.korvil.kl.telinha.KaiReconhecimentoService"
     android:supportsAssist="true"
-    android:supportsLaunchVoiceAssistFromKeyguard="true" />
+    android:supportsLaunchVoiceAssistFromKeyguard="true"
+    android:supportsLocalInteraction="true" />
