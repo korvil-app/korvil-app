@@ -66,6 +66,7 @@ public class OverlayService extends Service {
     static final String ACAO_LIVE = "br.com.korvil.kl.telinha.LIVE";
     static final String ACAO_ASSISTENTE = "br.com.korvil.kl.telinha.ASSISTENTE";
     static final String ACAO_FLASH = "br.com.korvil.kl.telinha.FLASH";
+    static final String ACAO_DESLIGAR = "br.com.korvil.kl.telinha.DESLIGAR";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -151,6 +152,10 @@ public class OverlayService extends Service {
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
+            return START_NOT_STICKY;
+        }
+        if (ACAO_DESLIGAR.equals(acao)) {
+            fecharTudo();
             return START_NOT_STICKY;
         }
         if (ACAO_ASSISTENTE.equals(acao)) {

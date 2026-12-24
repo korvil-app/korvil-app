@@ -139,6 +139,21 @@
                 android:resource="@xml/widget_kai_info" />
         </receiver>
 
+        <!-- Botão KORVIL no menu superior (painel rápido). -->
+        <service
+            android:name=".KorvilTileService"
+            android:label="KORVIL"
+            android:icon="@drawable/kai"
+            android:exported="true"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="true" />
+        </service>
+
         <service
             android:name=".TelaService"
             android:exported="false"
