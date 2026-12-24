@@ -374,6 +374,7 @@ public class PermissoesActivity extends Activity {
 
         montarAutomacoes();
         montarTarefas();
+        montarCodigoKorvil();
     }
 
     private void montarTarefas() {
@@ -460,6 +461,117 @@ public class PermissoesActivity extends Activity {
         });
         lista.addView(avancar);
     }
+
+    /** Código próprio do KORVIL + evolução por voz + bloqueio. */
+    private void montarCodigoKorvil() {
+        secao("Evolução por voz e bloqueio");
+        ajuste("Falar na hora exata: evolução concluída",
+                "evolucao_voz_hora", true,
+                "Junto da notificação, ele fala alto como despertador, "
+                + "tela ligada ou desligada: \"Criador, evolução "
+                + "concluída. Quer ver o que foi feito?\" e fica ouvindo "
+                + "\"quero\", \"abre\" ou \"sim\".");
+        ajuste("Respeitar Não Perturbe na voz da hora",
+                "evolucao_respeitar_dnd", true,
+                "Ligado: com Não Perturbe ativo, só a notificação em "
+                + "texto chega, sem voz alta.");
+        Button evolucoes = Ui.botao(this, "Abrir página das evoluções");
+        evolucoes.setOnClickListener(v -> startActivity(
+                new Intent(this, EvolucoesActivity.class)));
+        lista.addView(evolucoes);
+        TextView bloqueio = new TextView(this);
+        bloqueio.setText("Bloqueio por voz: fala \"Kai\" -> ele espera "
+                + "sem falar nada -> \"desbloquear\". Abre o KORVIL por "
+                + "cima da tela de bloqueio. Entrar no celular continua "
+                + "digital/senha normal ou Estender desbloqueio; o app "
+                + "nunca captura, guarda nem digita a senha do celular.");
+        bloqueio.setTextColor(Ui.PRATA);
+        bloqueio.setTextSize(13);
+        lista.addView(bloqueio);
+        Button estender = Ui.botao(this, "Estender desbloqueio do Android");
+        estender.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(
+                        "android.settings.TRUST_AGENT_SETTINGS"));
+            } catch (Exception e) {
+                try {
+                    startActivity(new Intent(
+                            Settings.ACTION_SECURITY_SETTINGS));
+                } catch (Exception ignorado) { }
+            }
+        });
+        lista.addView(estender);
+
+        secao("Código próprio do KORVIL");
+        TextView estado = new TextView(this);
+        estado.setText(CodigoKorvil.temCodigo(this)
+                ? "Código próprio já criado neste aparelho (só hash local)."
+                : "Nenhum código próprio ainda. Cria um diferente da "
+                        + "senha do celular.");
+        estado.setTextColor(Ui.CIANO);
+        estado.setTextSize(14);
+        lista.addView(estado);
+        TextView explica = new TextView(this);
+        explica.setText("Aceita qualquer chave que você criar: números, "
+                + "letras, sinais ou mistura, digitada ou falada depois "
+                + "de \"Kai, desbloquear\". Guardado só como hash neste "
+                + "aparelho; o computador tem o dele, sincroniza só a "
+                + "existência/configuração, nunca o código em texto. "
+                + "Padrão do sistema riscando pontinhos fica manual; "
+                + "abaixo dá para criar o padrão próprio do KORVIL "
+                + "tocando nos pontinhos na tua ordem.");
+        explica.setTextColor(Ui.PRATA);
+        explica.setTextSize(13);
+        lista.addView(explica);
+        android.widget.EditText campo = new android.widget.EditText(this);
+        campo.setHint("Teu código do KORVIL");
+        campo.setTextColor(0xFFFFFFFF);
+        campo.setHintTextColor(0xFF9A8FC7);
+        campo.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        lista.addView(campo);
+        Button salvar = Ui.botao(this, "Salvar código próprio (hash local)");
+        salvar.setOnClickListener(v -> {
+            String codigo = campo.getText().toString();
+            if (codigo.length() < 4) {
+                android.widget.Toast.makeText(this,
+                        "Código curto demais, Criador. Pelo menos 4.",
+                        android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            CodigoKorvil.definir(this, codigo);
+            campo.setText("");
+            montar();
+        });
+        lista.addView(salvar);
+        final StringBuilder padrao = new StringBuilder();
+        for (int linha = 0; linha < 3; linha++) {
+            LinearLayout fileira = new LinearLayout(this);
+            fileira.setOrientation(LinearLayout.HORIZONTAL);
+            for (int coluna = 0; coluna < 3; coluna++) {
+                final int numero = linha * 3 + coluna + 1;
+                Button ponto = Ui.botao(this, "●");
+                ponto.setOnClickListener(v -> padrao.append(numero));
+                fileira.addView(ponto);
+            }
+            lista.addView(fileira);
+        }
+        Button salvarPadrao = Ui.botao(this,
+                "Salvar padrão próprio do KORVIL");
+        salvarPadrao.setOnClickListener(v -> {
+            if (padrao.length() < 4) {
+                android.widget.Toast.makeText(this,
+                        "Toca em pelo menos 4 pontinhos, Criador.",
+                        android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            CodigoKorvil.definir(this, "padrao:" + padrao);
+            padrao.setLength(0);
+            montar();
+        });
+        lista.addView(salvarPadrao);
+    }
+
 
     private void salvarLugarAtual() {
         if (!temPermissao(android.Manifest.permission.ACCESS_FINE_LOCATION)) {

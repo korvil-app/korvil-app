@@ -26,7 +26,7 @@ public class KorvilTileService extends TileService {
     public void onClick() {
         if (Settings.canDrawOverlays(this)) {
             Intent chamar = new Intent(this, OverlayService.class);
-            chamar.setAction(OverlayService.ACAO_ASSISTENTE);
+            chamar.setAction(OverlayService.ACAO_POPUP);
             try {
                 startForegroundService(chamar);
             } catch (Exception e) {
@@ -49,12 +49,12 @@ public class KorvilTileService extends TileService {
         if (tile == null) return;
         boolean ouvindo = OverlayService.rodando;
         tile.setLabel("KORVIL");
-        tile.setIcon(Icon.createWithResource(this, R.drawable.kai));
+        tile.setIcon(Icon.createWithResource(this, R.drawable.ic_corvo_kai));
         tile.setState(ouvindo ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         if (Build.VERSION.SDK_INT >= 29) {
             tile.setSubtitle(ouvindo
-                    ? "K-A.I ouvindo — toque para chamar"
-                    : "Toque para chamar o K-A.I");
+                    ? "K-A.I ouvindo — toque: pop-up"
+                    : "Toque: pop-up do K-A.I");
         }
         tile.updateTile();
     }

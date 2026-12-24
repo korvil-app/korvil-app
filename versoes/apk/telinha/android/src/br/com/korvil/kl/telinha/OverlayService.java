@@ -42,6 +42,8 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,6 +69,7 @@ public class OverlayService extends Service {
     static final String ACAO_ASSISTENTE = "br.com.korvil.kl.telinha.ASSISTENTE";
     static final String ACAO_FLASH = "br.com.korvil.kl.telinha.FLASH";
     static final String ACAO_DESLIGAR = "br.com.korvil.kl.telinha.DESLIGAR";
+    static final String ACAO_POPUP = "br.com.korvil.kl.telinha.POPUP";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -96,6 +99,7 @@ public class OverlayService extends Service {
     private boolean ouvindoNome = true;
     private boolean conversaLive;
     private boolean aguardandoComando;
+    private boolean aguardandoConfirmacaoEvolucao;
     private boolean falando;
     private String falaPendente;
     private boolean vozPronta;
@@ -162,10 +166,14 @@ public class OverlayService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
         boolean precisaJanela = ACAO_BOLHA.equals(acao) || ACAO_PLAYER.equals(acao)
-                || acao == null;
+                || ACAO_POPUP.equals(acao) || acao == null;
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
+            return START_STICKY;
+        }
+        if (ACAO_POPUP.equals(acao)) {
+            mostrarPopup("menu");
             return START_STICKY;
         }
         if (ACAO_DESLIGAR.equals(acao)) {
@@ -1094,8 +1102,7 @@ public class OverlayService extends Service {
     private void notificarResumoHora() {
         try {
             CanaisKai.arrumar(this);
-            Intent abrir = new Intent(this, PermissoesActivity.class);
-            abrir.putExtra("mostrar_evolucao", true);
+            Intent abrir = new Intent(this, EvolucoesActivity.class);
             abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             PendingIntent pendente = PendingIntent.getActivity(this, 88,
                     abrir, PendingIntent.FLAG_UPDATE_CURRENT
@@ -1108,11 +1115,31 @@ public class OverlayService extends Service {
                             .bigText(resumo))
                     .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .setContentIntent(pendente)
+                    .setFullScreenIntent(pendente, true)
+                    .setCategory(Notification.CATEGORY_ALARM)
                     .setAutoCancel(true)
                     .build();
             NotificationManager nm = (NotificationManager)
                     getSystemService(NOTIFICATION_SERVICE);
             if (nm != null) nm.notify(88, n);
+            // Voz alta na hora exata, como despertador, tela ligada
+            // ou desligada; fica ouvindo "quero/abre/sim".
+            boolean respeitarDnd = Automacoes.ajuste(this,
+                    "evolucao_respeitar_dnd", true);
+            android.app.NotificationManager nmDnd =
+                    (android.app.NotificationManager)
+                            getSystemService(NOTIFICATION_SERVICE);
+            boolean dnd = nmDnd != null && nmDnd
+                    .getCurrentInterruptionFilter()
+                    != android.app.NotificationManager.INTERRUPTION_FILTER_ALL;
+            if (Automacoes.ajuste(this, "evolucao_voz_hora", true)
+                    && !(respeitarDnd && dnd)) {
+                aguardandoConfirmacaoEvolucao = true;
+                aguardandoComando = true; ouvindoNome = false;
+                bipar();
+                falarTextoKai("Criador, evolução concluída. "
+                        + "Quer ver o que foi feito?");
+            }
         } catch (Exception ignorado) { }
     }
 
@@ -1147,6 +1174,51 @@ public class OverlayService extends Service {
     private void executarComando(String comando) {
         definirEstadoAnel(AnelKai.GIRANDO);
         String baixa = ComandosKai.normalizar(comando);
+        if (aguardandoConfirmacaoEvolucao) {
+            aguardandoConfirmacaoEvolucao = false;
+            if (baixa.equals("quero") || baixa.equals("abre")
+                    || baixa.equals("sim") || baixa.startsWith("quero ")
+                    || baixa.startsWith("abre ")) {
+                abrirEvolucoes();
+                falarTextoKai("Abrindo a evolução, Criador.");
+                return;
+            }
+            if (baixa.equals("nao") || baixa.equals("agora nao")) {
+                falarTextoKai("Beleza, Criador. Fica guardada aqui.");
+                return;
+            }
+        }
+        if (baixa.equals("desbloquear") || baixa.equals("desbloquear tela")
+                || baixa.startsWith("desbloquear ")) {
+            // Sequência dele: "Kai" -> espera sem falar -> "desbloquear".
+            // Abre o KORVIL por cima do bloqueio; nunca captura, guarda
+            // nem digita a senha do celular. Código próprio do KORVIL
+            // (hash local) pode vir falado depois da palavra.
+            String resto = baixa.length() > 12
+                    ? comando.substring(12).trim() : "";
+            if (!resto.isEmpty() && CodigoKorvil.temCodigo(this)
+                    && !resto.equals("tela")) {
+                if (CodigoKorvil.conferir(this, resto)) {
+                    abrirEvolucoes();
+                    falarTextoKai("Código certo, Criador. KORVIL aberto "
+                            + "por cima do bloqueio.");
+                } else {
+                    falarTextoKai("Código diferente, Criador. Não abri.");
+                }
+                return;
+            }
+            abrirEvolucoes();
+            falarTextoKai("Abrindo o KORVIL por cima do bloqueio, "
+                    + "Criador. Para entrar no celular, usa tua digital, "
+                    + "senha normal ou o Estender desbloqueio. Nunca me "
+                    + "fala a senha do celular.");
+            return;
+        }
+        if (baixa.contains("evolucoes") || baixa.contains("evolucao")) {
+            abrirEvolucoes();
+            falarTextoKai(TarefasKai.resumoUltimaHora(this));
+            return;
+        }
         Boolean flash = ComandosKai.acaoFlash(baixa);
         if (flash != null) {
             mostrarChatKai();
@@ -1234,6 +1306,208 @@ public class OverlayService extends Service {
         }
         enviarParaChat(comando);
     }
+
+    private void abrirEvolucoes() {
+        Intent i = new Intent(this, EvolucoesActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
+    }
+
+    // ---------- pop-up do botão do corvo (modelo Bluetooth) ----------
+    // Um toque no tile abre este pop-up direto na tela: chavinha
+    // ligar/desligar K-A.I e engrenagem geral no topo, lista do que
+    // ele faz com Evoluções primeiro, cada item com sua engrenagem.
+    private static final String[][] ITENS_POPUP = {
+        {"evolucoes", "Evoluções", "Evoluções de 3 em 3 minutos e resumo de hora em hora.", "evolucao_3min", "1"},
+        {"voz", "Chamar K-A.I por voz", "Escuta contínua do nome Kai, bip e resposta.", "escuta_kai", "1"},
+        {"despertador", "Despertador falante", "Bipa e fala bom dia, a hora e os avisos.", "despertador_falante", "0"},
+        {"mensagens", "Mensagens e avisos", "Ler, avisar e responder quando você mandar.", "ler_mensagens", "0"},
+        {"lugar", "Rotinas por lugar", "Chegar/sair de um lugar salvo dispara a rotina.", "rotinas_lugar", "0"},
+        {"direcao", "Modo direção", "Bluetooth conectado liga Não Perturbe e ele cuida dos avisos.", "modo_direcao", "0"},
+        {"foco", "Modo foco", "App da lista aberto liga Não Perturbe.", "modo_foco", "0"},
+        {"sos", "SOS e detector de queda", "Queda forte avisa e, sem resposta, manda SMS ao número salvo.", "sos_queda", "0"},
+        {"tradutor", "Tradutor de tela ao vivo", "Fala: Kai, traduz a tela.", "tradutor_tela", "1"},
+        {"resumo", "Resumo falado de tela", "Fala: Kai, resume a tela.", "resumo_tela", "1"},
+        {"continuidade", "Continuidade computador", "Celular e computador são a mesma coisa, sincronizados pelo repositório.", "continuidade_pc", "1"},
+        {"vigia", "Vigia do celular", "Bateria, espaço e travamentos da escuta.", "vigia_inteligente", "1"},
+        {"automacoes", "Automações", "Gatilho vira ação: horário, carregador, Wi-Fi, Bluetooth, bateria, tela, app, notificação.", "", "1"},
+        {"permissoes", "Permissões e acesso especial", "Cada permissão com estado real e botão para a tela do sistema.", "", "1"},
+        {"assistente", "Assistente principal", "Escolher K-A.I no lugar do Muse; gesto diagonal chama o K-A.I.", "", "1"},
+        {"atualizacao", "Atualização interna", "Atualiza por cima pelo repositório, sem desinstalar.", "atualizacao_auto", "1"},
+    };
+
+    private TextView textoPopup(String texto, int tamanho, int cor) {
+        TextView t = new TextView(this);
+        t.setText(texto); t.setTextSize(tamanho); t.setTextColor(cor);
+        t.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 2));
+        return t;
+    }
+
+    private void mostrarPopup(String pagina) {
+        if (!Settings.canDrawOverlays(this)) {
+            Intent permissoes = new Intent(this, PermissoesActivity.class);
+            permissoes.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(permissoes);
+            return;
+        }
+        ScrollView rolagem = new ScrollView(this);
+        rolagem.setBackground(Ui.painel(this));
+        LinearLayout lista = new LinearLayout(this);
+        lista.setOrientation(LinearLayout.VERTICAL);
+        lista.setPadding(Ui.dp(this, 14), Ui.dp(this, 10),
+                Ui.dp(this, 14), Ui.dp(this, 14));
+        rolagem.addView(lista);
+
+        LinearLayout topo = new LinearLayout(this);
+        topo.setOrientation(LinearLayout.HORIZONTAL);
+        TextView titulo = textoPopup("KORVIL · K-A.I", 19, 0xFFFFFFFF);
+        topo.addView(titulo);
+        Switch chave = new Switch(this);
+        chave.setChecked(Automacoes.ajuste(this, "escuta_kai", true));
+        chave.setOnCheckedChangeListener((v, ligado) -> {
+            Automacoes.prefs(this).edit().putBoolean("escuta_kai", ligado).apply();
+            if (ligado) { ligarVozDoKai(); bipar(); }
+            Toast.makeText(this, ligado ? "K-A.I ligado, Criador."
+                    : "K-A.I desligado, Criador.", Toast.LENGTH_SHORT).show();
+        });
+        topo.addView(chave);
+        Button engrenagemGeral = Ui.botao(this, "⚙");
+        engrenagemGeral.setOnClickListener(v -> mostrarPopup("geral"));
+        topo.addView(engrenagemGeral);
+        Button fechar = Ui.botao(this, "✕");
+        fechar.setOnClickListener(v -> mostrarBolha());
+        topo.addView(fechar);
+        lista.addView(topo);
+
+        if (pagina.equals("evolucoes")) {
+            lista.addView(textoPopup("Evoluções", 18, Ui.CIANO));
+            lista.addView(textoPopup("Última hora:\n"
+                    + TarefasKai.resumoUltimaHora(this), 14, Ui.PRATA));
+            lista.addView(textoPopup(TarefasKai.resumo(this), 14, Ui.PRATA));
+            Button paginaCompleta = Ui.botao(this, "Abrir página das evoluções");
+            paginaCompleta.setOnClickListener(v -> abrirEvolucoes());
+            lista.addView(paginaCompleta);
+            Button voltar = Ui.botao(this, "← Voltar");
+            voltar.setOnClickListener(v -> mostrarPopup("menu"));
+            lista.addView(voltar);
+        } else if (pagina.startsWith("config:")) {
+            String id = pagina.substring(7);
+            for (String[] item : ITENS_POPUP) {
+                if (!item[0].equals(id)) continue;
+                lista.addView(textoPopup(item[1], 18, Ui.CIANO));
+                lista.addView(textoPopup(item[2], 14, Ui.PRATA));
+                if (!item[3].isEmpty()) {
+                    Switch interruptor = new Switch(this);
+                    interruptor.setText("Ligado");
+                    interruptor.setTextColor(0xFFFFFFFF);
+                    interruptor.setChecked(Automacoes.ajuste(this, item[3],
+                            item[4].equals("1")));
+                    interruptor.setOnCheckedChangeListener((v, ligado) ->
+                            Automacoes.prefs(this).edit()
+                                    .putBoolean(item[3], ligado).apply());
+                    lista.addView(interruptor);
+                }
+                Button completa = Ui.botao(this, "Configuração completa");
+                completa.setOnClickListener(v -> abrirConfiguracoes());
+                lista.addView(completa);
+            }
+            Button voltar = Ui.botao(this, "← Voltar");
+            voltar.setOnClickListener(v -> mostrarPopup("menu"));
+            lista.addView(voltar);
+        } else if (pagina.equals("geral")) {
+            lista.addView(textoPopup("Configurações gerais", 18, Ui.CIANO));
+            for (String[] item : ITENS_POPUP) {
+                lista.addView(linhaPopup(item, true));
+            }
+            lista.addView(textoPopup("Geral: adicionar funções, melhorar, "
+                    + "mudar visual e template ficam nas configurações "
+                    + "completas, organizadas por área.", 13, Ui.PRATA));
+            Button completa = Ui.botao(this,
+                    "Adicionar funções / visual / template");
+            completa.setOnClickListener(v -> abrirConfiguracoes());
+            lista.addView(completa);
+            Button voltar = Ui.botao(this, "← Voltar");
+            voltar.setOnClickListener(v -> mostrarPopup("menu"));
+            lista.addView(voltar);
+        } else {
+            for (String[] item : ITENS_POPUP) {
+                lista.addView(linhaPopup(item, false));
+            }
+        }
+
+        Point t = tela();
+        int largura = Math.min(Ui.dp(this, 360), t.x - Ui.dp(this, 16));
+        int altura = Math.min(Ui.dp(this, 600), t.y - Ui.dp(this, 80));
+        WindowManager.LayoutParams p = novosParams(largura, altura, true);
+        p.x = Math.max(Ui.dp(this, 8), (t.x - largura) / 2);
+        p.y = Ui.dp(this, 48);
+        trocarJanela(rolagem, p);
+    }
+
+    private LinearLayout linhaPopup(String[] item, boolean comInterruptor) {
+        LinearLayout linha = new LinearLayout(this);
+        linha.setOrientation(LinearLayout.HORIZONTAL);
+        Button botaoItem = Ui.botao(this, item[1]);
+        botaoItem.setOnClickListener(v -> clicarItemPopup(item));
+        linha.addView(botaoItem);
+        if (comInterruptor && !item[3].isEmpty()) {
+            Switch interruptor = new Switch(this);
+            interruptor.setChecked(Automacoes.ajuste(this, item[3],
+                    item[4].equals("1")));
+            interruptor.setOnCheckedChangeListener((v, ligado) ->
+                    Automacoes.prefs(this).edit()
+                            .putBoolean(item[3], ligado).apply());
+            linha.addView(interruptor);
+        }
+        Button engrenagem = Ui.botao(this, "⚙");
+        engrenagem.setOnClickListener(v -> mostrarPopup("config:" + item[0]));
+        linha.addView(engrenagem);
+        return linha;
+    }
+
+    private void clicarItemPopup(String[] item) {
+        switch (item[0]) {
+            case "evolucoes":
+                mostrarPopup("evolucoes");
+                break;
+            case "voz":
+                aguardandoComando = true; ouvindoNome = false;
+                mostrarChatKai(); bipar(); ligarVozDoKai();
+                falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
+                break;
+            case "permissoes":
+            case "assistente":
+            case "automacoes":
+                abrirConfiguracoes();
+                break;
+            case "continuidade":
+                try {
+                    Intent pc = new Intent(Intent.ACTION_VIEW, Uri.parse(
+                            "https://korvil-app.github.io/korvil-app/versoes/computador/"));
+                    pc.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(pc);
+                } catch (Exception ignorado) { }
+                break;
+            default:
+                if (!item[3].isEmpty()) {
+                    boolean novo = !Automacoes.ajuste(this, item[3],
+                            item[4].equals("1"));
+                    Automacoes.prefs(this).edit()
+                            .putBoolean(item[3], novo).apply();
+                    Toast.makeText(this, item[1] + (novo
+                            ? " ligado, Criador." : " desligado, Criador."),
+                            Toast.LENGTH_SHORT).show();
+                    mostrarPopup("menu");
+                }
+        }
+    }
+
+    private void abrirConfiguracoes() {
+        Intent i = new Intent(this, PermissoesActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
+    }
+
 
     private void enviarParaChat(String texto) {
         mostrarChatKai();

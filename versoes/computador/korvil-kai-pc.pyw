@@ -19,7 +19,9 @@ Só biblioteca padrão do Python (tkinter). Voz usa só o que o Windows já tem
 (System.Speech via PowerShell + SAPI). Sem microfone/reconhecedor, o chat
 por texto continua funcionando, sem travar.
 """
+import hashlib
 import json
+import secrets
 import math
 import os
 import re
@@ -41,7 +43,7 @@ VERSION_NAME = "2.7-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v18.zip"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v18.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 
@@ -145,6 +147,23 @@ def bip():
     print("\a", end="", flush=True)
 
 
+# ---------- código próprio do KORVIL (hash local, nunca senha do Windows) ----------
+def _hash_codigo(sal, codigo):
+    return hashlib.sha256(f"{sal}:{codigo}".encode("utf-8")).hexdigest()
+
+def definir_codigo_korvil(config, codigo):
+    sal = secrets.token_hex(16)
+    config["codigo_korvil_sal"] = sal
+    config["codigo_korvil_hash"] = _hash_codigo(sal, codigo)
+    config["codigo_korvil_existe"] = True  # só existência sincroniza
+    salvar_json(ARQ_CONFIG, config)
+
+def conferir_codigo_korvil(config, codigo):
+    esperado = config.get("codigo_korvil_hash", "")
+    return bool(esperado) and esperado == _hash_codigo(
+        config.get("codigo_korvil_sal", ""), codigo)
+
+
 class KaiPC:
     def __init__(self):
         import tkinter as tk
@@ -215,6 +234,7 @@ class KaiPC:
         botoes.pack(fill="x", padx=6, pady=(0, 6))
         for rotulo, cmd in (("⬇ Baixar arquivo completo", self.baixar_completo),
                             ("⧉ Copiar código completo", self.copiar_codigo),
+                            ("🔐 Código KORVIL", self.abrir_codigo_korvil),
                             ("⟳ Atualizar", lambda: self.checar_atualizacao(manual=True)),
                             ("Sair", self.sair)):
             tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533", fg="#e8e0ff",
@@ -284,6 +304,7 @@ class KaiPC:
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
         m.add_command(label="⧉ Copiar código completo", command=self.copiar_codigo)
+        m.add_command(label="🔐 Código próprio do KORVIL", command=self.abrir_codigo_korvil)
         m.add_command(label="⟳ Verificar atualização", command=lambda: self.checar_atualizacao(manual=True))
         m.add_separator()
         m.add_command(label="Sair", command=self.sair)
@@ -426,6 +447,83 @@ class KaiPC:
         threading.Thread(target=_fala, daemon=True).start()
 
     # ---------- baixar completo / copiar código (sempre visíveis) ----------
+    def abrir_codigo_korvil(self):
+        """Página de desbloqueio do KORVIL no PC: código próprio
+        (qualquer caractere) ou padrão próprio desenhado, hash local.
+        Nunca a senha do Windows, nunca código em texto."""
+        tk = self.tk
+        janela = tk.Toplevel(self.root)
+        janela.title("KORVIL — código próprio")
+        janela.configure(bg="#0b0018")
+        janela.attributes("-topmost", True)
+        tk.Label(janela, text="Código próprio do KORVIL", bg="#0b0018",
+                 fg="#00f5d4", font=("Segoe UI", 13, "bold")).pack(padx=14, pady=8)
+        tk.Label(janela, text="Diferente da senha do Windows. Aceita números, "
+                 "letras, sinais ou mistura. Guardado só como hash neste PC.",
+                 bg="#0b0018", fg="#e8e0ff", wraplength=340).pack(padx=14)
+        campo = tk.Entry(janela, show="•", bg="#150330", fg="#ffffff",
+                         insertbackground="#00f5d4", relief="flat",
+                         font=("Segoe UI", 12))
+        campo.pack(fill="x", padx=14, pady=8, ipady=5)
+        estado = tk.Label(janela, text=("Código já criado neste PC."
+                          if self.config.get("codigo_korvil_hash")
+                          else "Nenhum código ainda neste PC."),
+                          bg="#0b0018", fg="#b79cff")
+        estado.pack(padx=14)
+        def salvar():
+            codigo = campo.get()
+            if len(codigo) < 4:
+                estado.configure(text="Código curto demais. Pelo menos 4.")
+                return
+            definir_codigo_korvil(self.config, codigo)
+            campo.delete(0, "end")
+            estado.configure(text="Código salvo como hash local, Criador.")
+        def conferir():
+            ok = conferir_codigo_korvil(self.config, campo.get())
+            campo.delete(0, "end")
+            estado.configure(text="Código certo, Criador. KORVIL liberado."
+                             if ok else "Código diferente, Criador.")
+        linha = tk.Frame(janela, bg="#0b0018"); linha.pack(pady=6)
+        tk.Button(linha, text="Salvar código", command=salvar, bg="#762ed0",
+                  fg="white", relief="flat", padx=10).pack(side="left", padx=4)
+        tk.Button(linha, text="Conferir", command=conferir, bg="#1a0533",
+                  fg="#e8e0ff", relief="flat", padx=10).pack(side="left", padx=4)
+        tk.Label(janela, text="Padrão próprio do KORVIL (clica nos pontinhos "
+                 "na tua ordem; padrão do Windows fica manual):",
+                 bg="#0b0018", fg="#e8e0ff", wraplength=340).pack(padx=14, pady=(8, 2))
+        padrao = []
+        grade = tk.Frame(janela, bg="#0b0018"); grade.pack(pady=4)
+        for lin in range(3):
+            for col in range(3):
+                numero = lin * 3 + col + 1
+                tk.Button(grade, text="●", width=4,
+                          command=lambda n=numero: padrao.append(n),
+                          bg="#150330", fg="#00f5d4", relief="flat",
+                          font=("Segoe UI", 14)).grid(row=lin, column=col, padx=4, pady=4)
+        def salvar_padrao():
+            if len(padrao) < 4:
+                estado.configure(text="Clica em pelo menos 4 pontinhos.")
+                return
+            definir_codigo_korvil(self.config,
+                                  "padrao:" + "".join(map(str, padrao)))
+            padrao.clear()
+            estado.configure(text="Padrão salvo como hash local, Criador.")
+        def conferir_padrao():
+            ok = conferir_codigo_korvil(
+                self.config, "padrao:" + "".join(map(str, padrao)))
+            padrao.clear()
+            estado.configure(text="Padrão certo, Criador. KORVIL liberado."
+                             if ok else "Padrão diferente, Criador.")
+        linha2 = tk.Frame(janela, bg="#0b0018"); linha2.pack(pady=6)
+        tk.Button(linha2, text="Salvar padrão", command=salvar_padrao,
+                  bg="#762ed0", fg="white", relief="flat", padx=10).pack(side="left", padx=4)
+        tk.Button(linha2, text="Conferir padrão", command=conferir_padrao,
+                  bg="#1a0533", fg="#e8e0ff", relief="flat", padx=10).pack(side="left", padx=4)
+        tk.Button(janela, text="Fechar", command=janela.destroy, bg="#1a0533",
+                  fg="#e8e0ff", relief="flat", padx=10).pack(pady=(2, 10))
+        campo.focus_set()
+
+
     def baixar_completo(self):
         def _baixa():
             self.set_estado("executando")
@@ -579,6 +677,18 @@ class KaiPC:
             self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        if t == "desbloquear" or t.startswith("desbloquear "):
+            resto = texto[12:].strip() if len(texto) > 12 else ""
+            if resto and self.config.get("codigo_korvil_hash"):
+                ok = conferir_codigo_korvil(self.config, resto)
+                self.responder("Código certo, Criador. KORVIL liberado."
+                               if ok else "Código diferente, Criador.",
+                               falar=por_voz)
+                return True
+            self.root.after(0, self.abrir_codigo_korvil)
+            self.responder("Abrindo o código próprio do KORVIL, Criador. "
+                           "Nunca me fala a senha do Windows.", falar=por_voz)
+            return True
         agora = datetime.now()
         # destrutivo / pagamento / envio: sempre confirmação na tela
         if re.search(r"\b(apagar|deletar|excluir|formatar|pagar|pagamento|pix|"
