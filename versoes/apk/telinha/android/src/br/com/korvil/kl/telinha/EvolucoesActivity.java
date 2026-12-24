@@ -57,7 +57,7 @@ public class EvolucoesActivity extends Activity {
         lista.addView(titulo);
 
         TextView versao = new TextView(this);
-        versao.setText("Versão 2.7-korvil (v18) · evolução de 3 em 3 "
+        versao.setText("Versão 2.8-korvil (v19) · evolução de 3 em 3 "
                 + "minutos, resumo a cada hora exata.");
         versao.setTextColor(Ui.CIANO);
         versao.setTextSize(14);

@@ -11,14 +11,14 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 18,
-    "versionName": "2.7-korvil",
+    "versionCode": 19,
+    "versionName": "2.8-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v18.apk.b64",
-    "sha256_apk": "53ee5de77c487dd338828b4c98356314656f871f8079564834b36c6e082e342a",
-    "migracao_unica": "Quem tem a v17 (assinatura antiga, conta sem creditos) desinstala a v17 uma unica vez, instala a v18, abre e toca em Liberar em sequencia na restauracao guiada. Da v18 em diante: atualizacao automatica por cima, sem desinstalar, preservando configuracoes, permissoes e chaves no aparelho."
+    "apk_b64": "korvil-v19.apk.b64",
+    "sha256_apk": "bc314abcbd7c1bc911ff95cd81b75ff5970334cf4b5c84f63ae146d3fd477bf1",
+    "migracao_unica": "Quem tem v17 desinstala uma vez e instala a v19; quem tem v18 atualiza por cima sozinho; quem esta sem app instala a v19 e toca em Liberar em sequencia."
   },
   "computador": {
     "versionCode": 18,

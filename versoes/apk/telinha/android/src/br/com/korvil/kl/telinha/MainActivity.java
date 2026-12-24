@@ -400,7 +400,7 @@ public class MainActivity extends Activity {
                     Toast.LENGTH_LONG).show();
         } else {
             new AlertDialog.Builder(this)
-                    .setTitle("Kai flutuante")
+                    .setTitle("K-A.I flutuante")
                     .setMessage("Para o Kai boiar por cima dos outros apps, o Android pede a permissão "
                             + "\"exibir sobre outros apps\" para o Kai.")
                     .setPositiveButton("Permitir", (d, w) -> {
@@ -430,8 +430,8 @@ public class MainActivity extends Activity {
         }
         ed.putBoolean("restauracaoGuiadaV18", true).apply();
         new AlertDialog.Builder(this)
-                .setTitle("Restaurar o KORVIL v18")
-                .setMessage("Bem-vindo à v18, Criador. Tuas configurações "
+                .setTitle("Restaurar o KORVIL v19")
+                .setMessage("Bem-vindo à v19, Criador. Tuas configurações "
                         + "padrão já estão ligadas e, daqui pra frente, "
                         + "toda versão nova atualiza sozinha por cima, "
                         + "sem desinstalar. Só nesta primeira vez o "
@@ -460,12 +460,12 @@ public class MainActivity extends Activity {
             if (prefs.getBoolean("assistentePedidoV18", false)) return;
             prefs.edit().putBoolean("assistentePedidoV18", true).apply();
             new AlertDialog.Builder(this)
-                    .setTitle("Kai assistente principal")
+                    .setTitle("K-A.I assistente principal")
                     .setMessage("Quer deixar o Kai como o assistente principal do celular, "
                             + "no lugar do assistente de hoje? Aí arrastar na diagonal da "
                             + "ponta para o meio e falar \"Kai\" faz ele aparecer. "
                             + "Você confirma uma vez na tela do Android.")
-                    .setPositiveButton("Escolher o Kai", (d, w) -> {
+                    .setPositiveButton("Escolher o K-A.I", (d, w) -> {
                         try {
                             startActivity(rm.createRequestRoleIntent(
                                     android.app.role.RoleManager.ROLE_ASSISTANT));
@@ -476,7 +476,7 @@ public class MainActivity extends Activity {
                         }
                     })
                     .setNegativeButton("Agora não", null)
-                    .setNeutralButton("Permissões do Kai", (d, w) ->
+                    .setNeutralButton("Permissões do K-A.I", (d, w) ->
                             startActivity(new Intent(this,
                                     PermissoesActivity.class)))
                     .show();
