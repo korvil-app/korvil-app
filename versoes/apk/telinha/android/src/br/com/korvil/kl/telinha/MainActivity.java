@@ -29,7 +29,7 @@ import android.widget.Toast;
  */
 public class MainActivity extends Activity {
     // V87: um index so, o canonico. Nenhum outro index e aberto pelo app.
-    static final String INDEX_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
+    static final String INDEX_URL = "https://korvil-app.github.io/korvil-app/versoes/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
@@ -48,10 +48,14 @@ public class MainActivity extends Activity {
     private boolean pediuPermissaoBolha;
     private boolean telinhaAtivada;
     static volatile boolean emPrimeiroPlano;
+    private long ultimaConferenciaMs;
+    private long assistenteChamadoEm;
+    private boolean abrirChatPendente;
 
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        mostrarBarrasDoSistema();
 
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(Ui.PRETO);
@@ -64,7 +68,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setDatabaseEnabled(true);
-        s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK); // offline usa o que ja baixou
+        s.setCacheMode(WebSettings.LOAD_DEFAULT); // V109: index sempre novo do repo, sem cache velho prendendo na versao anterior
         s.setTextZoom(100);
         web.setBackgroundColor(Ui.PRETO);
         web.setWebViewClient(new WebViewClient() {
@@ -85,7 +89,8 @@ public class MainActivity extends Activity {
                     + "m.addEventListener('click',function(){"
                     + "if(window.KorvilApp)KorvilApp.ativarTelinha();});}"
                     + "})()", null);
-                v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA, null);
+                v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA
+                        + Ui.JS_TRADUTOR_V95, null);
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req,
@@ -203,6 +208,15 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public void atualizarApp() {
                 runOnUiThread(() -> Atualizador.verificar(MainActivity.this));
             }
+            // V102 Configuracoes > Verificar atualizacoes: atualiza tudo
+            // (conteudo pelo repo direto no instalado; molde so se nativo novo).
+            @android.webkit.JavascriptInterface public void verificarAtualizacoes() {
+                runOnUiThread(() -> Atualizador.verificar(MainActivity.this));
+            }
+            // V102 BOTAO MESTRE em cascata: reativa tudo em sequencia.
+            @android.webkit.JavascriptInterface public void ativarTudoMestre() {
+                runOnUiThread(() -> BotaoMestre.ativarTudo(MainActivity.this));
+            }
             // V87 botoes CEL/PC do index unico: PC mostra/controla o PC
             // real (Mesh/espelho ja existentes); CEL volta ao original.
             // So roda quando ele toca no botao; nada sozinho.
@@ -231,10 +245,59 @@ public class MainActivity extends Activity {
             }
             @android.webkit.JavascriptInterface public void falarTexto(String texto) {
                 // A resposta falada sai pelo serviço da telinha (dentro e fora).
+                // V95: chat=true permite traduzir a voz p/ o destino.
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
                 i.setAction(OverlayService.ACAO_VOZ);
                 i.putExtra("falar", texto);
+                i.putExtra("chat", true);
                 runOnUiThread(() -> iniciarServico(i));
+            }
+            // ---- V95 tradutor no chat ----
+            @android.webkit.JavascriptInterface public void abrirV95() {
+                runOnUiThread(() -> startActivity(
+                        new Intent(MainActivity.this, V95Activity.class)));
+            }
+            @android.webkit.JavascriptInterface public void traduzirV95(
+                    String texto, String de, String para, String id) {
+                TradutorKorvil.traduzir(MainActivity.this, texto, de, para,
+                        new TradutorKorvil.Retorno() {
+                    @Override public void ok(String t) {
+                        entregarTraducao(id, t, null);
+                    }
+                    @Override public void erro(String m) {
+                        entregarTraducao(id, null, m);
+                    }
+                });
+            }
+            private void entregarTraducao(String id, String texto, String erro) {
+                String js = "window.__korvilTraducao&&window.__korvilTraducao("
+                        + org.json.JSONObject.quote(id) + ","
+                        + (texto == null ? "null" : org.json.JSONObject.quote(texto))
+                        + "," + (erro == null ? "null"
+                                : org.json.JSONObject.quote(erro)) + ")";
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+            }
+            @android.webkit.JavascriptInterface public void falarTextoIdioma(
+                    String texto, String idioma) {
+                Intent i = new Intent(MainActivity.this, OverlayService.class);
+                i.setAction(OverlayService.ACAO_VOZ);
+                i.putExtra("falar", texto);
+                i.putExtra("idioma", idioma);
+                runOnUiThread(() -> iniciarServico(i));
+            }
+            @android.webkit.JavascriptInterface public void falarIdiomaEntrada(
+                    String idioma) {
+                Intent i = new Intent(MainActivity.this, OverlayService.class);
+                i.setAction(OverlayService.ACAO_TRADUTOR_OUVIR);
+                i.putExtra("idioma", idioma);
+                runOnUiThread(() -> iniciarServico(i));
+            }
+            @android.webkit.JavascriptInterface public void definirTradutorAuto(
+                    String de, String para, boolean auto) {
+                TradutorKorvil.prefs(MainActivity.this).edit()
+                        .putString("trad_de", de)
+                        .putString("trad_para", para)
+                        .putBoolean("trad_auto", auto).apply();
             }
         }, "KorvilApp");
         raiz.addView(web, new FrameLayout.LayoutParams(
@@ -292,11 +355,27 @@ public class MainActivity extends Activity {
             requestPermissions(faltando.toArray(new String[0]),
                     REQ_NOTIFICACAO);
         }
+        // V93: funcao nativa nova pede aceitar/nao ao reabrir (1x por
+        // versao); depois fica manual em Configuracoes especiais.
+        android.content.SharedPreferences prefsV93 =
+                getSharedPreferences("korvil", MODE_PRIVATE);
+        if (prefsV93.getInt("funcao_nativa_versao_vista", 0) != 95) {
+            new AlertDialog.Builder(this)
+                .setTitle("KORVIL — função nativa nova")
+                .setMessage("A V95 traz: tradutor de todos os idiomas no chat (botão 🌐, texto + voz no destino), ponte de armazenamento extra, K-ONVERTOR leve, lixeira KORVIL com histórico e guardião de bateria.\n\nAtivar agora? Depois dá pra mudar em Configurações especiais.")
+                .setPositiveButton("Ativar agora", (d, w) -> {
+                    prefsV93.edit().putInt("funcao_nativa_versao_vista", 95).apply();
+                    startActivity(new Intent(this, V95Activity.class));
+                })
+                .setNegativeButton("Agora não", (d, w) ->
+                    prefsV93.edit().putInt("funcao_nativa_versao_vista", 95).apply())
+                .show();
+        }
         CanaisKai.arrumar(this);
-        if (!oferecerRestauracaoGuiada()) oferecerAssistentePrimario();
+        if (!oferecerAtivacaoGuiada()) oferecerAssistentePrimario();
 
         TelaService.webApp = web;
-        if (estado == null) web.loadUrl(INDEX_URL);
+        if (estado == null) { java.util.Map<String,String> cab=new java.util.HashMap<>(); cab.put("Cache-Control","no-cache"); web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis(), cab); }
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
@@ -370,6 +449,8 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_SHORT).show();
             } else if ("espelho-real".equals(host)) {
                 startActivity(new Intent(this, EspelhoRealActivity.class));
+            } else if ("v95".equals(host)) {
+                startActivity(new Intent(this, V95Activity.class));
             } else if ("espelho".equals(host) || "computador-espelhado".equals(host)) {
                 // V76 inverso: celular espelha computador JA instalado.
                 // Clicar = ativar; so espelha se PC instalado/pareado no Wi-Fi.
@@ -377,11 +458,18 @@ public class MainActivity extends Activity {
             } else {
                 Atualizador.verificar(this); // link do navegador: atualiza por cima
             }
-        } else if (intent != null && ACAO_ASSISTENTE.equals(intent.getAction())) {
-            Intent servico = new Intent(this, OverlayService.class);
-            servico.setAction(OverlayService.ACAO_ASSISTENTE);
-            iniciarServico(servico);
-            moveTaskToBack(true);
+        } else if (intent != null && (ACAO_ASSISTENTE.equals(intent.getAction())
+                || Intent.ACTION_ASSIST.equals(intent.getAction())
+                || "android.intent.action.VOICE_COMMAND".equals(intent.getAction()))) {
+            assistenteChamadoEm = System.currentTimeMillis();
+            if (intent.getBooleanExtra("abrir_chat_kai", false)) {
+                abrirChatPendente = true;
+            } else {
+                Intent servico = new Intent(this, OverlayService.class);
+                servico.setAction(OverlayService.ACAO_ASSISTENTE);
+                iniciarServico(servico);
+                moveTaskToBack(true);
+            }
         } else if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
             pedirAnexo(intent.getStringExtra("tipo"));
         } else if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
@@ -446,9 +534,24 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        BotaoMestre.continuarSeAtiva(this);
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
+        mostrarBarrasDoSistema();
         emPrimeiroPlano = true;
+        BotaoMestre.ativarAutomaticoUmaVez(this); // V107 ativa tudo sozinho, sem restaurar/resetar
+        BotaoMestre.continuarSeAtiva(this); // V102 cascata do botao mestre
+        // V109: fechar e abrir confere atualizacao de novo (sem cache).
+        long agoraMs = System.currentTimeMillis();
+        if (agoraMs - ultimaConferenciaMs > 60000) {
+            ultimaConferenciaMs = agoraMs;
+            Atualizador.verificar(this);
+        }
         // v40: index normal do app, sem bordas neon dentro dele.
         BordasNeon.entrarNoApp(this);
         // Abrir o KORVIL religa o Kai (depois de desligar no X).
@@ -458,10 +561,10 @@ public class MainActivity extends Activity {
         // Widget de evolucoes na tela inicial: pede uma vez, o
         // Android mostra a confirmacao e ele confirma.
         if (!getSharedPreferences("korvil", MODE_PRIVATE)
-                .getBoolean("widget_pedido", false)
+                .getBoolean("widget_pedido_v109", false)
                 && !KaiWidgetProvider.temWidget(this)) {
             getSharedPreferences("korvil", MODE_PRIVATE).edit()
-                    .putBoolean("widget_pedido", true).apply();
+                    .putBoolean("widget_pedido_v109", true).apply();
             KaiWidgetProvider.pedirWidget(this);
         }
         if (pediuPermissaoBolha && Settings.canDrawOverlays(this)) {
@@ -484,10 +587,18 @@ public class MainActivity extends Activity {
             web.invalidate();
             web.requestLayout();
         }
-        {
+        if (abrirChatPendente && web != null) {
+            abrirChatPendente = false;
+            web.postDelayed(() -> web.evaluateJavascript(
+                "if(window.korvilChamarKai)korvilChamarKai();", null), 450);
+        }
+        // V112: diagonal recem-chamada nao e apagada pelo onResume.
+        if (System.currentTimeMillis() - assistenteChamadoEm > 4000) {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_OCULTAR);
             iniciarServico(servico);
+        }
+        {
             // Rearma a escuta do nome "Kai" toda vez que volta ao app.
             servicoVoz(OverlayService.ACAO_VOZ);
         }
@@ -535,9 +646,9 @@ public class MainActivity extends Activity {
     }
 
     /** Primeiro uso (migração única v17 -> v18): configurações padrão
-     *  já ligadas e restauração guiada das permissões em sequência.
+     *  já ligadas e ativação guiada das permissões em sequência.
      *  O Android exige o toque dele em cada permissão especial. */
-    private boolean oferecerRestauracaoGuiada() {
+    private boolean oferecerAtivacaoGuiada() {
         android.content.SharedPreferences prefs =
                 getSharedPreferences("korvil", MODE_PRIVATE);
         if (prefs.getBoolean("restauracaoGuiadaV18", false)) return false;
@@ -550,7 +661,7 @@ public class MainActivity extends Activity {
         }
         ed.putBoolean("restauracaoGuiadaV18", true).apply();
         new AlertDialog.Builder(this)
-                .setTitle("Restaurar o KORVIL v19")
+                .setTitle("Ativar o KORVIL")
                 .setMessage("Bem-vindo à v19, Criador. Tuas configurações "
                         + "padrão já estão ligadas e, daqui pra frente, "
                         + "toda versão nova atualiza sozinha por cima, "
@@ -656,10 +767,33 @@ public class MainActivity extends Activity {
         return Math.max(min, Math.min(max, v));
     }
 
+    /** V94: nunca fullscreen imersivo. Barras do sistema sempre
+     *  visiveis; gesto nativo de baixo p/ cima minimiza e mostra
+     *  home/recents reais. */
+    private void mostrarBarrasDoSistema() {
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                getWindow().setDecorFitsSystemWindows(true);
+                android.view.WindowInsetsController ctrl =
+                        getWindow().getInsetsController();
+                if (ctrl != null) {
+                    ctrl.show(android.view.WindowInsets.Type.statusBars()
+                            | android.view.WindowInsets.Type.navigationBars());
+                }
+            }
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_VISIBLE);
+            getWindow().clearFlags(
+                    android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        } catch (Exception ignorado) { }
+    }
+
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        // V94: voltar na raiz MINIMIZA (moveTaskToBack), nao fecha a
+        // tarefa: o app continua no segundo plano/recents real.
+        if (web != null && web.canGoBack()) web.goBack();
+        else moveTaskToBack(true);
     }
 
     private void entregarAnexo(Intent dados) {

@@ -11,7 +11,7 @@ APIs, Colar chaves, Fala comigo. Arrastar SÓ o ícone do Kai até
 o X no meio inferior fecha só o ícone (bordas/app continuam);
 o X do chat fecha tudo (chat, ícone, widget e bordas). Ícone
 KORVIL com logo original na Área de Trabalho abre o index
-original único https://korvil-app.github.io/korvil-app/app/index.html
+original único https://korvil-app.github.io/korvil-app/versoes/index.html
 (dentro do index: sem bordas/bola; widget Evolucoes igual ao PC,
 com logos reais das IAs e anel de % em volta, rolando sob a tarefa;
 fechar o index volta
@@ -2956,7 +2956,7 @@ class KaiPC:
                 subprocess.run(["powershell","-NoProfile","-Command",ps],timeout=15,
                                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         except Exception: pass
-    INDEX_URL="https://korvil-app.github.io/korvil-app/app/index.html"  # index unico original, igual APK/espelho
+    INDEX_URL="https://korvil-app.github.io/korvil-app/versoes/index.html"  # index unico original, igual APK/espelho
     def abrir_janela_app(self):
         """Abre o index original unico (mesmo do celular), sem mudar
         nada e sem janela inventada. Dentro do index: sem bordas,
@@ -3504,6 +3504,7 @@ class KaiPC:
             except Exception: pass
         self._fundo_util=_fundo
         for lado,(w,h,x,y,seta) in specs.items():
+            if lado=="baixo": y=max(0,_fundo-3)  # V117: acima da barra do Iniciar
             strip=self._janela(w,h,x,y); strip.configure(bg="#00aaff")  # azul neon
             self._clique_atravessa(strip); self._linhas.append(strip)  # V94: registrar p/ fechar com o app e nao duplicar
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
@@ -5495,7 +5496,7 @@ def main():
                          r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                          r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
             exe=next((n for n in navegadores if Path(n).exists()),None) or _sh.which("msedge") or _sh.which("chrome")
-            url="https://korvil-app.github.io/korvil-app/app/index.html"
+            url="https://korvil-app.github.io/korvil-app/versoes/index.html"
             if exe:
                 perfil=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"KORVIL"/"perfil-index"
                 try:

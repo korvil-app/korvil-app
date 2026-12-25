@@ -72,6 +72,7 @@ public class OverlayService extends Service {
     static final String ACAO_POPUP = "br.com.korvil.kl.telinha.POPUP";
     static final String ACAO_BOTAO_VOZ = "br.com.korvil.kl.telinha.BOTAO_VOZ";
     static final String ACAO_NATIVO = "br.com.korvil.kl.telinha.NATIVO";
+    static final String ACAO_TRADUTOR_OUVIR = "br.com.korvil.kl.telinha.TRADUTOR_OUVIR";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -103,10 +104,32 @@ public class OverlayService extends Service {
     private boolean aguardandoComando;
     private boolean aguardandoConfirmacaoEvolucao;
     private boolean aguardandoCodigoKorvil;
+    // K-ONVERSA V95: coleta do comando sem interromper + 3s de
+    // silencio antes de executar; confirmacao so no destrutivo.
+    private boolean coletandoComando;
+    private boolean coletandoConfirmacao;
+    private final StringBuilder comandoAcumulado = new StringBuilder();
+    private String segmentoAtualComando = "";
+    private long ultimaFalaComando;
+    private final Runnable executarAposSilencio =
+            this::executarColetaAposSilencio;
+    private boolean aguardandoConfirmacaoKonversa;
+    private String comandoPendenteConfirmacao;
+    private boolean confirmacaoKonversaDada;
+    private long ultimoWakeKai;
+    private String dicaPendenteKonversa;
+    private long dicaPendenteQuando;
+    // Janela em que a resposta do comando pode sair em voz (depois
+    // de chamar "Kai"), mesmo ja voltando a ouvir so o nome.
+    private long janelaRespostaKonversaAte;
     private boolean querVerEvolucao;
     private android.os.PowerManager.WakeLock semStandBy;
     private boolean falando;
     private String falaPendente;
+    private String falaPendenteIdioma;
+    // V95 tradutor: reconhecimento no idioma de entrada escolhido.
+    private String idiomaReconhecimento = "pt-BR";
+    private boolean modoTradutor;
     private String falaGuardada;
     private boolean falaGuardadaPrioridade;
     private String ultimoTextoFalado;
@@ -117,6 +140,7 @@ public class OverlayService extends Service {
     private boolean vozPronta;
     private boolean escutando;
     private boolean usandoNoAparelho;
+    private boolean semNoAparelho;
     private int falhasSeguidas;
     private final Handler agenda = new Handler(Looper.getMainLooper());
     private final Runnable retomarEscuta = this::escutar;
@@ -146,6 +170,11 @@ public class OverlayService extends Service {
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
                 .putBoolean("escuta_kai", true).apply();
         ouvindoNome = true;
+        // K-ONVERSA + memoria dos repositorios: dicionario/fluxo e
+        // cache offline dos arquivos publicos do repo (online
+        // sincroniza, offline usa o guardado + embutido).
+        KonversaVoz.iniciar(this);
+        MemoriaRepo.iniciar(this);
         agenda.postDelayed(this::ligarVozDoKai, 800);
         // Camera tambem sempre ativa, sem atrapalhar nada.
         agenda.postDelayed(() -> { CameraSempre.ligar(this); AcompanhamentoKai.ligar(this); EvolucaoAutomatica.ligar(this); }, 1500);
@@ -262,9 +291,29 @@ public class OverlayService extends Service {
                     : "Não consegui mexer no flash agora, Criador.");
             return START_STICKY;
         }
+        if (ACAO_TRADUTOR_OUVIR.equals(acao)) {
+            // V95: ouve no idioma de entrada do tradutor e entrega o
+            // texto ao chat (nao vira comando do Kai).
+            String idioma = intent.getStringExtra("idioma");
+            idiomaReconhecimento = idioma != null ? idioma : "pt-BR";
+            modoTradutor = true;
+            aguardandoComando = true; ouvindoNome = false;
+            if (reconhecedor != null) {
+                try { reconhecedor.cancel(); } catch (Exception ignorado) { }
+            }
+            escutando = false;
+            ligarVozDoKai();
+            return START_STICKY;
+        }
         if (ACAO_VOZ.equals(acao)) {
             String falar = intent.getStringExtra("falar");
-            if (falar != null) falarTextoKai(falar); else ligarVozDoKai();
+            String idioma = intent.getStringExtra("idioma");
+            if (falar != null && idioma != null) {
+                falarTextoKaiIdioma(falar, idioma);
+            } else if (falar != null && intent.getBooleanExtra("chat", false)) {
+                falarTextoChat(falar);
+            } else if (falar != null) falarTextoKai(falar);
+            else ligarVozDoKai();
         } else if (ACAO_FALAR.equals(acao)) {
             aguardandoComando = true; ouvindoNome = false; ligarVozDoKai();
         } else if (ACAO_LIVE.equals(acao)) {
@@ -424,7 +473,9 @@ public class OverlayService extends Service {
                         if (moveu) {
                             Point t = tela();
                             params.x = clamp(px0 + dx, 0, t.x - v.getWidth());
-                            params.y = clamp(py0 + dy, 0, t.y - v.getHeight());
+                            // V94: nunca estaciona na faixa do gesto inferior
+                            params.y = clamp(py0 + dy, 0,
+                                    t.y - v.getHeight() - Ui.dp(OverlayService.this, 48));
                             wm.updateViewLayout(janelaAtual, params);
                             if (podeDesligarNoX) {
                                 // Arrastando pra parte de baixo: aparece o X.
@@ -570,7 +621,53 @@ public class OverlayService extends Service {
             return MeshKai.abrirContato(OverlayService.this, tipo, destino, texto);
         }
         @JavascriptInterface public void falarTexto(String texto) {
-            new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
+            new Handler(Looper.getMainLooper()).post(() -> falarTextoChat(texto));
+        }
+        // ---- V95 tradutor no chat (telinha) ----
+        @JavascriptInterface public void abrirV95() {
+            Intent i = new Intent(OverlayService.this, V95Activity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        }
+        @JavascriptInterface public void traduzirV95(
+                String texto, String de, String para, String id) {
+            TradutorKorvil.traduzir(OverlayService.this, texto, de, para,
+                    new TradutorKorvil.Retorno() {
+                @Override public void ok(String t) {
+                    entregarTraducao(id, t, null);
+                }
+                @Override public void erro(String m) {
+                    entregarTraducao(id, null, m);
+                }
+            });
+        }
+        private void entregarTraducao(String id, String texto, String erro) {
+            String js = "window.__korvilTraducao&&window.__korvilTraducao("
+                    + org.json.JSONObject.quote(id) + ","
+                    + (texto == null ? "null" : org.json.JSONObject.quote(texto))
+                    + "," + (erro == null ? "null"
+                            : org.json.JSONObject.quote(erro)) + ")";
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (chatWeb != null) chatWeb.evaluateJavascript(js, null);
+            });
+        }
+        @JavascriptInterface public void falarTextoIdioma(
+                String texto, String idioma) {
+            new Handler(Looper.getMainLooper()).post(
+                    () -> falarTextoKaiIdioma(texto, idioma));
+        }
+        @JavascriptInterface public void falarIdiomaEntrada(String idioma) {
+            Intent i = new Intent(OverlayService.this, OverlayService.class);
+            i.setAction(ACAO_TRADUTOR_OUVIR);
+            i.putExtra("idioma", idioma);
+            startService(i);
+        }
+        @JavascriptInterface public void definirTradutorAuto(
+                String de, String para, boolean auto) {
+            TradutorKorvil.prefs(OverlayService.this).edit()
+                    .putString("trad_de", de)
+                    .putString("trad_para", para)
+                    .putBoolean("trad_auto", auto).apply();
         }
         @JavascriptInterface public void sincronizarPonte(String texto) {
             // V71: digitado no chat tambem sincroniza sozinho.
@@ -587,6 +684,21 @@ public class OverlayService extends Service {
 
     private void mostrarChatKai() {
         BordasNeon.reabrirDoX(this);
+        // V112 UM chat so: dentro do KORVIL vale o chat do index;
+        // caixa nativa so fora. Sem duplicar caixa/K/topo/botoes.
+        if (BordasNeon.dentroDoApp()) {
+            if (janelaAtual != null && janelaAtual == chatCaixa) {
+                try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+                janelaAtual = null;
+            }
+            Intent app = new Intent(this, MainActivity.class);
+            app.setAction(MainActivity.ACAO_ASSISTENTE);
+            app.putExtra("abrir_chat_kai", true);
+            app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            try { startActivity(app); } catch (Exception ignorado) { }
+            return;
+        }
         if (!Settings.canDrawOverlays(this)) {
             Intent app = new Intent(this, MainActivity.class);
             app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -603,29 +715,24 @@ public class OverlayService extends Service {
             chatCaixa.setBackground(Ui.painel(this));
             chatCaixa.setPadding(Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
 
+            // V116: igual ao chat do index, um so de cada. A caixa nativa
+            // NAO tem topo proprio (sem segundo K-A.I, sem segunda
+            // engrenagem, sem segundo X, sem Video duplicado): vale o
+            // cabecalho do proprio index. Aqui so a barrinha de arrastar
+            // e o minimizar da janela flutuante.
             LinearLayout topo = new LinearLayout(this);
             topo.setOrientation(LinearLayout.HORIZONTAL);
-            anelChat = new AnelKai(this);
-            anelChat.definirEstado(estadoAnel);
-            topo.addView(anelChat, new LinearLayout.LayoutParams(
-                    Ui.dp(this, 30), Ui.dp(this, 30)));
             TextView titulo = new TextView(this);
-            titulo.setText("K-A.I  (arraste para mover)");
+            titulo.setText("arraste para mover");
             titulo.setTextColor(Ui.PRATA);
-            titulo.setTextSize(12);
+            titulo.setTextSize(11);
             titulo.setLayoutParams(new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-            Button btnVideo = Ui.botao(this, "Vídeo");
             Button btnMin = Ui.botao(this, "—");
-            Button btnFechar = Ui.botao(this, "✕");
             topo.addView(titulo);
-            topo.addView(btnVideo);
             topo.addView(btnMin);
-            topo.addView(btnFechar);
             chatCaixa.addView(topo);
-            btnVideo.setOnClickListener(v -> mostrarPlayer());
             btnMin.setOnClickListener(v -> mostrarBolha());
-            btnFechar.setOnClickListener(v -> fecharAplicativoTodo());
             tornarArrastavel(topo, true, null);
             tornarArrastavel(titulo, true, null);
 
@@ -643,7 +750,7 @@ public class OverlayService extends Service {
                 }
             });
             chatWeb.getSettings().setCacheMode(
-                    android.webkit.WebSettings.LOAD_CACHE_ELSE_NETWORK);
+                    android.webkit.WebSettings.LOAD_NO_CACHE);
             chatWeb.setWebViewClient(new WebViewClient() {
                 @Override
                 public void onReceivedError(WebView v,
@@ -666,9 +773,14 @@ public class OverlayService extends Service {
                         + "padding:0!important;height:100%!important}"
                         + "#kaiPanel{position:fixed!important;inset:0!important;width:auto!important;"
                         + "height:auto!important;transform:none!important;opacity:1!important;"
-                        + "pointer-events:auto!important}';"
+                        + "pointer-events:auto!important}"
+                        + ".kai-top{display:none!important}body::before{content:none!important;display:none!important}';"
                         + "document.head.appendChild(st);"
-                        + "document.body.innerHTML='';document.body.appendChild(p);"
+                        + "var resto=document.createElement('div');"
+                        + "resto.style.display='none';"
+                        + "Array.prototype.slice.call(document.body.childNodes)"
+                        + ".forEach(function(n){if(n!==p&&!n.contains(p))resto.appendChild(n);});"
+                        + "document.body.appendChild(resto);document.body.appendChild(p);"
                         + "p.classList.add('open');p.setAttribute('aria-hidden','false');"
                         + "var msgs=document.getElementById('kaiMsgs');"
                         + "if(msgs&&!msgs.children.length){var d=document.createElement('div');"
@@ -680,12 +792,18 @@ public class OverlayService extends Service {
                         + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"
                         + "if(window.KorvilTelinha)KorvilTelinha.fecharTudoKai();},true);}"
                         + "})()", null);
-                    v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA, null);
+                    v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA
+                            + Ui.JS_TRADUTOR_V95, null);
                 }
             });
             chatCaixa.addView(chatWeb, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-            chatWeb.loadUrl(MainActivity.INDEX_URL);
+            chatWeb.loadUrl(MainActivity.INDEX_URL + "?telinha=1");
+        } else if (janelaAtual != chatCaixa && chatWeb != null) {
+            // V116: reabrir busca o index novo do repositorio, sem ficar
+            // preso na copia velha da primeira abertura (bug do chat que
+            // nao atualizava fora do index). Configuracoes/cofre intactos.
+            chatWeb.loadUrl(MainActivity.INDEX_URL + "?telinha=1");
         }
 
         WindowManager.LayoutParams p = novosParams(largura, altura, true);
@@ -995,8 +1113,11 @@ public class OverlayService extends Service {
                     });
                     if (falaPendente != null) {
                         String texto = falaPendente;
+                        String idioma = falaPendenteIdioma;
                         falaPendente = null;
-                        falarTextoKai(texto);
+                        falaPendenteIdioma = null;
+                        if (idioma != null) falarTextoKaiIdioma(texto, idioma);
+                        else falarTextoKai(texto);
                         return;
                     }
                 }
@@ -1023,7 +1144,8 @@ public class OverlayService extends Service {
     private boolean semVozAgora() {
         // Voz so: chamou "Kai" e esta conversando em tempo real, ou
         // telinha na frente usando so ele. Fora isso, so resumo.
-        boolean tempoReal = aguardandoComando || conversaLive;
+        boolean tempoReal = aguardandoComando || conversaLive
+                || System.currentTimeMillis() < janelaRespostaKonversaAte;
         // Nao chamou ele: nao responde em voz, so mensagem resumida
         // na notificacao do menu. Voz so conversando em tempo real
         // depois de chamar "Kai" (ou prioridade, ver falarPrioridade).
@@ -1178,8 +1300,46 @@ public class OverlayService extends Service {
         agenda.postDelayed(vigiarLigacaoDuranteFala, 700);
     }
 
+    /** V95: resposta do chat; se o tradutor automatico estiver ligado
+     *  com destino diferente de portugues, a voz sai traduzida no
+     *  idioma destino (texto traduzido aparece no chat pelo JS). */
+    private void falarTextoChat(String texto) {
+        android.content.SharedPreferences p = TradutorKorvil.prefs(this);
+        String para = p.getString("trad_para", "en");
+        if (p.getBoolean("trad_auto", false) && para != null
+                && !"pt".equals(para) && texto != null
+                && !texto.trim().isEmpty()) {
+            TradutorKorvil.traduzir(this, texto, "pt", para,
+                    new TradutorKorvil.Retorno() {
+                @Override public void ok(String t) {
+                    new Handler(Looper.getMainLooper()).post(() ->
+                            falarTextoKaiIdioma(t,
+                                    TradutorKorvil.localeDe(para)));
+                }
+                @Override public void erro(String m) {
+                    new Handler(Looper.getMainLooper()).post(
+                            () -> falarTextoKai(texto));
+                }
+            });
+            return;
+        }
+        falarTextoKai(texto);
+    }
+
     private void falarTextoKai(String texto) {
+        falarTextoKaiIdioma(texto, "pt-BR");
+    }
+
+    private void falarTextoKaiIdioma(String texto, String idioma) {
         if (texto == null || texto.trim().isEmpty()) return;
+        // K-ONVERSA: dica/aviso curto conforme o assunto vai junto
+        // da resposta (nunca por cima da fala dele).
+        if (dicaPendenteKonversa != null && "pt-BR".equals(idioma)
+                && System.currentTimeMillis() - dicaPendenteQuando < 90000L
+                && !texto.contains(dicaPendenteKonversa)) {
+            texto = texto.trim() + " " + dicaPendenteKonversa;
+            dicaPendenteKonversa = null;
+        }
         if (semVozAgora()) {
             notificarResumoSemVoz(texto);
             if (!Automacoes.botaoVozLigado(this)) {
@@ -1206,11 +1366,18 @@ public class OverlayService extends Service {
         if (voz != null && vozPronta) {
             falando = true;
             ultimoTextoFalado = texto;
+            int r = voz.setLanguage(Locale.forLanguageTag(
+                    idioma != null ? idioma : "pt-BR"));
+            if (r == TextToSpeech.LANG_MISSING_DATA
+                    || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                voz.setLanguage(new Locale("pt", "BR"));
+            }
             voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "kai");
             agenda.removeCallbacks(vigiarLigacaoDuranteFala);
             agenda.postDelayed(vigiarLigacaoDuranteFala, 700);
         } else {
             falaPendente = texto;
+            falaPendenteIdioma = idioma;
             agenda.postDelayed(retomarEscuta, 4000);
         }
     }
@@ -1242,19 +1409,56 @@ public class OverlayService extends Service {
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         if (!SpeechRecognizer.isRecognitionAvailable(this)) return;
         if (reconhecedor == null) {
-            usandoNoAparelho = Build.VERSION.SDK_INT >= 31
+            usandoNoAparelho = !semNoAparelho && Build.VERSION.SDK_INT >= 31
                     && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
-            reconhecedor = usandoNoAparelho
-                    ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+            if (usandoNoAparelho) {
+                reconhecedor = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+            } else {
+                // Nunca o nosso proprio servico (ele negava/loopava):
+                // escolhe um reconhecedor de outro app (sistema/Google).
+                android.content.ComponentName externo = null;
+                try {
+                    for (android.content.pm.ResolveInfo ri : getPackageManager()
+                            .queryIntentServices(new Intent(
+                            "android.speech.RecognitionService"), 0)) {
+                        if (!getPackageName().equals(ri.serviceInfo.packageName)) {
+                            externo = new android.content.ComponentName(
+                                ri.serviceInfo.packageName, ri.serviceInfo.name);
+                            break;
+                        }
+                    }
+                } catch (Exception ignorado) { }
+                reconhecedor = externo != null
+                    ? SpeechRecognizer.createSpeechRecognizer(this, externo)
                     : SpeechRecognizer.createSpeechRecognizer(this);
+            }
             reconhecedor.setRecognitionListener(new RecognitionListener() {
                 @Override public void onResults(Bundle r) {
                     escutando = false;
                     falhasSeguidas = 0;
                     ArrayList<String> lista =
                             r.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    if (lista != null && !lista.isEmpty()) ouviu(lista.get(0));
-                    else agendarEscuta(350);
+                    if (lista != null && !lista.isEmpty()) {
+                        // K-ONVERSA: entre as alternativas, se alguma
+                        // chamou "Kai" (pronuncia do dicionario), vale
+                        // ela; senao a primeira, como sempre.
+                        String escolhida = lista.get(0);
+                        if (!aguardandoComando && !conversaLive
+                                && !coletandoComando) {
+                            for (String alt : lista) {
+                                if (alt != null
+                                        && KonversaVoz.chamouKai(alt)) {
+                                    escolhida = alt;
+                                    break;
+                                }
+                            }
+                        }
+                        ouviu(escolhida);
+                    } else if (coletandoComando) {
+                        // Silencio no meio da coleta: continua ouvindo
+                        // ate fechar os 3s sem falar.
+                        agendarEscuta(300);
+                    } else agendarEscuta(350);
                 }
                 @Override public void onError(int erro) {
                     escutando = false;
@@ -1270,7 +1474,7 @@ public class OverlayService extends Service {
                         // Sem pt-BR no aparelho: volta para o reconhecedor
                         // do sistema (online) em vez de ficar surdo.
                         destruirReconhecedor();
-                        usandoNoAparelho = false;
+                        usandoNoAparelho = false; semNoAparelho = true;
                         agendarEscuta(600);
                         return;
                     }
@@ -1293,6 +1497,13 @@ public class OverlayService extends Service {
                     if (aguardandoComando || conversaLive) {
                         definirEstadoAnel(AnelKai.FIXO);
                     }
+                    // K-ONVERSA: ele comecou a falar o comando; o
+                    // relogio dos 3s de silencio recomeca daqui e o
+                    // Kai nao fala nada por cima.
+                    if (coletandoComando) {
+                        ultimaFalaComando = System.currentTimeMillis();
+                        reagendarExecucaoAposSilencio();
+                    }
                 }
                 @Override public void onRmsChanged(float v) { }
                 @Override public void onBufferReceived(byte[] b) { }
@@ -1302,13 +1513,27 @@ public class OverlayService extends Service {
                     }
                 }
                 @Override public void onPartialResults(Bundle p) {
-                    if (aguardandoComando || conversaLive) return;
                     ArrayList<String> lista = p.getStringArrayList(
                             SpeechRecognizer.RESULTS_RECOGNITION);
-                    if (lista == null) return;
+                    if (lista == null || lista.isEmpty()) return;
+                    if (coletandoComando || aguardandoComando
+                            || conversaLive) {
+                        // K-ONVERSA: comando ativo, escuta continua
+                        // sem interromper. Parcial novo = ele ainda
+                        // esta falando: acumula e empurra os 3s.
+                        if (!modoTradutor && !aguardandoCodigoKorvil
+                                && !aguardandoConfirmacaoEvolucao) {
+                            String parcial = lista.get(0);
+                            if (parcial != null
+                                    && parcial.trim().length() > 1) {
+                                acumularComando(parcial.trim());
+                            }
+                        }
+                        return;
+                    }
                     for (String parcial : lista) {
-                        if (parcial != null && chamouKai(
-                                ComandosKai.normalizar(parcial))) {
+                        if (parcial != null
+                                && KonversaVoz.chamouKai(parcial)) {
                             escutando = false;
                             try { reconhecedor.cancel(); }
                             catch (Exception ignorado) { }
@@ -1323,12 +1548,30 @@ public class OverlayService extends Service {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,
                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR");
+        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, idiomaReconhecimento);
         i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
         i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1200L);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
-        i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
+        // K-ONVERSA: ouvindo o nome, resposta rapida; comando ativo,
+        // 3s de silencio para fechar (pausa curta nao corta). Alguns
+        // reconhecedores ignoram estes extras: a coleta com relogio
+        // proprio (executarAposSilencio) garante os 3s mesmo assim.
+        boolean comandoAtivo = coletandoComando || aguardandoComando
+                || conversaLive;
+        if (modoTradutor) {
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1200L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
+        } else if (comandoAtivo) {
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 0L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,
+                    KonversaVoz.silencioMs());
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,
+                    KonversaVoz.silencioMs());
+        } else {
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 0L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 600L);
+        }
         try {
             escutando = true;
             reconhecedor.startListening(i);
@@ -1352,14 +1595,119 @@ public class OverlayService extends Service {
         escutando = false;
     }
 
-    /** "Kai" como palavra (aceita o que o reconhecedor costuma ouvir:
-     *  kai, caí/cai, k ai) sem disparar no meio de outra palavra. */
-    static boolean chamouKai(String baixa) {
-        if (baixa == null) return false;
-        for (String palavra : baixa.split("[^a-z0-9]+")) {
-            if (palavra.equals("kai") || palavra.equals("cai")) return true;
+    /** "Kai" como chamada (K-ONVERSA): pronuncias do dicionario
+     *  konversa/dicionario.json (kai, cai/caí, kái, kay, cay, kaii,
+     *  "k ai", "ei kai"...) sem falso positivo grosseiro: "ele cai
+     *  amanha" nao acorda. */
+    static boolean chamouKai(String frase) {
+        return KonversaVoz.chamouKai(frase);
+    }
+
+    // ---------- K-ONVERSA: coleta sem interromper + 3s ----------
+    private void iniciarColeta(boolean confirmacao) {
+        coletandoComando = true;
+        coletandoConfirmacao = confirmacao;
+        comandoAcumulado.setLength(0);
+        segmentoAtualComando = "";
+        ultimaFalaComando = System.currentTimeMillis();
+        definirEstadoAnel(AnelKai.PULSANDO);
+    }
+
+    /** Parcial do reconhecedor: ele ainda esta falando. */
+    private void acumularComando(String parcial) {
+        if (!coletandoComando) {
+            iniciarColeta(aguardandoConfirmacaoKonversa);
         }
-        return baixa.contains("k ai");
+        segmentoAtualComando = parcial;
+        ultimaFalaComando = System.currentTimeMillis();
+        definirEstadoAnel(AnelKai.FIXO);
+        reagendarExecucaoAposSilencio();
+    }
+
+    /** Trecho fechado pelo reconhecedor; pode vir continuacao. */
+    private void acumularTrechoFinal(String trecho) {
+        if (!coletandoComando) {
+            iniciarColeta(aguardandoConfirmacaoKonversa);
+        }
+        String t = trecho == null ? "" : trecho.trim();
+        if (!t.isEmpty()) {
+            String atual = comandoAcumulado.toString();
+            if (atual.isEmpty() || t.startsWith(atual)) {
+                comandoAcumulado.setLength(0);
+                comandoAcumulado.append(t);
+            } else if (!atual.endsWith(t)) {
+                comandoAcumulado.append(' ').append(t);
+            }
+        }
+        segmentoAtualComando = "";
+        if (ultimaFalaComando == 0L) {
+            ultimaFalaComando = System.currentTimeMillis();
+        }
+        reagendarExecucaoAposSilencio();
+        // Continua ouvindo: se ele retomar dentro dos 3s, acumula
+        // na mesma coleta em vez de executar cortado.
+        agendarEscuta(300);
+    }
+
+    private void reagendarExecucaoAposSilencio() {
+        agenda.removeCallbacks(executarAposSilencio);
+        long espera = ultimaFalaComando + KonversaVoz.silencioMs()
+                - System.currentTimeMillis();
+        agenda.postDelayed(executarAposSilencio, Math.max(300L, espera));
+    }
+
+    private void executarColetaAposSilencio() {
+        if (!coletandoComando) return;
+        String comando = (comandoAcumulado.toString() + " "
+                + segmentoAtualComando).trim().replaceAll("\\s+", " ");
+        boolean confirmacao = coletandoConfirmacao;
+        coletandoComando = false;
+        coletandoConfirmacao = false;
+        comandoAcumulado.setLength(0);
+        segmentoAtualComando = "";
+        ultimaFalaComando = 0L;
+        if (comando.isEmpty()) {
+            // Chamou e nao falou nada: volta a ouvir o nome, sem
+            // inventar comando e sem falar por cima.
+            aguardandoComando = conversaLive;
+            ouvindoNome = !conversaLive;
+            definirEstadoAnel(AnelKai.PARADO);
+            agendarEscuta(300);
+            return;
+        }
+        if (confirmacao || aguardandoConfirmacaoKonversa) {
+            responderConfirmacaoKonversa(comando);
+            return;
+        }
+        aguardandoComando = conversaLive;
+        ouvindoNome = !conversaLive;
+        executarComando(comando);
+    }
+
+    private void responderConfirmacaoKonversa(String resposta) {
+        Boolean sim = KonversaVoz.respostaConfirmacao(
+                ComandosKai.normalizar(resposta));
+        String pendente = comandoPendenteConfirmacao;
+        if (sim == null) {
+            // Nao entendeu a resposta: pergunta de novo, nao executa.
+            aguardandoComando = true; ouvindoNome = false;
+            falarTextoKai("Não entendi, Criador. Tem certeza? "
+                    + "Fala sim ou não.");
+            return;
+        }
+        aguardandoConfirmacaoKonversa = false;
+        comandoPendenteConfirmacao = null;
+        if (!sim || pendente == null) {
+            aguardandoComando = conversaLive;
+            ouvindoNome = !conversaLive;
+            falarTextoKai("Beleza, Criador. Não fiz nada.");
+            agendarEscuta(600);
+            return;
+        }
+        confirmacaoKonversaDada = true;
+        aguardandoComando = conversaLive;
+        ouvindoNome = !conversaLive;
+        executarComando(pendente);
     }
 
     private void bipar() {
@@ -1721,18 +2069,49 @@ public class OverlayService extends Service {
 
     private void ouviu(String frase) {
         String f = frase == null ? "" : frase.trim();
-        String baixa = ComandosKai.normalizar(f);
-        if (aguardandoComando || conversaLive) {
-            aguardandoComando = conversaLive;
-            ouvindoNome = !conversaLive;
-            executarComando(f);
+        if (modoTradutor) {
+            // V95: fala do tradutor vai para o chat traduzir; nao e comando.
+            modoTradutor = false;
+            idiomaReconhecimento = "pt-BR";
+            aguardandoComando = false;
+            ouvindoNome = true;
+            String js = "window.__korvilFalaTradutor&&window.__korvilFalaTradutor("
+                    + org.json.JSONObject.quote(f) + ")";
+            if (TelaService.webApp != null) {
+                TelaService.webApp.evaluateJavascript(js, null);
+            }
+            if (chatWeb != null) chatWeb.evaluateJavascript(js, null);
+            agendarEscuta(600);
             return;
         }
-        if (!chamouKai(baixa)) { agendarEscuta(300); return; }
-        int pos = Math.max(baixa.indexOf("kai"), baixa.indexOf("cai"));
-        String resto = pos < 0 ? "" : f.substring(
-                Math.min(f.length(), pos + 3))
-                .replaceAll("^[\\s,.:;!-]+", "").trim();
+        String baixa = ComandosKai.normalizar(f);
+        if (aguardandoComando || conversaLive || coletandoComando) {
+            // Fluxos proprios antigos seguem imediatos (codigo falado
+            // e confirmacao da evolucao); o comando comum entra na
+            // coleta K-ONVERSA: escuta sem interromper e so executa
+            // apos 3s de silencio.
+            if (aguardandoCodigoKorvil || aguardandoConfirmacaoEvolucao) {
+                aguardandoComando = conversaLive;
+                ouvindoNome = !conversaLive;
+                executarComando(f);
+                return;
+            }
+            acumularTrechoFinal(f);
+            return;
+        }
+        if (!KonversaVoz.chamouKai(f)) { agendarEscuta(300); return; }
+        // Uma chamada so: parcial e final da mesma fala nao bipam
+        // duas vezes nem abrem duas coletas.
+        long agora = System.currentTimeMillis();
+        if (agora - ultimoWakeKai < 2500L) { agendarEscuta(300); return; }
+        ultimoWakeKai = agora;
+        String resto = KonversaVoz.restoAposKai(f);
+        boolean telaDesligada = false;
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager)
+                    getSystemService(POWER_SERVICE);
+            telaDesligada = pm != null && !pm.isInteractive();
+        } catch (Exception ignorado) { }
         // Falou "Kai": ele aparece na telinha de novo, em qualquer
         // lugar, dentro ou fora de qualquer app do celular.
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
@@ -1740,13 +2119,34 @@ public class OverlayService extends Service {
                 .putBoolean("escuta_kai", true).apply();
         mostrarChatKai();
         definirEstadoAnel(AnelKai.PULSANDO);
-        bipar();
+        janelaRespostaKonversaAte = System.currentTimeMillis() + 120000L;
+        bipar(); // bipe curto, um so, ao acordar
         desativarStandBy(); // acende a tela p/ ele ver que ouviu
+        aguardandoComando = true; ouvindoNome = false;
+        if (telaDesligada) {
+            // Tela desligada: liga a tela (turnScreenOn/
+            // showWhenLocked) e pergunta o que ele quer fazer.
+            try {
+                Intent acordar = new Intent(this,
+                        KonversaAcordarActivity.class);
+                acordar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(acordar);
+            } catch (Exception ignorado) { }
+        }
         if (resto.length() > 2) {
-            executarComando(resto);
+            // Comando na mesma frase: coleta e espera os 3s de
+            // silencio (ele pode continuar falando), sem perguntar
+            // por cima do que ele ja disse.
+            iniciarColeta(false);
+            acumularTrechoFinal(resto);
         } else {
-            aguardandoComando = true; ouvindoNome = false;
-            falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
+            // Comando ativo: pergunta curta depois do bipe e escuta
+            // continua; a escuta volta quando a pergunta termina.
+            final String pergunta = telaDesligada
+                    ? KonversaVoz.PERGUNTA_TELA_DESLIGADA
+                    : KonversaVoz.PERGUNTA_TELA_LIGADA;
+            agenda.postDelayed(() -> falarTextoKai(pergunta), 400);
+            agenda.postDelayed(this::escutar, 2600);
         }
     }
 
@@ -1754,10 +2154,51 @@ public class OverlayService extends Service {
      *  para as APIs configuradas no chat, com resposta falada. */
     private void executarComando(String comando) {
         definirEstadoAnel(AnelKai.GIRANDO);
+        janelaRespostaKonversaAte = System.currentTimeMillis() + 120000L;
+        KonversaAcordarActivity.fecharSeAberta();
         String baixa = ComandosKai.normalizar(comando);
+        // K-ONVERSA: "tem certeza?" so em acao destrutiva/
+        // irreversivel/enviar/postar/apagar (fluxo.json). Comando
+        // comum executa direto, sem pergunta. Codigo falado e
+        // confirmacao da evolucao tem fluxo proprio, nao entram.
+        if (!confirmacaoKonversaDada && !aguardandoCodigoKorvil
+                && !aguardandoConfirmacaoEvolucao
+                && !baixa.startsWith("desbloquear")
+                && KonversaVoz.ehDestrutivo(baixa)) {
+            comandoPendenteConfirmacao = comando;
+            aguardandoConfirmacaoKonversa = true;
+            aguardandoComando = true; ouvindoNome = false;
+            String aviso = KonversaVoz.dicaPara(baixa);
+            falarTextoKai("Tem certeza, Criador? Você pediu: "
+                    + comando + ". Fala sim ou não."
+                    + (aviso != null ? " " + aviso : ""));
+            agenda.postDelayed(this::escutar, 3200);
+            return;
+        }
+        confirmacaoKonversaDada = false;
+        // Dica/aviso curto conforme o assunto, junto da resposta.
+        String dica = KonversaVoz.dicaPara(baixa);
+        if (dica != null) {
+            dicaPendenteKonversa = dica;
+            dicaPendenteQuando = System.currentTimeMillis();
+        }
+        // V95 central de conexoes: "manda mensagem no WhatsApp...",
+        // "le meu Gmail", "posta no Instagram..." abre a central com
+        // o comando pronto; enviar/postar so com confirmacao dele la.
+        if (ConexoesKorvil.ehComandoConexao(comando)) {
+            Intent central = new Intent(this, V95Activity.class);
+            central.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            central.putExtra("comando_conexao", comando);
+            startActivity(central);
+            falarTextoKai("Abri a central de conexoes com o comando "
+                    + "pronto, Criador. Confirma la antes de enviar "
+                    + "ou postar; eu nao envio sozinho.");
+            return;
+        }
         // V71: tudo que falar pro Kai sincroniza sozinho na ponte
         // (nunca o codigo/senha falado, nunca confirmacao curta).
-        if (!aguardandoCodigoKorvil && !aguardandoConfirmacaoEvolucao) {
+        if (!aguardandoCodigoKorvil && !aguardandoConfirmacaoEvolucao
+                && !baixa.startsWith("desbloquear")) {
             br.com.korvil.kl.telinha.PonteKai.registrarAutomatico(this, comando);
         }
         if (aguardandoConfirmacaoEvolucao) {
@@ -1823,17 +2264,31 @@ public class OverlayService extends Service {
             // Kai, capturada, guardada nem digitada pelo app: para
             // entrar no celular e digital/senha manual/estender
             // desbloqueio. O KORVIL abre por cima do bloqueio.
-            if (CodigoKorvil.temCodigo(this)) {
+            String restoSenha = baixa.replaceFirst(
+                    "^desbloquear( tela)?\\s*", "").trim();
+            if (CodigoKorvil.temCodigo(this) && !restoSenha.isEmpty()) {
+                // "Kai, desbloquear tela <senha>" numa frase só.
+                if (CodigoKorvil.conferir(this, codigoFalado(restoSenha))) {
+                    desativarStandBy();
+                    falarPrioridade("Certo, vou abrir. "
+                            + "Desbloqueado pra voce, Criador.");
+                    abrirEvolucoes();
+                } else {
+                    falarPrioridade("Senha diferente, Criador. Nao abri. "
+                            + "Chama Kai e fala desbloquear tela de novo.");
+                }
+            } else if (CodigoKorvil.temCodigo(this)) {
                 aguardandoCodigoKorvil = true;
                 desativarStandBy();
                 aguardandoComando = true; ouvindoNome = false;
-                falarPrioridade("Fala tua senha do KORVIL, Criador.");
+                falarPrioridade("Fala tua senha, Criador.");
                 escutar();
             } else {
-                falarPrioridade("Certo, vou abrir por cima do bloqueio, "
-                        + "Criador. Depois configura teu codigo do KORVIL "
-                        + "nas permissoes: numeros, letras ou sinais. "
-                        + "A senha do celular nunca me fala.");
+                falarPrioridade("Ainda nao tem senha configurada, Criador. "
+                        + "Vou abrir por cima do bloqueio; depois, com o "
+                        + "celular aberto, configura no campo Desbloquear "
+                        + "tela, configurar senha, nas permissoes do Kai: "
+                        + "numeros, letras ou simbolos, so hash no aparelho.");
                 abrirEvolucoes();
             }
             return;
@@ -1952,6 +2407,54 @@ public class OverlayService extends Service {
                     + "Libera cada uma uma vez.");
             return;
         }
+        // K-ONVERSA + memoria: comando conhecido resolve local na
+        // hora, sem esperar API; memoria dos repositorios sincroniza
+        // online e responde offline com fonte; navegador so quando
+        // ele pedir coisa externa.
+        String rapida = KonversaVoz.respostaRapidaLocal(this, baixa);
+        if (rapida != null) {
+            falarTextoKai(rapida);
+            escutar();
+            return;
+        }
+        if ((baixa.contains("sincroniza") || baixa.contains("atualiza")
+                || baixa.contains("baixa"))
+                && (baixa.contains("memoria") || baixa.contains("repositorio"))) {
+            falarTextoKai("Sincronizando a memória dos repositórios, "
+                    + "Criador.");
+            new Thread(() -> {
+                String resultado = MemoriaRepo.sincronizar(
+                        OverlayService.this, true);
+                agenda.post(() -> falarTextoKai(resultado));
+            }).start();
+            return;
+        }
+        if (baixa.contains("memoria")
+                && (baixa.contains("estado") || baixa.contains("status")
+                        || baixa.contains("quantos arquivos")
+                        || baixa.contains("offline"))) {
+            falarTextoKai(MemoriaRepo.estado(this));
+            escutar();
+            return;
+        }
+        if (baixa.startsWith("pesquisa na internet")
+                || baixa.startsWith("pesquisar na internet")
+                || baixa.startsWith("procura na internet")
+                || baixa.startsWith("abre o navegador")
+                || baixa.startsWith("abrir o navegador")
+                || baixa.startsWith("abre o google")) {
+            String busca = comando.replaceAll(
+                    "(?i)^(pesquisa|pesquisar|procura|procurar) na internet\\s*",
+                    "").replaceAll(
+                    "(?i)^(abre|abrir) (o )?(navegador|google)( e )?"
+                            + "(pesquisa|procura)?\\s*", "").trim();
+            if (busca.isEmpty()) busca = comando;
+            boolean abriu = MemoriaRepo.abrirNavegador(this, busca);
+            falarTextoKai(abriu
+                    ? "Abrindo o navegador para: " + busca + ", Criador."
+                    : "Não consegui abrir o navegador agora, Criador.");
+            return;
+        }
         if (ComandosKai.executar(this, baixa, comando, this::falarTextoKai)) {
             escutar();
             return;
@@ -1977,6 +2480,42 @@ public class OverlayService extends Service {
             falarTextoKai("Beleza, Criador. Me chama pelo nome.");
             return;
         }
+        // Precisao: busca local na memoria dos repositorios ANTES
+        // de responder; achou, responde com a fonte do arquivo.
+        String daMemoria = MemoriaRepo.responderDaMemoria(this, comando);
+        if (daMemoria != null && KonversaVoz.ehPergunta(baixa)) {
+            mostrarChatKai();
+            falarTextoKai(daMemoria);
+            escutar();
+            return;
+        }
+        if (!MemoriaRepo.online(this)) {
+            // Offline nao acessa internet/API: se nao e comando
+            // local nem esta na memoria, pergunta em vez de inventar
+            // (o chat com API continua disponivel quando voltar).
+            if (daMemoria != null) {
+                mostrarChatKai();
+                falarTextoKai(daMemoria);
+            } else {
+                falarTextoKai(MemoriaRepo.naoAchei(this, comando));
+            }
+            escutar();
+            return;
+        }
+        // Online: APIs ja configuradas no chat (chave so no cofre)
+        // complementam a memoria local, com ordem de nao inventar.
+        if (KonversaVoz.ehPergunta(baixa)) {
+            enviarParaChat("Responde com altissima precisao, sem "
+                    + "inventar nada: se nao souber ou nao achar, diz "
+                    + "que nao sabe e pergunta. "
+                    + (daMemoria != null
+                            ? "Memoria local dos repositorios: "
+                                    + daMemoria + " "
+                            : "Nao achei na memoria local dos "
+                                    + "repositorios. ")
+                    + "Pergunta do Criador: " + comando);
+            return;
+        }
         enviarParaChat(comando);
     }
 
@@ -1994,7 +2533,7 @@ public class OverlayService extends Service {
         {"evolucoes", "Evoluções", "Evoluções de 3 em 3 minutos e resumo de hora em hora.", "evolucao_3min", "1"},
         {"nativo", "Funcao nativa KORVIL", "Menu KORVIL no lugar do nativo. Padrao ligada; desligar devolve o nativo. Precisa: exibir sobre outros apps + acessibilidade.", "funcao_nativa", "1"},
         {"barrinha", "Barrinha animada de cima", "DESATIVADA por padrao: so aparece se ativar aqui. Desativar some na hora.", "barra_topo_v73", "0"},
-        {"voz", "Chamar K-A.I por voz", "Escuta contínua do nome Kai, bip e resposta.", "escuta_kai", "1"},
+        {"voz", "Chamar K-A.I por voz (K-ONVERSA)", "Fala Kai uma vez: bipe curto, tela desligada liga e pergunta o que quer fazer, escuta o comando sem interromper e executa após 3s de silêncio. Tem certeza só no destrutivo/enviar/postar/apagar. Memória dos repositórios offline com fonte; não inventa. Limite: tela apagada depende de permissão, serviço em primeiro plano e do aparelho; app morto pelo sistema não é 100%.", "escuta_kai", "1"},
         {"despertador", "Despertador falante", "Bipa e fala bom dia, a hora e os avisos.", "despertador_falante", "0"},
         {"mensagens", "Mensagens e avisos", "Ler, avisar e responder quando você mandar.", "ler_mensagens", "0"},
         {"lugar", "Rotinas por lugar", "Chegar/sair de um lugar salvo dispara a rotina.", "rotinas_lugar", "0"},
@@ -2075,6 +2614,16 @@ public class OverlayService extends Service {
             Button paginaCompleta = Ui.botao(this, "Abrir página das evoluções");
             paginaCompleta.setOnClickListener(v -> abrirEvolucoes());
             lista.addView(paginaCompleta);
+            Button senhaDesbloquear = Ui.botao(this,
+                    "🔐 Configurar senha — desbloquear tela");
+            senhaDesbloquear.setOnClickListener(v -> abrirConfiguracoes());
+            lista.addView(senhaDesbloquear);
+            lista.addView(textoPopup("Kai, desbloquear tela -> fala a "
+                    + "senha configurada nesse campo. O app nao le nem "
+                    + "captura a senha nativa; voce pode digitar a mesma "
+                    + "do celular, so hash neste aparelho. O Android nao "
+                    + "desbloqueia o aparelho por voz: abre por cima do "
+                    + "bloqueio.", 13, Ui.PRATA));
             Button voltar = Ui.botao(this, "← Voltar");
             voltar.setOnClickListener(v -> mostrarPopup("menu"));
             lista.addView(voltar);

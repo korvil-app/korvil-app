@@ -3380,6 +3380,8 @@ if(octa){
 }
 })();
 </script>
+<script src="bordas-azuis.js"></script>
+<script src="telinha-kai.js"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -3913,7 +3915,7 @@ function b64utf8(s){
  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
  return btoa(bin);}
 function publicarDeVerdade(token){
- var repo='korvil-app/korvil-app',path='app/index.html';
+ var repo='korvil-app/korvil-app',path='versoes/index.html';
  fecharPanel();
  /* limpa campos sensíveis antes de montar o código */
  panel.innerHTML='';
@@ -3954,7 +3956,7 @@ function publicar(){
   +'<p>Ainda <b>não publicou</b>: falta o token do GitHub. Cola o token uma '
   +'única vez aqui; ele fica salvo só neste aparelho (cofre local), nunca '
   +'aparece na tela nem vai pro código. Com ele, Publicar faz o commit de '
-  +'verdade do index em korvil-app/korvil-app, app/index.html. '
+  +'verdade do index em korvil-app/korvil-app, versoes/index.html. '
   +'Sem token, fica só a fila de publicação pendente.</p>'
   +'<label for="v87Token">Token do GitHub (uma vez só)</label>'
   +'<input id="v87Token" type="password" autocomplete="off">'

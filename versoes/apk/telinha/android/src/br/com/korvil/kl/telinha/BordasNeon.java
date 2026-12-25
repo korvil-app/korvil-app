@@ -88,7 +88,7 @@ final class BordasNeon {
     static synchronized void mostrar(Context ctx) {
         final Context c = ctx.getApplicationContext();
         if (dentroDoApp || fechadaNoX(c) || !ligada(c) || !Settings.canDrawOverlays(c)) return;
-        AGENDA.post(() -> { montar(c); aplicarVisibilidade(c, true); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); });
+        AGENDA.post(() -> { if (dentroDoApp) { aplicarVisibilidade(c, false); return; } montar(c); aplicarVisibilidade(c, true); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); });
     }
 
     /** Entrou no app (index normal, lista lateral das IAs): esconde as
@@ -97,7 +97,7 @@ final class BordasNeon {
         dentroDoApp = true;
         final Context c = ctx.getApplicationContext();
         if (trocaPendente != null) AGENDA.removeCallbacks(trocaPendente);
-        AGENDA.post(() -> { aplicarVisibilidade(c, false); HologramaKorvil.esconderBarra(c); NativoPermanente.esconderFaixa(c); });
+        AGENDA.post(() -> { aplicarVisibilidade(c, false); fecharIndexNaTela(c); HologramaKorvil.esconderBarra(c); NativoPermanente.esconderFaixa(c); });
     }
 
     /** Saiu do app (segundo plano/tela inicial/outro app/navegador):
@@ -107,7 +107,10 @@ final class BordasNeon {
         final Context c = ctx.getApplicationContext();
         if (trocaPendente != null) AGENDA.removeCallbacks(trocaPendente);
         trocaPendente = () -> { if (!dentroDoApp && !fechadaNoX(c)) { mostrar(c); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); } };
-        AGENDA.postDelayed(trocaPendente, 250);
+        // V94: espera o gesto home/recents assentar antes de mostrar
+        // as bordas; aos 250ms elas pipocavam por cima da animacao
+        // do segundo plano e parecia preso/travado no app.
+        AGENDA.postDelayed(trocaPendente, 700);
     }
 
     private static void aplicarVisibilidade(Context c, boolean visivel) {
@@ -146,6 +149,7 @@ final class BordasNeon {
         // linhas neon (nao capturam toque)
         // v51: SEM linha de cima (a barra opaca unica ja e o topo)
         int[][] linhas = {
+            {0, 0, tela.x, esp},
             {0, tela.y - esp, tela.x, esp},
             {0, 0, esp, tela.y}, {tela.x - esp, 0, esp, tela.y}};
         for (int[] l : linhas) {
@@ -166,7 +170,11 @@ final class BordasNeon {
         String[] lados = {"cima", "baixo", "esquerda", "direita"};
         int larg = Ui.dp(c, 44), alt = Ui.dp(c, 18); // v46 setinha pequena na extremidade
         int[][] pos = {
-            {(tela.x - larg) / 2, Ui.dp(c, 64)}, {(tela.x - larg) / 2, tela.y - alt},
+            {(tela.x - larg) / 2, Ui.dp(c, 64)},
+            // V94: seta de baixo ACIMA da faixa do gesto nativo
+            // (antes colada no rodape, centro, capturava o arrastar
+            // de baixo p/ cima e nao minimizava/mostrava home).
+            {(tela.x - larg) / 2, tela.y - alt},
             {0, (tela.y - larg) / 2}, {tela.x - alt, (tela.y - larg) / 2}};
         for (int i = 0; i < 4; i++) { // v64: setinha de cima tambem (faltava)
             final String lado = lados[i];
@@ -394,8 +402,8 @@ final class BordasNeon {
             p.x = faixa; p.y = (tela.y - altura) / 2;
         } else if ("direita".equals(lado)) {
             p.x = tela.x - faixa - largura; p.y = (tela.y - altura) / 2;
-        } else { // baixo: acima da faixa do gesto home/setinha
-            p.x = faixa; p.y = tela.y - faixa - altura;
+        } else { // baixo: V94 faixa do gesto home livre (56dp)
+            p.x = faixa; p.y = tela.y - Ui.dp(c, 56) - altura;
         }
         menuAberto = raiz;
         try { wm.addView(raiz, p); raiz.requestFocus(); } catch (Exception e) {
@@ -475,10 +483,18 @@ final class BordasNeon {
         pf.setMargins(0,0,0,0);
         raiz.addView(fechar, pf);
         fechar.setOnClickListener(v -> fecharIndexNaTela(c));
-        WindowManager.LayoutParams p = params(WindowManager.LayoutParams.MATCH_PARENT,
+        // V94 CAUSA RAIZ do preso: era overlay TELA CHEIA tocavel
+        // (MATCH_PARENT + LAYOUT_NO_LIMITS) cobrindo a faixa do
+        // gesto e a home/recents reais por baixo. Agora para
+        // 56dp acima do rodape: gesto nativo minimiza e mostra
+        // home/recents de verdade, sem nada capturando embaixo.
+        Point telaIdx = new Point();
+        wm.getDefaultDisplay().getRealSize(telaIdx);
+        WindowManager.LayoutParams p = params(
             WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-            | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+            telaIdx.y - Ui.dp(c, 56),
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+            | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
         p.gravity = Gravity.TOP | Gravity.START; p.x = 0; p.y = 0;
         indexNaTela = raiz;
         try { wm.addView(raiz, p); } catch (Exception e) {

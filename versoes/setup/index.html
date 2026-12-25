@@ -46,7 +46,7 @@ fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.j
 if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){
  if(apps&&apps.length)btn.textContent='📱 Celular original — Atualizar';}).catch(function(){});}
 var preparando=false;
-async function preparar(){mostrar('Abrindo o KORVIL ja instalado, atualizado por cima, sem baixar e sem desinstalar.');location.href='../../app/index.html';}
+async function preparar(){mostrar('Abrindo o KORVIL ja instalado, atualizado por cima, sem baixar e sem desinstalar.');location.href='../index.html';}
 if(new URLSearchParams(location.search).get('instalar')==='1')preparar();
 btn.addEventListener('click',function(){
  mostrar('Abrindo o KORVIL…');
