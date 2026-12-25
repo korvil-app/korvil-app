@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v45 (5.4-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v46 (5.5-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -38,14 +38,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 45
-VERSION_NAME = "5.4-korvil"
+VERSION_CODE = 46
+VERSION_NAME = "5.5-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v45.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v46.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -179,7 +179,13 @@ class KaiPC:
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
         self.config["configurado_v45"]=True; salvar_json(ARQ_CONFIG,self.config)
-        self._preparar_iniciar_windows()
+        try:
+            import base64 as _b64
+            for _n in ("korvil.ico","korvil-bola.png","korvil.png"):
+                _f=Path(__file__).resolve().parent/_n; _b=Path(str(_f)+".b64")
+                if not _f.exists() and _b.exists(): _f.write_bytes(_b64.b64decode(_b.read_text()))
+        except Exception: pass
+        self._preparar_iniciar_windows(); self._criar_atalhos()
         self.conversa = ler_json(ARQ_CONVERSA, [])
         if not isinstance(self.conversa, list):
             self.conversa = []
@@ -202,13 +208,19 @@ class KaiPC:
             except Exception:
                 pass
         self.root.configure(bg="#010203")
-        x = int(self.config.get("pos_x", 60))
-        y = int(self.config.get("pos_y", 60))
+        x = max(0, min(int(self.config.get("pos_x", 60)), self.root.winfo_screenwidth() - 100))
+        y = max(24, min(int(self.config.get("pos_y", 60)), self.root.winfo_screenheight() - 100))
         self.root.geometry(f"96x96+{x}+{y}")
 
         self.canvas = tk.Canvas(self.root, width=96, height=96, bg="#010203",
                                 highlightthickness=0, cursor="hand2")
         self.canvas.pack(side="top")
+        self._bola_img=None
+        try:
+            _f=Path(__file__).resolve().parent/"korvil-bola.png"
+            if _f.exists():
+                _im=self.tk.PhotoImage(file=str(_f)); self._bola_img=_im.subsample(3,3)  # 192->64px
+        except Exception: self._bola_img=None
         self.canvas.bind("<ButtonPress-1>", self._press_ev)
         self.canvas.bind("<B1-Motion>", self._drag_ev)
         self.canvas.bind("<ButtonRelease-1>", self._release_ev)
@@ -219,7 +231,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL — Kai  v45", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL — Kai  v46", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -260,6 +272,7 @@ class KaiPC:
             self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
         if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
         if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
+        if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
         if self._primeira_vez and self.config.get("primeira_abertura_guiada",True): self.root.after(600,self.abrir_configuracoes)
 
     # ---------- bolinha / animação neon ----------
@@ -285,11 +298,12 @@ class KaiPC:
                          style="arc", outline="#762ed0", width=largura)
         else:
             c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=cor, width=largura)
-        # corvo simples + raio (desenhado, sem imagem externa)
-        c.create_polygon(cx - 14, cy + 8, cx - 4, cy - 12, cx + 6, cy - 16,
-                         cx + 16, cy - 6, cx + 8, cy - 2, cx + 14, cy + 10,
-                         cx + 2, cy + 6, cx - 6, cy + 14, fill="#e8e0ff", outline="")
-        c.create_text(cx + 13, cy + 14, text="⚡", fill="#00f5d4", font=("Segoe UI", 13, "bold"))
+        # v46: icone corvo REAL (igual celular)
+        if getattr(self,"_bola_img",None):
+            c.create_image(cx, cy - 4, image=self._bola_img)
+        else:
+            c.create_text(cx, cy - 4, text="🐦‍⬛", font=("Segoe UI Emoji", 26))
+        c.create_text(cx + 24, cy + 18, text="⚡", fill="#00f5d4", font=("Segoe UI", 13, "bold"))
         c.create_text(cx, cy + 26, text="KAI", fill="#b79cff", font=("Segoe UI", 7, "bold"))
         self.root.after(50, self._animar)
 
@@ -303,7 +317,7 @@ class KaiPC:
 
     def _drag_ev(self, ev):
         dx, dy = ev.x_root - self._press[0], ev.y_root - self._press[1]
-        if abs(dx) + abs(dy) > 4:
+        if abs(dx) + abs(dy) > 3:
             self._arrastou = True
             self.root.geometry(f"+{self._press[2] + dx}+{self._press[3] + dy}")
 
@@ -316,6 +330,7 @@ class KaiPC:
 
     def _menu(self, ev):
         m = self.tk.Menu(self.root, tearoff=0, bg="#0b0018", fg="#f2ecff")
+        m.add_command(label="⚡ Abrir aplicativo KORVIL", command=self.abrir_janela_app)
         m.add_command(label="Abrir/fechar chat", command=lambda: self.fechar_chat() if self.chat_aberto else self.abrir_chat())
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
@@ -352,6 +367,60 @@ class KaiPC:
 
     # ---------- v45 PC: bordas neon, barra holograma, evoluções, Torre K, chaves ----------
 
+    def _criar_atalhos(self):
+        """v46: app visivel - atalho KORVIL (icone corvo) Area de Trabalho + Menu Iniciar."""
+        if not IS_WINDOWS: return
+        try:
+            import subprocess
+            alvo=Path(__file__).resolve(); ico=alvo.parent/"korvil.ico"
+            exe=Path(sys.executable)
+            if exe.name.lower()=="python.exe" and (exe.parent/"pythonw.exe").exists(): exe=exe.parent/"pythonw.exe"
+            destinos=[Path.home()/"Desktop"/"KORVIL.lnk",
+                      Path(os.environ.get("APPDATA",""))/"Microsoft/Windows/Start Menu/Programs/KORVIL.lnk"]
+            for d in destinos:
+                d.parent.mkdir(parents=True,exist_ok=True)
+                ps=(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{d}');"
+                    f"$s.TargetPath='{exe}';$s.Arguments='\"{alvo}\" --app';"
+                    f"$s.WorkingDirectory='{alvo.parent}';$s.IconLocation='{ico}';"
+                    f"$s.Description='KORVIL - Kai';$s.Save()")
+                subprocess.run(["powershell","-NoProfile","-Command",ps],timeout=15,
+                               creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        except Exception: pass
+    def abrir_janela_app(self):
+        """v46: janela completa do aplicativo KORVIL (nao so a bola)."""
+        if getattr(self,"_janela_app",None):
+            try: self._janela_app.lift(); self._janela_app.focus_force(); return
+            except Exception: self._janela_app=None
+        win=self.tk.Toplevel(self.root); self._janela_app=win
+        win.title("KORVIL — Kai"); win.geometry("980x640"); win.configure(bg="#050b14")
+        try: win.iconbitmap(str(Path(__file__).resolve().parent/"korvil.ico"))
+        except Exception: pass
+        win.protocol("WM_DELETE_WINDOW",lambda:(setattr(self,"_janela_app",None),win.destroy()))
+        topo=self.tk.Frame(win,bg="#0b0018"); topo.pack(fill="x")
+        self.tk.Label(topo,text="⚡ KORVIL — Kai  v46",bg="#0b0018",fg="#00f5d4",font=("Segoe UI",18,"bold")).pack(side="left",padx=16,pady=12)
+        self._app_status=self.tk.Label(topo,text="",bg="#0b0018",fg="#e8e0ff",font=("Segoe UI",11)); self._app_status.pack(side="right",padx=16)
+        corpo=self.tk.Frame(win,bg="#050b14"); corpo.pack(fill="both",expand=True)
+        lado=self.tk.Frame(corpo,bg="#0b0018",width=240); lado.pack(side="left",fill="y")
+        for rot,cmd in [("🗼 Torre K",self.abrir_torre_k),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),
+                        ("📈 Evoluções",self.abrir_evolucoes),("⚙ Configurações",self.abrir_configuracoes),
+                        ("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),
+                        ("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True)),("🔊 Voz ligada/desligada",self.alternar_voz)]:
+            self.tk.Button(lado,text=rot,command=cmd,bg="#1a0533",fg="#e8e0ff",relief="flat",anchor="w",padx=12,pady=10,font=("Segoe UI",11)).pack(fill="x",padx=8,pady=3)
+        chat=self.tk.Frame(corpo,bg="#050b14"); chat.pack(side="left",fill="both",expand=True)
+        self._app_texto=self.tk.Text(chat,bg="#07000f",fg="#f2ecff",insertbackground="#00f5d4",wrap="word",relief="flat",font=("Segoe UI",11))
+        self._app_texto.pack(fill="both",expand=True,padx=10,pady=10); self._app_texto.configure(state="disabled")
+        for msg in self.conversa[-30:]:
+            self._app_texto.configure(state="normal"); self._app_texto.insert("end",f"{msg.get('quem','Kai')}: {msg.get('texto','')}\n\n"); self._app_texto.configure(state="disabled")
+        linha=self.tk.Frame(chat,bg="#050b14"); linha.pack(fill="x",padx=10,pady=(0,10))
+        ent=self.tk.Entry(linha,bg="#150330",fg="white",insertbackground="#00f5d4",relief="flat",font=("Segoe UI",12))
+        ent.pack(side="left",fill="x",expand=True,ipady=7)
+        def enviar_app():
+            txt=ent.get().strip()
+            if txt: ent.delete(0,"end"); self.processar(txt,por_voz=False)
+        ent.bind("<Return>",lambda e:enviar_app())
+        self.tk.Button(linha,text="Enviar",command=enviar_app,bg="#762ed0",fg="white",relief="flat",padx=16).pack(side="left",padx=6)
+        self.tk.Button(linha,text="🎤 Ouvir",command=self.ouvir_agora,bg="#063b3b",fg="#00f5d4",relief="flat",padx=12).pack(side="left")
+        ent.focus_set()
     def _preparar_iniciar_windows(self):
         """Opção padrão preparada: atalho na pasta Inicializar do Windows (sem admin)."""
         if not IS_WINDOWS or not self.config.get("iniciar_com_windows",True): return
@@ -389,6 +458,17 @@ class KaiPC:
     def _janela(self,w,h,x,y):
         t=self.tk.Toplevel(self.root); t.overrideredirect(True); t.attributes("-topmost",True)
         t.configure(bg="#020812"); t.geometry(f"{w}x{h}+{x}+{y}"); return t
+    def _clique_atravessa(self,win):
+        # v46: borda/barra EXTERNAS - clique passa para a janela de baixo
+        # (Windows: WS_EX_TRANSPARENT|LAYERED|NOACTIVATE). So a setinha clica.
+        if not IS_WINDOWS: return
+        try:
+            import ctypes
+            win.update_idletasks()
+            hwnd=ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
+            GWL_EXSTYLE=-20; estilo=ctypes.windll.user32.GetWindowLongW(hwnd,GWL_EXSTYLE)
+            ctypes.windll.user32.SetWindowLongW(hwnd,GWL_EXSTYLE,estilo|0x00000020|0x00080000|0x08000000)
+        except Exception: pass
     def _bateria(self):
         if IS_WINDOWS:
             try:
@@ -399,26 +479,26 @@ class KaiPC:
             except Exception: pass
         return (None,False)
     def _criar_barra_topo(self):
-        sw=self.root.winfo_screenwidth(); self._barra=self._janela(sw,36,0,0)
+        sw=self.root.winfo_screenwidth(); self._barra=self._janela(sw,22,0,0)
         self._barra_lbl=self.tk.Label(self._barra,bg="#020812",fg="#00f5d4",font=("Segoe UI",10,"bold"),anchor="w")
         self._barra_lbl.pack(fill="both",expand=True,padx=10)
-        self._barra.bind("<Button-1>",lambda e:self._toggle_menu("cima"))
+        self._clique_atravessa(self._barra)  # v46: nao atrapalha janelas
     def _criar_bordas(self):
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
-        specs={"cima":(sw,5,0,36,"▼"),"baixo":(sw,5,0,sh-5,"▲"),"esquerda":(5,sh,0,0,"▶"),"direita":(5,sh,sw-5,0,"◀")}
+        specs={"cima":(sw,2,0,22,"▼"),"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀")}
         for lado,(w,h,x,y,seta) in specs.items():
-            strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff")
-            bx,by=(sw//2-26,40) if lado=="cima" else (sw//2-26,sh-34) if lado=="baixo" else (6,sh//2-16) if lado=="esquerda" else (sw-58,sh//2-16)
-            b=self.tk.Button(self.root,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",11,"bold"),width=3)
-            # botão em janela própria p/ ficar sempre visível
-            win=self._janela(52,30,bx,by); b=self.tk.Button(win,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",11,"bold"))
+            strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff"); self._clique_atravessa(strip)
+            # v46: setinha pequena colada na extremidade, unica parte clicavel
+            if lado in ("cima","baixo"): aw,ah,bx,by=36,18,sw//2-18,(24 if lado=="cima" else sh-18)
+            else: aw,ah,bx,by=18,36,(0 if lado=="esquerda" else sw-18),sh//2-18
+            win=self._janela(aw,ah,bx,by); b=self.tk.Button(win,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",9,"bold"),bd=0,padx=0,pady=0)
             b.pack(fill="both",expand=True); self._setas[lado]=(win,b,seta)
     def _toggle_menu(self,lado):
         if self._menu_aberto==lado: self._fechar_menu(); return
         self._fechar_menu(); self._menu_aberto=lado
         win,b,seta=self._setas[lado]; b.configure(text="✕",fg="#ffffff",bg="#762ed0")
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
-        w,h,x,y={"cima":(min(560,sw-20),300,(sw-min(560,sw-20))//2,74),"baixo":(min(560,sw-20),260,(sw-min(560,sw-20))//2,sh-300),"esquerda":(300,min(520,sh-80),62,(sh-min(520,sh-80))//2),"direita":(300,min(520,sh-80),sw-362,(sh-min(520,sh-80))//2)}[lado]
+        w,h,x,y={"cima":(min(560,sw-20),300,(sw-min(560,sw-20))//2,46),"baixo":(min(560,sw-20),260,(sw-min(560,sw-20))//2,sh-284),"esquerda":(300,min(520,sh-80),22,(sh-min(520,sh-80))//2),"direita":(300,min(520,sh-80),sw-322,(sh-min(520,sh-80))//2)}[lado]
         m=self._janela(w,h,x,y); m.configure(bg="#07001a",highlightbackground="#00e5ff",highlightthickness=2)
         self._menus[lado]=m
         topo=self.tk.Frame(m,bg="#07001a"); topo.pack(fill="x")
@@ -428,8 +508,19 @@ class KaiPC:
         for rot,cmd in itens:
             self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#150330",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
+        def _fora(e,m=m,lado=lado):
+            w=e.widget
+            while w is not None:
+                if w is m or (lado in self._setas and w is self._setas[lado][1]): return
+                w=getattr(w,"master",None)
+            self._fechar_menu()
+        self._fora_id=self.root.bind_all("<Button-1>",_fora,add="+")
         self._menu_timer=self.root.after(30000,self._fechar_menu)
     def _fechar_menu(self):
+        if getattr(self,"_fora_id",None):
+            try:self.root.unbind_all("<Button-1>")
+            except Exception:pass
+            self._fora_id=None
         if self._menu_timer:
             try:self.root.after_cancel(self._menu_timer)
             except Exception:pass
@@ -443,11 +534,13 @@ class KaiPC:
         self._menu_aberto=None
     def _tick_v45(self):
         try:
+            if not self.chat_aberto:
+                self.root.deiconify(); self.root.attributes("-topmost",True); self.root.lift()
             agora=datetime.now(); pct,carreg=self._bateria()
             prox3=180-(agora.minute%3)*60-agora.second; proxh=3600-agora.minute*60-agora.second
             bat=f"⚡{pct}%" if pct is not None else "🔋--%"
             if carreg: bat+=" carregando"
-            getattr(self,"_barra_lbl",None) and self._barra_lbl.configure(text=f"🐦‍⬛ KAI {agora:%H:%M:%S}   {bat}   📈 evolução: avanço em {prox3//60}:{prox3%60:02d} · hora cheia em {proxh//60}:{proxh%60:02d}   bordas neon ativas — clique na setinha abre, clique de novo fecha")
+            getattr(self,"_app_status",None) and self._app_status.configure(text=f"{agora:%H:%M}  {bat}  evolução 3min em {prox3//60}:{prox3%60:02d}"); getattr(self,"_barra_lbl",None) and self._barra_lbl.configure(text=f"🐦‍⬛ KAI {agora:%H:%M:%S}   {bat}   📈 evolução: avanço em {prox3//60}:{prox3%60:02d} · hora cheia em {proxh//60}:{proxh%60:02d}   bordas neon ativas — clique na setinha abre, clique de novo fecha")
             if agora.second==0 and agora.minute%3==0:
                 reg={"quando":agora.isoformat(timespec="seconds"),"texto":"Avanço de 3 minutos registrado" if agora.minute else "Evolução da hora cheia concluída"}
                 if not self._evolucoes or self._evolucoes[-1].get("quando")!=reg["quando"]:
@@ -457,6 +550,17 @@ class KaiPC:
     def abrir_evolucoes(self):
         self.abrir_chat(); linhas="\n".join(f"• {e.get('quando','')} — {e.get('texto','')}" for e in self._evolucoes[-30:]) or "Ainda sem registros nesta sessão; avanços a cada 3 min, conclusão na hora cheia."
         self.responder("📈 Evoluções em tempo real:\n"+linhas)
+    def _confirmar_chaves_grande(self,nomes,ok=True):
+        # v46: confirmacao GRANDE na tela, so nomes (nunca valores)
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — chaves"); win.attributes("-topmost",True)
+        win.configure(bg="#050b14"); win.geometry("560x340"); win.lift(); win.focus_force()
+        cor="#00e5ff" if ok else "#ff5252"
+        self.tk.Label(win,text="✅ Chaves salvas e ativas!" if ok else "⚠️ Não reconheci as chaves",
+            bg="#050b14",fg=cor,font=("Segoe UI",20,"bold"),wraplength=500).pack(padx=18,pady=(24,10))
+        corpo=("Ativadas juntas neste PC:\n"+"\n".join("• "+n for n in nomes)+"\n\nValores não mostrados.") if ok else "Cola com nome, ex.: GROQ_API_KEY=valor\nou a chave solta (gsk_..., sk-..., AIza...).\nNada foi salvo."
+        self.tk.Label(win,text=corpo,bg="#050b14",fg="white",font=("Segoe UI",14),wraplength=500,justify="center").pack(padx=18,pady=8)
+        self.tk.Button(win,text="✅ Entendi",command=win.destroy,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=12).pack(fill="x",padx=24,pady=16)
+        win.bind("<Escape>",lambda e:win.destroy())
     def abrir_caixa_chaves(self):
         win=self.tk.Toplevel(self.root); win.title("KORVIL — todas as chaves de uma vez"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x420")
         self.tk.Label(win,text="Cole TODAS as chaves de uma vez (com nomes). Ficam só neste PC.",bg="#07001a",fg="#00f5d4",font=("Segoe UI",11,"bold"),wraplength=520).pack(padx=10,pady=8)
@@ -466,10 +570,10 @@ class KaiPC:
             for nome,valor in re.findall(r"([A-Za-z0-9_]{2,40})\s*[:=]\s*([^\s\"']+)",bruto): achadas[nome.upper()]=valor
             for valor in re.findall(r"(gsk_[A-Za-z0-9_\-]+|sk-[A-Za-z0-9_\-]+|AIza[A-Za-z0-9_\-]+)",bruto):
                 achadas.setdefault("GROQ_API_KEY" if valor.startswith("gsk_") else "GEMINI_API_KEY" if valor.startswith("AIza") else "OPENAI_API_KEY",valor)
-            if not achadas: self.responder("Não reconheci chaves na caixa. Cole com nome, ex.: NOME_DA_CHAVE=valor"); return
+            if not achadas: self._confirmar_chaves_grande([],ok=False); return
             ch=self.config.get("chaves",{}); ch.update(achadas); self.config["chaves"]=ch; salvar_json(ARQ_CONFIG,self.config)
-            txt.delete("1.0","end"); win.destroy(); self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(sorted(achadas))+". (valores não mostrados)")
-        self.tk.Button(win,text="Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",pady=8).pack(fill="x",padx=10,pady=8)
+            txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(sorted(achadas)); self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(sorted(achadas))+". (valores não mostrados)")
+        self.tk.Button(win,text="🔑 Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=14).pack(fill="x",padx=10,pady=8)
     def abrir_torre_k(self):
         win=self.tk.Toplevel(self.root); win.title("Torre K — KORVIL"); win.attributes("-topmost",True); win.configure(bg="#020812"); win.geometry("420x640")
         c=self.tk.Canvas(win,width=420,height=640,bg="#020812",highlightthickness=0); c.pack(fill="both",expand=True)
@@ -534,6 +638,11 @@ class KaiPC:
             self.texto.insert("end", f"{quem}: {texto}\n\n")
             self.texto.see("end")
             self.texto.configure(state="disabled")
+            at=getattr(self,"_app_texto",None)
+            if at:
+                try:
+                    at.configure(state="normal"); at.insert("end",f"{quem}: {texto}\n\n"); at.see("end"); at.configure(state="disabled")
+                except Exception: pass
         try:
             self.root.after(0, _faz)
         except Exception:
@@ -817,8 +926,8 @@ class KaiPC:
             chaves = self.config.setdefault("chaves", {})
             chaves[nome] = m.group(2)
             salvar_json(ARQ_CONFIG, self.config)
-            self.responder(f"Chave {nome} salva só neste computador "
-                           f"({ARQ_CONFIG}). Ela não vai para o código nem para o repositório.",
+            self._confirmar_chaves_grande([nome])
+            self.responder(f"Chave {nome} salva só neste computador. Ela não vai para o código nem para o repositório.",
                            falar=por_voz)
             return
         threading.Thread(target=self._executar, args=(texto, por_voz), daemon=True).start()

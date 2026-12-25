@@ -11,23 +11,23 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 45,
-    "versionName": "5.4-korvil",
+    "versionCode": 46,
+    "versionName": "5.5-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v45.apk.b64",
-    "sha256_apk": "38a6f304c9a02df9ebb46547f0369d9a20e9ff74957b8b7eb8fb92f8e37e095c",
+    "apk_b64": "korvil-v46.apk.b64",
+    "sha256_apk": "02299be20206a073259a5706335e8e7549e2766fefc79229cabf1b72ba41b93d",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 45,
-    "versionName": "5.4-korvil",
+    "versionCode": 46,
+    "versionName": "5.5-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v45.zip",
-    "sha256_zip": "2d39a5b27532c4180f77466029053a6e3dbaf57bdf080df63618870f39b106e7",
+    "zip": "korvil-kai-computador-v46.zip",
+    "sha256_zip": "0a7b413e0093b1d3b7e3c497a26cbe49f9a27b2a6b0bf95fd2ef3ab3f87d825d",
     "configurado": "Padroes ligados: Kai bola/chat, bordas/barra/Torre K/evolucoes, voz botao, atualizacao automatica sincronizada, iniciar com Windows preparado, primeira abertura guiada, caixa unica chaves, baixar/copiar."
   },
   "como_publicar_nova_versao": [
@@ -42,6 +42,6 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 45
+    "versionCode_sincronizado": 46
   }
 }

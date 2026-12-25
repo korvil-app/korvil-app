@@ -1,11 +1,11 @@
 {
-  "versionCode": 45,
-  "versionName": "5.4-korvil",
-  "apk": "korvil-v45.apk.b64",
+  "versionCode": 46,
+  "versionName": "5.5-korvil",
+  "apk": "korvil-v46.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "38a6f304c9a02df9ebb46547f0369d9a20e9ff74957b8b7eb8fb92f8e37e095c",
+  "sha256_apk": "02299be20206a073259a5706335e8e7549e2766fefc79229cabf1b72ba41b93d",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v45 celular+PC: bordas abrem/fecham sem travar, barra holograma, Torre K, evoluções 3min/hora, caixa única de chaves. Mesma assinatura, atualiza por cima.",
+  "notas": "KORVIL v46 celular+PC: bordas externas finas clique atravessa so setinha clica, confirmacao grande chaves ativadas (so nomes), PC app visivel atalho corvo/janela completa/bola corvo real arrastavel. Mesma assinatura, atualiza por cima.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }
