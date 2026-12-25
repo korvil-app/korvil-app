@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V67 celular+PC: agendas/rotinas/tarefas separadas dele e de cada IA por voz (qual minha tarefa/rotina hoje/amanha/semanal, adiciona tarefa pra tal, salvo auto, IA executando, resumo cada dia); voz+gesto mao/facial/corporal com permissoes; sem lotar botoes, falar dentro/fora chat ativa tudo direto (ativar camera liga direto), funcoes atualizam auto; Kai gravar e abrir monitores laterais. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V68 celular+PC Rede Mesh+Sistema Espelho mesmo Wi-Fi: descobre sozinho, pareia uma vez com codigo 6 digitos, sincroniza agenda/rotinas/tarefas e estado sem chaves/cofre, controle remoto de cada um (celular controla PC e PC controla celular por voz), mexer numa versao atualiza a outra automaticamente, cada plataforma do seu jeito sem mudar a forma. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v67.zip.b64",
-  "versionCode": 67,
-  "versionName": "7.6-korvil",
-  "zip": "korvil-kai-computador-v67.zip",
-  "sha256_zip": "1a9e7c28bfe5a3982128f2296c1567e0d05f3a542966054864ff32d8392321bb",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v68.zip.b64",
+  "versionCode": 68,
+  "versionName": "7.7-korvil",
+  "zip": "korvil-kai-computador-v68.zip",
+  "sha256_zip": "e4043035905991ebb64cfd2312cf67165f8ed2eaebdc43f85074d4fe63d4117a",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 67
+    "versionCode_sincronizado": 68
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

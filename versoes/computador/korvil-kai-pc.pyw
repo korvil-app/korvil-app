@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 67
-VERSION_NAME = "7.6-korvil"
+VERSION_CODE = 68
+VERSION_NAME = "7.7-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -410,6 +410,132 @@ def ativacao_responder(config,texto,app=None):
                 if on else "Funções em espera, Criador.")
     return None
 
+# ---------- v68 Rede Mesh + Sistema Espelho + controle remoto ----------
+import socket as _socket, uuid as _uuid
+MESH_UDP=47681; MESH_TCP=47682; _mesh_app=None
+def _mesh_codigo(config):
+    c=config.setdefault("mesh_v68",{})
+    if not c.get("codigo"): c["codigo"]="%06d"%secrets.randbelow(1000000); salvar_json(ARQ_CONFIG,config)
+    return c["codigo"]
+def _agenda_linhas(config):
+    return "\n".join("|".join([str(i.get(k,"")) for k in ("dono","tipo","quando","texto","status")]+[str(i.get("ts",0))]) for i in config.get("agenda_rotinas_v67",[]))
+def _mesclar_agenda(config,linhas):
+    itens=config.setdefault("agenda_rotinas_v67",[]); vistos={(i.get("dono"),i.get("tipo"),i.get("quando"),i.get("texto")) for i in itens}
+    for linha in (linhas or "").splitlines():
+        q=linha.split("|",5)
+        if len(q)==6 and tuple(q[:4]) not in vistos:
+            itens.append({"dono":q[0],"tipo":q[1],"quando":q[2],"texto":q[3],"status":q[4],"ts":q[5]}); vistos.add(tuple(q[:4]))
+    salvar_json(ARQ_CONFIG,config)
+def _mesh_estado(config):
+    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config)}
+    try:
+        from PIL import ImageGrab
+        import io
+        im=ImageGrab.grab(); im.thumbnail((960,540)); buf=io.BytesIO(); im.save(buf,"JPEG",quality=55)
+        est["tela_jpeg_b64"]=base64.b64encode(buf.getvalue()).decode()
+    except Exception: pass
+    return est
+def _mesh_atender(config,conn):
+    try:
+        dados=b""
+        while not dados.endswith(b"\n"):
+            parte=conn.recv(65536)
+            if not parte: break
+            dados+=parte
+        req=json.loads(dados.decode() or "{}"); c=config.setdefault("mesh_v68",{}); tipo=req.get("tipo")
+        if tipo=="parear":
+            if req.get("codigo")==_mesh_codigo(config):
+                c["token_aceito"]=str(_uuid.uuid4()); salvar_json(ARQ_CONFIG,config)
+                resp={"ok":True,"token":c["token_aceito"],"estado":_mesh_estado(config)}
+            else: resp={"ok":False,"erro":"codigo diferente"}
+        elif not c.get("token_aceito") or req.get("token")!=c.get("token_aceito"):
+            resp={"ok":False,"erro":"nao pareado"}
+        elif tipo=="sync":
+            _mesclar_agenda(config,req.get("agenda","")); resp={"ok":True,"estado":_mesh_estado(config)}
+        elif tipo=="comando":
+            cmd=req.get("comando",""); resp_txt=None
+            if _mesh_app is not None:
+                try: resp_txt=_mesh_app._comando_local(cmd,normalizar(cmd),False)
+                except Exception as e: resp_txt=f"Erro no computador: {e}"
+            resp={"ok":True,"resposta":resp_txt if isinstance(resp_txt,str) else "Comando recebido no computador."}
+        elif tipo in ("espelho","status"): resp={"ok":True,"estado":_mesh_estado(config)}
+        elif tipo=="atualizar":
+            if _mesh_app is not None: threading.Thread(target=_mesh_app._sincronizar_automatico,daemon=True).start()
+            resp={"ok":True,"resposta":"Computador conferindo atualizacao sozinho."}
+        else: resp={"ok":False,"erro":"tipo desconhecido"}
+        conn.sendall((json.dumps(resp)+"\n").encode())
+    except Exception: pass
+    finally:
+        try: conn.close()
+        except Exception: pass
+def mesh_ligar(app):
+    global _mesh_app; _mesh_app=app; config=app.config; _mesh_codigo(config)
+    def servidor():
+        try:
+            with _socket.socket() as ss:
+                ss.setsockopt(_socket.SOL_SOCKET,_socket.SO_REUSEADDR,1); ss.bind(("",MESH_TCP)); ss.listen(5)
+                while True:
+                    conn,_=ss.accept(); threading.Thread(target=_mesh_atender,args=(config,conn),daemon=True).start()
+        except Exception: pass
+    def descoberta():
+        try:
+            ds=_socket.socket(_socket.AF_INET,_socket.SOCK_DGRAM); ds.setsockopt(_socket.SOL_SOCKET,_socket.SO_BROADCAST,1); ds.bind(("",MESH_UDP))
+            def anunciar():
+                while True:
+                    try: ds.sendto(f"KORVIL-MESH|computador|{VERSION_CODE}".encode(),("255.255.255.255",MESH_UDP))
+                    except Exception: pass
+                    time.sleep(5)
+            threading.Thread(target=anunciar,daemon=True).start()
+            while True:
+                dados,addr=ds.recvfrom(512)
+                if dados.decode(errors="ignore").startswith("KORVIL-MESH|celular"):
+                    config.setdefault("mesh_v68",{})["peer_ip"]=addr[0]; salvar_json(ARQ_CONFIG,config)
+        except Exception: pass
+    threading.Thread(target=servidor,daemon=True).start(); threading.Thread(target=descoberta,daemon=True).start()
+def _mesh_enviar(config,req):
+    ip=config.get("mesh_v68",{}).get("peer_ip")
+    if not ip: return None
+    try:
+        req.setdefault("token",config.get("mesh_v68",{}).get("token_peer",""))
+        with _socket.create_connection((ip,MESH_TCP),timeout=4) as s:
+            s.settimeout(9); s.sendall((json.dumps(req)+"\n").encode()); dados=b""
+            while not dados.endswith(b"\n"):
+                parte=s.recv(65536)
+                if not parte: break
+                dados+=parte
+            return json.loads(dados.decode() or "null")
+    except Exception: return None
+def mesh_responder(config,texto):
+    f=normalizar(texto)
+    if not any(k in f for k in ("mesh","espelho","controle remoto","controlar o celular","controla o celular","parear","sincroniza com o celular","rede local")): return None
+    if "codigo" in f: return f"Codigo de pareamento deste computador, Criador: {_mesh_codigo(config)}. Fala no celular: Kai, parear mesh {_mesh_codigo(config)}."
+    if "parear" in f:
+        cod=re.sub(r"\D","",texto)
+        if len(cod)!=6: return "Fala o codigo de 6 digitos do celular, Criador: Kai, parear mesh 123456."
+        r=_mesh_enviar(config,{"tipo":"parear","codigo":cod,"token":""})
+        if r and r.get("ok"):
+            config.setdefault("mesh_v68",{})["token_peer"]=r.get("token"); salvar_json(ARQ_CONFIG,config)
+            return "Pareado com o celular, Criador. Agora sincroniza e controla dos dois lados."
+        return "Nao pareou, Criador. Confere mesmo Wi-Fi e codigo do celular."
+    if "controla" in f or "controle remoto" in f:
+        cmd=re.sub(r"(?i).*?(controlar|controla|controle remoto)( o)? celular[: ]*","",texto).strip()
+        if len(cmd)<3 or cmd.lower()==texto.strip().lower(): return "Fala assim, Criador: Kai, controlar celular ativar camera. Ou: abrir evolucoes no celular."
+        r=_mesh_enviar(config,{"tipo":"comando","comando":cmd})
+        return f"Celular respondeu, Criador: {r.get('resposta','feito.')}" if r else "Celular nao respondeu, Criador. Mesmo Wi-Fi e pareado?"
+    if "espelho" in f:
+        r=_mesh_enviar(config,{"tipo":"espelho"})
+        if r and r.get("ok"):
+            e=r.get("estado",{}); return f"Espelho do celular, Criador: {e.get('nome','celular')} V{e.get('versao','?')} ({e.get('modelo','')}), agenda sincronizada. Pra comandar: Kai, controlar celular ..."
+        return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no celular e pareado uma vez."
+    r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config)})
+    if r and r.get("ok"):
+        _mesclar_agenda(config,r.get("estado",{}).get("agenda",""))
+        return f"Rede Mesh ativa, Criador: celular visto no mesmo Wi-Fi, agenda/tarefas sincronizadas dos dois lados. Codigo deste computador: {_mesh_codigo(config)}."
+    ip=config.get("mesh_v68",{}).get("peer_ip")
+    return (f"Celular visto ({ip}), Criador, mas falta parear uma vez. Codigo deste computador: {_mesh_codigo(config)}." if ip
+            else f"Rede Mesh procurando o celular no mesmo Wi-Fi, Criador. Codigo deste computador: {_mesh_codigo(config)}. Abre o KORVIL no celular.")
+
+
 def bip():
     if IS_WINDOWS:
         try:
@@ -549,6 +675,7 @@ class KaiPC:
             self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
         if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
         if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
+        mesh_ligar(self)
         if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
 
     # ---------- bolinha / animação neon ----------
@@ -1572,6 +1699,8 @@ class KaiPC:
             self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        _me=mesh_responder(self.config,texto)
+        if _me: return _me
         _at=ativacao_responder(self.config,texto,self)
         if _at: return _at
         _ge=gestos_responder(self.config,texto)

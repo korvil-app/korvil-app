@@ -1,30 +1,30 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 67,
-  "versionName": "7.6-korvil",
+  "versionCode": 68,
+  "versionName": "7.7-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 67,
-    "versionName": "7.6-korvil",
+    "versionCode": 68,
+    "versionName": "7.7-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v67.apk.b64",
-    "sha256_apk": "60e317f84f0df36e77f5fab9c01ebb61412f3b29e6fddf88748f96a167b77dbc",
+    "apk": "korvil-v68.apk.b64",
+    "sha256_apk": "12cf7b6dd09002d25574ac63c9a611fb14426eb5c981973eb2ce009ccc6f03a2",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 67,
-    "versionName": "7.6-korvil",
+    "versionCode": 68,
+    "versionName": "7.7-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v67.zip",
-    "sha256_zip": "1a9e7c28bfe5a3982128f2296c1567e0d05f3a542966054864ff32d8392321bb",
+    "zip": "korvil-kai-computador-v68.zip",
+    "sha256_zip": "e4043035905991ebb64cfd2312cf67165f8ed2eaebdc43f85074d4fe63d4117a",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v67.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v68.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
   },
-  "notas": "KORVIL V67 celular+PC: agendas/rotinas/tarefas separadas dele e de cada IA por voz (qual minha tarefa/rotina hoje/amanha/semanal, adiciona tarefa pra tal, salvo auto, IA executando, resumo cada dia); voz+gesto mao/facial/corporal com permissoes; sem lotar botoes, falar dentro/fora chat ativa tudo direto (ativar camera liga direto), funcoes atualizam auto; Kai gravar e abrir monitores laterais. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "notas": "KORVIL V68 celular+PC Rede Mesh+Sistema Espelho mesmo Wi-Fi: descobre sozinho, pareia uma vez com codigo 6 digitos, sincroniza agenda/rotinas/tarefas e estado sem chaves/cofre, controle remoto de cada um (celular controla PC e PC controla celular por voz), mexer numa versao atualiza a outra automaticamente, cada plataforma do seu jeito sem mudar a forma. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }
