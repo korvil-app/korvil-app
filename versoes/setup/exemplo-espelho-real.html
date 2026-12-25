@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemplo — Espelho REAL do celular no PC (KORVIL)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b14;color:#e8fbff;font-family:system-ui,Arial,sans-serif;padding:14px}
+h1{font-size:20px;margin:4px 0;color:#22e6ff}.aviso{background:#2a1400;border:2px solid #ffb020;color:#ffe1a8;border-radius:12px;padding:10px;font-weight:700;margin:10px 0}
+.lado{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.cel{width:250px}.pc{flex:1;min-width:300px;max-width:520px}
+.rotulo{font-weight:800;margin:6px 0;color:#9beaff}
+.fone{border:4px solid #123;border-radius:34px;height:500px;background:#000;position:relative;overflow:hidden;box-shadow:0 0 24px #00d5ff44}
+.fone .tela{position:absolute;inset:0;padding:14px;display:none;background:linear-gradient(160deg,#071426,#160b2e)}
+.fone.ligado .tela{display:block}.fone .apagada{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#2a4a5a;font-weight:700;text-align:center;padding:20px}
+.fone.ligado .apagada{display:none}
+.janela{border:3px solid #00d5ff;border-radius:14px;overflow:hidden;box-shadow:0 0 24px #00d5ff55}
+.barra{background:#0a1a2e;padding:8px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.espelho{min-height:500px;background:linear-gradient(160deg,#071426,#160b2e);padding:14px}
+.hora{font-size:34px;font-weight:800}.data{color:#9beaff;margin-bottom:14px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.app{background:#ffffff14;border:1px solid #00d5ff66;border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;color:#fff;font-size:12px}
+.app.aberto{background:#00d5ff;color:#00131c;font-weight:800}
+.app .ic{font-size:26px;display:block}
+.painel{margin-top:14px;background:#00000088;border:1px solid #7b2ff7;border-radius:14px;padding:12px;min-height:96px}
+button{background:#00d5ff;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:#7b2ff7;color:#fff}button.ghost{background:#123;color:#cfe}
+#log{background:#000;border:1px solid #234;border-radius:12px;padding:10px;height:130px;overflow:auto;font-size:13px;margin-top:12px;white-space:pre-wrap}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid #00d5ff;background:#000;color:#fff;margin-top:8px}
+</style></head><body>
+<h1>📱➡️💻 Exemplo do espelho REAL — celular apagado, PC mexendo</h1>
+<div class="aviso">⚠️ ISTO É SÓ O EXEMPLO pra testar aqui como vai ficar. Não é seu celular de verdade. O espelho real é o Espelhar-Celular-REAL-KORVIL.pyw (V81) + o passo único no celular (depuração Wi-Fi).</div>
+<div class="lado">
+ <div class="cel"><div class="rotulo">📱 CELULAR (fica normal, tela apagada)</div>
+  <div class="fone" id="fone"><div class="apagada">tela apagada<br>normal<br><small>(não mostra mexendo)</small></div><div class="tela" id="telaCel"></div></div>
+  <button class="alt" onclick="desbloqueioFisico()">🔓 Desbloqueio físico</button>
+ </div>
+ <div class="pc"><div class="rotulo">💻 PC — visualizador REAL (clica aqui, faz lá)</div>
+  <div class="janela"><div class="barra"><span>KORVIL — meu celular (espelho real)</span><span>📱💻</span></div>
+  <div class="espelho" id="espelho"></div></div>
+  <button onclick="desbloquearPc()">🔓 Desbloquear pelo PC</button>
+  <button class="ghost" onclick="apagarCel()">🌑 Celular apagado de novo</button>
+ </div>
+</div>
+<div id="log"></div>
+<p><button onclick="baixar()">⬇ Baixar arquivo completo</button>
+<button class="ghost" onclick="copiar()">📋 Copiar código completo</button></p>
+<script>
+let estado={app:'Início',texto:'',contador:0,ligado:false};
+const apps=[['💬','WhatsApp'],['📷','Câmera'],['🖼️','Galeria'],['⚙️','Ajustes'],['▶️','YouTube'],['🗂️','Arquivos'],['🏋️','K-TP'],['🐦‍⬛','KORVIL']];
+function telaHTML(){return '<div class="hora"></div><div class="data">moto g15 — tela real do celular</div>'
++'<div class="apps">'+apps.map(a=>'<div class="app '+(estado.app===a[1]?'aberto':'')+'" onclick="abrir(\''+a[1]+'\')"><span class="ic">'+a[0]+'</span>'+a[1]+'</div>').join('')+'</div>'
++'<div class="painel"><b>Aberto agora: '+estado.app+'</b><br>Toques pelo PC: '+estado.contador
++'<input placeholder="Digita aqui pelo PC…" value="'+estado.texto.replace(/"/g,'&quot;')+'" oninput="digitar(this.value)">'
++'<div style="margin-top:8px"><button onclick="abrir(\'Início\')">🏠 Início</button><button class="ghost" onclick="abrir(\'Voltar\')">↩ Voltar</button></div></div>'}
+function desenhar(){document.getElementById('espelho').innerHTML=telaHTML();
+ document.getElementById('telaCel').innerHTML=telaHTML();
+ document.getElementById('fone').classList.toggle('ligado',estado.ligado);
+ const h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ document.querySelectorAll('.hora').forEach(e=>e.textContent=h);}
+function log(m){const l=document.getElementById('log');l.textContent+=m+'\n';l.scrollTop=l.scrollHeight}
+function abrir(nome){estado.app=nome;estado.contador++;desenhar();
+ log('💻 clique no PC → 📱 feito no celular real: abrir '+nome+(estado.ligado?' (celular mostrando)':' (celular continua apagado)'))}
+function digitar(v){estado.texto=v;log('💻 digitou no PC → 📱 escreveu no celular: "'+v+'"')}
+function desbloquearPc(){estado.ligado=true;desenhar();log('🔓 desbloqueou pelo PC → celular mostra a mesma tela')}
+function desbloqueioFisico(){estado.ligado=!estado.ligado;desenhar();log(estado.ligado?'🔓 desbloqueio físico → celular mostra o que fazia pelo PC':'🌑 celular apagado de novo, espelho continua no PC')}
+function apagarCel(){estado.ligado=false;desenhar();log('🌑 celular apagado/normal — PC continua vendo e mexendo')}
+function baixar(){const b=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='exemplo-espelho-real.html';a.click()}
+async function copiar(){await navigator.clipboard.writeText('<!DOCTYPE html>\n'+document.documentElement.outerHTML);alert('Código completo copiado')}
+desenhar();log('Exemplo pronto: clica nos apps do lado do PC, celular apagado do outro lado.');
+</script></body></html>

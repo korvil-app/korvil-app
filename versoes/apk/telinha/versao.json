@@ -1,14 +1,14 @@
 {
-  "versionCode": 80,
-  "versionName": "8.9-korvil",
-  "apk": "korvil-v80.apk.b64",
+  "versionCode": 81,
+  "versionName": "9.0-korvil",
+  "apk": "korvil-v81.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "0b907a09550e634bd74adf74ee132207a379e73676808826eb42fdc222df6af6",
+  "sha256_apk": "591bc176f933964552bb59b60326f2858ec05b052fff227ee0918526670637df",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V81: ESPELHO REAL do celular no PC com tela do celular APAGADA de verdade (visualizador real, nao gravacao/visual falso): ADB Wi-Fi + scrcpy oficial --turn-screen-off, sem root, PC portatil sem instalar (Espelhar-Celular-REAL-KORVIL.pyw baixa scrcpy oficial 1a vez). Passo unico: ligar Depuracao Wi-Fi e parear com codigo 1 vez, fica salvo; depois ESPELHAR REAL. Mexer no PC faz real no celular sem mostrar nele; so mostra se desbloquear pelo PC (Alt+P+PIN) ou desbloqueio fisico. Celular ganhou guia Espelho REAL (korvil://espelho-real). Exemplo testavel lado a lado em versoes/setup/exemplo-espelho-real.html (exemplo, nao e o celular real). Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v80.apk.b64"
+  "apk_b64": "korvil-v81.apk.b64"
 }

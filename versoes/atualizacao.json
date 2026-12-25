@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 80,
-    "versionName": "8.9-korvil",
+    "versionCode": 81,
+    "versionName": "9.0-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v80.apk.b64",
-    "sha256_apk": "0b907a09550e634bd74adf74ee132207a379e73676808826eb42fdc222df6af6",
+    "apk_b64": "korvil-v81.apk.b64",
+    "sha256_apk": "591bc176f933964552bb59b60326f2858ec05b052fff227ee0918526670637df",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 80,
-    "versionName": "8.9-korvil",
+    "versionCode": 81,
+    "versionName": "9.0-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v80.zip",
-    "sha256_zip": "b579b76c10aede91c8a396f4c750378023f58e9dd1ce6a89a617f7b19f7057e4",
-    "configurado": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+    "zip": "korvil-kai-computador-v81.zip",
+    "sha256_zip": "0dd04def037909fe5233a2fa0b39f472e7279e98e9ef03619400f7edfd32e2bf",
+    "configurado": "KORVIL V81: ESPELHO REAL do celular no PC com tela do celular APAGADA de verdade (visualizador real, nao gravacao/visual falso): ADB Wi-Fi + scrcpy oficial --turn-screen-off, sem root, PC portatil sem instalar (Espelhar-Celular-REAL-KORVIL.pyw baixa scrcpy oficial 1a vez). Passo unico: ligar Depuracao Wi-Fi e parear com codigo 1 vez, fica salvo; depois ESPELHAR REAL. Mexer no PC faz real no celular sem mostrar nele; so mostra se desbloquear pelo PC (Alt+P+PIN) ou desbloqueio fisico. Celular ganhou guia Espelho REAL (korvil://espelho-real). Exemplo testavel lado a lado em versoes/setup/exemplo-espelho-real.html (exemplo, nao e o celular real). Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 80
+    "versionCode_sincronizado": 81
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 80,
-  "versionName": "8.9-korvil",
-  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
+  "versionCode": 81,
+  "versionName": "9.0-korvil",
+  "notas": "KORVIL V81: ESPELHO REAL do celular no PC com tela do celular APAGADA de verdade (visualizador real, nao gravacao/visual falso): ADB Wi-Fi + scrcpy oficial --turn-screen-off, sem root, PC portatil sem instalar (Espelhar-Celular-REAL-KORVIL.pyw baixa scrcpy oficial 1a vez). Passo unico: ligar Depuracao Wi-Fi e parear com codigo 1 vez, fica salvo; depois ESPELHAR REAL. Mexer no PC faz real no celular sem mostrar nele; so mostra se desbloquear pelo PC (Alt+P+PIN) ou desbloqueio fisico. Celular ganhou guia Espelho REAL (korvil://espelho-real). Exemplo testavel lado a lado em versoes/setup/exemplo-espelho-real.html (exemplo, nao e o celular real). Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
 }
