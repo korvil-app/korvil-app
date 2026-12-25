@@ -85,7 +85,7 @@ URL_SETUP = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoe
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":True,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False,"traducao_origem":"pt","traducao_destino":"en","traducao_ativa":False}
+PADROES={"restaurado_v106":False,"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":True,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False,"traducao_origem":"pt","traducao_destino":"en","traducao_ativa":False}
 
 
 
@@ -2296,6 +2296,14 @@ class KaiPC:
         if not isinstance(self.config,dict): self.config={}
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
+        # V106: restaura TODAS as configuracoes como ja estavam, automatico, uma vez.
+        if not self.config.get("restaurado_v106"):
+            for k,v in PADROES.items(): self.config[k]=v
+            self.config["restaurado_v106"]=True
+            self.config["configurado_v45"]=True
+            for _k in ("pos_x","pos_y","widget_kai_x","widget_kai_y"):
+                self.config.pop(_k,None)
+            salvar_json(ARQ_CONFIG,self.config)
         # v50: animacao/config SO do index igual celular; PC nao duplica
         self.config.setdefault("barra_topo",False)  # desativada por padrao, escolha salva fica
         # V93 forma certa (uma vez): a V90/V91 deixava Kai/widget na
