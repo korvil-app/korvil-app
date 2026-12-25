@@ -3424,9 +3424,9 @@ css.textContent='#kv95Panel{position:fixed;right:8px;bottom:76px;z-index:9998;wi
 document.head.appendChild(css);
 
 var panel=document.createElement('section');panel.id='kv95Panel';panel.style.display='none';
-panel.setAttribute('aria-label','KORVIL V108: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
+panel.setAttribute('aria-label','KORVIL V109: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
 var opts=LANGS.map(function(l){return '<option value="'+l[0]+'">'+esc(l[1])+' ('+l[0]+')</option>';}).join('');
-panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V108</b>'
+panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V109</b>'
 +'<button type="button" class="ghost" id="kv95Fechar" aria-label="Fechar">✕</button></div>'
 +'<h3>Tradução — todos os idiomas</h3>'
 +'<label>Idioma que eu falo/digito<select id="kv95De">'+opts+'</select></label>'
@@ -3874,7 +3874,6 @@ function montar(){
  +'<br><br><b>Biblioteca de sons — Conversa</b><br><small>ambiente, fundo, efeitos, animais, objetos, humanos, trilha/música</small><br>'
  +'<button id="v96gravar">🎙 Gravar minha voz</button> <label>Adicionar meu som <input id="v96som" type="file" accept="audio/*"></label>'
  +'<br><input id="v96busca" placeholder="Pesquisar som na internet"> <button id="v96buscar">Pesquisar/importar</button><div id="v96sons"></div>'
- +'<hr><b>Evolução em looping</b><br><small>3 em 3 min tarefas (só hora atual) · hora cheia evolução total · todas evoluem, cérebro junto · offline binário, online API+offline</small><div id="v96evo"></div>'
  +'<br><small>Separação: Conversa voz · Alfa cérebro · Core visão · KTP treino · KBD lógicas · CoreView código · Connector pontos. Sem copiar, via Connector. Genes salva prompts → Ômega realiza.</small>';
  p.querySelector('#v96ia').onchange=function(e){atual=e.target.value;montar();falar(DONAS[atual]+' aqui, Criador.',atual);};
  p.querySelector('#v96exec').onclick=function(){var t=p.querySelector('#v96cmd').value;var d=rota(norm(t));atual=d;var msg='Tarefa passada à dona certa: '+DONAS[d]+' (pasta '+d+'/), via Connector, sem copiar.';logEvo('Prompt gerado: "'+t+'" -> '+DONAS[d]+' -> Genes -> Ômega realiza.');montar();p.querySelector('#v96out').textContent=msg;falar(msg,d);};
@@ -3882,16 +3881,13 @@ function montar(){
  var rec,chunks=[];p.querySelector('#v96gravar').onclick=function(){if(rec&&rec.state==='recording'){rec.stop();this.textContent='🎙 Gravar minha voz';return;}var btn=this;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(chunks));p.querySelector('#v96sons').appendChild(a);};rec.start();btn.textContent='⏹ Parar gravação';}).catch(function(){p.querySelector('#v96sons').textContent='Microfone não permitido neste aparelho.';});};
  p.querySelector('#v96som').onchange=function(e){var f=e.target.files[0];if(!f)return;var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);p.querySelector('#v96sons').appendChild(a);};
  p.querySelector('#v96buscar').onclick=function(){var q=p.querySelector('#v96busca').value;if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' som audio'),' _blank');};
- var a=logEvo('Evolução V108 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
- p.querySelector('#v96evo').textContent='Hora atual: '+a.length+' prompt(s) Genes→Ômega. '+(navigator.onLine?'Online+offline juntos.':'Offline pelo cérebro local.');
 }
 b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')montar();};
-setInterval(function(){var d=new Date();if(d.getMinutes()%3===0)logEvo('Tarefa de evolução '+d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')+': todas evoluem, cérebro Alfa junto, via Connector.');},60000);
 })();
 </script>
 
 
-<!-- V108: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
+<!-- V109: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
      Um index unico, celular e PC. Sem mudar o layout aprovado: botaozinho
      de engrenagem e painel por cima, fecha no X. -->
 <style id="korvil-v102-css">
@@ -3910,8 +3906,8 @@ setInterval(function(){var d=new Date();if(d.getMinutes()%3===0)logEvo('Tarefa d
 #kv102Estado{color:#7fe7ff;font-weight:700}
 </style>
 <button id="kv102CfgBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button>
-<section id="kv102Cfg" aria-label="Configurações KORVIL V108">
-<h3>⚙ Configurações · KORVIL V108</h3>
+<section id="kv102Cfg" aria-label="Configurações KORVIL V109">
+<h3>⚙ Configurações · KORVIL V109</h3>
 <button id="kv102Atualizar" type="button">⟳ Verificar atualizações</button>
 <button id="kv102Mestre" type="button">⚡ BOTÃO MESTRE — ativar tudo de uma vez</button>
 <p id="kv102Estado">Já instalado atualiza por cima direto aqui, sem baixar de novo e sem desinstalar.</p>
@@ -3969,7 +3965,7 @@ document.getElementById('kv102Mestre').addEventListener('click',function(){
 });
 })();
 </script>
-<script>/* V108: chamar o Kai */
+<script>/* V109: chamar o Kai */
 (function(){if(window.__kv103Kai)return;window.__kv103Kai=1;
 function abrir(){var m=document.getElementById('kaiMini');if(m)m.click();}
 window.korvilChamarKai=abrir;
@@ -4007,7 +4003,7 @@ try{if(!localStorage.getItem('korvil-v105-ativar-tudo')){
 }}catch(e){}
 })();
 </script>
-<script>/* V108: NAO restaura nem reseta: so ativa tudo (antes + novo) de uma vez,
+<script>/* V109: NAO restaura nem reseta: so ativa tudo (antes + novo) de uma vez,
    mantendo o que ele ja ativou manualmente; permissoes por codigo automatico */
 (function(){try{
  var ligadas={korvilVozLigada:'1',korvilEvolucao3min:'1',korvilEvolucaoVozHora:'1',korvilApisLigadas:'1',korvilKaiPrincipal:'1',korvilBordasForaApp:'1',korvilBolaForaApp:'1',korvilWidgetTelaInicial:'1',korvilAtualizacaoAuto:'1'};
@@ -4018,6 +4014,10 @@ try{if(!localStorage.getItem('korvil-v105-ativar-tudo')){
   if(p&&p.ativarTudoMestre)setTimeout(function(){p.ativarTudoMestre();},900);
  }
 }catch(e){}})();
+</script>
+<script>/* V109: widget de Evolucoes SO na tela inicial nativa do celular, fora do index. Remove qualquer resto dentro do index. */
+(function(){function limpar(){document.querySelectorAll('#kvEvoWidget,#widgetEvolucoes,.widget-evolucoes,#v96evo').forEach(function(e){e.remove();});}
+limpar();setTimeout(limpar,800);setTimeout(limpar,2500);})();
 </script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
