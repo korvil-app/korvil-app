@@ -21,7 +21,7 @@
     "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
     "sha256_apk": "f96ada333b4499e125a5638235c720be7d643a1792f00b1800c26fe36a98d0a5",
     "apk": "korvil-v98.apk",
-    "conteudo_versionCode": 98,
+    "conteudo_versionCode": 100,
     "nativo_versionCode": 98,
     "exige_apk_novo": false
   },
@@ -46,7 +46,7 @@
       "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
       "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
     },
-    "conteudo_versionCode": 98,
+    "conteudo_versionCode": 100,
     "exige_instalador_novo": false
   },
   "como_publicar_nova_versao": [
@@ -61,7 +61,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 99
+    "versionCode_sincronizado": 100
   },
   "setup": {
     "pasta": "versoes/setup/",
