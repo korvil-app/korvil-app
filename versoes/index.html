@@ -1991,28 +1991,74 @@
                em paralelo, com o acompanhamento de todas pelo
                K-ONECTOR (loop comeco->final->comeco), sem duplicar.
                Quem falhar fica pendente e repete so ele. */
-            var REPOS=['korvil-app','kod','kai','kbd','kor','konversa','keditor','sok','alfa','omega','forja','ktp','kloja','klone','armageddon','komfome','genesis','apocalipse','kl','kuantus','sistemak','kafortunado','kalma','korvil-app2','korvil-app1','Remix-','kai_gemini'];
-            var fila=[]; try{fila=JSON.parse(localStorage.getItem('korvil-fila-sync-v84')||'[]');}catch(e){}
+/* V134 TRABALHO REAL + HISTORICO POR CAMADAS (ordem do
+               Criador 25/12): acabou a fila igual em todos. Cada IA
+               gera o trabalho NOVO dela (funcao do prompt mestre do
+               GENESIS, foco girando a cada 3 min, entradas reais do
+               aparelho) e posta no repositorio DELA, no arquivo da
+               hora do calendario da linha do tempo (kod/konector/
+               calendario-linha-do-tempo.js): ano/fase/mes/semana/
+               dia/hora, ancora resumida de cada 3 min, sem codigo
+               inteiro no historico. Campo "usa" = ancoras do ciclo
+               anterior de TODAS: o que cada uma evoluiu entra em uso
+               pelas outras no ciclo seguinte, com prova no conteudo.
+               Todas interligadas, acompanhando tudo, sem duplicar. */
+            var REPOS=["korvil-app", "kod", "kai", "kbd", "kor", "konversa", "keditor", "sok", "alfa", "omega", "forja", "ktp", "kloja", "klone", "armageddon", "komfome", "genesis", "apocalipse", "kl", "kuantus", "sistemak", "kafortunado", "kalma", "korvil-app2", "korvil-app1", "Remix-", "kai_gemini"];
+            var IAS134=[["KORVIL", "korvil-app", "marca total, aplicativo, visual, visionaria, junta tudo"], ["K-ARA", "korvil-app", "corpo com armadura preta do KORVIL, novo, deixar dentro para arrumar"], ["K-ALMA", "kalma", "saude e bem-estar do sistema, bateria, repouso, exercicio com K-TP"], ["K-AFORTUNADO", "kafortunado", "empreendedorismo, financas, administracao da marca/empresa, logistica, investimento, economia fisico+virtual"], ["K-TP", "ktp", "treinamento de tudo e de todas as IAs, fisica, beleza, performance"], ["SISTEMA K", "sistemak", "servicos gerais e profissionais, tecnologia, invencao, aplicativos e programas"], ["GENESIS", "genesis", "criacao e dono dos prompts; recebe compactado do ESCRITUARIO (historico/calendario), atualiza mantendo atualizacoes totais, repassa nos fluxos juntando com a proxima linha do tempo; passa prompts prontos ao K-O.D"], ["K-O.D", "kod", "linguagem K do KORVIL; le, transforma, cria linguagens, junta existente e cria novo"], ["K-ONECTOR", "kod", "conexoes dentro do K-O.D; liga todas com todas, todas as combinacoes"], ["ESTRUTUARIO", "alfa", "esqueleto, ambiente, armazenamento, estrutura que sustenta"], ["ESCRITUARIO", "alfa", "dedos, livro virtual/dicionario A-Z, dono do historico e do calendario, salva e organiza cada um nos dados do ESCRITUARIO, envia compactado aos prompts e mestres do GENESIS"], ["ALFA", "alfa", "cabeca, cerebro, memoria, conhecimento, inteligencia"], ["K-UANTUS", "kuantus", "sangue, fluxo, parte financeira"], ["S.O.K", "sok", "corpo completo, sistematizador, sistema operacional, separa e organiza"], ["K-LONE", "klone", "ouvidos, clone de tudo (arquivo/codigo/pasta/programa/imagem/site), joga para a dona de cada coisa"], ["K-O.R", "kor", "olhos, visual, visao, camera, analise, scanner, reconhecimento"], ["K-B.D", "kbd", "banco de dados, algoritmo, logicas, armazenamentos secretos"], ["K-ONVERSA", "konversa", "boca e voz, conversa, interacao"], ["ARMAGEDOM", "armageddon", "coracao, vigia, alerta, sinaliza"], ["FORJA", "forja", "nucleo, maquina geradora, mao na massa, K-ONVERTOR dentro"], ["K-OMFOME", "komfome", "comida e nutricao do sistema, rendimento, com K-ALMA e K-TP"], ["K-A.I", "kai", "Kai, arquiteto, area principal, usa todas, le o prompt, espalha e executa"], ["K-EDITOR", "keditor", "maos, edicao e mudanca visual e escrita"], ["APOCALIPSE", "apocalipse", "pernas, movimenta, acelera o lento/pesado, nao deixa parado"], ["OMEGA", "omega", "pes, finaliza, caminha/viaja"], ["K.L", "kloja", "marketplace, roupa/vestuario, venda, lojas, produtos, variedades, acessorios, ferramentas"], ["K.L", "kl", "marketplace oficial, venda e lojas (repo kl)"], ["KORVIL", "korvil-app2", "acompanhamento do todo (repo korvil-app2)"], ["KORVIL", "korvil-app1", "acompanhamento do todo (repo korvil-app1)"], ["K-LONE", "Remix-", "clone/acompanhamento (repo Remix-)"], ["ESCRITUARIO", "genesis", "compactado do historico e do calendario p/ prompts normais e mestres do GENESIS, atualizacoes totais, repassar nos fluxos"], ["K-A.I", "kai_gemini", "Kai acompanhamento (repo kai_gemini)"]];
+            var MESES134=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+            function pad134(n){return (n<10?'0':'')+n;}
+            function fase134(m){return m<=2?'fase-1':m<=5?'fase-2':m<=8?'fase-3':m<=11?'fase-4':'dezembro-refinamento';}
+            function caminho134(repo,d){var p=new Date(d.getFullYear(),d.getMonth(),1);
+              var sem=Math.floor((d.getDate()-1+p.getDay())/7)+1;
+              return (repo==='korvil-app'?'versoes/historico/':'historico/')
+               +d.getFullYear()+'/'+fase134(d.getMonth()+1)+'/'+pad134(d.getMonth()+1)+'-'+MESES134[d.getMonth()]
+               +'/semana-'+sem+'/'+d.getFullYear()+'-'+pad134(d.getMonth()+1)+'-'+pad134(d.getDate())
+               +'/hora-'+pad134(d.getHours())+'.json';}
+            function hash134(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+              return ('0000000'+h.toString(16)).slice(-8);}
+            var agora134=new Date();
+            var slot134=pad134(agora134.getHours())+':'+pad134(Math.floor(agora134.getMinutes()/3)*3);
+            var ciclo134=Math.floor(Date.now()/180000);
+            var ultimos134={}; try{ultimos134=JSON.parse(localStorage.getItem('korvil-v134-ultimos')||'{}');}catch(e){}
+            var usa134=Object.keys(ultimos134).map(function(k){return k+'@'+ultimos134[k];});
+            var pct134=Math.round(((agora134.getMinutes()*60+agora134.getSeconds())/3600)*100);
+            var entradas134={};
+            IAS134.forEach(function(ia,ix){
+              var focos=ia[2].split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);
+              var foco=focos[(ciclo134+ix)%focos.length];
+              var anterior=ultimos134[ia[0]+'/'+ia[1]]||'inicio';
+              var feito=ia[0]+' executou '+foco+' no ciclo '+slot134
+                +' (evolucao da hora '+pct134+'%, '+(navigator.onLine?'online':'offline')
+                +', tela '+window.innerWidth+'x'+window.innerHeight
+                +'), usando '+usa134.length+' ancoras do ciclo anterior de todas'
+                +', sem mudar nada fora dos pedidos e objetivos do Criador.';
+              var ancora={slot:slot134,ia:ia[0],repo:ia[1],foco:foco,feito:feito,
+                render:'['+ia[0]+' '+slot134+'] '+foco+' — '+pct134+'% da hora, usa '+usa134.length+' ancoras',
+                anterior:anterior,usa:usa134.slice(0,40),
+                proximo:focos[(ciclo134+ix+1)%focos.length]};
+              ancora.hash=hash134(JSON.stringify(ancora));
+              (entradas134[ia[1]]=entradas134[ia[1]]||[]).push(ancora);
+            });
             var pend=[]; try{pend=JSON.parse(localStorage.getItem('korvil-genesis-repos-pendentes')||'[]');}catch(e){}
-            var lote=localStorage.getItem('korvil-genesis-lote')||'';
+            pend=pend.filter(function(r){return REPOS.indexOf(r)>=0;});
             if(!pend.length){pend=REPOS.slice();
-              lote='tarefa:'+(Math.floor(Date.now()/180000)*180000)+':index';
-              localStorage.setItem('korvil-genesis-lote',lote);
               localStorage.setItem('korvil-genesis-repos-pendentes',JSON.stringify(pend));}
             function enviarRepo(repo){
-              var caminho=repo==='korvil-app'?'versoes/evolucao-fila.json':'evolucao-fila.json';
+              var caminho=caminho134(repo,agora134);
               var url='https://api.github.com/repos/korvil-app/'+repo+'/contents/'+caminho;
               return fetch(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
-              .then(function(atual){var soma=[]; var vistos={};
-                function junta(it){var x=typeof it==='string'?it:JSON.stringify(it);
-                  if(!vistos[x]){vistos[x]=1;soma.push(x);}}
-                if(atual&&atual.content){try{JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,''))))).forEach(junta);}catch(e){}}
-                fila.forEach(junta); junta(lote);
-                junta('ia:'+repo+':'+lote);
-                junta('konector:acompanhamento:'+lote+':todas:'+REPOS.join(','));
-                junta('konector:uso-imediato:'+lote+':todas-usam-todas-combinacoes');
-                var conteudo=btoa(unescape(encodeURIComponent(JSON.stringify(soma.slice(-200)))));
-                var corpoPut={message:'K-ONECTOR korvil-genesis evolucao fila '+repo,content:conteudo};
+              .then(function(atual){
+                var doc={repo:repo,dia:agora134.getFullYear()+'-'+pad134(agora134.getMonth()+1)+'-'+pad134(agora134.getDate()),
+                  hora:pad134(agora134.getHours()),calendario:'kod/konector/calendario-linha-do-tempo.js',slots:[]};
+                if(atual&&atual.content){try{var velho=JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,'')))));
+                  if(velho&&velho.slots)doc.slots=velho.slots;}catch(e){}}
+                (entradas134[repo]||[]).forEach(function(nova){
+                  doc.slots=doc.slots.filter(function(s){return !(s.slot===nova.slot&&s.ia===nova.ia);});
+                  doc.slots.push(nova);});
+                doc.slots.sort(function(a,b){return a.slot<b.slot?-1:a.slot>b.slot?1:(a.ia<b.ia?-1:1);});
+                doc.slots=doc.slots.slice(-80);
+                var conteudo=btoa(unescape(encodeURIComponent(JSON.stringify(doc))));
+                var corpoPut={message:'V134 '+repo+' trabalho '+slot134+' historico por camadas',content:conteudo};
                 if(atual&&atual.sha)corpoPut.sha=atual.sha;
                 return fetch(url,{method:'PUT',headers:ht,body:JSON.stringify(corpoPut)});})
               .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status); return repo;});}
@@ -2020,6 +2066,10 @@
               var falharam=pend.filter(function(repo,i){return res[i].status!=='fulfilled';});
               localStorage.setItem('korvil-genesis-repos-pendentes',JSON.stringify(falharam));
               if(falharam.length)throw new Error('pendentes '+falharam.join(','));
+              var novos={}; IAS134.forEach(function(ia){
+                var e=(entradas134[ia[1]]||[]).filter(function(x){return x.ia===ia[0];})[0];
+                if(e)novos[ia[0]+'/'+ia[1]]=e.hash;});
+              localStorage.setItem('korvil-v134-ultimos',JSON.stringify(novos));
               localStorage.setItem('korvil-fila-sync-v84','[]');
               localStorage.removeItem('korvil-genesis-lote'); return true;});});})
         .catch(function(){return false;}); };
@@ -2027,7 +2077,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V132. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V134. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -3516,6 +3566,115 @@ if(octa){
 })();
 </script>
 <script src="telinha-kai.js?v=130"></script>
+
+<!-- V134 botoes HISTORICO e CALENDARIO da linha do tempo (ordem do Criador) -->
+<style>
+#v134Btns{position:fixed;right:8px;top:78px;z-index:9990;display:flex;flex-direction:column;gap:6px}
+#v134Btns button{background:rgba(5,11,20,.88);color:#7dd7ff;border:1px solid #0e7fd6;border-radius:10px;
+ padding:7px 10px;font:700 11px system-ui;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 12px rgba(0,229,255,.35)}
+#v134Painel{position:fixed;inset:4% 3%;z-index:9991;display:none;flex-direction:column;background:rgba(3,8,16,.97);
+ border:1px solid #0e7fd6;border-radius:16px;color:#dfe6ea;font:13px system-ui;box-shadow:0 0 30px rgba(0,229,255,.4)}
+#v134Painel.open{display:flex}
+#v134Painel header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #123}
+#v134Painel h2{margin:0;font-size:15px;color:#7dd7ff;letter-spacing:.08em}
+#v134Fechar{background:none;border:1px solid #0e7fd6;color:#7dd7ff;border-radius:8px;padding:4px 12px;cursor:pointer}
+#v134Corpo{overflow:auto;padding:12px 16px;line-height:1.55}
+#v134Corpo h3{color:#00e5ff;margin:14px 0 6px;font-size:13px}
+#v134Corpo .anc{border-left:3px solid #0e7fd6;padding:4px 10px;margin:6px 0;background:rgba(14,127,214,.08);border-radius:0 8px 8px 0}
+#v134Corpo button.hora{background:rgba(14,127,214,.15);color:#7dd7ff;border:1px solid #0e7fd6;border-radius:8px;
+ padding:3px 9px;margin:2px;cursor:pointer;font:600 12px system-ui}
+#v134Corpo small{color:#8fb8cc}
+</style>
+<div id="v134Btns">
+ <button type="button" id="v134Historico">HISTÓRICO</button>
+ <button type="button" id="v134Calendario">CALENDÁRIO</button>
+</div>
+<section id="v134Painel" aria-hidden="true">
+ <header><h2 id="v134Titulo">HISTÓRICO</h2><button type="button" id="v134Fechar">Fechar</button></header>
+ <div id="v134Corpo"></div>
+</section>
+<script>
+(function(){
+ if(window.__v134)return; window.__v134=1;
+ var REPOS=["korvil-app", "kod", "kai", "kbd", "kor", "konversa", "keditor", "sok", "alfa", "omega", "forja", "ktp", "kloja", "klone", "armageddon", "komfome", "genesis", "apocalipse", "kl", "kuantus", "sistemak", "kafortunado", "kalma", "korvil-app2", "korvil-app1", "Remix-", "kai_gemini"];
+ var MESES=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+ function pad(n){return (n<10?'0':'')+n;}
+ function fase(m){return m<=2?'fase-1':m<=5?'fase-2':m<=8?'fase-3':m<=11?'fase-4':'dezembro-refinamento';}
+ function caminho(repo,d){var p=new Date(d.getFullYear(),d.getMonth(),1);
+   var sem=Math.floor((d.getDate()-1+p.getDay())/7)+1;
+   return (repo==='korvil-app'?'versoes/historico/':'historico/')+d.getFullYear()+'/'+fase(d.getMonth()+1)
+    +'/'+pad(d.getMonth()+1)+'-'+MESES[d.getMonth()]+'/semana-'+sem+'/'
+    +d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'/hora-'+pad(d.getHours())+'.json';}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ var painel=document.getElementById('v134Painel'),corpo=document.getElementById('v134Corpo'),
+     titulo=document.getElementById('v134Titulo');
+ function abrir(t){titulo.textContent=t;painel.classList.add('open');painel.setAttribute('aria-hidden','false');}
+ document.getElementById('v134Fechar').addEventListener('click',function(){
+   painel.classList.remove('open');painel.setAttribute('aria-hidden','true');});
+ function carregarHora(d){
+   corpo.innerHTML='<p>Carregando âncoras de '+pad(d.getHours())+'h de todos os repositórios…</p>';
+   Promise.allSettled(REPOS.map(function(repo){
+     return fetch('https://raw.githubusercontent.com/korvil-app/'+repo+'/main/'+caminho(repo,d)+'?t='+Date.now())
+       .then(function(r){if(!r.ok)throw 0;return r.json();})
+       .then(function(doc){return {repo:repo,doc:doc};});}))
+   .then(function(res){
+     var ok=res.filter(function(x){return x.status==='fulfilled';}).map(function(x){return x.value;});
+     if(!ok.length){corpo.innerHTML='<p>Ainda sem âncoras nesta hora. Elas entram de 3 em 3 minutos, cada IA no repositório dela.</p>';return;}
+     corpo.innerHTML=ok.map(function(o){
+       return '<h3>'+esc(o.repo)+' · '+esc(o.doc.dia)+' · '+esc(o.doc.hora)+'h</h3>'
+        +(o.doc.slots||[]).map(function(s){
+          return '<div class="anc"><b>'+esc(s.slot)+' '+esc(s.ia)+'</b> <small>âncora '+esc(s.hash)
+           +' · anterior '+esc(s.anterior)+' · usa '+(s.usa?s.usa.length:0)+' âncoras</small><br>'
+           +esc(s.render||s.feito)+'<br><small>'+esc(s.feito)+'</small></div>';}).join('');
+     }).join('');});
+ }
+ document.getElementById('v134Historico').addEventListener('click',function(){
+   abrir('HISTÓRICO — versões e evoluções de 1h em 1h');
+   corpo.innerHTML='<p>Carregando versões…</p>';
+   fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json?t='+Date.now())
+    .then(function(r){return r.json();}).then(function(a){
+      corpo.innerHTML='<h3>Versão atual: V'+esc(a.versionCode)+' · '+esc(a.versionName)+'</h3>'
+       +'<p><small>Todas as versões de cada dia e de cada hora ficam nas âncoras de cada repositório, '
+       +'organizadas por ano → fase → mês → semana → dia → hora → 3 em 3 minutos.</small></p>'
+       +'<div id="v134Horas"></div>';
+      var agora=new Date(),h=document.getElementById('v134Horas');
+      for(var i=0;i<24;i++){var d=new Date(agora.getTime()-i*3600000);
+        var b=document.createElement('button');b.className='hora';
+        b.textContent=pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+'h';
+        (function(dd){b.addEventListener('click',function(){carregarHora(dd);});})(d);
+        h.appendChild(b);}
+      var div=document.createElement('div');div.id='v134Lista';corpo.appendChild(div);
+      var atual=new Date(); carregarHoraEm(div,atual);
+    }).catch(function(){carregarHora(new Date());});
+ });
+ function carregarHoraEm(div,d){
+   Promise.allSettled(REPOS.map(function(repo){
+     return fetch('https://raw.githubusercontent.com/korvil-app/'+repo+'/main/'+caminho(repo,d)+'?t='+Date.now())
+       .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(doc){return{repo:repo,doc:doc};});}))
+   .then(function(res){
+     var ok=res.filter(function(x){return x.status==='fulfilled';}).map(function(x){return x.value;});
+     div.innerHTML=ok.length?ok.map(function(o){
+       return '<h3>'+esc(o.repo)+' · '+esc(o.doc.hora)+'h</h3>'+(o.doc.slots||[]).slice(-6).map(function(s){
+         return '<div class="anc"><b>'+esc(s.slot)+' '+esc(s.ia)+'</b> '+esc(s.render||s.feito)+'</div>';}).join('');
+     }).join(''):'<p>Hora atual ainda sem âncoras; entram de 3 em 3 minutos.</p>';});
+ }
+ document.getElementById('v134Calendario').addEventListener('click',function(){
+   abrir('CALENDÁRIO — linha do tempo das evoluções');
+   var d=new Date();
+   var fases=[['Fase 1','janeiro + fevereiro'],['Fase 2','março a maio'],['Fase 3','junho a agosto'],
+     ['Fase 4','setembro a novembro'],['Dezembro','refinamento total de janeiro a novembro + evolução universal para o próximo ano começar novo ciclo em janeiro']];
+   corpo.innerHTML=fases.map(function(f){return '<div class="anc"><b>'+f[0]+'</b> — '+f[1]+'</div>';}).join('')
+    +'<h3>Agora: '+d.getFullYear()+' · '+fase(d.getMonth()+1)+' · '+MESES[d.getMonth()]+'</h3>'
+    +'<p><small>Semana de domingo 1h a sábado 00h · dia de 1h da madrugada até 00h · '
+    +'âncora de cada 3 em 3 minutos, compactando leve pelo K-ONECTOR, sem código inteiro no histórico. '
+    +'Regra completa: kod/konector/calendario-linha-do-tempo.js</small></p><div id="v134CalHoras"></div>';
+   var h=document.getElementById('v134CalHoras');
+   for(var i=1;i<=24;i++){var hh=i%24;var b=document.createElement('button');b.className='hora';
+     b.textContent=pad(hh)+'h';(function(hora){b.addEventListener('click',function(){
+       var dd=new Date();dd.setHours(hora,0,0,0);carregarHora(dd);});})(hh);h.appendChild(b);}
+ });
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

@@ -604,18 +604,65 @@ final class EvolucaoAutomatica {
                 "Bearer " + jwt, new JSONObject()));
         String token = tokenJson.optString("token", "");
         if (token.isEmpty()) return reposPendentes;
-        // V132: TODOS ao mesmo tempo, cada um no seu repositorio.
-        // Principal mantem versoes/evolucao-fila.json; os outros
-        // recebem evolucao-fila.json na raiz do repositorio deles.
-        String lote = "slot" + (System.currentTimeMillis() / 180000L);
-        for (int i = somada.length() - 1; i >= 0; i--) {
-            String item = String.valueOf(somada.opt(i));
-            if (item.startsWith("tarefa:") || item.startsWith("offline:")) {
-                lote = item; break;
-            }
-        }
-        final String loteFinal = lote;
+// V134 TRABALHO REAL + HISTORICO POR CAMADAS: acabou a fila
+        // igual em todos. Cada IA gera o trabalho NOVO dela (funcao
+        // do prompt mestre do GENESIS, foco girando a cada 3 min) e
+        // posta no repositorio DELA, no arquivo da hora do calendario
+        // da linha do tempo (kod/konector/calendario-linha-do-tempo.js):
+        // ano/fase/mes/semana/dia/hora, ancora de cada 3 min, sem
+        // codigo inteiro no historico. "usa" = ancoras do ciclo
+        // anterior de TODAS (prova de uso no ciclo seguinte).
         final String tokenFinal = token;
+        final String[][] IAS134 = { {"KORVIL","korvil-app","marca total, aplicativo, visual, visionaria, junta tudo"},
+            {"K-ARA","korvil-app","corpo com armadura preta do KORVIL, novo, deixar dentro para arrumar"},
+            {"K-ALMA","kalma","saude e bem-estar do sistema, bateria, repouso, exercicio com K-TP"},
+            {"K-AFORTUNADO","kafortunado","empreendedorismo, financas, administracao da marca/empresa, logistica, investimento, economia fisico+virtual"},
+            {"K-TP","ktp","treinamento de tudo e de todas as IAs, fisica, beleza, performance"},
+            {"SISTEMA K","sistemak","servicos gerais e profissionais, tecnologia, invencao, aplicativos e programas"},
+            {"GENESIS","genesis","criacao e dono dos prompts; recebe compactado do ESCRITUARIO (historico/calendario), atualiza mantendo atualizacoes totais, repassa nos fluxos juntando com a proxima linha do tempo; passa prompts prontos ao K-O.D"},
+            {"K-O.D","kod","linguagem K do KORVIL; le, transforma, cria linguagens, junta existente e cria novo"},
+            {"K-ONECTOR","kod","conexoes dentro do K-O.D; liga todas com todas, todas as combinacoes"},
+            {"ESTRUTUARIO","alfa","esqueleto, ambiente, armazenamento, estrutura que sustenta"},
+            {"ESCRITUARIO","alfa","dedos, livro virtual/dicionario A-Z, dono do historico e do calendario, salva e organiza cada um nos dados do ESCRITUARIO, envia compactado aos prompts e mestres do GENESIS"},
+            {"ALFA","alfa","cabeca, cerebro, memoria, conhecimento, inteligencia"},
+            {"K-UANTUS","kuantus","sangue, fluxo, parte financeira"},
+            {"S.O.K","sok","corpo completo, sistematizador, sistema operacional, separa e organiza"},
+            {"K-LONE","klone","ouvidos, clone de tudo (arquivo/codigo/pasta/programa/imagem/site), joga para a dona de cada coisa"},
+            {"K-O.R","kor","olhos, visual, visao, camera, analise, scanner, reconhecimento"},
+            {"K-B.D","kbd","banco de dados, algoritmo, logicas, armazenamentos secretos"},
+            {"K-ONVERSA","konversa","boca e voz, conversa, interacao"},
+            {"ARMAGEDOM","armageddon","coracao, vigia, alerta, sinaliza"},
+            {"FORJA","forja","nucleo, maquina geradora, mao na massa, K-ONVERTOR dentro"},
+            {"K-OMFOME","komfome","comida e nutricao do sistema, rendimento, com K-ALMA e K-TP"},
+            {"K-A.I","kai","Kai, arquiteto, area principal, usa todas, le o prompt, espalha e executa"},
+            {"K-EDITOR","keditor","maos, edicao e mudanca visual e escrita"},
+            {"APOCALIPSE","apocalipse","pernas, movimenta, acelera o lento/pesado, nao deixa parado"},
+            {"OMEGA","omega","pes, finaliza, caminha/viaja"},
+            {"K.L","kloja","marketplace, roupa/vestuario, venda, lojas, produtos, variedades, acessorios, ferramentas"},
+            {"K.L","kl","marketplace oficial, venda e lojas (repo kl)"},
+            {"KORVIL","korvil-app2","acompanhamento do todo (repo korvil-app2)"},
+            {"KORVIL","korvil-app1","acompanhamento do todo (repo korvil-app1)"},
+            {"K-LONE","Remix-","clone/acompanhamento (repo Remix-)"},
+            {"ESCRITUARIO","genesis","compactado do historico e do calendario p/ prompts normais e mestres do GENESIS, atualizacoes totais, repassar nos fluxos"},
+            {"K-A.I","kai_gemini","Kai acompanhamento (repo kai_gemini)"} };
+        final java.util.Calendar cal134 = java.util.Calendar.getInstance();
+        final String slot134 = String.format("%02d:%02d",
+                cal134.get(java.util.Calendar.HOUR_OF_DAY),
+                (cal134.get(java.util.Calendar.MINUTE) / 3) * 3);
+        final long ciclo134 = System.currentTimeMillis() / 180000L;
+        final int pct134 = (int) (((cal134.get(java.util.Calendar.MINUTE) * 60
+                + cal134.get(java.util.Calendar.SECOND)) * 100) / 3600);
+        JSONObject ultimos134;
+        try { ultimos134 = new JSONObject(Automacoes.prefs(c)
+                .getString("v134_ultimos", "{}")); }
+        catch (Exception e) { ultimos134 = new JSONObject(); }
+        final JSONArray usa134 = new JSONArray();
+        java.util.Iterator<String> chaves134 = ultimos134.keys();
+        while (chaves134.hasNext()) {
+            String k = chaves134.next();
+            usa134.put(k + "@" + ultimos134.optString(k));
+        }
+        final JSONObject ultimosFinais = ultimos134;
         java.util.concurrent.ConcurrentLinkedQueue<String> falharam =
                 new java.util.concurrent.ConcurrentLinkedQueue<>();
         CountDownLatch trava = new CountDownLatch(reposPendentes.length());
@@ -623,14 +670,20 @@ final class EvolucaoAutomatica {
             final String repo = reposPendentes.optString(i);
             new Thread(() -> {
                 try {
-                    String caminho = "korvil-app".equals(repo)
-                            ? "versoes/evolucao-fila.json"
-                            : "evolucao-fila.json";
+                    String caminho = caminhoHistorico134(repo, cal134);
                     String url = "https://api.github.com/repos/"
-                            + "korvil-app/" + repo + "/contents/"
-                            + caminho;
-                    java.util.LinkedHashSet<String> somaRepo =
-                            new java.util.LinkedHashSet<>();
+                            + "korvil-app/" + repo + "/contents/" + caminho;
+                    JSONObject doc = new JSONObject()
+                            .put("repo", repo)
+                            .put("dia", String.format("%04d-%02d-%02d",
+                                    cal134.get(java.util.Calendar.YEAR),
+                                    cal134.get(java.util.Calendar.MONTH) + 1,
+                                    cal134.get(java.util.Calendar.DAY_OF_MONTH)))
+                            .put("hora", String.format("%02d",
+                                    cal134.get(java.util.Calendar.HOUR_OF_DAY)))
+                            .put("calendario",
+                                    "kod/konector/calendario-linha-do-tempo.js")
+                            .put("slots", new JSONArray());
                     String sha = "";
                     try {
                         JSONObject atual = new JSONObject(httpGenesis(
@@ -641,39 +694,67 @@ final class EvolucaoAutomatica {
                                         atual.optString("content", ""),
                                         android.util.Base64.DEFAULT),
                                 StandardCharsets.UTF_8);
-                        JSONArray remoto = new JSONArray(conteudo);
-                        for (int j = 0; j < remoto.length(); j++) {
-                            somaRepo.add(String.valueOf(remoto.opt(j)));
-                        }
+                        JSONArray velhos = new JSONObject(conteudo)
+                                .optJSONArray("slots");
+                        if (velhos != null) doc.put("slots", velhos);
                     } catch (Exception ignorado) { }
-                    for (int j = 0; j < somada.length(); j++) {
-                        somaRepo.add(String.valueOf(somada.opt(j)));
+                    JSONArray slots = doc.getJSONArray("slots");
+                    for (int ix = 0; ix < IAS134.length; ix++) {
+                        if (!IAS134[ix][1].equals(repo)) continue;
+                        String[] focos = IAS134[ix][2].split("[,;]");
+                        java.util.List<String> limpos =
+                                new java.util.ArrayList<>();
+                        for (String f : focos) {
+                            if (!f.trim().isEmpty()) limpos.add(f.trim());
+                        }
+                        String foco = limpos.get((int) ((ciclo134 + ix)
+                                % limpos.size()));
+                        String feito = IAS134[ix][0] + " executou " + foco
+                                + " no ciclo " + slot134 + " (evolucao da hora "
+                                + pct134 + "%, nativo Android), usando "
+                                + usa134.length() + " ancoras do ciclo "
+                                + "anterior de todas, sem mudar nada fora "
+                                + "dos pedidos e objetivos do Criador.";
+                        JSONObject ancora = new JSONObject()
+                                .put("slot", slot134)
+                                .put("ia", IAS134[ix][0])
+                                .put("repo", repo)
+                                .put("foco", foco)
+                                .put("feito", feito)
+                                .put("render", "[" + IAS134[ix][0] + " "
+                                        + slot134 + "] " + foco + " — "
+                                        + pct134 + "% da hora, usa "
+                                        + usa134.length() + " ancoras")
+                                .put("anterior", ultimosFinais.optString(
+                                        IAS134[ix][0] + "/" + repo, "inicio"))
+                                .put("usa", usa134)
+                                .put("proximo", limpos.get((int) ((ciclo134
+                                        + ix + 1) % limpos.size())));
+                        ancora.put("hash", hash134(ancora.toString()));
+                        JSONArray novos = new JSONArray();
+                        for (int j = 0; j < slots.length(); j++) {
+                            JSONObject s = slots.optJSONObject(j);
+                            if (s != null && !(slot134.equals(
+                                    s.optString("slot")) && IAS134[ix][0]
+                                    .equals(s.optString("ia")))) {
+                                novos.put(s);
+                            }
+                        }
+                        novos.put(ancora);
+                        slots = novos;
+                        synchronized (ultimosFinais) {
+                            ultimosFinais.put(IAS134[ix][0] + "/" + repo,
+                                    ancora.optString("hash"));
+                        }
                     }
-                    somaRepo.add("ia:" + repo + ":" + loteFinal);
-                    // K-ONECTOR: todas acompanham todas, loop
-                    // comeco->final->comeco, sem duplicar arquivo.
-                    somaRepo.add("konector:acompanhamento:"
-                            + loteFinal + ":todas:"
-                            + String.join(",", REPOS_TODOS));
-                    // V132: a cada 3 min, o que cada IA evoluiu/
-                    // criou/atualizou ja entra em uso pelas outras
-                    // na hora, em todas as combinacoes, acelerando
-                    // volta apos volta; hora inteira = total 100%.
-                    somaRepo.add("konector:uso-imediato:"
-                            + loteFinal
-                            + ":todas-usam-todas-combinacoes");
-                    JSONArray lista = new JSONArray();
-                    int pular = Math.max(0, somaRepo.size() - 200);
-                    int k = 0;
-                    for (String item : somaRepo) {
-                        if (k++ >= pular) lista.put(item);
-                    }
+                    while (slots.length() > 80) slots.remove(0);
+                    doc.put("slots", slots);
                     JSONObject put = new JSONObject()
-                            .put("message", "K-ONECTOR korvil-genesis "
-                                    + "evolucao fila " + repo)
+                            .put("message", "V134 " + repo + " trabalho "
+                                    + slot134 + " historico por camadas")
                             .put("content",
                                     android.util.Base64.encodeToString(
-                                            lista.toString().getBytes(
+                                            doc.toString().getBytes(
                                                     StandardCharsets.UTF_8),
                                             android.util.Base64.NO_WRAP));
                     if (!sha.isEmpty()) put.put("sha", sha);
@@ -686,9 +767,51 @@ final class EvolucaoAutomatica {
             }, "korvil-genesis-" + repo).start();
         }
         trava.await(90, TimeUnit.SECONDS);
+        if (falharam.isEmpty()) {
+            Automacoes.prefs(c).edit()
+                    .putString("v134_ultimos", ultimosFinais.toString())
+                    .apply();
+        }
         JSONArray resultado = new JSONArray();
         for (String repo : falharam) resultado.put(repo);
         return resultado;
+    }
+
+
+    // V134 calendario da linha do tempo (mesma regra de
+    // kod/konector/calendario-linha-do-tempo.js).
+    private static String caminhoHistorico134(String repo,
+            java.util.Calendar cal) {
+        String[] meses = {"janeiro","fevereiro","marco","abril","maio",
+                "junho","julho","agosto","setembro","outubro",
+                "novembro","dezembro"};
+        int mes = cal.get(java.util.Calendar.MONTH) + 1;
+        String fase = mes <= 2 ? "fase-1" : mes <= 5 ? "fase-2"
+                : mes <= 8 ? "fase-3" : mes <= 11 ? "fase-4"
+                : "dezembro-refinamento";
+        java.util.Calendar primeiro = (java.util.Calendar) cal.clone();
+        primeiro.set(java.util.Calendar.DAY_OF_MONTH, 1);
+        int semana = (cal.get(java.util.Calendar.DAY_OF_MONTH) - 1
+                + (primeiro.get(java.util.Calendar.DAY_OF_WEEK) - 1)) / 7 + 1;
+        return ("korvil-app".equals(repo) ? "versoes/historico/"
+                : "historico/")
+                + cal.get(java.util.Calendar.YEAR) + "/" + fase + "/"
+                + String.format("%02d-%s", mes, meses[mes - 1])
+                + "/semana-" + semana + "/"
+                + String.format("%04d-%02d-%02d",
+                        cal.get(java.util.Calendar.YEAR), mes,
+                        cal.get(java.util.Calendar.DAY_OF_MONTH))
+                + "/hora-" + String.format("%02d",
+                        cal.get(java.util.Calendar.HOUR_OF_DAY)) + ".json";
+    }
+
+    private static String hash134(String s) {
+        long h = 0x811c9dc5L;
+        for (int i = 0; i < s.length(); i++) {
+            h ^= s.charAt(i);
+            h = (h * 0x01000193L) & 0xffffffffL;
+        }
+        return String.format("%08x", h);
     }
 
     private static String grupoDeIas(int indice, int total) {

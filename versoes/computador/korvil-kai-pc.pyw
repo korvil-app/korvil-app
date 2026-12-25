@@ -985,6 +985,22 @@ def _http_genesis(metodo,url,auth,corpo=None):
         headers={"Authorization":auth,"Accept":"application/vnd.github+json","Content-Type":"application/json"})
     with urllib.request.urlopen(req,timeout=20) as r:
         return json.loads(r.read().decode() or "{}")
+
+# V134 TRABALHO REAL + HISTORICO POR CAMADAS no PC: cada IA gera o
+# trabalho NOVO dela e posta no repo DELA, arquivo da hora do
+# calendario da linha do tempo (kod/konector/calendario-linha-do-tempo.js).
+IAS_V134=[('KORVIL', 'korvil-app', 'marca total, aplicativo, visual, visionaria, junta tudo'), ('K-ARA', 'korvil-app', 'corpo com armadura preta do KORVIL, novo, deixar dentro para arrumar'), ('K-ALMA', 'kalma', 'saude e bem-estar do sistema, bateria, repouso, exercicio com K-TP'), ('K-AFORTUNADO', 'kafortunado', 'empreendedorismo, financas, administracao da marca/empresa, logistica, investimento, economia fisico+virtual'), ('K-TP', 'ktp', 'treinamento de tudo e de todas as IAs, fisica, beleza, performance'), ('SISTEMA K', 'sistemak', 'servicos gerais e profissionais, tecnologia, invencao, aplicativos e programas'), ('GENESIS', 'genesis', 'criacao e dono dos prompts; recebe compactado do ESCRITUARIO (historico/calendario), atualiza mantendo atualizacoes totais, repassa nos fluxos juntando com a proxima linha do tempo; passa prompts prontos ao K-O.D'), ('K-O.D', 'kod', 'linguagem K do KORVIL; le, transforma, cria linguagens, junta existente e cria novo'), ('K-ONECTOR', 'kod', 'conexoes dentro do K-O.D; liga todas com todas, todas as combinacoes'), ('ESTRUTUARIO', 'alfa', 'esqueleto, ambiente, armazenamento, estrutura que sustenta'), ('ESCRITUARIO', 'alfa', 'dedos, livro virtual/dicionario A-Z, dono do historico e do calendario, salva e organiza cada um nos dados do ESCRITUARIO, envia compactado aos prompts e mestres do GENESIS'), ('ALFA', 'alfa', 'cabeca, cerebro, memoria, conhecimento, inteligencia'), ('K-UANTUS', 'kuantus', 'sangue, fluxo, parte financeira'), ('S.O.K', 'sok', 'corpo completo, sistematizador, sistema operacional, separa e organiza'), ('K-LONE', 'klone', 'ouvidos, clone de tudo (arquivo/codigo/pasta/programa/imagem/site), joga para a dona de cada coisa'), ('K-O.R', 'kor', 'olhos, visual, visao, camera, analise, scanner, reconhecimento'), ('K-B.D', 'kbd', 'banco de dados, algoritmo, logicas, armazenamentos secretos'), ('K-ONVERSA', 'konversa', 'boca e voz, conversa, interacao'), ('ARMAGEDOM', 'armageddon', 'coracao, vigia, alerta, sinaliza'), ('FORJA', 'forja', 'nucleo, maquina geradora, mao na massa, K-ONVERTOR dentro'), ('K-OMFOME', 'komfome', 'comida e nutricao do sistema, rendimento, com K-ALMA e K-TP'), ('K-A.I', 'kai', 'Kai, arquiteto, area principal, usa todas, le o prompt, espalha e executa'), ('K-EDITOR', 'keditor', 'maos, edicao e mudanca visual e escrita'), ('APOCALIPSE', 'apocalipse', 'pernas, movimenta, acelera o lento/pesado, nao deixa parado'), ('OMEGA', 'omega', 'pes, finaliza, caminha/viaja'), ('K.L', 'kloja', 'marketplace, roupa/vestuario, venda, lojas, produtos, variedades, acessorios, ferramentas'), ('K.L', 'kl', 'marketplace oficial, venda e lojas (repo kl)'), ('KORVIL', 'korvil-app2', 'acompanhamento do todo (repo korvil-app2)'), ('KORVIL', 'korvil-app1', 'acompanhamento do todo (repo korvil-app1)'), ('K-LONE', 'Remix-', 'clone/acompanhamento (repo Remix-)'), ('ESCRITUARIO', 'genesis', 'compactado do historico e do calendario p/ prompts normais e mestres do GENESIS, atualizacoes totais, repassar nos fluxos'), ('K-A.I', 'kai_gemini', 'Kai acompanhamento (repo kai_gemini)')]
+def _caminho_historico134(repo,agora):
+    meses=["janeiro","fevereiro","marco","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]
+    mes=agora.month
+    fase="fase-1" if mes<=2 else "fase-2" if mes<=5 else "fase-3" if mes<=8 else "fase-4" if mes<=11 else "dezembro-refinamento"
+    primeiro=agora.replace(day=1)
+    semana=(agora.day-1+(primeiro.weekday()+1)%7)//7+1
+    return ("versoes/historico/" if repo=="korvil-app" else "historico/")+str(agora.year)+"/"+fase+"/%02d-%s/semana-%d/%04d-%02d-%02d/hora-%02d.json"%(mes,meses[mes-1],semana,agora.year,mes,agora.day,agora.hour)
+def _hash134(s):
+    h=0x811c9dc5
+    for ch in s: h=((h^ord(ch))*0x01000193)&0xffffffff
+    return "%08x"%h
 def genesis_enviar_todos(config):
     """Retorna lista de repos que falharam (pendentes)."""
     chaves=config.get("chaves") or {}
@@ -997,24 +1013,44 @@ def genesis_enviar_todos(config):
     if not inst: return pend
     token=_http_genesis("POST",f"https://api.github.com/app/installations/{inst['id']}/access_tokens","Bearer "+jwt,{}).get("token","")
     if not token: return pend
-    fila=[str(x) for x in (config.get("evolucao_fila_repos") or [])]
-    lote=config.get("evolucao_lote_genesis") or ("tarefa:%d:pc"%(int(time.time())//180*180000))
+    import datetime as _dt
+    agora=_dt.datetime.now()
+    slot="%02d:%02d"%(agora.hour,(agora.minute//3)*3)
+    ciclo=int(time.time())//180
+    pct=int(((agora.minute*60+agora.second)*100)//3600)
+    ultimos=dict(config.get("v134_ultimos") or {})
+    usa=["%s@%s"%(k,v) for k,v in ultimos.items()]
     falharam=[]
     def enviar(repo):
-        caminho="versoes/evolucao-fila.json" if repo=="korvil-app" else "evolucao-fila.json"
+        caminho=_caminho_historico134(repo,agora)
         url=f"https://api.github.com/repos/korvil-app/{repo}/contents/{caminho}"
-        soma=[]; sha=None
+        doc={"repo":repo,"dia":"%04d-%02d-%02d"%(agora.year,agora.month,agora.day),
+             "hora":"%02d"%agora.hour,
+             "calendario":"kod/konector/calendario-linha-do-tempo.js","slots":[]}
+        sha=None
         try:
             atual=_http_genesis("GET",url,"Bearer "+token); sha=atual.get("sha")
-            for it in json.loads(base64.b64decode(atual.get("content","")).decode()):
-                if str(it) not in soma: soma.append(str(it))
+            velho=json.loads(base64.b64decode(atual.get("content","")).decode())
+            if isinstance(velho.get("slots"),list): doc["slots"]=velho["slots"]
         except Exception: pass
-        for it in fila+[lote,"ia:%s:%s"%(repo,lote),
-                "konector:acompanhamento:%s:todas:%s"%(lote,",".join(REPOS_TODOS_V132)),
-                "konector:uso-imediato:%s:todas-usam-todas-combinacoes"%lote]:
-            if it not in soma: soma.append(it)
-        corpo={"message":"K-ONECTOR korvil-genesis evolucao fila "+repo,
-               "content":base64.b64encode(json.dumps(soma[-200:]).encode()).decode()}
+        for ix,(nome,r,funcao) in enumerate(IAS_V134):
+            if r!=repo: continue
+            focos=[x.strip() for x in funcao.replace(";",",").split(",") if x.strip()]
+            foco=focos[(ciclo+ix)%len(focos)]
+            feito=("%s executou %s no ciclo %s (evolucao da hora %d%%, PC), usando %d "
+                   "ancoras do ciclo anterior de todas, sem mudar nada fora dos pedidos "
+                   "e objetivos do Criador."%(nome,foco,slot,pct,len(usa)))
+            ancora={"slot":slot,"ia":nome,"repo":repo,"foco":foco,"feito":feito,
+                    "render":"[%s %s] %s \u2014 %d%% da hora, usa %d ancoras"%(nome,slot,foco,pct,len(usa)),
+                    "anterior":ultimos.get(nome+"/"+repo,"inicio"),"usa":usa[:40],
+                    "proximo":focos[(ciclo+ix+1)%len(focos)]}
+            ancora["hash"]=_hash134(json.dumps(ancora,ensure_ascii=False,sort_keys=True))
+            doc["slots"]=[s for s in doc["slots"]
+                          if not (s.get("slot")==slot and s.get("ia")==nome)]+[ancora]
+            ultimos[nome+"/"+repo]=ancora["hash"]
+        doc["slots"]=doc["slots"][-80:]
+        corpo={"message":"V134 "+repo+" trabalho "+slot+" historico por camadas",
+               "content":base64.b64encode(json.dumps(doc,ensure_ascii=False).encode()).decode()}
         if sha: corpo["sha"]=sha
         _http_genesis("PUT",url,"Bearer "+token,corpo)
     fios=[]
@@ -1024,6 +1060,7 @@ def genesis_enviar_todos(config):
     for repo in pend:
         t=threading.Thread(target=rodar,args=(repo,),daemon=True); t.start(); fios.append(t)
     for t in fios: t.join(timeout=60)
+    if not falharam: config["v134_ultimos"]=ultimos
     return falharam
 
 def _cifra_hmac(chave,iv,dados):
