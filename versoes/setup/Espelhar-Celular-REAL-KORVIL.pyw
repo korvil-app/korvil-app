@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""KORVIL V93 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
+"""KORVIL V94 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
 
 Uso facil igual antes, visual igual: abre este arquivo, digita qualquer
 senha (so na primeira vez), clica CONECTAR ESPELHADO. O pedido vai
@@ -389,7 +389,7 @@ class Espelho:
         self.proc = None
         self.cheia = False
         self.salvo = ler_salvo()
-        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V93")
+        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V94")
         raiz.configure(bg="#050b14")
         alt_tela = raiz.winfo_screenheight()
         altura = max(640, min(alt_tela - 70, 1080))

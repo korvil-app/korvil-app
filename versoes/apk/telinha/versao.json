@@ -1,16 +1,16 @@
 {
-  "versionCode": 93,
-  "versionName": "10.2-korvil",
-  "apk": "korvil-v93.apk",
+  "versionCode": 94,
+  "versionName": "10.3-korvil",
+  "apk": "korvil-v94.apk",
   "pacote": "br.com.korvil.kl.telinha",
   "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
-  "notas": "V93: mesmo aplicativo/mascara, um index so, selecionado = aparelho atual, Configuracoes especiais, atualizar dentro do app pelo repositorio (Android pede confirmacao de instalar por cima).",
+  "notas": "V94 (10.3-korvil): mesmo aplicativo mascara/ponte, UM index so; gesto nativo de baixo p/ cima livre no celular (area segura inferior, sem fullscreen); Windows nunca prende: index maximizado com X/minimizar, bordas 4 setas fecham com o app, X do chat fecha tudo, arrastar Kai ao X fecha so o icone, widget Evolucoes superior direito expande nele mesmo, Kai direito inferior, chat igual celular, icone=logo original, selecionado=aparelho atual. Setup so Celular/Computador, atualiza por cima ao abrir, sem baixar solto, antigas intactas. Desbloquear tela por voz: 'Kai, desbloquear tela' -> pede a senha -> fala a senha -> abre evolucao/app por cima do bloqueio. Campo claro 'Configurar senha — desbloquear tela' (numeros, letras ou simbolos, 2x) no celular (Configuracoes/permissoes do Kai + popup Evolucoes), no PC (menu do Kai) e no index (botao no widget Evolucoes); hash+salt so no aparelho, nunca em claro/chat/codigo/repo, senha falada nunca sincroniza. Limite honesto na UI: app NAO le/captura a senha nativa do sistema; ele mesmo pode digitar a mesma senha que usa no aparelho; Android nao desbloqueia o aparelho por senha falada, abre por cima da tela bloqueada (showWhenLocked/turnScreenOn).",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v93.apk.b64",
+  "apk_b64": "korvil-v94.apk.b64",
   "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
-  "sha256_apk": "1d116760243f57ca97ad80e0c96112a95887c6c38d1e198d4d48fff7a7b0bdad",
+  "sha256_apk": "c5eab94789a976b3450bf9d77d96dbacfcbc60876d16207ed7a3a8c21d989184",
   "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC."
 }

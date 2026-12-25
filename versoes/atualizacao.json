@@ -12,25 +12,25 @@
     "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
   },
   "celular": {
-    "versionCode": 93,
-    "versionName": "10.2-korvil",
+    "versionCode": 94,
+    "versionName": "10.3-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v93.apk.b64",
+    "apk_b64": "korvil-v94.apk.b64",
     "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC.",
-    "sha256_apk": "1d116760243f57ca97ad80e0c96112a95887c6c38d1e198d4d48fff7a7b0bdad",
-    "apk": "korvil-v93.apk"
+    "sha256_apk": "c5eab94789a976b3450bf9d77d96dbacfcbc60876d16207ed7a3a8c21d989184",
+    "apk": "korvil-v94.apk"
   },
   "computador": {
-    "versionCode": 93,
-    "versionName": "10.2-korvil",
+    "versionCode": 94,
+    "versionName": "10.3-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v93.zip",
-    "sha256_zip": "d23736d8491fbb9e17b85ecb0b1b1c879c6584832671d414de9d3e44f844a952",
-    "configurado": "KORVIL V93 celular+PC: mesmo aplicativo/mascara, UM index unico app/index.html servindo os dois; atualiza por cima preservando config/cofre, sem apagar antigas.",
+    "zip": "korvil-kai-computador-v94.zip",
+    "sha256_zip": "ff5ee6d5e0a8d4646542f84b5fc944d981a1529390035006a8081afc88243e12",
+    "configurado": "KORVIL V94 celular+PC: mesmo aplicativo/mascara, UM index unico app/index.html servindo os dois; atualiza por cima preservando config/cofre, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw",
     "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
     "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
@@ -56,7 +56,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 92
+    "versionCode_sincronizado": 94
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -64,7 +64,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 93,
-  "versionName": "10.2-korvil",
-  "notas": "KORVIL V92 celular+PC, UM index unico app/index.html commit 416b676a, nova assinatura universal p/ celular e computador qualquer versao, sem apagar antigas, sem segredos. Migracao unica: desinstalar V90 uma vez, instalar V92."
+  "versionCode": 94,
+  "versionName": "10.3-korvil",
+  "notas": "V94 (10.3-korvil): mesmo aplicativo mascara/ponte, UM index so; gesto nativo de baixo p/ cima livre no celular (area segura inferior, sem fullscreen); Windows nunca prende: index maximizado com X/minimizar, bordas 4 setas fecham com o app, X do chat fecha tudo, arrastar Kai ao X fecha so o icone, widget Evolucoes superior direito expande nele mesmo, Kai direito inferior, chat igual celular, icone=logo original, selecionado=aparelho atual. Setup so Celular/Computador, atualiza por cima ao abrir, sem baixar solto, antigas intactas. Widget Evolucoes PC+index/celular: logos originais reais de cada IA (mesmas imagens da lateral do index) rolando na horizontal sob a tarefa, % em anel em volta da logo; lista so da hora atual de 3 em 3 min, vira na hora em ponto, sem acumular/mostrar horas anteriores. Desbloquear tela por voz: 'Kai, desbloquear tela' -> pede a senha -> fala a senha -> abre evolucao/app por cima do bloqueio. Campo claro 'Configurar senha — desbloquear tela' (numeros, letras ou simbolos, 2x) no celular (Configuracoes/permissoes do Kai + popup Evolucoes), no PC (menu do Kai) e no index (botao no widget Evolucoes); hash+salt so no aparelho, nunca em claro/chat/codigo/repo, senha falada nunca sincroniza. Limite honesto na UI: app NAO le/captura a senha nativa do sistema; ele mesmo pode digitar a mesma senha que usa no aparelho; Android nao desbloqueia o aparelho por senha falada, abre por cima da tela bloqueada (showWhenLocked/turnScreenOn)."
 }
