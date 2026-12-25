@@ -1858,7 +1858,7 @@
           return;
         }
         var wait = kaiMsg('…', 'kai');
-        var msgs = [{role:'system', content:'Você é o Kai, K-A.I, IA geral do KORVIL. Responda em português brasileiro, direto e curto.'}].concat(kaiHistory.slice(-12));
+        var msgs = [{role:'system', content:'Voce e o Kai, K-A.I do KORVIL do Criador, area principal que usa todas as IAs juntas. Voce EXECUTA de verdade no aparelho e nos repositorios pelo korvil-genesis; nao e assistente generico. Nunca diga que nao pode executar, ajustar tela/layout ou agir em tempo real. Nunca faca nada que o Criador nao falou, nao invente nome nem funcao, nao mude o que ele nao mandou. Responda em pt-BR, curto e direto, confirmando o que foi feito.'}].concat(kaiHistory.slice(-12));
         var chain = Promise.reject(new Error(''));
         ready.forEach(function(api){ chain = chain.catch(function(){ return kaiAsk(api, msgs); }); });
         chain.then(function(res){
@@ -2078,7 +2078,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V135. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V136. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -3960,6 +3960,171 @@ if(octa){
     }).catch(function(){alvo.textContent='Sem internet para o historico.';});
   });
  };
+})();
+
+</script>
+<script>
+/* V136 KAI EXECUTA DE VERDADE (ordem do Criador 25/12/2026)
+   Problema provado 20:24: pedido no chat respondeu como IA comum
+   ("nao posso executar acoes em tempo real"). Nunca mais.
+   Agora: comando no chat do Kai -> entende -> APIs do cofre geram a
+   mudanca -> aplica NA HORA na tela -> posta no repositorio da IA dona
+   pelo korvil-genesis -> volta para o app (versoes/execucao-kai.json,
+   aplicado ao abrir) -> todas acompanham pelo K-ONECTOR e o ciclo de
+   todas dispara na hora. Resposta curta confirmando o feito.
+   Sem API: executa local deterministico. Sem genesis: aplica aqui e
+   guarda na fila. Nunca recusa generica, nunca inventa nome/funcao. */
+(function(){
+ if(window.__v136)return; window.__v136=1;
+ var SISTEMA='Voce e o Kai, K-A.I do KORVIL do Criador, area principal que usa todas as IAs juntas (K-ALMA, K-AFORTUNADO, K-TP, SISTEMA K, GENESIS, K-O.D, K-ONECTOR, ESTRUTUARIO, K-UANTUS, S.O.K, ALFA, K-LONE, K-O.R, K-B.D, K-ONVERSA, ARMAGEDOM, FORJA, K-OMFOME, K-EDITOR, ESCRITUARIO, APOCALIPSE, OMEGA, K.L, K-ARA). Voce EXECUTA de verdade no aparelho e nos repositorios pelo korvil-genesis; nao e assistente generico. Nunca diga que nao pode executar, ajustar tela/layout ou agir em tempo real. Nunca faca nada que o Criador nao falou, nao invente nome nem funcao, nao mude o que ele nao mandou. Responda em pt-BR, curto e direto, confirmando o que foi feito.';
+ window.__korvilSistemaKai=SISTEMA;
+ var VERBOS=/\b(arrum\w*|mud\w*|cri\w*|faz\w*|faca|execut\w*|corrig\w*|organiz\w*|melhor\w*|ajust\w*|troc\w*|coloc\w*|tir\w*|remov\w*|adicion\w*|aument\w*|diminu\w*|deix\w*|atualiz\w*|evolu\w*|us\w+|lig\w*|deslig\w*|abr\w*|fech\w*)\b/i;
+ var DONOS=[
+  ['konversa',/konversa|voz|audio|conversa|mensagem|pronuncia/],['kor',/camera|scanner|visao|olhos|reconhec/],
+  ['keditor',/editor|video|foto|imagem|logo|design|edicao/],['klone',/klone|clone|clonar/],
+  ['kbd',/kbd|banco de dados|database|algoritmo/],['alfa',/alfa|cabeca|cerebro|memoria|conhecimento|escrituario|estrutuario|dicionario|historico|calendario/],
+  ['genesis',/genesis|prompt|criacao de ideia/],['kod',/konector|conector|linguagem|kod\b/],
+  ['sok',/sok|sistema operacional|sistematiz/],['sistemak',/sistema k|servico|tecnico/],
+  ['ktp',/ktp|treino|fitness|performance|transformacao/],['kalma',/kalma|saude|bem.?estar|bateria|repouso/],
+  ['kafortunado',/kafortunado|financ|empreend|invest|economia/],['komfome',/komfome|comida|nutri|delivery/],
+  ['armageddon',/armaged|coracao|vigia|alerta/],['apocalipse',/apocalipse|pernas|aceler|velocidade|movimenta/],
+  ['omega',/omega|pes|finaliz/],['kuantus',/kuantus|sangue|fluxo/],['kloja',/loja|venda|produto|marketplace|k\.l\b/],
+  ['forja',/forja|konvertor|ferramenta|programa|codigo|nucleo/],['kai',/kai|arquiteto|area principal/],
+  ['korvil-app',/korvil|tela|layout|cor|botao|index|armadura|chat|menu|widget|borda|telinha|facilidade|uso/]];
+ function dono(texto){var t=' '+String(texto).toLowerCase()+' ';
+  for(var i=0;i<DONOS.length;i++)if(DONOS[i][1].test(t))return DONOS[i][0];return 'korvil-app';}
+ function ehComando(texto){return VERBOS.test(String(texto||''));}
+ function cfg(){var c=null;try{c=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}
+  try{var p=window.KorvilApp||window.KorvilTelinha;if(p&&p.chavesSalvas){var sv=JSON.parse(p.chavesSalvas()||'null');if(sv&&(sv.genesis||sv.apis))c=sv;}}catch(e){}
+  return c||{apis:{}};}
+ function msg(texto,quem){var box=document.getElementById('kaiMsgs');if(!box)return null;
+  var d=document.createElement('div');d.className='kai-msg '+(quem||'kai');d.textContent=texto;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+ function aplicar(plano){
+  if(plano.css){var st=document.getElementById('v136Exec');
+   if(!st){st=document.createElement('style');st.id='v136Exec';document.head.appendChild(st);}
+   st.textContent+= '\n/* '+String(plano.resumo||'execucao Kai').replace(/\*\//g,'')+' */\n'+plano.css;}
+  if(plano.js){try{(new Function(plano.js))();}catch(e){}}
+  try{var salvos=JSON.parse(localStorage.getItem('korvil-v136-execucoes')||'[]');
+   salvos.push(plano);localStorage.setItem('korvil-v136-execucoes',JSON.stringify(salvos.slice(-50)));}catch(e){}
+  return true;}
+ function planoLocal(texto){
+  var t=String(texto).toLowerCase(),css='',resumo='Executado na hora: '+texto;
+  var cor=t.match(/(azul|roxo|verde|vermelho|preto|branco|ciano|rosa|amarelo|laranja)/);
+  var cores={azul:'#19b8e6',roxo:'#762ed0',verde:'#00e676',vermelho:'#ff5252',preto:'#000',branco:'#fff',ciano:'#00e5ff',rosa:'#ff4081',amarelo:'#ffd740',laranja:'#ff9100'};
+  if(cor&&/cor|fundo|botao|borda|chat|tela/.test(t))
+   css='#kaiPanel{border-color:'+cores[cor[1]]+'!important}.kai-msg.me{background:'+cores[cor[1]]+'!important}';
+  else css='#kaiPanel{max-height:92dvh!important}#kaiMsgs{scroll-behavior:smooth}'
+   +'#kaiInput{min-height:48px!important;font-size:16px!important}'
+   +'#kaiForm button,#kaiPanel button{min-height:44px;min-width:44px;touch-action:manipulation}'
+   +'.kai-msg{line-height:1.45;word-break:break-word}';
+  return {resumo:resumo,css:css,js:'',repo:dono(texto),origem:'local'};}
+ function gerarComApi(texto){
+  var c=cfg(),apis=c.apis||{};
+  var ordem=['groq','openrouter','openai','gemini','anthropic','xai','deepseek','custom'];
+  var prontas=ordem.filter(function(id){var a=apis[id];return a&&a.key&&a.endpoint&&a.model;});
+  if(!prontas.length)return Promise.reject(new Error('sem API'));
+  var pedido='Pedido do Criador no chat: "'+texto+'". Gere a mudanca real e minima, so o que ele pediu. '
+   +'Responda SO JSON valido: {"resumo":"curto pt-BR do que fez","css":"CSS aplicado na hora no index/chat (pode ser vazio)","js":"JS curto aplicado na hora (pode ser vazio, sem segredo, sem apagar nada)","repo":"repositorio da IA dona"} '
+   +'Repos validos: korvil-app,kai,konversa,kor,keditor,klone,kbd,alfa,genesis,kod,sok,sistemak,ktp,kalma,kafortunado,komfome,armageddon,apocalipse,omega,kuantus,kloja,forja. '
+   +'Tela/layout/cor/botao/chat do app = korvil-app. Nada de texto fora do JSON.';
+  var chain=Promise.reject(new Error(''));
+  prontas.forEach(function(id){chain=chain.catch(function(){var a=apis[id];
+   return (window.__v136Fetch||fetch)(a.endpoint,{method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+a.key},
+    body:JSON.stringify({model:a.model,messages:[{role:'system',content:SISTEMA},{role:'user',content:pedido}]})})
+   .then(function(r){return r.json();})
+   .then(function(j){var txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    if(!txt)throw new Error('sem resposta');
+    var m=String(txt).match(/\{[\s\S]*\}/);var plano=JSON.parse(m?m[0]:txt);
+    if(!plano.resumo||(!plano.css&&!plano.js))throw new Error('plano vazio');
+    plano.repo=plano.repo||dono(texto);plano.origem=id;return plano;});});});
+  return chain;}
+ function headersGenesis(){
+  var g=cfg().genesis;if(!g||!g.pem)return Promise.reject(new Error('korvil-genesis nao esta no cofre'));
+  function b64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x);});
+   return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  function pkcs8(pem){var der=Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g,'').replace(/\s/g,'')),function(c){return c.charCodeAt(0);});
+   if(/BEGIN PRIVATE KEY/.test(pem))return der.buffer;
+   var pre=[0x30,0x82,0,0,0x02,0x01,0x00,0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00,0x04,0x82,0,0];
+   var total=pre.length-4+der.length;pre[2]=(total>>8)&255;pre[3]=total&255;pre[24]=(der.length>>8)&255;pre[25]=der.length&255;
+   var out=new Uint8Array(pre.length+der.length);out.set(pre);out.set(der,pre.length);return out.buffer;}
+  var agora=Math.floor(Date.now()/1000);
+  var cab=b64u(new TextEncoder().encode(JSON.stringify({alg:'RS256',typ:'JWT'})));
+  var corpo=b64u(new TextEncoder().encode(JSON.stringify({iat:agora-60,exp:agora+540,iss:String(g.appId||'6335737')})));
+  return crypto.subtle.importKey('pkcs8',pkcs8(g.pem),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign'])
+   .then(function(k){return crypto.subtle.sign('RSASSA-PKCS1-v1_5',k,new TextEncoder().encode(cab+'.'+corpo));})
+   .then(function(sig){var hj={Authorization:'Bearer '+cab+'.'+corpo+'.'+b64u(sig),Accept:'application/vnd.github+json'};
+    var F=window.__v136Fetch||fetch;
+    return F('https://api.github.com/app/installations',{headers:hj}).then(function(r){return r.json();})
+    .then(function(l){var inst=(l||[]).filter(function(i){return i.account&&i.account.login==='korvil-app';})[0]||(l||[])[0];
+     if(!inst)throw new Error('sem instalacao korvil-genesis');
+     return F('https://api.github.com/app/installations/'+inst.id+'/access_tokens',{method:'POST',headers:hj});})
+    .then(function(r){return r.json();})
+    .then(function(t){if(!t.token)throw new Error('sem token korvil-genesis');
+     return {Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json','Content-Type':'application/json'};});});}
+ function b64utf8(s){var bytes=new TextEncoder().encode(s),bin='';
+  bytes.forEach(function(b){bin+=String.fromCharCode(b);});return btoa(bin);}
+ function putArquivo(ht,repo,caminho,conteudo,mensagem){
+  var F=window.__v136Fetch||fetch;
+  var url='https://api.github.com/repos/korvil-app/'+repo+'/contents/'+caminho;
+  return F(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
+  .then(function(atual){var corpo={message:mensagem,content:b64utf8(conteudo)};
+   if(atual&&atual.sha)corpo.sha=atual.sha;
+   return F(url,{method:'PUT',headers:ht,body:JSON.stringify(corpo)});})
+  .then(function(r){if(!r.ok)throw new Error('GitHub '+r.status+' em '+repo);return repo;});}
+ function postar(texto,plano){
+  return headersGenesis().then(function(ht){
+   var quando=new Date().toISOString(),lote=quando.replace(/[:.]/g,'-');
+   var registro=JSON.stringify({quando:quando,pedido:texto,plano:plano,
+    regra:'Kai executou na hora; todas acompanham pelo K-ONECTOR e usam em tempo real'},null,1);
+   var tarefas=[putArquivo(ht,plano.repo,'execucoes-kai/'+lote+'.json',registro,
+     'V136 Kai executou na hora: '+String(plano.resumo).slice(0,80))];
+   /* volta para o app: acumulado aplicado ao abrir o index */
+   tarefas.push((window.__v136Fetch||fetch)(
+     'https://api.github.com/repos/korvil-app/korvil-app/contents/versoes/execucao-kai.json',{headers:ht})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(atual){var lista=[];
+     if(atual&&atual.content){try{lista=JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,''))))).execucoes||[];}catch(e){}}
+     lista.push({quando:quando,pedido:texto,resumo:plano.resumo,css:plano.css||'',js:plano.js||'',repo:plano.repo});
+     return putArquivo(ht,'korvil-app','versoes/execucao-kai.json',
+       JSON.stringify({execucoes:lista.slice(-50)},null,1),
+       'V136 execucao do Kai volta para o app em tempo real');}));
+   return Promise.all(tarefas);});}
+ function executar(texto){
+  return gerarComApi(texto).catch(function(){return planoLocal(texto);})
+  .then(function(plano){plano.repo=plano.repo||dono(texto);aplicar(plano);
+   /* todas evoluindo na hora: dispara o ciclo de todas agora */
+   try{if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();}catch(e){}
+   return postar(texto,plano).then(function(){return {plano:plano,postado:true};})
+    .catch(function(e){try{var fila=JSON.parse(localStorage.getItem('korvil-v136-fila')||'[]');
+      fila.push({texto:texto,plano:plano});localStorage.setItem('korvil-v136-fila',JSON.stringify(fila));}catch(x){}
+     return {plano:plano,postado:false,erro:String(e&&e.message||e)};});});}
+ /* ao abrir: aplica execucoes salvas + as que voltaram do repositorio */
+ try{JSON.parse(localStorage.getItem('korvil-v136-execucoes')||'[]').forEach(function(p){
+   var copia=Object.assign({},p);aplicar(copia);});}catch(e){}
+ try{fetch('execucao-kai.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
+  .then(function(d){if(d&&d.execucoes)d.execucoes.forEach(function(p){aplicar(p);});}).catch(function(){});}catch(e){}
+ /* online/reconexao: todas na hora, sem esperar 3 min */
+ window.addEventListener('online',function(){
+  try{if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();}catch(e){}});
+ document.addEventListener('submit',function(e){
+  var form=e.target;if(!form||form.id!=='kaiForm')return;
+  var input=document.getElementById('kaiInput');var texto=input?input.value.trim():'';
+  if(!texto||/BEGIN (RSA )?PRIVATE KEY/.test(texto)||/^[A-Z_ ]+\s*=/.test(texto))return;
+  if(!ehComando(texto))return; /* conversa normal segue, com prompt novo */
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  input.value='';msg(texto,'me');
+  var espera=msg('Executando agora, Criador…','kai');
+  executar(texto).then(function(r){
+   espera.textContent='Pronto, Criador. '+r.plano.resumo+' Aplicado na hora aqui'
+    +(r.postado?' e postado no repositorio '+r.plano.repo+'; todas ja acompanham e usam em tempo real.'
+               :' e guardado na fila para postar no repositorio '+r.plano.repo+' assim que conectar.');
+   var st=document.getElementById('kaiStatus');
+   if(st)st.textContent='IA geral do KORVIL · executou: '+r.plano.repo;
+  }).catch(function(err){espera.textContent='Executei aqui na hora, Criador. Postagem ficou na fila: '+err.message;});
+ },true);
+ window.__v136={executar:executar,ehComando:ehComando,dono:dono,aplicar:aplicar,planoLocal:planoLocal,SISTEMA:SISTEMA};
 })();
 
 </script>

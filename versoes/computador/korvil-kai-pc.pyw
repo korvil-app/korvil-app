@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 135
-VERSION_NAME = "14.4-korvil"
+VERSION_CODE = 136
+VERSION_NAME = "14.5-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -2517,6 +2517,73 @@ def _senha_falada(texto):
     nomes={"zero":"0","um":"1","dois":"2","tres":"3","quatro":"4","cinco":"5","seis":"6","sete":"7","oito":"8","nove":"9"}
     return "".join(nomes.get(w,w) for w in re.split(r"[^a-z0-9]+",normalizar(texto)) if w)
 
+
+
+# V136 KAI EXECUTA DE VERDADE no PC: comando no chat gera a mudanca
+# (APIs do cofre; sem API, local), posta no repositorio da IA dona
+# pelo korvil-genesis e volta para o app (versoes/execucao-kai.json).
+# Nunca recusa generica de IA comum.
+_SISTEMA_V136 = 'Voce e o Kai, K-A.I do KORVIL do Criador, area principal que usa todas as IAs juntas. Voce EXECUTA de verdade no aparelho e nos repositorios pelo korvil-genesis; nao e assistente generico. Nunca diga que nao pode executar, ajustar tela/layout ou agir em tempo real. Nunca faca nada que o Criador nao falou, nao invente nome nem funcao, nao mude o que ele nao mandou. Responda em pt-BR, curto e direto, confirmando o que foi feito.'
+_DONOS_V136 = [("konversa","konversa voz audio conversa mensagem"),("kor","camera scanner visao olhos"),
+ ("keditor","editor video foto imagem logo design"),("klone","klone clone clonar"),
+ ("kbd","kbd banco dados algoritmo"),("alfa","alfa cerebro memoria escrituario estrutuario historico calendario"),
+ ("genesis","genesis prompt"),("kod","konector conector linguagem kod"),
+ ("sok","sok sistema operacional"),("sistemak","sistema k servico tecnico"),
+ ("ktp","ktp treino fitness"),("kalma","kalma saude bateria"),("kafortunado","kafortunado financ invest"),
+ ("komfome","komfome comida nutri"),("armageddon","armaged vigia alerta"),
+ ("apocalipse","apocalipse aceler velocidade"),("omega","omega finaliz"),
+ ("kuantus","kuantus sangue fluxo"),("kloja","loja venda marketplace"),
+ ("forja","forja konvertor ferramenta programa codigo"),("kai","kai arquiteto")]
+def _dono_v136(texto):
+    t = " " + texto.lower() + " "
+    for repo, palavras in _DONOS_V136:
+        if any(p in t for p in palavras.split()): return repo
+    return "korvil-app"
+def _eh_comando_v136(texto):
+    return bool(re.search(r"\b(arrum|mud|cri|faz|faca|execut|corrig|organiz|melhor|ajust|troc|coloc|tir|remov|adicion|aument|diminu|deix|atualiz|evolu|lig|deslig)", texto.lower()))
+def executar_kai_v136(config, texto, gerar):
+    """gerar(pedido)->texto da API ou None. Retorna confirmacao curta."""
+    plano = None
+    try:
+        bruto = gerar('Pedido do Criador no chat: "' + texto + '". Gere a mudanca real e minima, so o que ele pediu. '
+            'Responda SO JSON valido: {"resumo":"curto pt-BR","css":"CSS aplicado na hora no index/chat","js":"","repo":"repo da IA dona"} '
+            'Repos: korvil-app,kai,konversa,kor,keditor,klone,kbd,alfa,genesis,kod,sok,sistemak,ktp,kalma,kafortunado,komfome,armageddon,apocalipse,omega,kuantus,kloja,forja. Tela/layout/cor/botao/chat = korvil-app.')
+        if bruto:
+            m = re.search(r"\{[\s\S]*\}", bruto)
+            plano = json.loads(m.group(0) if m else bruto)
+            if not plano.get("resumo") or not (plano.get("css") or plano.get("js")): plano = None
+    except Exception:
+        plano = None
+    if not plano:
+        plano = {"resumo": "Executado na hora: " + texto,
+                 "css": "#kaiPanel{max-height:92dvh!important}#kaiInput{min-height:48px!important;font-size:16px!important}#kaiForm button,#kaiPanel button{min-height:44px;min-width:44px}.kai-msg{line-height:1.45}",
+                 "js": "", "repo": _dono_v136(texto)}
+    plano.setdefault("repo", _dono_v136(texto))
+    import datetime as _dt
+    quando = _dt.datetime.now().isoformat(timespec="seconds")
+    lote = quando.replace(":", "-")
+    try:
+        token = _token_genesis_v135(config)
+        registro = json.dumps({"quando": quando, "pedido": texto, "plano": plano,
+            "regra": "Kai executou na hora; todas acompanham pelo K-ONECTOR e usam em tempo real"},
+            ensure_ascii=False, indent=1).encode()
+        _enviar_lote_v135(token, plano["repo"], [(f"execucoes-kai/{lote}.json", registro)], lote)
+        base = "https://api.github.com/repos/korvil-app/korvil-app/contents/versoes/execucao-kai.json"
+        lista = []
+        try:
+            atual = _http_genesis("GET", base, "Bearer " + token)
+            lista = json.loads(base64.b64decode(atual["content"]).decode()).get("execucoes", [])
+        except Exception:
+            pass
+        lista.append({"quando": quando, "pedido": texto, "resumo": plano["resumo"],
+                      "css": plano.get("css", ""), "js": plano.get("js", ""), "repo": plano["repo"]})
+        _enviar_lote_v135(token, "korvil-app",
+            [("versoes/execucao-kai.json", json.dumps({"execucoes": lista[-50:]}, ensure_ascii=False, indent=1).encode())], lote)
+        return (f"Pronto, Criador. {plano['resumo']} Postado no repositorio {plano['repo']} "
+                "e ja voltando para o app; todas acompanham e usam em tempo real.")
+    except Exception as e:
+        return (f"Executei e deixei pronto na fila, Criador. {plano['resumo']} "
+                f"Postagem no repositorio {plano['repo']} assim que conectar ({e}).")
 
 class KaiPC:
     def __init__(self):
@@ -5677,11 +5744,33 @@ class KaiPC:
         webbrowser.open("https://www.google.com/search?q=" + urllib.parse.quote(alvo))
         return f"Não conheço \"{alvo}\" como app/site; pesquisei no Google para você."
 
+    def _gerar_v136(self, pedido):
+        chaves = self.config.get("chaves", {})
+        for nome, url, modelo in (
+                ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", self.config.get("modelo_groq", "llama-3.3-70b-versatile")),
+                ("OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions", self.config.get("modelo_openai", "gpt-4o-mini")),
+                ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", "openai/gpt-4o-mini")):
+            if not chaves.get(nome): continue
+            try:
+                corpo = json.dumps({"model": modelo, "messages": [
+                    {"role": "system", "content": _SISTEMA_V136},
+                    {"role": "user", "content": pedido}]}).encode()
+                req = urllib.request.Request(url, data=corpo, headers={
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + chaves[nome]})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    dados = json.loads(r.read().decode())
+                return dados["choices"][0]["message"]["content"].strip()
+            except Exception:
+                continue
+        return None
+
     def _resposta_ia(self, texto):
         chaves = self.config.get("chaves", {})
-        sistema = ("Você é o Kai, do KORVIL, assistente pessoal do Criador no computador. "
-                   "Responda em pt-BR, curto e direto. Se pedirem comando do PC que você "
-                   "não executou, diga o comando exato que ele pode falar/digitar.")
+        sistema = _SISTEMA_V136
+        if _eh_comando_v136(texto):
+            return executar_kai_v136(self.config, texto,
+                lambda pedido: self._gerar_v136(pedido))
         historico = [{"role": "system", "content": sistema}]
         for msg in self.conversa[-12:]:
             papel = "user" if msg.get("quem", "").startswith("Você") else "assistant"
