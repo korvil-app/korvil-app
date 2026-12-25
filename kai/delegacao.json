@@ -1,0 +1,18 @@
+{
+ "dona": "Kai",
+ "abrir_app": "Kai primeiro, primario e mais completo",
+ "chamar_outra": "aparece no lugar do Kai, icone original, so naquele momento",
+ "fechar_app": "desativa secundarias; reabrir volta o Kai",
+ "ordem_direta_a_uma_ia": "executa na hora",
+ "pedido_ao_kai": "ele distribui a dona certa",
+ "rotas": {
+  "camera/monitoramento/visao": "Core",
+  "voz/idioma/som": "Conversa",
+  "memoria/cerebro/conhecimento": "Alfa",
+  "treino/treinamento": "KTP",
+  "logica": "KBD",
+  "codigo/linguagem": "CoreView",
+  "conectar/ponto": "Connector",
+  "prompt/genes": "Genes -> Omega"
+ }
+}

@@ -3845,6 +3845,50 @@ function montar(){
 if(!montar())setTimeout(montar,1100);
 })();
 </script>
+<!-- KORVIL V96 Prompt Mestre: separacao por dona, Connector, Kai primario, voz Conversa, cerebro Alfa, evolucao looping, Genes/Omega -->
+<script>
+(function(){
+var DONAS={kai:'Kai',conversa:'Conversa',alfa:'Alfa',core:'Core',ktp:'KTP',kbd:'KBD',coreview:'CoreView',connector:'Connector',genes:'Genes',omega:'Ômega'};
+var ROTAS=[[/c[aâ]mera|monitora|vis[aã]o|olho/,'core'],[/voz|idioma|som|m[uú]sica|fala/,'conversa'],[/mem[oó]ria|c[eé]rebro|conhecimento|lembra/,'alfa'],[/trein/,'ktp'],[/l[oó]gica/,'kbd'],[/c[oó]digo|programa|linguagem/,'coreview'],[/conect|ponto|liga(r)? (tudo|as)/,'connector'],[/prompt|genes/,'genes']];
+function norm(s){return (s||'').toLowerCase();}
+function rota(t){for(var i=0;i<ROTAS.length;i++)if(ROTAS[i][0].test(t))return ROTAS[i][1];return 'kai';}
+var atual='kai';
+var b=document.createElement('button');b.textContent='🧬 V96';b.title='Prompt Mestre V96 — donas, Connector, Genes/Ômega';
+b.style.cssText='position:fixed;right:10px;bottom:86px;z-index:99999;background:#12002b;color:#00f5d4;border:1px solid #00f5d4;border-radius:999px;padding:8px 12px;font-weight:700';
+document.body.appendChild(b);
+var p=document.createElement('div');p.style.cssText='display:none;position:fixed;right:10px;bottom:130px;z-index:99999;width:min(92vw,380px);max-height:72vh;overflow:auto;background:#050b14;color:#e8f6ff;border:1px solid #7b2ff7;border-radius:16px;padding:14px;font:14px system-ui';
+document.body.appendChild(p);
+function vozCfg(ia){try{return JSON.parse(localStorage.getItem('korvilV96Voz_'+ia)||'{}')}catch(e){return{}}}
+function falar(txt,ia){var c=vozCfg(ia||atual);try{var u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';u.pitch=c.tom||1;u.rate=c.tempo||1;speechSynthesis.speak(u);}catch(e){}}
+function logEvo(txt){var k='korvilV96Genes';var a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}var h=new Date();a=a.filter(function(x){return new Date(x.quando).getHours()===h.getHours()&&new Date(x.quando).getDate()===h.getDate()});a.push({quando:h.toISOString(),prompt:txt,destino:'Genes -> Ômega'});localStorage.setItem(k,JSON.stringify(a));return a;}
+function montar(){
+ var ias=Object.keys(DONAS).map(function(k){return '<option value="'+k+'"'+(k===atual?' selected':'')+'>'+DONAS[k]+'</option>'}).join('');
+ var c=vozCfg(atual);
+ p.innerHTML='<b style="color:#00f5d4">🧬 KORVIL V96 — Prompt Mestre</b><br><small>Kai primeiro, primário. Chamar outra: ela aparece no lugar, só naquele momento. Fechar volta o Kai.</small>'
+ +'<br><br>IA ativa: <select id="v96ia">'+ias+'</select> <span id="v96dona"></span>'
+ +'<br><br><input id="v96cmd" style="width:100%" placeholder="Ex.: Kai, abre a câmera / cria monitoramento">'
+ +'<button id="v96exec">Executar / delegar à dona certa</button><div id="v96out"></div>'
+ +'<hr><b>Voz — só Conversa</b> (salvo separado por IA neste aparelho)<br>Tom <input id="v96tom" type="range" min="0.5" max="2" step="0.1" value="'+(c.tom||1)+'"> Tempo <input id="v96tempo" type="range" min="0.5" max="2" step="0.1" value="'+(c.tempo||1)+'">'
+ +'<button id="v96voz">Salvar voz desta IA e testar</button>'
+ +'<br><br><b>Biblioteca de sons — Conversa</b><br><small>ambiente, fundo, efeitos, animais, objetos, humanos, trilha/música</small><br>'
+ +'<button id="v96gravar">🎙 Gravar minha voz</button> <label>Adicionar meu som <input id="v96som" type="file" accept="audio/*"></label>'
+ +'<br><input id="v96busca" placeholder="Pesquisar som na internet"> <button id="v96buscar">Pesquisar/importar</button><div id="v96sons"></div>'
+ +'<hr><b>Evolução em looping</b><br><small>3 em 3 min tarefas (só hora atual) · hora cheia evolução total · todas evoluem, cérebro junto · offline binário, online API+offline</small><div id="v96evo"></div>'
+ +'<br><small>Separação: Conversa voz · Alfa cérebro · Core visão · KTP treino · KBD lógicas · CoreView código · Connector pontos. Sem copiar, via Connector. Genes salva prompts → Ômega realiza.</small>';
+ p.querySelector('#v96ia').onchange=function(e){atual=e.target.value;montar();falar(DONAS[atual]+' aqui, Criador.',atual);};
+ p.querySelector('#v96exec').onclick=function(){var t=p.querySelector('#v96cmd').value;var d=rota(norm(t));atual=d;var msg='Tarefa passada à dona certa: '+DONAS[d]+' (pasta '+d+'/), via Connector, sem copiar.';logEvo('Prompt gerado: "'+t+'" -> '+DONAS[d]+' -> Genes -> Ômega realiza.');montar();p.querySelector('#v96out').textContent=msg;falar(msg,d);};
+ p.querySelector('#v96voz').onclick=function(){localStorage.setItem('korvilV96Voz_'+atual,JSON.stringify({tom:+p.querySelector('#v96tom').value,tempo:+p.querySelector('#v96tempo').value}));falar('Voz da '+DONAS[atual]+' salva, Criador.',atual);};
+ var rec,chunks=[];p.querySelector('#v96gravar').onclick=function(){if(rec&&rec.state==='recording'){rec.stop();this.textContent='🎙 Gravar minha voz';return;}var btn=this;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(chunks));p.querySelector('#v96sons').appendChild(a);};rec.start();btn.textContent='⏹ Parar gravação';}).catch(function(){p.querySelector('#v96sons').textContent='Microfone não permitido neste aparelho.';});};
+ p.querySelector('#v96som').onchange=function(e){var f=e.target.files[0];if(!f)return;var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);p.querySelector('#v96sons').appendChild(a);};
+ p.querySelector('#v96buscar').onclick=function(){var q=p.querySelector('#v96busca').value;if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' som audio'),' _blank');};
+ var a=logEvo('Evolução V96 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
+ p.querySelector('#v96evo').textContent='Hora atual: '+a.length+' prompt(s) Genes→Ômega. '+(navigator.onLine?'Online+offline juntos.':'Offline pelo cérebro local.');
+}
+b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')montar();};
+setInterval(function(){var d=new Date();if(d.getMinutes()%3===0)logEvo('Tarefa de evolução '+d.getHours()+'h'+String(d.getMinutes()).padStart(2,'0')+': todas evoluem, cérebro Alfa junto, via Connector.');},60000);
+})();
+</script>
+
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

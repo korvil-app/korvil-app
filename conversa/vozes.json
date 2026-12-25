@@ -1,0 +1,24 @@
+{
+ "dona": "Conversa",
+ "regra": "modelos de voz proprios/nativos, sem depender de sites, um por IA",
+ "config_por_ia": [
+  "modelo",
+  "tipo",
+  "tom",
+  "timbre",
+  "tempo_de_fala"
+ ],
+ "onde_salva": "separado por IA, no aparelho (cofre/config local)",
+ "ias": [
+  "Kai",
+  "Conversa",
+  "Alfa",
+  "Core",
+  "KTP",
+  "KBD",
+  "CoreView",
+  "Connector",
+  "Genes",
+  "Omega"
+ ]
+}

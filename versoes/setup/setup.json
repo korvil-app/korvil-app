@@ -2,20 +2,20 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "../apk/telinha/korvil-v95.apk",
-    "apk_b64": "../apk/telinha/korvil-v95.apk.b64",
+    "apk": "../apk/telinha/korvil-v96.apk",
+    "apk_b64": "../apk/telinha/korvil-v96.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 95,
-    "sha256_apk": "1dbd3478145ddc22c764f0170c1deca382f339fbdd76a6a3603467501325b84f",
-    "versionName": "10.4-korvil"
+    "versionCode": 96,
+    "sha256_apk": "ced4dd899911a3bff96c7830d92af561ef42215ac2cc3bfede2cc70f5074b20f",
+    "versionName": "10.5-korvil"
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 95,
-    "zip": "../computador/korvil-kai-computador-v95.zip",
-    "zip_b64": "../computador/korvil-kai-computador-v95.zip.b64",
-    "sha256_zip": "f65df2fc435789d087b53fe6a2c6ac76663ebf69fd67f8fa53b098fcfcecb5fc",
-    "versionName": "10.4-korvil",
+    "versionCode": 96,
+    "zip": "../computador/korvil-kai-computador-v96.zip",
+    "zip_b64": "../computador/korvil-kai-computador-v96.zip.b64",
+    "sha256_zip": "a044b62ba2682a2ee2ddffcb002c71563bd6cea419052ff8784b03dfd6a3d97e",
+    "versionName": "10.5-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
@@ -28,6 +28,6 @@
   },
   "nome": "KORVIL Setup",
   "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações.",
-  "versionCode": 95,
-  "versionName": "10.4-korvil"
+  "versionCode": 96,
+  "versionName": "10.5-korvil"
 }

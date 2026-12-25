@@ -1,0 +1,10 @@
+{
+ "versao": "V96",
+ "pasta": "ktp",
+ "dona": "KTP",
+ "funcao": "treinamento",
+ "arquivos": [
+  "treinamento.json"
+ ],
+ "regra": "uma funcao, uma dona, um repositorio/pasta; nada da funcao de outra aqui; usar via Connector, sem copiar"
+}

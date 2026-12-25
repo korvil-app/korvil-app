@@ -1,0 +1,547 @@
+{
+ "dona": "Connector",
+ "regra": "todas usam todas as funcoes de todas sem copiar, puxando pelos pontos, linguagem do codigo em tempo real",
+ "combinacoes": "infinitas pelo Connector, sem pesar, binario compactado, reciclando/atualizando sem excluir nada",
+ "pontos": [
+  {
+   "de": "conversa",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "conversa",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "alfa",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "core",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "ktp",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kbd",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "coreview",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "connector",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "genes",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "omega",
+   "para": "kai",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "conversa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "alfa",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "core",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "ktp",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "kbd",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "coreview",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "connector",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "genes",
+   "via": "Connector",
+   "copia": false
+  },
+  {
+   "de": "kai",
+   "para": "omega",
+   "via": "Connector",
+   "copia": false
+  }
+ ]
+}

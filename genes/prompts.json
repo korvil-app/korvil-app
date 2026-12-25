@@ -1,0 +1,12 @@
+{
+ "dona": "Genes",
+ "regra": "area dos Genes salva os prompts",
+ "fluxo": "ao executar novas evolucoes, gerar prompt em texto pronto para a IA que cuida disso, passando de uma para outra no looping ate o Omega",
+ "prompts": [
+  {
+   "id": "prompt-mestre-2026-12-25",
+   "arquivo": "prompt-mestre.md",
+   "status": "executado na V96"
+  }
+ ]
+}

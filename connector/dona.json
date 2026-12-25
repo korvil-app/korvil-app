@@ -1,0 +1,11 @@
+{
+ "versao": "V96",
+ "pasta": "connector",
+ "dona": "Connector",
+ "funcao": "pontos/conectores: interliga todas sem copiar, em tempo real, looping",
+ "arquivos": [
+  "pontos.json",
+  "looping.json"
+ ],
+ "regra": "uma funcao, uma dona, um repositorio/pasta; nada da funcao de outra aqui; usar via Connector, sem copiar"
+}

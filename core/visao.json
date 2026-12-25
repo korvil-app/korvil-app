@@ -1,0 +1,10 @@
+{
+ "dona": "Core",
+ "funcoes": [
+  "camera",
+  "monitoramento em tempo real",
+  "olho/visao"
+ ],
+ "exemplo": "Kai, abre a camera -> puxa do Core; Kai, crie monitoramento -> tarefa passa ao Core, no repositorio dele",
+ "limite": "camera/monitoramento pedem permissao do aparelho; nada grava escondido"
+}

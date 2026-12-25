@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL — versão de COMPUTADOR (Windows) V95 (10.4-korvil)
+KORVIL — versão de COMPUTADOR (Windows) V96 (10.5-korvil)
 Forma certa (imagens do KORVIL): aplicativo aberto sobre a área de
 trabalho nativa (fundo/ícones do Windows não são mexidos) =
 widget "K-A.I — Evoluções" no superior direito (sem barras) +
@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 95
-VERSION_NAME = "10.4-korvil"
+VERSION_CODE = 96
+VERSION_NAME = "10.5-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -4685,8 +4685,38 @@ class KaiPC:
         self._v95_botao(win, "🪟 Abrir Lixeira do Windows", abrir_windows)
         atualizar()
 
+    def _v96_comando(self, texto, t):
+        """V96 Prompt Mestre: donas separadas, Connector, Kai primario."""
+        rotas = [(("camera", "monitora", "visao", "olho"), "Core", "core/"),
+                 (("voz", "idioma", "som", "musica"), "Conversa", "conversa/"),
+                 (("memoria", "cerebro", "conhecimento"), "Alfa", "alfa/"),
+                 (("trein",), "KTP", "ktp/"),
+                 (("logica",), "KBD", "kbd/"),
+                 (("codigo", "programa", "linguagem"), "CoreView", "coreview/"),
+                 (("conect", "connector"), "Connector", "connector/"),
+                 (("prompt", "genes", "omega"), "Genes -> Omega", "genes/")]
+        if any(p in t for p in ("prompt mestre", "separacao", "donas", "looping")):
+            return ("Prompt Mestre V96, Criador: Kai primeiro e primario; "
+                    "Conversa voz, Alfa cerebro, Core visao, KTP treino, "
+                    "KBD logicas, CoreView codigo, Connector pontos. "
+                    "Todas usam todas via Connector, sem copiar, em "
+                    "looping; evolucao 3 em 3 min e hora cheia, cerebro "
+                    "junto; Genes salva prompts e o Omega realiza. "
+                    "Chamar outra pelo nome: ela aparece no lugar do Kai "
+                    "so naquele momento; fechar volta o Kai.")
+        for chaves, dona, pasta in rotas:
+            if any(c in t for c in chaves) and ("kai" in t or "abre" in t or "cria" in t or "faz" in t):
+                return (f"Delegado a dona certa, Criador: {dona} "
+                        f"({pasta}), via Connector, sem copiar. "
+                        "Prompt gerado entra em Genes e o Omega realiza "
+                        "no looping de evolucao.")
+        return None
+
     def _v95_comando(self, texto, t, por_voz):
-        """Comandos V95 no chat/voz. None = nao e comando V95."""
+        """Comandos V95/V96 no chat/voz. None = nao e comando."""
+        _v96 = self._v96_comando(texto, t)
+        if _v96:
+            return _v96
         if "memoria" in t or "offline" in t:
             return ("Memória offline + online, Criador: primeiro uso a "
                     "memória interna dos repositórios guardada no "

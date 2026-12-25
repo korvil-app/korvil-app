@@ -1,0 +1,11 @@
+{
+ "dona": "Connector",
+ "looping": "sempre passando de uma para outra, para todos; todos com todas as conexoes, acompanhando alinhados",
+ "evolucao": {
+  "a_cada_3_min": "tarefas executando (so hora atual na tela)",
+  "hora_cheia": "evolucao total",
+  "sempre": "todas evoluem e o cerebro evolui junto; evoluiu uma, evoluem as outras; nada atrasado/antigo/quebrado/errado",
+  "sem_ordem_fixa": true,
+  "exemplo": "prompt que criava arquivo evolui para arquivo mestre que cria outros; novo prompt ja descrito assim substitui o fluxo anterior sem conflito"
+ }
+}

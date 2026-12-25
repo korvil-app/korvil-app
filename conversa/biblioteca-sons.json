@@ -1,0 +1,19 @@
+{
+ "dona": "Conversa",
+ "categorias": [
+  "ambiente",
+  "fundo",
+  "efeitos",
+  "animais",
+  "objetos",
+  "humanos",
+  "qualquer som",
+  "trilha/musica"
+ ],
+ "acoes": [
+  "pesquisar na internet em tempo real e importar",
+  "gravar minha voz",
+  "adicionar meus sons"
+ ],
+ "limite": "importar so conteudo que o dono tem direito de usar; gravacao pede permissao do microfone"
+}
