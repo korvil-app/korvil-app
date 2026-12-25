@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 73
-VERSION_NAME = "8.2-korvil"
+VERSION_CODE = 75
+VERSION_NAME = "8.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -52,7 +52,7 @@ URL_ZIP = BASE_REPO + "korvil-kai-computador-v64.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
+PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":False}
 
 
 
@@ -759,6 +759,7 @@ def _mesh_atender(config,conn):
         try: conn.close()
         except Exception: pass
 def mesh_ligar(app):
+    if not app.config.get("modo_computador_v75",False): return  # V75 travado/desativado
     global _mesh_app; _mesh_app=app; config=app.config; _mesh_codigo(config)
     def servidor():
         try:
@@ -959,14 +960,19 @@ class KaiPC:
         for msg in self.conversa[-30:]:
             self._mostrar(msg.get("quem", "Kai"), msg.get("texto", ""), salvar=False)
         self._animar()
-        try:
-            self._v45_init()
-        except Exception as e:
-            self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
-        if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
+        # V75: modo computador TRAVADO/DESATIVADO por padrao: nao abre
+        # chat, bordas, voz nem mesh automaticamente. So a bolinha fica
+        # p/ reativar manual no menu (botao direito). Atualizacao segue
+        # silenciosa, sem abrir chat.
+        if self.config.get("modo_computador_v75",False):
+            try:
+                self._v45_init()
+            except Exception as e:
+                self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
+            if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
+            mesh_ligar(self)
+            if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
         if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
-        mesh_ligar(self)
-        if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
@@ -1027,7 +1033,8 @@ class KaiPC:
             self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
             salvar_json(ARQ_CONFIG, self.config)
         else:
-            self.fechar_chat() if self.chat_aberto else self.abrir_chat()
+            if not self.config.get("modo_computador_v75",False): self._menu(ev)
+            else: self.fechar_chat() if self.chat_aberto else self.abrir_chat()
 
     def _menu(self, ev):
         m = self.tk.Menu(self.root, tearoff=0, bg="#0b0018", fg="#f2ecff")
@@ -1035,6 +1042,7 @@ class KaiPC:
         m.add_checkbutton(label="Função nativa KORVIL (bordas/menu)", onvalue=True, offvalue=False,
                           variable=self._var_nativa(), command=lambda:self.alternar_funcao_nativa(self._var_nativa().get()))
         m.add_command(label="⚙ Configuração da função nativa", command=self.abrir_config_funcao_nativa)
+        m.add_command(label=("🔒 Modo computador: TRAVADO/DESATIVADO (tocar reativa)" if not self.config.get("modo_computador_v75",False) else "✅ Modo computador: ATIVADO (tocar trava/desativa)"), command=self.alternar_modo_computador)
         m.add_command(label="Abrir/fechar chat", command=lambda: self.fechar_chat() if self.chat_aberto else self.abrir_chat())
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
@@ -1045,7 +1053,24 @@ class KaiPC:
         m.add_command(label="Sair", command=self.sair)
         m.tk_popup(ev.x_root, ev.y_root)
 
+    def alternar_modo_computador(self):
+        ligado=not self.config.get("modo_computador_v75",False)
+        self.config["modo_computador_v75"]=ligado; salvar_json(ARQ_CONFIG,self.config)
+        if ligado:
+            mesh_ligar(self)
+            if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
+            self.abrir_chat(); self.responder("Modo computador reativado, Criador.")
+        else:
+            self.fechar_chat(); self._fechar_menu()
+            for w in list(getattr(self,"_linhas",[])):
+                try:w.withdraw()
+                except Exception:pass
+            for win,b,seta in list(getattr(self,"_setas",{}).values()):
+                try:win.withdraw()
+                except Exception:pass
     def abrir_chat(self):
+        if not self.config.get("modo_computador_v75",False):
+            return  # V75 travado: chat nunca abre automaticamente
         if self.chat_aberto:
             return
         self.chat_aberto = True
@@ -2214,7 +2239,7 @@ def main():
         print(f"KORVIL/Kai PC v{VERSION_CODE} ({VERSION_NAME}): interface não abriu ({e}).")
         print("No Windows, abra com iniciar-korvil-kai.bat (Python 3 com tkinter).")
         return 1
-    app.responder(f"Kai no computador, v{VERSION_CODE} ({VERSION_NAME}) — igual ao celular, "
+    app.responder(f"Modo computador travado/desativado por enquanto (V75): chat nao abre automaticamente. Botao direito na bolinha reativa. Kai no computador, v{VERSION_CODE} ({VERSION_NAME}) — igual ao celular, "
                   "só muda a plataforma. Clique na bolinha para abrir/fechar o chat, "
                   "arraste para mover, ou chame \"Kai\" por voz. Diga \"ajuda\" para os comandos.")
     app.root.mainloop()

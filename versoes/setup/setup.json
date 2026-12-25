@@ -1,30 +1,30 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 74,
-  "versionName": "8.3-korvil",
+  "versionCode": 75,
+  "versionName": "8.4-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 74,
-    "versionName": "8.3-korvil",
+    "versionCode": 75,
+    "versionName": "8.4-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v74.apk.b64",
-    "sha256_apk": "962687899a0e138adeb4c0a2c35bc3fae2abfd0d58e54ef561cfed0ccdf13ccf",
+    "apk": "korvil-v75.apk.b64",
+    "sha256_apk": "af10908d4d4d00b8b22678af153c16f928eec55e9002bd2ef10959f872cb73d5",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 74,
-    "versionName": "8.3-korvil",
+    "versionCode": 75,
+    "versionName": "8.4-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v74.zip",
-    "sha256_zip": "de08bc3e76dcae3b380bc3e1682f449f8b769efe5f0fbde701798138726065ac",
+    "zip": "korvil-kai-computador-v75.zip",
+    "sha256_zip": "ec9cda7b56a7b02ffef2a3d01667d5031e758feebe3787d1cb7c864596195553",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v74.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v75.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
   },
-  "notas": "KORVIL V74 corrigido: index da borda esquerda vai pra tela inicial NATIVA e entra como FUNDO da tela (nao abre pagina por cima de outro app), navegavel direto, sem cabecalho/X de pagina, setinha esquerda fecha. Barrinha/faixa animada de cima DESATIVADA por padrao de verdade (faixa tambem), so aparece ativando na configuracao do Kai. PC: index tela cheia sem moldura, barrinha desativada. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "notas": "KORVIL V75: modo computador TRAVADO/DESATIVADO por enquanto nos dois: nao aparece, nao sincroniza/mesh/espelho e NAO abre chat automaticamente (PC: sem voz/bordas/mesh ao abrir, so bolinha p/ reativar manual no botao direito; celular: ativar em Permissoes/popup do Kai ou falar Kai, ativar modo computador). Corrigido PC que estava com codigo interno 73 na V74 e se via desatualizado abrindo chat toda hora: agora 75 nos dois. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }
