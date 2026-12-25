@@ -1,10 +1,10 @@
 {
-  "versionCode": 102,
-  "versionName": "11.1-korvil",
+  "versionCode": 103,
+  "versionName": "11.2-korvil",
   "apk": "korvil-v102.apk",
   "pacote": "br.com.korvil.kl.telinha",
   "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
-  "notas": "V102 (11.1-korvil): UM setup unico (versoes/setup/) e UM index unico (app/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado; setups velhos v99/v100/v101 redirecionam para o oficial; manifesto aponta so para o setup oficial. Reconhece automaticamente ja instalado (celular e PC): so atualiza a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar; nao instalado instala so o molde, nunca versoes soltas APK/Windows. Configuracoes > Verificar atualizacoes atualiza tudo. BOTAO MESTRE em cascata: um toque reativa tudo em sequencia (sobrepor outros apps, acessibilidade, notificacoes, microfone, camera, arquivos, bateria sem restricao e demais nativas/especiais); onde o Android/Windows exige confirmacao, leva direto a tela certa e a cascata continua sozinha ao voltar. Assinatura sempre movel, nenhuma fixa. V101 (11.0-korvil) revisao completa unica: setup/index/DNA/manifestos/assinatura movel alinhados, DNA visivel V101, abertura do instalado sem item nao encontrado, molde sem baixar APK, APK V101 instalavel primeira vez. V98 (10.7-korvil) REGRA DO MOLDE, padrao real: NAO ficar instalando APK no celular. Instalado = casca/molde/mascara; versoes/conteudo/funcoes vivem nas pastas do repositorio como ponte e atualizam direto no molde ja instalado pelo index unico, sem baixar aplicativo de novo e sem APK solto. Setup: Celular abre painel 'ja tenho instalado' (abre o KORVIL ja atualizado, sem baixar nada); baixar molde so primeira vez ou funcao nativa nova, com confirmacao clara. App: Atualizador so pede APK se manife",
+  "notas": "V103 (11.2-korvil): widget Evolucoes FORA do index (widget e na tela inicial do celular e no PC canto superior direito, fora do app/index); chamar o Kai pelo aplicativo restaurado (Fala comigo/Kai abre o chat). UM setup unico e UM index unico, mesmos arquivos, atualizacao direto no app instalado sem baixar APK, assinatura sempre movel. V102 (11.1-korvil): UM setup unico (versoes/setup/) e UM index unico (app/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado; setups velhos v99/v100/v101 redirecionam para o oficial; manifesto aponta so para o setup oficial. Reconhece automaticamente ja instalado (celular e PC): so atualiza a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar; nao instalado instala so o molde, nunca versoes soltas APK/Windows. Configuracoes > Verificar atualizacoes atualiza tudo. BOTAO MESTRE em cascata: um toque reativa tudo em sequencia (sobrepor outros apps, acessibilidade, notificacoes, microfone, camera, arquivos, bateria sem restricao e demais nativas/especiais); onde o Android/Windows exige confirmacao, leva direto a tela certa e a cascata continua sozinha ao voltar. Assinatura sempre movel, nenhuma fixa. V101 (11.0-korvil) revisao completa unica: setup/index/DNA/manifestos/assinatura movel alinhados, DNA visivel V101, abertura do instalado sem item nao encontrado, molde sem baixar APK, APK V101 instalavel primeira vez. V98 (10.7-korvil) REGRA DO MOLDE, padrao real: NAO ficar instalando APK no celular. Instalado = casca/molde/mascara; versoes/conteudo/funcoes vivem nas pastas do repositorio como ponte e atualizam direto no molde ja instalado pelo index unico, sem baixar aplicativo de novo e sem APK solto. Setup: Celular abre painel 'ja tenho instalado' (abre o KORVIL ja atualizado, sem baixar nada); baixar molde so primeira vez ou funcao nativa nova, com confirmacao clara. App: Atualizador so pede APK se manife",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
@@ -13,7 +13,7 @@
   "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
   "sha256_apk": "43acf9658d4ce98b84b8c87c9cd5aaa55f868602b6f6d30a8bbc9423cd9864c3",
   "migracao_unica": "Assinatura diferente da instalada: troca unica guiada no setup V97. Assinatura universal movel clonavel, nenhuma fixa. Da V97 em diante atualiza por cima.",
-  "conteudo_versionCode": 102,
+  "conteudo_versionCode": 103,
   "nativo_versionCode": 102,
-  "exige_apk_novo": true
+  "exige_apk_novo": false
 }

@@ -3424,9 +3424,9 @@ css.textContent='#kv95Panel{position:fixed;right:8px;bottom:76px;z-index:9998;wi
 document.head.appendChild(css);
 
 var panel=document.createElement('section');panel.id='kv95Panel';panel.style.display='none';
-panel.setAttribute('aria-label','KORVIL V102: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
+panel.setAttribute('aria-label','KORVIL V103: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
 var opts=LANGS.map(function(l){return '<option value="'+l[0]+'">'+esc(l[1])+' ('+l[0]+')</option>';}).join('');
-panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V102</b>'
+panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V103</b>'
 +'<button type="button" class="ghost" id="kv95Fechar" aria-label="Fechar">✕</button></div>'
 +'<h3>Tradução — todos os idiomas</h3>'
 +'<label>Idioma que eu falo/digito<select id="kv95De">'+opts+'</select></label>'
@@ -3853,7 +3853,7 @@ var ROTAS=[[/c[aâ]mera|monitora|vis[aã]o|olho/,'core'],[/voz|idioma|som|m[uú]
 function norm(s){return (s||'').toLowerCase();}
 function rota(t){for(var i=0;i<ROTAS.length;i++)if(ROTAS[i][0].test(t))return ROTAS[i][1];return 'kai';}
 var atual='kai';
-var b=document.createElement('button');b.textContent='🧬 V102';b.title='Prompt Mestre V102 — donas, Connector, Genes/Ômega';
+var b=document.createElement('button');b.textContent='🧬 V103';b.title='Prompt Mestre V103 — donas, Connector, Genes/Ômega';
 b.id='korvil-dna-versao';b.style.cssText='display:block;position:fixed;right:10px;bottom:86px;z-index:99999;background:#12002b;color:#00f5d4;border:1px solid #00f5d4;border-radius:999px;padding:8px 12px;font-weight:700';
 document.body.appendChild(b);
 fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.versionCode){window.__korvilVersaoAtual=m.versionCode;b.textContent='🧬 V'+m.versionCode;b.title='Prompt Mestre V'+m.versionCode+' — donas, Connector, Genes/Ômega';}}).catch(function(){});
@@ -3882,7 +3882,7 @@ function montar(){
  var rec,chunks=[];p.querySelector('#v96gravar').onclick=function(){if(rec&&rec.state==='recording'){rec.stop();this.textContent='🎙 Gravar minha voz';return;}var btn=this;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(chunks));p.querySelector('#v96sons').appendChild(a);};rec.start();btn.textContent='⏹ Parar gravação';}).catch(function(){p.querySelector('#v96sons').textContent='Microfone não permitido neste aparelho.';});};
  p.querySelector('#v96som').onchange=function(e){var f=e.target.files[0];if(!f)return;var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);p.querySelector('#v96sons').appendChild(a);};
  p.querySelector('#v96buscar').onclick=function(){var q=p.querySelector('#v96busca').value;if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' som audio'),' _blank');};
- var a=logEvo('Evolução V102 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
+ var a=logEvo('Evolução V103 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
  p.querySelector('#v96evo').textContent='Hora atual: '+a.length+' prompt(s) Genes→Ômega. '+(navigator.onLine?'Online+offline juntos.':'Offline pelo cérebro local.');
 }
 b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')montar();};
@@ -3891,7 +3891,7 @@ setInterval(function(){var d=new Date();if(d.getMinutes()%3===0)logEvo('Tarefa d
 </script>
 
 
-<!-- V102: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
+<!-- V103: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
      Um index unico, celular e PC. Sem mudar o layout aprovado: botaozinho
      de engrenagem e painel por cima, fecha no X. -->
 <style id="korvil-v102-css">
@@ -3910,8 +3910,8 @@ setInterval(function(){var d=new Date();if(d.getMinutes()%3===0)logEvo('Tarefa d
 #kv102Estado{color:#7fe7ff;font-weight:700}
 </style>
 <button id="kv102CfgBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button>
-<section id="kv102Cfg" aria-label="Configurações KORVIL V102">
-<h3>⚙ Configurações · KORVIL V102</h3>
+<section id="kv102Cfg" aria-label="Configurações KORVIL V103">
+<h3>⚙ Configurações · KORVIL V103</h3>
 <button id="kv102Atualizar" type="button">⟳ Verificar atualizações</button>
 <button id="kv102Mestre" type="button">⚡ BOTÃO MESTRE — ativar tudo de uma vez</button>
 <p id="kv102Estado">Já instalado atualiza por cima direto aqui, sem baixar de novo e sem desinstalar.</p>
@@ -3968,6 +3968,14 @@ document.getElementById('kv102Mestre').addEventListener('click',function(){
  });
 });
 })();
+</script>
+<script>/* V103: chamar o Kai restaurado */
+(function(){if(window.__kv103Kai)return;window.__kv103Kai=1;
+function abrir(){var m=document.getElementById('kaiMini');if(m)m.click();}
+window.korvilChamarKai=abrir;
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('[data-chamar-kai],#kaiTab');
+ if(t&&t.id==='kaiTab')return; if(t)abrir();});})();
 </script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
@@ -4785,246 +4793,8 @@ document.addEventListener('touchcancel',function(){inicioY=null;},{capture:true,
 })();
 </script>
 
-<!-- V94 ordens 2026-12-25 10:55 + 10:57: widget Evolucoes na pagina
-     ativa/index, igual ao PC (um index/base so, celular e computador):
-     embaixo da tarefa que ele vai fazendo a cada minuto/hora, logos
-     REAIS de cada IA rolando na horizontal automaticamente, com a
-     porcentagem EM VOLTA da logo (anel de progresso ao redor), nao so
-     nome com % do lado. Logos clonadas das que ja estao na lateral
-     deste index (LOGO_DATA/BADGES), nenhuma inventada nem duplicada
-     no arquivo. Expande nele mesmo (sem 2a janela/pagina), fechar e
-     minimizar sempre no topo do widget. Lista de evolucao SOMENTE da
-     hora atual, de 3 em 3 min; na hora em ponto vira p/ a nova hora,
-     sem mostrar/acumular horas anteriores (estado podado). -->
-<style id="korvil-v94-evolucoes-css">
-#kv94Evo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);right:8px;
- width:min(320px,calc(100vw - 16px));z-index:84;background:rgba(5,11,20,.95);
- border:2px solid #00aaff;border-radius:14px;color:#f2ecff;overflow:hidden;
- box-shadow:0 8px 30px rgba(0,0,0,.55);touch-action:pan-y;
- font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#kv94Evo.expandido{width:min(540px,calc(100vw - 16px))}
-#kv94Evo .kv94-cab{display:flex;align-items:center;gap:4px;background:#0b0018;padding:5px 6px 5px 10px}
-#kv94Evo .kv94-tit{flex:1;font-size:13px;font-weight:800;color:#00f5d4;white-space:nowrap;overflow:hidden}
-#kv94Evo .kv94-btn{flex:none;width:30px;height:28px;border:0;border-radius:8px;background:#1a0533;
- color:#e8e0ff;font-size:14px;font-weight:800;cursor:pointer;line-height:1}
-#kv94Evo .kv94-fechar{background:#5c0a0a;color:#fff}
-#kv94Evo.minimizado .kv94-corpo{display:none}
-#kv94Evo .kv94-modo{padding:7px 10px 0;font-size:12px;font-weight:700;color:#00e5ff}
-#kv94Evo .kv94-tarefa{padding:2px 10px 0;font-size:12px;line-height:1.45;color:#f2ecff;cursor:pointer}
-#kv94Evo .kv94-faixa{margin:7px 10px 9px;background:#02182e;border:1px solid #762ed0;
- border-radius:10px;overflow:hidden}
-#kv94Evo .kv94-trilho{display:flex;width:max-content;animation:kv94Rolar 46s linear infinite}
-#kv94Evo .kv94-faixa:hover .kv94-trilho,#kv94Evo .kv94-faixa:focus-within .kv94-trilho{animation-play-state:paused}
-@keyframes kv94Rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-#kv94Evo .kv94-ia{flex:none;width:78px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
-#kv94Evo.expandido .kv94-ia{width:94px}
-#kv94Evo .kv94-anel{position:relative;width:60px;height:60px;flex:none}
-#kv94Evo.expandido .kv94-anel{width:76px;height:76px}
-#kv94Evo .kv94-anel>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-#kv94Evo .kv94-logo{position:absolute;inset:8px;border-radius:50%!important;overflow:hidden;background:#000}
-#kv94Evo.expandido .kv94-logo{inset:10px}
-#kv94Evo .kv94-logo .logo-wrap,#kv94Evo .kv94-logo .badge-svg{width:100%!important;height:100%!important;display:block}
-#kv94Evo .kv94-logo img{width:100%;height:100%;object-fit:cover;display:block}
-#kv94Evo .kv94-semlogo{position:absolute;inset:8px;border-radius:50%;background:#0b1226;
- display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;text-align:center}
-#kv94Evo .kv94-nome{font-size:9px;font-weight:800;color:#fff;text-align:center;line-height:1.15}
-#kv94Evo .kv94-pct{font-size:10px;font-weight:800;line-height:1.15}
-#kv94Evo .kv94-funcao{display:none;font-size:9px;color:#8f86b8;text-align:center;line-height:1.2;padding:0 3px}
-#kv94Evo.expandido .kv94-funcao{display:block}
-#kv94Evo .kv94-lista{display:none;margin:0 10px 9px;background:#02182e;border:1px solid #762ed0;
- border-radius:10px;padding:7px 10px;font-family:ui-monospace,Consolas,monospace;
- font-size:12px;line-height:1.55;color:#e8e0ff;white-space:pre}
-#kv94Evo.expandido .kv94-lista{display:block}
-#kv94EvoPill{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);right:8px;z-index:84;
- border:2px solid #00aaff;border-radius:999px;background:rgba(5,11,20,.95);color:#00f5d4;
- font:800 12px system-ui,sans-serif;padding:7px 12px;cursor:pointer;touch-action:pan-y}
-@media (prefers-reduced-motion:reduce){
- #kv94Evo .kv94-trilho{animation:none}
- #kv94Evo .kv94-faixa{overflow-x:auto}}
-</style>
-<script>
-(function(){
-if(window.__korvilV94Evolucoes)return;window.__korvilV94Evolucoes=1;
-/* Mesma lista/ordem/cores do PC (IAS_HORIZONTAIS): nome, badge da
-   lateral deste index, cor do anel, funcao, arquivo da logo real. */
-var IAS=[
- ['ALFA','alfa','#F5C542','memoria e origem','logo-alfa.jpg'],
- ['K-A.I','kai','#00E5FF','pensamento e prompts','logo-kai-central.svg'],
- ['K-B.D','kbd','#762ED0','logica, dados e codigo','logo-kbd.jpg'],
- ['K-O.R','kor','#00F5D4','cameras e visual','logo-kor.jpg'],
- ['K-ONVERSA','konversa','#FF6EC7','voz e pronuncia','logo-konversa-original.svg'],
- ['K-EDITOR','keditor','#FF9F1C','imagem e video','logo-keditor.jpg'],
- ['SISTEMA K','sistema','#4CC9F0','documentos e servicos','logo-sistema-k.jpg'],
- ['K-TP','ktp','#2EC4B6','treino e transformacao','logo-k-tp.jpg'],
- ['K-AFORTUNADO','afort','#FFD60A','financas','logo-k-afortunado.jpg'],
- ['K-ALMA','alma','#80FFDB','saude e cuidados','logo-k-alma.jpg'],
- ['S.O.K.','sok','#B388FF','orquestra tudo','logo-sok.jpg'],
- ['OMEGA','omega','#FF5252','executa e conclui','logo-omega.jpg'],
- ['FORJA','forja','#FF6D00','gera e constroi','logo-forja.jpg'],
- ['K.L','loja','#C77DFF','loja','logo-k-l.jpg'],
- ['K-OMFOME','delivery','#FFB703','comida','logo-k-omfome.jpg'],
- ['K-LONE','klone','#E0E0E0','clona e recria','logo-klone-original.svg'],
- ['K-O.D','kod','#69F0AE','linguagem propria','logo-kod.svg']];
-var PASSOS_NIVEL=20; /* igual ao PC */
-function ler(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
-function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var ui=ler('korvil-v94-evolucoes-ui',{});
-/* Estado: passos/nivel continuam; slots SO da hora atual (podado). */
-var est=ler('korvil-v94-evolucoes-hora',{});
-if(typeof est.passos!=='number')est={passos:0,nivel:1,ultimo:0,intervalo:180,hora:'',slots:{}};
-function chaveHora(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'T'+d.getHours();}
-function podarHora(agora){
- var h=chaveHora(agora);
- if(est.hora!==h){est.hora=h;est.slots={};} /* virou a hora: lista nova, nada da anterior */
-}
-function intervalo(){return navigator.onLine?60:180;} /* online 1min / offline 3min, igual ao PC */
-function avancar(agora){
- podarHora(agora);
- var slot=Math.floor(agora.getMinutes()/3)*3;
- est.slots[slot]=agora.getTime();
- var seg=intervalo();est.intervalo=seg;
- if(!est.ultimo){est.ultimo=agora.getTime();}
- var ciclos=Math.floor((agora.getTime()-est.ultimo)/(seg*1000));
- if(ciclos>0){
-  est.passos+=ciclos;est.ultimo+=ciclos*seg*1000;
-  while(est.passos>=PASSOS_NIVEL){est.passos-=PASSOS_NIVEL;est.nivel++;}
- }
- gravar('korvil-v94-evolucoes-hora',est);
-}
-function pct(agora){
- var seg=est.intervalo||180;
- var fracao=est.ultimo?Math.min(1,Math.max(0,(agora.getTime()-est.ultimo)/(seg*1000))):0;
- return Math.min(99.9,(est.passos+fracao)*100/PASSOS_NIVEL);
-}
-function logoReal(badge,arquivo,nome){
- /* Clona a logo REAL ja renderizada neste index: primeiro a da
-    lateral (rail-item), senao qualquer img da mesma logo na pagina. */
- /* 1o a <img> EXATA da logo oficial (LOGO_DATA) ja renderizada na
-    tela do index (lateral/areas/cabecalho do Kai): mesmo src, mesma
-    imagem original, nada generico/quadradinho. */
- var no=null;
- var img=document.querySelector('img[data-logo="'+arquivo+'"]');
- if(img){
-  var wrap=img.closest('.logo-wrap');
-  no=wrap?wrap.cloneNode(true):null;
-  if(!no){no=document.createElement('span');no.className='logo-wrap';no.appendChild(img.cloneNode(true));}
- }
- if(!no){
-  var item=document.querySelector('.rail-item[data-badge="'+badge+'"]');
-  var orig=item?item.querySelector('.logo-wrap,.badge-svg'):null;
-  if(orig)no=orig.cloneNode(true);
- }
- if(!no)return null;
- var clone=no;
- clone.removeAttribute('id');
- var caixa=document.createElement('span');caixa.className='kv94-logo';
- caixa.setAttribute('role','img');caixa.setAttribute('aria-label','Logo '+nome);
- caixa.appendChild(clone);return caixa;
-}
-var caixa=document.createElement('section');caixa.id='kv94Evo';
-caixa.setAttribute('aria-label','K-A.I — Evoluções');
-caixa.innerHTML='<div class="kv94-cab"><span class="kv94-tit">⚡ K-A.I — Evoluções</span>'
- +'<button type="button" class="kv94-btn" data-kv94="expandir" aria-label="Expandir ou recolher o widget Evoluções" title="Expandir/recolher">⤢</button>'
- +'<button type="button" class="kv94-btn" data-kv94="minimizar" aria-label="Minimizar o widget Evoluções" title="Minimizar">—</button>'
- +'<button type="button" class="kv94-btn kv94-fechar" data-kv94="fechar" aria-label="Fechar o widget Evoluções" title="Fechar">✕</button></div>'
- +'<div class="kv94-corpo"><div class="kv94-modo"></div>'
- +'<div class="kv94-tarefa" title="Toque para expandir/recolher"></div>'
- +'<div class="kv94-faixa" aria-label="Logos das IAs rolando, com a porcentagem em volta de cada logo"><div class="kv94-trilho"></div></div>'
- +'<div class="kv94-lista" aria-label="Evoluções de 3 em 3 minutos da hora atual"></div></div>';
-var pill=document.createElement('button');pill.id='kv94EvoPill';pill.type='button';
-pill.textContent='⚡ Evoluções';pill.setAttribute('aria-label','Abrir o widget Evoluções');
-document.body.appendChild(caixa);document.body.appendChild(pill);
-var trilho=caixa.querySelector('.kv94-trilho');
-function montarFaixa(){
- trilho.innerHTML='';
- var faltou=0;
- for(var copia=0;copia<2;copia++){ /* 2 copias p/ rolagem continua */
-  IAS.forEach(function(ia){
-   var nome=ia[0],cor=ia[2];
-   var el=document.createElement('div');el.className='kv94-ia';el.dataset.ia=nome;
-   var anel=document.createElement('div');anel.className='kv94-anel';
-   anel.innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true">'
-    +'<circle cx="30" cy="30" r="27" fill="none" stroke="#1a2b45" stroke-width="4"/>'
-    +'<circle class="kv94-arco" cx="30" cy="30" r="27" fill="none" stroke="'+cor
-    +'" stroke-width="4" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"/></svg>';
-   var logo=logoReal(ia[1],ia[4],nome);
-   if(logo)anel.appendChild(logo);
-   else{faltou++;var s=document.createElement('span');s.className='kv94-semlogo';s.textContent=nome;anel.appendChild(s);}
-   el.appendChild(anel);
-   var n=document.createElement('div');n.className='kv94-nome';n.textContent=nome;el.appendChild(n);
-   var p=document.createElement('div');p.className='kv94-pct';p.style.color=cor;el.appendChild(p);
-   var f=document.createElement('div');f.className='kv94-funcao';f.textContent=ia[3];el.appendChild(f);
-   trilho.appendChild(el);
-  });
- }
- return faltou;
-}
-var faltou=montarFaixa();
-if(faltou)setTimeout(function(){if(montarFaixa()<faltou)atualizar();},900); /* lateral pode restaurar depois */
-function aplicarUi(){
- caixa.style.display=ui.fechado?'none':'';
- pill.style.display=ui.fechado?'':'none';
- caixa.classList.toggle('minimizado',!!ui.minimizado);
- caixa.classList.toggle('expandido',!!ui.expandido);
- gravar('korvil-v94-evolucoes-ui',ui);
-}
-caixa.addEventListener('click',function(e){
- var b=e.target.closest('[data-kv94]');
- if(b){
-  var a=b.getAttribute('data-kv94');
-  if(a==='fechar')ui.fechado=true;
-  else if(a==='minimizar')ui.minimizado=!ui.minimizado;
-  else if(a==='expandir'){ui.expandido=!ui.expandido;ui.minimizado=false;}
-  aplicarUi();return;
- }
- if(e.target.closest('.kv94-tarefa')){ui.expandido=!ui.expandido;ui.minimizado=false;aplicarUi();}
-});
-pill.addEventListener('click',function(){ui.fechado=false;ui.minimizado=false;aplicarUi();});
-function dois(n){return (n<10?'0':'')+n;}
-function listaHoraAtual(agora){
- /* SOMENTE a hora atual, slots de 3 em 3 min ate o minuto atual,
-    2 colunas (igual ao PC). Hora anterior nunca aparece. */
- var atual=Math.floor(agora.getMinutes()/3)*3,celulas=[],feitos=0;
- for(var slot=0;slot<60;slot+=3){
-  var rot=dois(agora.getHours())+':'+dois(slot);
-  if(slot<atual){var ok=!!est.slots[slot];if(ok)feitos++;celulas.push(rot+(ok?' ✓':' —'));}
-  else if(slot===atual){if(est.slots[slot])feitos++;celulas.push(rot+' ▶');}
-  else celulas.push('');
- }
- var linhas=['Hora atual '+dois(agora.getHours())+'h · 3 em 3 min · '+feitos+' avanço(s)'];
- for(var i=0;i<10;i++){
-  if(celulas[i]||celulas[i+10])linhas.push(' '+(celulas[i]+'         ').slice(0,9)+' '+celulas[i+10]);
- }
- return linhas.join('\n');
-}
-var ultimaChaveLista='';
-function atualizar(){
- var agora=new Date();
- avancar(agora);
- var p=pct(agora);
- caixa.querySelector('.kv94-modo').textContent='▶ Evoluindo · '
-  +(navigator.onLine?'online + offline (acelerado)':'offline local');
- var seg=est.intervalo||180;
- var falta=Math.max(0,seg-Math.floor((agora.getTime()-est.ultimo)/1000));
- caixa.querySelector('.kv94-tarefa').textContent=
-  'Fazendo agora: evolução de todas as IAs juntas · próximo avanço em '
-  +Math.floor(falta/60)+':'+dois(falta%60)+' · nível '+est.nivel;
- var desloc=169.65*(1-Math.min(100,p)/100);
- trilho.querySelectorAll('.kv94-ia').forEach(function(el){
-  var arco=el.querySelector('.kv94-arco');if(arco)arco.setAttribute('stroke-dashoffset',desloc.toFixed(2));
-  var rot=el.querySelector('.kv94-pct');if(rot)rot.textContent=p.toFixed(1)+'%';
- });
- var chave=chaveHora(agora)+':'+Math.floor(agora.getMinutes()/3)+':'+Object.keys(est.slots).length;
- if(chave!==ultimaChaveLista){
-  ultimaChaveLista=chave;
-  caixa.querySelector('.kv94-lista').textContent=listaHoraAtual(agora);
- }
-}
-aplicarUi();atualizar();setInterval(atualizar,1000);
-})();
-</script>
-
-<!-- V94 10:59 Kai, desbloquear tela: campo claro no widget Evolucoes
+<!-- V103: widget Evolucoes fora do index; fica na tela inicial do celular e no PC, fora do app. -->
+<!-- V94 10:59 Kai, desbloquear tela: campo claro nas Configuracoes
      (mesmo jeito celular/PC, index unico). Hash+salt local; nunca
      senha em claro/chat/codigo/repo. -->
 <script>
@@ -5049,15 +4819,12 @@ function toast(m){if(window.showToast)showToast(m);}
 function msgKai(m){var msgs=document.getElementById('kaiMsgs');if(!msgs){toast(m);return;}
  var d=document.createElement('div');d.className='kai-msg kai';d.textContent=m;
  msgs.appendChild(d);msgs.scrollTop=1e9;}
-function abrirEvolucao(){
- var caixa=document.getElementById('kv94Evo'),pill=document.getElementById('kv94EvoPill');
- if(caixa){caixa.style.display='';caixa.classList.remove('minimizado');caixa.classList.add('expandido');}
- if(pill)pill.style.display='none';}
-/* --- campo claro dentro do widget Evolucoes --- */
+function abrirEvolucao(){var c=document.getElementById('kv102Cfg');if(c)c.style.display='block';}
+/* --- campo claro nas Configuracoes --- */
 function montar(){
- var caixa=document.getElementById('kv94Evo');if(!caixa)return false;
+ var caixa=document.getElementById('kv102Cfg');if(!caixa)return false;
  if(document.getElementById('kv94Desbloquear'))return true;
- var corpo=caixa.querySelector('.kv94-corpo')||caixa;
+ var corpo=caixa;
  var sec=document.createElement('section');sec.id='kv94Desbloquear';
  sec.setAttribute('aria-label','Desbloquear tela — configurar senha');
  sec.style.cssText='margin-top:8px;padding:10px;border:1px solid #762ed0;border-radius:10px;background:rgba(11,0,24,.85);color:#e8e0ff;font-size:13px';
@@ -5083,7 +4850,7 @@ function montar(){
    atualizarEstado();toast('Senha salva (só hash neste aparelho).');
   }).catch(function(){estado.textContent='Não salvei: este navegador não deu hash seguro. Nada ficou em texto.';});
  });
- var cab=caixa.querySelector('.kv94-cab');
+ var cab=null;
  if(cab&&!document.getElementById('kv94SenhaBtn')){
   var btn=document.createElement('button');btn.type='button';btn.id='kv94SenhaBtn';
   btn.className='kv94-btn';btn.textContent='🔐';btn.title='Configurar senha — desbloquear tela';
@@ -5121,7 +4888,7 @@ document.addEventListener('submit',function(ev){
   });return;
  }
  if(ler()){aguardando=true;msgKai('Fala tua senha, Criador. (Digita ou usa o microfone e envia; ela não aparece no chat.)');input.focus();}
- else{abrirEvolucao();msgKai('Ainda não tem senha configurada, Criador. Abri o widget Evoluções: no campo 🔐 Desbloquear tela — configurar senha, coloca a senha (números, letras ou símbolos, 2x). Fica só hash neste aparelho; o app não lê a senha nativa, você pode digitar a mesma que usa.');
+ else{abrirEvolucao();msgKai('Ainda não tem senha configurada, Criador. Abri as Configurações: no campo 🔐 Desbloquear tela — configurar senha, coloca a senha (números, letras ou símbolos, 2x). Fica só hash neste aparelho; o app não lê a senha nativa, você pode digitar a mesma que usa.');
   var i=document.getElementById('kv94Senha1');if(i)i.focus();}
 },true);
 })();
