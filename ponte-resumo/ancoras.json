@@ -1,0 +1,52 @@
+[
+  {
+    "arquivo": "clone-nova-conta.md",
+    "bytes": 241,
+    "sha256": "04f40b1b54a83dd0a94c1c52e59ce58c6ec6bf8fb9792f35277598fc705bf22f"
+  },
+  {
+    "arquivo": "config.json",
+    "bytes": 460,
+    "sha256": "eba234295cc94228241105198d3303447a62cda7be45d80a4327f0ad87e89b10"
+  },
+  {
+    "arquivo": "contas/k-tp.json",
+    "bytes": 157,
+    "sha256": "fd728be9e23f128ce54cca5e7e2796b199451aad81c2e747604594326d335fc0"
+  },
+  {
+    "arquivo": "contas/kai.json",
+    "bytes": 145,
+    "sha256": "abfbfd9c3ee33315936a8fe499cd4d14c30eca8a46c742da093cbdd65b3669c7"
+  },
+  {
+    "arquivo": "contas/sistema-k.json",
+    "bytes": 157,
+    "sha256": "1db9cc438724028ef6d1e045da995c8f59d18df3cad71f10d58dadf195fc5455"
+  },
+  {
+    "arquivo": "contas/sistema-operacional-korvil.json",
+    "bytes": 185,
+    "sha256": "f00122d2a40912ab5c401e82d4cd03459f48060fb3b8383063a97ea9a56465ad"
+  },
+  {
+    "arquivo": "programa.py",
+    "bytes": 448,
+    "sha256": "c57b2154ddd308a35dcb9637add0f94bfb30167dbff66937029805d3c0771226"
+  },
+  {
+    "arquivo": "regras-conexao.md",
+    "bytes": 596,
+    "sha256": "3771e1e3fc81774ce992dc36da4bd676dcfa7bfcbcb586e34575d9cfec4a2ec9"
+  },
+  {
+    "arquivo": "resumo-geral.bin.txt",
+    "bytes": 5844,
+    "sha256": "8519a53ff9caf3879ab9fd99cd6da0b9b7489e291db3e79ffd8d211245f1b601"
+  },
+  {
+    "arquivo": "resumo-geral.md",
+    "bytes": 9089,
+    "sha256": "3c3c1b3ed7d3472d3ddb2ff9d651d82b6ecbfad29fda2f9c9c5e8196d1e9161f"
+  }
+]
