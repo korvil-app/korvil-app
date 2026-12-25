@@ -215,6 +215,22 @@ final class Automacoes {
         return !prefs(c).contains("botao_korvil_voz") || ajuste(c, "botao_korvil_voz", true); // v53 padrao ligado
     }
 
+    /** V123: estado do botao do topo do menu do celular (tile),
+     *  guardado de verdade: clicar uma vez desativa, de novo ativa.
+     *  Antes era so memoria volatil e o alternar se perdia. */
+    static boolean tileTopoLigado(Context c) {
+        if (!prefs(c).contains("tile_topo_ligado")) return botaoVozLigado(c);
+        return ajuste(c, "tile_topo_ligado", false);
+    }
+
+    static void definirTileTopo(Context c, boolean ligado) {
+        prefs(c).edit().putBoolean("tile_topo_ligado", ligado).apply();
+        try {
+            android.service.quicksettings.TileService.requestListeningState(c,
+                    new android.content.ComponentName(c, KorvilTileService.class));
+        } catch (Exception ignorado) { }
+    }
+
     static void definirBotaoVoz(Context c, boolean ligado) {
         prefs(c).edit().putBoolean("botao_korvil_voz", ligado)
                 .putBoolean("escuta_kai", ligado).apply();

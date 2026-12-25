@@ -42,6 +42,11 @@ import java.util.Map;
 final class BordasNeon {
     private static final List<View> JANELAS = new ArrayList<>();
     private static View menuAberto;
+    // V123: instante do ultimo fechamento de menu/painel. Tocar na
+    // setinha com o menu aberto fecha pelo toque-fora (DOWN) e o
+    // mesmo toque (UP) reabria: menu preso na tela. O toque que
+    // fechou nao reabre; o proximo clique abre de novo.
+    private static volatile long ultimoFechamento;
     // v45: qual lado esta aberto (null = nenhum). Clicar de novo na
     // MESMA setinha fecha/sobe; antes reabria e travava na tela.
     private static String ladoAberto;
@@ -264,19 +269,27 @@ final class BordasNeon {
     /** Fecha menu/painel de qualquer lado. Nunca deixa nada preso. */
     static synchronized void fecharTudo(Context ctx) {
         final Context c = ctx.getApplicationContext();
+        if (menuAberto != null || ladoAberto != null
+                || HologramaKorvil.painelAberto())
+            ultimoFechamento = System.currentTimeMillis();
         fecharMenu(c);
         HologramaKorvil.fecharPainel(c);
         ladoAberto = null;
         atualizarSetas();
     }
 
-    /** 1o clique na setinha abre; 2o clique no mesmo lado fecha. */
+    /** V123: cada setinha abre o menu do lado dela; clicar de novo
+     *  na mesma setinha some o menu, alternando toda hora, sem
+     *  ficar preso. Setinha de outro lado troca para o menu dele. */
     private static void alternarMenu(Context c, String lado) {
-        if (lado.equals(ladoAberto)
-                && (menuAberto != null || HologramaKorvil.painelAberto())) {
+        boolean abertoNesteLado = lado.equals(ladoAberto)
+                && (menuAberto != null || HologramaKorvil.painelAberto());
+        if (abertoNesteLado) {
             fecharTudo(c);
             return;
         }
+        // O mesmo toque que fechou pelo toque-fora nao reabre.
+        if (System.currentTimeMillis() - ultimoFechamento < 450) return;
         abrirMenu(c, lado);
     }
 

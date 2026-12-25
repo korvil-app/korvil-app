@@ -44,7 +44,7 @@ public class KorvilTileService extends TileService {
     private void atualizarTile() {
         Tile tile = getQsTile();
         if (tile == null) return;
-        boolean ouvindo = OverlayService.popupAberto;
+        boolean ouvindo = Automacoes.tileTopoLigado(this); // V123 estado guardado
         tile.setLabel("KORVIL");
         tile.setIcon(Icon.createWithResource(this, R.drawable.ic_corvo_kai));
         tile.setState(ouvindo ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);

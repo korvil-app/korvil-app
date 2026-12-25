@@ -268,9 +268,11 @@ public class OverlayService extends Service {
             return START_STICKY;
         }
         if (ACAO_POPUP.equals(acao)) {
-            // V121: corvo de cima ALTERNA: aberto -> some da tela e
-            // desliga a voz; fechado -> abre e liga. Sem travar.
-            if (popupAberto) {
+            // V123: botao do topo do menu do celular ALTERNA pelo
+            // estado guardado: ligado -> desativa (some da tela e
+            // desliga a voz); desligado -> ativa (abre e liga).
+            if (Automacoes.tileTopoLigado(this)) {
+                Automacoes.definirTileTopo(this, false);
                 popupAberto = false;
                 if (janelaAtual != null) {
                     try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
@@ -283,6 +285,7 @@ public class OverlayService extends Service {
                 Toast.makeText(this, "KORVIL desligado, Criador.",
                         Toast.LENGTH_SHORT).show();
             } else {
+                Automacoes.definirTileTopo(this, true);
                 Automacoes.definirBotaoVoz(this, true);
                 mostrarPopup("menu");
             }
@@ -346,6 +349,7 @@ public class OverlayService extends Service {
             ligarVozDoKai();
         } else if (ACAO_OCULTAR.equals(acao)) {
             // Voltou para dentro do KORVIL: a telinha de fora se esconde.
+            popupAberto = false;
             if (janelaAtual != null) {
                 try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
                 janelaAtual = null;
@@ -1034,6 +1038,8 @@ public class OverlayService extends Service {
      *  Kai + bordas neon juntos, sem voltar sozinho. So reabre
      *  chamando "Kai" ou abrindo o app/botao de novo. */
     private void fecharAplicativoTodo() {
+        popupAberto = false;
+        Automacoes.definirTileTopo(this, false); // V123
         BordasNeon.fecharNoX(this);
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
                 .putBoolean("bolinha_auto", false)
@@ -2586,6 +2592,7 @@ public class OverlayService extends Service {
 
     private void mostrarPopup(String pagina) {
         popupAberto = true;
+        Automacoes.definirTileTopo(this, true); // V123
         BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) {
             Intent permissoes = new Intent(this, PermissoesActivity.class);
