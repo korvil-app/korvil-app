@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 102
-VERSION_NAME = "11.1-korvil"
+VERSION_CODE = 135
+VERSION_NAME = "14.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1001,6 +1001,107 @@ def _hash134(s):
     h=0x811c9dc5
     for ch in s: h=((h^ord(ch))*0x01000193)&0xffffffff
     return "%08x"%h
+
+# V135 K-ONVERTOR no PC: qualquer arquivo/ZIP pesado no chat do Kai,
+# sem bloquear por tamanho; extrai, entende, classifica pelo foco de
+# cada IA e envia a cada repositorio pelo korvil-genesis do cofre.
+FERRAMENTAS_V135={'korvil-app': ['CENTRAL KORVIL', 'FLUXO.md', 'Jarvis.html', 'alfa', 'apps'], 'kod': ['app', 'automacao', 'cabeca', 'corpo'], 'kai': ['1000130317.png', 'FLUXO.md', 'Programa Universal.html', 'afinador.html'], 'kbd': ['FLUXO.md', 'app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil'], 'kor': ['CG', 'FLUXO.md', 'Multi Câmeras (1).html', 'app', 'aprimoramentos-clone-v1'], 'konversa': ['K-ONVERSA', 'anuncios', 'app', 'aprimoramentos-clone-v1', 'audio-virtual', 'automacao'], 'keditor': ['anuncios', 'app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil', 'cabeca'], 'sok': ['FLUXO.md', 'app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil'], 'alfa': ['FLUXO.md', 'alfa-estrutura.html', 'alfa-estrutura.json', 'alfa-estrutura', 'app'], 'omega': ['alfa-estrutura.html', 'apk', 'app', 'apps-ias', 'aprimoramentos-clone-v1'], 'forja': ['FLUXO.md', 'app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil'], 'ktp': ['Projeto Transformação (1).html', 'Projeto Transformação completo (2).html', 'Projeto Transformação completo.html', 'Projeto Transformação.html'], 'kloja': ['app', 'aprimoramentos-clone-v1', 'biblioteca-korvil'], 'klone': ['app', 'aprimoramentos-clone-v1', 'audicao', 'automacao', 'biblioteca-korvil', 'cabeca'], 'armageddon': ['automacao', 'cabeca', 'corpo', 'ias-api.html'], 'komfome': ['app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil', 'cabeca', 'corpo'], 'genesis': ['PrtScr.html', 'automacao', 'cabeca', 'corpo-universal', 'corpo'], 'apocalipse': ['automacao', 'cabeca', 'corpo', 'ias-api.html'], 'kl': ['app.html', 'automacao', 'cabeca', 'corpo'], 'kuantus': ['automacao', 'cabeca', 'corpo', 'ias-api.html'], 'sistemak': ['app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil', 'cabeca'], 'kafortunado': ['app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil', 'cabeca'], 'kalma': ['app', 'aprimoramentos-clone-v1', 'automacao', 'biblioteca-korvil', 'cabeca'], 'korvil-app2': ['.bolt', 'Dockerfile', 'FLUXO.md'], 'korvil-app1': ['.bolt', 'Dockerfile', 'FLUXO.md', 'docker-compose.yml'], 'Remix-': ['.env.example', '.sok-agent-modules.json', '.sok-memory.json', '.sok-versions.json'], 'kai_gemini': ['.nojekyll', '.nvmrc', 'CHANGELOG.md', 'CONTRIBUTING.md']}
+_REGRAS_V135=[("ktp","treino ktp transforma fitness aluno"),("kalma","kalma saude alma bateria repouso"),
+ ("kafortunado","kafortunado financ empreend invest economia"),("komfome","komfome comida nutri delivery receita"),
+ ("konversa","konversa voz audio conversa chat mensagem"),("kor","camera scanner visao olhos reconhec"),
+ ("keditor","editor video foto imagem logo design"),("klone","klone clone clonar"),
+ ("kbd","kbd banco dados database sql"),("alfa","alfa memoria cerebro conhecimento escrituario estrutuario"),
+ ("genesis","genesis prompt criacao ideia"),("kod","konector conector linguagem kod"),
+ ("sok","sok sistema operacional"),("sistemak","sistema k servico tecnico"),
+ ("armageddon","armaged vigia alerta"),("apocalipse","apocalipse velocidade aceler"),
+ ("omega","omega finaliz"),("kuantus","kuantus sangue fluxo"),
+ ("kloja","loja venda produto marketplace"),("kai","kai assistente arquiteto"),
+ ("forja","forja konvertor ferramenta programa"),("korvil-app","korvil index armadura")]
+def _classificar_v135(caminho):
+    c=" "+caminho.lower().replace("_"," ")+" "
+    for repo,palavras in _REGRAS_V135:
+        if any(p in c for p in palavras.split()): return repo
+    ext=caminho.rsplit(".",1)[-1].lower() if "." in caminho else ""
+    if ext in ("png","jpg","jpeg","webp","gif","svg","bmp"): return "kor"
+    if ext in ("mp3","wav","ogg","m4a"): return "konversa"
+    if ext in ("mp4","webm","mov","mkv"): return "keditor"
+    if ext in ("md","txt"): return "genesis"
+    if ext in ("json","csv","db","sqlite"): return "kbd"
+    if ext in ("js","ts","py","java","kt","html","css","php","rb","go","rs","c","cpp","sh","pyw"): return "forja"
+    return "genesis"
+def _segredo_v135(caminho):
+    n=caminho.replace("\\","/").rsplit("/",1)[-1].lower()
+    return n==".env" or n.endswith((".pem",".key",".p12",".keystore")) or n.startswith(("id_rsa","id_ed25519")) or (any(p in n for p in ("senha","password","token","secret")) and "example" not in n and "exemplo" not in n)
+def _token_genesis_v135(config):
+    pem=(config.get("chaves") or {}).get("KORVIL_GENESIS_PEM","")
+    if not pem or "PRIVATE KEY" not in pem: raise RuntimeError("chave korvil-genesis nao esta no cofre")
+    jwt=_jwt_genesis(pem)
+    insts=_http_genesis("GET","https://api.github.com/app/installations","Bearer "+jwt)
+    inst=next((i for i in insts if (i.get("account") or {}).get("login")=="korvil-app"),insts[0] if insts else None)
+    if not inst: raise RuntimeError("sem instalacao korvil-genesis")
+    token=_http_genesis("POST",f"https://api.github.com/app/installations/{inst['id']}/access_tokens","Bearer "+jwt,{}).get("token","")
+    if not token: raise RuntimeError("sem token korvil-genesis")
+    return token
+def _enviar_lote_v135(token,repo,itens,lote):
+    base=f"https://api.github.com/repos/korvil-app/{repo}"; auth="Bearer "+token
+    ref=_http_genesis("GET",base+"/git/ref/heads/main",auth); pai=ref["object"]["sha"]
+    arvore_base=_http_genesis("GET",base+"/git/commits/"+pai,auth)["tree"]["sha"]
+    arvore=[]
+    for destino,dados in itens:
+        partes=[(destino,dados)] if len(dados)<=16*1024*1024 else \
+            [(f"{destino}.parte{i+1}",dados[o:o+8*1024*1024]) for i,o in enumerate(range(0,len(dados),8*1024*1024))]
+        for caminho,pedaco in partes:
+            blob=_http_genesis("POST",base+"/git/blobs",auth,
+                {"content":base64.b64encode(pedaco).decode(),"encoding":"base64"})
+            arvore.append({"path":caminho,"mode":"100644","type":"blob","sha":blob["sha"]})
+    arv=_http_genesis("POST",base+"/git/trees",auth,{"base_tree":arvore_base,"tree":arvore})
+    com=_http_genesis("POST",base+"/git/commits",auth,
+        {"message":f"V135 K-ONVERTOR {lote} -> {repo} ({len(itens)} arquivo(s), foco da IA dona)",
+         "tree":arv["sha"],"parents":[pai]})
+    _http_genesis("PATCH",base+"/git/refs/heads/main",auth,{"sha":com["sha"]})
+    return com["sha"]
+def konvertor_enviar_v135(config,caminhos,avisar):
+    """Qualquer arquivo/ZIP pesado: extrai um por um (sem bloquear),
+    classifica pelo foco e envia a cada repo; manifesto GENESIS+ALFA."""
+    import datetime as _dt, zipfile as _zip
+    lote=_dt.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
+    itens=[]; pulados=[]
+    for caminho in caminhos:
+        p=Path(caminho)
+        if p.suffix.lower()==".zip":
+            with _zip.ZipFile(p) as z:
+                for info in z.infolist():
+                    nome="/".join(x for x in info.filename.replace("\\","/").split("/") if x and x not in (".",".."))
+                    if not nome or info.is_dir() or nome.startswith(("__MACOSX/",".git/")): continue
+                    if _segredo_v135(nome): pulados.append(nome+" (segredo)"); continue
+                    avisar(f"K-ONVERTOR extraindo {nome}")
+                    itens.append((nome,z.read(info)))
+        else:
+            if _segredo_v135(p.name): pulados.append(p.name+" (segredo)"); continue
+            itens.append((p.name,p.read_bytes()))
+    if not itens: return "K-ONVERTOR: nada para enviar."+(" Pulados: "+"; ".join(pulados) if pulados else "")
+    por_repo={}
+    for nome,dados in itens:
+        repo=_classificar_v135(nome)
+        destino=("versoes/konvertor/" if repo=="korvil-app" else "konvertor/")+lote+"/"+nome
+        por_repo.setdefault(repo,[]).append((destino,dados))
+    token=_token_genesis_v135(config); commits={}
+    for repo,lista in por_repo.items():
+        avisar(f"K-ONVERTOR enviando {len(lista)} arquivo(s) para {repo}…")
+        for i in range(0,len(lista),40):
+            commits[repo]=_enviar_lote_v135(token,repo,lista[i:i+40],lote)
+    manifesto=json.dumps({"lote":lote,"origem":"K-ONVERTOR V135 chat do Kai PC",
+        "arquivos":[{"caminho":n,"repo":_classificar_v135(n),"bytes":len(d)} for n,d in itens],
+        "commits":commits,"pulados":pulados,
+        "regra":"todas arrumam e usam real; ESCRITUARIO arquiva, GENESIS repassa"},
+        ensure_ascii=False,indent=1).encode()
+    _enviar_lote_v135(token,"genesis",[(f"konvertor/{lote}/manifesto.json",manifesto)],lote)
+    _enviar_lote_v135(token,"alfa",[(f"escrituario/konvertor/{lote}/manifesto.json",manifesto)],lote)
+    return ("Pronto, Criador. %d arquivo(s) extraidos, entendidos e enviados: %s. "
+            "Todas as IAs ja arrumam e usam no KORVIL em tempo real.%s"
+            %(len(itens),", ".join(f"{r} ({len(v)})" for r,v in por_repo.items()),
+              " Nao enviei segredo: "+"; ".join(pulados) if pulados else ""))
+
 def genesis_enviar_todos(config):
     """Retorna lista de repos que falharam (pendentes)."""
     chaves=config.get("chaves") or {}
@@ -1042,7 +1143,7 @@ def genesis_enviar_todos(config):
                    "e objetivos do Criador."%(nome,foco,slot,pct,len(usa)))
             ancora={"slot":slot,"ia":nome,"repo":repo,"foco":foco,"feito":feito,
                     "render":"[%s %s] %s \u2014 %d%% da hora, usa %d ancoras"%(nome,slot,foco,pct,len(usa)),
-                    "anterior":ultimos.get(nome+"/"+repo,"inicio"),"usa":usa[:40],
+                    "anterior":ultimos.get(nome+"/"+repo,"inicio"),"usa":usa[:40],"ferramentas":FERRAMENTAS_V135.get(repo,[]),
                     "proximo":focos[(ciclo+ix+1)%len(focos)]}
             ancora["hash"]=_hash134(json.dumps(ancora,ensure_ascii=False,sort_keys=True))
             doc["slots"]=[s for s in doc["slots"]
@@ -2652,6 +2753,8 @@ class KaiPC:
                 self.entrada.configure(fg="#8f86b8")
         self.entrada.bind("<FocusIn>", _ph_in); self.entrada.bind("<FocusOut>", _ph_out)
         self.entrada.bind("<Return>", lambda e: self.enviar())
+        tk.Button(linha, text="📎", command=self.anexar_kai, bg="#063b3b", fg="#00f5d4",
+                  relief="flat", padx=8).pack(side="left", padx=4)
         tk.Button(linha, text="➤", command=self.enviar, bg="#762ed0", fg="white",
                   relief="flat", padx=10).pack(side="left", padx=4)
         self._atualizar_botao_apis()
@@ -4173,6 +4276,22 @@ class KaiPC:
         self._mostrar("Kai", texto)
         if falar:
             self.falar(texto)
+
+    def anexar_kai(self):
+        """V135: anexar qualquer arquivo/ZIP pesado no chat do Kai."""
+        from tkinter import filedialog
+        caminhos=filedialog.askopenfilenames(parent=self.root,
+            title="K-ONVERTOR: qualquer arquivo ou ZIP pesado (sem bloquear)")
+        if not caminhos: return
+        self.responder(f"K-ONVERTOR: recebendo {len(caminhos)} arquivo(s), sem bloquear por tamanho. Extraindo e entendendo…")
+        def faz():
+            try:
+                texto=konvertor_enviar_v135(self.config,list(caminhos),
+                    lambda t: self.root.after(0,lambda: self.responder(t)))
+            except Exception as e:
+                texto=f"K-ONVERTOR: {e}. Nada bloqueado por tamanho; confere internet/cofre e manda de novo."
+            self.root.after(0,lambda: self.responder(texto))
+        threading.Thread(target=faz,daemon=True).start()
 
     def enviar(self):
         texto = self.entrada.get().strip()

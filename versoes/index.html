@@ -2022,6 +2022,7 @@
             var ultimos134={}; try{ultimos134=JSON.parse(localStorage.getItem('korvil-v134-ultimos')||'{}');}catch(e){}
             var usa134=Object.keys(ultimos134).map(function(k){return k+'@'+ultimos134[k];});
             var pct134=Math.round(((agora134.getMinutes()*60+agora134.getSeconds())/3600)*100);
+            var FERR135={"korvil-app": ["CENTRAL KORVIL", "FLUXO.md", "Jarvis.html", "alfa", "apps"], "kod": ["app", "automacao", "cabeca", "corpo"], "kai": ["1000130317.png", "FLUXO.md", "Programa Universal.html", "afinador.html"], "kbd": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "kor": ["CG", "FLUXO.md", "Multi Câmeras (1).html", "app", "aprimoramentos-clone-v1"], "konversa": ["K-ONVERSA", "anuncios", "app", "aprimoramentos-clone-v1", "audio-virtual", "automacao"], "keditor": ["anuncios", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "sok": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "alfa": ["FLUXO.md", "alfa-estrutura.html", "alfa-estrutura.json", "alfa-estrutura", "app"], "omega": ["alfa-estrutura.html", "apk", "app", "apps-ias", "aprimoramentos-clone-v1"], "forja": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "ktp": ["Projeto Transformação (1).html", "Projeto Transformação completo (2).html", "Projeto Transformação completo.html", "Projeto Transformação.html"], "kloja": ["app", "aprimoramentos-clone-v1", "biblioteca-korvil"], "klone": ["app", "aprimoramentos-clone-v1", "audicao", "automacao", "biblioteca-korvil", "cabeca"], "armageddon": ["automacao", "cabeca", "corpo", "ias-api.html"], "komfome": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca", "corpo"], "genesis": ["PrtScr.html", "automacao", "cabeca", "corpo-universal", "corpo"], "apocalipse": ["automacao", "cabeca", "corpo", "ias-api.html"], "kl": ["app.html", "automacao", "cabeca", "corpo"], "kuantus": ["automacao", "cabeca", "corpo", "ias-api.html"], "sistemak": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "kafortunado": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "kalma": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "korvil-app2": [".bolt", "Dockerfile", "FLUXO.md"], "korvil-app1": [".bolt", "Dockerfile", "FLUXO.md", "docker-compose.yml"], "Remix-": [".env.example", ".sok-agent-modules.json", ".sok-memory.json", ".sok-versions.json"], "kai_gemini": [".nojekyll", ".nvmrc", "CHANGELOG.md", "CONTRIBUTING.md"]};
             var entradas134={};
             IAS134.forEach(function(ia,ix){
               var focos=ia[2].split(/[,;]/).map(function(x){return x.trim();}).filter(Boolean);
@@ -2031,10 +2032,10 @@
                 +' (evolucao da hora '+pct134+'%, '+(navigator.onLine?'online':'offline')
                 +', tela '+window.innerWidth+'x'+window.innerHeight
                 +'), usando '+usa134.length+' ancoras do ciclo anterior de todas'
-                +', sem mudar nada fora dos pedidos e objetivos do Criador.';
+                +', usando e arrumando as criacoes/ferramentas do repositorio dela ('+((FERR135[ia[1]]||[]).join(', ')||'sem ferramenta ainda')+'), sem mudar nada fora dos pedidos e objetivos do Criador.';
               var ancora={slot:slot134,ia:ia[0],repo:ia[1],foco:foco,feito:feito,
                 render:'['+ia[0]+' '+slot134+'] '+foco+' — '+pct134+'% da hora, usa '+usa134.length+' ancoras',
-                anterior:anterior,usa:usa134.slice(0,40),
+                anterior:anterior,usa:usa134.slice(0,40),ferramentas:FERR135[ia[1]]||[],
                 proximo:focos[(ciclo134+ix+1)%focos.length]};
               ancora.hash=hash134(JSON.stringify(ancora));
               (entradas134[ia[1]]=entradas134[ia[1]]||[]).push(ancora);
@@ -2077,7 +2078,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V134. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V135. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -3643,7 +3644,7 @@ if(octa){
         b.textContent=pad(d.getDate())+'/'+pad(d.getMonth()+1)+' '+pad(d.getHours())+'h';
         (function(dd){b.addEventListener('click',function(){carregarHora(dd);});})(d);
         h.appendChild(b);}
-      var div=document.createElement('div');div.id='v134Lista';corpo.appendChild(div);
+      var div=document.createElement('div');div.id='v134Lista';corpo.appendChild(div);var dv=document.createElement('div');corpo.appendChild(dv);if(window.__v135Historico)window.__v135Historico(dv);
       var atual=new Date(); carregarHoraEm(div,atual);
     }).catch(function(){carregarHora(new Date());});
  });
@@ -3674,6 +3675,293 @@ if(octa){
        var dd=new Date();dd.setHours(hora,0,0,0);carregarHora(dd);});})(hh);h.appendChild(b);}
  });
 })();
+</script>
+<script>
+/* V135 K-ONVERTOR + FERRAMENTAS + HISTORICO VOLTAR (ordem do Criador 25/12)
+   Kai aceita QUALQUER arquivo: anexar, arrastar ou colar, ZIP com varias
+   pastas/arquivos/codigos mesmo pesado, SEM bloquear por tamanho.
+   Extrai no aparelho (um por um, leve), entende (tipo, resumo, funcoes),
+   classifica pelo foco de cada IA e envia para o melhor repositorio de
+   cada coisa pelo korvil-genesis (cofre, token por dentro). Todas as IAs
+   arrumam/usam de verdade: catalogo guardado no aparelho, ancora no
+   GENESIS/ESCRITUARIO e ciclo de 3 min usando as ferramentas reais.
+   Segredo (.env/.pem/.key/senha/token) nunca vai para repositorio. */
+(function(){
+ if(window.__v135)return; window.__v135=1;
+ var FERR={"korvil-app": ["CENTRAL KORVIL", "FLUXO.md", "Jarvis.html", "alfa", "apps"], "kod": ["app", "automacao", "cabeca", "corpo"], "kai": ["1000130317.png", "FLUXO.md", "Programa Universal.html", "afinador.html"], "kbd": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "kor": ["CG", "FLUXO.md", "Multi Câmeras (1).html", "app", "aprimoramentos-clone-v1"], "konversa": ["K-ONVERSA", "anuncios", "app", "aprimoramentos-clone-v1", "audio-virtual", "automacao"], "keditor": ["anuncios", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "sok": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "alfa": ["FLUXO.md", "alfa-estrutura.html", "alfa-estrutura.json", "alfa-estrutura", "app"], "omega": ["alfa-estrutura.html", "apk", "app", "apps-ias", "aprimoramentos-clone-v1"], "forja": ["FLUXO.md", "app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil"], "ktp": ["Projeto Transformação (1).html", "Projeto Transformação completo (2).html", "Projeto Transformação completo.html", "Projeto Transformação.html"], "kloja": ["app", "aprimoramentos-clone-v1", "biblioteca-korvil"], "klone": ["app", "aprimoramentos-clone-v1", "audicao", "automacao", "biblioteca-korvil", "cabeca"], "armageddon": ["automacao", "cabeca", "corpo", "ias-api.html"], "komfome": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca", "corpo"], "genesis": ["PrtScr.html", "automacao", "cabeca", "corpo-universal", "corpo"], "apocalipse": ["automacao", "cabeca", "corpo", "ias-api.html"], "kl": ["app.html", "automacao", "cabeca", "corpo"], "kuantus": ["automacao", "cabeca", "corpo", "ias-api.html"], "sistemak": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "kafortunado": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "kalma": ["app", "aprimoramentos-clone-v1", "automacao", "biblioteca-korvil", "cabeca"], "korvil-app2": [".bolt", "Dockerfile", "FLUXO.md"], "korvil-app1": [".bolt", "Dockerfile", "FLUXO.md", "docker-compose.yml"], "Remix-": [".env.example", ".sok-agent-modules.json", ".sok-memory.json", ".sok-versions.json"], "kai_gemini": [".nojekyll", ".nvmrc", "CHANGELOG.md", "CONTRIBUTING.md"]};
+ var REGRAS=[
+  ['ktp',/treino|ktp|transforma|fitness|muscul|aluno/],['kalma',/kalma|saude|alma|bem.?estar|bateria|repouso/],
+  ['kafortunado',/kafortunado|financ|empreend|invest|economia|empresa/],['komfome',/komfome|comida|nutri|delivery|receita/],
+  ['konversa',/konversa|voz|audio|conversa|chat|mensagem/],['kor',/camera|scanner|visao|olhos|kor\b|reconhec/],
+  ['keditor',/editor|video|foto|imagem|logo|design/],['klone',/klone|clone|clonar/],
+  ['kbd',/kbd|banco|dados|database|sql/],['alfa',/alfa|memoria|cerebro|conhecimento|escrituario|estrutuario|dicionario/],
+  ['genesis',/genesis|prompt|criacao|ideia/],['kod',/konector|conector|linguagem|\.kod\b|kod\b/],
+  ['sok',/sok|sistema.?operacional/],['sistemak',/sistema.?k|servico|tecnico/],
+  ['armageddon',/armaged|vigia|alerta/],['apocalipse',/apocalipse|velocidade|aceler/],
+  ['omega',/omega|finaliz/],['kuantus',/kuantus|sangue|fluxo/],
+  ['kloja',/loja|venda|produto|marketplace|kl\b/],['kai',/kai|assistente|arquiteto/],
+  ['forja',/forja|konvertor|ferramenta|programa/],['korvil-app',/korvil|index|armadura/]];
+ function classificar(caminho){
+  var c=(' '+caminho.toLowerCase()+' ');
+  for(var i=0;i<REGRAS.length;i++)if(REGRAS[i][1].test(c))return REGRAS[i][0];
+  var ext=(caminho.split('.').pop()||'').toLowerCase();
+  if(/^(png|jpg|jpeg|webp|gif|svg|bmp)$/.test(ext))return 'kor';
+  if(/^(mp3|wav|ogg|m4a)$/.test(ext))return 'konversa';
+  if(/^(mp4|webm|mov|mkv)$/.test(ext))return 'keditor';
+  if(/^(md|txt)$/.test(ext))return 'genesis';
+  if(/^(json|csv|db|sqlite)$/.test(ext))return 'kbd';
+  if(/^(js|ts|py|java|kt|html|css|php|rb|go|rs|c|cpp|sh|pyw)$/.test(ext))return 'forja';
+  return 'genesis';
+ }
+ function segredo(caminho){var n=caminho.split('/').pop().toLowerCase();
+  return n==='.env'||/\.(pem|key|p12|keystore)$/.test(n)||/^(id_rsa|id_ed25519)/.test(n)||/(senha|password|token|secret)/.test(n)&&!/example|exemplo/.test(n);}
+ function limpar(caminho){return caminho.replace(/\\/g,'/').split('/').filter(function(p){return p&&p!=='.'&&p!=='..';}).join('/');}
+ function msg(texto){var box=document.getElementById('kaiMsgs');if(!box)return null;
+  var d=document.createElement('div');d.className='kai-msg kai';d.textContent=texto;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+ function b64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);}
+ /* token korvil-genesis do cofre (mesma logica do remetente V132) */
+ function headersGenesis(){
+  var cfg=null;try{cfg=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}
+  try{var p=window.KorvilApp||window.KorvilTelinha;if(p&&p.chavesSalvas){var sv=JSON.parse(p.chavesSalvas()||'null');if(sv&&sv.genesis&&sv.genesis.pem)cfg=sv;}}catch(e){}
+  var g=cfg&&cfg.genesis;if(!g||!g.pem)return Promise.reject(new Error('chave korvil-genesis nao esta no cofre'));
+  function b64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x);});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+  function pkcs8(pem){var der=Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g,'').replace(/\s/g,'')),function(c){return c.charCodeAt(0);});
+   if(/BEGIN PRIVATE KEY/.test(pem))return der.buffer;
+   var pre=[0x30,0x82,0,0,0x02,0x01,0x00,0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00,0x04,0x82,0,0];
+   var total=pre.length-4+der.length;pre[2]=(total>>8)&255;pre[3]=total&255;pre[24]=(der.length>>8)&255;pre[25]=der.length&255;
+   var out=new Uint8Array(pre.length+der.length);out.set(pre);out.set(der,pre.length);return out.buffer;}
+  var agora=Math.floor(Date.now()/1000);
+  var cab=b64u(new TextEncoder().encode(JSON.stringify({alg:'RS256',typ:'JWT'})));
+  var corpo=b64u(new TextEncoder().encode(JSON.stringify({iat:agora-60,exp:agora+540,iss:String(g.appId||'6335737')})));
+  return crypto.subtle.importKey('pkcs8',pkcs8(g.pem),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign'])
+   .then(function(k){return crypto.subtle.sign('RSASSA-PKCS1-v1_5',k,new TextEncoder().encode(cab+'.'+corpo));})
+   .then(function(sig){var hj={Authorization:'Bearer '+cab+'.'+corpo+'.'+b64u(sig),Accept:'application/vnd.github+json'};
+    return fetch('https://api.github.com/app/installations',{headers:hj}).then(function(r){return r.json();})
+    .then(function(l){var inst=(l||[]).filter(function(i){return i.account&&i.account.login==='korvil-app';})[0]||(l||[])[0];
+     if(!inst)throw new Error('sem instalacao korvil-genesis');
+     return fetch('https://api.github.com/app/installations/'+inst.id+'/access_tokens',{method:'POST',headers:hj});})
+    .then(function(r){return r.json();})
+    .then(function(t){if(!t.token)throw new Error('sem token korvil-genesis');
+     return {Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json','Content-Type':'application/json'};});});
+ }
+ function api(ht,metodo,url,corpo){return fetch(url,{method:metodo,headers:ht,body:corpo?JSON.stringify(corpo):undefined})
+  .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok)throw new Error('GitHub '+r.status+' '+((j&&j.message)||''));return j;});});}
+ /* envia lote p/ um repo via Git Data: blobs -> arvore -> commit -> ref */
+ function enviarLote(ht,repo,itens,lote,progresso){
+  var base='https://api.github.com/repos/korvil-app/'+repo;
+  return api(ht,'GET',base+'/git/ref/heads/main').then(function(ref){
+   var pai=ref.object.sha;
+   return api(ht,'GET',base+'/git/commits/'+pai).then(function(c){return {pai:pai,arvore:c.tree.sha};});
+  }).then(function(estado){
+   var arvore=[];
+   function proximo(i){
+    if(i>=itens.length)return Promise.resolve();
+    var it=itens[i];progresso(repo+' '+it.caminho);
+    var partes=[];
+    if(it.dados.byteLength>16*1024*1024){ /* pesado: parte em pedacos, nao bloqueia */
+     for(var o=0;o<it.dados.byteLength;o+=8*1024*1024)partes.push({caminho:it.destino+'.parte'+(partes.length+1),dados:it.dados.slice(o,o+8*1024*1024)});
+     it.partes=partes.length;
+    }else partes.push({caminho:it.destino,dados:it.dados});
+    function parte(j){
+     if(j>=partes.length)return proximo(i+1);
+     return api(ht,'POST',base+'/git/blobs',{content:b64(partes[j].dados),encoding:'base64'})
+      .then(function(b){arvore.push({path:partes[j].caminho,mode:'100644',type:'blob',sha:b.sha});return parte(j+1);});
+    }
+    return parte(0);
+   }
+   return proximo(0).then(function(){
+    return api(ht,'POST',base+'/git/trees',{base_tree:estado.arvore,tree:arvore});
+   }).then(function(t){
+    return api(ht,'POST',base+'/git/commits',{message:'V135 K-ONVERTOR '+lote+' -> '+repo+' ('+itens.length+' arquivo(s), foco da IA dona)',tree:t.sha,parents:[estado.pai]});
+   }).then(function(c){
+    return api(ht,'PATCH',base+'/git/refs/heads/main',{sha:c.sha}).then(function(){return c.sha;});
+   });
+  });
+ }
+ function resumoTexto(caminho,dados){
+  var ext=(caminho.split('.').pop()||'').toLowerCase();
+  if(!/^(txt|md|js|ts|py|java|kt|html|css|json|kod|pyw|sh|csv|xml|yml|yaml)$/.test(ext))return '';
+  try{var t=new TextDecoder('utf-8',{fatal:false}).decode(dados.slice(0,65536));
+   var funcoes=(t.match(/function\s+\w+|def\s+\w+|class\s+\w+/g)||[]).slice(0,12);
+   return t.split('\n').length+' linhas'+(funcoes.length?'; '+funcoes.join(', '):'')+'; comeca: '+t.replace(/\s+/g,' ').slice(0,180);
+  }catch(e){return '';}
+ }
+ /* ZIP: le diretorio central (ZIP64 incluso), extrai um por um */
+ function entradasZip(file){
+  var cauda=Math.min(file.size,65557);
+  return file.slice(file.size-cauda).arrayBuffer().then(function(buf){
+   var v=new DataView(buf),eocd=-1;
+   for(var i=buf.byteLength-22;i>=0;i--)if(v.getUint32(i,true)===0x06054b50){eocd=i;break;}
+   if(eocd<0)throw new Error('ZIP sem diretorio central');
+   var total=v.getUint16(eocd+10,true),tamDir=v.getUint32(eocd+12,true),iniDir=v.getUint32(eocd+16,true);
+   if(total===0xffff||iniDir===0xffffffff){ /* ZIP64 */
+    var loc=-1;for(var j=eocd-20;j>=0;j--)if(v.getUint32(j,true)===0x07064b50){loc=j;break;}
+    if(loc>=0){var off64=Number(v.getBigUint64(loc+8,true));
+     return file.slice(off64,off64+56).arrayBuffer().then(function(b2){var v2=new DataView(b2);
+      total=Number(v2.getBigUint64(32,true));tamDir=Number(v2.getBigUint64(40,true));iniDir=Number(v2.getBigUint64(48,true));
+      return lerDir(file,iniDir,tamDir,total);});}
+   }
+   return lerDir(file,iniDir,tamDir,total);
+  });
+ }
+ function lerDir(file,ini,tam,total){
+  return file.slice(ini,ini+tam).arrayBuffer().then(function(buf){
+   var v=new DataView(buf),pos=0,lista=[];
+   for(var n=0;n<total&&pos+46<=buf.byteLength;n++){
+    if(v.getUint32(pos,true)!==0x02014b50)break;
+    var metodo=v.getUint16(pos+10,true),comp=v.getUint32(pos+20,true),orig=v.getUint32(pos+24,true),
+        nl=v.getUint16(pos+28,true),el=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),
+        off=v.getUint32(pos+42,true);
+    var nome=new TextDecoder().decode(new Uint8Array(buf,pos+46,nl));
+    var extra=new Uint8Array(buf,pos+46+nl,el),ev=new DataView(extra.buffer,extra.byteOffset,el),ep=0;
+    while(ep+4<=el){var tag=ev.getUint16(ep,true),sz=ev.getUint16(ep+2,true);
+     if(tag===0x0001){var q=ep+4;if(orig===0xffffffff){orig=Number(ev.getBigUint64(q,true));q+=8;}
+      if(comp===0xffffffff){comp=Number(ev.getBigUint64(q,true));q+=8;}
+      if(off===0xffffffff){off=Number(ev.getBigUint64(q,true));}}
+     ep+=4+sz;}
+    if(!nome.endsWith('/'))lista.push({nome:nome,metodo:metodo,comp:comp,orig:orig,off:off});
+    pos+=46+nl+el+cl;
+   }
+   return lista;
+  });
+ }
+ function extrair(file,e){
+  return file.slice(e.off,e.off+30).arrayBuffer().then(function(h){
+   var v=new DataView(h),nl=v.getUint16(26,true),el=v.getUint16(28,true),ini=e.off+30+nl+el;
+   var fatia=file.slice(ini,ini+e.comp);
+   if(e.metodo===0)return fatia.arrayBuffer();
+   if(e.metodo===8&&window.DecompressionStream)
+    return new Response(fatia.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+   return fatia.arrayBuffer().then(function(d){e.semExtrair=true;return d;});
+  });
+ }
+ function processar(arquivos){
+  var lote=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+  var linha=msg('K-ONVERTOR: recebendo '+arquivos.length+' arquivo(s), sem bloquear por tamanho. Extraindo e entendendo…');
+  var itens=[],pulados=[];
+  function umArquivo(f){
+   if(/\.zip$/i.test(f.name)){
+    return entradasZip(f).then(function(lista){
+     linha.textContent='K-ONVERTOR: '+f.name+' tem '+lista.length+' arquivo(s). Extraindo um por um…';
+     function prox(i){if(i>=lista.length)return Promise.resolve();
+      var e=lista[i],caminho=limpar(e.nome);
+      if(!caminho||/^__MACOSX\//.test(caminho)||/^\.git\//.test(caminho))return prox(i+1);
+      if(segredo(caminho)){pulados.push(caminho+' (segredo, nao vai p/ repo)');return prox(i+1);}
+      linha.textContent='K-ONVERTOR: extraindo '+(i+1)+'/'+lista.length+' '+caminho;
+      return extrair(f,e).then(function(dados){
+       itens.push({caminho:caminho,dados:dados,repo:classificar(caminho),resumo:resumoTexto(caminho,dados),semExtrair:!!e.semExtrair});
+       return prox(i+1);});}
+     return prox(0);});
+   }
+   var caminho=limpar(f.name);
+   if(segredo(caminho)){pulados.push(caminho+' (segredo, nao vai p/ repo)');return Promise.resolve();}
+   return f.arrayBuffer().then(function(dados){
+    itens.push({caminho:caminho,dados:dados,repo:classificar(caminho),resumo:resumoTexto(caminho,dados)});});
+  }
+  var fila=Promise.resolve();
+  arquivos.forEach(function(f){fila=fila.then(function(){return umArquivo(f);});});
+  return fila.then(function(){
+   if(!itens.length){linha.textContent='K-ONVERTOR: nada para enviar.'+(pulados.length?' Pulados: '+pulados.join('; '):'');return;}
+   var porRepo={};itens.forEach(function(it){
+    it.destino=(it.repo==='korvil-app'?'versoes/konvertor/':'konvertor/')+lote+'/'+it.caminho+(it.semExtrair?'.comprimido':'' );
+    (porRepo[it.repo]=porRepo[it.repo]||[]).push(it);});
+   linha.textContent='K-ONVERTOR: entendi '+itens.length+' arquivo(s). Enviando cada um para o repositorio da IA dona…';
+   return headersGenesis().then(function(ht){
+    var commits={},repos=Object.keys(porRepo),cadeia=Promise.resolve();
+    repos.forEach(function(repo){
+     cadeia=cadeia.then(function(){
+      var lista=porRepo[repo],lotes=[],atual=[],bytes=0;
+      lista.forEach(function(it){atual.push(it);bytes+=it.dados.byteLength;
+       if(atual.length>=40||bytes>32*1024*1024){lotes.push(atual);atual=[];bytes=0;}});
+      if(atual.length)lotes.push(atual);
+      var c2=Promise.resolve();
+      lotes.forEach(function(l){c2=c2.then(function(){
+       return enviarLote(ht,repo,l,lote,function(t){linha.textContent='K-ONVERTOR enviando: '+t;})
+        .then(function(sha){commits[repo]=sha;});});});
+      return c2;});});
+    return cadeia.then(function(){
+     var manifesto={lote:lote,quando:new Date().toISOString(),origem:'K-ONVERTOR V135 chat do Kai',
+      arquivos:itens.map(function(it){return {caminho:it.caminho,repo:it.repo,destino:it.destino,
+       bytes:it.dados.byteLength,partes:it.partes||1,resumo:it.resumo};}),
+      commits:commits,pulados:pulados,
+      regra:'todas as IAs arrumam e usam de verdade; ESCRITUARIO arquiva, GENESIS repassa no fluxo'};
+     var dados=new TextEncoder().encode(JSON.stringify(manifesto,null,1)).buffer;
+     return enviarLote(ht,'genesis',[{caminho:'manifesto.json',destino:'konvertor/'+lote+'/manifesto.json',dados:dados}],lote,function(){})
+      .then(function(){return enviarLote(ht,'alfa',[{caminho:'manifesto.json',destino:'escrituario/konvertor/'+lote+'/manifesto.json',dados:dados}],lote,function(){});})
+      .then(function(){
+       try{var cat=JSON.parse(localStorage.getItem('korvil-ferramentas-v135')||'[]');cat.push(manifesto);
+        localStorage.setItem('korvil-ferramentas-v135',JSON.stringify(cat.slice(-20)));}catch(e){}
+       linha.textContent='Pronto, Criador. '+itens.length+' arquivo(s) extraidos, entendidos e enviados: '
+        +repos.map(function(r){return r+' ('+porRepo[r].length+')';}).join(', ')
+        +'. Todas as IAs ja arrumam e usam no KORVIL em tempo real.'
+        +(pulados.length?' Nao enviei segredo: '+pulados.join('; '):'');
+       if(window.__korvilGenesisEnviar)setTimeout(window.__korvilGenesisEnviar,500);
+      });});
+   });
+  }).catch(function(e){linha.textContent='K-ONVERTOR: '+e.message+'. Nada foi bloqueado por tamanho; confere internet/cofre e manda de novo que continuo.';});
+ }
+ /* anexar + arrastar + colar, dentro do chat do Kai (sem duplicar botao) */
+ function ligar(){
+  var form=document.getElementById('kaiForm');if(!form||document.getElementById('v135Anexar'))return;
+  var input=document.createElement('input');input.type='file';input.multiple=true;input.hidden=true;input.id='v135Arquivo';
+  var btn=document.createElement('button');btn.type='button';btn.id='v135Anexar';btn.textContent='Anexar';
+  btn.title='K-ONVERTOR: qualquer arquivo ou ZIP pesado, sem bloquear';
+  btn.style.cssText='flex:none;background:#063b3b;color:#7dd7ff;border:1px solid #0e7fd6;border-radius:999px;padding:8px 10px;font:700 11px system-ui;cursor:pointer';
+  form.insertBefore(btn,form.firstChild);form.appendChild(input);
+  btn.addEventListener('click',function(){input.click();});
+  input.addEventListener('change',function(){if(input.files.length)processar([].slice.call(input.files));input.value='';});
+  ['dragover','drop'].forEach(function(ev){document.addEventListener(ev,function(e){
+   if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
+    var fs=[].slice.call(e.dataTransfer.files);
+    if(fs.some(function(f){return !/^image\//.test(f.type);})){e.preventDefault();e.stopPropagation();
+     if(ev==='drop')processar(fs);}}},true);});
+  document.addEventListener('paste',function(e){
+   var fs=e.clipboardData&&e.clipboardData.files?[].slice.call(e.clipboardData.files):[];
+   if(fs.length&&fs.some(function(f){return !/^image\//.test(f.type);})){e.preventDefault();processar(fs);}},true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ligar);else ligar();
+ setTimeout(ligar,1500);
+ window.__korvilKonvertor=processar;
+ /* HISTORICO: voltar a usar qualquer versao + historico de todos os repos */
+ window.__v135Historico=function(div){
+  if(!div)return;
+  var REPOS=Object.keys(FERR);
+  div.innerHTML='<h3>Voltar a usar uma versao</h3><p><small>Escolhe a versao do index e usa ela na hora; APK antigo baixa do historico sem apagar nada. Historico de cada repositorio logo abaixo.</small></p><div id="v135Versoes">Carregando versoes…</div>'
+   +'<h3>Ferramentas e criacoes de cada repositorio (todas usando e arrumando)</h3>'
+   +REPOS.map(function(r){return '<div class="anc"><b>'+r+'</b> '+(FERR[r]||[]).join(' · ')+'</div>';}).join('')
+   +'<h3>Historico de todos os repositorios</h3><select id="v135Repo">'
+   +REPOS.map(function(r){return '<option>'+r+'</option>';}).join('')
+   +'</select> <button class="hora" id="v135VerRepo" type="button">Ver historico</button><div id="v135Commits"></div>';
+  fetch('https://api.github.com/repos/korvil-app/korvil-app/commits?path=versoes/index.html&per_page=60')
+   .then(function(r){return r.json();}).then(function(lista){
+    var alvo=document.getElementById('v135Versoes');if(!alvo)return;
+    if(!Array.isArray(lista)){alvo.textContent='Historico de versoes indisponivel agora.';return;}
+    alvo.innerHTML=lista.map(function(c){
+     var m=(c.commit.message||'').split('\n')[0],data=(c.commit.author.date||'').slice(0,16).replace('T',' ');
+     return '<div class="anc"><b>'+data+'</b> '+m.replace(/</g,'&lt;')+' <small>'+c.sha.slice(0,8)+'</small> '
+      +'<button class="hora" type="button" data-usar="'+c.sha+'">Usar esta versao</button></div>';}).join('')
+     +'<p><small>APK antigos guardados: '+[117,120,121,122,123,124,125,126,127,128,129,130,131,132,134,135].map(function(n){
+       return '<a href="https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/korvil-v'+n+'.apk.b64" target="_blank" rel="noopener">V'+n+'</a>';}).join(' · ')+'</small></p>';
+    alvo.querySelectorAll('[data-usar]').forEach(function(b){b.addEventListener('click',function(){
+     try{localStorage.setItem('korvil-versao-escolhida',b.getAttribute('data-usar'));}catch(e){}
+     location.href='https://rawcdn.githack.com/korvil-app/korvil-app/'+b.getAttribute('data-usar')+'/versoes/index.html';});});
+   }).catch(function(){var a=document.getElementById('v135Versoes');if(a)a.textContent='Sem internet para listar versoes.';});
+  var ver=document.getElementById('v135VerRepo');
+  if(ver)ver.addEventListener('click',function(){
+   var repo=document.getElementById('v135Repo').value,alvo=document.getElementById('v135Commits');
+   alvo.textContent='Carregando historico de '+repo+'…';
+   fetch('https://api.github.com/repos/korvil-app/'+repo+'/commits?per_page=40')
+    .then(function(r){return r.json();}).then(function(lista){
+     if(!Array.isArray(lista)){alvo.textContent='Historico indisponivel agora.';return;}
+     alvo.innerHTML=lista.map(function(c){
+      var m=(c.commit.message||'').split('\n')[0],data=(c.commit.author.date||'').slice(0,16).replace('T',' ');
+      return '<div class="anc"><b>'+data+'</b> '+m.replace(/</g,'&lt;')+' <small>'+c.sha.slice(0,8)+'</small> '
+       +'<a href="https://github.com/korvil-app/'+repo+'/tree/'+c.sha+'" target="_blank" rel="noopener">abrir esta versao</a></div>';}).join('');
+    }).catch(function(){alvo.textContent='Sem internet para o historico.';});
+  });
+ };
+})();
+
 </script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)

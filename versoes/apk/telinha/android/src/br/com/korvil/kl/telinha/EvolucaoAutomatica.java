@@ -728,6 +728,7 @@ final class EvolucaoAutomatica {
                                 .put("anterior", ultimosFinais.optString(
                                         IAS134[ix][0] + "/" + repo, "inicio"))
                                 .put("usa", usa134)
+                                .put("ferramentas", ferramentas135(repo))
                                 .put("proximo", limpos.get((int) ((ciclo134
                                         + ix + 1) % limpos.size())));
                         ancora.put("hash", hash134(ancora.toString()));
@@ -812,6 +813,39 @@ final class EvolucaoAutomatica {
             h = (h * 0x01000193L) & 0xffffffffL;
         }
         return String.format("%08x", h);
+    }
+
+    private static String ferramentas135(String repo) {
+        // V135: criacoes/ferramentas reais do repo, em uso e arrumo
+        java.util.Map<String,String> m = new java.util.HashMap<>();
+        m.put("korvil-app", "CENTRAL KORVIL, FLUXO.md, Jarvis.html, alfa, apps");
+        m.put("kod", "app, automacao, cabeca, corpo");
+        m.put("kai", "1000130317.png, FLUXO.md, Programa Universal.html, afinador.html");
+        m.put("kbd", "FLUXO.md, app, aprimoramentos-clone-v1, automacao, biblioteca-korvil");
+        m.put("kor", "CG, FLUXO.md, Multi Câmeras (1).html, app, aprimoramentos-clone-v1");
+        m.put("konversa", "K-ONVERSA, anuncios, app, aprimoramentos-clone-v1, audio-virtual, automacao");
+        m.put("keditor", "anuncios, app, aprimoramentos-clone-v1, automacao, biblioteca-korvil, cabeca");
+        m.put("sok", "FLUXO.md, app, aprimoramentos-clone-v1, automacao, biblioteca-korvil");
+        m.put("alfa", "FLUXO.md, alfa-estrutura.html, alfa-estrutura.json, alfa-estrutura, app");
+        m.put("omega", "alfa-estrutura.html, apk, app, apps-ias, aprimoramentos-clone-v1");
+        m.put("forja", "FLUXO.md, app, aprimoramentos-clone-v1, automacao, biblioteca-korvil");
+        m.put("ktp", "Projeto Transformação (1).html, Projeto Transformação completo (2).html, Projeto Transformação completo.html, Projeto Transformação.html");
+        m.put("kloja", "app, aprimoramentos-clone-v1, biblioteca-korvil");
+        m.put("klone", "app, aprimoramentos-clone-v1, audicao, automacao, biblioteca-korvil, cabeca");
+        m.put("armageddon", "automacao, cabeca, corpo, ias-api.html");
+        m.put("komfome", "app, aprimoramentos-clone-v1, automacao, biblioteca-korvil, cabeca, corpo");
+        m.put("genesis", "PrtScr.html, automacao, cabeca, corpo-universal, corpo");
+        m.put("apocalipse", "automacao, cabeca, corpo, ias-api.html");
+        m.put("kl", "app.html, automacao, cabeca, corpo");
+        m.put("kuantus", "automacao, cabeca, corpo, ias-api.html");
+        m.put("sistemak", "app, aprimoramentos-clone-v1, automacao, biblioteca-korvil, cabeca");
+        m.put("kafortunado", "app, aprimoramentos-clone-v1, automacao, biblioteca-korvil, cabeca");
+        m.put("kalma", "app, aprimoramentos-clone-v1, automacao, biblioteca-korvil, cabeca");
+        m.put("korvil-app2", ".bolt, Dockerfile, FLUXO.md");
+        m.put("korvil-app1", ".bolt, Dockerfile, FLUXO.md, docker-compose.yml");
+        m.put("Remix-", ".env.example, .sok-agent-modules.json, .sok-memory.json, .sok-versions.json");
+        m.put("kai_gemini", ".nojekyll, .nvmrc, CHANGELOG.md, CONTRIBUTING.md");
+        String f = m.get(repo); return f == null ? "" : f;
     }
 
     private static String grupoDeIas(int indice, int total) {
