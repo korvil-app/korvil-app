@@ -3071,5 +3071,33 @@ function pedirChaves(){
  });
 })();
 </script>
+<!-- V84 fila offline do index unico: inserir ANTES de </body> no index
+     canonico. Edicao/config do index (localStorage, exceto chaves)
+     enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
+     localStorage korvil-fila-sync-v84; online sincroniza na hora pelo
+     sync do espelho, offline aplica sozinha ao conectar, sem duplicar
+     (ID unico). Senha/chave/token nunca entra. -->
+<script>
+(function(){if(window.KorvilFilaSync)return;
+ var SEG=/senha|chave|token|cofre|codigo|api|password|secret|pin/i;
+ function enfileirar(tipo,chave,valor){
+  if(!tipo||valor==null||SEG.test(chave||""))return "";
+  if(/^(gsk_|sk-|AIza|ghp_|github_pat_)/.test(String(valor)))return "";
+  try{if(window.KorvilApp&&KorvilApp.enfileirarSync)
+   return KorvilApp.enfileirarSync(tipo,chave||"",String(valor));}catch(e){}
+  try{var f=JSON.parse(localStorage.getItem("korvil-fila-sync-v84")||"[]");
+   for(var i=0;i<f.length;i++)if(f[i].tipo===tipo&&f[i].chave===(chave||"")&&f[i].valor===String(valor))return f[i].id;
+   var id="idx-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+   f.push({id:id,tipo:tipo,chave:chave||"",valor:String(valor),quando:Date.now(),origem:"index"});
+   localStorage.setItem("korvil-fila-sync-v84",JSON.stringify(f));return id;}catch(e){return "";}}
+ window.KorvilFilaSync={enfileirar:enfileirar,
+  pendentes:function(){try{return JSON.parse(localStorage.getItem("korvil-fila-sync-v84")||"[]")}catch(e){return[]}},
+  confirmar:function(ids){try{var f=this.pendentes().filter(function(o){return ids.indexOf(o.id)<0});
+   localStorage.setItem("korvil-fila-sync-v84",JSON.stringify(f));}catch(e){}}};
+ var gravar=localStorage.setItem.bind(localStorage);
+ localStorage.setItem=function(k,v){gravar(k,v);
+  if(k!=="korvil-fila-sync-v84"&&k!=="korvil-kai-api")enfileirar("index",k,v);};
+})();
+</script>
 </body>
 </html>
