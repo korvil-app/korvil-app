@@ -1,0 +1,45 @@
+{
+  "regra": "todas conectadas entre si, uma com cada uma, todas com todas",
+  "automatico": true,
+  "sem_permitir_cada_vez": true,
+  "contas": [
+    "kai",
+    "sistema-k",
+    "k-tp",
+    "sistema-operacional-korvil"
+  ],
+  "pares": [
+    [
+      "kai",
+      "sistema-k"
+    ],
+    [
+      "kai",
+      "k-tp"
+    ],
+    [
+      "kai",
+      "sistema-operacional-korvil"
+    ],
+    [
+      "sistema-k",
+      "k-tp"
+    ],
+    [
+      "sistema-k",
+      "sistema-operacional-korvil"
+    ],
+    [
+      "k-tp",
+      "sistema-operacional-korvil"
+    ]
+  ],
+  "nova_conta": "conecta com todas antigas e futuras automaticamente",
+  "sem_credito": "pendente, conecta quando voltar",
+  "clone": "copia resumo+arquivos, nunca move/apaga",
+  "sem": [
+    "chaves",
+    "senhas",
+    "dados alunos"
+  ]
+}

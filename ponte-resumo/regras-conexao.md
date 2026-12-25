@@ -1,4 +1,5 @@
 # Regras
+
 {
   "nome": "PONTE-RESUMO KORVIL",
   "versao": "2026-12-25",
@@ -15,7 +16,18 @@
     "chaves",
     "senhas",
     "dados alunos"
-  ]
+  ],
+  "conexoes_automaticas_todas_todas": true,
+  "ciclo_looping": true,
+  "sem_permitir_cada_vez": true,
+  "contas": [
+    "kai",
+    "sistema-k",
+    "k-tp",
+    "sistema-operacional-korvil"
+  ],
+  "futuras_entram_automatico": true,
+  "links_todas_junto": true
 }
 
-Toda conta nova conecta com todas antigas/futuras. Sem crédito: pendente até voltar. Clone copia, nunca move/apaga origem.
+Todas conectadas entre si, uma com cada uma, todas com todas, ciclo looping automático, sem permitir cada vez. Toda conta nova conecta com todas antigas/futuras. Sem crédito: pendente até voltar. Clone copia, nunca move/apaga origem.

@@ -14,5 +14,16 @@
     "chaves",
     "senhas",
     "dados alunos"
-  ]
+  ],
+  "conexoes_automaticas_todas_todas": true,
+  "ciclo_looping": true,
+  "sem_permitir_cada_vez": true,
+  "contas": [
+    "kai",
+    "sistema-k",
+    "k-tp",
+    "sistema-operacional-korvil"
+  ],
+  "futuras_entram_automatico": true,
+  "links_todas_junto": true
 }
