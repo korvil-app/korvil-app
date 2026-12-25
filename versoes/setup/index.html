@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V96</title>
+<title>KORVIL — Setup V97</title>
 <meta name="theme-color" content="#000000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{min-height:100%}
 body{background:#000;color:#eaf6fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
- padding:24px 24px calc(24px + max(env(safe-area-inset-bottom,0px),18px));overflow:hidden;overscroll-behavior:auto;touch-action:pan-y} /* V94: gesto nativo de baixo p/ cima livre */
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;
+ padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),18px));overscroll-behavior:auto;touch-action:pan-y}
 body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);
  box-shadow:inset 0 0 18px rgba(0,229,255,.35),inset 0 0 60px rgba(118,46,208,.25);pointer-events:none}
 h1{font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:.22em;font-weight:900;text-align:center;
@@ -18,7 +18,7 @@ h1{font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:.22em;font-weight:900;text-
  filter:drop-shadow(0 0 12px rgba(0,229,255,.45))}
 .sub{color:#9fb6c2;font-size:.95rem;text-align:center}
 .botoes{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;max-width:640px}
-button{flex:1 1 220px;max-width:300px;min-height:190px;border-radius:22px;cursor:pointer;
+button{flex:1 1 220px;max-width:300px;min-height:170px;border-radius:22px;cursor:pointer;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
  background:linear-gradient(160deg,#07131d,#0a0618);color:#dff6ff;
  border:1px solid rgba(0,229,255,.45);box-shadow:0 0 18px rgba(0,229,255,.18),inset 0 0 24px rgba(118,46,208,.18);
@@ -29,12 +29,18 @@ button.aqui{border-color:rgba(0,229,255,.95);box-shadow:0 0 28px rgba(0,229,255,
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:wait}
 #estado{min-height:2.6em;max-width:640px;text-align:center;color:#7fe7ff;font-weight:700;line-height:1.45}
-@media (max-width:560px){button{min-height:160px;font-size:1.15rem}button svg{width:52px;height:52px}}
+.ajuda{max-width:640px;width:100%;background:linear-gradient(160deg,#07131d,#0a0618);
+ border:1px solid rgba(0,229,255,.4);border-radius:18px;padding:18px 20px;line-height:1.55;font-size:.98rem}
+.ajuda h2{font-size:1.05rem;color:#7fe7ff;margin-bottom:10px}
+.ajuda p{margin:10px 0}
+.ajuda b{color:#fff}
+.ajuda .passo{background:rgba(0,229,255,.08);border-left:3px solid #00e5ff;border-radius:8px;padding:10px 12px;margin:12px 0}
+@media (max-width:560px){button{min-height:150px;font-size:1.15rem}button svg{width:52px;height:52px}}
 </style>
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V96 · instala e atualiza por cima, sem desinstalar</p>
+<p class="sub" id="versao">Setup V97 · instala e atualiza por cima, sem desinstalar</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
@@ -46,16 +52,27 @@ Computador<small id="subComputador">Versão Windows</small>
 </button>
 </div>
 <p id="estado" role="status" aria-live="polite">Conferindo atualização…</p>
+<section class="ajuda" id="ajudaCelular">
+<h2>Baixou e não instalou por cima? É um destes 4 motivos:</h2>
+<div class="passo"><b>1) “App não instalado” / conflito com app existente</b> — o KORVIL que já está no celular foi assinado com outra chave. O Android proíbe atualizar por cima com assinatura diferente. A assinatura certa é a universal móvel KORVIL, clonável para todas as contas dele, nenhuma fixa em conta/versão — a V97 já vem com ela. <b>Troca única, só desta vez:</b> se tiver chaves no cofre do app antigo, abre ele e exporta/anota antes. Depois: Configurar → Apps → KORVIL → <b>Desinstalar</b> (só o KORVIL). Volta aqui, toca em <b>Celular</b> e instala a V97. Da V97 em diante, atualiza por cima normal, sem desinstalar nunca mais.</div>
+<p><b>2) Play Protect bloqueou</b> — toca em <b>Mais detalhes → Instalar mesmo assim</b>.</p>
+<p><b>3) Permissão de instalar</b> — se pedir, permite instalar apps pelo navegador (Chrome) e volta aqui, toca em <b>Celular</b> de novo.</p>
+<p><b>4) Sem espaço</b> — libera espaço (lixeira, vídeos) e tenta de novo. A V97 tem menos de 1 MB.</p>
+<p>Este setup confere o arquivo baixado (tamanho e código de verificação) antes de entregar. Se der erro de download, a tela mostra o erro exato aqui em cima — é só tocar em <b>Celular</b> de novo, pode tentar quantas vezes precisar.</p>
+</section>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V96 — SÓ Celular e Computador.
+/* KORVIL Setup V97 — SÓ Celular e Computador.
+   Correções V97 (download acontecia, instalar por cima falhava):
+   - NÃO marca "instalado" antes da hora (bug: localStorage marcava a
+     versão como instalada no clique e o setup nunca tentava de novo).
+   - Baixa o .b64 (o .apk direto não existe no repo = 404), confere
+     SHA-256 contra o manifesto e entrega Blob com o tipo certo de APK.
+   - Mostra na tela, em pt-BR simples, o erro exato e o passo certo:
+     assinatura diferente da instalada (troca única), Play Protect, permissão, espaço.
    PC: Computador baixa/atualiza só Windows, nunca APK.
-   Celular: Celular baixa/atualiza só APK, nunca Windows.
-   Botão do outro aparelho: não baixa nada, só instrução curta.
-   Ao abrir: confere atualizacao.json (+ setup.json); já instalado
-   atualiza por cima sozinho (ponte do app; sem ponte, baixa só o
-   arquivo certo deste aparelho quando já baixou por aqui antes). */
+   Celular: Celular baixa/atualiza só APK, nunca Windows. */
 var estadoEl=document.getElementById('estado');
 var btnCel=document.getElementById('btnCelular');
 var btnPc=document.getElementById('btnComputador');
@@ -73,68 +90,59 @@ function detectar(){
 var aparelho=detectar();
 var outro=aparelho==='celular'?'computador':'celular';
 var nome={celular:'celular',computador:'computador'};
-(btnCel.classList.toggle('aqui',aparelho==='celular'));
-(btnPc.classList.toggle('aqui',aparelho==='computador'));
+btnCel.classList.toggle('aqui',aparelho==='celular');
+btnPc.classList.toggle('aqui',aparelho==='computador');
 document.getElementById('subCelular').textContent=aparelho==='celular'?'Este aparelho · APK':'Outro aparelho';
 document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · Windows':'Outro aparelho';
-
-/* padrões V94 (manifestos podem apontar arquivo/hash novos) */
-var cfg={versionCode:95,
- celular:{arquivo:'../apk/telinha/korvil-v95.apk',b64:'../apk/telinha/korvil-v95.apk.b64'},
- computador:{arquivo:'../computador/korvil-kai-computador-v95.zip',b64:'../computador/korvil-kai-computador-v95.zip.b64'}};
+document.getElementById('ajudaCelular').style.display=aparelho==='celular'?'':'none';
+try{localStorage.removeItem('korvil-setup-instalado');}catch(e){}
+var cfg={versionCode:97,versionName:'10.6-korvil',
+ celular:{b64:'../apk/telinha/korvil-v97.apk.b64',nomeArq:'korvil-v97.apk',sha256:'',tipo:'application/vnd.android.package-archive'},
+ computador:{b64:'../computador/korvil-kai-computador-v97.zip.b64',nomeArq:'korvil-kai-computador-v97.zip',sha256:'',tipo:'application/zip'}};
 function aplicar(m,base){
  if(!m)return;
  var v=m.versionCode||(m.celular&&m.celular.versionCode)||(m.computador&&m.computador.versionCode);
- if(v)cfg.versionCode=Math.max(cfg.versionCode,Number(v)||0);
- function arq(o,chaves,prefixo){for(var i=0;i<chaves.length;i++)if(o&&o[chaves[i]]){var v=String(o[chaves[i]]);if(prefixo&&v.indexOf('/')<0)v=prefixo+v;return new URL(v,base).href;}return null;}
+ if(v&&Number(v)>=cfg.versionCode){cfg.versionCode=Number(v);}
+ if(m.versionName)cfg.versionName=m.versionName;
+ function urlDe(o,chave,prefixo){if(o&&o[chave]){var s=String(o[chave]);if(prefixo&&s.indexOf('/')<0)s=prefixo+s;return new URL(s,base).href;}return null;}
  var c=m.celular||{},p=m.computador||{};
- var ca=arq(c,['apk','url_apk','arquivo'],'apk/telinha/'),cb=arq(c,['apk_b64','url_apk_b64'],'apk/telinha/');
- var pa=arq(p,['zip','exe','url_zip','url_exe','arquivo'],'computador/'),pb=arq(p,['zip_b64','url_zip_b64','exe_b64'],'computador/');
- if(ca&&/\.apk($|\?)/i.test(ca))cfg.celular.arquivo=ca;
- if(cb)cfg.celular.b64=cb;
- if(pa&&/\.(zip|exe)($|\?)/i.test(pa))cfg.computador.arquivo=pa;
- if(pb)cfg.computador.b64=pb;
+ var cb=urlDe(c,'apk_b64','apk/telinha/'); if(cb)cfg.celular.b64=cb;
+ if(c.apk)cfg.celular.nomeArq=String(c.apk).split('/').pop();
+ if(c.sha256_apk)cfg.celular.sha256=String(c.sha256_apk).toLowerCase();
+ var pb=urlDe(p,'zip_b64','computador/'); if(pb)cfg.computador.b64=pb;
+ if(p.zip)cfg.computador.nomeArq=String(p.zip).split('/').pop();
+ if(p.sha256_zip)cfg.computador.sha256=String(p.sha256_zip).toLowerCase();
 }
-function baixarJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-function versaoInstalada(){
- var p=ponte();
- try{if(p&&p.versaoInstalada)return Number(p.versaoInstalada())||0;}catch(e){}
- try{return Number(localStorage.getItem('korvil-setup-instalado'))||0;}catch(e){return 0;}
-}
-function marcarInstalado(){try{localStorage.setItem('korvil-setup-instalado',String(cfg.versionCode));}catch(e){}}
-function baixarArquivo(url,nomeArq){
- var a=document.createElement('a');a.href=url;a.download=nomeArq||'';
- document.body.appendChild(a);a.click();a.remove();
-}
-function baixarB64(url){
- return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();})
+function baixarJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');}
+function baixarCerto(){
+ var c=cfg[aparelho];
+ btnCel.disabled=btnPc.disabled=true;
+ estado('Baixando KORVIL V'+cfg.versionCode+' para este '+nome[aparelho]+'…');
+ return fetch(c.b64,{cache:'no-store'})
+ .then(function(r){if(!r.ok)throw new Error('o arquivo da V'+cfg.versionCode+' não foi encontrado no servidor (erro '+r.status+'). Toca de novo daqui a pouco.');return r.text();})
  .then(function(t){
   var bin=atob(t.replace(/\s+/g,'')),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  var nomeArq=decodeURIComponent(url.split('/').pop()).replace(/\.b64$/i,'');
-  var blob=new Blob([bytes],{type:'application/octet-stream'});
-  baixarArquivo(URL.createObjectURL(blob),nomeArq);
- });
-}
-/* baixa SÓ o arquivo certo deste aparelho (direto; se não existir, .b64) */
-function baixarCerto(){
- var c=cfg[aparelho];
- estado('Baixando KORVIL V'+cfg.versionCode+' para este '+nome[aparelho]+'… Atualiza por cima, sem desinstalar.');
- marcarInstalado();
- return fetch(c.arquivo,{method:'HEAD',cache:'no-store'})
-  .then(function(r){if(!r.ok)throw 0;baixarArquivo(c.arquivo);})
-  .catch(function(){return baixarB64(c.b64);})
-  .then(function(){estado('Download da V'+cfg.versionCode+' iniciado neste '+nome[aparelho]+'. Abre o arquivo baixado para instalar/atualizar por cima.');})
-  .catch(function(){estado('Não consegui baixar agora. Confere a internet e toca de novo em '+(aparelho==='celular'?'Celular':'Computador')+'.');});
-}
-function atualizarPorCima(){
- var p=ponte(),metodos=['atualizarApp','atualizarComputador','atualizar'];
- if(p)for(var i=0;i<metodos.length;i++)
-  if(typeof p[metodos[i]]==='function'){
-   try{p[metodos[i]]();estado('Atualizando por cima para a V'+cfg.versionCode+' neste '+nome[aparelho]+'…');marcarInstalado();return true;}
-   catch(e){}
-  }
- return false;
+  if(bytes.length<100000)throw new Error('download incompleto ('+bytes.length+' bytes). Confere a internet e toca de novo.');
+  var conferir=(c.sha256&&window.crypto&&crypto.subtle)
+   ?crypto.subtle.digest('SHA-256',bytes).then(function(d){
+      if(hex(d)!==c.sha256)throw new Error('arquivo baixado não confere com o original. Toca de novo para baixar outra vez.');
+     })
+   :Promise.resolve();
+  return conferir.then(function(){return bytes;});
+ })
+ .then(function(bytes){
+  var blob=new Blob([bytes],{type:c.tipo});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=c.nomeArq;
+  document.body.appendChild(a);a.click();a.remove();
+  estado('V'+cfg.versionCode+' baixada e conferida ('+Math.round(bytes.length/1024)+' KB). Abre o arquivo baixado e confirma instalar/atualizar por cima. '
+   +(aparelho==='celular'
+     ?'Se der “app não instalado”, segue o passo 1 aqui embaixo (assinatura diferente da instalada, troca única). Se o Play Protect bloquear: Mais detalhes → Instalar mesmo assim.'
+     :'No Windows, abre o zip baixado e roda o instalador; atualiza por cima preservando configurações.'));
+ })
+ .catch(function(e){estado('Erro: '+(e&&e.message?e.message:'não consegui baixar. Confere a internet e toca de novo.'));})
+ .then(function(){btnCel.disabled=btnPc.disabled=false;});
 }
 function tocar(alvo){
  if(alvo!==aparelho){
@@ -143,30 +151,18 @@ function tocar(alvo){
    +', ou no app toca em '+(outro==='celular'?'Celular':'Computador')+' para espelhar o '+nome[outro]+' real.');
   return;
  }
- if(atualizarPorCima())return;
  baixarCerto();
 }
 btnCel.addEventListener('click',function(){tocar('celular');});
 btnPc.addEventListener('click',function(){tocar('computador');});
-
-/* ao abrir: confere atualizacao.json + setup.json e atualiza sozinho
-   por cima quando já instalado neste aparelho */
 var baseSetup=new URL('./',location.href).href;
 Promise.allSettled([
  baixarJSON(new URL('../atualizacao.json',baseSetup).href).then(function(m){aplicar(m,new URL('../',baseSetup).href);}),
  baixarJSON(new URL('setup.json',baseSetup).href).then(function(m){aplicar(m,baseSetup);})
 ]).then(function(){
  document.getElementById('versao').textContent='Setup V'+cfg.versionCode+' · instala e atualiza por cima, sem desinstalar';
- var instalada=versaoInstalada();
- if(instalada&&instalada<cfg.versionCode){
-  estado('Nova versão V'+cfg.versionCode+' (instalada: V'+instalada+'). Atualizando por cima neste '+nome[aparelho]+'…');
-  if(!atualizarPorCima())baixarCerto();
- }else if(instalada>=cfg.versionCode){
-  estado('Já está na V'+instalada+' neste '+nome[aparelho]+'. Para o '+nome[outro]+', abre este setup nele ou espelha pelo app.');
- }else{
-  estado('Este aparelho: '+nome[aparelho]+'. Toca em '+(aparelho==='celular'?'Celular':'Computador')
-   +' para baixar/atualizar a V'+cfg.versionCode+' aqui.');
- }
+ estado('Este aparelho: '+nome[aparelho]+'. Toca em '+(aparelho==='celular'?'Celular':'Computador')
+  +' para baixar/atualizar a V'+cfg.versionCode+' aqui. Pode tocar quantas vezes precisar.');
 });
 })();
 </script>

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL — versão de COMPUTADOR (Windows) V96 (10.5-korvil)
+KORVIL — versão de COMPUTADOR (Windows) V97 (10.6-korvil)
 Forma certa (imagens do KORVIL): aplicativo aberto sobre a área de
 trabalho nativa (fundo/ícones do Windows não são mexidos) =
 widget "K-A.I — Evoluções" no superior direito (sem barras) +
@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 96
-VERSION_NAME = "10.5-korvil"
+VERSION_CODE = 97
+VERSION_NAME = "10.6-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"

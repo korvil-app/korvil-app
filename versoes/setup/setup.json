@@ -2,20 +2,20 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "../apk/telinha/korvil-v96.apk",
-    "apk_b64": "../apk/telinha/korvil-v96.apk.b64",
+    "apk": "../apk/telinha/korvil-v97.apk",
+    "apk_b64": "../apk/telinha/korvil-v97.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 96,
-    "sha256_apk": "ced4dd899911a3bff96c7830d92af561ef42215ac2cc3bfede2cc70f5074b20f",
-    "versionName": "10.5-korvil"
+    "versionCode": 97,
+    "sha256_apk": "04dfb499c7829f3ddb56e02714938b63043869537e1d9a04945d7896b91d4300",
+    "versionName": "10.6-korvil"
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 96,
-    "zip": "../computador/korvil-kai-computador-v96.zip",
-    "zip_b64": "../computador/korvil-kai-computador-v96.zip.b64",
-    "sha256_zip": "a044b62ba2682a2ee2ddffcb002c71563bd6cea419052ff8784b03dfd6a3d97e",
-    "versionName": "10.5-korvil",
+    "versionCode": 97,
+    "zip": "../computador/korvil-kai-computador-v97.zip",
+    "zip_b64": "../computador/korvil-kai-computador-v97.zip.b64",
+    "sha256_zip": "e896ef4e3bf04659bc5cfbaf5ba9159b0d91baedcb712659b767dc7c6ab4c189",
+    "versionName": "10.6-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
@@ -27,7 +27,7 @@
     }
   },
   "nome": "KORVIL Setup",
-  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações.",
-  "versionCode": 96,
-  "versionName": "10.5-korvil"
+  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
+  "versionCode": 97,
+  "versionName": "10.6-korvil"
 }
