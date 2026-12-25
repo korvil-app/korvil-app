@@ -3580,7 +3580,7 @@ function detectar(){
  return 'pc';}
 var original=detectar();
 var estado=ler(LS.modo,null)||{original:original,mostrando:original,conectado:{celular:false,pc:false}};
-estado.original=original; estado.conectado=estado.conectado||{celular:false,pc:false};
+estado.original=original; estado.mostrando=original; estado.conectado=estado.conectado||{celular:false,pc:false}; /* V93: selecionado = aparelho atual */
 var panel=document.getElementById('v87Panel');
 var dev=document.getElementById('v87Dev');
 function pintarDev(){if(!dev)return;

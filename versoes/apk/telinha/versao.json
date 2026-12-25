@@ -1,16 +1,16 @@
 {
-  "versionCode": 92,
-  "versionName": "10.1-korvil",
-  "apk": "korvil-v92.apk.b64",
+  "versionCode": 93,
+  "versionName": "10.2-korvil",
+  "apk": "korvil-v93.apk",
   "pacote": "br.com.korvil.kl.telinha",
   "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
-  "notas": "KORVIL V92 celular+PC: UM index unico app/index.html (commit 416b676a) servindo os dois, sem duplicar, sem apagar antigas. Nova assinatura universal KORVIL 9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F vale p/ celular e computador, qualquer versao.",
+  "notas": "V93: mesmo aplicativo/mascara, um index so, selecionado = aparelho atual, Configuracoes especiais, atualizar dentro do app pelo repositorio (Android pede confirmacao de instalar por cima).",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v92.apk.b64",
+  "apk_b64": "korvil-v93.apk.b64",
   "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
-  "sha256_apk": "1182df93390f2f365272a6a7b5ec5e41ff0d763af8d0ea9c8661ebc338ef5f8e",
+  "sha256_apk": "1d116760243f57ca97ad80e0c96112a95887c6c38d1e198d4d48fff7a7b0bdad",
   "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC."
 }

@@ -12,27 +12,37 @@
     "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
   },
   "celular": {
-    "versionCode": 92,
-    "versionName": "10.1-korvil",
+    "versionCode": 93,
+    "versionName": "10.2-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v92.apk.b64",
+    "apk_b64": "korvil-v93.apk.b64",
     "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC.",
-    "sha256_apk": "1182df93390f2f365272a6a7b5ec5e41ff0d763af8d0ea9c8661ebc338ef5f8e"
+    "sha256_apk": "1d116760243f57ca97ad80e0c96112a95887c6c38d1e198d4d48fff7a7b0bdad",
+    "apk": "korvil-v93.apk"
   },
   "computador": {
-    "versionCode": 92,
-    "versionName": "10.1-korvil",
+    "versionCode": 93,
+    "versionName": "10.2-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v92.zip",
-    "sha256_zip": "021478aec8eab849089eb397a2d43d6a87768b6b44945f6825c9c870dd197eea",
-    "configurado": "KORVIL V92 celular+PC: UM index unico app/index.html commit 416b676a servindo os dois, sem duplicar; atualiza por cima da V90 preservando config/cofre, sem apagar antigas.",
+    "zip": "korvil-kai-computador-v93.zip",
+    "sha256_zip": "d23736d8491fbb9e17b85ecb0b1b1c879c6584832671d414de9d3e44f844a952",
+    "configurado": "KORVIL V93 celular+PC: mesmo aplicativo/mascara, UM index unico app/index.html servindo os dois; atualiza por cima preservando config/cofre, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw",
     "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
-    "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital."
+    "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
+    "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
+    "arquivos": {
+      "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
+      "korvil.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.png.b64",
+      "korvil-bola.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-bola.png.b64",
+      "Espelhar-Celular-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-KORVIL.pyw.b64",
+      "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
+      "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
+    }
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",
@@ -54,7 +64,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 92,
-  "versionName": "10.1-korvil",
+  "versionCode": 93,
+  "versionName": "10.2-korvil",
   "notas": "KORVIL V92 celular+PC, UM index unico app/index.html commit 416b676a, nova assinatura universal p/ celular e computador qualquer versao, sem apagar antigas, sem segredos. Migracao unica: desinstalar V90 uma vez, instalar V92."
 }

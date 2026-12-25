@@ -2,21 +2,32 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "../apk/telinha/korvil-v92.apk",
-    "apk_b64": "../apk/telinha/korvil-v92.apk.b64",
+    "apk": "../apk/telinha/korvil-v93.apk",
+    "apk_b64": "../apk/telinha/korvil-v93.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 92,
-    "sha256_apk": "1182df93390f2f365272a6a7b5ec5e41ff0d763af8d0ea9c8661ebc338ef5f8e"
+    "versionCode": 93,
+    "sha256_apk": "1d116760243f57ca97ad80e0c96112a95887c6c38d1e198d4d48fff7a7b0bdad",
+    "versionName": "10.2-korvil"
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 92,
-    "zip": "../computador/korvil-kai-computador-v92.zip",
-    "zip_b64": "../computador/korvil-kai-computador-v92.zip.b64",
-    "sha256_zip": "021478aec8eab849089eb397a2d43d6a87768b6b44945f6825c9c870dd197eea"
+    "versionCode": 93,
+    "zip": "../computador/korvil-kai-computador-v93.zip",
+    "zip_b64": "../computador/korvil-kai-computador-v93.zip.b64",
+    "sha256_zip": "d23736d8491fbb9e17b85ecb0b1b1c879c6584832671d414de9d3e44f844a952",
+    "versionName": "10.2-korvil",
+    "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
+    "arquivos": {
+      "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
+      "korvil.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.png.b64",
+      "korvil-bola.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-bola.png.b64",
+      "Espelhar-Celular-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-KORVIL.pyw.b64",
+      "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
+      "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
+    }
   },
   "nome": "KORVIL Setup",
   "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações.",
-  "versionCode": 92,
-  "versionName": "10.1-korvil"
+  "versionCode": 93,
+  "versionName": "10.2-korvil"
 }

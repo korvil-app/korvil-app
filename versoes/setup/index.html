@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V92</title>
+<title>KORVIL — Setup V93</title>
 <meta name="theme-color" content="#000000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,11 +34,11 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V92 · instala e atualiza por cima, sem desinstalar</p>
+<p class="sub" id="versao">Setup V93 · instala e atualiza por cima, sem desinstalar</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
-Celular<small id="subCelular">APK do celular</small>
+Celular<small id="subCelular">mesmo KORVIL no celular</small>
 </button>
 <button type="button" id="btnComputador" aria-label="Computador">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>
@@ -49,7 +49,7 @@ Computador<small id="subComputador">Versão Windows</small>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V92 — SÓ Celular e Computador.
+/* KORVIL Setup V93 — SÓ Celular e Computador.
    PC: Computador baixa/atualiza só Windows, nunca APK.
    Celular: Celular baixa/atualiza só APK, nunca Windows.
    Botão do outro aparelho: não baixa nada, só instrução curta.
@@ -78,10 +78,10 @@ var nome={celular:'celular',computador:'computador'};
 document.getElementById('subCelular').textContent=aparelho==='celular'?'Este aparelho · APK':'Outro aparelho';
 document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · Windows':'Outro aparelho';
 
-/* padrões V92 (manifestos podem apontar arquivo/hash novos) */
-var cfg={versionCode:92,
- celular:{arquivo:'../apk/telinha/korvil-v92.apk',b64:'../apk/telinha/korvil-v92.apk.b64'},
- computador:{arquivo:'../computador/korvil-kai-computador-v92.zip',b64:'../computador/korvil-kai-computador-v92.zip.b64'}};
+/* padrões V93 (manifestos podem apontar arquivo/hash novos) */
+var cfg={versionCode:93,
+ celular:{arquivo:'../apk/telinha/korvil-v93.apk',b64:'../apk/telinha/korvil-v93.apk.b64'},
+ computador:{arquivo:'../computador/korvil-kai-computador-v93.zip',b64:'../computador/korvil-kai-computador-v93.zip.b64'}};
 function aplicar(m,base){
  if(!m)return;
  var v=m.versionCode||(m.celular&&m.celular.versionCode)||(m.computador&&m.computador.versionCode);

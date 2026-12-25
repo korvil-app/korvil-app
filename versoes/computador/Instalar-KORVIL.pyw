@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Instalador KORVIL V92 (10.1-korvil, Windows) - vem no pacote do
+Instalador KORVIL V93 (10.2-korvil, Windows) - vem no pacote do
 setup (botao Computador); atualiza POR CIMA da versao anterior,
 sem desinstalar e sem baixar programa/arquivo solto: copia so os
 arquivos deste pacote. Configuracoes, cofre de chaves e conversa
@@ -25,7 +25,7 @@ ORIGEM = Path(__file__).resolve().parent
 DESTINO = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "KORVIL"
 ARQUIVOS = ["korvil-kai-pc.pyw", "Espelhar-Celular-KORVIL.pyw", "Espelhar-Celular-REAL-KORVIL.pyw", "korvil.ico", "korvil.png", "korvil-bola.png"]
 INDEX_URL = "https://korvil-app.github.io/korvil-app/app/index.html"  # index original unico, igual APK
-VERSAO = "V92 (10.1-korvil)"
+VERSAO = "V93 (10.2-korvil)"
 
 
 def pythonw():

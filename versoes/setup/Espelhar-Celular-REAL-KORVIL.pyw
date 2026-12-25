@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""KORVIL V92 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
+"""KORVIL V93 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
 
 Uso facil igual antes, visual igual: abre este arquivo, digita qualquer
 senha (so na primeira vez), clica CONECTAR ESPELHADO. O pedido vai
@@ -44,7 +44,7 @@ import zipfile
 UDP = 47681
 TCP = 47682
 VERSAO = 92
-INDEX_CANONICO = "https://korvil-app.github.io/korvil-app/app/index.html"  # V92: index unico app/PC/espelho
+INDEX_CANONICO = "https://korvil-app.github.io/korvil-app/app/index.html"  # V93: index unico app/PC/espelho
 API_SCRCPY = "https://api.github.com/repos/Genymobile/scrcpy/releases/latest"
 
 
@@ -79,7 +79,7 @@ def salvar_conexao(senha_hash, ip, adb_ip="", adb_porta=""):
         caminho = caminho_salvo()
         os.makedirs(os.path.dirname(caminho), exist_ok=True)
         atual = ler_salvo()
-        # V92: aceitou em qualquer lugar (pedido/link) = aceito pra
+        # V93: aceitou em qualquer lugar (pedido/link) = aceito pra
         # sempre dos dois lados; reconecta sem senha/ATIVAR de novo.
         atual.update({"senha_hash": senha_hash, "ip": ip, "versao": VERSAO,
                       "aceito_pra_sempre": True, "index": INDEX_CANONICO})
@@ -99,7 +99,7 @@ def salvar_conexao(senha_hash, ip, adb_ip="", adb_porta=""):
 
 
 def salvar_contato(email, telefone):
-    """V92: contato do pedido configuravel, salvo SO neste PC
+    """V93: contato do pedido configuravel, salvo SO neste PC
     (%APPDATA%\\KORVIL\\espelho-conexao.json). Nunca no codigo/zip."""
     try:
         caminho = caminho_salvo()
@@ -125,7 +125,7 @@ def enviar(ip, req, timeout=8):
             dados += parte
     return json.loads(dados.decode("utf-8")) if dados else None
 
-# ---- V92 fila offline do espelho/sincronizacao (lado PC) ----
+# ---- V93 fila offline do espelho/sincronizacao (lado PC) ----
 # Online (qualquer internet/Wi-Fi): sync manda/aplica na hora, dos dois
 # lados. Offline: tudo enfileirado aqui fica salvo em
 # %APPDATA%\KORVIL\fila-sync-v85.json (sobrevive fechar/reabrir) e, ao
@@ -389,7 +389,7 @@ class Espelho:
         self.proc = None
         self.cheia = False
         self.salvo = ler_salvo()
-        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V92")
+        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V93")
         raiz.configure(bg="#050b14")
         alt_tela = raiz.winfo_screenheight()
         altura = max(640, min(alt_tela - 70, 1080))
@@ -422,7 +422,7 @@ class Espelho:
             tk.Button(self.topo, text="Apagar conexão salva (pedir senha de novo)",
                       command=self.apagar_salva, bg="#1a0533", fg="#e8e0ff",
                       relief="flat", font=("Segoe UI", 9)).pack(padx=30, pady=(4, 0), fill="x")
-            # V92: reconecta sozinho ao abrir, sem clicar CONECTAR
+            # V93: reconecta sozinho ao abrir, sem clicar CONECTAR
             raiz.after(700, self.conectar)
 
         # Pareamento: so aparece na primeirissima vez, se este PC ainda
@@ -454,7 +454,7 @@ class Espelho:
             tk.Button(botoes, text=rotulo, bg="#0a2a44", fg="white",
                       command=lambda t=tecla: self.tecla(t)).pack(side="left", padx=3)
 
-        # V92 fila offline: digita comando/edicao, enfileira pro celular;
+        # V93 fila offline: digita comando/edicao, enfileira pro celular;
         # online vai na hora, offline aplica sozinho ao conectar.
         linha_fila = tk.Frame(raiz, bg="#050b14")
         linha_fila.pack(fill="x", padx=10, pady=(4, 0))
@@ -467,14 +467,14 @@ class Espelho:
                                     font=("Segoe UI", 9))
         self.fila_rotulo.pack()
         self._atualizar_fila_rotulo()
-        # V92 botoes CEL/PC: aqui CEL selecionado (espelho real);
+        # V93 botoes CEL/PC: aqui CEL selecionado (espelho real);
         # PC volta ao original sem apagar a conexao salva.
         linha_modo = tk.Frame(raiz, bg="#050b14"); linha_modo.pack(fill="x", padx=10, pady=(6, 0))
         tk.Button(linha_modo, text="💻 PC — original", command=self.voltar_pc_original,
                   bg="#1a0533", fg="#e8e0ff", relief="flat", font=("Segoe UI", 11, "bold")).pack(side="left", expand=True, fill="x", padx=2)
         tk.Button(linha_modo, text="📱 CEL — espelhado ●", command=self.conectar,
                   bg="#0a2a44", fg="#00e5ff", relief="flat", font=("Segoe UI", 11, "bold")).pack(side="left", expand=True, fill="x", padx=2)
-        # V92 contato do pedido: configuravel, salvo so neste PC.
+        # V93 contato do pedido: configuravel, salvo so neste PC.
         # Canais abrem o app com mensagem+link prontos; envio
         # silencioso automatico sem servico nao existe (honesto).
         linha_c = tk.Frame(raiz, bg="#050b14"); linha_c.pack(fill="x", padx=10, pady=(6, 0))
@@ -518,7 +518,7 @@ class Espelho:
         self.raiz.after(0, lambda: self.status.config(text=texto))
 
     def apagar_salva(self):
-        # V92: unica forma de a conexao salva acabar neste PC.
+        # V93: unica forma de a conexao salva acabar neste PC.
         for nome in ("espelho-conexao.json", "espelho-real.json"):
             try:
                 base = os.environ.get("APPDATA") or os.path.expanduser("~")
@@ -548,7 +548,7 @@ class Espelho:
             ips = descobrir_celular(ip_salvo=self.salvo.get("ip", ""))
             if not ips:
                 self.dizer("Não achei o celular. Confere: mesmo Wi-Fi, app KORVIL "
-                           "aberto/atualizado V92 no celular. Tenta de novo.")
+                           "aberto/atualizado V93 no celular. Tenta de novo.")
                 return
             ultimo_erro = None
             r = None
@@ -565,7 +565,7 @@ class Espelho:
                 except Exception as e:
                     ultimo_erro = str(e)
             else:
-                self.dizer("Celular não respondeu: %s. Mesmo Wi-Fi? App V92 aberto?" % ultimo_erro)
+                self.dizer("Celular não respondeu: %s. Mesmo Wi-Fi? App V93 aberto?" % ultimo_erro)
                 return
             self.pedido_id = r.get("pedido_id", "")
             self.dizer("Pedido no celular! Conexão salva reconecta sozinha; "
@@ -591,7 +591,7 @@ class Espelho:
                     return
             self.dizer("Demorou: pedido expirou. Clica CONECTAR de novo.")
         except Exception as e:
-            self.dizer("Erro: %s. Mesmo Wi-Fi? App V92 aberto no celular?" % e)
+            self.dizer("Erro: %s. Mesmo Wi-Fi? App V93 aberto no celular?" % e)
         finally:
             self.raiz.after(0, lambda: self.botao.config(state="normal"))
 
@@ -807,14 +807,14 @@ class Espelho:
             pass
 
     def voltar_pc_original(self):
-        # V92: volta ao PC original; conexao/aceite continuam salvos.
+        # V93: volta ao PC original; conexao/aceite continuam salvos.
         self.tecla("parar")
         self.dizer("💻 PC original. Conexao salva pra sempre: CEL reconecta sem senha.")
     def salvar_contato_ui(self):
         self.salvo = salvar_contato(self.contato_email.get(), self.contato_tel.get()) or self.salvo
         self.dizer("Contato salvo só neste PC (nunca no código/zip).")
     def _msg_pedido(self):
-        return ("KORVIL V92: pedido de espelho do PC. Aceita uma vez e fica "
+        return ("KORVIL V93: pedido de espelho do PC. Aceita uma vez e fica "
                 "aceito pra sempre (sem senha de novo). Abre: " + INDEX_CANONICO)
     def pedir_canal(self, canal):
         # Abre o canal com mensagem+link prontos; quem envia e voce
@@ -826,7 +826,7 @@ class Espelho:
         try:
             if canal == "email":
                 if not email: self.dizer("Poe teu e-mail no contato e salva primeiro."); return
-                webbrowser.open("mailto:%s?subject=%s&body=%s" % (email, urllib.parse.quote("KORVIL V92 - espelho"), msg))
+                webbrowser.open("mailto:%s?subject=%s&body=%s" % (email, urllib.parse.quote("KORVIL V93 - espelho"), msg))
             elif canal == "whats":
                 if not tel: self.dizer("Poe teu telefone (DDI+DDD+numero) e salva primeiro."); return
                 webbrowser.open("https://wa.me/%s?text=%s" % (tel, msg))
@@ -844,7 +844,7 @@ class Espelho:
         try:
             ps = ("[Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime]|Out-Null;"
                   "$t=[Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent(1);"
-                  "$t.GetElementsByTagName('text').Item(0).AppendChild($t.CreateTextNode('KORVIL V92: pedido de espelho - aceita uma vez, pra sempre.'))|Out-Null;"
+                  "$t.GetElementsByTagName('text').Item(0).AppendChild($t.CreateTextNode('KORVIL V93: pedido de espelho - aceita uma vez, pra sempre.'))|Out-Null;"
                   "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('KORVIL').Show([Windows.UI.Notifications.ToastNotification]::new($t))")
             subprocess.Popen(["powershell", "-NoProfile", "-Command", ps],
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

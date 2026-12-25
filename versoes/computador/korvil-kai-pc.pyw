@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL — versão de COMPUTADOR (Windows) V92 (10.1-korvil)
+KORVIL — versão de COMPUTADOR (Windows) V93 (10.1-korvil)
 Forma certa (imagens do KORVIL): aplicativo aberto sobre a área de
 trabalho nativa (fundo/ícones do Windows não são mexidos) =
 widget "K-A.I — Evoluções" no superior direito (sem barras) +
@@ -59,12 +59,12 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 92
-VERSION_NAME = "10.1-korvil"
+VERSION_CODE = 93
+VERSION_NAME = "10.2-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
-# V92: auto-update SOMENTE pelo manifesto do setup
+# V93: auto-update SOMENTE pelo manifesto do setup
 # (versoes/atualizacao.json; reserva: setup.json e o manifesto do
 # computador). Nunca baixar programa/arquivo solto adivinhado: só
 # a URL que o manifesto indicar, atualizando por cima e
@@ -284,7 +284,7 @@ def salvar_json(caminho, dados):
         pass
 
 
-# ---------- V92: fila offline de configuracoes + widget (puros) ----------
+# ---------- V93: fila offline de configuracoes + widget (puros) ----------
 # Nunca entram na fila: chaves/segredos, contato de pedidos, codigo KORVIL.
 _CHAVES_NUNCA_FILA=("chaves","contato_pedidos","codigo_korvil_hash",
     "codigo_korvil_sal","mesh_v68","fila_sync_config","evolucoes",
@@ -305,7 +305,7 @@ def _fila_sync_registrar(config,chave,valor,online=None):
           if isinstance(i,dict) and i.get("chave")!=chave]
     fila.append({"chave":str(chave),"valor":valor,
         "quando":datetime.now().isoformat(timespec="seconds"),
-        "origem":"pc-v92","online":online,"estado":"pendente"})
+        "origem":"pc-v93","online":online,"estado":"pendente"})
     config["fila_sync_config"]=fila[-200:]
     return True
 def _widget_geometria(config,larg_tela,alt_tela):
@@ -1066,14 +1066,15 @@ class KaiPC:
         for k,v in PADROES.items(): self.config.setdefault(k,v)
         # v50: animacao/config SO do index igual celular; PC nao duplica
         self.config.setdefault("barra_topo",False)  # desativada por padrao, escolha salva fica
-        # V92 forma certa (uma vez): a V90/V91 deixava Kai/widget na
+        # V93 forma certa (uma vez): a V90/V91 deixava Kai/widget na
         # posicao errada (meio da tela) e o modo travado impedia o
         # clique de abrir o chat. Reseta SO posicoes/forma; config,
         # cofre de chaves, conversa, senha do espelho e demais
         # escolhas salvas ficam intactos. Depois desta vez, a
         # posicao que ele arrastar manda e nunca muda sozinha.
-        if not self.config.get("forma_v92"):
-            self.config["forma_v92"]=True
+        if not self.config.get("forma_v93"):
+            self.config["forma_v93"]=True
+            self.config["espelho_modo_v90"]="pc"
             self.config["modo_computador_v75"]=True
             self.config["funcao_nativa"]=True
             self.config["bordas_neon"]=True
@@ -1132,7 +1133,7 @@ class KaiPC:
             except Exception:
                 pass
         self.root.configure(bg="#010203")
-        # V92: sem posicao salva, icone circular do Kai nasce no
+        # V93: sem posicao salva, icone circular do Kai nasce no
         # direito inferior (acima da barra de tarefas); posicao
         # salva (arrastada por ele) nunca muda sozinha.
         _sw, _sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
@@ -1163,12 +1164,14 @@ class KaiPC:
                                highlightthickness=2)
         topo = tk.Frame(self.painel, bg="#0b0018", cursor="fleur")
         topo.pack(fill="x")
-        rot_titulo = tk.Label(topo, text="⚡ K-A.I", bg="#0b0018", fg="#00f5d4",
+        rot_titulo = tk.Label(topo, text="K-A.I", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold"), cursor="fleur")
         rot_titulo.pack(side="left", padx=8, pady=4)
-        rot_arraste = tk.Label(topo, text="✥ Arraste para mover", bg="#0b0018",
+        rot_arraste = tk.Label(topo, text="IA geral do KORVIL", bg="#0b0018",
                  fg="#8f86b8", font=("Segoe UI", 9), cursor="fleur")
         rot_arraste.pack(side="left", padx=2, pady=4)
+        tk.Button(topo, text="⚙", command=self.abrir_caixa_chaves, bg="#1a0533",
+                  fg="#e8e0ff", relief="flat").pack(side="right", padx=2, pady=4)
         tk.Button(topo, text="✕", command=self.fechar_tudo_kai, bg="#5c0a0a",
                   fg="#ffffff", relief="flat").pack(side="right", padx=4, pady=4)
         tk.Button(topo, text="—", command=self.fechar_chat, bg="#1a0533",
@@ -1188,17 +1191,17 @@ class KaiPC:
             _w.bind("<B1-Motion>", _chat_move)
             _w.bind("<ButtonRelease-1>", _chat_up)
         botoes = tk.Frame(self.painel, bg="#0b0018")
-        botoes.pack(fill="x", padx=6, pady=(2, 4))
-        self._btn_apis = None
-        for rotulo, cmd in (("🎥 Vídeo", self.abrir_video),
-                            ("🔌 APIs", self.mostrar_apis),
-                            ("🔑 Colar chaves", self.abrir_caixa_chaves),
-                            ("🎤 Fala comigo", self.ouvir_agora)):
-            _b = tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533",
-                           fg="#e8e0ff", relief="flat", padx=8, pady=4)
-            _b.pack(side="left", padx=2)
-            if rotulo.endswith("APIs"):
-                self._btn_apis = _b
+        botoes.pack(fill="x", padx=8, pady=(2, 4))
+        tk.Label(botoes, text="●", bg="#0b0018", fg="#00f5d4").pack(side="left")
+        tk.Label(botoes, text="APIs", bg="#0b0018", fg="#e0fbff",
+                 font=("Segoe UI", 10, "bold")).pack(side="left", padx=4)
+        self._btn_apis = tk.Button(botoes, text="—", command=self.mostrar_apis,
+            bg="#0b0018", fg="#8f86b8", relief="flat", font=("Segoe UI", 9))
+        self._btn_apis.pack(side="left")
+        tk.Button(botoes, text="⟳ Atualizar", command=lambda: self.checar_atualizacao(manual=True),
+            bg="#063b3b", fg="#00f5d4", relief="flat", padx=6).pack(side="right", padx=2)
+        tk.Button(botoes, text="🎤", command=self.ouvir_agora, bg="#1a0533",
+            fg="#e8e0ff", relief="flat", padx=6).pack(side="right", padx=2)
         self.texto = tk.Text(self.painel, width=46, height=16, bg="#07000f", fg="#f2ecff",
                              insertbackground="#00f5d4", wrap="word", relief="flat",
                              font=("Segoe UI", 10))
@@ -1210,15 +1213,26 @@ class KaiPC:
                                 insertbackground="#00f5d4", relief="flat",
                                 font=("Segoe UI", 11))
         self.entrada.pack(side="left", fill="x", expand=True, ipady=5)
+        self._placeholder = "Fala comigo… ou cola nomes e chaves tudo de uma vez"
+        self.entrada.insert(0, self._placeholder)
+        self.entrada.configure(fg="#8f86b8")
+        def _ph_in(_e=None):
+            if self.entrada.get() == self._placeholder:
+                self.entrada.delete(0, "end"); self.entrada.configure(fg="#ffffff")
+        def _ph_out(_e=None):
+            if not self.entrada.get().strip():
+                self.entrada.delete(0, "end"); self.entrada.insert(0, self._placeholder)
+                self.entrada.configure(fg="#8f86b8")
+        self.entrada.bind("<FocusIn>", _ph_in); self.entrada.bind("<FocusOut>", _ph_out)
         self.entrada.bind("<Return>", lambda e: self.enviar())
-        tk.Button(linha, text="Enviar", command=self.enviar, bg="#762ed0", fg="white",
+        tk.Button(linha, text="➤", command=self.enviar, bg="#762ed0", fg="white",
                   relief="flat", padx=10).pack(side="left", padx=4)
         self._atualizar_botao_apis()
 
         for msg in self.conversa[-30:]:
             self._mostrar(msg.get("quem", "Kai"), msg.get("texto", ""), salvar=False)
         self._animar()
-        # V92: aplicativo aberto = bordas neon azuis + widget
+        # V93: aplicativo aberto = bordas neon azuis + widget
         # "K-A.I — Evoluções" (superior direito) + icone do Kai
         # (direito inferior). Sem modo travado: clique no icone
         # abre o chat. Fechar tudo pelo X do chat fecha as bordas.
@@ -1232,6 +1246,17 @@ class KaiPC:
             threading.Thread(target=self._iniciar_escuta, daemon=True).start()
         mesh_ligar(self)
         self._iniciar_sync_se_ligado()
+        if self.config.get("funcao_nativa_versao_vista") != VERSION_CODE:
+            def _pedir_nativa():
+                try:
+                    ok=self.messagebox.askyesno("KORVIL — função nativa nova",
+                        "A V93 traz função nativa nova (bordas com 4 setas, widget que expande e chat igual ao celular).\n\nAtivar agora?\nDepois dá pra mudar em Configurações especiais.")
+                    self.alternar_funcao_nativa(bool(ok))
+                    self.config["funcao_nativa"]=bool(ok)
+                    self.config["funcao_nativa_versao_vista"]=VERSION_CODE
+                    salvar_json(ARQ_CONFIG,self.config)
+                except Exception: pass
+            self.root.after(1500,_pedir_nativa)
         if "--widget" in sys.argv:
             self.config["widget_kai_ativado"]=True; salvar_json(ARQ_CONFIG,self.config)
         if self.config.get("widget_kai_ativado",True):
@@ -1270,7 +1295,7 @@ class KaiPC:
         if abs(dx) + abs(dy) > 3:
             self._arrastou = True
             self.root.geometry(f"+{self._press[2] + dx}+{self._press[3] + dy}")
-            # V92: arrastar SO o icone do Kai pra baixo mostra o X
+            # V93: arrastar SO o icone do Kai pra baixo mostra o X
             # no meio inferior; soltar nele fecha SO o icone.
             sh=self.root.winfo_screenheight()
             if ev.y_root > sh-220: self._mostrar_alvo_x()
@@ -1292,7 +1317,7 @@ class KaiPC:
         self._esconder_alvo_x()
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         if self._arrastou and abs(ev.x_root-sw//2)<70 and abs(ev.y_root-(sh-126))<70:
-            # V92: soltou o icone no X do meio inferior = fecha SO
+            # V93: soltou o icone no X do meio inferior = fecha SO
             # o icone; bordas, widget e aplicativo continuam.
             self.fechar_so_icone_kai()
             return
@@ -1328,7 +1353,7 @@ class KaiPC:
         m.tk_popup(ev.x_root, ev.y_root)
 
     def abrir_cel_espelhado(self):
-        # V92 CEL: espelho REAL do celular (mecanismo existente).
+        # V93 CEL: espelho REAL do celular (mecanismo existente).
         self.config["espelho_modo_v90"] = "cel"; salvar_json(ARQ_CONFIG, self.config)
         self.responder(mesh_responder(self.config, "mobile espelhada") or "CEL: confere celular instalado/aberto, mesmo Wi-Fi.")
     def voltar_pc_original(self):
@@ -1343,7 +1368,7 @@ class KaiPC:
         self.responder("💻 PC original selecionado, Criador. Pra ver o celular de novo: CEL (sem senha, conexao salva).")
     def abrir_mobile_espelhada(self, estado):
         # Espelho REAL existente (ADB Wi-Fi + scrcpy, tela do
-        # celular apagada). V92: usa o arquivo LOCAL que veio no
+        # celular apagada). V93: usa o arquivo LOCAL que veio no
         # pacote do setup (ao lado do programa ou em
         # %APPDATA%\KORVIL); nunca baixa arquivo solto. Senha so
         # na 1a vez; conexao salva reconecta sozinha.
@@ -1373,7 +1398,7 @@ class KaiPC:
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — 📱 CEL espelhado V92"); win.geometry("540x980"); win.configure(bg="#050b14")
+        win.title("KORVIL — 📱 CEL espelhado V93"); win.geometry("540x980"); win.configure(bg="#050b14")
         topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
         self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
         self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
@@ -1490,7 +1515,7 @@ class KaiPC:
         if b is None: return
         try:
             ativas,_in=status_chaves(self.config.get("chaves") or {})
-            b.configure(text=f"🔌 APIs ({len(ativas)} ligada{'s' if len(ativas)!=1 else ''})")
+            b.configure(text=f"({len(ativas)} ligada{'s' if len(ativas)!=1 else ''})")
         except Exception: pass
     def mostrar_apis(self):
         # So NOMES das APIs, nunca valores das chaves.
@@ -1854,6 +1879,12 @@ class KaiPC:
             font=("Segoe UI",9),anchor="nw",justify="left",
             highlightbackground="#762ed0",highlightthickness=1)
         rot_ias.pack(fill="both",expand=True,padx=10,pady=6)
+        self._widget_expandido=False
+        self._widget_painel=tk.Frame(win,bg="#050b14")
+        self._widget_titulo=tk.Label(self._widget_painel,text="",bg="#050b14",fg="#00f5d4",font=("Segoe UI",9,"bold"))
+        self._widget_titulo.pack(anchor="w",padx=8)
+        self._widget_canvas=tk.Canvas(self._widget_painel,bg="#050b14",height=150,highlightthickness=0)
+        self._widget_canvas.pack(fill="x",padx=8,pady=(2,8))
         rodape=tk.Frame(win,bg="#050b14"); rodape.pack(fill="x",padx=10,pady=(0,6))
         tk.Label(rodape,text="Clique: Evoluções · arraste o topo p/ mover",
             bg="#050b14",fg="#8f86b8",font=("Segoe UI",8)).pack(side="left")
@@ -1869,7 +1900,7 @@ class KaiPC:
         grip.bind("<ButtonPress-1>",_gdown); grip.bind("<B1-Motion>",_gmove)
         grip.bind("<ButtonRelease-1>",_gup)
         for alvo in (rot_modo,rot_tarefas,rot_ias):
-            alvo.bind("<ButtonRelease-1>",lambda e:self.abrir_evolucoes())
+            alvo.bind("<ButtonRelease-1>",lambda e:self._alternar_widget_expandido())
             alvo.configure(cursor="hand2")
         geo={"timer":None}
         def salvar_geo(_e=None):
@@ -1909,7 +1940,7 @@ class KaiPC:
             except Exception: pass
         atualizar()
     def abrir_configuracoes(self):
-        """V92: Configurações KORVIL/Kai completas e reais no PC.
+        """V93: Configurações KORVIL/Kai completas e reais no PC.
         Janela normal (título, minimizar/fechar do Windows), auto-save,
         efeito imediato onde já existe função. Index continua único."""
         win=getattr(self,"_config_win",None)
@@ -1919,7 +1950,7 @@ class KaiPC:
         except Exception: pass
         tk=self.tk
         win=tk.Toplevel(self.root); self._config_win=win
-        win.title("Configurações KORVIL/Kai — V92"); win.configure(bg="#050b14")
+        win.title("Configurações especiais KORVIL/Kai — V93"); win.configure(bg="#050b14")
         win.geometry("540x680"); win.minsize(420,480)
         win.attributes("-topmost",False)
         def fechar():
@@ -1968,7 +1999,7 @@ class KaiPC:
             tk.Button(dentro,text=rotulo,command=cmd,bg=cor,fg="#e8e0ff",
                 relief="flat",font=("Segoe UI",11),pady=9).pack(
                 fill="x",padx=16,pady=3)
-        secao("Kai no PC")
+        secao("Configurações especiais — Kai no PC")
         toggle("modo_computador_v75","Modo computador (chat/bordas/voz/espelho)",True,
             lambda v: self.alternar_modo_computador()
                 if bool(self.config.get("modo_computador_v75",True))!=v else None)
@@ -2044,6 +2075,7 @@ class KaiPC:
             ent.bind("<KeyRelease>",agendar_contato)
             ent.bind("<FocusOut>",salvar_contato)
         secao("Acessos")
+        botao("⟳ Atualizar agora (puxa do repositório, por cima)",lambda:self.checar_atualizacao(manual=True),"#063b3b")
         botao("🔑 Chaves — caixa única (todas de uma vez)",self.abrir_caixa_chaves,"#762ed0")
         botao("⚡ Abrir index KORVIL (único, igual celular)",self.abrir_janela_app)
         botao("🧩 Abrir K-A.I — Evoluções agora",lambda:self.definir_widget(True))
@@ -2115,7 +2147,7 @@ class KaiPC:
         # Bordas neon azuis TODOS os lados; cima so linha (sem setinha
         # sobre as abas). Seta de baixo ▲ acima da barra de tarefas
         # (area util do Windows), nunca embaixo dela.
-        specs={"baixo":(sw,3,0,sh-3,"▲"),"esquerda":(3,sh,0,0,"▶"),"direita":(3,sh,sw-3,0,"◀"),"cima":(sw,3,0,0,None)}
+        specs={"baixo":(sw,3,0,sh-3,"▲"),"esquerda":(3,sh,0,0,"▶"),"direita":(3,sh,sw-3,0,"◀"),"cima":(sw,3,0,0,"▼")}
         _fundo=sh
         if IS_WINDOWS:
             try:
@@ -2129,7 +2161,7 @@ class KaiPC:
         for lado,(w,h,x,y,seta) in specs.items():
             strip=self._janela(w,h,x,y); strip.configure(bg="#00aaff")  # azul neon; self._clique_atravessa(strip); self._linhas.append(strip)
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
-            if lado=="baixo": aw,ah,bx,by=36,18,sw//2-18,max(0,getattr(self,"_fundo_util",sh)-18)
+            if lado in ("baixo","cima"): aw,ah,bx,by=36,18,sw//2-18,(max(0,getattr(self,"_fundo_util",sh)-18) if lado=="baixo" else 0)
             else: aw,ah,bx,by=18,36,(0 if lado=="esquerda" else sw-18),sh//2-18
             win=self._janela(aw,ah,bx,by); b=self.tk.Button(win,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",9,"bold"),bd=0,padx=0,pady=0)
             b.pack(fill="both",expand=True); self._setas[lado]=(win,b,seta)
@@ -2396,46 +2428,47 @@ class KaiPC:
                     estava=agora
                 except Exception: pass
         threading.Thread(target=rodar,daemon=True).start()
+    def _alternar_widget_expandido(self, forcar=None):
+        win=getattr(self,"_widget_win",None)
+        if win is None: return
+        expandir=(not getattr(self,"_widget_expandido",False)) if forcar is None else bool(forcar)
+        self._widget_expandido=expandir
+        try:
+            x,y=win.winfo_x(),win.winfo_y(); w=win.winfo_width()
+            if expandir:
+                self._widget_painel.pack(fill="x")
+                win.geometry(f"{w}x{win.winfo_height()+205}+{x}+{y}")
+                self._desenhar_widget_expandido()
+            else:
+                self._widget_painel.pack_forget()
+                win.geometry(f"{w}x{max(120,win.winfo_height()-205)}+{x}+{y}")
+        except Exception: pass
+    def _desenhar_widget_expandido(self):
+        # Painel completo DENTRO do widget: tarefas em cima (rot_tarefas)
+        # e IAs em tempo real passando pro lado, uma coisa so.
+        if not getattr(self,"_widget_expandido",False): return
+        cv=getattr(self,"_widget_canvas",None); win=getattr(self,"_widget_win",None)
+        if cv is None or win is None or not win.winfo_exists(): return
+        try:
+            self._widget_titulo.configure(text="Todas evoluindo juntas · "+self._modo_horizontal())
+            cv.delete("all"); larg=max(300,cv.winfo_width()); passo=104
+            desloc=int(time.time()*28)%(passo*len(IAS_HORIZONTAIS))
+            for i,(nome,cor) in enumerate(IAS_HORIZONTAIS*2):
+                x=i*passo-desloc
+                if x<-passo or x>larg: continue
+                pct=self._pct_horizontal(nome); nivel=(self._estado_horizontal().get(nome) or {}).get("nivel",1)
+                cv.create_rectangle(x+4,10,x+passo-6,140,fill="#0b1226",outline=cor,width=2)
+                cv.create_text(x+passo//2-2,34,text=nome,fill="#ffffff",font=("Segoe UI",9,"bold"),width=passo-14)
+                cv.create_text(x+passo//2-2,72,text=f"{pct:.1f}%",fill=cor,font=("Segoe UI",13,"bold"))
+                cv.create_text(x+passo//2-2,102,text=f"Nivel {nivel}",fill="#8f86b8",font=("Segoe UI",8))
+                cv.create_rectangle(x+12,118,x+passo-14,126,fill="#1a0533",outline="")
+                cv.create_rectangle(x+12,118,x+12+(passo-26)*pct/100,126,fill=cor,outline="")
+            win.after(120,self._desenhar_widget_expandido)
+        except Exception: pass
     def abrir_evolucoes(self):
-        self.abrir_chat()
-        import re as _re, datetime as _dt
-        _h=_dt.datetime.now().strftime("%H:")
-        def _tit(s):
-            s=_re.sub(r"https?://\S+|[\w.-]+/[\w./-]+|\S+\.(java|pyw|py|html|json|apk|zip|md|js|css|xml|b64)\b"," ",str(s),flags=_re.I)
-            s=_re.sub(r"(?i)github|pushevent|commit\s*[0-9a-f]{6,}","atualizacao",s)
-            s=_re.sub(r"[:|_\-]+"," ",s); s=_re.sub(r"\s+"," ",s).strip() or "Evolucao atualizada"
-            return (s[:42]+"...") if len(s)>42 else s[0].upper()+s[1:]
-        linhas="\n".join(f"• {e.get('quando','')} — {_tit(e.get('texto',''))}" for e in self._evolucoes if str(e.get('quando','')).startswith(_h)) or "Ainda sem registros nesta hora; avanços a cada 3 min, conclusão na hora cheia pontual."
-        self.responder("📈 Evoluções em tempo real:\n"+linhas+"\n"+self._linha_horizontal())
-        # v60: janela propria - tarefas em cima, TODAS em horizontal
-        # rodando embaixo, porcentagem de cada uma atualizando
-        win=self.tk.Toplevel(self.root); win.title("KORVIL — Evoluções"); win.attributes("-topmost",True)
-        win.configure(bg="#050b14"); win.geometry("920x430")
-        self.tk.Label(win,text="📈 Evoluções — hora atual (3 em 3 min, hora cheia pontual)",bg="#050b14",fg="#00f5ff",font=("Segoe UI",13,"bold")).pack(padx=14,pady=(12,4),anchor="w")
-        txt=self.tk.Text(win,height=7,bg="#0a1626",fg="white",font=("Segoe UI",10)); txt.pack(fill="x",padx=14); txt.insert("1.0",linhas); txt.configure(state="disabled")
-        titulo=self.tk.Label(win,text="",bg="#050b14",fg="#00f5d4",font=("Segoe UI",12,"bold")); titulo.pack(padx=14,pady=(10,2),anchor="w")
-        cv=self.tk.Canvas(win,height=150,bg="#02182E",highlightbackground="#00e5ff",highlightthickness=1); cv.pack(fill="x",padx=14,pady=6)
-        estado={"x":0}
-        def desenha():
-            if not cv.winfo_exists(): return
-            titulo.configure(text="Todas evoluindo juntas · "+self._modo_horizontal())
-            cv.delete("all"); larg=150; total=larg*len(IAS_HORIZONTAIS); w=cv.winfo_width() or 890
-            estado["x"]=(estado["x"]+3)%max(1,total)
-            for i,(nome,funcao,cor) in enumerate(IAS_HORIZONTAIS):
-                x=i*larg-estado["x"]
-                for xx in (x,x+total):
-                    if xx+larg<0 or xx>w: continue
-                    pct=self._pct_horizontal(nome); nivel=(self._estado_horizontal().get(nome) or {}).get("nivel",1)
-                    cv.create_rectangle(xx+6,12,xx+larg-6,138,outline=cor,width=2,fill="#03263F")
-                    cv.create_text(xx+larg/2,36,text=nome,fill=cor,font=("Segoe UI",11,"bold"))
-                    cv.create_text(xx+larg/2,58,text=funcao,fill="#C0C8D4",font=("Segoe UI",8),width=larg-16)
-                    cv.create_text(xx+larg/2,88,text=f"{pct:.1f}%",fill="white",font=("Segoe UI",16,"bold"))
-                    cv.create_text(xx+larg/2,108,text=f"nivel {nivel}",fill="#C0C8D4",font=("Segoe UI",9))
-                    cv.create_rectangle(xx+16,122,xx+larg-16,130,outline=cor)
-                    cv.create_rectangle(xx+16,122,xx+16+(larg-32)*pct/100,130,fill=cor,outline="")
-            win.after(120,desenha)
-        desenha()
-        self.tk.Button(win,text="✕ Fechar",command=win.destroy,bg="#762ed0",fg="white",relief="flat",pady=8).pack(fill="x",padx=14,pady=8)
+        # V93: expande o proprio widget (sem segunda pagina/janela).
+        self.definir_widget(True)
+        self.root.after(60,lambda:self._alternar_widget_expandido(forcar=True))
     def _confirmar_chaves_grande(self,nomes,ok=True,inativas=None):
         # v46: confirmacao GRANDE na tela, so nomes (nunca valores)
         win=self.tk.Toplevel(self.root); win.title("KORVIL — chaves"); win.attributes("-topmost",True)
@@ -2521,7 +2554,12 @@ class KaiPC:
     def _mostrar(self, quem, texto, salvar=True):
         def _faz():
             self.texto.configure(state="normal")
-            self.texto.insert("end", f"{quem}: {texto}\n\n")
+            tag = "me" if str(quem).startswith("Você") else "kai"
+            self.texto.tag_configure("me", justify="right", foreground="#bfe9ff",
+                background="#123a6e", lmargin1=70, lmargin2=70, rmargin=6, spacing3=8)
+            self.texto.tag_configure("kai", justify="left", foreground="#f2ecff",
+                background="#1a0533", lmargin1=6, lmargin2=6, rmargin=70, spacing3=8)
+            self.texto.insert("end", f" {texto} \n", tag)
             self.texto.see("end")
             self.texto.configure(state="disabled")
             at=getattr(self,"_app_texto",None)
@@ -2546,7 +2584,7 @@ class KaiPC:
 
     def enviar(self):
         texto = self.entrada.get().strip()
-        if not texto:
+        if not texto or texto == getattr(self, "_placeholder", ""):
             return
         self.entrada.delete(0, "end")
         self.processar(texto, por_voz=False)
@@ -3187,7 +3225,7 @@ def _instancia_unica():
         tentativas=25 if "--pos-atualizacao" in sys.argv else 1
         for _ in range(tentativas):
             _MUTEX_KORVIL=ctypes.windll.kernel32.CreateMutexW(
-                None,False,"KORVIL-PC-V92-INSTANCIA-UNICA")
+                None,False,"KORVIL-PC-V93-INSTANCIA-UNICA")
             if ctypes.windll.kernel32.GetLastError()!=183:  # ERROR_ALREADY_EXISTS
                 return True
             if tentativas>1: time.sleep(0.2)  # espera a antiga fechar
