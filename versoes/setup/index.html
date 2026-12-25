@@ -1,49 +1,62 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Setup KORVIL</title>
+<title>Setup KORVIL V76</title>
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
-.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:28px 20px;box-sizing:border-box}
-button.btn,a.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:19px;text-decoration:none;cursor:pointer;box-sizing:border-box}
-a.sec{background:#12203a;font-size:16px}
+.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:24px 20px;box-sizing:border-box}
+.topo{display:flex;gap:12px}.topo button{flex:1;padding:16px;border-radius:16px;border:2px solid #274b73;background:#12203a;color:#fff;font-size:30px;cursor:pointer}
+.topo button.ativo{border-color:#00f5d4;background:#0b3550;box-shadow:0 0 18px #00e5ff66}
+.topo small{display:block;font-size:14px;font-weight:800;margin-top:4px}
+.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:19px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.sec{background:#12203a}
 #status{margin-top:16px;padding:14px;border-radius:14px;background:#07182b;border:1px solid #00f5d4;color:#c8fff4;font-weight:700;line-height:1.5;display:none}
 #ver{color:#00f5d4;font-weight:800}</style></head>
 <body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">V76</p>
-<button class="btn" id="principal">📱 Instalar / Atualizar celular (normal)</button>
+<div class="topo">
+<button id="icoCelular" type="button">📱<small>Celular</small></button>
+<button id="icoComputador" type="button">💻<small>Computador</small></button>
+</div>
+<div id="painelCelular">
+<button class="btn" id="principal">📱 Celular original — Instalar / Atualizar</button>
+<a class="btn sec" id="pcEspelhado" href="intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;end">💻 Computador espelhado no celular</a>
+</div>
+<div id="painelComputador" style="display:none">
+<a class="btn" href="Setup-KORVIL.pyw" download>💻 Computador original — Instalar / Atualizar</a>
+<a class="btn sec" id="mobileEspelhada" href="Mobile-Espelhada-KORVIL.pyw" download>📱 Celular espelhado no computador</a>
+</div>
 <div id="status"></div>
-<a class="btn" id="mobileEspelhada" href="Mobile-Espelhada-KORVIL.pyw" download>📱 Mobile espelhada — clicar espelha o celular conectado</a>
-<a class="btn" id="pcEspelhado" href="intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;end">💻 Computador espelhado (computador no celular)</a>
-<a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Instalar Computador (normal)</a>
-<p style="color:#9fd8ff;line-height:1.5">Espelhada só funciona se o KORVIL já estiver instalado no outro aparelho (como ligação): no computador, Mobile espelhada mostra o celular instalado; no celular, Computador espelhado mostra o computador instalado. Já instalado = clicar ativa. Sem instalar no outro, não espelha.</p>
+<p style="color:#9fd8ff;line-height:1.5">Só 2 versões: celular e computador. Original instala normal. Espelhado só funciona se o KORVIL já estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez — clicar já espelha o conectado, sem clique extra.</p>
 </div><script>
 var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
 function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
-var versaoNova=0;
-fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
- versaoNova=s.versionCode;
- document.getElementById('ver').textContent='V'+s.versionCode;
-}).catch(function(){document.getElementById('ver').textContent='';});
-// Reconhece instalado quando o navegador permite; senão o clique resolve.
-if(navigator.getInstalledRelatedApps){
- navigator.getInstalledRelatedApps().then(function(apps){
-  if(apps && apps.length) btn.textContent='Atualizar';
- }).catch(function(){});
+function trocar(qual){
+ document.getElementById('painelCelular').style.display=qual==='celular'?'block':'none';
+ document.getElementById('painelComputador').style.display=qual==='computador'?'block':'none';
+ document.getElementById('icoCelular').className=qual==='celular'?'ativo':'';
+ document.getElementById('icoComputador').className=qual==='computador'?'ativo':'';
 }
+document.getElementById('icoCelular').addEventListener('click',function(){trocar('celular');});
+document.getElementById('icoComputador').addEventListener('click',function(){trocar('computador');});
+trocar(/Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador');
+fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
+ document.getElementById('ver').textContent='V'+s.versionCode;
+}).catch(function(){});
+if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){
+ if(apps&&apps.length)btn.textContent='📱 Celular original — Atualizar';}).catch(function(){});}
 var preparando=false;
 async function preparar(){
- if(preparando)return; preparando=true;
- mostrar('Preparando…');
+ if(preparando)return;preparando=true;mostrar('Preparando…');
  try{
   var s=await (await fetch('setup.json?v='+Date.now(),{cache:'no-store'})).json();
-  var b64=await (await fetch('../apk/telinha/'+s.celular.apk)).text();
-  var bin=atob(b64.trim()); var bytes=new Uint8Array(bin.length);
+  var b64=await (await fetch('../apk/telinha/'+s.celular.apk+'?v='+Date.now(),{cache:'no-store'})).text();
+  var bin=atob(b64.trim());var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  a.download='korvil.apk'; document.body.appendChild(a); a.click(); a.remove();
+  a.download='korvil.apk';document.body.appendChild(a);a.click();a.remove();
   mostrar('✅ Toca no arquivo baixado e confirma INSTALAR. Atualiza por cima, sem perder nada.');
  }catch(e){preparando=false;mostrar('❌ Confere a internet e toca de novo.');}
 }
-if(new URLSearchParams(location.search).get('instalar')==='1') preparar();
+if(new URLSearchParams(location.search).get('instalar')==='1')preparar();
 btn.addEventListener('click',function(){
  mostrar('Abrindo o KORVIL…');
  var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
@@ -53,17 +66,10 @@ btn.addEventListener('click',function(){
  location.href='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
  setTimeout(function(){if(!abriu&&!document.hidden)preparar();},2500);
 });
-
-var ehCelular=/Android|iPhone|iPad/i.test(navigator.userAgent);
-document.getElementById('mobileEspelhada').addEventListener('click',function(ev){ev.preventDefault();
- if(ehCelular){mostrar('📱 Mobile espelhada é no computador: abre este Setup no PC e clica em Mobile espelhada. Só espelha se este app já estiver instalado aqui no celular.');return;}
- mostrar('📱 Mobile espelhada: abre o arquivo baixado uma vez e ele já espelha o celular conectado, sem clique extra. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez.');
- var a=document.createElement('a');a.href='Mobile-Espelhada-KORVIL.pyw';a.download='Mobile-Espelhada-KORVIL.pyw';document.body.appendChild(a);a.click();a.remove();
+document.getElementById('mobileEspelhada').addEventListener('click',function(){
+ mostrar('📱 Abre o arquivo baixado uma vez e ele já espelha o celular conectado, sem clique extra. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez.');
 });
 document.getElementById('pcEspelhado').addEventListener('click',function(){
- if(!ehCelular){mostrar('💻 Computador espelhado é no celular: abre este Setup no celular e clica em Computador espelhado. Só espelha se o KORVIL já estiver instalado no computador.');return;}
- mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador… Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
- var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
- location.href='intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
+ mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador conectado, sem clique extra. Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
 });
 </script></body></html>
