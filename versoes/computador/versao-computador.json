@@ -5,7 +5,7 @@
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
   "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v55.zip.b64",
-  "versionCode": 54,
+  "versionCode": 55,
   "versionName": "6.4-korvil",
   "zip": "korvil-kai-computador-v55.zip",
   "sha256_zip": "587c6881f6387026c469e127dbca7ac6b910d9c581c2ccac9cb03d15144a3544",
@@ -13,7 +13,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 54
+    "versionCode_sincronizado": 55
   },
   "instalador": "Instalar-KORVIL.pyw (janela grande v52)"
 }
