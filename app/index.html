@@ -148,6 +148,7 @@
         display:grid;justify-items:center;align-content:start;
         background:linear-gradient(180deg,#151515 0%,#050505 72%);
         border-radius:50%;
+        cursor:pointer;
         box-shadow:0 12px 26px rgba(0,0,0,.7),
           inset 0 -8px 14px rgba(255,255,255,.09),
           inset 0 2px 6px rgba(255,255,255,.12);
@@ -1281,6 +1282,12 @@
          na tela do quadro, para arrumar cada um aos poucos */
       var BADGE_PAGE = { sistema:'sistema', ktp:'ktp', afort:'afortunado', alma:'alma',
         loja:'loja', delivery:'delivery' };
+      /* Navegação ditada: abre na página KORVIL com a armadura animada;
+         cada ícone da lateral esquerda mostra o conteúdo dele e vira a
+         área atual no topo; clicar no ícone do topo (só topo) volta
+         sempre para a home daquela área, não para a mesma home. */
+      var areaAtual = {name:'KORVIL', badge:'korvil', desc:'Todas juntas'};
+      function homeDaArea(){ openIa(areaAtual.name, areaAtual.badge, areaAtual.desc); }
       function openIa(name, badgeKey, desc){
         /* Na torre, clicar nas IAs nao mostra as coisas da tela
            inicial (ex.: S.O.K. sem partes do corpo); clicar no
@@ -1294,13 +1301,14 @@
           } else if(badgeKey === 'korvil' && window.__torreExterna) window.__torreExterna();
           return;
         }
+        areaAtual = {name:name, badge:badgeKey, desc:desc};
         document.body.classList.toggle('show-body', badgeKey === 'sok');
         if(badgeKey === 'korvil'){
           showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
           activeTab = 'kara'; markTab(); return;
         }
         if(badgeKey === 'kara'){
-          showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
+          showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','kara','K-ARA','Corpo com armadura');
           activeTab = 'kara'; markTab(); return;
         }
         if(badgeKey === 'genesis'){ setHeader('genesis','GENESIS','Criação'); }
@@ -1310,7 +1318,8 @@
         }
         exitAnim();
         var page = BADGE_PAGE[badgeKey];
-        if(page){ navigate(page); return; }
+        if(page){ setHeader(badgeKey, name, desc); navigate(page); return; }
+        setHeader(badgeKey, name, desc);
         if(current === 'home') homeState = view.innerHTML;
         current = 'ia:' + badgeKey;
         view.innerHTML = '<button class="back-btn" data-go="home">'+ICONS.back+' Voltar</button>'
@@ -1560,6 +1569,10 @@
       document.getElementById('headerLogo').innerHTML = PENCIL + DEL + BADGES.korvil(68)
         + '<span class="name" style="display:none">KORVIL</span><span class="desc" style="display:none">Todas juntas</span>';
       document.getElementById('drawerLogo').innerHTML = BADGES.korvil(38);
+      (function(){ var hl = document.getElementById('headerLogo');
+        hl.setAttribute('role','button');
+        hl.setAttribute('aria-label','KORVIL — voltar para a home de KORVIL');
+        hl.setAttribute('title','Voltar para a home de KORVIL'); })();
       var now = new Date();
       document.getElementById('railDate').textContent =
         String(now.getDate()).padStart(2,'0') + '/' + String(now.getMonth()+1).padStart(2,'0');
@@ -1601,12 +1614,16 @@
             '<div class="header-logo block" id="headerLogo" role="img" tabindex="0"></div>');
           logo = document.getElementById('headerLogo');
         }
-        logo.setAttribute('aria-label', name);
-        logo.innerHTML = PENCIL + DEL + BADGES[badgeKey](68)
+        logo.setAttribute('aria-label', name + ' — voltar para a home de ' + name);
+        logo.setAttribute('title', 'Voltar para a home de ' + name);
+        logo.setAttribute('role', 'button');
+        logo.innerHTML = PENCIL + DEL + (badgeKey === 'kai'
+          ? KAI_AVATAR.replace('width:46px;height:46px','width:68px;height:68px')
+          : BADGES[badgeKey](68))
           + '<span class="name" style="display:none">' + name + '</span><span class="desc" style="display:none">' + desc + '</span>';
       }
       function korvilHeaderHTML(){
-        return '<div class="header-logo block" id="headerLogo" role="img" aria-label="KORVIL" tabindex="0">'
+        return '<div class="header-logo block" id="headerLogo" role="button" aria-label="KORVIL — voltar para a home de KORVIL" title="Voltar para a home de KORVIL" tabindex="0">'
           + PENCIL + DEL + BADGES.korvil(68)
           + '<span class="name" style="display:none">KORVIL</span><span class="desc" style="display:none">Todas juntas</span></div>';
       }
@@ -1615,6 +1632,7 @@
         if(viewMode === 'anim') viewMode = 'home';
       }
       function showAnim(src, cap, badgeKey, name, desc){
+        areaAtual = {name:name, badge:badgeKey, desc:desc};
         var img = document.getElementById('animImg');
         if(img.getAttribute('src') !== src) img.setAttribute('src', src);
         img.alt = cap;
@@ -1628,6 +1646,11 @@
         exitAnim();
         viewMode = 'home';
       }
+      document.addEventListener('keydown', function(e){
+        if(e.target && e.target.id === 'headerLogo' && (e.key === 'Enter' || e.key === ' ')){
+          e.preventDefault(); homeDaArea();
+        }
+      });
       document.querySelectorAll('.tab-btn').forEach(function(b){
         b.addEventListener('click', function(){
           var tab = b.getAttribute('data-tab');
@@ -2076,7 +2099,12 @@ function pedirChaves(){
       });
       /* Abrir o arquivo salvo: tela e histórico voltam do jeito que estavam */
       function restoreSaved(saved){
-        if(!saved || !saved.state){ navigate('home'); return; }
+        if(!saved || !saved.state){
+          navigate('home');
+          areaAtual = {name:'KORVIL', badge:'korvil', desc:'Todas juntas'};
+          showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
+          activeTab = 'kara'; markTab(); return;
+        }
         undoStack = saved.undo || [];
         redoStack = saved.redo || [];
         /* Ao abrir, página inicial como estava salva */
@@ -2084,6 +2112,11 @@ function pedirChaves(){
         viewMode = 'home';
         activeTab = 'home';
         restoreState(saved.state);
+        /* Abre de primeira na página KORVIL, armadura animada,
+           com a tela salva/edições guardadas por baixo */
+        areaAtual = {name:'KORVIL', badge:'korvil', desc:'Todas juntas'};
+        showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
+        activeTab = 'kara';
         markTab();
         autosave();
       }
@@ -2571,6 +2604,7 @@ function pedirChaves(){
           else if(d.el.classList.contains('rail-item')){
             openIa(d.el.dataset.name, d.el.dataset.badge, d.el.dataset.desc);
           }
+          else if(d.el.id === 'headerLogo'){ homeDaArea(); }
           return;
         }
         clearFlip();
@@ -3005,7 +3039,7 @@ function pedirChaves(){
         html = html.replace("\n      navigate('home');\n      showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');\n      activeTab = 'kara'; markTab();\n    </" + "script>",
                             "\n      " + restore + "\n    </" + "script>");
         if(prevMode === 'anim'){
-          if(prevTab === 'kara') showAnim(prevSrc, prevCap, 'korvil','KORVIL','Todas juntas');
+          if(prevTab === 'kara') showAnim(prevSrc, prevCap, 'kara','K-ARA','Corpo com armadura');
           else showAnim(prevSrc, prevCap, 'sok','S.O.K','Corpo completo');
         }
         activeTab = prevTab; markTab();
