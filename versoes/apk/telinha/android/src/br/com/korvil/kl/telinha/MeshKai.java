@@ -17,7 +17,7 @@ final class MeshKai{
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",82).put("instalado",true);o.put("modelo",Build.MODEL);
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",87).put("instalado",true);o.put("modelo",Build.MODEL);
   o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);o.put("adb_wifi_ligado",adbWifiLigado(app));o.put("adb_ip",p().getString("adb_ip",""));o.put("adb_porta",p().getString("adb_porta",""));o.put("fila_sync",FilaSync.pendentes(app));o.put("fila_pendentes",FilaSync.pendentes(app).length());}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
@@ -57,7 +57,7 @@ final class MeshKai{
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|82|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|87|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -203,23 +203,15 @@ final class MeshKai{
        .put("status","aceito").put("token",p().getString("pedido_token",""))
        .put("resposta","Conexao salva reconhecida: espelho reconectando sozinho, sem ATIVAR nem senha.");
    return resp;}
+  // V87 pedido em todos os lugares: notificacao com Aceitar/Recusar
+  // SEMPRE (mesmo com a tela do pedido aberta) + tela ATIVAR.
+  notificacaoPedido(id,req.optString("nome_pc","PC"));
   Intent i=new Intent(app,PedidoEspelhoActivity.class);
   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   i.putExtra("pedido_id",id);i.putExtra("senha_hash",hash);
   i.putExtra("nome_pc",req.optString("nome_pc","PC"));
   i.putExtra("conhecido",hash.equals(p().getString("espelho_hash_salvo","")));
-  try{app.startActivity(i);}catch(Exception e){
-   // fundo pode bloquear abertura: notificacao tocavel com o pedido
-   try{android.app.NotificationManager nm=(android.app.NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE);
-    CanaisKai.arrumar(app);
-    android.app.PendingIntent pi=android.app.PendingIntent.getActivity(app,7801,i,
-     android.app.PendingIntent.FLAG_UPDATE_CURRENT|android.app.PendingIntent.FLAG_IMMUTABLE);
-    nm.notify(7801,new android.app.Notification.Builder(app,"tela")
-     .setContentTitle("Pedido de espelhamento do PC")
-     .setContentText("Toca e clica ATIVAR pra espelhar. Sem digitar senha de novo.")
-     .setSmallIcon(android.R.drawable.ic_menu_view).setContentIntent(pi).setAutoCancel(true).build());
-   }catch(Exception ignored){}
-  }
+  try{app.startActivity(i);}catch(Exception e){/* notificacao ja ficou */}
   resp.put("ok",true).put("aguardando",true).put("pedido_id",id)
       .put("resposta","Pedido enviado pro celular. So clica ATIVAR no celular (senha ja igual, conexao salva pra sempre).");
   return resp;}
@@ -232,19 +224,136 @@ final class MeshKai{
   if(st.equals("aceito")){if(!adbWifiLigado(app))ativarWifiDepuracaoAutomatico(app);descobrirAdb(app);resp.put("token",p().getString("pedido_token","")).put("estado",estado());}
   return resp;}
  static void aceitarPedido(Context c,String id){
-  if(!id.equals(p().getString("pedido_id","")))return;
+  if(c!=null)app=c.getApplicationContext();
+  if(app==null||!id.equals(p().getString("pedido_id","")))return;
   Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();
   // V79: salva a conexao pra sempre (hash da senha + PC); nunca senha em claro
   p().edit().putString("token_aceito",p().getString("pedido_token",""))
    .putString("espelho_hash_salvo",p().getString("pedido_hash",""))
    .putBoolean("espelho_conexao_salva",true)
    .putString("pedido_status","aceito").apply();ligar(c);
+  cancelarNotificacaoPedido();
   // V83: mesmo tempo do ATIVAR ja liga Wi-Fi/depuracao e descobre o
   // endereco: o PC recebe e ja mostra a tela REAL do celular.
   ativarWifiDepuracaoAutomatico(c);tentarSyncAgora();}
  static void recusarPedido(String id){
-  if(id.equals(p().getString("pedido_id","")))
-   p().edit().putString("pedido_status","recusado").apply();}
+  if(app!=null&&id.equals(p().getString("pedido_id",""))){
+   p().edit().putString("pedido_status","recusado").apply();
+   cancelarNotificacaoPedido();}}
+ // ===== V87: botoes CEL/PC do index + aceitar em qualquer lugar =====
+ // PC: mostra/controla o PC real pelos mecanismos ja existentes
+ // (EspelhoActivity + Mesh). So quando ele toca; nada sozinho.
+ static String espelhoPc(Context c){
+  app=c.getApplicationContext();
+  Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();
+  ligar(c);FilaSync.registrar(c,"comando espelhoPc (botao PC do index)");
+  Intent i=new Intent(c,EspelhoActivity.class);
+  i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+  try{c.startActivity(i);
+   return "ok: espelho do PC abrindo (mesmo Wi-Fi, conexao salva reconecta sozinha)";}
+  catch(Exception e){return "erro: nao consegui abrir o espelho do PC";}}
+ // CEL/original: volta ao celular original, fecha so a tela do espelho.
+ // Nao apaga a conexao salva: proxima vez reconecta sem senha/ATIVAR.
+ static String original(Context c){
+  app=c.getApplicationContext();
+  FilaSync.registrar(c,"comando original (botao CEL do index)");
+  EspelhoActivity e=EspelhoActivity.aberta;
+  if(e!=null)e.runOnUiThread(e::finish);
+  return "ok: original (celular)"; }
+ static String estadoEspelho(Context c){
+  app=c.getApplicationContext();JSONObject o=new JSONObject();
+  try{o.put("conexao_salva",p().getBoolean("espelho_conexao_salva",false));
+   o.put("pedido_status",p().getString("pedido_status",""));
+   o.put("pedido_aguardando","aguardando".equals(p().getString("pedido_status","")));
+   o.put("pc_visto",!p().getString("peer_ip","").isEmpty());
+   o.put("espelho_pc_aberto",EspelhoActivity.aberta!=null);}catch(Exception ignored){}
+  return o.toString();}
+ // Aceitar o pedido atual de qualquer lugar (notificacao, link
+ // korvil://aceitar-espelho, index/app): marca aceito e salva pra
+ // sempre (so o hash ja recebido; senha nunca em claro).
+ static boolean aceitarPedidoAtual(Context c){
+  app=c.getApplicationContext();
+  String id=p().getString("pedido_id","");
+  if(id.isEmpty()||!"aguardando".equals(p().getString("pedido_status","")))
+   return "aceito".equals(p().getString("pedido_status",""));
+  aceitarPedido(c,id);
+  return "aceito".equals(p().getString("pedido_status",""));}
+ static boolean recusarPedidoAtual(Context c){
+  app=c.getApplicationContext();
+  String id=p().getString("pedido_id","");
+  if(id.isEmpty())return false;
+  recusarPedido(id);return true;}
+ // Pedido que chega pela ponte/fila existente (so o hash, sem senha):
+ // mesmo caminho do pedido direto do PC. Conexao salva = aceita e
+ // reconecta sozinha; nova = notificacao com Aceitar + tela ATIVAR.
+ static boolean pedidoRecebido(Context c,String hash,String nomePc){
+  app=c.getApplicationContext();
+  if(hash==null||hash.length()!=64)return false;
+  try{JSONObject req=new JSONObject().put("senha_hash",hash)
+    .put("nome_pc",nomePc==null?"PC":nomePc);
+   return pedidoEspelho(req,null).optBoolean("ok");}
+  catch(Exception e){return false;}}
+ static void notificacaoPedido(String id,String nomePc){
+  try{android.app.NotificationManager nm=(android.app.NotificationManager)
+    app.getSystemService(Context.NOTIFICATION_SERVICE);
+   if(nm==null)return;CanaisKai.arrumar(app);
+   Intent tela=new Intent(app,PedidoEspelhoActivity.class);
+   tela.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+   tela.putExtra("pedido_id",id);tela.putExtra("nome_pc",nomePc);
+   int flags=android.app.PendingIntent.FLAG_UPDATE_CURRENT
+    |android.app.PendingIntent.FLAG_IMMUTABLE;
+   android.app.PendingIntent pi=android.app.PendingIntent.getActivity(app,7801,tela,flags);
+   Intent aceita=new Intent(app,PedidoEspelhoReceiver.class)
+    .setAction("br.com.korvil.kl.telinha.ACEITAR_ESPELHO").putExtra("pedido_id",id);
+   Intent recusa=new Intent(app,PedidoEspelhoReceiver.class)
+    .setAction("br.com.korvil.kl.telinha.RECUSAR_ESPELHO").putExtra("pedido_id",id);
+   nm.notify(7801,new android.app.Notification.Builder(app,"tela")
+    .setContentTitle("Pedido de espelhamento do PC")
+    .setContentText((nomePc==null?"PC":nomePc)
+     +" quer espelhar. Aceitar salva pra sempre, sem senha de novo.")
+    .setSmallIcon(android.R.drawable.ic_menu_view)
+    .setContentIntent(pi).setAutoCancel(true)
+    .addAction(new android.app.Notification.Action.Builder(
+      android.R.drawable.ic_menu_view,"Aceitar",
+      android.app.PendingIntent.getBroadcast(app,7802,aceita,flags)).build())
+    .addAction(new android.app.Notification.Action.Builder(
+      android.R.drawable.ic_menu_close_clear_cancel,"Recusar",
+      android.app.PendingIntent.getBroadcast(app,7803,recusa,flags)).build())
+    .build());}catch(Exception ignored){}}
+ static void cancelarNotificacaoPedido(){
+  try{android.app.NotificationManager nm=(android.app.NotificationManager)
+    app.getSystemService(Context.NOTIFICATION_SERVICE);
+   if(nm!=null)nm.cancel(7801);}catch(Exception ignored){}}
+ // Contato so a pedido do index (bridge), destino vindo do aparelho/
+ // index na hora e validado aqui. Abre o app de e-mail/WhatsApp/SMS
+ // com o texto pronto; quem envia e ele, tocando la. Nenhum e-mail
+ // nem telefone fixo no codigo.
+ static boolean abrirContato(Context c,String tipo,String destino,String texto){
+  try{
+   String d=destino==null?"":destino.trim();
+   String msg=texto==null?"":texto;
+   String tp=tipo==null?"":tipo.trim().toLowerCase(Locale.ROOT);
+   Intent i;
+   if(tp.equals("email")||tp.equals("e-mail")||tp.equals("mailto")){
+    if(!d.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+"))return false;
+    i=new Intent(Intent.ACTION_SENDTO,
+     android.net.Uri.parse("mailto:"+android.net.Uri.encode(d)));
+    i.putExtra(Intent.EXTRA_TEXT,msg);
+   }else if(tp.equals("whatsapp")||tp.equals("wa")||tp.equals("wa.me")){
+    String fone=d.replaceAll("\\D","");
+    if(fone.length()<10||fone.length()>15)return false;
+    i=new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(
+     "https://wa.me/"+fone+"?text="+android.net.Uri.encode(msg)));
+   }else if(tp.equals("sms")){
+    String fone=d.replaceAll("[^0-9+]","");
+    if(fone.replaceAll("\\D","").length()<8)return false;
+    i=new Intent(Intent.ACTION_SENDTO,
+     android.net.Uri.parse("smsto:"+android.net.Uri.encode(fone)));
+    i.putExtra("sms_body",msg);
+   }else return false;
+   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+   c.startActivity(i);return true;
+  }catch(Exception e){return false;}}
  static void apagarConexaoSalva(){
   // V84: so aqui a conexao salva acaba; depois pede senha/ATIVAR de novo.
   p().edit().remove("espelho_hash_salvo").remove("token_aceito")

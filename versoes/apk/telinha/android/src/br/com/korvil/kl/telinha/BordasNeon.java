@@ -440,7 +440,7 @@ final class BordasNeon {
         ws.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient() {
             @Override public void onReceivedError(WebView v, int code, String desc, String url) {
-                if (url != null && url.contains("korvil-app/app") && !url.equals(MainActivity.INTERNO_URL)) v.loadUrl(MainActivity.RESERVA_URL);
+                if (url != null && url.contains("korvil-app/app") && !url.equals(MainActivity.INDEX_URL)) v.loadUrl(MainActivity.INDEX_URL);
             }
             @Override public void onPageFinished(WebView v, String url) {
                 v.evaluateJavascript("(function(){var s=document.createElement('style');"
@@ -452,7 +452,7 @@ final class BordasNeon {
                     + "b.style.display='none';});})()", null);
             }
         });
-        web.loadUrl(MainActivity.INTERNO_URL);
+        web.loadUrl(MainActivity.INDEX_URL);
         web.setBackgroundColor(Color.TRANSPARENT);
         raiz.addView(web, new android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT,

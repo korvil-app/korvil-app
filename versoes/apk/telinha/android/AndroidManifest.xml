@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KORVIL (app único): abre o interno (index do fluxo) numa WebView. Dentro dele,
+<!-- KORVIL (app único): abre so o index unico canonico numa WebView. Dentro dele,
      ativar o K-A.I liga a bolinha do Kai flutuando sobre os outros apps.
      Mesmo pacote do app já instalado, para atualizar por cima sem desinstalar
      e sem perder a permissão já liberada. -->
@@ -104,6 +104,10 @@
                 <data android:scheme="korvil" android:host="espelho" />
                 <data android:scheme="korvil" android:host="computador-espelhado" />
                 <data android:scheme="korvil" android:host="espelho-real" />
+                <!-- V87: link de aceitar/recusar o pedido de espelho
+                     em qualquer lugar; aceitar salva pra sempre. -->
+                <data android:scheme="korvil" android:host="aceitar-espelho" />
+                <data android:scheme="korvil" android:host="recusar-espelho" />
             </intent-filter>
             <meta-data android:name="android.app.shortcuts"
                 android:resource="@xml/atalhos_kai" />
@@ -322,6 +326,16 @@
             android:icon="@drawable/kai"
             android:exported="false"
             android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- V87: botoes Aceitar/Recusar da notificacao do pedido de espelho. -->
+        <receiver
+            android:name=".PedidoEspelhoReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="br.com.korvil.kl.telinha.ACEITAR_ESPELHO" />
+                <action android:name="br.com.korvil.kl.telinha.RECUSAR_ESPELHO" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".WhatsAgendado$Receiver"

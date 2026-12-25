@@ -52,7 +52,7 @@ import android.widget.Toast;
  * (TYPE_APPLICATION_OVERLAY, com a permissão "exibir sobre outros apps").
  *
  * - Bolinha do Kai boiando: arrasta para qualquer lugar/borda; tocar abre o MESMO
- *   mini chat do Kai do index do fluxo (interno), com as APIs já configuradas
+ *   mini chat do Kai do index unico canonico, com as APIs já configuradas
  *   naquele aparelho (mesma origem, mesmo armazenamento do app).
  * - Playerzinho: arrasta para qualquer direção e gruda no canto mais perto ao soltar;
  *   botões tocar/pausar, arquivo do celular, link .mp4, PiP nativo,
@@ -493,7 +493,7 @@ public class OverlayService extends Service {
     }
 
 
-    // ---------- mini chat do Kai (o mesmo do index do fluxo) ----------
+    // ---------- mini chat do Kai (o mesmo do index unico) ----------
     public class PonteKai {
         @JavascriptInterface
         public void minimizar() {
@@ -547,6 +547,27 @@ public class OverlayService extends Service {
         }
         @JavascriptInterface public boolean importarCofre(String texto, String senha) {
             return CofreChaves.importarBackup(OverlayService.this, texto, senha);
+        }
+        // V87 mesmos comandos CEL/PC do index, sem duplicar logica:
+        // tudo delega pro MeshKai (espelho real ja existente).
+        @JavascriptInterface public String espelhoPc() {
+            return MeshKai.espelhoPc(OverlayService.this);
+        }
+        @JavascriptInterface public String original() {
+            return MeshKai.original(OverlayService.this);
+        }
+        @JavascriptInterface public String estadoEspelho() {
+            return MeshKai.estadoEspelho(OverlayService.this);
+        }
+        @JavascriptInterface public boolean aceitarPedidoEspelho() {
+            return MeshKai.aceitarPedidoAtual(OverlayService.this);
+        }
+        @JavascriptInterface public boolean recusarPedidoEspelho() {
+            return MeshKai.recusarPedidoAtual(OverlayService.this);
+        }
+        @JavascriptInterface public boolean abrirContato(
+                String tipo, String destino, String texto) {
+            return MeshKai.abrirContato(OverlayService.this, tipo, destino, texto);
         }
         @JavascriptInterface public void falarTexto(String texto) {
             new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
@@ -611,7 +632,7 @@ public class OverlayService extends Service {
             chatWeb = new WebView(this);
             WebSettings s = chatWeb.getSettings();
             s.setJavaScriptEnabled(true);
-            s.setDomStorageEnabled(true); // mesmas APIs/chaves salvas do interno
+            s.setDomStorageEnabled(true); // mesmas APIs/chaves salvas do index
             s.setMediaPlaybackRequiresUserGesture(false);
             chatWeb.addJavascriptInterface(new PonteKai(), "KorvilTelinha");
             TelaService.webTelinha = chatWeb;
@@ -629,8 +650,8 @@ public class OverlayService extends Service {
                         android.webkit.WebResourceRequest req,
                         android.webkit.WebResourceError erro) {
                     if (!req.isForMainFrame()) return;
-                    // Sem internet: mini chat offline interno, mesmo cofre.
-                    v.loadDataWithBaseURL(MainActivity.INTERNO_URL,
+                    // Sem internet: mini chat offline, mesmo cofre.
+                    v.loadDataWithBaseURL(MainActivity.INDEX_URL,
                             OfflineKai.html(), "text/html", "utf-8", null);
                 }
                 @Override
@@ -664,7 +685,7 @@ public class OverlayService extends Service {
             });
             chatCaixa.addView(chatWeb, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-            chatWeb.loadUrl(MainActivity.INTERNO_URL);
+            chatWeb.loadUrl(MainActivity.INDEX_URL);
         }
 
         WindowManager.LayoutParams p = novosParams(largura, altura, true);

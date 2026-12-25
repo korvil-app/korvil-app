@@ -3078,7 +3078,7 @@ function pedirChaves(){
 })();
 </script>
 <!-- V84 fila offline do index unico: inserir ANTES de 
-<!-- KORVIL V89: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
+<!-- KORVIL V90: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
 <style>
 #headerLogo{background:#000!important;border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(0,229,255,.9),0 0 18px rgba(0,229,255,.45)!important}
 #headerLogo .logo-wrap,#headerLogo img,.logo-wrap,.badge-svg{border-radius:50%!important;aspect-ratio:1/1!important;background:#000!important;overflow:hidden!important}
@@ -3086,11 +3086,14 @@ function pedirChaves(){
 .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 #v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
 body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
-#v89SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
+#v90SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
 </style>
-<script>(function(){if(window.__korvilV89)return;window.__korvilV89=1;
-var d=document.createElement('div');d.id='v89SetaBaixo';d.textContent='▲';document.body.appendChild(d);
+<script>(function(){if(window.__korvilV90)return;window.__korvilV90=1;
+var d=document.createElement('div');d.id='v90SetaBaixo';d.textContent='▲';document.body.appendChild(d);
 try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.data&&e.data.tipo==='korvil-espelho-pedido'&&window.showToast)showToast('Pedido de espelho recebido. Aceita uma vez: fica salvo pra sempre.');};}catch(e){}
+})();</script>
+<script>(function(){/* V90 auditoria: cerebro/treinador/algoritmos/K-O.D offline automatico = PENDENTE por ordem dele (aguardar), nao construido agora alem do existente. Kai nao mexe sozinho: espelho/acoes so ao clicar/mandar. */
+try{localStorage.setItem('korvil-v90-pendente-cerebro-offline',JSON.stringify({estado:'pendente-aguardando-ordem',itens:['cerebro Alfa','treinador','algoritmos','K-O.D offline automatico']}));}catch(e){}
 })();</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
@@ -3234,7 +3237,7 @@ function detectar(){
 var original=detectar();
 var estado=ler(LS.modo,null)||{};
 estado.original=original;
-if(estado.mostrando!=='celular'&&estado.mostrando!=='pc')estado.mostrando=original;
+estado.mostrando=original; /* V90: abre no original selecionado (CEL no celular, PC no PC); espelho so ao clicar */
 estado.conectado=estado.conectado||{celular:false,pc:false};
 function salvarEstado(){estado.quando=Date.now();gravar(LS.modo,estado);pintarDev();}
 function outro(d){return d==='celular'?'pc':'celular';}
@@ -3528,11 +3531,8 @@ if(aceitar){
   enfileirar('espelho-aceite','aceite',hashAceite);
   var alvo=original==='celular'?'pc':'celular';
   conectar(alvo);});}
-/* reconecta sozinha se ficou no espelho e a conexão está salva */
+/* V90: conexao salva pra sempre, mas espelho so abre ao clicar CEL/PC */
 pintarDev();
-if(!aceitar&&estado.mostrando!==original&&estado.conectado[estado.mostrando]){
- var alvoSalvo=estado.mostrando;
- setTimeout(function(){conectar(alvoSalvo);},600);}
 window.__korvilV87Espelho={tocarDev:tocarDev,voltarOriginal:voltarOriginal,
  estado:function(){return estado;},original:original};
 })();
@@ -3732,7 +3732,7 @@ window.__korvilV87Octa={atualizar:atualizar,publicar:publicar,menu:menuOcta};
 })();
 </script>
 
-<!-- KORVIL V89: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
+<!-- KORVIL V90: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
 <style>
 #headerLogo{background:#000!important;border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(0,229,255,.9),0 0 18px rgba(0,229,255,.45)!important}
 #headerLogo .logo-wrap,#headerLogo img,.logo-wrap,.badge-svg{border-radius:50%!important;aspect-ratio:1/1!important;background:#000!important;overflow:hidden!important}
@@ -3740,10 +3740,10 @@ window.__korvilV87Octa={atualizar:atualizar,publicar:publicar,menu:menuOcta};
 .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 #v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
 body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
-#v89SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
+#v90SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
 </style>
-<script>(function(){if(window.__korvilV89)return;window.__korvilV89=1;
-var d=document.createElement('div');d.id='v89SetaBaixo';d.textContent='▲';document.body.appendChild(d);
+<script>(function(){if(window.__korvilV90)return;window.__korvilV90=1;
+var d=document.createElement('div');d.id='v90SetaBaixo';d.textContent='▲';document.body.appendChild(d);
 try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.data&&e.data.tipo==='korvil-espelho-pedido'&&window.showToast)showToast('Pedido de espelho recebido. Aceita uma vez: fica salvo pra sempre.');};}catch(e){}
 })();</script>
 </body>

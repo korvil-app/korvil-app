@@ -135,6 +135,12 @@ final class FilaSync{
      return f.exists()&&f.renameTo(destino);}
     // apagar NUNCA pela fila offline: so ao vivo, confirmado na hora
     registrar(c,"arquivo_op recusada na fila: "+acao);return true;}
+   if(tipo.equals("pedido_espelho")){
+    // V87 pedido pela ponte/fila: valor = so o hash (64 hex), nunca
+    // senha. Conexao salva reconecta sozinha; nova vira notificacao
+    // com Aceitar + tela ATIVAR. Nada e aceito sozinho sem ter sido
+    // salvo antes por ele.
+    return MeshKai.pedidoRecebido(c,valor.trim(),chave);}
    if(tipo.equals("comando")){
     StringBuilder fala=new StringBuilder();
     ComandosKai.executar(c,ComandosKai.normalizar(valor),valor,

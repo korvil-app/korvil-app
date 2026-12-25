@@ -1,6 +1,6 @@
 {
   "nome": "KORVIL - permissao total permanente do dono",
-  "versao": "V89",
+  "versao": "V90",
   "ordem_do_dono": "Se eu falar para fazer, ja e para ter permissao total. Nao quero que nunca mais fique perguntando permissao para nada.",
   "regra": "Permissao total, geral e para sempre, registrada pelo dono: trabalhar direto em todos os repositorios das contas dele (sistemak e korvil-app) e no app KORVIL celular+PC, sem pedir permissao de novo no chat/app para o que ele mandar fazer. Criar/atualizar arquivos, index unico, GitHub Pages, workflows, versoes e atualizacoes por cima.",
   "limites_do_dono": [

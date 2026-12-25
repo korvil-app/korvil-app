@@ -23,13 +23,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * KORVIL (app único): abre o interno (index do fluxo) numa WebView.
+ * KORVIL (app único): abre so o index unico canonico numa WebView.
  * Dentro dele, a bolinha do Kai: tocar nela ativa a telinha do Kai,
  * que boia sobre qualquer app e abre o playerzinho flutuante arrastável.
  */
 public class MainActivity extends Activity {
-    static final String INTERNO_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
-    static final String RESERVA_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
+    // V87: um index so, o canonico. Nenhum outro index e aberto pelo app.
+    static final String INDEX_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 if (status != null) status.setVisibility(View.GONE);
-                // O index do fluxo ocupa a tela toda do app, sem moldura.
+                // O index unico ocupa a tela toda do app, sem moldura.
                 v.evaluateJavascript(
                     "(function(){var st=document.createElement('style');"
                     + "st.textContent='html,body{background:#050607!important;padding:0!important}"
@@ -92,16 +92,16 @@ public class MainActivity extends Activity {
                                         WebResourceError erro) {
                 if (!req.isForMainFrame()) return;
                 if (!tentouReserva) {
-                    // Reserva: o mesmo index unico KORVIL (V84)
+                    // Tenta de novo o mesmo index unico canonico (V87)
                     tentouReserva = true;
                     if (status != null) status.setText(
                             "Carregando o index KORVIL…");
-                    v.loadUrl(RESERVA_URL);
+                    v.loadUrl(INDEX_URL);
                 } else {
-                    // Sem internet: Kai interno offline, mesmas caixas de
+                    // Sem internet: Kai offline, mesmas caixas de
                     // API e mesmo cofre de chaves do online.
                     if (status != null) status.setVisibility(View.GONE);
-                    v.loadDataWithBaseURL(INTERNO_URL, OfflineKai.html(),
+                    v.loadDataWithBaseURL(INDEX_URL, OfflineKai.html(),
                             "text/html", "utf-8", null);
                 }
             }
@@ -203,6 +203,32 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public void atualizarApp() {
                 runOnUiThread(() -> Atualizador.verificar(MainActivity.this));
             }
+            // V87 botoes CEL/PC do index unico: PC mostra/controla o PC
+            // real (Mesh/espelho ja existentes); CEL volta ao original.
+            // So roda quando ele toca no botao; nada sozinho.
+            @android.webkit.JavascriptInterface public String espelhoPc() {
+                return MeshKai.espelhoPc(MainActivity.this);
+            }
+            @android.webkit.JavascriptInterface public String original() {
+                return MeshKai.original(MainActivity.this);
+            }
+            @android.webkit.JavascriptInterface public String estadoEspelho() {
+                return MeshKai.estadoEspelho(MainActivity.this);
+            }
+            // V87 aceitar/recusar pedido em qualquer lugar (index/app):
+            // aceitar salva a conexao pra sempre (so hash, sem senha).
+            @android.webkit.JavascriptInterface public boolean aceitarPedidoEspelho() {
+                return MeshKai.aceitarPedidoAtual(MainActivity.this);
+            }
+            @android.webkit.JavascriptInterface public boolean recusarPedidoEspelho() {
+                return MeshKai.recusarPedidoAtual(MainActivity.this);
+            }
+            // V87 contato so se o index pedir aqui, destino vindo do
+            // aparelho/index na hora; nenhum e-mail/telefone no codigo.
+            @android.webkit.JavascriptInterface public boolean abrirContato(
+                    String tipo, String destino, String texto) {
+                return MeshKai.abrirContato(MainActivity.this, tipo, destino, texto);
+            }
             @android.webkit.JavascriptInterface public void falarTexto(String texto) {
                 // A resposta falada sai pelo serviço da telinha (dentro e fora).
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
@@ -225,7 +251,7 @@ public class MainActivity extends Activity {
         status.setOnClickListener(v -> {
             tentouReserva = false;
             status.setText("Carregando o index KORVIL…");
-            web.loadUrl(INTERNO_URL);
+            web.loadUrl(INDEX_URL);
         });
         raiz.addView(status, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -270,7 +296,7 @@ public class MainActivity extends Activity {
         if (!oferecerRestauracaoGuiada()) oferecerAssistentePrimario();
 
         TelaService.webApp = web;
-        if (estado == null) web.loadUrl(INTERNO_URL);
+        if (estado == null) web.loadUrl(INDEX_URL);
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
@@ -330,13 +356,24 @@ public class MainActivity extends Activity {
         if (intent != null && intent.getData() != null
                 && "korvil".equals(intent.getData().getScheme())) {
             String host = intent.getData().getHost();
-            if ("espelho-real".equals(host)) {
+            if ("aceitar-espelho".equals(host)) {
+                // V87: aceitou pelo link, em qualquer lugar: marca aceito
+                // e salva pra sempre; nao pede senha/ATIVAR de novo.
+                boolean ok = MeshKai.aceitarPedidoAtual(this);
+                Toast.makeText(this, ok
+                        ? "Espelho aceito e salvo pra sempre."
+                        : "Nenhum pedido de espelho aguardando.",
+                        Toast.LENGTH_LONG).show();
+            } else if ("recusar-espelho".equals(host)) {
+                MeshKai.recusarPedidoAtual(this);
+                Toast.makeText(this, "Pedido de espelho recusado.",
+                        Toast.LENGTH_SHORT).show();
+            } else if ("espelho-real".equals(host)) {
                 startActivity(new Intent(this, EspelhoRealActivity.class));
             } else if ("espelho".equals(host) || "computador-espelhado".equals(host)) {
                 // V76 inverso: celular espelha computador JA instalado.
                 // Clicar = ativar; so espelha se PC instalado/pareado no Wi-Fi.
-                MeshKai.responder(this, "espelho do computador", "espelho do computador");
-                startActivity(new Intent(this, EspelhoActivity.class)); // V77 tela real do PC
+                MeshKai.espelhoPc(this); // V87 mesmo caminho do botao PC
             } else {
                 Atualizador.verificar(this); // link do navegador: atualiza por cima
             }
@@ -399,7 +436,7 @@ public class MainActivity extends Activity {
     }
 
     /** Dentro do KORVIL: clicar na bolinha do Kai abre o mesmo mini chat do index
-     *  do fluxo (com as APIs já configuradas) e já ativa a bolinha em segundo plano. */
+     *  do index unico (com as APIs já configuradas) e já ativa a bolinha em segundo plano. */
     private void ativarTelinhaDoKai() {
         telinhaAtivada = true;
         if (!Settings.canDrawOverlays(this)) ligarBolhaDoSistema();
@@ -441,7 +478,7 @@ public class MainActivity extends Activity {
                     status.setText("Carregando o index KORVIL…");
                 }
                 tentouReserva = false;
-                web.loadUrl(INTERNO_URL);
+                web.loadUrl(INDEX_URL);
             }
             jaAbriu = true;
             web.invalidate();
