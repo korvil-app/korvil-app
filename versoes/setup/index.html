@@ -8,7 +8,8 @@ a.sec{background:#12203a}small{color:#9fb4d8;line-height:1.5}code{color:#00f5d4}
 <body><div class="card"><h1>⚡ Setup KORVIL</h1>
 <p>Atualiza <b>por cima</b> do que já está instalado.<br>Sem baixar setup toda hora.</p>
 <p id="ver"><small>Conferindo a versão no repositório…</small></p>
-<a class="btn" href="korvil://atualizar">📱 Atualizar o KORVIL deste celular</a>
+<a class="btn" href="korvil://atualizar">📱 Instalar / Atualizar direto neste celular</a>
+<a class="btn sec" href="#" id="instalarDireto">⬇ Primeira vez aqui: instalar direto (sem APK separado)</a>
 <a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Setup do computador (só 1ª vez)</a>
 <a class="btn sec" href="../">Ver todas as versões</a>
 <p><small>No celular, o botão abre o KORVIL já instalado e ele baixa e
@@ -20,4 +21,17 @@ código completo continuam nas páginas de versões.</small></p>
 fetch('setup.json').then(r=>r.json()).then(s=>{
  document.getElementById('ver').innerHTML='<small>Versão atual no repositório: <code>v'+s.versionCode+' · '+s.versionName+'</code> (celular + PC sincronizados)</small>';
 }).catch(()=>{document.getElementById('ver').innerHTML='<small>Sem internet para conferir agora.</small>';});
+
+document.getElementById('instalarDireto').addEventListener('click',async function(e){
+ e.preventDefault(); this.textContent='Preparando instalacao direta...';
+ try{
+  var s=await (await fetch('setup.json')).json();
+  var b64=await (await fetch('../apk/telinha/'+s.celular.apk)).text();
+  var bin=atob(b64.trim()); var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  var a=document.createElement('a'); a.href=url; a.download='korvil.apk'; a.click();
+  this.textContent='Toque no arquivo baixado e confirme Instalar (regra do Android).';
+ }catch(err){ this.textContent='Nao consegui preparar. Tenta de novo com internet.'; }
+});
 </script></body></html>

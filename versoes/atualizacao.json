@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 63,
-    "versionName": "7.2-korvil",
+    "versionCode": 64,
+    "versionName": "7.3-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v63.apk.b64",
-    "sha256_apk": "9bc301ff6257cc8e694012ab4cc7dca3e8ed1756fa43f6a59411f3bbe41bbb52",
+    "apk_b64": "korvil-v64.apk.b64",
+    "sha256_apk": "4eaaf9288ce9c4b23cc6312aa09ce1de87ca1dd6d4776767dae494beed1ca71a",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 63,
-    "versionName": "7.2-korvil",
+    "versionCode": 64,
+    "versionName": "7.3-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v63.zip",
-    "sha256_zip": "eef5e82f5c218d86cd39a186b5d8a16467964dad008513c9a43d694eb12b3f41",
-    "configurado": "KORVIL v63 PC+celular sincronizados: Setup Atualizador central salvo no repositorio (versoes/setup/setup.json) — nao baixa setup/APK/zip toda hora; app instalado confere sozinho (abrir, ligar, servico), baixa so a plataforma dele, confere SHA-256 e atualiza por cima preservando chaves/config/cofre. Link no navegador versoes/setup/ abre o KORVIL ja instalado (korvil://atualizar) e atualiza por cima sem baixar setup. Android ainda pede o toque de confirmar instalar (regra do sistema). Index nao mexidos.",
+    "zip": "korvil-kai-computador-v64.zip",
+    "sha256_zip": "d9acf6957f7d0d4ad8c56e13b8efaae9976c99ba35d7b1ad2bec3ec5f2fc647f",
+    "configurado": "KORVIL v64 celular+PC: Setup central no repo + botao Instalar/Atualizar direto no link (abre o app instalado, sem baixar APK separado; Android confirma instalar); mostra nova atualizacao e ativar ou nao; setinhas todas (cima voltou), laterais lista vertical, baixo horizontal com rolagem horizontal, menus holograficos azul neon transparente, menu de cima nao sai sozinho (sem timeout); esquerda index original direto no fundo navegavel sem evolucoes/cristais/botoes salvar/funcoes/lapizinho/x; widget sem lista gigante, so tarefas atuais 3 em 3 min, icones IAs horizontal % debaixo, Kai geral 100% so todas completarem; senha nas configuracoes sem pontinhos: colocar+repetir+confirmar (hash local) + confirmar por digital sem digitar. Index nao mexidos.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 63
+    "versionCode_sincronizado": 64
   },
   "setup": {
     "pasta": "versoes/setup/",
