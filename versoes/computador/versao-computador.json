@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V73 Index da borda esquerda corrigido: fundo nativo da tela inteira, sem cabecalho de pagina, navegavel direto, so xizinho flutuante p/ sair e tocar de novo na esquerda fecha.  celular+PC Barrinha animada de cima DESATIVADA por padrao: nao aparece ao atualizar (chave nova). Configuracao dentro do Kai (popup do corvo e Permissoes: 'Barrinha animada de cima') e por voz ('Kai, ativar barrinha' / 'desativar barrinha'): so aparece se ele ativar; desativar some na hora. Menu/painel de cima, bordas, ponte, contas 80% e tudo da V72 continuam. PC idem: sem barrinha de cima, ativar no menu das bordas. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V74 corrigido: index da borda esquerda vai pra tela inicial NATIVA e entra como FUNDO da tela (nao abre pagina por cima de outro app), navegavel direto, sem cabecalho/X de pagina, setinha esquerda fecha. Barrinha/faixa animada de cima DESATIVADA por padrao de verdade (faixa tambem), so aparece ativando na configuracao do Kai. PC: index tela cheia sem moldura, barrinha desativada. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v73.zip.b64",
-  "versionCode": 73,
-  "versionName": "8.2-korvil",
-  "zip": "korvil-kai-computador-v73.zip",
-  "sha256_zip": "b358d1afeea004c743aa58a5115ad0dd11d3dac0ce96f7b93e67330dfe20498f",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v74.zip.b64",
+  "versionCode": 74,
+  "versionName": "8.3-korvil",
+  "zip": "korvil-kai-computador-v74.zip",
+  "sha256_zip": "de08bc3e76dcae3b380bc3e1682f449f8b769efe5f0fbde701798138726065ac",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 73
+    "versionCode_sincronizado": 74
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

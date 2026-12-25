@@ -866,7 +866,7 @@ class KaiPC:
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
         # v50: animacao/config SO do index igual celular; PC nao duplica
-        self.config["barra_topo"]=False; self.config["torre_k"]=False; self.config["primeira_abertura_guiada"]=False; self._index_aberto=False
+        self.config["barra_topo"]=False; # V74 barrinha desativada padrao self.config["torre_k"]=False; self.config["primeira_abertura_guiada"]=False; self._index_aberto=False
         self.config["configurado_v45"]=True
         _cofre=cofre_ler(); _antigas=self.config.pop("chaves",{}) or {}
         self.config["chaves"]={**_cofre,**_antigas}  # todas juntas, p/ sempre
@@ -1109,7 +1109,7 @@ class KaiPC:
         try: perfil.mkdir(parents=True,exist_ok=True)
         except Exception: pass
         try:
-            proc=subprocess.Popen([exe,"--app="+self.INTERNO_URL,"--window-size=1280,800",
+            proc=subprocess.Popen([exe,"--app="+self.INTERNO_URL,"--start-fullscreen",
                 "--user-data-dir="+str(perfil),"--no-first-run","--disable-features=Translate"])
         except Exception:
             self._esconder_bordas(False); webbrowser.open(self.INTERNO_URL); return
