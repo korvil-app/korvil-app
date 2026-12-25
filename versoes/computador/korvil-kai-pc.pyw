@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v53 (6.2-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v54 (6.3-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,14 +40,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 53
-VERSION_NAME = "6.2-korvil"
+VERSION_CODE = 54
+VERSION_NAME = "6.3-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v53.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v54.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -385,7 +385,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v53", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v54", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -977,6 +977,12 @@ class KaiPC:
                          insertbackground="#00f5d4", relief="flat",
                          font=("Segoe UI", 12))
         campo.pack(fill="x", padx=14, pady=8, ipady=5)
+        tk.Label(janela, text="Repete a senha para confirmar (pontinhos):",
+                 bg="#0b0018", fg="#e8e0ff").pack(padx=14)
+        campo2 = tk.Entry(janela, show="•", bg="#150330", fg="#ffffff",
+                         insertbackground="#00f5d4", relief="flat",
+                         font=("Segoe UI", 12))
+        campo2.pack(fill="x", padx=14, pady=8, ipady=5)
         estado = tk.Label(janela, text=("Código já criado neste PC."
                           if self.config.get("codigo_korvil_hash")
                           else "Nenhum código ainda neste PC."),
@@ -985,10 +991,13 @@ class KaiPC:
         def salvar():
             codigo = campo.get()
             if len(codigo) < 4:
-                estado.configure(text="Código curto demais. Pelo menos 4.")
+                estado.configure(text="Senha curta demais. Pelo menos 4.")
                 return
+            if codigo != campo2.get():
+                estado.configure(text="As duas senhas nao sao iguais.")
+                campo2.delete(0, "end"); return
             definir_codigo_korvil(self.config, codigo)
-            campo.delete(0, "end")
+            campo.delete(0, "end"); campo2.delete(0, "end")
             estado.configure(text="Código salvo como hash local, Criador.")
         def conferir():
             ok = conferir_codigo_korvil(self.config, campo.get())
@@ -1003,22 +1012,39 @@ class KaiPC:
         tk.Label(janela, text="Padrão próprio do KORVIL (clica nos pontinhos "
                  "na tua ordem; padrão do Windows fica manual):",
                  bg="#0b0018", fg="#e8e0ff", wraplength=340).pack(padx=14, pady=(8, 2))
-        padrao = []
+        padrao = []; padrao_primeiro = []; botoes_ponto = {}
         grade = tk.Frame(janela, bg="#0b0018"); grade.pack(pady=4)
+        def tocar_ponto(n):
+            if n in padrao: return
+            padrao.append(n); botoes_ponto[n].configure(text="●", fg="#00e5ff")
+            estado.configure(text=f"Pontinhos: {len(padrao)}")
         for lin in range(3):
             for col in range(3):
                 numero = lin * 3 + col + 1
-                tk.Button(grade, text="●", width=4,
-                          command=lambda n=numero: padrao.append(n),
+                b = tk.Button(grade, text="○", width=4,
+                          command=lambda n=numero: tocar_ponto(n),
                           bg="#150330", fg="#00f5d4", relief="flat",
-                          font=("Segoe UI", 14)).grid(row=lin, column=col, padx=4, pady=4)
+                          font=("Segoe UI", 14))
+                b.grid(row=lin, column=col, padx=4, pady=4)
+                botoes_ponto[numero] = b
+        def limpar_pontos():
+            padrao.clear()
+            for b in botoes_ponto.values(): b.configure(text="○")
         def salvar_padrao():
             if len(padrao) < 4:
                 estado.configure(text="Clica em pelo menos 4 pontinhos.")
                 return
+            if not padrao_primeiro:
+                padrao_primeiro.extend(padrao); limpar_pontos()
+                estado.configure(text="Desenha o mesmo padrao de novo.")
+                return
+            if padrao != padrao_primeiro:
+                padrao_primeiro.clear(); limpar_pontos()
+                estado.configure(text="Padroes diferentes. Comeca de novo.")
+                return
             definir_codigo_korvil(self.config,
                                   "padrao:" + "".join(map(str, padrao)))
-            padrao.clear()
+            padrao_primeiro.clear(); limpar_pontos()
             estado.configure(text="Padrão salvo como hash local, Criador.")
         def conferir_padrao():
             ok = conferir_codigo_korvil(
