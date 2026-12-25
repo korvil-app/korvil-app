@@ -1,0 +1,13 @@
+{
+  "nome": "KORVIL - permissao total permanente do dono",
+  "versao": "V89",
+  "ordem_do_dono": "Se eu falar para fazer, ja e para ter permissao total. Nao quero que nunca mais fique perguntando permissao para nada.",
+  "regra": "Permissao total, geral e para sempre, registrada pelo dono: trabalhar direto em todos os repositorios das contas dele (sistemak e korvil-app) e no app KORVIL celular+PC, sem pedir permissao de novo no chat/app para o que ele mandar fazer. Criar/atualizar arquivos, index unico, GitHub Pages, workflows, versoes e atualizacoes por cima.",
+  "limites_do_dono": [
+    "Nunca apagar, duplicar ou substituir versoes antigas; nova versao entra como arquivo/copia nova. Excecao: duplicado que ele explicitamente mandar excluir.",
+    "Nunca colocar dados pessoais, dados de alunos/clientes, conteudo interno/privado, chaves, senhas ou tokens em repositorio publico, codigo ou versao de cliente. Chaves/senhas so no aparelho/PC dele, no cofre.",
+    "Cliente recebe so a versao liberada."
+  ],
+  "honesto_sistema": "Este arquivo registra a ordem do dono e evita pedir de novo no chat/app. Ele NAO desliga cartoes Permitir/Recusar do sistema Muse/Android/Windows, que sao do sistema e podem aparecer; recusa num cartao nao e contornada.",
+  "sem_segredos": true
+}
