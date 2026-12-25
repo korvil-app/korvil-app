@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V68 celular+PC Rede Mesh+Sistema Espelho mesmo Wi-Fi: descobre sozinho, pareia uma vez com codigo 6 digitos, sincroniza agenda/rotinas/tarefas e estado sem chaves/cofre, controle remoto de cada um (celular controla PC e PC controla celular por voz), mexer numa versao atualiza a outra automaticamente, cada plataforma do seu jeito sem mudar a forma. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V69 celular+PC Ponte Kai->K-A.I: fala 'Kai, manda pro K-A.I criar tal coisa' e o comando entra numa fila salva nos dois (sincroniza pela Mesh), tenta executar no aparelho com as APIs dele + offline, status da fila por voz, 'copia fila do K-A.I'/'compartilha fila' deixa pronto pra colar no chat do K-A.I executar de verdade. Honesto: K-A.I aqui nao tem API propria, nenhuma API inventada, Kai nao manda sozinho pra ca. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v68.zip.b64",
-  "versionCode": 68,
-  "versionName": "7.7-korvil",
-  "zip": "korvil-kai-computador-v68.zip",
-  "sha256_zip": "e4043035905991ebb64cfd2312cf67165f8ed2eaebdc43f85074d4fe63d4117a",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v69.zip.b64",
+  "versionCode": 69,
+  "versionName": "7.8-korvil",
+  "zip": "korvil-kai-computador-v69.zip",
+  "sha256_zip": "9cace5fe15dee9173bcebb1396d9c82fff7bc1c1946bd5718a321621e604440d",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 68
+    "versionCode_sincronizado": 69
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

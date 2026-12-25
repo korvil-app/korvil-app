@@ -149,6 +149,10 @@ final class ComandosKai {
      */
     static boolean executar(Context contexto, String frase, String original,
                             Consumer<String> falar) {
+        String daPonte = PonteKai.responder(contexto, frase, original);
+        if (daPonte != null) { falar.accept(daPonte); return true; }
+        String doMesh = MeshKai.responder(contexto, frase, original);
+        if (doMesh != null) { falar.accept(doMesh); return true; }
         String daAtivacao = AtivacaoVoz.responder(contexto, frase);
         if (daAtivacao != null) { falar.accept(daAtivacao); return true; }
         String doGesto = GestosKai.responder(contexto, frase);

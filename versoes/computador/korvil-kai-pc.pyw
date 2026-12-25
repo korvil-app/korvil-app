@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 68
-VERSION_NAME = "7.7-korvil"
+VERSION_CODE = 69
+VERSION_NAME = "7.8-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -412,6 +412,45 @@ def ativacao_responder(config,texto,app=None):
 
 # ---------- v68 Rede Mesh + Sistema Espelho + controle remoto ----------
 import socket as _socket, uuid as _uuid
+
+# ---------- v69 ponte Kai -> K-A.I (sem API inventada) ----------
+def _ponte_linhas(config):
+    return "\n".join("|".join([str(i.get(k,"")) for k in ("id","origem","estado","texto")]) for i in config.get("ponte_kai_v69",[]))
+def _mesclar_ponte(config,linhas):
+    itens=config.setdefault("ponte_kai_v69",[]); ids={i.get("id") for i in itens}
+    for linha in (linhas or "").splitlines():
+        q=linha.split("|",3)
+        if len(q)==4 and q[0] not in ids:
+            itens.append({"id":q[0],"origem":q[1],"estado":q[2],"texto":q[3]}); ids.add(q[0])
+    salvar_json(ARQ_CONFIG,config)
+def _ponte_texto(config):
+    pend=[i for i in config.get("ponte_kai_v69",[]) if i.get("estado")!="concluido"]
+    if not pend: return "Fila do K-A.I vazia, Criador."
+    return "Comandos pro K-A.I (ponte Kai V69):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
+def ponte_responder(config,texto):
+    f=normalizar(texto)
+    if not any(k in f for k in ("k-a.i","k a i","ponte","fila de comando","fila do kai")): return None
+    if "copia" in f or "copiar" in f:
+        txt=_ponte_texto(config)
+        try:
+            import tkinter as _tk; r=_tk.Tk(); r.withdraw(); r.clipboard_clear(); r.clipboard_append(txt); r.update(); r.destroy()
+            return "Fila copiada, Criador. Cola la no chat do K-A.I que ele executa."
+        except Exception: return txt
+    if any(k in f for k in ("conclui","feito","limpa")):
+        n=0
+        for i in config.setdefault("ponte_kai_v69",[]):
+            if i.get("estado")!="concluido": i["estado"]="concluido"; n+=1
+        salvar_json(ARQ_CONFIG,config); return f"{n} comando(s) marcado(s) concluido(s) na ponte, Criador."
+    if "fila" in f or "status" in f:
+        return _ponte_texto(config)+"\nPonte: sem API do K-A.I, a fila fica salva aqui e no celular pela Mesh; fala 'copia fila do K-A.I' e cola la que ele faz."
+    cmd=re.sub(r"(?i)^.*?(manda|passa|envia|comando|pede)r?( pro| para o| pra| ao)? k[- ]?a\.?i\.?[: ]*","",texto).strip()
+    if len(cmd)<3 or cmd.lower()==texto.strip().lower():
+        return "Fala assim, Criador: Kai, manda pro K-A.I criar tal coisa. Eu guardo na fila, tento aqui com tuas APIs e offline, e a fila vai pronta pra colar la."
+    config.setdefault("ponte_kai_v69",[]).append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente","texto":cmd})
+    salvar_json(ARQ_CONFIG,config)
+    pend=sum(1 for i in config["ponte_kai_v69"] if i.get("estado")!="concluido")
+    return f"Guardado na fila pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Sem API dele eu nao mando sozinho; fala 'copia fila do K-A.I' e cola la."
+
 MESH_UDP=47681; MESH_TCP=47682; _mesh_app=None
 def _mesh_codigo(config):
     c=config.setdefault("mesh_v68",{})
@@ -427,7 +466,7 @@ def _mesclar_agenda(config,linhas):
             itens.append({"dono":q[0],"tipo":q[1],"quando":q[2],"texto":q[3],"status":q[4],"ts":q[5]}); vistos.add(tuple(q[:4]))
     salvar_json(ARQ_CONFIG,config)
 def _mesh_estado(config):
-    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config)}
+    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config)}
     try:
         from PIL import ImageGrab
         import io
@@ -451,7 +490,7 @@ def _mesh_atender(config,conn):
         elif not c.get("token_aceito") or req.get("token")!=c.get("token_aceito"):
             resp={"ok":False,"erro":"nao pareado"}
         elif tipo=="sync":
-            _mesclar_agenda(config,req.get("agenda","")); resp={"ok":True,"estado":_mesh_estado(config)}
+            _mesclar_agenda(config,req.get("agenda","")); _mesclar_ponte(config,req.get("ponte","")); resp={"ok":True,"estado":_mesh_estado(config)}
         elif tipo=="comando":
             cmd=req.get("comando",""); resp_txt=None
             if _mesh_app is not None:
@@ -527,7 +566,7 @@ def mesh_responder(config,texto):
         if r and r.get("ok"):
             e=r.get("estado",{}); return f"Espelho do celular, Criador: {e.get('nome','celular')} V{e.get('versao','?')} ({e.get('modelo','')}), agenda sincronizada. Pra comandar: Kai, controlar celular ..."
         return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no celular e pareado uma vez."
-    r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config)})
+    r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config)})
     if r and r.get("ok"):
         _mesclar_agenda(config,r.get("estado",{}).get("agenda",""))
         return f"Rede Mesh ativa, Criador: celular visto no mesmo Wi-Fi, agenda/tarefas sincronizadas dos dois lados. Codigo deste computador: {_mesh_codigo(config)}."
@@ -1699,6 +1738,8 @@ class KaiPC:
             self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        _po=ponte_responder(self.config,texto)
+        if _po: return _po
         _me=mesh_responder(self.config,texto)
         if _me: return _me
         _at=ativacao_responder(self.config,texto,self)
