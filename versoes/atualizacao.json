@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 51,
-    "versionName": "6.0-korvil",
+    "versionCode": 52,
+    "versionName": "6.1-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v51.apk.b64",
-    "sha256_apk": "49e0f16ed44527b07f5073c1990ea85361bb86203b56f91477cb4aac7f3dbd8d",
+    "apk_b64": "korvil-v52.apk.b64",
+    "sha256_apk": "f5811d5baef5d30e2278bc88e1b8d0a030f8c8737129893eb552a0931e903b67",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 51,
-    "versionName": "6.0-korvil",
+    "versionCode": 52,
+    "versionName": "6.1-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v50.zip",
-    "sha256_zip": "555fa7a4f53d787835df68dcb80122b8c34c18523ce6b5b3a3168d84008f31c1",
-    "configurado": "KORVIL v50 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
+    "zip": "korvil-kai-computador-v52.zip",
+    "sha256_zip": "1cd8e3e97cc69bd3bf15c53576632d7fb5e6680168773cbe4c642df5c69d4054",
+    "configurado": "KORVIL v52 PC+celular sincronizados: configuracao VISIVEL Ativar funcao nativa KORVIL (padrao LIGADA) no topo das Configuracoes, no popup do Kai (Nativo + lista + geral) e dentro do painel de cima; ligada barra opaca unica/painel substituem o nativo sem duplicar, desligada somem na hora e o nativo volta; ao ligar guia exibir sobre outros apps + acessibilidade. PC: mesmo interruptor no botao direito da bola, menu das bordas e janela Configuracao da funcao nativa. Inclui v51 barra opaca + v50 cofre/chaves.",
     "instalador": "Instalar-KORVIL.pyw janela grande v50"
   },
   "como_publicar_nova_versao": [

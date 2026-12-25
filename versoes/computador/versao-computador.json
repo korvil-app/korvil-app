@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL v51 PC+celular sincronizados: menu de cima sem bagunca/duplicar - barra KORVIL 100% opaca unica (status+evolucao na mesma barra, sem faixa separada, sem setinha/linha separadas) escondendo os icones nativos; tocar/arrastar na barra abre painel KORVIL opaco desde o topo substituindo o painel nativo (sem botao painel do Android); so animacoes do app. PC: sem barra de cima sobre abas, menu opaco unico. Inclui v50 cofre/chaves.",
+  "notas": "KORVIL v52 PC+celular sincronizados: configuracao VISIVEL Ativar funcao nativa KORVIL (padrao LIGADA) no topo das Configuracoes, no popup do Kai (Nativo + lista + geral) e dentro do painel de cima; ligada barra opaca unica/painel substituem o nativo sem duplicar, desligada somem na hora e o nativo volta; ao ligar guia exibir sobre outros apps + acessibilidade. PC: mesmo interruptor no botao direito da bola, menu das bordas e janela Configuracao da funcao nativa. Inclui v51 barra opaca + v50 cofre/chaves.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v51.zip.b64",
-  "versionCode": 51,
-  "versionName": "6.0-korvil",
-  "zip": "korvil-kai-computador-v51.zip",
-  "sha256_zip": "80e077102e6793e16a3b68177ce08c6cbbefa666fada0a126eb269a683e055b8",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v52.zip.b64",
+  "versionCode": 52,
+  "versionName": "6.1-korvil",
+  "zip": "korvil-kai-computador-v52.zip",
+  "sha256_zip": "1cd8e3e97cc69bd3bf15c53576632d7fb5e6680168773cbe4c642df5c69d4054",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 51
+    "versionCode_sincronizado": 52
   },
-  "instalador": "Instalar-KORVIL.pyw (janela grande v51)"
+  "instalador": "Instalar-KORVIL.pyw (janela grande v52)"
 }

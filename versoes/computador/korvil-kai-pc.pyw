@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v51 (6.0-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v52 (6.1-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,18 +40,18 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 51
-VERSION_NAME = "6.0-korvil"
+VERSION_CODE = 52
+VERSION_NAME = "6.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v51.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v52.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
+PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
 
 
 # ---------- v50: parser de chaves (varios formatos, testado) ----------
@@ -385,7 +385,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v51", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v52", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -461,6 +461,9 @@ class KaiPC:
     def _menu(self, ev):
         m = self.tk.Menu(self.root, tearoff=0, bg="#0b0018", fg="#f2ecff")
         m.add_command(label="⚡ Abrir aplicativo KORVIL", command=self.abrir_janela_app)
+        m.add_checkbutton(label="Função nativa KORVIL (bordas/menu)", onvalue=True, offvalue=False,
+                          variable=self._var_nativa(), command=lambda:self.alternar_funcao_nativa(self._var_nativa().get()))
+        m.add_command(label="⚙ Configuração da função nativa", command=self.abrir_config_funcao_nativa)
         m.add_command(label="Abrir/fechar chat", command=lambda: self.fechar_chat() if self.chat_aberto else self.abrir_chat())
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
@@ -547,6 +550,11 @@ class KaiPC:
     def _esconder_bordas(self,esconder):
         """Dentro do index KORVIL: sem bordas, sem setinhas, sem bola."""
         self._index_aberto=bool(esconder)
+        if not esconder and not self.config.get("funcao_nativa",True):
+            esconder=True  # bordas nao voltam; bola sim (abaixo)
+            try:
+                if not self.chat_aberto: self.root.deiconify(); self.root.lift()
+            except Exception: pass
         for strip in list(getattr(self,"_linhas",[])):
             try: strip.withdraw() if esconder else strip.deiconify()
             except Exception: pass
@@ -557,7 +565,7 @@ class KaiPC:
             try: m.withdraw() if esconder else m.deiconify()
             except Exception: pass
         try:
-            if esconder: self.root.withdraw()
+            if self._index_aberto: self.root.withdraw()
             elif not self.chat_aberto: self.root.deiconify(); self.root.lift()
         except Exception: pass
     def _preparar_iniciar_windows(self):
@@ -573,6 +581,41 @@ class KaiPC:
         self.config["voz_ligada"]=not self.config.get("voz_ligada",True); salvar_json(ARQ_CONFIG,self.config)
         self.responder("🔊 Voz ligada. Chame: Kai." if self.config["voz_ligada"] else "🔇 Voz desligada. Só mensagens, sem falar.")
         if self.config["voz_ligada"]: threading.Thread(target=self._iniciar_escuta,daemon=True).start()
+    def _var_nativa(self):
+        if not hasattr(self,"_nativa_var"):
+            self._nativa_var=self.tk.BooleanVar(value=bool(self.config.get("funcao_nativa",True)))
+        self._nativa_var.set(bool(self.config.get("funcao_nativa",True)))
+        return self._nativa_var
+    def alternar_funcao_nativa(self,ligado=None):
+        """v52: liga/desliga bordas/menu KORVIL na hora. Padrao ligada.
+        Desligada: some tudo das bordas; Windows volta ao normal."""
+        if ligado is None: ligado=not self.config.get("funcao_nativa",True)
+        self.config["funcao_nativa"]=bool(ligado); salvar_json(ARQ_CONFIG,self.config)
+        if hasattr(self,"_nativa_var"): self._nativa_var.set(bool(ligado))
+        if ligado:
+            if not getattr(self,"_linhas",None): self._criar_bordas()
+            if not getattr(self,"_index_aberto",False): self._esconder_bordas(False)
+            self.responder("✅ Função nativa KORVIL LIGADA: bordas/menu ativos.")
+        else:
+            self._fechar_menu()
+            for strip in list(getattr(self,"_linhas",[])):
+                try: strip.destroy()
+                except Exception: pass
+            for win_b in list(getattr(self,"_setas",{}).values()):
+                try: win_b[0].destroy()
+                except Exception: pass
+            self._linhas=[]; self._setas={}
+            self.responder("○ Função nativa KORVIL DESLIGADA: bordas/menu sumiram.")
+    def abrir_config_funcao_nativa(self):
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — função nativa"); win.attributes("-topmost",True)
+        win.configure(bg="#050b14"); win.geometry("560x360")
+        self.tk.Label(win,text="⚡ Função nativa KORVIL",bg="#050b14",fg="#00f5ff",font=("Segoe UI",16,"bold")).pack(padx=16,pady=(16,6),anchor="w")
+        self.tk.Label(win,text="Padrão: LIGADA.\nLigada: bordas neon externas + menus KORVIL por cima, sem cobrir janelas/abas.\nDesligada: bordas e menus somem na hora e o Windows fica normal.\n\nNo PC não precisa permissão especial; no celular a mesma função pede, uma vez, exibir sobre outros apps + acessibilidade.",bg="#050b14",fg="#f2ecff",font=("Segoe UI",11),justify="left",wraplength=520).pack(padx=16,anchor="w")
+        self.tk.Checkbutton(win,text="Ativar função nativa KORVIL",variable=self._var_nativa(),
+            command=lambda:self.alternar_funcao_nativa(self._var_nativa().get()),
+            bg="#03263F",fg="#00f5ff",selectcolor="#762ed0",activebackground="#03263F",activeforeground="#ffffff",font=("Segoe UI",13,"bold"),padx=10,pady=10).pack(fill="x",padx=16,pady=14)
+        self.tk.Button(win,text="Abrir index/configurações KORVIL (igual celular)",command=lambda:(win.destroy(),self.abrir_janela_app()),bg="#762ed0",fg="white",relief="flat",pady=10).pack(fill="x",padx=16,pady=4)
+        self.tk.Button(win,text="✕ Fechar",command=win.destroy,bg="#062A44",fg="white",relief="flat",pady=8).pack(fill="x",padx=16,pady=4)
     def abrir_configuracoes(self):
         # v50: configuracao SO a do index igual ao celular (sem tela duplicada PC)
         self.abrir_janela_app()
@@ -580,7 +623,7 @@ class KaiPC:
         self._menus={}; self._setas={}; self._linhas=[]; self._menu_aberto=None; self._menu_timer=None
         self._evolucoes=self.config.get("evolucoes",[])
         # v47: SEM barra superior sobre abas/janelas. So linhas externas.
-        if self.config.get("bordas_neon",True): self._criar_bordas()
+        if self.config.get("funcao_nativa",True) and self.config.get("bordas_neon",True): self._criar_bordas()
         self._tick_v45()
     def _janela(self,w,h,x,y):
         t=self.tk.Toplevel(self.root); t.overrideredirect(True); t.attributes("-topmost",True)
@@ -625,13 +668,13 @@ class KaiPC:
         win,b,seta=self._setas[lado]; b.configure(text="✕",fg="#ffffff",bg="#762ed0")
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         w,h,x,y={"cima":(min(560,sw-20),300,(sw-min(560,sw-20))//2,46),"baixo":(min(560,sw-20),260,(sw-min(560,sw-20))//2,sh-284),"esquerda":(300,min(520,sh-80),22,(sh-min(520,sh-80))//2),"direita":(300,min(520,sh-80),sw-322,(sh-min(520,sh-80))//2)}[lado]
-        m=self._janela(w,h,x,y); m.attributes("-alpha",1.0); m.configure(bg="#02182E", # v51 menu opaco unico
+        m=self._janela(w,h,x,y); m.attributes("-alpha",1.0); m.configure(bg="#02182E", # v52 menu opaco unico
             highlightbackground="#00e5ff",highlightthickness=2)
         self._menus[lado]=m
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⚡ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=[("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         for rot,cmd in itens:
             self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#062A44",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
