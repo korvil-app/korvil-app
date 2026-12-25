@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V98</title>
+<title>KORVIL — Setup V99</title>
 <meta name="theme-color" content="#000000">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
@@ -40,15 +43,15 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V98 · instala e atualiza por cima, sem desinstalar</p>
+<p class="sub" id="versao">Setup V99 · instala e atualiza por cima, sem desinstalar</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
-Celular<small id="subCelular">mesmo KORVIL no celular</small>
+Celular<small id="subCelular">abre o já instalado, sem baixar</small>
 </button>
 <button type="button" id="btnComputador" aria-label="Computador">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>
-Computador<small id="subComputador">Versão Windows</small>
+Computador<small id="subComputador">abre o já instalado, sem baixar</small>
 </button>
 </div>
 <p id="estado" role="status" aria-live="polite">Conferindo atualização…</p>
@@ -58,20 +61,28 @@ Computador<small id="subComputador">Versão Windows</small>
 <p><a id="abrirInstalado" href="intent:#Intent;package=br.com.korvil.kl.telinha;end" style="display:block;text-align:center;background:rgba(0,229,255,.15);border:1px solid #00e5ff;border-radius:14px;padding:16px;color:#fff;font-weight:900;text-decoration:none">Abrir meu KORVIL já atualizado</a></p>
 <p>Se não abrir, abre o ícone do KORVIL na tela do celular: ele carrega o index novo do repositório sozinho.</p>
 <p><b>Primeira vez neste celular, ou função nativa nova pedindo molde novo:</b> aí sim baixa o molde uma vez.</p>
-<p><a href="#" id="baixarMolde" style="color:#7fe7ff;font-weight:900">Baixar o molde (só primeira vez / função nativa nova)</a></p>
+<p><a href="#" id="baixarMolde" style="color:#7fe7ff;font-weight:900">Primeira vez, ainda não tenho instalado — baixar o molde</a></p>
+</section>
+<section class="ajuda" id="painelComputador" style="display:none">
+<h2>Você já tem o KORVIL instalado neste computador?</h2>
+<p><b>Já tenho instalado (normal):</b> não baixa programa de novo. O instalado é só o molde; o conteúdo novo já está no repositório e entra direto nele.</p>
+<p><a href="../../app/index.html" style="display:block;text-align:center;background:rgba(0,229,255,.15);border:1px solid #00e5ff;border-radius:14px;padding:16px;color:#fff;font-weight:900;text-decoration:none">Abrir meu KORVIL já atualizado</a></p>
+<p>Se não abrir, abre o ícone do KORVIL na área de trabalho: ele carrega o index novo do repositório sozinho.</p>
+<p><b>Primeira vez neste computador, ainda não tenho instalado:</b> aí sim baixa o molde uma vez.</p>
+<p><a href="#" id="baixarMoldePc" style="color:#7fe7ff;font-weight:900">Primeira vez, ainda não tenho instalado — baixar o molde</a></p>
 </section>
 <section class="ajuda" id="ajudaCelular">
 <h2>Baixou e não instalou por cima? É um destes 4 motivos:</h2>
-<div class="passo"><b>1) “App não instalado” / conflito com app existente</b> — o KORVIL que já está no celular foi assinado com outra chave. O Android proíbe atualizar por cima com assinatura diferente. A assinatura certa é a universal móvel KORVIL, clonável para todas as contas dele, nenhuma fixa em conta/versão — a V97 já vem com ela. <b>Troca única, só desta vez:</b> se tiver chaves no cofre do app antigo, abre ele e exporta/anota antes. Depois: Configurar → Apps → KORVIL → <b>Desinstalar</b> (só o KORVIL). Volta aqui, toca em <b>Celular</b> e instala a V98. Da V98 em diante, atualiza por cima normal, sem desinstalar nunca mais.</div>
+<div class="passo"><b>1) “App não instalado” / conflito com app existente</b> — o KORVIL que já está no celular foi assinado com outra chave. O Android proíbe atualizar por cima com assinatura diferente. A assinatura certa é a universal móvel KORVIL, clonável para todas as contas dele, nenhuma fixa em conta/versão — o molde atual já vem com ela. <b>Troca única, só desta vez:</b> se tiver chaves no cofre do app antigo, abre ele e exporta/anota antes. Depois: Configurar → Apps → KORVIL → <b>Desinstalar</b> (só o KORVIL). Volta aqui, toca em <b>Celular</b> e instala o molde. Daí em diante, atualiza por cima normal, sem desinstalar nunca mais.</div>
 <p><b>2) Play Protect bloqueou</b> — toca em <b>Mais detalhes → Instalar mesmo assim</b>.</p>
-<p><b>3) Permissão de instalar</b> — se pedir, permite instalar apps pelo navegador (Chrome) e volta aqui, toca em <b>Celular</b> de novo.</p>
+<p><b>3) Permissão de instalar</b> — se pedir, permite instalar apps pelo navegador (Chrome) e volta aqui e toca na opção de primeira vez de novo.</p>
 <p><b>4) Sem espaço</b> — libera espaço (lixeira, vídeos) e tenta de novo. O molde tem menos de 1 MB.</p>
-<p>Este setup confere o arquivo baixado (tamanho e código de verificação) antes de entregar. Se der erro de download, a tela mostra o erro exato aqui em cima — é só tocar em <b>Celular</b> de novo, pode tentar quantas vezes precisar.</p>
+<p>Este setup confere o arquivo baixado (tamanho e código de verificação) antes de entregar. Se der erro de download, a tela mostra o erro exato aqui em cima — é só tocar na opção de primeira vez de novo.</p>
 </section>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V98 — SÓ Celular e Computador.
+/* KORVIL Setup V99 — SÓ Celular e Computador.
    Correções V97 (download acontecia, instalar por cima falhava):
    - NÃO marca "instalado" antes da hora (bug: localStorage marcava a
      versão como instalada no clique e o setup nunca tentava de novo).
@@ -100,11 +111,11 @@ var outro=aparelho==='celular'?'computador':'celular';
 var nome={celular:'celular',computador:'computador'};
 btnCel.classList.toggle('aqui',aparelho==='celular');
 btnPc.classList.toggle('aqui',aparelho==='computador');
-document.getElementById('subCelular').textContent=aparelho==='celular'?'Este aparelho · APK':'Outro aparelho';
-document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · Windows':'Outro aparelho';
+document.getElementById('subCelular').textContent=aparelho==='celular'?'Este aparelho · abre sem baixar':'Outro aparelho';
+document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · abre sem baixar':'Outro aparelho';
 document.getElementById('ajudaCelular').style.display=aparelho==='celular'?'':'none';
 try{localStorage.removeItem('korvil-setup-instalado');}catch(e){}
-var cfg={versionCode:98,versionName:'10.7-korvil',
+var cfg={versionCode:99,versionName:'10.8-korvil',
  celular:{b64:'../apk/telinha/korvil-v98.apk.b64',nomeArq:'korvil-v98.apk',sha256:'',tipo:'application/vnd.android.package-archive'},
  computador:{b64:'../computador/korvil-kai-computador-v98.zip.b64',nomeArq:'korvil-kai-computador-v98.zip',sha256:'',tipo:'application/zip'}};
 function aplicar(m,base){
@@ -166,9 +177,16 @@ function tocar(alvo){
   document.getElementById('painelCelular').scrollIntoView({behavior:'smooth'});
   return;
  }
- baixarCerto();
+ document.getElementById('painelComputador').style.display='';
+ estado('Já tem instalado? Toca em “Abrir meu KORVIL já atualizado” — sem baixar nada. Só baixa o molde na primeira vez.');
+ document.getElementById('painelComputador').scrollIntoView({behavior:'smooth'});
 }
-document.getElementById('baixarMolde').addEventListener('click',function(e){e.preventDefault();baixarCerto();});
+function confirmarMolde(e){e.preventDefault();
+ if(confirm('Baixar o molde só se for a primeira vez neste aparelho, ainda sem o KORVIL instalado. Se já tem instalado, cancela: não precisa baixar nada. Baixar mesmo assim?'))baixarCerto();
+ else estado('Cancelado. Nada foi baixado. Toca em “Abrir meu KORVIL já atualizado”.');
+}
+document.getElementById('baixarMoldePc').addEventListener('click',confirmarMolde);
+document.getElementById('baixarMolde').addEventListener('click',confirmarMolde);
 btnCel.addEventListener('click',function(){tocar('celular');});
 btnPc.addEventListener('click',function(){tocar('computador');});
 var baseSetup=new URL('./',location.href).href;
@@ -176,9 +194,9 @@ Promise.allSettled([
  baixarJSON(new URL('../atualizacao.json',baseSetup).href).then(function(m){aplicar(m,new URL('../',baseSetup).href);}),
  baixarJSON(new URL('setup.json',baseSetup).href).then(function(m){aplicar(m,baseSetup);})
 ]).then(function(){
- document.getElementById('versao').textContent='Setup V'+cfg.versionCode+' · instala e atualiza por cima, sem desinstalar';
+ document.getElementById('versao').textContent='Setup V'+cfg.versionCode+' · já instalado abre direto, sem baixar APK';
  estado('Este aparelho: '+nome[aparelho]+'. Toca em '+(aparelho==='celular'?'Celular':'Computador')
-  +' para baixar/atualizar a V'+cfg.versionCode+' aqui. Pode tocar quantas vezes precisar.');
+  +' para abrir o KORVIL já instalado e atualizado (V'+cfg.versionCode+'), sem baixar nada.');
 });
 })();
 </script>
