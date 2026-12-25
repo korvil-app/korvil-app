@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Setup KORVIL</title>
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
 .card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:28px 20px;box-sizing:border-box}
@@ -7,18 +7,18 @@ button.btn,a.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;
 a.sec{background:#12203a;font-size:16px}
 #status{margin-top:16px;padding:14px;border-radius:14px;background:#07182b;border:1px solid #00f5d4;color:#c8fff4;font-weight:700;line-height:1.5;display:none}
 #ver{color:#00f5d4;font-weight:800}</style></head>
-<body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">…</p>
+<body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">V76</p>
 <button class="btn" id="principal">Instalar</button>
 <div id="status"></div>
-<button class="btn sec" id="mobileEspelhada">📱 Mobile espelhada</button>
-<button class="btn sec" id="pcEspelhado">💻 Computador espelhado</button>
+<a class="btn" id="mobileEspelhada" href="Setup-KORVIL.pyw" download>📱 Mobile espelhada (celular no computador)</a>
+<a class="btn" id="pcEspelhado" href="intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;end">💻 Computador espelhado (computador no celular)</a>
 <a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Computador</a>
 <p style="color:#9fd8ff;line-height:1.5">Espelhada só funciona se o KORVIL já estiver instalado no outro aparelho (como ligação): no computador, Mobile espelhada mostra o celular instalado; no celular, Computador espelhado mostra o computador instalado. Já instalado = clicar ativa. Sem instalar no outro, não espelha.</p>
 </div><script>
 var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
 function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
 var versaoNova=0;
-fetch('setup.json').then(function(r){return r.json();}).then(function(s){
+fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
  versaoNova=s.versionCode;
  document.getElementById('ver').textContent='V'+s.versionCode;
 }).catch(function(){document.getElementById('ver').textContent='';});
@@ -33,7 +33,7 @@ async function preparar(){
  if(preparando)return; preparando=true;
  mostrar('Preparando…');
  try{
-  var s=await (await fetch('setup.json')).json();
+  var s=await (await fetch('setup.json?v='+Date.now(),{cache:'no-store'})).json();
   var b64=await (await fetch('../apk/telinha/'+s.celular.apk)).text();
   var bin=atob(b64.trim()); var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
@@ -55,7 +55,7 @@ btn.addEventListener('click',function(){
 });
 
 var ehCelular=/Android|iPhone|iPad/i.test(navigator.userAgent);
-document.getElementById('mobileEspelhada').addEventListener('click',function(){
+document.getElementById('mobileEspelhada').addEventListener('click',function(ev){ev.preventDefault();
  if(ehCelular){mostrar('📱 Mobile espelhada é no computador: abre este Setup no PC e clica em Mobile espelhada. Só espelha se este app já estiver instalado aqui no celular.');return;}
  mostrar('📱 Mobile espelhada: baixando o KORVIL do computador… Abre ele e clica com botão direito na bolinha > Mobile espelhada. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez. Sem instalar no celular, não espelha.');
  var a=document.createElement('a');a.href='Setup-KORVIL.pyw';a.download='Setup-KORVIL.pyw';document.body.appendChild(a);a.click();a.remove();
