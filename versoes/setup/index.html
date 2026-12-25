@@ -10,7 +10,10 @@ a.sec{background:#12203a;font-size:16px}
 <body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">…</p>
 <button class="btn" id="principal">Instalar</button>
 <div id="status"></div>
+<button class="btn sec" id="mobileEspelhada">📱 Mobile espelhada</button>
+<button class="btn sec" id="pcEspelhado">💻 Computador espelhado</button>
 <a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Computador</a>
+<p style="color:#9fd8ff;line-height:1.5">Espelhada só funciona se o KORVIL já estiver instalado no outro aparelho (como ligação): no computador, Mobile espelhada mostra o celular instalado; no celular, Computador espelhado mostra o computador instalado. Já instalado = clicar ativa. Sem instalar no outro, não espelha.</p>
 </div><script>
 var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
 function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
@@ -49,5 +52,18 @@ btn.addEventListener('click',function(){
  window.addEventListener('pagehide',function(){abriu=true;});
  location.href='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
  setTimeout(function(){if(!abriu&&!document.hidden)preparar();},2500);
+});
+
+var ehCelular=/Android|iPhone|iPad/i.test(navigator.userAgent);
+document.getElementById('mobileEspelhada').addEventListener('click',function(){
+ if(ehCelular){mostrar('📱 Mobile espelhada é no computador: abre este Setup no PC e clica em Mobile espelhada. Só espelha se este app já estiver instalado aqui no celular.');return;}
+ mostrar('📱 Mobile espelhada: baixando o KORVIL do computador… Abre ele e clica com botão direito na bolinha > Mobile espelhada. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez. Sem instalar no celular, não espelha.');
+ var a=document.createElement('a');a.href='Setup-KORVIL.pyw';a.download='Setup-KORVIL.pyw';document.body.appendChild(a);a.click();a.remove();
+});
+document.getElementById('pcEspelhado').addEventListener('click',function(){
+ if(!ehCelular){mostrar('💻 Computador espelhado é no celular: abre este Setup no celular e clica em Computador espelhado. Só espelha se o KORVIL já estiver instalado no computador.');return;}
+ mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador… Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
+ var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
+ location.href='intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
 });
 </script></body></html>

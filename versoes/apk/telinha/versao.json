@@ -1,14 +1,14 @@
 {
-  "versionCode": 75,
-  "versionName": "8.4-korvil",
-  "apk": "korvil-v75.apk.b64",
+  "versionCode": 76,
+  "versionName": "8.5-korvil",
+  "apk": "korvil-v76.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "af10908d4d4d00b8b22678af153c16f928eec55e9002bd2ef10959f872cb73d5",
+  "sha256_apk": "5d2353026f5c514e5ce9a164ab187c827cce6aff829daf71b63ebc9885ef7f9c",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V75: modo computador TRAVADO/DESATIVADO por enquanto nos dois: nao aparece, nao sincroniza/mesh/espelho e NAO abre chat automaticamente (PC: sem voz/bordas/mesh ao abrir, so bolinha p/ reativar manual no botao direito; celular: ativar em Permissoes/popup do Kai ou falar Kai, ativar modo computador). Corrigido PC que estava com codigo interno 73 na V74 e se via desatualizado abrindo chat toda hora: agora 75 nos dois. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V76: versao mobile espelhada no Setup do computador + inverso computador espelhado no celular. Clicar/pedir espelho = ativar (ja instalado ativar), sem abrir chat sozinho (ativar modo computador nao abre mais chat). SO espelha se o KORVIL ja estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez, como ligacao; sem instalar no outro, nao espelha e avisa. Setup ganha botoes Mobile espelhada e Computador espelhado (korvil://computador-espelhado). PC menu bolinha idem + janela Mobile espelhada. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v75.apk.b64"
+  "apk_b64": "korvil-v76.apk.b64"
 }

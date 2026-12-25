@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 75
-VERSION_NAME = "8.4-korvil"
+VERSION_CODE = 76
+VERSION_NAME = "8.5-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -717,7 +717,7 @@ def _mesclar_agenda(config,linhas):
             itens.append({"dono":q[0],"tipo":q[1],"quando":q[2],"texto":q[3],"status":q[4],"ts":q[5]}); vistos.add(tuple(q[:4]))
     salvar_json(ARQ_CONFIG,config)
 def _mesh_estado(config):
-    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)}
+    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"instalado":True,"agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)}
     try:
         from PIL import ImageGrab
         import io
@@ -798,7 +798,7 @@ def _mesh_enviar(config,req):
     except Exception: return None
 def mesh_responder(config,texto):
     f=normalizar(texto)
-    if not any(k in f for k in ("mesh","espelho","controle remoto","controlar o celular","controla o celular","parear","sincroniza com o celular","rede local")): return None
+    if not any(k in f for k in ("mesh","espelho","espelhada","espelhado","espelhar","controle remoto","controlar o celular","controla o celular","parear","sincroniza com o celular","rede local")): return None
     if "codigo" in f: return f"Codigo de pareamento deste computador, Criador: {_mesh_codigo(config)}. Fala no celular: Kai, parear mesh {_mesh_codigo(config)}."
     if "parear" in f:
         cod=re.sub(r"\D","",texto)
@@ -813,11 +813,22 @@ def mesh_responder(config,texto):
         if len(cmd)<3 or cmd.lower()==texto.strip().lower(): return "Fala assim, Criador: Kai, controlar celular ativar camera. Ou: abrir evolucoes no celular."
         r=_mesh_enviar(config,{"tipo":"comando","comando":cmd})
         return f"Celular respondeu, Criador: {r.get('resposta','feito.')}" if r else "Celular nao respondeu, Criador. Mesmo Wi-Fi e pareado?"
-    if "espelho" in f:
+    if "espelh" in f:
+        # V76 mobile espelhada: pedir = ativar (ja instalado ativar),
+        # sem abrir chat sozinho. So espelha se app instalado no celular.
+        config["modo_computador_v75"]=True; salvar_json(ARQ_CONFIG,config)
+        if _mesh_app is not None: mesh_ligar(_mesh_app)
+        if "computador espelhado" in f or "espelho do computador" in f:
+            r=_mesh_enviar(config,{"tipo":"comando","comando":"espelho do computador"})
+            return f"Celular respondeu, Criador: {r.get('resposta','computador espelhado no celular.')}" if r else "Nao espelhou, Criador: so espelha se o app KORVIL ja estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez."
         r=_mesh_enviar(config,{"tipo":"espelho"})
         if r and r.get("ok"):
-            e=r.get("estado",{}); return f"Espelho do celular, Criador: {e.get('nome','celular')} V{e.get('versao','?')} ({e.get('modelo','')}), agenda sincronizada. Pra comandar: Kai, controlar celular ..."
-        return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no celular e pareado uma vez."
+            e=r.get("estado",{})
+            if _mesh_app is not None:
+                try: _mesh_app.root.after(0, lambda: _mesh_app.abrir_mobile_espelhada(e))
+                except Exception: pass
+            return f"Mobile espelhada ativada, Criador: {e.get('nome','celular')} V{e.get('versao','?')} ({e.get('modelo','')}) instalado, agenda sincronizada. Pra comandar: Kai, controlar celular ..."
+        return "Nao espelhou, Criador: so espelha se o app KORVIL ja estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez (como ligacao). Sem instalar no celular, nao espelha."
     r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)})
     if r and r.get("ok"):
         _mesclar_agenda(config,r.get("estado",{}).get("agenda","")); _mesclar_creditos(config,r.get("estado",{}).get("creditos",""))
@@ -1043,6 +1054,8 @@ class KaiPC:
                           variable=self._var_nativa(), command=lambda:self.alternar_funcao_nativa(self._var_nativa().get()))
         m.add_command(label="⚙ Configuração da função nativa", command=self.abrir_config_funcao_nativa)
         m.add_command(label=("🔒 Modo computador: TRAVADO/DESATIVADO (tocar reativa)" if not self.config.get("modo_computador_v75",False) else "✅ Modo computador: ATIVADO (tocar trava/desativa)"), command=self.alternar_modo_computador)
+        m.add_command(label="📱 Mobile espelhada (celular aqui)", command=lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "Mobile espelhada: confere celular instalado."))
+        m.add_command(label="💻 Computador espelhado no celular", command=lambda: self.responder(mesh_responder(self.config,"computador espelhado") or "Computador espelhado: confere celular instalado."))
         m.add_command(label="Abrir/fechar chat", command=lambda: self.fechar_chat() if self.chat_aberto else self.abrir_chat())
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
@@ -1053,13 +1066,26 @@ class KaiPC:
         m.add_command(label="Sair", command=self.sair)
         m.tk_popup(ev.x_root, ev.y_root)
 
+    def abrir_mobile_espelhada(self, estado):
+        # V76: janela da mobile espelhada (so com app instalado no celular)
+        try:
+            if getattr(self,"_espelho_win",None) is not None and self._espelho_win.winfo_exists():
+                self._espelho_win.lift(); return
+        except Exception: pass
+        win=self.tk.Toplevel(self.root); self._espelho_win=win
+        win.title("KORVIL — Mobile espelhada"); win.geometry("400x640")
+        win.configure(bg="#050b14")
+        txt=f"📱 {estado.get('nome','KORVIL celular')} V{estado.get('versao','?')}\n{estado.get('modelo','')}\nInstalado: sim\nAgenda sincronizada.\n\nComandar: Kai, controlar celular ..."
+        self.tk.Label(win,text=txt,bg="#050b14",fg="#eef4ff",justify="left",wraplength=360,font=("Segoe UI",12)).pack(padx=16,pady=16,anchor="w")
+        self.tk.Button(win,text="Atualizar espelho",command=lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "")).pack(pady=8)
+        self.tk.Button(win,text="Fechar",command=win.destroy).pack(pady=4)
     def alternar_modo_computador(self):
         ligado=not self.config.get("modo_computador_v75",False)
         self.config["modo_computador_v75"]=ligado; salvar_json(ARQ_CONFIG,self.config)
         if ligado:
             mesh_ligar(self)
             if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
-            self.abrir_chat(); self.responder("Modo computador reativado, Criador.")
+            self.responder("Modo computador reativado, Criador. Chat nao abre sozinho.")
         else:
             self.fechar_chat(); self._fechar_menu()
             for w in list(getattr(self,"_linhas",[])):
