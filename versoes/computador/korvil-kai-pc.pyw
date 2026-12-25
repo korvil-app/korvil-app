@@ -42,6 +42,8 @@ VERSION_CODE = 45
 VERSION_NAME = "5.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
+URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
+URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
 URL_ZIP = BASE_REPO + "korvil-kai-computador-v45.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
@@ -250,7 +252,7 @@ class KaiPC:
         except Exception as e:
             self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
         threading.Thread(target=self._iniciar_escuta, daemon=True).start()
-        threading.Thread(target=self.checar_atualizacao, daemon=True).start()
+        threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
@@ -453,6 +455,27 @@ class KaiPC:
             c.create_oval(165,45,195,75,outline="#00f5d4",width=3); c.create_text(180,60,text="👁",font=("Segoe UI",12))
             win.after(60,desenha)
         desenha()
+
+
+    def _sincronizar_automatico(self):
+        """Celular<->PC sincronizados: confere os dois manifestos ao abrir e a cada 30min.
+        Alvo = maior versionCode dos dois; PC só troca pelo arquivo PC da mesma versão
+        (nunca downgrade, nunca arquivo da outra plataforma), preservando config/chaves
+        locais (%APPDATA%/KORVIL fica fora do programa). Sem reinstalar."""
+        while True:
+            try:
+                def _get(u):
+                    req=urllib.request.Request(u,headers={"User-Agent":"KORVIL-PC"})
+                    with urllib.request.urlopen(req,timeout=20) as r: return json.loads(r.read().decode())
+                vpc=_get(URL_VERSAO); vcel=_get(URL_VERSAO_CELULAR)
+                alvo=max(int(vpc.get("versionCode",0)),int(vcel.get("versionCode",0)))
+                if alvo>VERSION_CODE and int(vpc.get("versionCode",0))>=alvo:
+                    self.checar_atualizacao(manual=False)
+                elif alvo>VERSION_CODE:
+                    self.responder(f"📱 Celular já está na v{alvo}; PC aguarda o pacote PC da mesma versão para sincronizar sem erro (sem baixar arquivo do celular).")
+            except Exception:
+                pass
+            time.sleep(1800)
 
 
     def sair(self):

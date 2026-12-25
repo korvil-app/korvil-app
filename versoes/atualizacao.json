@@ -27,7 +27,7 @@
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
     "zip": "korvil-kai-computador-v45.zip",
-    "sha256_zip": "26b5c06e7d1c47b9e13d82b0c482ae97020da9dae2a9cb60aabfcb9692fdedbd"
+    "sha256_zip": "81d219a172e45e47ebb75f6b7b12c419fa75f99c91890d87db86dd573ebe0894"
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",
@@ -36,5 +36,11 @@
     "4. Publicar o novo korvil-vNN.apk.b64 nesta pasta e apontar versao.json (celular) e versao-computador.json (computador) para a versao nova, sem apagar versoes antigas.",
     "5. Os aplicativos instalados reconhecem sozinhos e atualizam por cima; a pessoa so confirma instalar quando o sistema exige.",
     "6. Nunca incluir no canal publico conteudo do dono/privado/interno, chaves, senhas ou dados de alunos/clientes."
-  ]
+  ],
+  "sincronizacao_automatica": {
+    "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
+    "celular_versao_json": "versoes/apk/telinha/versao.json",
+    "computador_versao_json": "versoes/computador/versao-computador.json",
+    "versionCode_sincronizado": 45
+  }
 }
