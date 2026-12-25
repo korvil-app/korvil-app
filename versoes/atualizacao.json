@@ -21,14 +21,15 @@
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 46,
-    "versionName": "5.5-korvil",
+    "versionCode": 47,
+    "versionName": "5.6-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v46.zip",
-    "sha256_zip": "2c593308d44f2f98a1f96de8f21080d8768c8966478a1ad8edd4cda95effc107",
-    "configurado": "Padroes ligados: Kai bola/chat, bordas/barra/Torre K/evolucoes, voz botao, atualizacao automatica sincronizada, iniciar com Windows preparado, primeira abertura guiada, caixa unica chaves, baixar/copiar."
+    "zip": "korvil-kai-computador-v47.zip",
+    "sha256_zip": "24473e031d66c1661357092a583c8078cfe7dc9f0e3fe4fd4d045c197f7f3e74",
+    "configurado": "Padroes ligados: Kai bola/chat, bordas/barra/Torre K/evolucoes, voz botao, atualizacao automatica sincronizada, iniciar com Windows preparado, primeira abertura guiada, caixa unica chaves, baixar/copiar.",
+    "instalador": "Instalar-KORVIL.pyw janela grande v47: botao Instalar, barra, confirmacao INSTALADO, atalhos corvo, abre app completo"
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",
@@ -42,6 +43,6 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 46
+    "versionCode_sincronizado": 47
   }
 }

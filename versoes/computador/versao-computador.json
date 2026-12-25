@@ -1,18 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL v46 celular+PC: bordas externas finas clique atravessa so setinha clica, confirmacao grande chaves ativadas (so nomes), PC app visivel atalho corvo/janela completa/bola corvo real arrastavel. Mesma assinatura, atualiza por cima.",
+  "notas": "KORVIL v47 PC: instalador janela grande (botao Instalar, barra, INSTALADO, atalhos corvo, abre app completo) + SEM barra superior sobre abas/janelas: so linhas externas 2px clique-atravessa, sem setinha em cima, setinhas laterais/baixo fora das abas. Autoatualiza GitHub sem baixar de novo. Celular segue v46 sincronizado ate proxima versao celular.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v46.zip.b64",
-  "versionCode": 46,
-  "versionName": "5.5-korvil",
-  "zip": "korvil-kai-computador-v46.zip",
-  "sha256_zip": "2c593308d44f2f98a1f96de8f21080d8768c8966478a1ad8edd4cda95effc107",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v47.zip.b64",
+  "versionCode": 47,
+  "versionName": "5.6-korvil",
+  "zip": "korvil-kai-computador-v47.zip",
+  "sha256_zip": "24473e031d66c1661357092a583c8078cfe7dc9f0e3fe4fd4d045c197f7f3e74",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 46
-  }
+    "versionCode_sincronizado": 47
+  },
+  "instalador": "Instalar-KORVIL.pyw (janela grande v47)"
 }

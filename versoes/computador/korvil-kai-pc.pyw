@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v46 (5.5-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v47 (5.6-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -38,18 +38,18 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 46
-VERSION_NAME = "5.5-korvil"
+VERSION_CODE = 47
+VERSION_NAME = "5.6-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v46.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v47.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":True,"torre_k":True,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":True}
+PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":True,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":True}
 
 # ---------- pastas locais (config/chaves/conversa: só neste aparelho) ----------
 if IS_WINDOWS:
@@ -397,7 +397,7 @@ class KaiPC:
         except Exception: pass
         win.protocol("WM_DELETE_WINDOW",lambda:(setattr(self,"_janela_app",None),win.destroy()))
         topo=self.tk.Frame(win,bg="#0b0018"); topo.pack(fill="x")
-        self.tk.Label(topo,text="⚡ KORVIL — Kai  v46",bg="#0b0018",fg="#00f5d4",font=("Segoe UI",18,"bold")).pack(side="left",padx=16,pady=12)
+        self.tk.Label(topo,text="⚡ KORVIL — Kai  v47",bg="#0b0018",fg="#00f5d4",font=("Segoe UI",18,"bold")).pack(side="left",padx=16,pady=12)
         self._app_status=self.tk.Label(topo,text="",bg="#0b0018",fg="#e8e0ff",font=("Segoe UI",11)); self._app_status.pack(side="right",padx=16)
         corpo=self.tk.Frame(win,bg="#050b14"); corpo.pack(fill="both",expand=True)
         lado=self.tk.Frame(corpo,bg="#0b0018",width=240); lado.pack(side="left",fill="y")
@@ -439,7 +439,7 @@ class KaiPC:
         self.tk.Label(win,text="⚡ KORVIL configurado — tudo ligado por padrão",bg="#07001a",fg="#00f5d4",font=("Segoe UI",13,"bold"),wraplength=480).pack(padx=12,pady=10)
         self.tk.Label(win,text="Primeira abertura guiada, sem travar: confira, cole as chaves se quiser e toque Começar. Pode fechar no X a qualquer hora.",bg="#07001a",fg="#e8e0ff",wraplength=480).pack(padx=12)
         vars={}
-        nomes=[("kai_bola","Kai bola flutuante"),("chat","Chat do Kai"),("bordas_neon","4 bordas neon"),("barra_topo","Barra holograma no topo"),("torre_k","Torre K animada"),("evolucoes","Evoluções 3min / hora cheia"),("voz_ligada","Voz (botão liga/desliga)"),("atualizacao_automatica","Atualização automática"),("sincronizar_celular_pc","Sincronizar celular ↔ PC"),("iniciar_com_windows","Iniciar com o Windows")]
+        nomes=[("kai_bola","Kai bola flutuante"),("chat","Chat do Kai"),("bordas_neon","4 bordas neon"),("barra_topo","Barra no topo (desligada: nao cobre abas)"),("torre_k","Torre K animada"),("evolucoes","Evoluções 3min / hora cheia"),("voz_ligada","Voz (botão liga/desliga)"),("atualizacao_automatica","Atualização automática"),("sincronizar_celular_pc","Sincronizar celular ↔ PC"),("iniciar_com_windows","Iniciar com o Windows")]
         for k,rot in nomes:
             v=self.tk.BooleanVar(value=bool(self.config.get(k,True))); vars[k]=v
             self.tk.Checkbutton(win,text=rot,variable=v,bg="#07001a",fg="#ffffff",selectcolor="#762ed0",activebackground="#07001a",activeforeground="#00f5d4",font=("Segoe UI",11)).pack(anchor="w",padx=30)
@@ -452,7 +452,7 @@ class KaiPC:
     def _v45_init(self):
         self._menus={}; self._setas={}; self._menu_aberto=None; self._menu_timer=None
         self._evolucoes=self.config.get("evolucoes",[])
-        if self.config.get("barra_topo",True): self._criar_barra_topo()
+        # v47: SEM barra superior sobre abas/janelas. So linhas externas.
         if self.config.get("bordas_neon",True): self._criar_bordas()
         self._tick_v45()
     def _janela(self,w,h,x,y):
@@ -485,11 +485,13 @@ class KaiPC:
         self._clique_atravessa(self._barra)  # v46: nao atrapalha janelas
     def _criar_bordas(self):
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
-        specs={"cima":(sw,2,0,22,"▼"),"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀")}
+        # v47: so linhas de 2px nas extremidades, clique atravessa.
+        # NENHUMA barra/setinha em cima: area das abas do navegador livre.
+        specs={"cima":(sw,2,0,0,None),"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀")}
         for lado,(w,h,x,y,seta) in specs.items():
             strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff"); self._clique_atravessa(strip)
-            # v46: setinha pequena colada na extremidade, unica parte clicavel
-            if lado in ("cima","baixo"): aw,ah,bx,by=36,18,sw//2-18,(24 if lado=="cima" else sh-18)
+            if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
+            if lado=="baixo": aw,ah,bx,by=36,18,sw//2-18,sh-18
             else: aw,ah,bx,by=18,36,(0 if lado=="esquerda" else sw-18),sh//2-18
             win=self._janela(aw,ah,bx,by); b=self.tk.Button(win,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",9,"bold"),bd=0,padx=0,pady=0)
             b.pack(fill="both",expand=True); self._setas[lado]=(win,b,seta)
