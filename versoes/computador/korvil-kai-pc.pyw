@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v64 (7.3-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v65 (7.4-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 64
-VERSION_NAME = "7.3-korvil"
+VERSION_CODE = 65
+VERSION_NAME = "7.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"

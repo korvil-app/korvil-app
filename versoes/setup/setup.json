@@ -1,30 +1,30 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 64,
-  "versionName": "7.3-korvil",
+  "versionCode": 65,
+  "versionName": "7.4-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 64,
-    "versionName": "7.3-korvil",
+    "versionCode": 65,
+    "versionName": "7.4-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v64.apk.b64",
-    "sha256_apk": "4eaaf9288ce9c4b23cc6312aa09ce1de87ca1dd6d4776767dae494beed1ca71a",
+    "apk": "korvil-v65.apk.b64",
+    "sha256_apk": "28923fadb21cc82238c8c8d50f9191e1886b0d71e1be9135daa49364c73db35b",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 64,
-    "versionName": "7.3-korvil",
+    "versionCode": 65,
+    "versionName": "7.4-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v64.zip",
-    "sha256_zip": "d9acf6957f7d0d4ad8c56e13b8efaae9976c99ba35d7b1ad2bec3ec5f2fc647f",
+    "zip": "korvil-kai-computador-v65.zip",
+    "sha256_zip": "bb32f363a4a2bcfe494c5955936169d22014f1eed7ed9e47f17b1bd5290e66eb",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v64.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v65.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
   },
-  "notas": "KORVIL v64 celular+PC: Setup central no repo + botao Instalar/Atualizar direto no link (abre o app instalado, sem baixar APK separado; Android confirma instalar); mostra nova atualizacao e ativar ou nao; setinhas todas (cima voltou), laterais lista vertical, baixo horizontal com rolagem horizontal, menus holograficos azul neon transparente, menu de cima nao sai sozinho (sem timeout); esquerda index original direto no fundo navegavel sem evolucoes/cristais/botoes salvar/funcoes/lapizinho/x; widget sem lista gigante, so tarefas atuais 3 em 3 min, icones IAs horizontal % debaixo, Kai geral 100% so todas completarem; senha nas configuracoes sem pontinhos: colocar+repetir+confirmar (hash local) + confirmar por digital sem digitar. Index nao mexidos."
+  "notas": "KORVIL v65 celular+PC: CORRECAO Setup - botao Instalar/Atualizar direto nao fazia nada em app antigo (link korvil://atualizar so existe da v63). Pagina agora usa intent com fallback: se app antigo/nao instalado, volta para ?instalar=1 e prepara instalacao direta sozinha; se navegador ignora link, em 2,5s prepara sozinha; status visivel sempre, nunca 'nao fez nada'. App avisa conferindo/ja esta na mais nova/erro (sem silencio). Atualiza por cima, mesma assinatura, preserva config/chaves/cofre; Android confirma Instalar. Index nao mexidos."
 }
