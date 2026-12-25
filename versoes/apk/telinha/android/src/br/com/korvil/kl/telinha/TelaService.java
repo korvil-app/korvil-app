@@ -32,6 +32,8 @@ public class TelaService extends Service {
     static final String ACAO_PARAR = "br.com.korvil.kl.telinha.TELA_PARAR";
     static volatile boolean aoVivo;
     static volatile String ultimoFrame; // V77 espelho pro PC
+    static volatile String ultimoFramePng; // V78 PC portatil sem Pillow (tkinter le PNG)
+    static volatile boolean espelhoPc;
     static WebView webApp;
     static WebView webTelinha;
 
@@ -77,7 +79,7 @@ public class TelaService extends Service {
         ciclo = new Runnable() {
             @Override public void run() {
                 capturar(largura, altura);
-                if (aoVivo) handler.postDelayed(this, 3000);
+                if (aoVivo) handler.postDelayed(this, espelhoPc ? 800 : 3000);
             }
         };
         handler.postDelayed(ciclo, 600);
@@ -100,6 +102,11 @@ public class TelaService extends Service {
             corte.compress(Bitmap.CompressFormat.JPEG, 70, saida);
             String b64 = Base64.encodeToString(saida.toByteArray(), Base64.NO_WRAP);
             ultimoFrame = b64;
+            if (espelhoPc) {
+                ByteArrayOutputStream sp = new ByteArrayOutputStream();
+                corte.compress(Bitmap.CompressFormat.PNG, 100, sp);
+                ultimoFramePng = Base64.encodeToString(sp.toByteArray(), Base64.NO_WRAP);
+            }
             String js = "window.__korvilFrame&&window.__korvilFrame('data:image/jpeg;base64,"
                     + b64 + "')";
             if (webApp != null) webApp.evaluateJavascript(js, null);

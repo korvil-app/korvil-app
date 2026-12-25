@@ -1,14 +1,14 @@
 {
-  "versionCode": 77,
-  "versionName": "8.6-korvil",
-  "apk": "korvil-v77.apk.b64",
+  "versionCode": 78,
+  "versionName": "8.7-korvil",
+  "apk": "korvil-v78.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "c37ad71e12acc73e9f1f7f466fa8385db52ad9fbe847277c78d26ffaee39ee41",
+  "sha256_apk": "0c5d4daa1a4afb9f66e1268c1cad4dcbce4b7c0a8fd476dbda632acdbf03949e",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V77: espelho nativo real dos dois lados. No celular, Computador espelhado abre a TELA do PC ao vivo; tocar/arrastar mexe o mouse de verdade, toque longo=botao direito, botoes Pastas (navega pastas do PC, abre arquivo/pasta la, cria pasta), Texto/Enter/Backspace/Esc digitam no PC. No computador, Mobile espelhada mostra a TELA do celular ao vivo; clicar/arrastar toca no celular (acessibilidade), Voltar/Inicio/Recentes/Notificacoes e Pastas do celular abrindo la. Mexer num muda no outro porque e o aparelho original. Online mesmo Wi-Fi: tela atualiza a cada 800ms, caiu reconecta sozinho, agenda/ponte/creditos sincronizam sozinhos a cada 30s quando pareado. Permissao so primeira vez: parear 6 digitos + tela ao vivo (olho) no celular + acessibilidade. Controlinho celular/computador no topo. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V78: espelhar celular no PC SEM instalar no PC e com senha. PC: abrir o arquivo unico Espelhar-Celular-KORVIL.pyw (portatil, sem instalar, sem atalho, sem iniciar com o Windows, sem abrir sozinho/chat), digitar qualquer senha e clicar CONECTAR ESPELHADO: ele acha o celular no mesmo Wi-Fi e envia o pedido direto pro app do celular (so hash da senha). Celular: aparece Pedido de espelhamento do PC; digitar a MESMA senha conecta e transmite a tela nativa real; senha errada recusa. Liberar captura de tela/acessibilidade so primeira vez. Controlinho celular/computador sempre visivel pra parar. PC mostra tela ao vivo, clicar/arrastar toca no celular, Voltar/Inicio/Recentes, reconecta sozinho no mesmo Wi-Fi. Bluetooth nao espelha tela. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v77.apk.b64"
+  "apk_b64": "korvil-v78.apk.b64"
 }

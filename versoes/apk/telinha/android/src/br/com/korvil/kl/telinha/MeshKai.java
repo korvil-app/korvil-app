@@ -13,11 +13,11 @@ final class MeshKai{
  private static final int UDP=47681,TCP=47682;
  private static SharedPreferences p(){return app.getSharedPreferences("mesh_v68",Context.MODE_PRIVATE);}
  static boolean modoComputadorAtivo(Context c){return Automacoes.ajuste(c,"modo_computador_v75",false);} // V75 travado/desativado por padrao
- static synchronized void ligar(Context c){app=c.getApplicationContext();if(!modoComputadorAtivo(c))return;if(ligado)return;ligado=true;
+ static synchronized void ligar(Context c){app=c.getApplicationContext();if(ligado)return;ligado=true; // V78: ouvir pedido de espelho sempre, sem abrir chat/sozinho
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",77).put("instalado",true);o.put("modelo",Build.MODEL);
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",78).put("instalado",true);o.put("modelo",Build.MODEL);
   o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
@@ -29,7 +29,9 @@ final class MeshKai{
  private static void atender(Socket s){try{BufferedReader r=new BufferedReader(new InputStreamReader(s.getInputStream(),"UTF-8"));
   String linha=r.readLine();JSONObject req=new JSONObject(linha==null?"{}":linha);JSONObject resp=new JSONObject();
   String tipo=req.optString("tipo");
-  if(tipo.equals("parear")){if(req.optString("codigo").equals(p().getString("codigo",""))){
+  if(tipo.equals("pedido_espelho")){resp=pedidoEspelho(req,s);}
+  else if(tipo.equals("pedido_status")){resp=statusPedido(req);}
+  else if(tipo.equals("parear")){if(req.optString("codigo").equals(p().getString("codigo",""))){
     String token=UUID.randomUUID().toString();p().edit().putString("token_aceito",token).apply();
     resp.put("ok",true).put("token",token).put("estado",estado());}
    else resp.put("ok",false).put("erro","codigo diferente");}
@@ -42,6 +44,8 @@ final class MeshKai{
   else if(tipo.equals("espelho")||tipo.equals("status"))resp.put("ok",true).put("estado",estado());
   else if(tipo.equals("atualizar")){Atualizador.verificarAutomatico(app);resp.put("ok",true).put("resposta","Celular conferindo atualizacao sozinho.");}
   else if(tipo.equals("tela")){resp.put("ok",TelaService.ultimoFrame!=null);if(TelaService.ultimoFrame!=null)resp.put("tela_jpeg_b64",TelaService.ultimoFrame);else resp.put("erro","ative a tela ao vivo no celular (olho do Kai) uma vez");}
+  else if(tipo.equals("tela_png")){resp.put("ok",TelaService.ultimoFramePng!=null);if(TelaService.ultimoFramePng!=null)resp.put("tela_png_b64",TelaService.ultimoFramePng);else resp.put("erro","libera a captura de tela no celular (pedido de espelhamento)");}
+  else if(tipo.equals("parar_espelho")){pararEspelho();resp.put("ok",true);}
   else if(tipo.equals("toque"))resp.put("ok",toqueRemoto(req));
   else if(tipo.equals("tecla"))resp.put("ok",teclaRemota(req));
   else if(tipo.equals("pastas"))resp.put("ok",true).put("caminho",pastaBase(req.optString("caminho"))).put("itens",listarPastas(req.optString("caminho")));
@@ -51,7 +55,7 @@ final class MeshKai{
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|77|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|78|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -115,6 +119,52 @@ final class MeshKai{
   if(op.equals("renomear"))return f.renameTo(new java.io.File(f.getParent(),req.optString("nome")));
   if(op.equals("apagar")&&req.optBoolean("confirmado"))return f.delete();
   return false;}catch(Exception e){return false;}}
+ // V78 pedido com senha: PC portatil (sem instalar) manda hash, celular confirma mesma senha
+ private static JSONObject pedidoEspelho(JSONObject req,Socket s)throws Exception{
+  String hash=req.optString("senha_hash");JSONObject resp=new JSONObject();
+  if(hash.length()!=64){resp.put("ok",false).put("erro","sem senha");return resp;}
+  String id=UUID.randomUUID().toString();String token=UUID.randomUUID().toString();
+  p().edit().putString("pedido_id",id).putString("pedido_hash",hash)
+   .putString("pedido_token",token).putString("pedido_status","aguardando")
+   .putString("pedido_quando",String.valueOf(System.currentTimeMillis())).apply();
+  Intent i=new Intent(app,PedidoEspelhoActivity.class);
+  i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+  i.putExtra("pedido_id",id);i.putExtra("senha_hash",hash);
+  i.putExtra("nome_pc",req.optString("nome_pc","PC"));
+  try{app.startActivity(i);}catch(Exception e){
+   // fundo pode bloquear abertura: notificacao tocavel com o pedido
+   try{android.app.NotificationManager nm=(android.app.NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE);
+    CanaisKai.arrumar(app);
+    android.app.PendingIntent pi=android.app.PendingIntent.getActivity(app,7801,i,
+     android.app.PendingIntent.FLAG_UPDATE_CURRENT|android.app.PendingIntent.FLAG_IMMUTABLE);
+    nm.notify(7801,new android.app.Notification.Builder(app,"tela")
+     .setContentTitle("Pedido de espelhamento do PC")
+     .setContentText("Toca e digita a mesma senha do PC pra conectar.")
+     .setSmallIcon(android.R.drawable.ic_menu_view).setContentIntent(pi).setAutoCancel(true).build());
+   }catch(Exception ignored){}
+  }
+  resp.put("ok",true).put("aguardando",true).put("pedido_id",id)
+      .put("resposta","Pedido enviado pro celular. Digita a mesma senha no app do celular.");
+  return resp;}
+ private static JSONObject statusPedido(JSONObject req)throws Exception{
+  JSONObject resp=new JSONObject();String id=req.optString("pedido_id");
+  if(id.isEmpty()||!id.equals(p().getString("pedido_id",""))){
+   resp.put("ok",false).put("erro","pedido nao encontrado");return resp;}
+  String st=p().getString("pedido_status","aguardando");
+  resp.put("ok",true).put("status",st);
+  if(st.equals("aceito"))resp.put("token",p().getString("pedido_token","")).put("estado",estado());
+  return resp;}
+ static void aceitarPedido(Context c,String id){
+  if(!id.equals(p().getString("pedido_id","")))return;
+  Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();
+  p().edit().putString("token_aceito",p().getString("pedido_token",""))
+   .putString("pedido_status","aceito").apply();ligar(c);}
+ static void recusarPedido(String id){
+  if(id.equals(p().getString("pedido_id","")))
+   p().edit().putString("pedido_status","recusado").apply();}
+ static void pararEspelho(){
+  TelaService.espelhoPc=false;
+  p().edit().putString("pedido_status","parado").putString("token_aceito","").apply();}
  static String responder(Context c,String f,String original){
   boolean pedeModo=(f.contains("modo computador")||f.contains("modo pc"));
   if(pedeModo&&(f.contains("ativ")||f.contains("liga")||f.contains("destrava")||f.contains("desbloqueia"))){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();ligar(c);return "Modo computador reativado, Criador. Mesh, espelho e controle voltaram.";}
