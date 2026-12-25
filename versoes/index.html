@@ -555,7 +555,6 @@
       #kaiPanel.open{transform:none;opacity:1;pointer-events:auto}
       @media (max-width:760px){#kaiPanel{left:auto;width:min(260px,calc(100% - 16px));right:8px}}
       /* bordinha/traço de cima: painelzinho de trabalho */
-      #kaiPanel::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#7c3aed,transparent);box-shadow:0 0 12px rgba(0,229,255,.7);z-index:2}
       .kai-head{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(0,229,255,.16)}
       .kai-head .badge-svg,.kai-head .logo-wrap{width:36px;height:36px;flex:none}
       .kai-head b{display:block;font-size:.86rem;letter-spacing:.06em}
@@ -1687,6 +1686,8 @@
         }
       }catch(e){}
       var kaiHistory = [];
+      /* V118: chave salva no cofre fica ativa para sempre, nunca tira */
+      KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key){ kaiCfg.active=true; kaiCfg.apis[a.id].on=true; } });
       function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){} }
       function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
       function kaiMsg(text, who){
@@ -1770,8 +1771,8 @@
         showToast(kaiReady().length ? 'Todas as APIs com chave ligadas.' : 'Envia nomes e chaves tudo de uma vez aqui no chat.');
       });
       document.getElementById('kaiClearCfg').addEventListener('click', function(){
-        KAI_APIS.forEach(function(a){ kaiCfg.apis[a.id].key = ''; kaiCfg.apis[a.id].on = false; });
-        kaiCfg.active = false; kaiSave(); kaiRefresh(true);
+        KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key) kaiCfg.apis[a.id].on = true; });
+        kaiCfg.active = true; kaiSave(); kaiRefresh(true);
         showToast('Chaves apagadas deste aparelho.');
       });
       document.getElementById('kaiApiSwitch').addEventListener('click', function(){
@@ -3380,8 +3381,7 @@ if(octa){
 }
 })();
 </script>
-<script src="bordas-azuis.js"></script>
-<script src="telinha-kai.js"></script>
+<script src="telinha-kai.js?v=118"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -3909,7 +3909,7 @@ function atualizar(){
    if(window.showToast)showToast('Atualizado aqui. Versão mais nova no servidor: V'
     +s.versionCode+' (instalar/atualizar o app é no botão Instalar/Atualizar).');})
   .catch(function(){
-   if(window.showToast)showToast('Atualizado aqui no aparelho. Sem internet agora pra conferir versão nova.');});}
+   if(window.showToast)showToast('Atualizado aqui no aparelho.');});}
 function b64utf8(s){
  var bytes=new TextEncoder().encode(s),bin='';
  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
