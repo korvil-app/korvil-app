@@ -1,13 +1,15 @@
-/* KORVIL V118 - UM unico arquivo da telinha do Kai.
+/* KORVIL V119 - UM unico arquivo da telinha do Kai.
    Correcao: SEM telinha/borda azul por fora em volta do chat.
    Fica so a caixinha do chat do Kai, como era. Botaozinho X para
    sair, minimizar e maximizar. Botaozinhos de baixo ficam.
    Mesmo arquivo para celular e computador, so muda visualizacao. */
 (function(){
   "use strict";
-  var VERSAO=118;
+  var VERSAO=119;
+  var telinha=new URLSearchParams(location.search).get("telinha")==="1";
+  if(telinha)document.documentElement.classList.add("korvil-telinha");
   window.KORVIL_TELINHA={versao:VERSAO,semBordaAzulEmVolta:true,
-    botaozinhosDeBaixo:"manter-todos"};
+    semIndexNoChat:true,botaozinhosDeBaixo:"manter-todos"};
   function aplicar(){
     var p=document.getElementById("kaiPanel");
     if(!p)return;
@@ -15,6 +17,7 @@
     p.style.width="";p.style.height="";p.style.right="";
     p.style.left="";p.style.bottom="";p.style.boxShadow="";
     p.dataset.telinhaUnica="v"+VERSAO;
+    if(telinha){p.classList.add("open");p.setAttribute("aria-hidden","false");}
     var fechar=document.getElementById("kaiClose");
     if(fechar&&!document.getElementById("kaiMinBtn")){
       var min=document.createElement("button");
@@ -57,12 +60,13 @@
     var form=document.getElementById("kaiForm");
     if(form){form.style.display="flex";form.style.flexWrap="wrap";}
     var v=document.getElementById("korvilVersao");
-    if(!v){
+    if(telinha){if(v)v.style.display="none";}
+    else if(!v){
       v=document.createElement("div");v.id="korvilVersao";
       v.style.cssText="position:fixed;left:8px;bottom:calc(var(--tabbar-h,64px) + 6px);z-index:47;color:#00e5ff;font:800 11px sans-serif;opacity:.85;pointer-events:none";
       document.body.appendChild(v);
     }
-    v.textContent="V"+VERSAO;
+    if(v)v.textContent="V"+VERSAO;
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",aplicar);
   else aplicar();

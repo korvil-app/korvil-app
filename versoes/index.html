@@ -7,7 +7,16 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
     <title>Central Korvil Clone</title>
+    <script>if(new URLSearchParams(location.search).get('telinha')==='1')document.documentElement.classList.add('korvil-telinha');</script>
     <style>
+      /* V119: na telinha do Kai em segundo plano NUNCA aparece o index.
+         O index so abre no aplicativo normal; aqui fica so o chat do Kai. */
+      html.korvil-telinha,html.korvil-telinha body{background:#050b14!important;margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important}
+      html.korvil-telinha .board,html.korvil-telinha .app{width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:0!important;background:#050b14!important}
+      html.korvil-telinha body>*:not(.board):not(#kaiPanel),html.korvil-telinha .app>*:not(#kaiPanel){display:none!important}
+      html.korvil-telinha #kaiPanel{transition:none!important}
+      html.korvil-telinha #kaiPanel.open{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important}
+      html.korvil-telinha body::before,html.korvil-telinha body::after{display:none!important;content:none!important}
       :root{
         --bg:#050607;
         --panel:#101214;
@@ -3381,7 +3390,7 @@ if(octa){
 }
 })();
 </script>
-<script src="telinha-kai.js?v=118"></script>
+<script src="telinha-kai.js?v=119"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
