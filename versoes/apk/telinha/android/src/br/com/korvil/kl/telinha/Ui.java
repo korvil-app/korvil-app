@@ -24,9 +24,17 @@ final class Ui {
     }
 
     /** Bolinha do Kai: o ícone do Kai boiando sobre a tela. */
-    static ImageView bolha(Context c) {
+    static ImageView bolha(Context c) { return bolha(c, "K-A.I"); }
+    /** Bolinha mostra a IA chamada no lugar do Kai (V138). */
+    static ImageView bolha(Context c, String ia) {
         ImageView t = new ImageView(c);
-        t.setImageResource(R.drawable.kai);
+        String recurso = "ia_" + KonversaVoz.chaveIcone(ia)
+                .replace("alma","kalma").replace("afort","kafortunado")
+                .replace("sistema","sistema_k").replace("delivery","komfome")
+                .replace("loja","kl");
+        int id = c.getResources().getIdentifier(recurso, "drawable",
+                c.getPackageName());
+        t.setImageResource(id != 0 ? id : R.drawable.kai);
         t.setScaleType(ImageView.ScaleType.CENTER_CROP);
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
@@ -40,7 +48,7 @@ final class Ui {
             }
         });
         t.setElevation(dp(c, 8));
-        t.setContentDescription("K-A.I flutuante");
+        t.setContentDescription(KonversaVoz.nomeSimples(ia) + " flutuante");
         return t;
     }
 

@@ -1603,6 +1603,24 @@
       karaTop.innerHTML = BADGES.kara(34); /* V87 troca pelo octaedro 3D */
       document.getElementById('kaiTabIco').innerHTML = KAI_AVATAR; /* mesmo ícone original do Kai da lateral, mesmo tamanho 46px */
       document.getElementById('kaiHeadIco').innerHTML = BADGES.kai(36);
+      /* V138: IA chamada pelo nome simples aparece no chat no lugar
+         do Kai; um pode chamar qualquer outro. */
+      window.__korvilIaChamada=function(nome,chave,repo){
+        try{localStorage.setItem('korvil-ia-chamada',JSON.stringify({nome:nome,chave:chave,repo:repo}));}catch(e){}
+        var ico=document.getElementById('kaiHeadIco');
+        if(ico&&BADGES[chave])ico.innerHTML=BADGES[chave](36);
+        var tab=document.getElementById('kaiTabIco');
+        if(tab&&BADGES[chave])tab.innerHTML=BADGES[chave](46);
+        var head=document.querySelector('#kaiPanel .kai-head b');
+        if(head)head.textContent=nome;
+        var st=document.getElementById('kaiStatus');
+        if(st)st.textContent=nome+' do KORVIL - falando direto com ela';
+        var inp=document.getElementById('kaiInput');
+        if(inp)inp.placeholder='Fala com '+nome+'...';
+        window.__korvilIaAtual={nome:nome,chave:chave,repo:repo};
+      };
+      try{var iaSalva=JSON.parse(localStorage.getItem('korvil-ia-chamada')||'null');
+        if(iaSalva&&iaSalva.nome)window.__korvilIaChamada(iaSalva.nome,iaSalva.chave,iaSalva.repo);}catch(e){}
       karaTop.addEventListener('click', function(){
         if(window.__korvilV87OctaClick){ window.__korvilV87OctaClick(); return; }
         showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
@@ -2078,7 +2096,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V137. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V138. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -3991,7 +4009,7 @@ if(octa){
   ['omega',/omega|pes|finaliz/],['kuantus',/kuantus|sangue|fluxo/],['kloja',/loja|venda|produto|marketplace|k\.l\b/],
   ['forja',/forja|konvertor|ferramenta|programa|codigo|nucleo/],['kai',/kai|arquiteto|area principal/],
   ['korvil-app',/korvil|tela|layout|cor|botao|index|armadura|chat|menu|widget|borda|telinha|facilidade|uso/]];
- function dono(texto){var t=' '+String(texto).toLowerCase()+' ';
+ function dono(texto){var m=String(texto).match(/\[IA chamada:[^|]+\| repo: ([a-z0-9_-]+)\]/i);if(m)return m[1];if(window.__korvilIaAtual&&window.__korvilIaAtual.repo)return window.__korvilIaAtual.repo;var t=' '+String(texto).toLowerCase()+' ';
   for(var i=0;i<DONOS.length;i++)if(DONOS[i][1].test(t))return DONOS[i][0];return 'korvil-app';}
  function ehComando(texto){return VERBOS.test(String(texto||''));}
  function cfg(){var c=null;try{c=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}

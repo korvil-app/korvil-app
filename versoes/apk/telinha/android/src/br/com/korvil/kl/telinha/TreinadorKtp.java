@@ -148,6 +148,13 @@ final class TreinadorKtp {
                 else reconhecidos++;
             }
 
+            // 4) VOZ K-ONVERSA: frequencia/preferencia/conceito
+            // vira treino do cerebro ALFA (logica K-B.D, linguagem K-O.D)
+            String vozResumo = KonversaVoz.resumoAprendizado(c);
+            if (registrar(banco, "voz-konversa",
+                    "kod voz todas as IAs pelo nome; " + vozResumo, agora)) novos++;
+            else reconhecidos++;
+
             // teto do banco: mantem os mais reforcados/recentes
             while (banco.length() > 600) banco.remove(0);
 

@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 137
-VERSION_NAME = "14.6-korvil"
+VERSION_CODE = 138
+VERSION_NAME = "14.7-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1317,15 +1317,15 @@ try {
     $rec = New-Object System.Speech.Recognition.SpeechRecognitionEngine($info)
     $rec.SetInputToDefaultAudioDevice()
     $escolhas = New-Object System.Speech.Recognition.Choices
-    @('Kai','Ei Kai','Ok Kai','Ola Kai') | ForEach-Object { $escolhas.Add($_) }
+    @('Kai','Ei Kai','Ok Kai','Ola Kai','Korvil','K Alma','Calma','K Afortunado','Afortunado','K T P','Sistema K','Genesis','Gemeos','Kod','Conector','Estrutuario','Kuantus','S O K','Alfa','Clone','Kor','K B D','Conversa','Armagedom','Forja','Com Fome','Editor','Escrituario','Apocalipse','Omega','K L','Kara') | ForEach-Object { $escolhas.Add($_) }
     $gb = New-Object System.Speech.Recognition.GrammarBuilder
     $gb.Culture = $info.Culture
     $gb.Append($escolhas)
     $rec.LoadGrammar((New-Object System.Speech.Recognition.Grammar($gb)))
     $r = $rec.Recognize([TimeSpan]::FromSeconds(60))
     $rec.Dispose()
-    if ($r -and $r.Text -match '(?i)kai') {
-      Write-Output 'WAKE'; [Console]::Out.Flush()
+    if ($r -and $r.Text) {
+      Write-Output ('WAKE:' + $r.Text); [Console]::Out.Flush()
       Start-Sleep -Milliseconds 2800
       $dit = New-Object System.Speech.Recognition.SpeechRecognitionEngine($info)
       $dit.SetInputToDefaultAudioDevice()
@@ -4384,12 +4384,13 @@ class KaiPC:
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             for linha in self.proc_voz.stdout:
                 linha = linha.strip()
-                if linha == "WAKE":
+                if linha == "WAKE" or linha.startswith("WAKE:"):
                     self.voz_ok = True
                     bip()
                     self.set_estado("falando")
                     self.root.after(0, self.abrir_chat)
-                    self.responder(FRASE_OUVINDO, falar=True)
+                    nome = linha[5:].strip() if linha.startswith("WAKE:") else "Kai"
+                    self.responder((FRASE_OUVINDO if nome.lower() in ("kai","ei kai","ok kai","ola kai") else f"{nome} aqui, Criador. Pode falar."), falar=True)
                 elif linha.startswith("TEXT:"):
                     comando = linha[5:].strip()
                     if comando:

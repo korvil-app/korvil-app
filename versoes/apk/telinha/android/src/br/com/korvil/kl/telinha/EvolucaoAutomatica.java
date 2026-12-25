@@ -714,7 +714,11 @@ final class EvolucaoAutomatica {
                                 + pct134 + "%, nativo Android), usando "
                                 + usa134.length() + " ancoras do ciclo "
                                 + "anterior de todas, sem mudar nada fora "
-                                + "dos pedidos e objetivos do Criador.";
+                                + "dos pedidos e objetivos do Criador. "
+                                + "Voz K-ONVERSA de todas pelo nome: "
+                                + KonversaVoz.resumoAprendizado(c)
+                                + ". Combinacoes 26x26xreposxarquivosx"
+                                + "funcionamentos, infinitas.";
                         JSONObject ancora = new JSONObject()
                                 .put("slot", slot134)
                                 .put("ia", IAS134[ix][0])
