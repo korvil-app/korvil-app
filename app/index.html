@@ -3077,7 +3077,22 @@ function pedirChaves(){
  });
 })();
 </script>
-<!-- V84 fila offline do index unico: inserir ANTES de </body> no index
+<!-- V84 fila offline do index unico: inserir ANTES de 
+<!-- KORVIL V89: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
+<style>
+#headerLogo{background:#000!important;border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(0,229,255,.9),0 0 18px rgba(0,229,255,.45)!important}
+#headerLogo .logo-wrap,#headerLogo img,.logo-wrap,.badge-svg{border-radius:50%!important;aspect-ratio:1/1!important;background:#000!important;overflow:hidden!important}
+#headerLogo img{width:100%!important;height:100%!important;object-fit:cover!important;transform:scale(1.18);display:block}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+#v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
+body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
+#v89SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
+</style>
+<script>(function(){if(window.__korvilV89)return;window.__korvilV89=1;
+var d=document.createElement('div');d.id='v89SetaBaixo';d.textContent='▲';document.body.appendChild(d);
+try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.data&&e.data.tipo==='korvil-espelho-pedido'&&window.showToast)showToast('Pedido de espelho recebido. Aceita uma vez: fica salvo pra sempre.');};}catch(e){}
+})();</script>
+</body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
      localStorage korvil-fila-sync-v84; online sincroniza na hora pelo
@@ -3327,40 +3342,58 @@ function linkAceitar(token){
   : location.href.split(/[?#]/)[0];
  return base+'?aceitar='+encodeURIComponent(token);}
 function canaisHTML(link,alvo){
- var contato=ler(LS.contato,'')||'';
+ var contato=ler(LS.contato,'')||''; var contatoEmail=ler('korvil-v89-cofre-email',/@/.test(contato)?contato:'')||''; var contatoTel=ler('korvil-v89-cofre-telefone',/@/.test(contato)?'':contato)||'';
  var texto='KORVIL: pedido de espelho do '+nomeDev(alvo)
   +'. Toca para aceitar e conectar (fica salvo pra sempre): '+link;
- var digitos=String(contato).replace(/\D/g,'');
- var ehEmail=/@/.test(contato);
+ var digitos=String(contatoTel).replace(/\D/g,'');
+ var ehEmail=/@/.test(contatoEmail);
  var wa=digitos.length>=10
   ? 'https://wa.me/'+digitos+'?text='+encodeURIComponent(texto)
   : 'https://api.whatsapp.com/send?text='+encodeURIComponent(texto);
- var mail='mailto:'+(ehEmail?encodeURIComponent(contato):'')
+ var mail='mailto:'+(ehEmail?encodeURIComponent(contatoEmail):'')
   +'?subject='+encodeURIComponent('KORVIL — aceitar espelho')
   +'&body='+encodeURIComponent(texto);
- var sms='sms:'+(digitos&&!ehEmail?digitos:'')+'?&body='+encodeURIComponent(texto);
- return '<label for="v87Contato">Teu e-mail ou telefone (fica só neste aparelho)</label>'
-  +'<input id="v87Contato" type="text" autocomplete="off" value="'+esc(contato)
-  +'" placeholder="e-mail ou telefone com DDD">'
-  +'<p><b>Enviar pedido</b> — e-mail, WhatsApp e SMS abrem o app com a mensagem pronta; '
+ var sms='sms:'+(digitos?digitos:'')+'?&body='+encodeURIComponent(texto);
+ return '<label for="v89Email">Teu e-mail (fica só neste aparelho)</label>'
+  +'<input id="v89Email" type="email" autocomplete="off" value="'+esc(contatoEmail)+'" placeholder="e-mail">'
+  +'<label for="v89Tel">Teu telefone/WhatsApp (fica só neste aparelho)</label>'
+  +'<input id="v89Tel" type="tel" autocomplete="off" value="'+esc(contatoTel)+'" placeholder="telefone com DDD">'
+  +'<p><b>Enviar tudo ao mesmo tempo</b> — outro aparelho, navegador, e-mail, WhatsApp e SMS de uma vez; '
   +'envio silencioso automático não existe sem um serviço por trás. '
   +'A notificação é só neste aparelho/navegador.</p>'
   +'<div class="v87-row">'
+  +'<button type="button" id="v89Tudo">Enviar tudo ao mesmo tempo</button>'
   +'<button type="button" id="v87Notif">Notificação</button>'
   +'<a class="v87-btn" id="v87Mail" href="'+esc(mail)+'">E-mail</a>'
   +'<a class="v87-btn" id="v87Wa" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>'
   +'<a class="v87-btn" id="v87Sms" href="'+esc(sms)+'">SMS</a>'
   +'<button type="button" class="discreto" id="v87CopiarLink">Copiar link</button></div>';}
 function ligarCanais(link,alvo){
- var inp=document.getElementById('v87Contato');
- if(inp)inp.addEventListener('input',function(){
-  gravar(LS.contato,inp.value.trim());
+ var inpE=document.getElementById('v89Email'),inpT=document.getElementById('v89Tel');
+ function salvarContatos(){if(inpE)gravar('korvil-v89-cofre-email',inpE.value.trim());if(inpT)gravar('korvil-v89-cofre-telefone',inpT.value.trim());}
+ [inpE,inpT].forEach(function(inp){if(inp)inp.addEventListener('input',function(){salvarContatos();
   var box=inp.closest('#v87Panel');
   var novo=document.createElement('div'); novo.innerHTML=canaisHTML(link,alvo);
   /* atualiza só os links, sem perder o foco do campo */
   ['v87Mail','v87Wa','v87Sms'].forEach(function(id){
    var a=document.getElementById(id),b=novo.querySelector('#'+id);
-   if(a&&b)a.href=b.href;});});
+   if(a&&b)a.href=b.href;});});});
+ var tudo=document.getElementById('v89Tudo');
+ function dispararTudo(){
+  salvarContatos();
+  /* TUDO AO MESMO TEMPO: notificacao + ponte/app + navegador + e-mail + WhatsApp + SMS.
+     Sem servico por tras, e-mail/SMS/WhatsApp abrem prontos (navegador pode bloquear
+     aberturas multiplas); nenhum contato/senha sai do aparelho pro codigo/repo. */
+  var nb=document.getElementById('v87Notif'); if(nb)nb.click();
+  try{if(window.BroadcastChannel)new BroadcastChannel('korvil-espelho').postMessage({tipo:'korvil-espelho-pedido',alvo:alvo,link:link});}catch(e){}
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({tipo:'korvil-espelho-pedido',alvo:alvo,link:link},'*');}catch(e){}
+  ['v87Mail','v87Wa','v87Sms'].forEach(function(id){var a=document.getElementById(id);
+   if(a&&a.href&&!/^(mailto:\?|sms:\?&|https:\/\/api\.whatsapp\.com\/send\?)/.test(a.href)){
+    try{window.open(a.href,'_blank');}catch(e){}}});
+  if(window.showToast)showToast('Pedido disparado pra tudo ao mesmo tempo. Aceita em um lugar só: fica salvo pra sempre.');}
+ if(tudo)tudo.addEventListener('click',dispararTudo);
+ /* ao abrir o painel do pedido, ja dispara tudo junto (uma vez por painel) */
+ setTimeout(dispararTudo,350);
  var notif=document.getElementById('v87Notif');
  if(notif)notif.addEventListener('click',function(){
   if(!('Notification' in window)){
@@ -3611,7 +3644,7 @@ function publicarDeVerdade(token){
  return fetch(api+'?ref=main',{headers:cab})
   .then(function(r){return r.ok?r.json():null;})
   .then(function(atual){
-   var corpo={message:'KORVIL V88: publicar index único (octaedro)',
+   var corpo={message:'KORVIL V89: publicar index único (octaedro)',
     content:b64utf8(html),branch:'main'};
    if(atual&&atual.sha)corpo.sha=atual.sha;
    return fetch(api,{method:'PUT',headers:cab,body:JSON.stringify(corpo)});})
@@ -3653,9 +3686,9 @@ function publicar(){
   gravar(LS.gh,t);
   document.getElementById('v87Token').value='';
   publicarDeVerdade(t);});}
-/* V88: widget Kai no PC + configuracoes KORVIL/Kai no PC.
+/* V89: widget Kai no PC + configuracoes KORVIL/Kai no PC.
    Toggles salvos (padrao ligado) em localStorage e na fila sync
-   existente (KorvilFilaSync), sem segredos; PC V88 le as chaves
+   existente (KorvilFilaSync), sem segredos; PC V89 le as chaves
    de config widget_pc / configuracoes_pc. */
 function cfgPc(chave){var v=ler(chave,null);return v===null?(chave!=='widget_pc'):!!v;}
 function cfgPcGravar(chave,on){
@@ -3698,5 +3731,20 @@ window.__korvilV87OctaClick=function(){
 window.__korvilV87Octa={atualizar:atualizar,publicar:publicar,menu:menuOcta};
 })();
 </script>
+
+<!-- KORVIL V89: index unico, visual corrigido, CEL/PC embaixo, bordas, logo circular sem branco -->
+<style>
+#headerLogo{background:#000!important;border-radius:50%!important;overflow:hidden!important;box-shadow:0 0 0 2px rgba(0,229,255,.9),0 0 18px rgba(0,229,255,.45)!important}
+#headerLogo .logo-wrap,#headerLogo img,.logo-wrap,.badge-svg{border-radius:50%!important;aspect-ratio:1/1!important;background:#000!important;overflow:hidden!important}
+#headerLogo img{width:100%!important;height:100%!important;object-fit:cover!important;transform:scale(1.18);display:block}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+#v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
+body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
+#v89SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
+</style>
+<script>(function(){if(window.__korvilV89)return;window.__korvilV89=1;
+var d=document.createElement('div');d.id='v89SetaBaixo';d.textContent='▲';document.body.appendChild(d);
+try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.data&&e.data.tipo==='korvil-espelho-pedido'&&window.showToast)showToast('Pedido de espelho recebido. Aceita uma vez: fica salvo pra sempre.');};}catch(e){}
+})();</script>
 </body>
 </html>

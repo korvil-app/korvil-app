@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V88 celular+PC sincronizada (inclui V87): index unico canonico app/index.html, botoes CEL/PC (celular selecionado no celular, PC mostra espelho real do PC comecando na area de trabalho; no PC contrario), senha do espelho uma vez pra sempre, pedido app/navegador/e-mail/WhatsApp/SMS abrindo prontos com aceitar (contato so no aparelho), octaedro 3D escuro/neon 5s/Atualizar 30s/Publicar coracao 10s, abre no KORVIL logo+armadura, Genesis so na lateral. NOVO V88: widget do Kai no PC igual ao celular, evolucao/tarefas em tempo real, posicao padrao canto superior direito da tela inicial/area de trabalho, discreto, arrastavel, posicao/tamanho salvos, so mostra se ativar/adicionar; configuracoes KORVIL/Kai ativaveis e configuraveis de verdade no PC (geral+especiais, auto-save, fila offline, sem travar/cobrir janelas, cofre preservado). Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
+  "notas": "KORVIL V89 celular+PC sincronizada (inclui V88): UM index unico app/index.html pra todas versoes, sem duplicar; visual corrigido (logo KORVIL original circular sem branco no topo, icones circulares, bordas neon todos lados, seta inferior pra cima), botoes CEL/PC embaixo (no celular CEL selecionado/clicar PC espelha PC real; no PC contrario, celular real sem mexer no celular ligado), pedido espelho so ao clicar CEL/PC, senha uma vez pra sempre, disparo ao mesmo tempo outro aparelho/navegador/e-mail/WhatsApp/SMS (contato so no aparelho; sem servico, e-mail/SMS/WhatsApp abrem prontos, navegador pode bloquear aberturas multiplas), aceitar uma vez pra sempre, octaedro 3D escuro/neon 5s/Atualizar 30s/Publicar coracao 10s, widget Evolucoes, chat Kai igual celular, bola some com chat aberto. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v88.zip.b64",
-  "versionCode": 88,
-  "versionName": "9.7-korvil",
-  "zip": "korvil-kai-computador-v88.zip",
-  "sha256_zip": "d12af0de9c332cb96fa6b0797f5bd30747e1d0f45d9d7f64560154499f3d10a7",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v89.zip.b64",
+  "versionCode": 89,
+  "versionName": "9.8-korvil",
+  "zip": "korvil-kai-computador-v89.zip",
+  "sha256_zip": "2d6b93aa705b0c60e1f854bb451e181538a18ccf5f63082412da65435aa97cf1",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 88
+    "versionCode_sincronizado": 89
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"
