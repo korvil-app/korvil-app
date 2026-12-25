@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V107</title>
+<title>KORVIL — Setup V108</title>
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -44,7 +44,7 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V107 · já instalado abre direto, sem baixar APK</p>
+<p class="sub" id="versao">Setup V108 · já instalado abre direto, sem baixar APK</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
@@ -83,7 +83,7 @@ Computador<small id="subComputador">abre o já instalado, sem baixar</small>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V107 — SÓ Celular e Computador.
+/* KORVIL Setup V108 — SÓ Celular e Computador.
    Correções V97 (download acontecia, instalar por cima falhava):
    - NÃO marca "instalado" antes da hora (bug: localStorage marcava a
      versão como instalada no clique e o setup nunca tentava de novo).
@@ -116,7 +116,7 @@ document.getElementById('subCelular').textContent=aparelho==='celular'?'Este apa
 document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · abre sem baixar':'Outro aparelho';
 document.getElementById('ajudaCelular').style.display=aparelho==='celular'?'':'none';
 try{localStorage.removeItem('korvil-setup-instalado');}catch(e){}
-var cfg={versionCode:102,versionName:'11.6-korvil',
+var cfg={versionCode:102,versionName:'11.7-korvil',
  celular:{b64:'../apk/telinha/korvil-v102.apk.b64',nomeArq:'korvil-v102.apk',sha256:'',tipo:'application/vnd.android.package-archive'},
  computador:{b64:'../computador/korvil-kai-computador-v102.zip.b64',nomeArq:'korvil-kai-computador-v102.zip',sha256:'',tipo:'application/zip'}};
 function aplicar(m,base){
