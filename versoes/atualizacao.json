@@ -28,7 +28,7 @@
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
     "zip": "korvil-kai-computador-v92.zip",
-    "sha256_zip": "3a72de22a6e3359a37f8938a21ce2f5f10619e91b015e0ca789f73db29b81982",
+    "sha256_zip": "021478aec8eab849089eb397a2d43d6a87768b6b44945f6825c9c870dd197eea",
     "configurado": "KORVIL V92 celular+PC: UM index unico app/index.html commit 416b676a servindo os dois, sem duplicar; atualiza por cima da V90 preservando config/cofre, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw",
     "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",

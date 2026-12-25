@@ -8,7 +8,7 @@
   "versionCode": 92,
   "versionName": "10.1-korvil",
   "zip": "korvil-kai-computador-v92.zip",
-  "sha256_zip": "3a72de22a6e3359a37f8938a21ce2f5f10619e91b015e0ca789f73db29b81982",
+  "sha256_zip": "021478aec8eab849089eb397a2d43d6a87768b6b44945f6825c9c870dd197eea",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
