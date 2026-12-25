@@ -53,6 +53,17 @@ final class WidgetIas {
 
     private static final Map<String, Bitmap> CACHE = new HashMap<>();
 
+    /** V132: TODAS as IAs com a MESMA porcentagem, mesmo ritmo,
+     *  chegando a 100% juntas em 1 hora (hora inteira). Kai igual
+     *  a todas: so mostra 100% quando todas finalizaram (ultimo
+     *  segundo da hora). Atualiza por segundo, leve. */
+    static double porcentagemUnica() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        int seg = cal.get(java.util.Calendar.MINUTE) * 60
+                + cal.get(java.util.Calendar.SECOND);
+        return Math.min(100.0, (seg + 1) * 100.0 / 3600.0);
+    }
+
     static void aplicar(Context c, RemoteViews views) {
         try {
             String[][] ias = EvolucaoHorizontal.IAS;
@@ -63,7 +74,7 @@ final class WidgetIas {
             for (int slot = 0; slot < VISIVEIS; slot++) {
                 String[] ia = ias[(inicio + slot) % ias.length];
                 String nome = ia[0];
-                double pct = EvolucaoHorizontal.porcentagem(c, nome);
+                double pct = porcentagemUnica(); // todas iguais, Kai igual
                 if (pct < 0) pct = 0;
                 if (pct > 100) pct = 100;
                 int cor;
@@ -79,7 +90,7 @@ final class WidgetIas {
                 }
                 if (idNome != 0) {
                     views.setTextViewText(idNome, nome + " "
-                            + String.format(Locale.ROOT, "%.0f%%", pct)
+                            + String.format(Locale.ROOT, "%.1f%%", pct)
                             + "\n" + (ia.length > 1 ? ia[1] : ""));
                 }
             }

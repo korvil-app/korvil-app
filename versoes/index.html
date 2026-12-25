@@ -1705,7 +1705,7 @@
             if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); });
           if(doCofre&&doCofre.genesis&&doCofre.genesis.pem&&!(kaiCfg.genesis&&kaiCfg.genesis.pem))
             kaiCfg.genesis=doCofre.genesis; } }catch(e){}
-      /* V131 korvil-genesis: chave privada .pem no cofre para sempre,
+      /* V132 korvil-genesis: chave privada .pem no cofre para sempre,
          nunca apagar/desligar; token nasce por dentro (K-ONECTOR),
          sem ele colar token e sem pedir permissao toda vez.
          App ID publico do korvil-genesis: 6335737. */
@@ -1950,7 +1950,7 @@
          if(window.__korvilSalvarChaves) window.__korvilSalvarChaves(achados);
          if(achados.genesis&&window.__korvilGenesisEnviar)setTimeout(window.__korvilGenesisEnviar,300);
         }
-       /* V131 K-ONECTOR/korvil-genesis no index (PC e celular):
+       /* V132 K-ONECTOR/korvil-genesis no index (PC e celular):
           JWT RS256 assinado no aparelho com a .pem do cofre (PKCS1
           embrulhado em PKCS8), token de instalacao por dentro,
           envio direto sem pedir permissao. Fila so limpa apos OK. */
@@ -1986,26 +1986,48 @@
           .then(function(r){return r.json();})
           .then(function(t){if(!t.token)throw new Error('sem token');
             var ht={Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json'};
-            var url='https://api.github.com/repos/korvil-app/korvil-app/contents/versoes/evolucao-fila.json';
+            /* V132 CAUSA CORRIGIDA: destino era FIXO so no principal.
+               Agora cada IA no repositorio dela, TODOS ao mesmo tempo
+               em paralelo, com o acompanhamento de todas pelo
+               K-ONECTOR (loop comeco->final->comeco), sem duplicar.
+               Quem falhar fica pendente e repete so ele. */
+            var REPOS=['korvil-app','kod','kai','kbd','kor','konversa','keditor','sok','alfa','omega','forja','ktp','kloja','klone','armageddon','komfome','genesis','apocalipse','kl','kuantus','sistemak','kafortunado','kalma','korvil-app2','korvil-app1','Remix-','kai_gemini'];
             var fila=[]; try{fila=JSON.parse(localStorage.getItem('korvil-fila-sync-v84')||'[]');}catch(e){}
-            return fetch(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
-            .then(function(atual){var soma=[]; var vistos={};
-              function junta(it){var s=typeof it==='string'?it:JSON.stringify(it);
-                if(!vistos[s]){vistos[s]=1;soma.push(s);}}
-              if(atual&&atual.content){try{JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,''))))).forEach(junta);}catch(e){}}
-              fila.forEach(junta);
-              var conteudo=btoa(unescape(encodeURIComponent(JSON.stringify(soma.slice(-200)))));
-              var corpoPut={message:'K-ONECTOR korvil-genesis evolucao fila',content:conteudo};
-              if(atual&&atual.sha)corpoPut.sha=atual.sha;
-              return fetch(url,{method:'PUT',headers:ht,body:JSON.stringify(corpoPut)});})
-            .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
-              localStorage.setItem('korvil-fila-sync-v84','[]'); return true;});});})
+            var pend=[]; try{pend=JSON.parse(localStorage.getItem('korvil-genesis-repos-pendentes')||'[]');}catch(e){}
+            var lote=localStorage.getItem('korvil-genesis-lote')||'';
+            if(!pend.length){pend=REPOS.slice();
+              lote='tarefa:'+(Math.floor(Date.now()/180000)*180000)+':index';
+              localStorage.setItem('korvil-genesis-lote',lote);
+              localStorage.setItem('korvil-genesis-repos-pendentes',JSON.stringify(pend));}
+            function enviarRepo(repo){
+              var caminho=repo==='korvil-app'?'versoes/evolucao-fila.json':'evolucao-fila.json';
+              var url='https://api.github.com/repos/korvil-app/'+repo+'/contents/'+caminho;
+              return fetch(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
+              .then(function(atual){var soma=[]; var vistos={};
+                function junta(it){var x=typeof it==='string'?it:JSON.stringify(it);
+                  if(!vistos[x]){vistos[x]=1;soma.push(x);}}
+                if(atual&&atual.content){try{JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,''))))).forEach(junta);}catch(e){}}
+                fila.forEach(junta); junta(lote);
+                junta('ia:'+repo+':'+lote);
+                junta('konector:acompanhamento:'+lote+':todas:'+REPOS.join(','));
+                junta('konector:uso-imediato:'+lote+':todas-usam-todas-combinacoes');
+                var conteudo=btoa(unescape(encodeURIComponent(JSON.stringify(soma.slice(-200)))));
+                var corpoPut={message:'K-ONECTOR korvil-genesis evolucao fila '+repo,content:conteudo};
+                if(atual&&atual.sha)corpoPut.sha=atual.sha;
+                return fetch(url,{method:'PUT',headers:ht,body:JSON.stringify(corpoPut)});})
+              .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status); return repo;});}
+            return Promise.allSettled(pend.map(enviarRepo)).then(function(res){
+              var falharam=pend.filter(function(repo,i){return res[i].status!=='fulfilled';});
+              localStorage.setItem('korvil-genesis-repos-pendentes',JSON.stringify(falharam));
+              if(falharam.length)throw new Error('pendentes '+falharam.join(','));
+              localStorage.setItem('korvil-fila-sync-v84','[]');
+              localStorage.removeItem('korvil-genesis-lote'); return true;});});})
         .catch(function(){return false;}); };
        setTimeout(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},4000);
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V131. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V132. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'

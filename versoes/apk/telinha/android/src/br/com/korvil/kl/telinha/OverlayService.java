@@ -1873,7 +1873,7 @@ public class OverlayService extends Service {
                 KaiWidgetProvider.atualizarAgora(this, estado);
             }
         } catch (Exception ignorado) { }
-        agenda.postDelayed(this::atualizarWidgetTempoReal, 3000); // V124 faixa das IAs rolando (so tela acesa + widget fixado)
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 1000); // V132 porcentagem de cada IA por segundo (so tela acesa + widget fixado, leve: 5 logos em cache)
     }
 
     /** Evolucao sempre de hora em hora em ponto, hora inteira

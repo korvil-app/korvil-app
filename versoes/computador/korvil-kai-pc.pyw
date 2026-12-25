@@ -841,7 +841,7 @@ def analisar_chaves(texto):
     achadas={}
     if not texto: return achadas
     bruto=str(texto)
-    # V131 korvil-genesis: chave privada .pem inteira, com ou sem
+    # V132 korvil-genesis: chave privada .pem inteira, com ou sem
     # nome na frente (GITHUB = ... / KORVIL-GENESIS = ... / solta).
     # App ID publico 6335737; token nasce por dentro, sem colar token.
     _pem=re.search(r"-{2,}\s*BEGIN\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}([\s\S]*?)-{2,}\s*END\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}",bruto.replace("\r","\n"),re.I)
@@ -940,6 +940,91 @@ def cofre_ler():
     except Exception:
         pass
     return {}
+
+
+# ---------- V132 korvil-genesis no PC: cada IA no repo dela ----------
+# CAUSA CORRIGIDA: PC nao tinha remetente proprio e o app/index
+# mandava so para korvil-app/korvil-app. Agora: 27 repositorios em
+# paralelo, cada um no seu, acompanhamento de todas pelo
+# K-ONECTOR (loop comeco->final->comeco), sem duplicar. Quem
+# falhar fica pendente na config e repete so ele. Offline: fila
+# guardada; online/reconexao manda na hora; depois 3 em 3 min
+# alinhado; hora cheia = evolucao total. Chave so do cofre.
+REPOS_TODOS_V132=["korvil-app","kod","kai","kbd","kor","konversa","keditor","sok","alfa","omega","forja","ktp","kloja","klone","armageddon","komfome","genesis","apocalipse","kl","kuantus","sistemak","kafortunado","kalma","korvil-app2","korvil-app1","Remix-","kai_gemini"]
+def _der_ler(dados,pos):
+    tag=dados[pos]; pos+=1; n=dados[pos]; pos+=1
+    if n&128:
+        q=n&127; n=int.from_bytes(dados[pos:pos+q],"big"); pos+=q
+    return tag,dados[pos:pos+n],pos+n
+def _rsa_n_d(pem):
+    b64=re.sub(r"-----[^-]+-----","",pem); b64=re.sub(r"\s","",b64)
+    der=base64.b64decode(b64)
+    tag,seq,_=_der_ler(der,0)
+    if "BEGIN PRIVATE KEY" in pem and "RSA" not in pem.split("PRIVATE")[0][-12:]:
+        # PKCS8: seq(int, seq(oid), octet(pkcs1))
+        pos=0; _t,_v,pos=_der_ler(seq,pos); _t,_v,pos=_der_ler(seq,pos)
+        _t,octetos,pos=_der_ler(seq,pos); _t,seq,_=_der_ler(octetos,0)
+    ints=[]; pos=0
+    while pos<len(seq):
+        _t,v,pos=_der_ler(seq,pos); ints.append(int.from_bytes(v,"big"))
+    return ints[1],ints[3]  # n, d (pkcs1: versao,n,e,d,...)
+def _jwt_genesis(pem,app_id="6335737"):
+    n,d=_rsa_n_d(pem); agora=int(time.time())
+    def b64u(b): return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+    cab=b64u(json.dumps({"alg":"RS256","typ":"JWT"}).encode())
+    corpo=b64u(json.dumps({"iat":agora-60,"exp":agora+540,"iss":str(app_id)}).encode())
+    entrada=(cab+"."+corpo).encode()
+    prefixo=bytes.fromhex("3031300d060960864801650304020105000420")
+    t=prefixo+hashlib.sha256(entrada).digest()
+    k=(n.bit_length()+7)//8
+    em=b"\x00\x01"+b"\xff"*(k-len(t)-3)+b"\x00"+t
+    return entrada.decode()+"."+b64u(pow(int.from_bytes(em,"big"),d,n).to_bytes(k,"big"))
+def _http_genesis(metodo,url,auth,corpo=None):
+    req=urllib.request.Request(url,method=metodo,
+        data=json.dumps(corpo).encode() if corpo is not None else None,
+        headers={"Authorization":auth,"Accept":"application/vnd.github+json","Content-Type":"application/json"})
+    with urllib.request.urlopen(req,timeout=20) as r:
+        return json.loads(r.read().decode() or "{}")
+def genesis_enviar_todos(config):
+    """Retorna lista de repos que falharam (pendentes)."""
+    chaves=config.get("chaves") or {}
+    pem=chaves.get("KORVIL_GENESIS_PEM","")
+    pend=list(config.get("evolucao_repos_pendentes") or [])
+    if not pem or "PRIVATE KEY" not in pem: return pend
+    jwt=_jwt_genesis(pem,chaves.get("KORVIL_GENESIS_APP_ID","6335737"))
+    insts=_http_genesis("GET","https://api.github.com/app/installations","Bearer "+jwt)
+    inst=next((i for i in insts if (i.get("account") or {}).get("login")=="korvil-app"),insts[0] if insts else None)
+    if not inst: return pend
+    token=_http_genesis("POST",f"https://api.github.com/app/installations/{inst['id']}/access_tokens","Bearer "+jwt,{}).get("token","")
+    if not token: return pend
+    fila=[str(x) for x in (config.get("evolucao_fila_repos") or [])]
+    lote=config.get("evolucao_lote_genesis") or ("tarefa:%d:pc"%(int(time.time())//180*180000))
+    falharam=[]
+    def enviar(repo):
+        caminho="versoes/evolucao-fila.json" if repo=="korvil-app" else "evolucao-fila.json"
+        url=f"https://api.github.com/repos/korvil-app/{repo}/contents/{caminho}"
+        soma=[]; sha=None
+        try:
+            atual=_http_genesis("GET",url,"Bearer "+token); sha=atual.get("sha")
+            for it in json.loads(base64.b64decode(atual.get("content","")).decode()):
+                if str(it) not in soma: soma.append(str(it))
+        except Exception: pass
+        for it in fila+[lote,"ia:%s:%s"%(repo,lote),
+                "konector:acompanhamento:%s:todas:%s"%(lote,",".join(REPOS_TODOS_V132)),
+                "konector:uso-imediato:%s:todas-usam-todas-combinacoes"%lote]:
+            if it not in soma: soma.append(it)
+        corpo={"message":"K-ONECTOR korvil-genesis evolucao fila "+repo,
+               "content":base64.b64encode(json.dumps(soma[-200:]).encode()).decode()}
+        if sha: corpo["sha"]=sha
+        _http_genesis("PUT",url,"Bearer "+token,corpo)
+    fios=[]
+    def rodar(repo):
+        try: enviar(repo)
+        except Exception: falharam.append(repo)
+    for repo in pend:
+        t=threading.Thread(target=rodar,args=(repo,),daemon=True); t.start(); fios.append(t)
+    for t in fios: t.join(timeout=60)
+    return falharam
 
 def _cifra_hmac(chave,iv,dados):
     saida=bytearray(); pos=0; contador=0
@@ -3630,12 +3715,11 @@ class KaiPC:
         self.config["evolucao_horizontal_v60"]=est
         return est
     def _pct_horizontal(self,nome):
-        item=self._estado_horizontal().get(nome) or {}
-        passos=item.get("passos",0)
-        ultimo=self.config.get("evolucao_ultimo_avanco",0)
-        intervalo=self.config.get("evolucao_intervalo_s",180)
-        fracao=min(1.0,max(0.0,(time.time()-ultimo)/intervalo)) if ultimo else 0
-        return min(99.9,(passos+fracao)*100.0/PASSOS_NIVEL)
+        # V132: TODAS com a MESMA porcentagem, mesmo ritmo, 100%
+        # juntas em 1 hora (hora inteira); Kai igual a todas, so
+        # mostra 100% quando todas finalizaram. Por segundo.
+        agora=datetime.now()
+        return min(100.0,(agora.minute*60+agora.second+1)*100.0/3600.0)
     def _modo_horizontal(self):
         if not getattr(self,"_online_v60",False): return "offline local"
         return self.config.get("evolucao_modo_atual","online + offline (acelerado)")
@@ -3751,6 +3835,31 @@ class KaiPC:
         return len([t for t in resultados.values() if t])
     def _ciclo_horizontal(self,motivo):
         online=_online_agora(); self._online_v60=online
+        # V132 genesis: offline guarda; online manda todos em
+        # paralelo (inicio/reconexao/hora cheia na hora; senao
+        # slot alinhado de 3 em 3 min). Pendente repete so ele.
+        try:
+            fila=list(self.config.get("evolucao_fila_repos") or [])
+            pend=list(self.config.get("evolucao_repos_pendentes") or [])
+            slot=int(time.time())//180
+            if not online:
+                fila.append("offline:%d"%(int(time.time())*1000))
+                self.config["evolucao_fila_repos"]=fila[-200:]
+            elif pend or slot!=self.config.get("evolucao_ultimo_slot_envio",0) or "inicio" in motivo or "reconhecido" in motivo or datetime.now().minute==0:
+                if not pend:
+                    lote="tarefa:%d:%s"%(slot*180000,motivo)
+                    fila.append(lote); pend=list(REPOS_TODOS_V132)
+                    self.config["evolucao_lote_genesis"]=lote
+                    self.config["evolucao_ultimo_slot_envio"]=slot
+                self.config["evolucao_fila_repos"]=fila[-200:]
+                self.config["evolucao_repos_pendentes"]=pend
+                falharam=genesis_enviar_todos(self.config)
+                self.config["evolucao_repos_pendentes"]=falharam
+                if not falharam:
+                    self.config["evolucao_fila_repos"]=[]
+                    self.config.pop("evolucao_lote_genesis",None)
+            salvar_json(ARQ_CONFIG,self.config)
+        except Exception: pass
         apis_ok=0
         if online:
             ultima=self.config.get("evolucao_ultima_api",0)

@@ -45,6 +45,18 @@ final class EvolucaoAutomatica {
             "kai", "kbd", "kor", "konversa", "keditor", "sok",
             "alfa", "omega", "forja", "ktp", "kloja", "klone", "kod"
     };
+    // V132 CAUSA CORRIGIDA: o envio korvil-genesis tinha destino
+    // FIXO so em korvil-app/korvil-app (versoes/evolucao-fila.json),
+    // por isso so o principal recebia. Agora cada IA/repositorio
+    // recebe no SEU repositorio, todos ao mesmo tempo em paralelo.
+    static final String[] REPOS_TODOS = {
+            "korvil-app", "kod", "kai", "kbd", "kor", "konversa",
+            "keditor", "sok", "alfa", "omega", "forja", "ktp",
+            "kloja", "klone", "armageddon", "komfome", "genesis",
+            "apocalipse", "kl", "kuantus", "sistemak",
+            "kafortunado", "kalma", "korvil-app2", "korvil-app1",
+            "Remix-", "kai_gemini"
+    };
     // V129 ordem do menu lateral do index, do Genesis para baixo
     // (KORVIL no topo com os 4 setores nao conta nesta parte).
     // Estrutura de ordem mais proxima: todos evoluem ao mesmo
@@ -286,18 +298,36 @@ final class EvolucaoAutomatica {
         // Offline as tarefas ficam salvas localmente girando; ao
         // conectar qualquer rede/Wi-Fi, envia direto e de la
         // atualiza arquivos/aplicativos, online+offline combinando.
-        long ultimoEnvio = Automacoes.prefs(c)
-                .getLong("evolucao_ultimo_envio_repo", 0);
-        if (System.currentTimeMillis() - ultimoEnvio >= 180000L) {
-            fila.put("tarefa:" + System.currentTimeMillis()
-                    + ":" + motivo);
+        // V132: lote de 3 em 3 min alinhado (slot de 180s), hora
+        // cheia = evolucao total, reconexao/inicio manda na hora.
+        // Repositorio que falhar fica pendente e repete so ele;
+        // os que ja confirmaram nao recebem de novo neste lote.
+        JSONArray reposPendentes;
+        try {
+            reposPendentes = new JSONArray(Automacoes.prefs(c)
+                    .getString("evolucao_repos_pendentes", "[]"));
+        } catch (Exception e) { reposPendentes = new JSONArray(); }
+        long slot = System.currentTimeMillis() / 180000L;
+        long ultimoSlot = Automacoes.prefs(c)
+                .getLong("evolucao_ultimo_slot_envio", 0);
+        boolean loteNovo = reposPendentes.length() == 0
+                && (slot != ultimoSlot || motivo.contains("inicio")
+                    || motivo.contains("reconhecido")
+                    || motivo.contains("hora cheia"));
+        if (loteNovo) {
+            fila.put("tarefa:" + (slot * 180000L) + ":" + motivo);
+            for (String repo : REPOS_TODOS) reposPendentes.put(repo);
+            Automacoes.prefs(c).edit()
+                    .putLong("evolucao_ultimo_slot_envio", slot)
+                    .putString("evolucao_repos_pendentes",
+                            reposPendentes.toString()).apply();
         }
         int pendentes = fila.length();
         // V126: informacao treinada offline volta p/ o repositorio
         // SEM TOKEN: soma com o que ja esta no repositorio e
         // guarda a fila pronta (nunca inventa envio).
-        boolean filaEnviada = pendentes == 0
-                || enviarFilaAoRepo(c, fila);
+        boolean filaEnviada = reposPendentes.length() == 0
+                || enviarFilaAoRepo(c, fila, reposPendentes);
         if (filaEnviada && pendentes > 0) {
             Automacoes.prefs(c).edit().putLong(
                     "evolucao_ultimo_envio_repo",
@@ -374,7 +404,8 @@ final class EvolucaoAutomatica {
      *  a fila so sai quando houver um caminho autorizado de
      *  escrita (ex.: o app do GitHub ja instalado/autorizado
      *  pelo dono), sem ele ficar aceitando permissao toda vez. */
-    private static boolean enviarFilaAoRepo(Context c, JSONArray fila) {
+    private static boolean enviarFilaAoRepo(Context c, JSONArray fila,
+            JSONArray reposPendentes) {
         java.util.LinkedHashSet<String> soma =
                 new java.util.LinkedHashSet<>();
         for (int i = 0; i < fila.length(); i++) {
@@ -424,12 +455,19 @@ final class EvolucaoAutomatica {
         // instalacao nasce por dentro e envia direto ao repo,
         // sem pedir permissao toda vez. App ID publico 6335737.
         try {
-            if (enviarGenesis(c, somada)) {
-                TarefasKai.registrarLog(c,
-                        "korvil-genesis: fila enviada direto ao "
-                        + "repositorio (" + somada.length() + " itens)");
-                return true;
-            }
+            JSONArray falharam = enviarGenesis(c, somada,
+                    reposPendentes);
+            Automacoes.prefs(c).edit().putString(
+                    "evolucao_repos_pendentes",
+                    falharam.toString()).apply();
+            TarefasKai.registrarLog(c,
+                    "korvil-genesis: enviado para "
+                    + (reposPendentes.length() - falharam.length())
+                    + "/" + reposPendentes.length()
+                    + " repositorios em paralelo"
+                    + (falharam.length() > 0
+                        ? "; pendentes guardados: " + falharam : ""));
+            return falharam.length() == 0;
         } catch (Exception ignorado) { }
         TarefasKai.registrarLog(c,
                 "Fila somada (" + somada.length() + " itens) guardada "
@@ -481,10 +519,11 @@ final class EvolucaoAutomatica {
         return sb.toString();
     }
 
-    private static boolean enviarGenesis(Context c, JSONArray somada)
-            throws Exception {
+    // Retorna os repositorios que FALHARAM (ficam pendentes).
+    private static JSONArray enviarGenesis(Context c, JSONArray somada,
+            JSONArray reposPendentes) throws Exception {
         String cofre = CofreChaves.ler(c);
-        if (cofre == null || cofre.isEmpty()) return false;
+        if (cofre == null || cofre.isEmpty()) return reposPendentes;
         JSONObject cfg = new JSONObject(cofre);
         String pem = "", appId = "6335737";
         JSONObject genesis = cfg.optJSONObject("genesis");
@@ -503,7 +542,7 @@ final class EvolucaoAutomatica {
                 pem = gh.optString("key");
             }
         }
-        if (pem.isEmpty()) return false;
+        if (pem.isEmpty()) return reposPendentes;
         String b64 = pem.replaceAll("-----[^-]+-----", "")
                 .replaceAll("\\s", "");
         byte[] der = android.util.Base64.decode(b64,
@@ -558,31 +597,98 @@ final class EvolucaoAutomatica {
                 instalacaoId = inst.optLong("id");
             }
         }
-        if (instalacaoId == 0) return false;
+        if (instalacaoId == 0) return reposPendentes;
         JSONObject tokenJson = new JSONObject(httpGenesis("POST",
                 "https://api.github.com/app/installations/"
                         + instalacaoId + "/access_tokens",
                 "Bearer " + jwt, new JSONObject()));
         String token = tokenJson.optString("token", "");
-        if (token.isEmpty()) return false;
-        String url = "https://api.github.com/repos/korvil-app/"
-                + "korvil-app/contents/versoes/evolucao-fila.json";
-        String sha = "";
-        try {
-            JSONObject atual = new JSONObject(httpGenesis("GET", url,
-                    "Bearer " + token, null));
-            sha = atual.optString("sha", "");
-        } catch (Exception ignorado) { }
-        JSONObject put = new JSONObject()
-                .put("message",
-                        "K-ONECTOR korvil-genesis evolucao fila")
-                .put("content", android.util.Base64.encodeToString(
-                        somada.toString()
-                                .getBytes(StandardCharsets.UTF_8),
-                        android.util.Base64.NO_WRAP));
-        if (!sha.isEmpty()) put.put("sha", sha);
-        httpGenesis("PUT", url, "Bearer " + token, put);
-        return true;
+        if (token.isEmpty()) return reposPendentes;
+        // V132: TODOS ao mesmo tempo, cada um no seu repositorio.
+        // Principal mantem versoes/evolucao-fila.json; os outros
+        // recebem evolucao-fila.json na raiz do repositorio deles.
+        String lote = "slot" + (System.currentTimeMillis() / 180000L);
+        for (int i = somada.length() - 1; i >= 0; i--) {
+            String item = String.valueOf(somada.opt(i));
+            if (item.startsWith("tarefa:") || item.startsWith("offline:")) {
+                lote = item; break;
+            }
+        }
+        final String loteFinal = lote;
+        final String tokenFinal = token;
+        java.util.concurrent.ConcurrentLinkedQueue<String> falharam =
+                new java.util.concurrent.ConcurrentLinkedQueue<>();
+        CountDownLatch trava = new CountDownLatch(reposPendentes.length());
+        for (int i = 0; i < reposPendentes.length(); i++) {
+            final String repo = reposPendentes.optString(i);
+            new Thread(() -> {
+                try {
+                    String caminho = "korvil-app".equals(repo)
+                            ? "versoes/evolucao-fila.json"
+                            : "evolucao-fila.json";
+                    String url = "https://api.github.com/repos/"
+                            + "korvil-app/" + repo + "/contents/"
+                            + caminho;
+                    java.util.LinkedHashSet<String> somaRepo =
+                            new java.util.LinkedHashSet<>();
+                    String sha = "";
+                    try {
+                        JSONObject atual = new JSONObject(httpGenesis(
+                                "GET", url, "Bearer " + tokenFinal, null));
+                        sha = atual.optString("sha", "");
+                        String conteudo = new String(
+                                android.util.Base64.decode(
+                                        atual.optString("content", ""),
+                                        android.util.Base64.DEFAULT),
+                                StandardCharsets.UTF_8);
+                        JSONArray remoto = new JSONArray(conteudo);
+                        for (int j = 0; j < remoto.length(); j++) {
+                            somaRepo.add(String.valueOf(remoto.opt(j)));
+                        }
+                    } catch (Exception ignorado) { }
+                    for (int j = 0; j < somada.length(); j++) {
+                        somaRepo.add(String.valueOf(somada.opt(j)));
+                    }
+                    somaRepo.add("ia:" + repo + ":" + loteFinal);
+                    // K-ONECTOR: todas acompanham todas, loop
+                    // comeco->final->comeco, sem duplicar arquivo.
+                    somaRepo.add("konector:acompanhamento:"
+                            + loteFinal + ":todas:"
+                            + String.join(",", REPOS_TODOS));
+                    // V132: a cada 3 min, o que cada IA evoluiu/
+                    // criou/atualizou ja entra em uso pelas outras
+                    // na hora, em todas as combinacoes, acelerando
+                    // volta apos volta; hora inteira = total 100%.
+                    somaRepo.add("konector:uso-imediato:"
+                            + loteFinal
+                            + ":todas-usam-todas-combinacoes");
+                    JSONArray lista = new JSONArray();
+                    int pular = Math.max(0, somaRepo.size() - 200);
+                    int k = 0;
+                    for (String item : somaRepo) {
+                        if (k++ >= pular) lista.put(item);
+                    }
+                    JSONObject put = new JSONObject()
+                            .put("message", "K-ONECTOR korvil-genesis "
+                                    + "evolucao fila " + repo)
+                            .put("content",
+                                    android.util.Base64.encodeToString(
+                                            lista.toString().getBytes(
+                                                    StandardCharsets.UTF_8),
+                                            android.util.Base64.NO_WRAP));
+                    if (!sha.isEmpty()) put.put("sha", sha);
+                    httpGenesis("PUT", url, "Bearer " + tokenFinal, put);
+                } catch (Exception e) {
+                    falharam.add(repo);
+                } finally {
+                    trava.countDown();
+                }
+            }, "korvil-genesis-" + repo).start();
+        }
+        trava.await(90, TimeUnit.SECONDS);
+        JSONArray resultado = new JSONArray();
+        for (String repo : falharam) resultado.put(repo);
+        return resultado;
     }
 
     private static String grupoDeIas(int indice, int total) {

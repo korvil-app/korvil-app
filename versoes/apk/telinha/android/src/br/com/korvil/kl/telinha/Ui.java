@@ -250,7 +250,7 @@ final class Ui {
         + "  caixa.style.cssText='width:100%;max-width:560px;background:#050b14;border:2px solid #00E5FF;"
         + "border-radius:18px;padding:16px;box-sizing:border-box;color:#fff;font-family:sans-serif';\n"
         + "  caixa.innerHTML='<div style=\"font-size:19px;font-weight:bold;color:#00E5FF\">"
-        + "\\u2699\\uFE0F Todas as chaves de uma vez · V131</div>'\n"
+        + "\\u2699\\uFE0F Todas as chaves de uma vez · V132</div>'\n"
         + "   +'<p style=\"color:#C0C8D4;font-size:14px\">Cola tudo aqui, Criador: com nomes "
         + "(GROQ = ..., OPENAI = ..., GEMINI = ..., CLOUDFLARE = ...), a chave privada .pem do korvil-genesis inteira, ou as chaves soltas. Todas salvas no cofre para sempre, nunca apagadas. "
         + "Salvo cifrado s\\u00F3 neste aparelho e ativo todas juntas. "
