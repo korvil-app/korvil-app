@@ -1,30 +1,30 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 72,
-  "versionName": "8.1-korvil",
+  "versionCode": 73,
+  "versionName": "8.2-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 72,
-    "versionName": "8.1-korvil",
+    "versionCode": 73,
+    "versionName": "8.2-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v72.apk.b64",
-    "sha256_apk": "c1272e0693be5a1439413848f54800ec43828f56de952540132065bf51668a99",
+    "apk": "korvil-v73.apk.b64",
+    "sha256_apk": "73cf3dd3900c9996859f9ee46f314bc443e391727082fa90dc82e024ed9fbd72",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 72,
-    "versionName": "8.1-korvil",
+    "versionCode": 73,
+    "versionName": "8.2-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v72.zip",
-    "sha256_zip": "6cdd92c6ccf4df814ff75a6ee60a2285a4386e3c2b20b9832b51d270e88abd5b",
+    "zip": "korvil-kai-computador-v73.zip",
+    "sha256_zip": "b358d1afeea004c743aa58a5115ad0dd11d3dac0ce96f7b93e67330dfe20498f",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v72.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v73.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
   },
-  "notas": "KORVIL V72 celular+PC Aviso destacado aos 80% dos creditos de cada conta do site (Kai, Sistema K, KORVIL, K-TP e as novas que ele criar): notificacao fixa de alta prioridade no celular e aviso destacado no PC, fica ate ele confirmar ou renovar. Troca de conta NUNCA sozinho: so depois de 'Kai, confirma trocar conta', ai registra a passagem na ponte pra proxima conta executar e abre pra ele entrar (login/senha dele, nunca capturados). Contas interligadas salvas ('Kai, mostra as contas interligadas'), adicionar outra direto pelo Kai com login Google escolhendo o e-mail no celular e salvando so nome/e-mail (PC: abre login Google e ele fala o e-mail). Todas interligadas entre si so pelo Kai, automatico, sem configurar individual; permissao uma vez no Kai, salva pra sempre. Kai confere versoes/ponte/creditos.txt sozinho (K-A.I de cada conta escreve conta|pct) e sincroniza celular/PC pela Mesh. Honesto: Kai nao le creditos do site sozinho, sem API disso. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "notas": "KORVIL V73 Index da borda esquerda corrigido: fundo nativo da tela inteira, sem cabecalho de pagina, navegavel direto, so xizinho flutuante p/ sair e tocar de novo na esquerda fecha.  celular+PC Barrinha animada de cima DESATIVADA por padrao: nao aparece ao atualizar (chave nova). Configuracao dentro do Kai (popup do corvo e Permissoes: 'Barrinha animada de cima') e por voz ('Kai, ativar barrinha' / 'desativar barrinha'): so aparece se ele ativar; desativar some na hora. Menu/painel de cima, bordas, ponte, contas 80% e tudo da V72 continuam. PC idem: sem barrinha de cima, ativar no menu das bordas. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }

@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 72
-VERSION_NAME = "8.1-korvil"
+VERSION_CODE = 73
+VERSION_NAME = "8.2-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1177,6 +1177,20 @@ class KaiPC:
                 except Exception: pass
             self._linhas=[]; self._setas={}
             self.responder("○ Função nativa KORVIL DESLIGADA: bordas/menu sumiram.")
+    def alternar_barrinha_topo(self):
+        # V73: desativada por padrao; so aparece se ativar aqui no Kai
+        ligado=not self.config.get("barra_topo",False)
+        self.config["barra_topo"]=bool(ligado); salvar_json(ARQ_CONFIG,self.config)
+        for strip in list(getattr(self,"_linhas",[])):
+            try: strip.destroy()
+            except Exception: pass
+        self._linhas=[]
+        for win,b,seta in list(getattr(self,"_setas",{}).values()):
+            try: win.destroy()
+            except Exception: pass
+        self._setas={}
+        if self.config.get("funcao_nativa",True): self._criar_bordas()
+        self.responder("Barrinha animada de cima "+("ATIVADA, agora aparece." if ligado else "DESATIVADA, sumiu."))
     def abrir_config_funcao_nativa(self):
         win=self.tk.Toplevel(self.root); win.title("KORVIL — função nativa"); win.attributes("-topmost",True)
         win.configure(bg="#050b14"); win.geometry("560x360")
@@ -1226,7 +1240,9 @@ class KaiPC:
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
         # NENHUMA barra/setinha em cima: area das abas do navegador livre.
-        specs={"cima":(sw,2,0,0,None),"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀")}
+        # V73: barrinha de cima DESATIVADA por padrao; so entra se ativar
+        specs={"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀")}
+        if self.config.get("barra_topo",False): specs["cima"]=(sw,2,0,0,None)
         for lado,(w,h,x,y,seta) in specs.items():
             strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff"); self._clique_atravessa(strip); self._linhas.append(strip)
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
@@ -1246,7 +1262,7 @@ class KaiPC:
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         # v53: octaedros turquesa/ciano animados no painel
         cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
         def _oct(i=[0]):
