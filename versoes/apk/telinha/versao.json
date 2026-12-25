@@ -1,11 +1,11 @@
 {
-  "versionCode": 46,
-  "versionName": "5.5-korvil",
-  "apk": "korvil-v46.apk.b64",
+  "versionCode": 48,
+  "versionName": "5.7-korvil",
+  "apk": "korvil-v48.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "02299be20206a073259a5706335e8e7549e2766fefc79229cabf1b72ba41b93d",
+  "sha256_apk": "ce945cc2aa188092d06c23a33a933c68f474fa0a6c290594d33308a81ded9d1a",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v46 celular+PC: bordas externas finas clique atravessa so setinha clica, confirmacao grande chaves ativadas (so nomes), PC app visivel atalho corvo/janela completa/bola corvo real arrastavel. Mesma assinatura, atualiza por cima.",
+  "notas": "KORVIL v48 PC+celular sincronizados: visao sem duplicar - removidas animacoes/barra/menu/config duplicados do PC, so animacao/config do index igual celular; abre index nao so chat; bordas externas sem cobrir abas/janelas; menu azul neon holografico tecnologico com animacao real deslizar da borda e arrastar cima/baixo/lado seguindo dedo/mouse nos dois; instalador KORVIL certo; autoatualiza GitHub.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }

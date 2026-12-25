@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v47 (5.6-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v48 (5.7-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -38,18 +38,18 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 47
-VERSION_NAME = "5.6-korvil"
+VERSION_CODE = 48
+VERSION_NAME = "5.7-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v47.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v48.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":True,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":True}
+PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
 
 # ---------- pastas locais (config/chaves/conversa: só neste aparelho) ----------
 if IS_WINDOWS:
@@ -178,6 +178,8 @@ class KaiPC:
         if not isinstance(self.config,dict): self.config={}
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
+        # v48: animacao/config SO do index igual celular; PC nao duplica
+        self.config["barra_topo"]=False; self.config["torre_k"]=False; self.config["primeira_abertura_guiada"]=False; self._index_aberto=False
         self.config["configurado_v45"]=True; salvar_json(ARQ_CONFIG,self.config)
         try:
             import base64 as _b64
@@ -231,7 +233,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v47", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v48", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -258,7 +260,7 @@ class KaiPC:
                             ("🔐 Código KORVIL", self.abrir_codigo_korvil),
                             ("⟳ Atualizar", lambda: self.checar_atualizacao(manual=True)),
                             ("🔑 Chaves (caixa única)", self.abrir_caixa_chaves),
-                            ("🗼 Torre K", self.abrir_torre_k),("🔊 Voz: ligada", self.alternar_voz),("⚙ Configurações", self.abrir_configuracoes),
+                            ("⚡ Abrir index KORVIL", self.abrir_janela_app),("🔊 Voz: ligada", self.alternar_voz),
                             ("Sair", self.sair)):
             tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533", fg="#e8e0ff",
                       relief="flat", padx=6, pady=3).pack(side="left", padx=2)
@@ -273,40 +275,16 @@ class KaiPC:
         if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
         if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
         if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
-        if self._primeira_vez and self.config.get("primeira_abertura_guiada",True): self.root.after(600,self.abrir_configuracoes)
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
-        c = self.canvas
-        c.delete("all")
-        cx = cy = 48
-        self.pulso = (self.pulso + 1) % 60
-        if self.estado == "aguardando":       # pulsando
-            r = 34 + 4 * math.sin(self.pulso / 60 * 2 * math.pi)
-            largura, cor = 3, "#00f5d4"
-        elif self.estado == "falando":        # fixo
-            r, largura, cor = 37, 4, "#00e5ff"
-        else:                                 # executando: girando
-            r, largura, cor = 36, 4, "#00f5d4"
-            self.angulo = (self.angulo + 14) % 360
-        c.create_oval(cx - 32, cy - 32, cx + 32, cy + 32, fill="#0b0018",
-                      outline="#762ed0", width=2)
-        if self.estado == "executando":
-            c.create_arc(cx - r, cy - r, cx + r, cy + r, start=self.angulo, extent=250,
-                         style="arc", outline=cor, width=largura)
-            c.create_arc(cx - r, cy - r, cx + r, cy + r, start=self.angulo + 180, extent=60,
-                         style="arc", outline="#762ed0", width=largura)
-        else:
-            c.create_oval(cx - r, cy - r, cx + r, cy + r, outline=cor, width=largura)
-        # v46: icone corvo REAL (igual celular)
-        if getattr(self,"_bola_img",None):
-            c.create_image(cx, cy - 4, image=self._bola_img)
-        else:
-            c.create_text(cx, cy - 4, text="🐦‍⬛", font=("Segoe UI Emoji", 26))
-        c.create_text(cx + 24, cy + 18, text="⚡", fill="#00f5d4", font=("Segoe UI", 13, "bold"))
-        c.create_text(cx, cy + 26, text="KAI", fill="#b79cff", font=("Segoe UI", 7, "bold"))
-        self.root.after(50, self._animar)
-
+        # v48: SEM animacao propria do PC (nada pulsando/girando duplicado).
+        # Bola = icone fixo do Kai; animacao so a do index igual ao celular.
+        c = self.canvas; c.delete("all"); cx = cy = 48
+        c.create_oval(cx-34, cy-34, cx+34, cy+34, fill="#0b0018", outline="#00f5d4", width=3)
+        if getattr(self,"_bola_img",None): c.create_image(cx, cy-4, image=self._bola_img)
+        else: c.create_text(cx, cy-4, text="🐦‍⬛", font=("Segoe UI Emoji", 26))
+        c.create_text(cx, cy+26, text="KAI", fill="#b79cff", font=("Segoe UI", 7, "bold"))
     def set_estado(self, estado):
         self.estado = estado
 
@@ -399,9 +377,14 @@ class KaiPC:
         exe=next((n for n in navegadores if Path(n).exists()),None) or _sh.which("msedge") or _sh.which("chrome")
         if not exe:
             webbrowser.open(self.INTERNO_URL); return
+        if getattr(self,"_index_aberto",False): return
         self._esconder_bordas(True)
+        perfil=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"KORVIL"/"perfil-index"
+        try: perfil.mkdir(parents=True,exist_ok=True)
+        except Exception: pass
         try:
-            proc=subprocess.Popen([exe,"--app="+self.INTERNO_URL,"--window-size=1280,800"])
+            proc=subprocess.Popen([exe,"--app="+self.INTERNO_URL,"--window-size=1280,800",
+                "--user-data-dir="+str(perfil),"--no-first-run","--disable-features=Translate"])
         except Exception:
             self._esconder_bordas(False); webbrowser.open(self.INTERNO_URL); return
         def esperar():
@@ -411,6 +394,7 @@ class KaiPC:
         threading.Thread(target=esperar,daemon=True).start()
     def _esconder_bordas(self,esconder):
         """Dentro do index KORVIL: sem bordas, sem setinhas, sem bola."""
+        self._index_aberto=bool(esconder)
         for strip in list(getattr(self,"_linhas",[])):
             try: strip.withdraw() if esconder else strip.deiconify()
             except Exception: pass
@@ -438,20 +422,8 @@ class KaiPC:
         self.responder("🔊 Voz ligada. Chame: Kai." if self.config["voz_ligada"] else "🔇 Voz desligada. Só mensagens, sem falar.")
         if self.config["voz_ligada"]: threading.Thread(target=self._iniciar_escuta,daemon=True).start()
     def abrir_configuracoes(self):
-        win=self.tk.Toplevel(self.root); win.title("KORVIL — configuração rápida"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("520x560")
-        self.tk.Label(win,text="⚡ KORVIL configurado — tudo ligado por padrão",bg="#07001a",fg="#00f5d4",font=("Segoe UI",13,"bold"),wraplength=480).pack(padx=12,pady=10)
-        self.tk.Label(win,text="Primeira abertura guiada, sem travar: confira, cole as chaves se quiser e toque Começar. Pode fechar no X a qualquer hora.",bg="#07001a",fg="#e8e0ff",wraplength=480).pack(padx=12)
-        vars={}
-        nomes=[("kai_bola","Kai (bola flutuante)"),("chat","Chat KORVIL"),("bordas_neon","4 bordas neon"),("barra_topo","Barra no topo (desligada: nao cobre abas)"),("torre_k","Torre K animada"),("evolucoes","Evoluções 3min / hora cheia"),("voz_ligada","Voz (botão liga/desliga)"),("atualizacao_automatica","Atualização automática"),("sincronizar_celular_pc","Sincronizar celular ↔ PC"),("iniciar_com_windows","Iniciar com o Windows")]
-        for k,rot in nomes:
-            v=self.tk.BooleanVar(value=bool(self.config.get(k,True))); vars[k]=v
-            self.tk.Checkbutton(win,text=rot,variable=v,bg="#07001a",fg="#ffffff",selectcolor="#762ed0",activebackground="#07001a",activeforeground="#00f5d4",font=("Segoe UI",11)).pack(anchor="w",padx=30)
-        def salvar():
-            for k,v in vars.items(): self.config[k]=bool(v.get())
-            salvar_json(ARQ_CONFIG,self.config); self._preparar_iniciar_windows(); win.destroy()
-            self.responder("✅ Configuração salva e ativa. Bordas/barra/voz novas valem ao reabrir; o resto já está ligado.")
-        for rot,cmd in [("🔑 Colar todas as chaves (caixa única)",self.abrir_caixa_chaves),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("✅ Começar",salvar)]:
-            self.tk.Button(win,text=rot,command=cmd,bg="#762ed0",fg="white",relief="flat",padx=10,pady=6).pack(fill="x",padx=30,pady=4)
+        # v48: configuracao SO a do index igual ao celular (sem tela duplicada PC)
+        self.abrir_janela_app()
     def _v45_init(self):
         self._menus={}; self._setas={}; self._linhas=[]; self._menu_aberto=None; self._menu_timer=None
         self._evolucoes=self.config.get("evolucoes",[])
@@ -482,10 +454,7 @@ class KaiPC:
             except Exception: pass
         return (None,False)
     def _criar_barra_topo(self):
-        sw=self.root.winfo_screenwidth(); self._barra=self._janela(sw,22,0,0)
-        self._barra_lbl=self.tk.Label(self._barra,bg="#020812",fg="#00f5d4",font=("Segoe UI",10,"bold"),anchor="w")
-        self._barra_lbl.pack(fill="both",expand=True,padx=10)
-        self._clique_atravessa(self._barra)  # v46: nao atrapalha janelas
+        return  # v48: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
     def _criar_bordas(self):
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
@@ -504,15 +473,43 @@ class KaiPC:
         win,b,seta=self._setas[lado]; b.configure(text="✕",fg="#ffffff",bg="#762ed0")
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         w,h,x,y={"cima":(min(560,sw-20),300,(sw-min(560,sw-20))//2,46),"baixo":(min(560,sw-20),260,(sw-min(560,sw-20))//2,sh-284),"esquerda":(300,min(520,sh-80),22,(sh-min(520,sh-80))//2),"direita":(300,min(520,sh-80),sw-322,(sh-min(520,sh-80))//2)}[lado]
-        m=self._janela(w,h,x,y); m.configure(bg="#07001a",highlightbackground="#00e5ff",highlightthickness=2)
+        m=self._janela(w,h,x,y); m.configure(bg="#02182E",highlightbackground="#00e5ff",highlightthickness=2)
         self._menus[lado]=m
-        topo=self.tk.Frame(m,bg="#07001a"); topo.pack(fill="x")
-        self.tk.Label(topo,text=f"⚡ KORVIL · {lado.upper()} · HOLOGRAMA",bg="#07001a",fg="#00f5d4",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
+        topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
+        self.tk.Label(topo,text=f"⚡ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=[("💬 Chat KORVIL",self.abrir_chat),("🗼 Torre K animada",self.abrir_torre_k),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=[("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         for rot,cmd in itens:
-            self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#150330",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
+            self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#062A44",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
+        # v48: animacao real - menu desliza da borda (cima/baixo/lado)
+        dx0,dy0={"cima":(0,-h),"baixo":(0,h),"esquerda":(-w,0),"direita":(w,0)}[lado]
+        passos=12
+        def desliza(i=0):
+            if not m.winfo_exists(): return
+            t=(i+1)/passos; e=1-(1-t)**3
+            m.geometry(f"{w}x{h}+{int(x+dx0*(1-e))}+{int(y+dy0*(1-e))}")
+            if i+1<passos: m.after(16,lambda:desliza(i+1))
+        desliza()
+        # v48: arrastar o menu pelo topo p/ cima/baixo; soltou longe da
+        # posicao p/ a borda = fecha deslizando, senao volta deslizando
+        arr={"x":0,"y":0,"mx":x,"my":y,"on":False}
+        def _down(e): arr.update(x=e.x_root,y=e.y_root,mx=m.winfo_x(),my=m.winfo_y(),on=True)
+        def _move(e):
+            if arr["on"]: m.geometry(f"+{arr['mx']+e.x_root-arr['x']}+{arr['my']+e.y_root-arr['y']}")
+        def _up(e):
+            if not arr["on"]: return
+            arr["on"]=False; cx,cy=m.winfo_x(),m.winfo_y()
+            longe=(lado=="baixo" and cy>y+80) or (lado=="cima" and cy<y-80) or (lado=="esquerda" and cx<x-80) or (lado=="direita" and cx>x+80)
+            if longe: self._fechar_menu(); return
+            def volta(i=0):
+                if not m.winfo_exists(): return
+                t=(i+1)/10; ee=1-(1-t)**3
+                m.geometry(f"+{int(cx+(x-cx)*ee)}+{int(cy+(y-cy)*ee)}")
+                if i+1<10: m.after(16,lambda:volta(i+1))
+            volta()
+        for wdg in (topo,):
+            wdg.bind("<ButtonPress-1>",_down); wdg.bind("<B1-Motion>",_move); wdg.bind("<ButtonRelease-1>",_up)
         def _fora(e,m=m,lado=lado):
             w=e.widget
             while w is not None:
@@ -539,13 +536,13 @@ class KaiPC:
         self._menu_aberto=None
     def _tick_v45(self):
         try:
-            if not self.chat_aberto:
+            if not self.chat_aberto and not getattr(self,"_index_aberto",False):
                 self.root.deiconify(); self.root.attributes("-topmost",True); self.root.lift()
             agora=datetime.now(); pct,carreg=self._bateria()
             prox3=180-(agora.minute%3)*60-agora.second; proxh=3600-agora.minute*60-agora.second
             bat=f"⚡{pct}%" if pct is not None else "🔋--%"
             if carreg: bat+=" carregando"
-            getattr(self,"_app_status",None) and self._app_status.configure(text=f"{agora:%H:%M}  {bat}  evolução 3min em {prox3//60}:{prox3%60:02d}"); getattr(self,"_barra_lbl",None) and self._barra_lbl.configure(text=f"🐦‍⬛ KAI {agora:%H:%M:%S}   {bat}   📈 evolução: avanço em {prox3//60}:{prox3%60:02d} · hora cheia em {proxh//60}:{proxh%60:02d}   bordas neon ativas — clique na setinha abre, clique de novo fecha")
+            getattr(self,"_app_status",None) and self._app_status.configure(text=f"{agora:%H:%M}  {bat}  evolução 3min em {prox3//60}:{prox3%60:02d}")
             if agora.second==0 and agora.minute%3==0:
                 reg={"quando":agora.isoformat(timespec="seconds"),"texto":"Avanço de 3 minutos registrado" if agora.minute else "Evolução da hora cheia concluída"}
                 if not self._evolucoes or self._evolucoes[-1].get("quando")!=reg["quando"]:
@@ -568,7 +565,7 @@ class KaiPC:
         win.bind("<Escape>",lambda e:win.destroy())
     def abrir_caixa_chaves(self):
         win=self.tk.Toplevel(self.root); win.title("KORVIL — todas as chaves de uma vez"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x420")
-        self.tk.Label(win,text="Cole TODAS as chaves de uma vez (com nomes). Ficam só neste PC.",bg="#07001a",fg="#00f5d4",font=("Segoe UI",11,"bold"),wraplength=520).pack(padx=10,pady=8)
+        self.tk.Label(win,text="Cole TODAS as chaves de uma vez (com nomes). Ficam só neste PC.",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold"),wraplength=520).pack(padx=10,pady=8)
         txt=self.tk.Text(win,height=14,bg="#150330",fg="white",insertbackground="#00f5d4"); txt.pack(fill="both",expand=True,padx=10)
         def salvar():
             bruto=txt.get("1.0","end"); achadas={}
@@ -580,30 +577,8 @@ class KaiPC:
             txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(sorted(achadas)); self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(sorted(achadas))+". (valores não mostrados)")
         self.tk.Button(win,text="🔑 Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=14).pack(fill="x",padx=10,pady=8)
     def abrir_torre_k(self):
-        win=self.tk.Toplevel(self.root); win.title("Torre K — KORVIL"); win.attributes("-topmost",True); win.configure(bg="#020812"); win.geometry("420x640")
-        c=self.tk.Canvas(win,width=420,height=640,bg="#020812",highlightthickness=0); c.pack(fill="both",expand=True)
-        setores=[("K-A.I","#b79cff"),("S.O.K.","#00e5ff"),("SISTEMA K","#00f5d4"),("K-TP","#4da3ff"),("K-AFORTUNADO","#ffd166"),("K-ALMA","#7CFFB2"),("K-O.R","#ff7ad9"),("K-ONVERSA","#00c2ff"),("FORJA","#ff8c42"),("ÔMEGA","#e8e0ff")]
-        estado={"f":0}
-        def desenha():
-            if not win.winfo_exists(): return
-            f=estado["f"]; estado["f"]+=1; c.delete("all")
-            c.create_text(210,28,text="🗼 TORRE K",fill="#00f5d4",font=("Segoe UI",16,"bold"))
-            # haste + braços do K
-            c.create_rectangle(150,70,205,600,outline="#00e5ff",width=3,fill="#0b0018")
-            c.create_polygon(205,300,330,90,365,115,240,330,outline="#762ed0",width=3,fill="#12002b")
-            c.create_polygon(205,330,365,560,330,590,205,390,outline="#762ed0",width=3,fill="#12002b")
-            for i,(nome,cor) in enumerate(setores):
-                y=95+i*50; ativo=(f//18)%len(setores)==i
-                c.create_rectangle(158,y,197,y+34,fill=cor if ativo else "#1a0533",outline=cor)
-                c.create_text(255,y+17,text=nome,fill=cor if ativo else "#8f86b8",font=("Segoe UI",9,"bold"),anchor="w")
-            for j,x in enumerate((168,285,285)):
-                t=(f/90+j/3)%1; yy=580-480*(t if j%2==0 else 1-t)
-                c.create_rectangle(x,yy,x+22,yy+30,fill="#00f5d4",outline="white")
-                c.create_text(x+11,yy+15,text="🐦",font=("Segoe UI",9))
-            c.create_oval(165,45,195,75,outline="#00f5d4",width=3); c.create_text(180,60,text="👁",font=("Segoe UI",12))
-            win.after(60,desenha)
-        desenha()
-
+        # v48: Torre/animacao SO a do index igual ao celular, sem desenho duplicado PC
+        self.abrir_janela_app()
 
     def _sincronizar_automatico(self):
         """Celular<->PC sincronizados: confere os dois manifestos ao abrir e a cada 30min.

@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL v47 PC: nome KORVIL (Kai so bola), abre o MESMO index do celular (sok/fluxo, lista IAs esquerda) sem bordas dentro, instalador janela grande, sem barra sobre abas (so linhas externas clique-atravessa, sem setinha em cima). Autoatualiza GitHub sem baixar de novo. Celular v46.",
+  "notas": "KORVIL v48 PC+celular sincronizados: visao sem duplicar - removidas animacoes/barra/menu/config duplicados do PC, so animacao/config do index igual celular; abre index nao so chat; bordas externas sem cobrir abas/janelas; menu azul neon holografico tecnologico com animacao real deslizar da borda e arrastar cima/baixo/lado seguindo dedo/mouse nos dois; instalador KORVIL certo; autoatualiza GitHub.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v47.zip.b64",
-  "versionCode": 47,
-  "versionName": "5.6-korvil",
-  "zip": "korvil-kai-computador-v47.zip",
-  "sha256_zip": "ca7b3a2a180979a453d235b5c4bcfb60385c5c33c753b10f51ee8bde0ebdcfd0",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v48.zip.b64",
+  "versionCode": 48,
+  "versionName": "5.7-korvil",
+  "zip": "korvil-kai-computador-v48.zip",
+  "sha256_zip": "47be5c95f372f027eb49a71dd59611436a7d11ca10430633988357196033df6a",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 47
+    "versionCode_sincronizado": 48
   },
-  "instalador": "Instalar-KORVIL.pyw (janela grande v47)"
+  "instalador": "Instalar-KORVIL.pyw (janela grande v48)"
 }

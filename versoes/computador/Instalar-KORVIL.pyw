@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Instalador KORVIL v47 (Windows) - clique duplo neste arquivo.
+Instalador KORVIL v48 (Windows) - clique duplo neste arquivo.
 Janela GRANDE primeiro: botao Instalar, barra de progresso, confirmacao
 "INSTALADO" com atalho na Area de Trabalho e Menu Iniciar (icone corvo).
 Nada instala escondido e nada abre so as bordas: instalar e visivel,
@@ -151,14 +151,15 @@ def janela():
             img = None
     tk.Label(topo, text="Instalar KORVIL", bg="#0b0018", fg="#00f5d4",
              font=("Segoe UI", 34, "bold")).pack(side="left", padx=6, pady=18)
-    tk.Label(topo, text="v47", bg="#0b0018", fg="#b79cff",
+    tk.Label(topo, text="v48", bg="#0b0018", fg="#b79cff",
              font=("Segoe UI", 16, "bold")).pack(side="left", pady=26)
 
     corpo = tk.Frame(r, bg="#050b14")
     corpo.pack(fill="both", expand=True, padx=36, pady=18)
     tk.Label(corpo,
              text="Clique no botao grande abaixo. O KORVIL instala de verdade:\n"
-                  "• aplicativo completo no computador (janela do KORVIL + Kai)\n"
+                  "• aplicativo KORVIL: abre o INDEX igual ao celular (sem mudar nada)\n"
+                  "• sem animacao/menu duplicado do PC: so a do index/celular\n"
                   "• atalho KORVIL com icone do corvo na Area de Trabalho\n"
                   "• atalho KORVIL no Menu Iniciar e iniciar com o Windows\n"
                   "• depois ele se atualiza sozinho pelo GitHub, sem baixar de novo",
