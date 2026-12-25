@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v57 (6.6-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v59 (6.8-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,14 +40,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 57
-VERSION_NAME = "6.6-korvil"
+VERSION_CODE = 59
+VERSION_NAME = "6.8-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v57.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v59.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -385,7 +385,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v57", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v59", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -450,8 +450,39 @@ class KaiPC:
         if abs(dx) + abs(dy) > 3:
             self._arrastou = True
             self.root.geometry(f"+{self._press[2] + dx}+{self._press[3] + dy}")
+            # v59: arrastar Kai pra baixo mostra o X; soltar nele fecha bordas
+            sh=self.root.winfo_screenheight()
+            if ev.y_root > sh-220: self._mostrar_alvo_x()
+            else: self._esconder_alvo_x()
+    def _mostrar_alvo_x(self):
+        if getattr(self,"_alvo_x",None): return
+        sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
+        w=self._janela(72,72,sw//2-36,sh-162); w.configure(bg="#12002e",highlightbackground="#00e5ff",highlightthickness=2)
+        self.tk.Label(w,text="✕",bg="#12002e",fg="white",font=("Segoe UI",26,"bold")).pack(expand=True)
+        self._alvo_x=w
+    def _esconder_alvo_x(self):
+        w=getattr(self,"_alvo_x",None)
+        if w:
+            try:w.destroy()
+            except Exception:pass
+            self._alvo_x=None
 
     def _release_ev(self, ev):
+        self._esconder_alvo_x()
+        sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
+        if self._arrastou and abs(ev.x_root-sw//2)<70 and abs(ev.y_root-(sh-126))<70:
+            # v59: soltou no X = fecha bordas/menus; evolucao continua
+            self._fechar_menu()
+            for w in list(getattr(self,"_linhas",[])):
+                try:w.withdraw()
+                except Exception:pass
+            for win,b,seta in list(getattr(self,"_setas",{}).values()):
+                try:win.withdraw()
+                except Exception:pass
+            self.fechar_chat() if self.chat_aberto else None
+            self.root.withdraw()  # X desativa Kai e bordas; evolucao continua
+            self.responder("Kai e bordas desativados. Evolução continua.")
+            return
         if self._arrastou:
             self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
             salvar_json(ARQ_CONFIG, self.config)
@@ -674,7 +705,7 @@ class KaiPC:
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         # v53: octaedros turquesa/ciano animados no painel
         cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
         def _oct(i=[0]):

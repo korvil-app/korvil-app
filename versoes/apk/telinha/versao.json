@@ -1,11 +1,11 @@
 {
-  "versionCode": 57,
-  "versionName": "6.6-korvil",
-  "apk": "korvil-v57.apk.b64",
+  "versionCode": 59,
+  "versionName": "6.8-korvil",
+  "apk": "korvil-v59.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "1713e5b989c3eaa6231c5c5f4c6b7a466503132334196e73eccc110eaafd9fda",
+  "sha256_apk": "9d55ba0dd17ff8f1afbeaa178282b30a7254e95864b4ee53a00cb9ef34993ee1",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v57 PC+celular sincronizados: lista evolucao so hora atual tarefas 3 em 3 min, titulos resumidos sem nomes arquivos/GitHub, sem lista gigante repetida, hora cheia pontual; senha pontinhos 2x, Kai desbloquear tela senha falada, tela desligada ouve so Kai; simbolo KORVIL, sininho amarelo unico, bateria raio+porcentagem, sem duplicar.",
+  "notas": "KORVIL v59 PC+celular sincronizados: seta esquerda botao Index KORVIL na tela abre index original direto no fundo navegavel lateral IAs sem evolucoes nessa tela; arrastar Kai ate X desativa Kai e bordas, evolucao tela inicial continua. Inclui v58.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }
