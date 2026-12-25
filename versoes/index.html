@@ -1702,17 +1702,23 @@
       try{ var ponteCofre=window.KorvilApp||window.KorvilTelinha;
         if(ponteCofre&&ponteCofre.chavesSalvas){ var doCofre=JSON.parse(ponteCofre.chavesSalvas()||'null');
           if(doCofre&&doCofre.apis)KAI_APIS.forEach(function(a){ var c=doCofre.apis[a.id];
-            if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); }); } }catch(e){}
-      /* V129 SEM TOKEN: GitHub nao pede nem usa token.
-         Fila pronta somada no aparelho; leitura publica dos
-         repositorios. Chave antiga no cofre nao e apagada,
-         so nao e mais usada para enviar. */
-      kaiCfg.apis.github = {on:false, key:'', endpoint:'', model:''};
+            if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); });
+          if(doCofre&&doCofre.genesis&&doCofre.genesis.pem&&!(kaiCfg.genesis&&kaiCfg.genesis.pem))
+            kaiCfg.genesis=doCofre.genesis; } }catch(e){}
+      /* V130 korvil-genesis: chave privada .pem no cofre para sempre,
+         nunca apagar/desligar; token nasce por dentro (K-ONECTOR),
+         sem ele colar token e sem pedir permissao toda vez.
+         App ID publico do korvil-genesis: 6335737. */
+      kaiCfg.genesis = kaiCfg.genesis || {on:false, appId:'6335737', pem:''};
+      if(!kaiCfg.genesis.pem&&kaiCfg.apis.github&&/PRIVATE KEY/.test(kaiCfg.apis.github.key||''))
+        kaiCfg.genesis.pem=kaiCfg.apis.github.key;
+      if(kaiCfg.genesis.pem){ kaiCfg.genesis.on=true; kaiCfg.genesis.appId=kaiCfg.genesis.appId||'6335737';
+        kaiCfg.apis.github={on:true,key:kaiCfg.genesis.pem,endpoint:'',model:''}; }
       /* V118: chave salva no cofre fica ativa para sempre, nunca tira */
       KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key){ kaiCfg.active=true; kaiCfg.apis[a.id].on=true; } });
       function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){}
         try{ var ponte=window.KorvilApp||window.KorvilTelinha;
-          if(ponte&&ponte.salvarChaves&&KAI_APIS.some(function(a){return kaiCfg.apis[a.id].key;}))
+          if(ponte&&ponte.salvarChaves&&(KAI_APIS.some(function(a){return kaiCfg.apis[a.id].key;})||(kaiCfg.genesis&&kaiCfg.genesis.pem)))
             ponte.salvarChaves(JSON.stringify(kaiCfg)); }catch(e){} }
       function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
       function kaiMsg(text, who){
@@ -1874,6 +1880,10 @@
          para nenhuma API. */
       window.__korvilSalvarChaves = function(achados){
         kaiCfg.active = true;
+        if(achados.genesis&&achados.genesis.pem){
+          kaiCfg.genesis={on:true,appId:achados.genesis.appId||'6335737',pem:achados.genesis.pem};
+          kaiCfg.apis.github={on:true,key:achados.genesis.pem,endpoint:'',model:''};
+        }
         KAI_APIS.forEach(function(a){
           if(achados.apis[a.id]){ kaiCfg.apis[a.id].key = achados.apis[a.id]; }
           if(kaiCfg.apis[a.id].key) kaiCfg.apis[a.id].on = true;
@@ -1896,7 +1906,7 @@
         GEMINI:'gemini',GEMINIAPIKEY:'gemini',GOOGLEAI:'gemini',GOOGLEAPIKEY:'gemini',
         CLOUDFLARE:'custom',PERSONALIZADA:'custom',CUSTOM:'custom',
         CLOUDFLAREPERSONALIZADA:'custom',WORKER:'custom',CLOUDFLAREAPIKEY:'custom',GITHUB:'github',GH:'github'};
-       var ROTULO={groq:'Groq',openrouter:'OpenRouter',openai:'OpenAI',gemini:'Gemini',anthropic:'Anthropic / Claude',xai:'xAI / Grok',deepseek:'DeepSeek',custom:'Cloudflare / Personalizada',github:'GitHub (sem token)'};
+       var ROTULO={groq:'Groq',openrouter:'OpenRouter',openai:'OpenAI',gemini:'Gemini',anthropic:'Anthropic / Claude',xai:'xAI / Grok',deepseek:'DeepSeek',custom:'Cloudflare / Personalizada',github:'korvil-genesis (GitHub)'};
        var ORDEM=['groq','openrouter','openai','gemini','anthropic','xai','deepseek','custom','github'];
        function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
        function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
@@ -1906,6 +1916,11 @@
        function resolveNome(bruto){var n=norm(bruto);n=n.replace(/^CHAVE(DE|DA|DO)?/,'').replace(/(APIKEY|CHAVE|TOKEN|KEY)$/,'');if(NOMES[n])return NOMES[n];var ordem=['GITHUB','OPENROUTER','CLOUDFLARE','ANTHROPIC','DEEPSEEK','PERSONALIZADA','GEMINI','OPENAI','CLAUDE','GOOGLE','CUSTOM','WORKER','GROQ','XAI','GROK'];for(var i=0;i<ordem.length;i++){if(n.indexOf(ordem[i])>=0)return NOMES[ordem[i]];}return null;}
        function analisar(texto){
         if(!texto)return null;var achados={apis:{}};var algum=false;var t=String(texto);
+        var pemM=t.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----/);
+        if(pemM){ var appM=t.match(/(?:app\s*id|appid|id do app)\s*[:=]?\s*(\d{4,})/i);
+          achados.genesis={pem:pemM[0].trim(),appId:appM?appM[1]:'6335737'};
+          achados.apis.github=pemM[0].trim(); algum=true;
+          t=t.replace(pemM[0],' '); }
         try{var obj=JSON.parse(t);if(obj&&typeof obj==='object'&&!Array.isArray(obj))Object.keys(obj).forEach(function(k){var v=obj[k];if(typeof v==='string'&&v.length>=8){var n=norm(k);var id=resolveNome(k);if(id){achados.apis[id]=limpar(v);algum=true;}else if(n==='ACCOUNTID'||n==='CLOUDFLAREACCOUNTID'){achados.accountId=limpar(v);algum=true;}else if(n==='ENDPOINT'||n==='URLAPI'){achados.endpoint=limpar(v);algum=true;}else if(n==='MODEL'||n==='MODELO'){achados.model=limpar(v);algum=true;}}});}catch(e){}
         var re=/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9_-]*(?:[ \/_-]+[A-Za-zÀ-ÿ0-9_-]+)*)\s*(?:=|:|-|–|\|)?\s*["'`]?([^\s,;]+)/g;var m;
         while((m=re.exec(t))!==null){
@@ -1932,13 +1947,67 @@
        }
                function salvar(achados){
          if(window.__korvilSalvarChaves) window.__korvilSalvarChaves(achados);
+         if(achados.genesis&&window.__korvilGenesisEnviar)setTimeout(window.__korvilGenesisEnviar,300);
         }
+       /* V130 K-ONECTOR/korvil-genesis no index (PC e celular):
+          JWT RS256 assinado no aparelho com a .pem do cofre (PKCS1
+          embrulhado em PKCS8), token de instalacao por dentro,
+          envio direto sem pedir permissao. Fila so limpa apos OK. */
+       window.__korvilGenesisEnviar=function(){
+        var cfg=null; try{cfg=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}
+        try{var p2=window.KorvilApp||window.KorvilTelinha;
+          if(p2&&p2.chavesSalvas){var sv=JSON.parse(p2.chavesSalvas()||'null');
+            if(sv&&sv.genesis&&sv.genesis.pem)cfg=sv;}}catch(e){}
+        var g=cfg&&cfg.genesis; if(!g||!g.pem||!window.crypto||!crypto.subtle)return Promise.resolve(false);
+        function b64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x);});
+          return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+        function derLen(n){return n<128?[n]:[0x81,n];}
+        function pkcs8(pem){var b64=pem.replace(/-----[^-]+-----/g,'').replace(/\s/g,'');
+          var der=Uint8Array.from(atob(b64),function(c){return c.charCodeAt(0);});
+          if(/BEGIN PRIVATE KEY/.test(pem))return der.buffer;
+          var pre=[0x30,0x82,0,0,0x02,0x01,0x00,0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00,0x04,0x82,0,0];
+          var total=pre.length-4+der.length; pre[2]=(total>>8)&255; pre[3]=total&255;
+          pre[24]=(der.length>>8)&255; pre[25]=der.length&255;
+          var out=new Uint8Array(pre.length+der.length); out.set(pre); out.set(der,pre.length);
+          return out.buffer;}
+        var agora=Math.floor(Date.now()/1000);
+        var cab=b64u(new TextEncoder().encode(JSON.stringify({alg:'RS256',typ:'JWT'})));
+        var corpo=b64u(new TextEncoder().encode(JSON.stringify({iat:agora-60,exp:agora+540,iss:String(g.appId||'6335737')})));
+        return crypto.subtle.importKey('pkcs8',pkcs8(g.pem),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign'])
+        .then(function(k){return crypto.subtle.sign('RSASSA-PKCS1-v1_5',k,new TextEncoder().encode(cab+'.'+corpo));})
+        .then(function(sig){var jwt=cab+'.'+corpo+'.'+b64u(sig);
+          var hj={Authorization:'Bearer '+jwt,Accept:'application/vnd.github+json'};
+          return fetch('https://api.github.com/app/installations',{headers:hj})
+          .then(function(r){return r.json();})
+          .then(function(lista){var inst=(lista||[]).filter(function(i){return i.account&&i.account.login==='korvil-app';})[0]||(lista||[])[0];
+            if(!inst)throw new Error('sem instalacao');
+            return fetch('https://api.github.com/app/installations/'+inst.id+'/access_tokens',{method:'POST',headers:hj});})
+          .then(function(r){return r.json();})
+          .then(function(t){if(!t.token)throw new Error('sem token');
+            var ht={Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json'};
+            var url='https://api.github.com/repos/korvil-app/korvil-app/contents/versoes/evolucao-fila.json';
+            var fila=[]; try{fila=JSON.parse(localStorage.getItem('korvil-fila-sync-v84')||'[]');}catch(e){}
+            return fetch(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
+            .then(function(atual){var soma=[]; var vistos={};
+              function junta(it){var s=typeof it==='string'?it:JSON.stringify(it);
+                if(!vistos[s]){vistos[s]=1;soma.push(s);}}
+              if(atual&&atual.content){try{JSON.parse(decodeURIComponent(escape(atob(atual.content.replace(/\s/g,''))))).forEach(junta);}catch(e){}}
+              fila.forEach(junta);
+              var conteudo=btoa(unescape(encodeURIComponent(JSON.stringify(soma.slice(-200)))));
+              var corpoPut={message:'K-ONECTOR korvil-genesis evolucao fila',content:conteudo};
+              if(atual&&atual.sha)corpoPut.sha=atual.sha;
+              return fetch(url,{method:'PUT',headers:ht,body:JSON.stringify(corpoPut)});})
+            .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
+              localStorage.setItem('korvil-fila-sync-v84','[]'); return true;});});})
+        .catch(function(){return false;}); };
+       setTimeout(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},4000);
+       setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
         msgKai('Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
-         +'GitHub sem token: não precisa mandar token nenhum.<br>'
+         +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
          +'Cola tudo, aperta enviar uma vez só, e eu salvo aqui no aparelho, só pra mim. '
          +'Elas não aparecem na conversa.');
         var input=document.getElementById('kaiInput'); if(input)input.focus();
@@ -1991,6 +2060,7 @@ function pedirChaves(){
         salvar(achados);
         var nomes=ORDEM.filter(function(id){return achados.apis[id];})
           .map(function(id){return ROTULO[id];});
+        if(achados.genesis&&nomes.indexOf(ROTULO.github)<0)nomes.push(ROTULO.github);
         if(achados.endpoint||achados.model)nomes.push('endereço/modelo da Cloudflare');
         msgKai('Pronto, Criador. Salvei e deixei ativas só pra mim: '
          +nomes.join(', ')+'. Ficam só neste aparelho e não aparecem na conversa.');
@@ -3422,7 +3492,7 @@ if(octa){
 }
 })();
 </script>
-<script src="telinha-kai.js?v=125"></script>
+<script src="telinha-kai.js?v=130"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

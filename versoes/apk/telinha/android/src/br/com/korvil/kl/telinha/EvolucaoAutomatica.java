@@ -418,16 +418,171 @@ final class EvolucaoAutomatica {
         }
         Automacoes.prefs(c).edit()
                 .putString("evolucao_fila_repos", somada.toString())
-                .putString("evolucao_envio_sem_token",
-                        "fila pronta somada (" + somada.length()
-                        + " itens, +" + lidos + " do repositorio); "
-                        + "escrita direta sem credencial nao existe")
                 .apply();
+        // V130 korvil-genesis: .pem do cofre (para sempre, nunca
+        // apagar/desligar) assina JWT no aparelho, token de
+        // instalacao nasce por dentro e envia direto ao repo,
+        // sem pedir permissao toda vez. App ID publico 6335737.
+        try {
+            if (enviarGenesis(c, somada)) {
+                TarefasKai.registrarLog(c,
+                        "korvil-genesis: fila enviada direto ao "
+                        + "repositorio (" + somada.length() + " itens)");
+                return true;
+            }
+        } catch (Exception ignorado) { }
         TarefasKai.registrarLog(c,
-                "Sem token: fila somada com o repositorio ("
-                + somada.length() + " itens) e guardada pronta no "
-                + "aparelho; nada apagado, nada inventado");
+                "Fila somada (" + somada.length() + " itens) guardada "
+                + "pronta no aparelho; sem .pem do korvil-genesis no "
+                + "cofre ainda nao sai, nada apagado");
         return false; // nao enviado: fila continua guardada
+    }
+
+    private static String b64url(byte[] dados) {
+        return android.util.Base64.encodeToString(dados,
+                android.util.Base64.URL_SAFE
+                        | android.util.Base64.NO_WRAP
+                        | android.util.Base64.NO_PADDING);
+    }
+
+    private static String httpGenesis(String metodo, String url,
+            String autorizacao, JSONObject corpo) throws Exception {
+        HttpURLConnection cn = (HttpURLConnection)
+                new URL(url).openConnection();
+        cn.setRequestMethod(metodo);
+        cn.setConnectTimeout(10000);
+        cn.setReadTimeout(20000);
+        cn.setRequestProperty("Authorization", autorizacao);
+        cn.setRequestProperty("Accept",
+                "application/vnd.github+json");
+        if (corpo != null) {
+            cn.setDoOutput(true);
+            cn.setRequestProperty("Content-Type", "application/json");
+            try (OutputStream saida = cn.getOutputStream()) {
+                saida.write(corpo.toString()
+                        .getBytes(StandardCharsets.UTF_8));
+            }
+        }
+        int codigo = cn.getResponseCode();
+        java.io.InputStream entrada = codigo < 300
+                ? cn.getInputStream() : cn.getErrorStream();
+        StringBuilder sb = new StringBuilder();
+        if (entrada != null) {
+            try (BufferedReader br = new BufferedReader(
+                    new InputStreamReader(entrada,
+                            StandardCharsets.UTF_8))) {
+                String linha;
+                while ((linha = br.readLine()) != null) sb.append(linha);
+            }
+        }
+        if (codigo < 200 || codigo >= 300) {
+            throw new IllegalStateException("GitHub " + codigo);
+        }
+        return sb.toString();
+    }
+
+    private static boolean enviarGenesis(Context c, JSONArray somada)
+            throws Exception {
+        String cofre = CofreChaves.ler(c);
+        if (cofre == null || cofre.isEmpty()) return false;
+        JSONObject cfg = new JSONObject(cofre);
+        String pem = "", appId = "6335737";
+        JSONObject genesis = cfg.optJSONObject("genesis");
+        if (genesis != null) {
+            pem = genesis.optString("pem", "");
+            if (!genesis.optString("appId", "").isEmpty()) {
+                appId = genesis.optString("appId");
+            }
+        }
+        if (pem.isEmpty()) {
+            JSONObject apis = cfg.optJSONObject("apis");
+            JSONObject gh = apis == null ? null
+                    : apis.optJSONObject("github");
+            if (gh != null && gh.optString("key", "")
+                    .contains("PRIVATE KEY")) {
+                pem = gh.optString("key");
+            }
+        }
+        if (pem.isEmpty()) return false;
+        String b64 = pem.replaceAll("-----[^-]+-----", "")
+                .replaceAll("\\s", "");
+        byte[] der = android.util.Base64.decode(b64,
+                android.util.Base64.DEFAULT);
+        if (pem.contains("BEGIN RSA PRIVATE KEY")) {
+            // PKCS1 -> PKCS8 (prefixo RSA conhecido)
+            byte[] pre = new byte[] {0x30, (byte) 0x82, 0, 0,
+                    0x02, 0x01, 0x00, 0x30, 0x0d, 0x06, 0x09,
+                    0x2a, (byte) 0x86, 0x48, (byte) 0x86, (byte) 0xf7,
+                    0x0d, 0x01, 0x01, 0x01, 0x05, 0x00,
+                    0x04, (byte) 0x82, 0, 0};
+            int total = pre.length - 4 + der.length;
+            pre[2] = (byte) ((total >> 8) & 255);
+            pre[3] = (byte) (total & 255);
+            pre[24] = (byte) ((der.length >> 8) & 255);
+            pre[25] = (byte) (der.length & 255);
+            byte[] junto = new byte[pre.length + der.length];
+            System.arraycopy(pre, 0, junto, 0, pre.length);
+            System.arraycopy(der, 0, junto, pre.length, der.length);
+            der = junto;
+        }
+        java.security.PrivateKey chave = java.security.KeyFactory
+                .getInstance("RSA").generatePrivate(
+                        new java.security.spec.PKCS8EncodedKeySpec(der));
+        long agora = System.currentTimeMillis() / 1000L;
+        String cab = b64url("{\"alg\":\"RS256\",\"typ\":\"JWT\"}"
+                .getBytes(StandardCharsets.UTF_8));
+        String corpoJwt = b64url(("{\"iat\":" + (agora - 60)
+                + ",\"exp\":" + (agora + 540) + ",\"iss\":\""
+                + appId + "\"}").getBytes(StandardCharsets.UTF_8));
+        java.security.Signature assinador =
+                java.security.Signature.getInstance("SHA256withRSA");
+        assinador.initSign(chave);
+        assinador.update((cab + "." + corpoJwt)
+                .getBytes(StandardCharsets.UTF_8));
+        String jwt = cab + "." + corpoJwt + "."
+                + b64url(assinador.sign());
+        JSONArray instalacoes = new JSONArray(httpGenesis("GET",
+                "https://api.github.com/app/installations",
+                "Bearer " + jwt, null));
+        long instalacaoId = 0;
+        for (int i = 0; i < instalacoes.length(); i++) {
+            JSONObject inst = instalacoes.optJSONObject(i);
+            JSONObject conta = inst == null ? null
+                    : inst.optJSONObject("account");
+            if (conta != null && "korvil-app".equals(
+                    conta.optString("login"))) {
+                instalacaoId = inst.optLong("id");
+                break;
+            }
+            if (instalacaoId == 0 && inst != null) {
+                instalacaoId = inst.optLong("id");
+            }
+        }
+        if (instalacaoId == 0) return false;
+        JSONObject tokenJson = new JSONObject(httpGenesis("POST",
+                "https://api.github.com/app/installations/"
+                        + instalacaoId + "/access_tokens",
+                "Bearer " + jwt, new JSONObject()));
+        String token = tokenJson.optString("token", "");
+        if (token.isEmpty()) return false;
+        String url = "https://api.github.com/repos/korvil-app/"
+                + "korvil-app/contents/versoes/evolucao-fila.json";
+        String sha = "";
+        try {
+            JSONObject atual = new JSONObject(httpGenesis("GET", url,
+                    "Bearer " + token, null));
+            sha = atual.optString("sha", "");
+        } catch (Exception ignorado) { }
+        JSONObject put = new JSONObject()
+                .put("message",
+                        "K-ONECTOR korvil-genesis evolucao fila")
+                .put("content", android.util.Base64.encodeToString(
+                        somada.toString()
+                                .getBytes(StandardCharsets.UTF_8),
+                        android.util.Base64.NO_WRAP));
+        if (!sha.isEmpty()) put.put("sha", sha);
+        httpGenesis("PUT", url, "Bearer " + token, put);
+        return true;
     }
 
     private static String grupoDeIas(int indice, int total) {

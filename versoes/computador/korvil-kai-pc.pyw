@@ -828,8 +828,9 @@ NOMES_CHAVES={"GROQ":"GROQ_API_KEY","GROQAPIKEY":"GROQ_API_KEY",
  "ANTHROPIC":"ANTHROPIC_API_KEY","CLAUDE":"ANTHROPIC_API_KEY",
  "XAI":"XAI_API_KEY","GROK":"XAI_API_KEY","DEEPSEEK":"DEEPSEEK_API_KEY",
  "MISTRAL":"MISTRAL_API_KEY","OPENROUTER":"OPENROUTER_API_KEY",
- "TOGETHER":"TOGETHER_API_KEY","HUGGINGFACE":"HUGGINGFACE_API_KEY","HF":"HUGGINGFACE_API_KEY"}
-CONHECIDAS=["GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY","CLOUDFLARE_API_KEY",
+ "TOGETHER":"TOGETHER_API_KEY","HUGGINGFACE":"HUGGINGFACE_API_KEY","HF":"HUGGINGFACE_API_KEY",
+ "GITHUB":"KORVIL_GENESIS_PEM","KORVILGENESIS":"KORVIL_GENESIS_PEM","GENESIS":"KORVIL_GENESIS_PEM"}
+CONHECIDAS=["KORVIL_GENESIS_PEM","GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY","CLOUDFLARE_API_KEY",
  "ANTHROPIC_API_KEY","XAI_API_KEY","DEEPSEEK_API_KEY","MISTRAL_API_KEY","OPENROUTER_API_KEY"]
 def _limpar_valor(v):
     return v.strip().strip("\"'`*,;()[]{}<>").rstrip(",;")
@@ -840,6 +841,14 @@ def analisar_chaves(texto):
     achadas={}
     if not texto: return achadas
     bruto=str(texto)
+    # V130 korvil-genesis: chave privada .pem inteira, com ou sem
+    # nome na frente (GITHUB = ... / KORVIL-GENESIS = ... / solta).
+    # App ID publico 6335737; token nasce por dentro, sem colar token.
+    _pem=re.search(r"-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----",bruto)
+    if _pem:
+        achadas["KORVIL_GENESIS_PEM"]=_pem.group(0).strip()
+        achadas["KORVIL_GENESIS_APP_ID"]="6335737"
+        bruto=bruto.replace(_pem.group(0)," ")
     # JSON
     try:
         obj=json.loads(bruto)
@@ -867,7 +876,7 @@ def analisar_chaves(texto):
               "GEMINI_API_KEY" if valor.startswith("AIza") else
               "XAI_API_KEY" if valor.startswith("xai-") else "ANTHROPIC_API_KEY" if valor.startswith("sk-ant-") else "OPENAI_API_KEY")
         achadas.setdefault(nome,_limpar_valor(valor))
-    return {k:v for k,v in achadas.items() if v and len(v)>=8}
+    return {k:v for k,v in achadas.items() if v and (len(v)>=8 or k=="KORVIL_GENESIS_APP_ID")}
 def status_chaves(chaves):
     """(ativas, inativas) so NOMES, nunca valores."""
     ativas=sorted(k for k,v in (chaves or {}).items() if v)
