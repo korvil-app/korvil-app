@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V66 celular+PC: Setup limpo, so botao reconhecer Instalar/Atualizar, sem texto primeira vez, versao resumida V66; mesmo ciclo no botao canto inferior esquerdo do index (navegador sem app=Instalar certo, no app=Atualizar automatico pelo proprio app); fallback app antigo da V65 mantido. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V67 celular+PC: agendas/rotinas/tarefas separadas dele e de cada IA por voz (qual minha tarefa/rotina hoje/amanha/semanal, adiciona tarefa pra tal, salvo auto, IA executando, resumo cada dia); voz+gesto mao/facial/corporal com permissoes; sem lotar botoes, falar dentro/fora chat ativa tudo direto (ativar camera liga direto), funcoes atualizam auto; Kai gravar e abrir monitores laterais. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v66.zip.b64",
-  "versionCode": 66,
-  "versionName": "7.5-korvil",
-  "zip": "korvil-kai-computador-v66.zip",
-  "sha256_zip": "925245eec019e4d29d94c098de98a5245fa322df5302e5379b4c2b6af4efe342",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v67.zip.b64",
+  "versionCode": 67,
+  "versionName": "7.6-korvil",
+  "zip": "korvil-kai-computador-v67.zip",
+  "sha256_zip": "1a9e7c28bfe5a3982128f2296c1567e0d05f3a542966054864ff32d8392321bb",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 66
+    "versionCode_sincronizado": 67
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

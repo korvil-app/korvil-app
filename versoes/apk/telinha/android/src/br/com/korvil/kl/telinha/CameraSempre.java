@@ -109,6 +109,7 @@ final class CameraSempre {
                     if (img != null) {
                         ultimoFrame = System.currentTimeMillis();
                         assinaturaImagem = assinatura(img);
+                        GestosKai.analisar(contexto, img);
                     }
                 } catch (Exception ignorado) { }
             }, agenda);

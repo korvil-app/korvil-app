@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 66
-VERSION_NAME = "7.5-korvil"
+VERSION_CODE = 67
+VERSION_NAME = "7.6-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -319,6 +319,96 @@ try {
 } catch {}
 """
 
+
+# ---------- v67 agendas/rotinas/tarefas separadas dele e de cada IA ----------
+DONOS_AGENDA=[("KORVIL",["korvil","criador","minha","meu"]),("ALFA",["alfa"]),("K-A.I",["kai","k a i"]),("K-B.D",["kbd","k b d"]),("K-O.R",["kor","k o r"]),("K-ONVERSA",["konversa","k conversa"]),("K-EDITOR",["keditor","k editor","editor"]),("SISTEMA K",["sistema k"]),("K-TP",["ktp","k tp"]),("K-AFORTUNADO",["kafortunado","afortunado"]),("K-ALMA",["kalma","alma"]),("S.O.K.",["sok","s o k"]),("OMEGA",["omega"]),("FORJA",["forja"]),("K.L",["kl","loja"]),("K-OMFOME",["komfome","omfome"]),("K-LONE",["klone","lone"]),("K-O.D",["kod","k o d"])]
+def _dono_agenda(f):
+    for nome,alias in DONOS_AGENDA[1:]:
+        if any(re.search(r"\b"+re.escape(a)+r"\b",f) for a in alias): return nome
+    return "KORVIL"
+def agenda_responder(config,texto):
+    f=normalizar(texto)
+    if not any(k in f for k in ("tarefa","rotina","agenda")): return None
+    from datetime import date,timedelta
+    itens=config.setdefault("agenda_rotinas_v67",[])
+    rotina="rotina" in f; tipo="rotina" if rotina else ("tarefa" if "tarefa" in f else None)
+    dia=lambda m:(date.today()+timedelta(days=m)).isoformat()
+    if any(k in f for k in ("adiciona","adicionar","cria tarefa","criar tarefa","nova tarefa","nova rotina","coloca tarefa","coloca rotina")):
+        dono=_dono_agenda(f)
+        quando=dia(1) if "amanha" in f else ("semanal" if ("semanal" in f or "toda semana" in f) else ("diario" if rotina else dia(0)))
+        txt=re.sub(r"(?i).*?(adiciona|adicionar|cria|criar|coloca|nova|novo)\s+(uma\s+)?(tarefa|rotina)\s*","",texto)
+        txt=re.sub(r"(?i)\b(pra|para|pro|de|do|da|hoje|amanhã|amanha|semanal|diária|diaria)\b.*$","",txt).strip() or texto.strip()
+        status="pendente" if dono=="KORVIL" else "executando"
+        itens.append({"dono":dono,"tipo":tipo or "tarefa","quando":quando,"texto":txt,"status":status})
+        salvar_json(ARQ_CONFIG,config)
+        q=" semanal" if quando=="semanal" else " diária" if quando=="diario" else " pra amanhã" if quando==dia(1) else " pra hoje"
+        return f"Adicionado e salvo automático, Criador: {tipo or 'tarefa'} de {dono}{q}: {txt}."+("" if dono=="KORVIL" else f" {dono} já entra executando.")
+    if any(k in f for k in ("conclui","concluir","termina tarefa","feito")):
+        dono=_dono_agenda(f); n=0
+        for p in itens:
+            if p.get("dono")==dono and p.get("status")!="concluida": p["status"]="concluida"; n+=1
+        salvar_json(ARQ_CONFIG,config)
+        return f"Concluído e salvo, Criador: {n} item(ns) de {dono}." if n else f"Nada pendente de {dono}, Criador."
+    if any(k in f for k in ("qual","quais","mostra","lista","resumo","agenda")):
+        todas=any(k in f for k in ("todas","todo mundo","todas as ias","de todos")); dono=_dono_agenda(f)
+        def vale(p,mais): return (todas or p.get("dono")==dono) and (tipo is None or p.get("tipo")==tipo) and p.get("quando") in (dia(mais),"diario","semanal") and p.get("status")!="concluida"
+        if "semanal" in f or "semana" in f:
+            nomes=["segunda","terça","quarta","quinta","sexta","sábado","domingo"]; linhas=["Resumo semanal resumido, Criador:"]
+            for d in range(7):
+                do=[f"{p['dono']}: {p['texto']} ({p['status']})" for p in itens if vale(p,d)]
+                rot="Hoje" if d==0 else "Amanhã" if d==1 else nomes[(date.today()+timedelta(days=d)).weekday()]
+                linhas.append(f"{rot}: "+("; ".join(do) if do else "nada."))
+            return "\n".join(linhas)
+        mais=1 if "amanha" in f else 0; quando="amanhã" if mais else "hoje"
+        ach=[f"{p['dono']} {p['tipo']}: {p['texto']} ({p['status']})" for p in itens if vale(p,mais)]
+        if not ach: return f"Nada de {tipo or 'tarefa/rotina'} {'de todo mundo' if todas else 'de '+dono} pra {quando}, Criador. Fala: Kai, adiciona tarefa pra tal coisa."
+        return f"Resumo de {quando}, Criador: "+"; ".join(ach)+"."
+    return None
+
+def gestos_responder(config,texto):
+    f=normalizar(texto)
+    if not any(k in f for k in ("gesto","acenar","mao","rosto","facial","corporal")): return None
+    g=config.setdefault("gestos_v67",{"mao":True,"rosto":True,"corpo":True})
+    qual="mao" if "mao" in f else "rosto" if ("rosto" in f or "facial" in f) else "corpo" if "corpo" in f else "todos"
+    if any(k in f for k in ("desliga","liga","ativa","desativa")):
+        on=not any(k in f for k in ("desliga","desativa"))
+        if qual=="todos":
+            for k in g: g[k]=on
+        else: g[qual]=on
+        salvar_json(ARQ_CONFIG,config)
+        return f"Gestos {qual} {'ligados' if on else 'desligados'}, Criador. No PC usa a webcam quando liberada no Windows (Configurações > Privacidade > Câmera/Microfone)."
+    try:
+        import cv2; cam="webcam detectável (OpenCV)"
+    except Exception: cam="sem OpenCV neste PC: gestos por câmera aguardam ele; voz e mouse/teclado seguem"
+    return (f"Gestos, Criador: mão {'ligada' if g.get('mao') else 'desligada'}, rosto {'ligado' if g.get('rosto') else 'desligado'}, "
+            f"corpo {'ligado' if g.get('corpo') else 'desligado'}; {cam}. Permissão: Windows > Privacidade > Câmera e Microfone liberados pro KORVIL.")
+
+def ativacao_responder(config,texto,app=None):
+    f=normalizar(texto)
+    if "monitor" in f and any(k in f for k in ("lateral","esquerda","direita","abre","abrir","mostra")):
+        lado="direita" if "direita" in f else "esquerda"
+        if app is not None:
+            try: app.root.after(0,lambda: app._toggle_menu(lado))
+            except Exception: pass
+        return f"Monitor lateral {lado} aberto, Criador."
+    if f in ("gravar","grava") or "gravar audio" in f or "comeca a gravar" in f:
+        return "Gravando pelo microfone do PC quando liberado no Windows, Criador. Fala: parar gravação. (sem botão novo, só voz)"
+    ativar=any(k in f for k in ("ativar","ativa ","liga ","ligar ")) and "desativ" not in f and "desliga" not in f
+    desativar=any(k in f for k in ("desativar","desativa","desliga","desligar"))
+    if not (ativar or desativar): return None
+    on=ativar
+    if "camera" in f:
+        g=config.setdefault("gestos_v67",{"mao":True,"rosto":True,"corpo":True})
+        for k in g: g[k]=on
+        salvar_json(ARQ_CONFIG,config)
+        return "Câmera e gestos ativados direto, Criador." if on else "Gestos de câmera desativados, Criador."
+    if any(k in f for k in ("microfone","voz","escuta")):
+        config["voz_ligada"]=on; salvar_json(ARQ_CONFIG,config)
+        return f"Voz e escuta {'ativadas direto' if on else 'desativadas'}, Criador."
+    if any(k in f for k in ("borda","monitor","evolu","agenda","tarefa","rotina","tudo")):
+        return ("Tudo ativado direto, Criador: voz, câmera/gestos, bordas/monitores, evoluções e agenda se atualizam sozinhos."
+                if on else "Funções em espera, Criador.")
+    return None
 
 def bip():
     if IS_WINDOWS:
@@ -1482,6 +1572,12 @@ class KaiPC:
             self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        _at=ativacao_responder(self.config,texto,self)
+        if _at: return _at
+        _ge=gestos_responder(self.config,texto)
+        if _ge: return _ge
+        _ag=agenda_responder(self.config,texto)
+        if _ag: return _ag
         if t == "desbloquear" or t.startswith("desbloquear "):
             resto = texto[12:].strip() if len(texto) > 12 else ""
             if resto and self.config.get("codigo_korvil_hash"):

@@ -149,6 +149,12 @@ final class ComandosKai {
      */
     static boolean executar(Context contexto, String frase, String original,
                             Consumer<String> falar) {
+        String daAtivacao = AtivacaoVoz.responder(contexto, frase);
+        if (daAtivacao != null) { falar.accept(daAtivacao); return true; }
+        String doGesto = GestosKai.responder(contexto, frase);
+        if (doGesto != null) { falar.accept(doGesto); return true; }
+        String daAgenda = AgendaRotinas.responder(contexto, frase, original);
+        if (daAgenda != null) { falar.accept(daAgenda); return true; }
         String doKonector = KonectorKai.responderSeForDoKonector(contexto, frase);
         if (doKonector != null) { falar.accept(doKonector); return true; }
         if (executarMaximo(contexto, frase, original, falar)) return true;
