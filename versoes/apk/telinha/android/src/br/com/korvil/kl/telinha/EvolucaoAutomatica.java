@@ -223,12 +223,29 @@ final class EvolucaoAutomatica {
                     .putLong("evolucao_ultima_api",
                             System.currentTimeMillis()).apply();
         }
+        // V128: online, envia automaticamente de 3 em 3 minutos
+        // cada tarefa para o repositorio de cada IA (sem backend,
+        // direto no GitHub com a permissao salva uma vez no cofre).
+        // Offline as tarefas ficam salvas localmente girando; ao
+        // conectar qualquer rede/Wi-Fi, envia direto e de la
+        // atualiza arquivos/aplicativos, online+offline combinando.
+        long ultimoEnvio = Automacoes.prefs(c)
+                .getLong("evolucao_ultimo_envio_repo", 0);
+        if (System.currentTimeMillis() - ultimoEnvio >= 180000L) {
+            fila.put("tarefa:" + System.currentTimeMillis()
+                    + ":" + motivo);
+        }
         int pendentes = fila.length();
         // V126: informacao treinada offline volta p/ o repositorio
         // se houver token GitHub no cofre; sem token fica na fila
         // local (nunca inventa envio, nunca expoe chave).
         boolean filaEnviada = pendentes == 0
                 || enviarFilaAoRepo(c, fila);
+        if (filaEnviada && pendentes > 0) {
+            Automacoes.prefs(c).edit().putLong(
+                    "evolucao_ultimo_envio_repo",
+                    System.currentTimeMillis()).apply();
+        }
         Automacoes.prefs(c).edit()
                 .putString("evolucao_fila_repos",
                         filaEnviada ? "[]" : fila.toString())
