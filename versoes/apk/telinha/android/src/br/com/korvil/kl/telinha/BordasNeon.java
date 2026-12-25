@@ -69,9 +69,9 @@ final class BordasNeon {
         return Automacoes.ajuste(c, "bordas_neon", true);
     }
 
-    // V85: fechou no X (arrastar icone Kai pro xzinho ou X do chat) =
-    // Kai E bordas fecham juntos e NAO voltam sozinhos (vigia/boot/
-    // tela/sair do app respeitam). So volta chamando Kai/abrir de novo.
+    // V86 (correcao dele): arrastar SO o icone do Kai pro xzinho no
+    // meio da tela fecha SO o icone e MANTEM as bordas. Fechar tudo
+    // (Kai+bordas, aplicativo todo) e SO no X do chat do Kai.
     static boolean fechadaNoX(Context c) {
         return Automacoes.ajuste(c, "kai_fechado_no_x", false);
     }

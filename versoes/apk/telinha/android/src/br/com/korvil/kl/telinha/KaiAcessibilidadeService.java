@@ -48,6 +48,7 @@ public class KaiAcessibilidadeService extends AccessibilityService {
         // puxava (saia sozinho) e abria o painel KORVIL no lugar.
         // So troca pelo painel KORVIL se a barrinha estiver ATIVADA.
         if (app.equals("com.android.systemui")
+                && !Automacoes.soQuandoMandar(this) // V86: nao mexe sozinho
                 && HologramaKorvil.barraLigada(this)
                 && !HologramaKorvil.painelAberto()
                 && System.currentTimeMillis() - ultimaTrocaCortina > 700) {

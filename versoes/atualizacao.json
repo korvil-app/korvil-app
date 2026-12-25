@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 85,
-    "versionName": "9.4-korvil",
+    "versionCode": 86,
+    "versionName": "9.5-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v85.apk.b64",
-    "sha256_apk": "7afdf9590b2a750310234c5555a10c58bb98dde88a92e795b8f162cf308d3100",
+    "apk_b64": "korvil-v86.apk.b64",
+    "sha256_apk": "0e2755d8c80cd6fd8731b91cad8ff3780ebd5d31e16673959707c06f5dd8de3c",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 85,
-    "versionName": "9.4-korvil",
+    "versionCode": 86,
+    "versionName": "9.5-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v85.zip",
-    "sha256_zip": "f40f617e0628bda1b775b051b7cff205337b494d24c867369a9c27fcadfd8206",
-    "configurado": "KORVIL V85 (inclui V84 fila sync/index unico, nao publicada sozinha): 1) Arrastar o icone do Kai pro xzinho no meio/baixo da tela fecha o Kai E as bordas neon juntas, nao fica fixa e nao volta sozinha (vigia/boot/tela/sair do app respeitam; so volta chamando Kai ou abrindo de novo). 2) Abrir o chat do Kai e clicar no X dele fecha de uma vez o aplicativo todo (Kai+bordas), celular e PC. 3) PC igual: arrastar bolinha pro X ou X do chat destroi bordas/menus e fecha Kai, sem recriar sozinho. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
+    "zip": "korvil-kai-computador-v86.zip",
+    "sha256_zip": "2579134c60a4b232985ff53e62a9233202049ed0717ca819c584d461f58f02f4",
+    "configurado": "KORVIL V86 (correcao dele): 1) Arrastar SO o icone do Kai pro xzinho no meio da tela fecha SO o icone e MANTEM as bordas neon. 2) Abrir o chat do Kai e clicar no X do chat fecha tudo ao mesmo tempo, aplicativo todo (Kai+bordas), celular e PC. 3) Kai NAO mexe em nenhum lugar do celular/PC sozinho, em tempo real so observa: automacoes por gatilho, gestos de camera e troca automatica de cortina/painel desligados por padrao; clicar/rolar/abrir/agir so quando ele pedir diretamente. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 85
+    "versionCode_sincronizado": 86
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 85,
-  "versionName": "9.4-korvil",
-  "notas": "KORVIL V85 (inclui V84 fila sync/index unico, nao publicada sozinha): 1) Arrastar o icone do Kai pro xzinho no meio/baixo da tela fecha o Kai E as bordas neon juntas, nao fica fixa e nao volta sozinha (vigia/boot/tela/sair do app respeitam; so volta chamando Kai ou abrindo de novo). 2) Abrir o chat do Kai e clicar no X dele fecha de uma vez o aplicativo todo (Kai+bordas), celular e PC. 3) PC igual: arrastar bolinha pro X ou X do chat destroi bordas/menus e fecha Kai, sem recriar sozinho. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos."
+  "versionCode": 86,
+  "versionName": "9.5-korvil",
+  "notas": "KORVIL V86 (correcao dele): 1) Arrastar SO o icone do Kai pro xzinho no meio da tela fecha SO o icone e MANTEM as bordas neon. 2) Abrir o chat do Kai e clicar no X do chat fecha tudo ao mesmo tempo, aplicativo todo (Kai+bordas), celular e PC. 3) Kai NAO mexe em nenhum lugar do celular/PC sozinho, em tempo real so observa: automacoes por gatilho, gestos de camera e troca automatica de cortina/painel desligados por padrao; clicar/rolar/abrir/agir so quando ele pedir diretamente. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos."
 }

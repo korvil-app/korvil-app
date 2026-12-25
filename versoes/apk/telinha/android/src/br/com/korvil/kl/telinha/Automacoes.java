@@ -34,6 +34,14 @@ final class Automacoes {
 
     private Automacoes() {}
 
+    /** V86: Kai NAO mexe em nenhum lugar do celular sozinho.
+     *  Tempo real so observando; clicar/rolar/abrir/falar/agir so
+     *  quando ele pedir diretamente (voz/chat/toque dele). Padrao
+     *  ligado nesta versao, mesmo se automacao antiga estava ligada. */
+    static boolean soQuandoMandar(Context c) {
+        return prefs(c).getBoolean("kai_so_quando_mandar_v86", true);
+    }
+
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences("korvil", Context.MODE_PRIVATE);
     }
@@ -76,6 +84,7 @@ final class Automacoes {
     /** Dispara as automações ligadas daquele gatilho. detalhe: texto
      *  para casar com valorGatilho (app, notificação, hora, bateria). */
     static void disparar(Context c, String gatilho, String detalhe) {
+        if (soQuandoMandar(c)) return; // V86: gatilho sozinho nao age
         JSONArray lista = listar(c);
         for (int i = 0; i < lista.length(); i++) {
             JSONObject o = lista.optJSONObject(i);
@@ -196,5 +205,22 @@ final class Automacoes {
 
     static boolean ajuste(Context c, String chave, boolean padrao) {
         return prefs(c).getBoolean(chave, padrao);
+    }
+
+    /** v41: botao KORVIL do topo/menu do celular = chave geral da voz.
+     *  Desligado: Kai nao fala em voz em lugar nenhum (nem abrindo o
+     *  app), so mensagem resumida sem repetir. Ligado: voz liga
+     *  automaticamente. Padrao desligado ate ele ligar no botao. */
+    static boolean botaoVozLigado(Context c) {
+        return !prefs(c).contains("botao_korvil_voz") || ajuste(c, "botao_korvil_voz", true); // v53 padrao ligado
+    }
+
+    static void definirBotaoVoz(Context c, boolean ligado) {
+        prefs(c).edit().putBoolean("botao_korvil_voz", ligado)
+                .putBoolean("escuta_kai", ligado).apply();
+        try {
+            android.service.quicksettings.TileService.requestListeningState(c,
+                    new android.content.ComponentName(c, KorvilTileService.class));
+        } catch (Exception ignorado) { }
     }
 }

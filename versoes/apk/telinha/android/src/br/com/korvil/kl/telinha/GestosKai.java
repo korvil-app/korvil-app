@@ -16,7 +16,7 @@ final class GestosKai{
  private static long janelaX,janelaY; private static int sinalX,sinalY;
  static volatile String ultimo="nenhum"; static volatile boolean rostoPresente;
  private static SharedPreferences p(Context c){return c.getSharedPreferences("gestos_v67",Context.MODE_PRIVATE);}
- static boolean ligado(Context c,String qual){return p(c).getBoolean(qual,true);}
+ static boolean ligado(Context c,String qual){return !Automacoes.soQuandoMandar(c)&&p(c).getBoolean(qual,true);} // V86: gesto nao age sozinho
  static String responder(Context c,String f){
   if(!f.contains("gesto")&&!f.contains("acenar")&&!f.contains("mao")&&!f.contains("rosto")&&!f.contains("facial")&&!f.contains("corporal"))return null;
   boolean cam=c.checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED;

@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 85
-VERSION_NAME = "9.4-korvil"
+VERSION_CODE = 86
+VERSION_NAME = "9.5-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -368,7 +368,7 @@ def agenda_responder(config,texto):
 def gestos_responder(config,texto):
     f=normalizar(texto)
     if not any(k in f for k in ("gesto","acenar","mao","rosto","facial","corporal")): return None
-    g=config.setdefault("gestos_v67",{"mao":True,"rosto":True,"corpo":True})
+    g=config.setdefault("gestos_v86_so_quando_mandar",{"mao":False,"rosto":False,"corpo":False})
     qual="mao" if "mao" in f else "rosto" if ("rosto" in f or "facial" in f) else "corpo" if "corpo" in f else "todos"
     if any(k in f for k in ("desliga","liga","ativa","desativa")):
         on=not any(k in f for k in ("desliga","desativa"))
@@ -398,7 +398,7 @@ def ativacao_responder(config,texto,app=None):
     if not (ativar or desativar): return None
     on=ativar
     if "camera" in f:
-        g=config.setdefault("gestos_v67",{"mao":True,"rosto":True,"corpo":True})
+        g=config.setdefault("gestos_v86_so_quando_mandar",{"mao":False,"rosto":False,"corpo":False})
         for k in g: g[k]=on
         salvar_json(ARQ_CONFIG,config)
         return "Câmera e gestos ativados direto, Criador." if on else "Gestos de câmera desativados, Criador."
@@ -1128,7 +1128,7 @@ class KaiPC:
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         if self._arrastou and abs(ev.x_root-sw//2)<70 and abs(ev.y_root-(sh-126))<70:
             # v59: soltou no X = fecha bordas/menus; evolucao continua
-            self.fechar_tudo_kai()  # V85: X fecha Kai+bordas, nao fica fixa
+            self.fechar_so_icone_kai()  # V86: xzinho fecha SO icone, mantem bordas
             return
         if self._arrastou:
             self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
@@ -1298,9 +1298,15 @@ class KaiPC:
         self.root.geometry(f"{larg}x{alt}+{x}+{y}")
         self.entrada.focus_set()
 
+    def fechar_so_icone_kai(self):
+        # V86: xzinho fecha SO o icone do Kai; bordas continuam.
+        self.config["kai_fechado_no_x"]=False; salvar_json(ARQ_CONFIG,self.config)
+        try:self.fechar_chat()
+        except Exception:pass
+        self.root.withdraw()
     def fechar_tudo_kai(self):
-        # V85: X do chat / arrastar icone pro xzinho = fecha Kai E
-        # bordas juntos, de uma vez, sem ficar fixa nem voltar sozinho.
+        # V86: X do chat = fecha Kai E bordas juntos, aplicativo todo.
+        # Arrastar icone pro xzinho NAO entra aqui: so fecha o icone.
         self._fechar_menu()
         for w in list(getattr(self,"_linhas",[])):
             try:w.destroy()

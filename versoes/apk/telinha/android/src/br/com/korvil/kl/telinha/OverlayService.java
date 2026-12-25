@@ -374,12 +374,14 @@ public class OverlayService extends Service {
      *  aparece na telinha de novo, dentro ou fora de qualquer app. */
     private void desligarNoX() {
         esconderAlvoX();
-        // v59: arrastar Kai ate o X fecha as bordas neon tambem;
-        // evolucao na tela inicial (widget) continua, nao mexe nela.
-        BordasNeon.fecharNoX(this); // V85: Kai + bordas, nao fica fixa
+        // V86: arrastar so o icone pro xzinho fecha SO o icone do
+        // Kai e MANTEM as bordas neon na tela, do jeito que estavam.
+        BordasNeon.reabrirDoX(this);
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
                 .putBoolean("bolinha_auto", false)
+                .putBoolean("kai_fechado_no_x", false)
                 .putBoolean("escuta_kai", true).apply();
+        BordasNeon.mostrar(this);
         if (voz != null) voz.stop();
         falando = false;
         conversaLive = false;
@@ -390,7 +392,7 @@ public class OverlayService extends Service {
             janelaAtual = null;
         }
         Toast.makeText(this,
-                "Kai desligado. Chama pelo nome: Kai, que ele aparece de novo.",
+                "So o icone do Kai fechou. As bordas continuam. Chama: Kai.",
                 Toast.LENGTH_LONG).show();
         ligarVozDoKai();
     }
@@ -868,7 +870,7 @@ public class OverlayService extends Service {
         fecharTudo();
     }
 
-    /** V85: X do chat/popup = fecha o aplicativo todo de uma vez:
+    /** V86: X do chat = fecha o aplicativo todo de uma vez:
      *  Kai + bordas neon juntos, sem voltar sozinho. So reabre
      *  chamando "Kai" ou abrindo o app/botao de novo. */
     private void fecharAplicativoTodo() {
