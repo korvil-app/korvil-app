@@ -391,6 +391,26 @@ public class MainActivity extends Activity {
         tratarIntent(intent);
     }
 
+
+    /** V120: abre o chat do Kai dentro do index, tentando de novo
+     *  enquanto a pagina ainda esta carregando. */
+    private void chamarKaiNoIndex() {
+        if (web == null) return;
+        for (long espera : new long[]{450, 1200, 2500, 4500}) {
+            web.postDelayed(() -> {
+                if (abrirChatPendente && web != null) {
+                    web.evaluateJavascript(
+                        "if(window.korvilChamarKai){korvilChamarKai();'ok'}else{'aguarda'}",
+                        valor -> {
+                            if (valor != null && valor.contains("ok")) {
+                                abrirChatPendente = false;
+                            }
+                        });
+                }
+            }, espera);
+        }
+    }
+
     private void servicoVoz(String acao) {
         Intent i = new Intent(this, OverlayService.class);
         i.setAction(acao);
@@ -462,14 +482,12 @@ public class MainActivity extends Activity {
                 || Intent.ACTION_ASSIST.equals(intent.getAction())
                 || "android.intent.action.VOICE_COMMAND".equals(intent.getAction()))) {
             assistenteChamadoEm = System.currentTimeMillis();
-            if (intent.getBooleanExtra("abrir_chat_kai", false)) {
-                abrirChatPendente = true;
-            } else {
-                Intent servico = new Intent(this, OverlayService.class);
-                servico.setAction(OverlayService.ACAO_ASSISTENTE);
-                iniciarServico(servico);
-                moveTaskToBack(true);
-            }
+            // V120: diagonal/assistente abre o APLICATIVO tambem e
+            // fica na frente (sem moveTaskToBack), com o chat do Kai
+            // aberto dentro do index. Voz do Kai escutando o comando.
+            abrirChatPendente = true;
+            servicoVoz(OverlayService.ACAO_FALAR);
+            chamarKaiNoIndex();
         } else if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
             pedirAnexo(intent.getStringExtra("tipo"));
         } else if (intent != null && ACAO_VER_TELA.equals(intent.getAction())) {
@@ -587,11 +605,7 @@ public class MainActivity extends Activity {
             web.invalidate();
             web.requestLayout();
         }
-        if (abrirChatPendente && web != null) {
-            abrirChatPendente = false;
-            web.postDelayed(() -> web.evaluateJavascript(
-                "if(window.korvilChamarKai)korvilChamarKai();", null), 450);
-        }
+        if (abrirChatPendente) chamarKaiNoIndex();
         // V112: diagonal recem-chamada nao e apagada pelo onResume.
         if (System.currentTimeMillis() - assistenteChamadoEm > 4000) {
             Intent servico = new Intent(this, OverlayService.class);

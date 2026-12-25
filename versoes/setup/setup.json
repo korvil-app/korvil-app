@@ -2,21 +2,21 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "korvil-v117.apk",
-    "apk_b64": "korvil-v117.apk.b64",
+    "apk": "korvil-v120.apk",
+    "apk_b64": "korvil-v120.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 119,
-    "sha256_apk": "e618a81bb183c0439665d2031dca1abae0f881bed158f3d2fc074509c449e759",
-    "versionName": "12.8-korvil",
-    "exige_apk_novo": false
+    "versionCode": 120,
+    "sha256_apk": "b489f21598eabe2d4a53f2612b38af5041e5035bf8945d8898ebca36d55f8a59",
+    "versionName": "12.9-korvil",
+    "exige_apk_novo": true
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 119,
+    "versionCode": 120,
     "zip": "korvil-kai-computador-v102.zip",
     "zip_b64": "../computador/korvil-kai-computador-v102.zip.b64",
     "sha256_zip": "51d9fb0a05e82539cba66383a6a664759cd09821a9b34d5e4eefda04f99ca042",
-    "versionName": "12.8-korvil",
+    "versionName": "12.9-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
@@ -29,9 +29,9 @@
   },
   "nome": "KORVIL Setup",
   "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
-  "versionCode": 119,
-  "versionName": "12.8-korvil",
-  "conteudo_versionCode": 119,
-  "exige_apk_novo": false,
+  "versionCode": 120,
+  "versionName": "12.9-korvil",
+  "conteudo_versionCode": 120,
+  "exige_apk_novo": true,
   "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde."
 }

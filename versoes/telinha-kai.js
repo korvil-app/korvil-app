@@ -1,11 +1,11 @@
-/* KORVIL V119 - UM unico arquivo da telinha do Kai.
+/* KORVIL V120 - UM unico arquivo da telinha do Kai.
    Correcao: SEM telinha/borda azul por fora em volta do chat.
    Fica so a caixinha do chat do Kai, como era. Botaozinho X para
    sair, minimizar e maximizar. Botaozinhos de baixo ficam.
    Mesmo arquivo para celular e computador, so muda visualizacao. */
 (function(){
   "use strict";
-  var VERSAO=119;
+  var VERSAO=120;
   var telinha=new URLSearchParams(location.search).get("telinha")==="1";
   if(telinha)document.documentElement.classList.add("korvil-telinha");
   window.KORVIL_TELINHA={versao:VERSAO,semBordaAzulEmVolta:true,
@@ -68,6 +68,17 @@
     }
     if(v)v.textContent="V"+VERSAO;
   }
+  /* V120: diagonal abre o aplicativo e chama isto: abre o chat
+     do Kai dentro do index (uma caixinha so, sem duplicar). */
+  window.korvilChamarKai=function(){
+    aplicar();
+    var p=document.getElementById("kaiPanel");
+    if(!p)return false;
+    p.classList.add("open");p.setAttribute("aria-hidden","false");
+    var campo=p.querySelector("textarea,input[type='text'],input:not([type])");
+    if(campo)setTimeout(function(){try{campo.focus();}catch(e){}},80);
+    return true;
+  };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",aplicar);
   else aplicar();
 })();

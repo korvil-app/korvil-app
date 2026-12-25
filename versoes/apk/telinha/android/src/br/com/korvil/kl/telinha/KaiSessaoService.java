@@ -16,13 +16,13 @@ public class KaiSessaoService extends VoiceInteractionSessionService {
         return new SessaoKai(this);
     }
 
+    private static long ultimoChamadoEm;
     private class SessaoKai extends VoiceInteractionSession {
         SessaoKai(android.content.Context contexto) { super(contexto); }
         @Override
         public void onShow(Bundle args, int showFlags) {
             super.onShow(args, showFlags);
             chamarKai();
-            hide();
         }
 
         @Override
@@ -30,22 +30,34 @@ public class KaiSessaoService extends VoiceInteractionSessionService {
                 android.app.assist.AssistStructure estrutura,
                 android.app.assist.AssistContent conteudo) {
             chamarKai();
-            hide();
         }
 
         private void chamarKai() {
-            Intent servico = new Intent(KaiSessaoService.this, OverlayService.class);
-            servico.setAction(OverlayService.ACAO_ASSISTENTE);
+            long agora = System.currentTimeMillis();
+            if (agora - ultimoChamadoEm < 1500) { finish(); return; }
+            ultimoChamadoEm = agora;
+            // V120: puxar da diagonal abre o APLICATIVO tambem (index
+            // normal do KORVIL, na frente) com o chat do Kai aberto
+            // dentro dele. Nao volta para tras e nao duplica a
+            // telinha flutuante por cima do aplicativo.
             try {
-                startForegroundService(servico);
-            } catch (Exception e) {
-                // Se o Android barrar o serviço em segundo plano, abre o
-                // KORVIL rapidinho: ele liga o Kai e volta para trás.
                 Intent app = new Intent(KaiSessaoService.this, MainActivity.class);
                 app.setAction(MainActivity.ACAO_ASSISTENTE);
-                app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                app.putExtra("abrir_aplicativo", true);
+                app.putExtra("abrir_chat_kai", true);
+                app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(app);
+            } catch (Exception e) {
+                // Se o Android barrar abrir o aplicativo, cai na
+                // telinha do Kai em segundo plano, como antes.
+                Intent servico = new Intent(KaiSessaoService.this, OverlayService.class);
+                servico.setAction(OverlayService.ACAO_ASSISTENTE);
+                try { startForegroundService(servico); }
+                catch (Exception ignorado) { }
             }
+            finish();
         }
     }
 }
