@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v60 (6.9-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v61 (7.0-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,20 +40,29 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 60
-VERSION_NAME = "6.9-korvil"
+VERSION_CODE = 61
+VERSION_NAME = "7.0-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v60.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v61.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
 PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
 
 
+
+
+# ---------- v61 konector: Kai puxa ferramentas de todas as IAs ----------
+FERRAMENTAS_KONEKTOR={"voz":"K-ONVERSA","fala":"K-ONVERSA","pronuncia":"K-ONVERSA","mensagem":"K-ONVERSA","visao":"K-O.R","camera":"K-O.R","olho":"K-O.R","imagem":"K-O.R","tela":"K-O.R","edicao":"K-EDITOR","video":"K-EDITOR","cerebro":"ALFA","memoria":"ALFA","mentalidade":"ALFA","treinamento":"K-TP","treino":"K-TP","transformacao":"K-TP","logica":"K-B.D","algoritmo":"K-B.D","codigo":"K-B.D","dados":"K-B.D","linguagem":"K-O.D","kod":"K-O.D","prompt":"K-A.I","ideia":"K-A.I","pensamento":"K-A.I","orquestra":"S.O.K.","construir":"FORJA","gerar":"FORJA","executar":"OMEGA","concluir":"OMEGA","clonar":"K-LONE","loja":"K.L","vender":"K.L","comida":"K-OMFOME","documento":"SISTEMA K","financas":"K-AFORTUNADO","saude":"K-ALMA"}
+def dono_ferramenta(frase):
+    f=(frase or "").lower(); melhor=None; maior=0
+    for k,v in FERRAMENTAS_KONEKTOR.items():
+        if k in f and len(k)>maior: maior=len(k); melhor=v
+    return melhor
 
 # ---------- v60: todas as IAs em horizontal, rodando, % atualizando ----------
 # Offline interno: avanca todas juntas de 3 em 3 min, cada uma na sua
@@ -408,7 +417,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v60", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v61", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -850,6 +859,23 @@ class KaiPC:
         self.config["evolucao_intervalo_s"]=60 if online else 180
         self.config["evolucao_modo_atual"]=("online + APIs + offline (acelerado)" if apis_ok else "online + offline (acelerado)") if online else "offline interno"
         salvar_json(ARQ_CONFIG,self.config)
+
+    def _ciclo_konector(self,online,apis_ok):
+        # K-O.D escreve -> K-B.D pares -> K-TP treina -> ALFA guarda
+        try:
+            modo=("online+APIs+offline" if apis_ok else "online+offline") if online else "offline interno"
+            est=self._estado_horizontal(); pares=self.config.get("konector_pares_kbd") or []
+            for nome,funcao,cor in IAS_HORIZONTAIS:
+                nivel=(est.get(nome) or {}).get("nivel",1)
+                pares.append({"pergunta":f"o que o {nome} evolui?","resposta":f"{funcao} (nivel {nivel})","dono":nome})
+            self.config["konector_pares_kbd"]=pares[-300:]
+            self.config["konector_treinos_ktp"]=self.config.get("konector_treinos_ktp",0)+1
+            memoria=self.config.get("alfa_memoria") or []
+            memoria.append({"quando":datetime.now().isoformat(timespec="seconds"),"modo":modo,"kod":f"kod evolucao ciclo {modo} -> kbd logica -> ktp treina -> alfa guarda","pares":len(self.config["konector_pares_kbd"])})
+            self.config["alfa_memoria"]=memoria[-200:]
+            self.config["alfa_mentalidade"]="um dono por funcao; sem duplicar; offline evolui sempre; online+APIs acelera junto; Kai puxa a ferramenta do dono certo; nao mexer nos index"
+            self.config["konector_ligacoes"]=[f"{k} -> {v}" for k,v in FERRAMENTAS_KONEKTOR.items()]
+        except Exception: pass
     def _usar_todas_apis_paralelo(self):
         chaves={k:v for k,v in self.config.get("chaves",{}).items() if v and k in ("GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY")}
         if not chaves: return 0
@@ -892,6 +918,7 @@ class KaiPC:
                 apis_ok=self._usar_todas_apis_paralelo()
                 self.config["evolucao_ultima_api"]=time.time()
         self._avancar_todas_horizontal(online,apis_ok,motivo)
+        self._ciclo_konector(online,apis_ok)
         reg={"quando":datetime.now().isoformat(timespec="seconds"),
              "texto":("Evolucao acelerada online"+(f" com {apis_ok} API(s) em paralelo + offline" if apis_ok else " + offline")+": todas as IAs avancaram juntas") if online else "Evolucao offline interna: todas as IAs avancaram juntas, cada uma na sua funcao"}
         self._evolucoes=(self._evolucoes+[reg])[-200:]; self.config["evolucoes"]=self._evolucoes

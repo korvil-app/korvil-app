@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a atualização v19 do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
+# Compila a atualização v52 do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
 # Mesmo pacote br.com.korvil.kl.telinha. A partir da v18, a assinatura é a
 # NOVA chave permanente KORVIL (clone seguro em todas as contas dele;
 # impressão digital pública em versoes/atualizacao.json). Migração única:
@@ -22,12 +22,12 @@ if [ -z "$KS_PASS" ] && [ -f "$HOME/workspace/private/korvil-assinatura/senha.ke
   KS_PASS="$(cat "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt")"
 fi
 KS_PASS="${KS_PASS:-android}"
-SAIDA="${SAIDA:-../korvil-v19.apk}"
+SAIDA="${SAIDA:-../korvil-v61.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # Ícone do Kai: no repositório fica em texto (icon-kai.webp.b64); gera os WEBPs se faltarem.
-mkdir -p res/drawable-nodpi res/mipmap-xxxhdpi res/mipmap-anydpi-v26 res/values
+mkdir -p res/drawable-nodpi res/mipmap-xxxhdpi res/mipmap-anydpi-v39 res/values
 cat > res/values/styles.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
@@ -53,7 +53,7 @@ cat > res/values/cores.xml <<'XML'
 <resources><color name="ic_fundo">#000000</color></resources>
 XML
 for nome in ic_launcher ic_launcher_round; do
-cat > res/mipmap-anydpi-v26/$nome.xml <<'XML'
+cat > res/mipmap-anydpi-v39/$nome.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_fundo"/>
@@ -65,7 +65,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 19 --version-name "2.8-korvil" \
+  --java build/gen --version-code 61 --version-name "7.0-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \

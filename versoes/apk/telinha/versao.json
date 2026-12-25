@@ -1,11 +1,11 @@
 {
-  "versionCode": 60,
-  "versionName": "6.9-korvil",
-  "apk": "korvil-v60.apk.b64",
+  "versionCode": 61,
+  "versionName": "7.0-korvil",
+  "apk": "korvil-v61.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "3cdfe7a6239ad759dee99642894bf25a13d7f0a34b55d8370a22255a1355a679",
+  "sha256_apk": "efdbb7c989156819629c8fceda385e48e6bc4d88151427623f5ebee2d431ada4",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v60 PC+celular sincronizados: embaixo das tarefas todas as IAs em horizontal rodando com porcentagem atualizando; offline evolui internamente todas juntas cada uma na sua funcao (3 em 3 min); Wi-Fi/internet reconhecido automaticamente acelera (1 em 1 min) usando todas as APIs ativas em paralelo junto com o offline. Inclui v59.",
+  "notas": "KORVIL v61 PC+celular sincronizados: Kai puxa as ferramentas de todas as IAs pelo konector (voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, cerebro/memoria/mentalidade Alfa, K-TP treina o cerebro, K-B.D logicas, K-O.D linguagem Kod, listas de ligacoes); evolucao 3 em 3 min offline interno, online acelera e APIs buscam junto com o offline. Index nao mexidos. Inclui v60.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }

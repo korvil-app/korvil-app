@@ -1,0 +1,339 @@
+package br.com.korvil.kl.telinha;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * v60: evolucao automatica offline + online, tudo ao mesmo tempo.
+ *
+ * - OFFLINE interno: de 3 em 3 minutos avanca TODAS as IAs juntas,
+ *   cada uma trabalhando na sua funcao (EvolucaoHorizontal), e
+ *   guarda a fila p/ sincronizar. Nao precisa de internet.
+ * - ONLINE: quando o Wi-Fi/internet e reconhecido automaticamente
+ *   (callback de rede do Android, sem abrir o app), acelera na
+ *   hora: avanco imediato + ciclo de 1 em 1 minuto (3x) e usa
+ *   TODAS as APIs ativas do cofre EM PARALELO junto com o trabalho
+ *   offline, cada API cuidando de um grupo de IAs. Sem chave ativa,
+ *   acelera so com online+offline e nao inventa resposta de API.
+ * - Chaves so do cofre do aparelho, nunca em log/chat/repositorio;
+ *   so nomes/contagem aparecem. API e chamada no maximo a cada
+ *   15 min online (e na reconexao), p/ nao queimar credito.
+ */
+final class EvolucaoAutomatica {
+    private static boolean rodando;
+    private static boolean redeRegistrada;
+    private static volatile boolean estavaOnline;
+    static final String[] REPOS_IAS = {
+            "kai", "kbd", "kor", "konversa", "keditor", "sok",
+            "alfa", "omega", "forja", "ktp", "kloja", "klone", "kod"
+    };
+    private static final long INTERVALO_OFFLINE = 180000L; // 3 min
+    private static final long INTERVALO_ONLINE = 60000L;   // 1 min (acelerado)
+    private static final long INTERVALO_APIS = 900000L;    // 15 min
+
+    private EvolucaoAutomatica() {}
+
+    static synchronized void ligar(Context c) {
+        Context app = c.getApplicationContext();
+        registrarRede(app);
+        if (rodando) return;
+        rodando = true;
+        estavaOnline = online(app);
+        new Thread(() -> {
+            // primeiro avanco logo ao ligar (sem esperar 3 min)
+            try { ciclo(app, "inicio"); } catch (Exception ignorado) { }
+            while (true) {
+                try { Thread.sleep(20000); } catch (InterruptedException e) {
+                    return;
+                }
+                try {
+                    boolean agoraOnline = online(app);
+                    if (agoraOnline && !estavaOnline) {
+                        // Wi-Fi/internet reconhecidos: acelera JA
+                        ciclo(app, "wifi/internet reconhecido");
+                    } else {
+                        long ultimo = Automacoes.prefs(app)
+                                .getLong("evolucao_ultimo_avanco", 0);
+                        long intervalo = agoraOnline
+                                ? INTERVALO_ONLINE : INTERVALO_OFFLINE;
+                        if (System.currentTimeMillis() - ultimo >= intervalo) {
+                            ciclo(app, agoraOnline ? "online" : "offline");
+                        }
+                    }
+                    estavaOnline = agoraOnline;
+                } catch (Exception ignorado) { }
+            }
+        }, "korvil-evolucao-automatica").start();
+    }
+
+    /** Reconhece Wi-Fi/internet ligando, mesmo sem abrir o app. */
+    private static synchronized void registrarRede(final Context app) {
+        if (redeRegistrada) return;
+        try {
+            ConnectivityManager cm = (ConnectivityManager)
+                    app.getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkRequest pedido = new NetworkRequest.Builder()
+                    .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    .build();
+            cm.registerNetworkCallback(pedido,
+                    new ConnectivityManager.NetworkCallback() {
+                @Override public void onAvailable(Network rede) {
+                    new Thread(() -> {
+                        try { Thread.sleep(1200); } catch (Exception e) { }
+                        if (online(app) && !estavaOnline) {
+                            estavaOnline = true;
+                            try { ciclo(app, "wifi/internet reconhecido"); }
+                            catch (Exception ignorado) { }
+                        }
+                    }, "korvil-rede-reconhecida").start();
+                }
+                @Override public void onLost(Network rede) {
+                    estavaOnline = online(app);
+                }
+            });
+            redeRegistrada = true;
+        } catch (Exception ignorado) { }
+    }
+
+    static boolean online(Context c) {
+        try {
+            ConnectivityManager cm = (ConnectivityManager)
+                    c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkCapabilities nc = cm.getNetworkCapabilities(
+                    cm.getActiveNetwork());
+            return nc != null && nc.hasCapability(
+                    NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    static boolean wifi(Context c) {
+        try {
+            ConnectivityManager cm = (ConnectivityManager)
+                    c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkCapabilities nc = cm.getNetworkCapabilities(
+                    cm.getActiveNetwork());
+            return nc != null && nc.hasTransport(
+                    NetworkCapabilities.TRANSPORT_WIFI);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    static boolean chavesAtivas(Context c) {
+        return !apisAtivas(c).isEmpty();
+    }
+
+    /** APIs ativas do cofre: [id, chave, endpoint, modelo]. */
+    static List<String[]> apisAtivas(Context c) {
+        List<String[]> lista = new ArrayList<>();
+        try {
+            JSONObject raiz = new JSONObject(CofreChaves.ler(c));
+            JSONObject apis = raiz.optJSONObject("apis");
+            if (apis == null) return lista;
+            Iterator<String> it = apis.keys();
+            while (it.hasNext()) {
+                String id = it.next();
+                JSONObject item = apis.optJSONObject(id);
+                if (item == null) continue;
+                String chave = item.optString("key", "").trim();
+                if (chave.isEmpty() || !item.optBoolean("on", true)) continue;
+                lista.add(new String[]{id, chave,
+                        item.optString("endpoint", "").trim(),
+                        item.optString("model", "").trim()});
+            }
+        } catch (Exception ignorado) { }
+        return lista;
+    }
+
+    private static synchronized void ciclo(Context c, String motivo) {
+        boolean online = online(c);
+        JSONArray fila;
+        try {
+            fila = new JSONArray(Automacoes.prefs(c)
+                    .getString("evolucao_fila_repos", "[]"));
+        } catch (Exception e) {
+            fila = new JSONArray();
+        }
+        if (!online) {
+            // Offline interno: todas evoluem juntas na sua funcao.
+            fila.put("offline:" + System.currentTimeMillis());
+            Automacoes.prefs(c).edit()
+                    .putString("evolucao_fila_repos", fila.toString())
+                    .putString("evolucao_modo", "offline")
+                    .apply();
+            EvolucaoHorizontal.avancarTodas(c, false, 0, motivo);
+            KonectorKai.ciclo(c, false, 0);
+            TarefasKai.registrarLog(c,
+                    "Evolucao offline interna: todas as IAs avancaram "
+                    + "juntas, cada uma na sua funcao");
+            return;
+        }
+        // Online: APIs em paralelo (se chegou a hora) + offline junto.
+        int apisOk = 0;
+        List<String[]> apis = apisAtivas(c);
+        long ultimaApi = Automacoes.prefs(c)
+                .getLong("evolucao_ultima_api", 0);
+        boolean horaDasApis = !apis.isEmpty()
+                && (System.currentTimeMillis() - ultimaApi >= INTERVALO_APIS
+                    || motivo.contains("reconhecido"));
+        if (horaDasApis) {
+            apisOk = usarTodasApisEmParalelo(c, apis);
+            Automacoes.prefs(c).edit()
+                    .putLong("evolucao_ultima_api",
+                            System.currentTimeMillis()).apply();
+        }
+        int pendentes = fila.length();
+        Automacoes.prefs(c).edit()
+                .putString("evolucao_fila_repos", "[]")
+                .putString("evolucao_modo",
+                        apisOk > 0 ? "online+apis+offline" : "online+offline")
+                .putLong("evolucao_sincronizou", System.currentTimeMillis())
+                .apply();
+        EvolucaoHorizontal.avancarTodas(c, true, apisOk, motivo);
+        KonectorKai.ciclo(c, true, apisOk);
+        TarefasKai.registrarLog(c, "Evolucao acelerada "
+                + (wifi(c) ? "no Wi-Fi " : "online ")
+                + (apisOk > 0
+                        ? "com " + apisOk + " API(s) em paralelo + offline"
+                        : "online + offline")
+                + ": todas as IAs avancaram juntas"
+                + (pendentes > 0 ? " + " + pendentes + " da fila offline" : ""));
+    }
+
+    /** Todas as APIs ativas ao mesmo tempo, cada uma com um grupo
+     *  de IAs. Retorna quantas responderam de verdade. */
+    private static int usarTodasApisEmParalelo(Context c,
+                                               List<String[]> apis) {
+        final int[] ok = {0};
+        CountDownLatch trava = new CountDownLatch(apis.size());
+        for (int i = 0; i < apis.size(); i++) {
+            final String[] api = apis.get(i);
+            final int indice = i;
+            new Thread(() -> {
+                try {
+                    String grupo = grupoDeIas(indice, apis.size());
+                    String prompt = "Em pt-BR, UMA frase curta e concreta: "
+                            + "melhoria para evoluir agora estas partes do "
+                            + "sistema KORVIL: " + grupo + ".";
+                    String resposta = chamarApi(api, prompt);
+                    if (resposta != null && !resposta.trim().isEmpty()) {
+                        synchronized (ok) { ok[0]++; }
+                        String curta = resposta.trim().replaceAll("\\s+", " ");
+                        if (curta.length() > 140) {
+                            curta = curta.substring(0, 140) + "...";
+                        }
+                        Automacoes.prefs(c).edit()
+                                .putString("evolucao_api_" + api[0], curta)
+                                .apply();
+                        TarefasKai.registrarLog(c,
+                                "Evolucao com API " + api[0] + ": " + curta);
+                    }
+                } catch (Exception ignorado) {
+                } finally {
+                    trava.countDown();
+                }
+            }, "korvil-api-" + api[0]).start();
+        }
+        try { trava.await(20, TimeUnit.SECONDS); }
+        catch (Exception ignorado) { }
+        return ok[0];
+    }
+
+    private static String grupoDeIas(int indice, int total) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = indice; i < EvolucaoHorizontal.IAS.length; i += total) {
+            if (sb.length() > 0) sb.append(", ");
+            sb.append(EvolucaoHorizontal.IAS[i][0])
+              .append(" (").append(EvolucaoHorizontal.IAS[i][1]).append(")");
+        }
+        return sb.toString();
+    }
+
+    private static String chamarApi(String[] api, String prompt)
+            throws Exception {
+        String id = api[0], chave = api[1];
+        String endpoint = api[2], modelo = api[3];
+        if ("gemini".equals(id)) {
+            if (modelo.isEmpty()) modelo = "gemini-2.0-flash";
+            String url = endpoint.isEmpty()
+                    ? "https://generativelanguage.googleapis.com/v1beta/models/"
+                            + modelo + ":generateContent"
+                    : endpoint;
+            JSONObject corpo = new JSONObject()
+                    .put("contents", new JSONArray().put(new JSONObject()
+                            .put("parts", new JSONArray().put(
+                                    new JSONObject().put("text", prompt)))));
+            JSONObject dados = postJson(url, corpo, "x-goog-api-key", chave);
+            return dados.getJSONArray("candidates").getJSONObject(0)
+                    .getJSONObject("content").getJSONArray("parts")
+                    .getJSONObject(0).optString("text", "");
+        }
+        // groq / openai / custom: formato compativel com OpenAI
+        String url = endpoint;
+        if (url.isEmpty()) {
+            url = "groq".equals(id)
+                    ? "https://api.groq.com/openai/v1/chat/completions"
+                    : "https://api.openai.com/v1/chat/completions";
+        }
+        if (modelo.isEmpty()) {
+            modelo = "groq".equals(id)
+                    ? "llama-3.3-70b-versatile" : "gpt-4o-mini";
+        }
+        JSONObject corpo = new JSONObject()
+                .put("model", modelo)
+                .put("messages", new JSONArray().put(new JSONObject()
+                        .put("role", "user").put("content", prompt)));
+        JSONObject dados = postJson(url, corpo,
+                "Authorization", "Bearer " + chave);
+        return dados.getJSONArray("choices").getJSONObject(0)
+                .getJSONObject("message").optString("content", "");
+    }
+
+    private static JSONObject postJson(String url, JSONObject corpo,
+                                       String cabecalho, String valor)
+            throws Exception {
+        HttpURLConnection conexao =
+                (HttpURLConnection) new URL(url).openConnection();
+        conexao.setRequestMethod("POST");
+        conexao.setConnectTimeout(10000);
+        conexao.setReadTimeout(15000);
+        conexao.setDoOutput(true);
+        conexao.setRequestProperty("Content-Type", "application/json");
+        conexao.setRequestProperty(cabecalho, valor);
+        try (OutputStream saida = conexao.getOutputStream()) {
+            saida.write(corpo.toString().getBytes(StandardCharsets.UTF_8));
+        }
+        int codigo = conexao.getResponseCode();
+        if (codigo < 200 || codigo >= 300) {
+            throw new IllegalStateException("API respondeu " + codigo);
+        }
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader leitor = new BufferedReader(
+                new InputStreamReader(conexao.getInputStream(),
+                        StandardCharsets.UTF_8))) {
+            String linha;
+            while ((linha = leitor.readLine()) != null) sb.append(linha);
+        }
+        return new JSONObject(sb.toString());
+    }
+}

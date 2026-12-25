@@ -149,6 +149,8 @@ final class ComandosKai {
      */
     static boolean executar(Context contexto, String frase, String original,
                             Consumer<String> falar) {
+        String doKonector = KonectorKai.responderSeForDoKonector(contexto, frase);
+        if (doKonector != null) { falar.accept(doKonector); return true; }
         if (executarMaximo(contexto, frase, original, falar)) return true;
         Boolean ligar = ligarOuDesligar(frase);
 

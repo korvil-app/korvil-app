@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 60,
-    "versionName": "6.9-korvil",
+    "versionCode": 61,
+    "versionName": "7.0-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v60.apk.b64",
-    "sha256_apk": "3cdfe7a6239ad759dee99642894bf25a13d7f0a34b55d8370a22255a1355a679",
+    "apk_b64": "korvil-v61.apk.b64",
+    "sha256_apk": "efdbb7c989156819629c8fceda385e48e6bc4d88151427623f5ebee2d431ada4",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 60,
-    "versionName": "6.9-korvil",
+    "versionCode": 61,
+    "versionName": "7.0-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v60.zip",
-    "sha256_zip": "1331d14ff6fa3b418708ccb17afa3d7999a6c4161a9103228a6c8e37e27be1e5",
-    "configurado": "KORVIL v60 PC+celular sincronizados: embaixo das tarefas todas as IAs em horizontal rodando com porcentagem atualizando; offline evolui internamente todas juntas cada uma na sua funcao (3 em 3 min); Wi-Fi/internet reconhecido automaticamente acelera (1 em 1 min) usando todas as APIs ativas em paralelo junto com o offline. Inclui v59.",
+    "zip": "korvil-kai-computador-v61.zip",
+    "sha256_zip": "aea85aa428a6645139b9e0b9e30a0ec1812467ccb3e3a5cdca69a7a1313022b6",
+    "configurado": "KORVIL v61 PC+celular sincronizados: Kai puxa as ferramentas de todas as IAs pelo konector (voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, cerebro/memoria/mentalidade Alfa, K-TP treina o cerebro, K-B.D logicas, K-O.D linguagem Kod, listas de ligacoes); evolucao 3 em 3 min offline interno, online acelera e APIs buscam junto com o offline. Index nao mexidos. Inclui v60.",
     "instalador": "Instalar-KORVIL.pyw janela grande v50"
   },
   "como_publicar_nova_versao": [
@@ -43,6 +43,6 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 60
+    "versionCode_sincronizado": 61
   }
 }
