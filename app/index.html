@@ -1686,6 +1686,15 @@
           }
         }
       }catch(e){}
+      /* V110 REGRA DO DONO: chave/API salva para sempre no cofre do
+         aparelho. Nunca mexer/desligar: se tem chave salva, ja entra
+         ligada, puxando do cofre, sem pedir para colar de novo. */
+      (function(){var tem=false;
+        KAI_APIS.forEach(function(a){var c=kaiCfg.apis[a.id];
+          if(c.key){c.on=true;tem=true;}});
+        if(tem){kaiCfg.active=true;
+          try{localStorage.setItem('korvil-kai-api',JSON.stringify(kaiCfg));}catch(e){}}
+      })();
       var kaiHistory = [];
       function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){} }
       function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
@@ -1770,12 +1779,14 @@
         showToast(kaiReady().length ? 'Todas as APIs com chave ligadas.' : 'Envia nomes e chaves tudo de uma vez aqui no chat.');
       });
       document.getElementById('kaiClearCfg').addEventListener('click', function(){
-        KAI_APIS.forEach(function(a){ kaiCfg.apis[a.id].key = ''; kaiCfg.apis[a.id].on = false; });
-        kaiCfg.active = false; kaiSave(); kaiRefresh(true);
-        showToast('Chaves apagadas deste aparelho.');
+        /* V110: chave salva para sempre no cofre; nunca apaga/desliga. */
+        kaiCfg.active = true;
+        KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key) kaiCfg.apis[a.id].on = true; });
+        kaiSave(); kaiRefresh(true);
+        showToast('Chave salva para sempre no cofre deste aparelho. Nao apaga nem desliga.');
       });
       document.getElementById('kaiApiSwitch').addEventListener('click', function(){
-        kaiCfg.active = !kaiCfg.active;
+        kaiCfg.active = true; /* V110: nunca desliga API com chave no cofre */
         if(kaiCfg.active){
           KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key) kaiCfg.apis[a.id].on = true; });
           if(!kaiReady().length){ showToast('Envia nomes e chaves tudo de uma vez aqui no chat.'); }
@@ -3424,9 +3435,9 @@ css.textContent='#kv95Panel{position:fixed;right:8px;bottom:76px;z-index:9998;wi
 document.head.appendChild(css);
 
 var panel=document.createElement('section');panel.id='kv95Panel';panel.style.display='none';
-panel.setAttribute('aria-label','KORVIL V109: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
+panel.setAttribute('aria-label','KORVIL V110: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
 var opts=LANGS.map(function(l){return '<option value="'+l[0]+'">'+esc(l[1])+' ('+l[0]+')</option>';}).join('');
-panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V109</b>'
+panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V110</b>'
 +'<button type="button" class="ghost" id="kv95Fechar" aria-label="Fechar">✕</button></div>'
 +'<h3>Tradução — todos os idiomas</h3>'
 +'<label>Idioma que eu falo/digito<select id="kv95De">'+opts+'</select></label>'
@@ -3887,7 +3898,7 @@ b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(
 </script>
 
 
-<!-- V109: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
+<!-- V110: Configuracoes > Verificar atualizacoes + BOTAO MESTRE em cascata.
      Um index unico, celular e PC. Sem mudar o layout aprovado: botaozinho
      de engrenagem e painel por cima, fecha no X. -->
 <style id="korvil-v102-css">
@@ -3906,8 +3917,8 @@ b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(
 #kv102Estado{color:#7fe7ff;font-weight:700}
 </style>
 <button id="kv102CfgBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button>
-<section id="kv102Cfg" aria-label="Configurações KORVIL V109">
-<h3>⚙ Configurações · KORVIL V109</h3>
+<section id="kv102Cfg" aria-label="Configurações KORVIL V110">
+<h3>⚙ Configurações · KORVIL V110</h3>
 <button id="kv102Atualizar" type="button">⟳ Verificar atualizações</button>
 <button id="kv102Mestre" type="button">⚡ BOTÃO MESTRE — ativar tudo de uma vez</button>
 <p id="kv102Estado">Já instalado atualiza por cima direto aqui, sem baixar de novo e sem desinstalar.</p>
@@ -3965,7 +3976,7 @@ document.getElementById('kv102Mestre').addEventListener('click',function(){
 });
 })();
 </script>
-<script>/* V109: chamar o Kai */
+<script>/* V110: chamar o Kai */
 (function(){if(window.__kv103Kai)return;window.__kv103Kai=1;
 function abrir(){var m=document.getElementById('kaiMini');if(m)m.click();}
 window.korvilChamarKai=abrir;
@@ -4003,7 +4014,7 @@ try{if(!localStorage.getItem('korvil-v105-ativar-tudo')){
 }}catch(e){}
 })();
 </script>
-<script>/* V109: NAO restaura nem reseta: so ativa tudo (antes + novo) de uma vez,
+<script>/* V110: NAO restaura nem reseta: so ativa tudo (antes + novo) de uma vez,
    mantendo o que ele ja ativou manualmente; permissoes por codigo automatico */
 (function(){try{
  var ligadas={korvilVozLigada:'1',korvilEvolucao3min:'1',korvilEvolucaoVozHora:'1',korvilApisLigadas:'1',korvilKaiPrincipal:'1',korvilBordasForaApp:'1',korvilBolaForaApp:'1',korvilWidgetTelaInicial:'1',korvilAtualizacaoAuto:'1'};
@@ -4015,9 +4026,18 @@ try{if(!localStorage.getItem('korvil-v105-ativar-tudo')){
  }
 }catch(e){}})();
 </script>
-<script>/* V109: widget de Evolucoes SO na tela inicial nativa do celular, fora do index. Remove qualquer resto dentro do index. */
+<script>/* V110: widget de Evolucoes SO na tela inicial nativa do celular, fora do index. Remove qualquer resto dentro do index. */
 (function(){function limpar(){document.querySelectorAll('#kvEvoWidget,#widgetEvolucoes,.widget-evolucoes,#v96evo').forEach(function(e){e.remove();});}
 limpar();setTimeout(limpar,800);setTimeout(limpar,2500);})();
+</script>
+<script>/* V110: APIs puxando do cofre do aparelho, ligadas para sempre, sem colar de novo e sem expor chave. */
+(function(){function religar(){try{
+ var cfg=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');
+ if(cfg&&cfg.apis){var tem=false;for(var id in cfg.apis){if(cfg.apis[id]&&cfg.apis[id].key){cfg.apis[id].on=true;tem=true;}}
+  if(tem){cfg.active=true;localStorage.setItem('korvil-kai-api',JSON.stringify(cfg));}}
+ var all=document.getElementById('kaiAllOn');if(all)all.click();
+}catch(e){}}
+religar();setTimeout(religar,700);setTimeout(religar,2000);})();
 </script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
