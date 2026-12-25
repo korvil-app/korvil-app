@@ -45,7 +45,7 @@ def pasta_area_trabalho():
     return Path.home() / "Desktop"
 
 
-def criar_atalho(destino_lnk, alvo, ico, descricao="KORVIL - Kai"):
+def criar_atalho(destino_lnk, alvo, ico, descricao="KORVIL"):
     destino_lnk.parent.mkdir(parents=True, exist_ok=True)
     ps = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut('%s');"
           "$s.TargetPath='%s';$s.Arguments='\"%s\" --app';"

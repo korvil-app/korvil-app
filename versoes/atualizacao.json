@@ -27,7 +27,7 @@
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
     "zip": "korvil-kai-computador-v47.zip",
-    "sha256_zip": "24473e031d66c1661357092a583c8078cfe7dc9f0e3fe4fd4d045c197f7f3e74",
+    "sha256_zip": "ca7b3a2a180979a453d235b5c4bcfb60385c5c33c753b10f51ee8bde0ebdcfd0",
     "configurado": "Padroes ligados: Kai bola/chat, bordas/barra/Torre K/evolucoes, voz botao, atualizacao automatica sincronizada, iniciar com Windows preparado, primeira abertura guiada, caixa unica chaves, baixar/copiar.",
     "instalador": "Instalar-KORVIL.pyw janela grande v47: botao Instalar, barra, confirmacao INSTALADO, atalhos corvo, abre app completo"
   },
