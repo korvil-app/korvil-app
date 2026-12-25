@@ -1,0 +1,18 @@
+{
+  "nome": "KORVIL — memória interna dos repositórios (offline + online)",
+  "versao": "V95 (10.4-korvil)",
+  "regra_precisao": "Altíssima precisão, não inventar nada, sem errar. Entender o assunto/comando. Se não souber ou não achar na memória, perguntar/confirmar — nunca inventar resposta.",
+  "como_funciona": {
+    "offline": "Kai guarda/cacheia no aparelho os arquivos públicos de conhecimento dos repositórios e responde deles sem internet, citando o arquivo-fonte quando usar.",
+    "online": "Quando precisar, usa APIs (chave só no cofre do aparelho), navegação no navegador e internet para coisas externas, juntando API + memória offline para cumprir ainda mais a precisão.",
+    "ordem": ["1. memória offline do repositório", "2. comando local conhecido", "3. API/internet se precisar e estiver online", "4. se ainda não souber: perguntar/confirmar"]
+  },
+  "arquivos_memoria": [
+    "konversa/fluxo.json", "konversa/dicionario.json",
+    "traducoes/idiomas.json", "bateria/guardiao-bateria.json",
+    "poderes/dez-poderes.json", "conexoes/redes.json",
+    "ponte-armazenamento/index.json", "versoes/atualizacao.json",
+    "memoria/indice-memoria.json"
+  ],
+  "limite_honesto": "Acesso permitido é só o que o dono autorizou: permissões do aparelho e contas conectadas por ele. Chaves só no cofre, nunca em código/repositório. Offline não acessa internet nem API; online complementa. Memória pública do repositório não leva senha, chave nem dado pessoal/de aluno."
+}

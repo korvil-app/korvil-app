@@ -4687,6 +4687,25 @@ class KaiPC:
 
     def _v95_comando(self, texto, t, por_voz):
         """Comandos V95 no chat/voz. None = nao e comando V95."""
+        if "memoria" in t or "offline" in t:
+            return ("Memória offline + online, Criador: primeiro uso a "
+                    "memória interna dos repositórios guardada no "
+                    "aparelho, sem internet; online junto API e "
+                    "navegação quando precisar, para precisão máxima. "
+                    "Se eu não souber, pergunto em vez de inventar. "
+                    "Acesso só ao que você autorizou, chaves só no "
+                    "cofre. Índice em memoria/indice-memoria.json.")
+        if "konversa" in t or "k-onversa" in t:
+            return ("K-ONVERSA, Criador: fala 'Kai' uma única vez, eu "
+                    "bipo; tela desligada, ligo e pergunto o que você "
+                    "quer fazer; comando ativo sem interromper tua fala; "
+                    "3 segundos sem falar, raciocino e executo; às "
+                    "vezes pergunto se tem certeza e mando dicas "
+                    "conforme o assunto. Pronúncias, verbos e palavras-"
+                    "chave combinadas em konversa/dicionario.json e "
+                    "fluxo em konversa/fluxo.json. Limite honesto: "
+                    "wake word com tela apagada depende de permissão, "
+                    "serviço em primeiro plano e do aparelho.")
         if "conexoes" in t or "redes sociais" in t or "conectar" in t:
             return ("Central de Conexões, Criador: WhatsApp, Gmail, "
                     "Instagram, Facebook, Threads, Messenger, YouTube, "

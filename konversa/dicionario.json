@@ -1,0 +1,347 @@
+{
+ "nome": "K-ONVERSA — dicionário de pronúncias, verbos e palavras-chave",
+ "versao": "V95 (10.4-korvil)",
+ "regra": "Cada verbo/palavra é uma chave; combinada com outras chaves, conforme assunto/frase/pergunta, forma o comando. Normalizar: minúsculas, sem acento, pontuação fora; casar pronúncia aproximada das variações.",
+ "wake_word": {
+  "palavra": "Kai",
+  "pronuncias": [
+   "kai",
+   "cai",
+   "kái",
+   "kay",
+   "caí",
+   "cay",
+   "kaii",
+   "aí kai",
+   "ô kai",
+   "ei kai"
+  ],
+  "acao": "bipar, ligar tela se desligada, perguntar o que quer fazer, ativar comando"
+ },
+ "nomes_ias_pronuncia": {
+  "Kai": [
+   "kai",
+   "cai"
+  ],
+  "KBD": [
+   "kbd",
+   "k b d",
+   "cabe dê"
+  ],
+  "KOR": [
+   "kor",
+   "cor"
+  ],
+  "SOK": [
+   "sok",
+   "soque"
+  ],
+  "KL": [
+   "kl",
+   "k l"
+  ],
+  "KTP": [
+   "ktp",
+   "k t p"
+  ],
+  "Kod": [
+   "kod",
+   "código"
+  ],
+  "K-ONVERSA": [
+   "konversa",
+   "conversa"
+  ],
+  "K-EDITOR": [
+   "keditor",
+   "editor"
+  ],
+  "K-OMFOME": [
+   "komfome",
+   "com fome"
+  ],
+  "K-LONE": [
+   "klone",
+   "clone"
+  ],
+  "ALFA": [
+   "alfa",
+   "alpha"
+  ],
+  "Ômega": [
+   "omega",
+   "ômega"
+  ]
+ },
+ "verbos_chave": {
+  "abrir": [
+   "abrir",
+   "abre",
+   "abri",
+   "mostra",
+   "mostrar",
+   "vai para",
+   "entra"
+  ],
+  "fechar": [
+   "fechar",
+   "fecha",
+   "sai",
+   "encerra",
+   "desliga o app"
+  ],
+  "minimizar": [
+   "minimizar",
+   "minimiza",
+   "segundo plano",
+   "esconde"
+  ],
+  "mandar": [
+   "mandar",
+   "manda",
+   "enviar",
+   "envia",
+   "dispara"
+  ],
+  "ler": [
+   "ler",
+   "lê",
+   "leia",
+   "mostra as mensagens",
+   "o que chegou"
+  ],
+  "postar": [
+   "postar",
+   "posta",
+   "publicar",
+   "publica"
+  ],
+  "traduzir": [
+   "traduzir",
+   "traduz",
+   "tradução",
+   "em inglês",
+   "para inglês"
+  ],
+  "desbloquear": [
+   "desbloquear",
+   "desbloqueia",
+   "abrir tela"
+  ],
+  "espelhar": [
+   "espelhar",
+   "espelha",
+   "mostra o celular",
+   "mostra o computador"
+  ],
+  "atualizar": [
+   "atualizar",
+   "atualiza",
+   "nova versão"
+  ],
+  "apagar": [
+   "apagar",
+   "apaga",
+   "excluir",
+   "exclui",
+   "deletar"
+  ],
+  "restaurar": [
+   "restaurar",
+   "restaura",
+   "reciclar",
+   "recupera"
+  ],
+  "comprimir": [
+   "comprimir",
+   "comprime",
+   "diminuir",
+   "konvertor",
+   "conversor"
+  ],
+  "conectar": [
+   "conectar",
+   "conecta",
+   "ligar conta",
+   "entrar"
+  ],
+  "lembrar": [
+   "lembrar",
+   "lembra",
+   "me lembra",
+   "alarme",
+   "despertador"
+  ],
+  "resumir": [
+   "resumir",
+   "resume",
+   "resumo"
+  ],
+  "organizar": [
+   "organizar",
+   "organiza",
+   "arrumar",
+   "arruma"
+  ],
+  "carregar": [
+   "carregar",
+   "carga",
+   "bateria",
+   "energia",
+   "solar"
+  ]
+ },
+ "assuntos_chave": {
+  "mensagem": [
+   "mensagem",
+   "whatsapp",
+   "telegram",
+   "messenger",
+   "recado"
+  ],
+  "email": [
+   "gmail",
+   "e-mail",
+   "email",
+   "correio"
+  ],
+  "rede_social": [
+   "instagram",
+   "facebook",
+   "threads",
+   "tiktok",
+   "x",
+   "youtube"
+  ],
+  "arquivo": [
+   "arquivo",
+   "foto",
+   "vídeo",
+   "documento",
+   "pasta",
+   "drive"
+  ],
+  "bateria": [
+   "bateria",
+   "carga",
+   "carregador",
+   "solar",
+   "energia",
+   "tomada"
+  ],
+  "tela": [
+   "tela",
+   "desbloquear",
+   "brilho",
+   "espelho",
+   "espelhar"
+  ],
+  "saude": [
+   "passos",
+   "sono",
+   "treino",
+   "saúde",
+   "lembrete"
+  ],
+  "casa": [
+   "luz",
+   "tv",
+   "televisão",
+   "tomada",
+   "casa"
+  ],
+  "seguranca": [
+   "golpe",
+   "link",
+   "suspeito",
+   "vírus",
+   "segurança"
+  ],
+  "traducao": [
+   "traduzir",
+   "idioma",
+   "inglês",
+   "espanhol",
+   "língua"
+  ]
+ },
+ "combinacoes_exemplo": [
+  {
+   "chaves": [
+    "mandar",
+    "mensagem",
+    "whatsapp"
+   ],
+   "comando": "mandar mensagem no WhatsApp (confirmar antes de enviar)"
+  },
+  {
+   "chaves": [
+    "ler",
+    "email"
+   ],
+   "comando": "ler Gmail e resumir"
+  },
+  {
+   "chaves": [
+    "postar",
+    "instagram"
+   ],
+   "comando": "postar no Instagram (confirmar antes)"
+  },
+  {
+   "chaves": [
+    "desbloquear",
+    "tela"
+   ],
+   "comando": "pedir senha falada e abrir por cima do bloqueio"
+  },
+  {
+   "chaves": [
+    "espelhar",
+    "celular"
+   ],
+   "comando": "pedir espelho real a quem vai aceitar"
+  },
+  {
+   "chaves": [
+    "comprimir",
+    "arquivo"
+   ],
+   "comando": "K-ONVERTOR leve, original p/ lixeira"
+  },
+  {
+   "chaves": [
+    "restaurar",
+    "lixeira"
+   ],
+   "comando": "restaurar/reciclar item da lixeira"
+  },
+  {
+   "chaves": [
+    "carregar",
+    "solar"
+   ],
+   "comando": "Guardião de Bateria: fonte reconhecida automaticamente"
+  },
+  {
+   "chaves": [
+    "resumir",
+    "notificações"
+   ],
+   "comando": "resumo local das notificações (com permissão)"
+  },
+  {
+   "chaves": [
+    "organizar",
+    "foto"
+   ],
+   "comando": "proposta de organização, aprovar antes de mover"
+  }
+ ],
+ "dicas_por_assunto": {
+  "bateria": "Aviso curto se abaixo de 20% ou fonte desconectou",
+  "seguranca": "Avisar golpe/link suspeito, nunca bloquear sozinho",
+  "mensagem": "Confirmar destinatário e texto antes de enviar",
+  "arquivo": "Nada apagar sem confirmação; original vai p/ lixeira"
+ }
+}

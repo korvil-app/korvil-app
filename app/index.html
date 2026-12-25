@@ -3740,6 +3740,111 @@ function montar(){
 if(!montar())setTimeout(montar,900);
 })();
 </script>
+<!-- KORVIL V95: K-ONVERSA voz do Kai (fluxo/dicionario em konversa/) -->
+<script>
+(function(){
+'use strict';
+var WAKE=['kai','cai','kay','caí','cay'];
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim();}
+function bip(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ var ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();
+ o.frequency.value=1320;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);
+ o.start();o.stop(ctx.currentTime+.14);}catch(e){}}
+function falar(t){if(!window.speechSynthesis)return;
+ var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);}
+function msg(t){var m=document.getElementById('kaiMsgs');if(m){var d=document.createElement('div');
+ d.className='kai-msg kai';d.textContent=t;m.appendChild(d);m.scrollTop=1e9;}}
+function executar(cmd){
+ var n=norm(cmd);
+ msg('🎙 Comando: '+cmd);
+ if(/desbloquear/.test(n)){var i=document.getElementById('kaiInput');if(i){i.value='Kai, desbloquear tela';
+   document.getElementById('kaiForm').dispatchEvent(new Event('submit',{cancelable:true}));}return;}
+ if(/traduz/.test(n)){var b=document.getElementById('kv95Traduzir');if(b)b.click();return;}
+ if(/bateria|carregar|solar/.test(n)){falar('Guardião de Bateria no painel, Criador. Fonte reconhecida automaticamente quando conectada.');return;}
+ if(/lixeira|restaurar|reciclar/.test(n)){falar('Lixeira KORVIL no painel, com histórico para restaurar e reciclar.');return;}
+ if(/apagar|excluir|enviar|mandar|postar/.test(n)){
+   if(!confirm('Tem certeza, Criador? Comando: '+cmd)){falar('Cancelado.');return;}}
+ var i2=document.getElementById('kaiInput');
+ if(i2){i2.value=cmd;document.getElementById('kaiForm').dispatchEvent(new Event('submit',{cancelable:true}));}
+}
+function montar(){
+ var panel=document.getElementById('kv95Panel');if(!panel)return false;
+ if(document.getElementById('kv95Konversa'))return true;
+ var sec=document.createElement('div');sec.id='kv95Konversa';
+ sec.innerHTML='<h3>🎙 K-ONVERSA — voz do Kai</h3>'
+ +'<p class="limite">Fluxo: fala <b>“Kai” uma única vez</b> → bipe → se a tela estiver desligada, liga e pergunta o que você quer fazer → comando ativo, sem interromper tua fala → terminou e ficou <b>3 segundos sem falar</b>, o Kai raciocina/executa. Às vezes pergunta se tem certeza e manda dicas/avisos conforme o assunto. Limite real: tela apagada/wake word dependem de permissão, serviço em primeiro plano e do aparelho; app morto pelo sistema não é 100%.</p>'
+ +'<div><button type="button" id="kv95Escutar">Ativar escuta “Kai”</button>'
+ +'<span id="kv95EscutaEstado" class="limite"></span></div>';
+ panel.appendChild(sec);
+ var rec=null,ativo=false,comando='',timer=null,acordado=false;
+ function fimDeFala(){if(!acordado)return;acordado=false;
+   var c=comando.trim();comando='';
+   document.getElementById('kv95EscutaEstado').textContent=c?'Executando…':'';
+   if(c)executar(c);}
+ document.getElementById('kv95Escutar').addEventListener('click',function(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var est=document.getElementById('kv95EscutaEstado');
+  if(!SR){est.textContent='Reconhecimento de voz não funciona neste navegador; no app do celular funciona com permissão.';return;}
+  if(ativo){ativo=false;if(rec)rec.stop();est.textContent='Escuta desligada.';this.textContent='Ativar escuta “Kai”';return;}
+  ativo=true;this.textContent='Desligar escuta “Kai”';est.textContent='Ouvindo… fala “Kai”.';
+  rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=function(ev){
+   for(var k=ev.resultIndex;k<ev.results.length;k++){
+    var t=ev.results[k][0].transcript,n=norm(t);
+    if(!acordado){
+     var achou=WAKE.some(function(w){return n===norm(w)||n.indexOf(norm(w)+' ')===0;});
+     if(achou){acordado=true;bip();comando=n.replace(/^\S+\s*/,'');
+       est.textContent='Comando ativo. Pode falar, não interrompo.';
+       if(document.hidden)falar('O que você quer fazer, Criador?');
+       clearTimeout(timer);timer=setTimeout(fimDeFala,3000);}
+    }else{
+     comando=t;clearTimeout(timer);timer=setTimeout(fimDeFala,3000);
+    }}};
+  rec.onend=function(){if(ativo){try{rec.start();}catch(e){}}};
+  rec.onerror=function(){est.textContent='Escuta pausou (permissão/microfone). Toca de novo.';};
+  try{rec.start();}catch(e){est.textContent='Não consegui ligar o microfone aqui.';}
+ });
+ return true;
+}
+if(!montar())setTimeout(montar,1000);
+})();
+</script>
+<!-- KORVIL V95: memoria offline dos repositorios + online com precisao -->
+<script>
+(function(){
+'use strict';
+var ARQUIVOS=['konversa/fluxo.json','konversa/dicionario.json','traducoes/idiomas.json',
+ 'bateria/guardiao-bateria.json','poderes/dez-poderes.json','conexoes/redes.json',
+ 'ponte-armazenamento/index.json','memoria/indice-memoria.json'];
+function montar(){
+ var panel=document.getElementById('kv95Panel');if(!panel)return false;
+ if(document.getElementById('kv95Memoria'))return true;
+ var sec=document.createElement('div');sec.id='kv95Memoria';
+ sec.innerHTML='<h3>🧠 Memória offline + online</h3>'
+ +'<p class="limite">Precisão máxima, sem inventar: primeiro a memória interna dos repositórios guardada neste aparelho (offline), depois comando local, online API/internet quando precisar — juntando os dois. Se não souber, o Kai pergunta/confirma em vez de inventar. Acesso permitido é só o que você autorizou; chaves só no cofre; offline não acessa internet/API.</p>'
+ +'<div><button type="button" id="kv95MemSync">Sincronizar memória do repositório</button>'
+ +'<span id="kv95MemEstado" class="limite"></span></div>';
+ panel.appendChild(sec);
+ function estado(){
+  var n=ARQUIVOS.filter(function(a){return localStorage.getItem('korvil.v95.memoria.'+a);}).length;
+  document.getElementById('kv95MemEstado').textContent=
+   n+' de '+ARQUIVOS.length+' arquivos de memória guardados neste aparelho (funciona offline).';
+ }
+ document.getElementById('kv95MemSync').addEventListener('click',function(){
+  var est=document.getElementById('kv95MemEstado');est.textContent='Sincronizando…';
+  Promise.all(ARQUIVOS.map(function(a){
+   return fetch(a,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(a);return r.text();})
+    .then(function(t){localStorage.setItem('korvil.v95.memoria.'+a,t);return a;})
+    .catch(function(){return null;});
+  })).then(function(ok){
+   est.textContent='Memória sincronizada: '+ok.filter(Boolean).length+' arquivos. Offline já funciona com eles.';
+   estado();});
+ });
+ estado();return true;
+}
+if(!montar())setTimeout(montar,1100);
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

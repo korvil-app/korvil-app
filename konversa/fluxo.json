@@ -1,0 +1,48 @@
+{
+ "nome": "K-ONVERSA — fluxo de voz do Kai",
+ "versao": "V95 (10.4-korvil)",
+ "dono": "K-ONVERSA (voz/mensagens/pronúncia); o Kai usa estes arquivos/funcionamento",
+ "fluxo_exato": [
+  {
+   "passo": 1,
+   "acao": "Ele fala 'Kai' uma única vez (wake word, qualquer pronúncia da lista)"
+  },
+  {
+   "passo": 2,
+   "acao": "Kai bipa curto (confirma que ouviu), sem falar por cima dele"
+  },
+  {
+   "passo": 3,
+   "acao": "Se a tela estiver desligada: liga a tela, abre por cima do bloqueio e pergunta 'O que você quer fazer, Criador?'"
+  },
+  {
+   "passo": 4,
+   "acao": "Comando fica ativo: escuta contínua, sem interromper a fala dele"
+  },
+  {
+   "passo": 5,
+   "acao": "Ele fala o comando inteiro; pausas curtas não cortam"
+  },
+  {
+   "passo": 6,
+   "acao": "Terminou e ficou 3 segundos sem falar: Kai raciocina e executa"
+  },
+  {
+   "passo": 7,
+   "acao": "Às vezes pergunta se tem certeza (ação destrutiva/enviar/postar/apagar) e manda orientações, dicas e avisos conforme o assunto da conversa na hora"
+  }
+ ],
+ "silencio_fim_de_fala_segundos": 3,
+ "bipe": "curto, um só, ao reconhecer 'Kai'",
+ "nao_interromper": true,
+ "confirmar_certeza_quando": [
+  "apagar",
+  "enviar mensagem/e-mail",
+  "postar",
+  "pagar/comprar",
+  "desligar/reiniciar",
+  "ação irreversível"
+ ],
+ "resposta_rapida": "Comando conhecido resolve local na hora, sem esperar API; só chama API quando precisa raciocinar texto livre",
+ "limite_honesto": "Tela apagada/wake word dependem de permissão de microfone, serviço em primeiro plano/assistente e do aparelho. Se o Android matar o app, não é 100% até abrir de novo. Reconhecimento de voz pode precisar de internet conforme o aparelho."
+}
