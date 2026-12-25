@@ -719,8 +719,8 @@
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu de salvar" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <div class="header-logo block" id="headerLogo" role="img" aria-label="GENESIS" tabindex="0"></div>
-      <button id="karaTop" type="button" aria-label="K-ARA" title="K-ARA"></button>
+      <div class="header-logo block" id="headerLogo" role="img" aria-label="KORVIL" tabindex="0"></div>
+      <button id="karaTop" type="button" aria-label="Octaedro: atualizar e publicar" title="Atualizar / Publicar"></button>
     </header>
 
     <div id="saveMenu" role="menu" aria-label="Opções de salvar">
@@ -864,7 +864,7 @@
 
     <!-- K-ARA: animações originais, exatamente como foram mandadas -->
     <section id="karaPanel" aria-label="Animação">
-      <figure><img id="animImg" src="https://korvil-app.github.io/sok/fluxo/animacoes/armadura.gif" alt="Armadura"><figcaption id="animCap">ARMADURA</figcaption></figure>
+      <figure><img id="animImg" src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="CORPO COM ARMADURA"><figcaption id="animCap">CORPO COM ARMADURA</figcaption></figure>
     </section>
 
     <section id="kaiPanel" aria-label="Chat do K-A.I" aria-hidden="true">
@@ -1306,6 +1306,7 @@
           showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
           activeTab = 'kara'; markTab(); return;
         }
+        if(badgeKey === 'genesis'){ setHeader('genesis','GENESIS','Criação'); }
         if(badgeKey === 'sok'){
           showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/armadura.gif','ARMADURA','sok','S.O.K','Corpo completo');
           activeTab = 'korpo'; markTab(); return;
@@ -1559,8 +1560,8 @@
         }).join('');
       }).join('');
 
-      document.getElementById('headerLogo').innerHTML = PENCIL + DEL + BADGES.genesis(68)
-        + '<span class="name" style="display:none">GENESIS</span><span class="desc" style="display:none">Criação</span>';
+      document.getElementById('headerLogo').innerHTML = PENCIL + DEL + BADGES.korvil(68)
+        + '<span class="name" style="display:none">KORVIL</span><span class="desc" style="display:none">Todas juntas</span>';
       document.getElementById('drawerLogo').innerHTML = BADGES.korvil(38);
       var now = new Date();
       document.getElementById('railDate').textContent =
@@ -1581,10 +1582,11 @@
         var karaTop = document.getElementById('karaTop');
       if(karaTop && !karaTop.dataset.ready){
       karaTop.dataset.ready = '1';
-      karaTop.innerHTML = BADGES.kara(34);
+      karaTop.innerHTML = BADGES.kara(34); /* V87 troca pelo octaedro 3D */
       document.getElementById('kaiTabIco').innerHTML = KAI_AVATAR; /* mesmo ícone original do Kai da lateral, mesmo tamanho 46px */
       document.getElementById('kaiHeadIco').innerHTML = BADGES.kai(36);
       karaTop.addEventListener('click', function(){
+        if(window.__korvilV87OctaClick){ window.__korvilV87OctaClick(); return; }
         showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
         activeTab = 'kara'; markTab();
       });
@@ -1606,10 +1608,10 @@
         logo.innerHTML = PENCIL + DEL + BADGES[badgeKey](68)
           + '<span class="name" style="display:none">' + name + '</span><span class="desc" style="display:none">' + desc + '</span>';
       }
-      function genesisHeaderHTML(){
-        return '<div class="header-logo block" id="headerLogo" role="img" aria-label="GENESIS" tabindex="0">'
-          + PENCIL + DEL + BADGES.genesis(68)
-          + '<span class="name" style="display:none">GENESIS</span><span class="desc" style="display:none">Criação</span></div>';
+      function korvilHeaderHTML(){
+        return '<div class="header-logo block" id="headerLogo" role="img" aria-label="KORVIL" tabindex="0">'
+          + PENCIL + DEL + BADGES.korvil(68)
+          + '<span class="name" style="display:none">KORVIL</span><span class="desc" style="display:none">Todas juntas</span></div>';
       }
       function exitAnim(){
         document.getElementById('app').classList.remove('mode-kara','mode-corpo');
@@ -1996,8 +1998,8 @@ function pedirChaves(){
           home: homeState,
           rail: railList.innerHTML,
           railScroll: railList.scrollTop,
-          /* Na animação, o que fica salvo é a abertura: GENESIS no topo */
-          header: viewMode === 'anim' ? genesisHeaderHTML() : (logo ? logo.outerHTML : null)
+          /* Na animação, o que fica salvo é a abertura: KORVIL no topo */
+          header: viewMode === 'anim' ? korvilHeaderHTML() : (logo ? logo.outerHTML : null)
         };
       }
       function restoreState(st){
@@ -2998,10 +3000,12 @@ function pedirChaves(){
         /* Tela do jeito que está + todos os passos de desfazer/refazer,
            embutidos no arquivo: abrir ele continua de onde parou.
            Troca só a chamada final de abertura, nenhuma outra. */
+        var v87p = document.getElementById('v87Panel');
+        if(v87p){ v87p.classList.remove('open'); v87p.innerHTML = ''; }
         var saved = JSON.stringify(autosaved).replace(/</g, '\\u003c');
         var restore = 'restoreSaved(' + saved + ');';
         var html = '<!doctype html>\n' + document.documentElement.outerHTML;
-        html = html.replace("\n      navigate('home');\n    </" + "script>",
+        html = html.replace("\n      navigate('home');\n      showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');\n      activeTab = 'kara'; markTab();\n    </" + "script>",
                             "\n      " + restore + "\n    </" + "script>");
         if(prevMode === 'anim'){
           if(prevTab === 'kara') showAnim(prevSrc, prevCap, 'korvil','KORVIL','Todas juntas');
@@ -3046,6 +3050,8 @@ function pedirChaves(){
       }
 
       navigate('home');
+      showAnim('https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif','CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');
+      activeTab = 'kara'; markTab();
     </script>
   
 <!-- KORVIL V66: botao canto inferior esquerdo. No app instalado = Atualizar
@@ -3097,6 +3103,599 @@ function pedirChaves(){
  var gravar=localStorage.setItem.bind(localStorage);
  localStorage.setItem=function(k,v){gravar(k,v);
   if(k!=="korvil-fila-sync-v84"&&k!=="korvil-kai-api")enfileirar("index",k,v);};
+})();
+</script>
+<!-- KORVIL V87 (só index): botões CEL/PC + espelho real via ponte do
+     app (KorvilApp/KorvilTelinha/Android) ou postMessage; senha uma vez
+     só (hash SHA-256 no aparelho); aceitar em qualquer lugar por link
+     único; octaedro 3D topo direito (editando 5s, atualizar 30s,
+     publicar pulsando 10s). Sem e-mail/telefone no código: contato só
+     no aparelho. Nada de tela falsa de espelho. -->
+<style>
+#v87Dev{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:52;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(8,10,14,.72);border:1px solid rgba(0,229,255,.28)}
+#v87Dev button{display:flex;align-items:center;gap:3px;min-height:1.7rem;padding:3px 8px;border-radius:999px;color:#8fa3ad;font-size:.58rem;font-weight:800;letter-spacing:.06em}
+#v87Dev button svg{width:15px;height:15px;display:block}
+#v87Dev button.on{background:rgba(0,229,255,.18);color:#dff6ff;box-shadow:inset 0 0 0 1px rgba(0,229,255,.65),0 0 10px rgba(0,229,255,.35)}
+#v87Dev button.espelhando{color:#7fe7ff}
+@media (max-width:640px){#v87Dev{right:58px}#v87Dev button{padding:3px 6px}}
+#karaTop.v87-octa{background:transparent!important;border:0!important;box-shadow:none!important;width:46px;height:46px}
+#karaTop .v87-octa-svg{width:42px;height:42px;display:block;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.75))}
+#karaTop .v87-face{stroke:rgba(120,160,190,.35);stroke-width:.7}
+#karaTop .v87-neon{fill:none;stroke:#00e5ff;stroke-width:1.6;stroke-linecap:round;opacity:0}
+#karaTop.v87-editando .v87-neon{opacity:1;stroke-dasharray:14 90;filter:drop-shadow(0 0 5px #00e5ff) drop-shadow(0 0 11px rgba(0,229,255,.7));animation:v87NeonCorre 5s linear infinite}
+#karaTop.v87-editando .v87-neon.d2{animation-delay:-1.25s}
+#karaTop.v87-editando .v87-neon.d3{animation-delay:-2.5s}
+#karaTop.v87-editando .v87-neon.d4{animation-delay:-3.75s}
+@keyframes v87NeonCorre{from{stroke-dashoffset:104}to{stroke-dashoffset:0}}
+#karaTop.v87-atualizando .v87-neon{opacity:1;stroke-dasharray:none;stroke-width:2;filter:drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 16px rgba(0,229,255,.95))}
+#karaTop.v87-atualizando .v87-face{stroke:rgba(0,229,255,.9)}
+#karaTop.v87-publicando{animation:v87Coracao 1s ease-in-out 10}
+#karaTop.v87-publicando .v87-neon{opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 14px rgba(139,92,246,.9))}
+@keyframes v87Coracao{0%,100%{transform:scale(1)}18%{transform:scale(1.16)}32%{transform:scale(1.02)}48%{transform:scale(1.13)}64%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#karaTop.v87-editando .v87-neon,#karaTop.v87-publicando{animation:none}}
+#v87Panel{position:absolute;top:calc(var(--header-h) + 8px);right:10px;z-index:97;width:min(340px,calc(100% - 20px));max-height:calc(100% - var(--header-h) - 24px);overflow:auto;background:rgba(7,10,14,.97);border:1px solid rgba(0,229,255,.45);border-radius:16px;padding:14px;box-shadow:0 18px 44px rgba(0,0,0,.7),0 0 18px rgba(0,229,255,.18);display:none;color:#eaf6fb}
+#v87Panel.open{display:block}
+#v87Panel h3{margin:0 0 6px;font-size:.92rem;letter-spacing:.04em}
+#v87Panel p{margin:6px 0;font-size:.8rem;line-height:1.45;color:#b9c9d2}
+#v87Panel .v87-estado{font-weight:800;color:#7fe7ff}
+#v87Panel label{display:block;margin:10px 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#9fb6c2}
+#v87Panel input{width:100%;min-height:2.6rem;border-radius:10px;border:1px solid rgba(0,229,255,.35);background:#0b1116;color:#fff;padding:8px 10px;font:inherit}
+#v87Panel .v87-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#v87Panel button,#v87Panel a.v87-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;padding:8px 14px;border-radius:999px;border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.12);color:#dff6ff;font-weight:800;font-size:.82rem;text-decoration:none;cursor:pointer}
+#v87Panel button.principal{background:linear-gradient(90deg,#762ED0,#00a8c8);border-color:transparent;color:#fff}
+#v87Panel button.discreto,#v87Panel a.v87-btn.discreto{background:transparent;border-color:rgba(255,255,255,.22);color:#b9c9d2;font-weight:700}
+#v87Panel .v87-menu-btn{display:flex;width:100%;justify-content:space-between;margin-top:8px;text-align:left}
+#v87Panel .v87-menu-btn small{display:block;font-weight:600;color:#9fb6c2;margin-top:2px}
+#v87Panel .v88-toggle .v88-estado{flex:none;font-weight:800;color:#8fa3ad}
+#v87Panel .v88-toggle[aria-pressed="true"]{border-color:rgba(0,229,255,.85);background:rgba(0,229,255,.18)}
+#v87Panel .v88-toggle[aria-pressed="true"] .v88-estado{color:#7fe7ff}
+</style>
+<div id="v87Panel" role="dialog" aria-label="Espelho, atualizar e publicar"></div>
+<script>
+(function(){
+if(window.__korvilV87)return; window.__korvilV87=1;
+var LS={modo:'korvil-v87-modo',senha:'korvil-v87-cofre-senha-hash',
+ pedido:'korvil-v87-pedido',contato:'korvil-v87-cofre-contato',
+ gh:'korvil-v87-cofre-github',pub:'korvil-v87-publicacao-pendente'};
+function ler(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function apagar(k){try{localStorage.removeItem(k);}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(m){if(window.showToast)showToast(m);}
+/* SHA-256 puro (funciona também fora de HTTPS); guarda só o hash */
+function sha256(ascii){
+ try{ascii=unescape(encodeURIComponent(ascii));}catch(e){}
+ function rr(v,a){return (v>>>a)|(v<<(32-a));}
+ var maxWord=Math.pow(2,32),result='',words=[],bitLen=ascii.length*8;
+ var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];
+ var primeCounter=k.length,isComposite={};
+ for(var candidate=2;primeCounter<64;candidate++){
+  if(!isComposite[candidate]){
+   for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;
+   hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+   k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;}}
+ ascii+='\x80';
+ while(ascii.length%64-56)ascii+='\x00';
+ for(var i=0;i<ascii.length;i++){
+  var j=ascii.charCodeAt(i);
+  words[i>>2]|=j<<((3-i)%4)*8;}
+ words[words.length]=(bitLen/maxWord)|0; words[words.length]=bitLen;
+ for(var j=0;j<words.length;){
+  var w=words.slice(j,j+=16),oldHash=hash; hash=hash.slice(0,8);
+  for(var i=0;i<64;i++){
+   var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var temp1=hash[7]
+    +(rr(e,6)^rr(e,11)^rr(e,25))
+    +((e&hash[5])^((~e)&hash[6]))+k[i]
+    +(w[i]=(i<16)?w[i]:(w[i-16]
+      +(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]
+      +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(temp1+temp2)|0].concat(hash); hash[4]=(hash[4]+temp1)|0;}
+  for(var i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;}
+ for(var i=0;i<8;i++)for(var j=3;j+1;j--){
+  var b=(hash[i]>>(j*8))&255; result+=(b<16?'0':'')+b.toString(16);}
+ return result;}
+window.__korvilV87Sha256=sha256;
+function tokenNovo(){
+ var a=new Uint8Array(18);
+ if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+ else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
+ return Array.prototype.map.call(a,function(b){
+  return (b<16?'0':'')+b.toString(16);}).join('');}
+/* ---------- plataforma / modo CEL-PC ---------- */
+var params=new URLSearchParams(location.search);
+function ponte(){return window.KorvilApp||window.KorvilTelinha||window.Android||null;}
+function detectar(){
+ var m=(params.get('modo')||'').toLowerCase();
+ if(m==='celular'||m==='cel')return 'celular';
+ if(m==='pc')return 'pc';
+ if(ponte())return 'celular';
+ var ua=navigator.userAgent||'';
+ if(/Android|iPhone|iPad|iPod|Mobile/i.test(ua))return 'celular';
+ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)return 'celular';
+ return 'pc';}
+var original=detectar();
+var estado=ler(LS.modo,null)||{};
+estado.original=original;
+if(estado.mostrando!=='celular'&&estado.mostrando!=='pc')estado.mostrando=original;
+estado.conectado=estado.conectado||{celular:false,pc:false};
+function salvarEstado(){estado.quando=Date.now();gravar(LS.modo,estado);pintarDev();}
+function outro(d){return d==='celular'?'pc':'celular';}
+function nomeDev(d){return d==='celular'?'celular':'PC';}
+/* ---------- botões CEL/PC discretos, sempre visíveis ---------- */
+var header=document.querySelector('header');
+var dev=document.getElementById('v87Dev');
+if(!dev&&header){
+ dev=document.createElement('div'); dev.id='v87Dev';
+ dev.setAttribute('role','group'); dev.setAttribute('aria-label','Original ou espelho: celular e PC');
+ dev.innerHTML=
+  '<button type="button" data-v87dev="celular" aria-label="Celular" title="Celular">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>CEL</button>'
+  +'<button type="button" data-v87dev="pc" aria-label="PC" title="PC">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>PC</button>';
+ header.appendChild(dev);}
+function pintarDev(){
+ if(!dev)return;
+ dev.querySelectorAll('[data-v87dev]').forEach(function(b){
+  var d=b.getAttribute('data-v87dev');
+  b.classList.toggle('on',estado.mostrando===d);
+  b.classList.toggle('espelhando',estado.mostrando===d&&d!==original);
+  b.setAttribute('aria-pressed',estado.mostrando===d?'true':'false');
+  b.title=(d===original?'Original: ':'Espelho do ')+nomeDev(d);});}
+var panel=document.getElementById('v87Panel');
+var app=document.getElementById('app');
+if(panel&&app&&panel.parentNode!==app)app.appendChild(panel);
+function abrirPanel(html){panel.innerHTML=html;panel.classList.add('open');}
+function fecharPanel(){panel.classList.remove('open');panel.innerHTML='';}
+panel.addEventListener('click',function(e){
+ if(e.target.closest('[data-v87-fechar]'))fecharPanel();});
+})();
+</script>
+<script>
+(function(){
+/* continua o bloco V87 acima (mesma página) */
+var LS={modo:'korvil-v87-modo',senha:'korvil-v87-cofre-senha-hash',
+ pedido:'korvil-v87-pedido',contato:'korvil-v87-cofre-contato',
+ gh:'korvil-v87-cofre-github',pub:'korvil-v87-publicacao-pendente'};
+function ler(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function apagar(k){try{localStorage.removeItem(k);}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var sha256=window.__korvilV87Sha256;
+var params=new URLSearchParams(location.search);
+function ponte(){return window.KorvilApp||window.KorvilTelinha||window.Android||null;}
+function detectar(){
+ var m=(params.get('modo')||'').toLowerCase();
+ if(m==='celular'||m==='cel')return 'celular';
+ if(m==='pc')return 'pc';
+ if(ponte())return 'celular';
+ if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||''))return 'celular';
+ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)return 'celular';
+ return 'pc';}
+var original=detectar();
+var estado=ler(LS.modo,null)||{original:original,mostrando:original,conectado:{celular:false,pc:false}};
+estado.original=original; estado.conectado=estado.conectado||{celular:false,pc:false};
+var panel=document.getElementById('v87Panel');
+var dev=document.getElementById('v87Dev');
+function pintarDev(){if(!dev)return;
+ dev.querySelectorAll('[data-v87dev]').forEach(function(b){
+  var d=b.getAttribute('data-v87dev');
+  b.classList.toggle('on',estado.mostrando===d);
+  b.classList.toggle('espelhando',estado.mostrando===d&&d!==original);
+  b.setAttribute('aria-pressed',estado.mostrando===d?'true':'false');});}
+function salvarEstado(){estado.quando=Date.now();gravar(LS.modo,estado);pintarDev();}
+function abrirPanel(html){panel.innerHTML=html;panel.classList.add('open');}
+function fecharPanel(){panel.classList.remove('open');panel.innerHTML='';}
+function nomeDev(d){return d==='celular'?'celular':'PC';}
+function aberturaReal(alvo){
+ return alvo==='pc'
+  ? 'Abrindo a área de trabalho / tela inicial real do PC: pelo celular você navega e mexe de verdade em todos os lugares do PC.'
+  : 'Abrindo a tela inicial real do celular: pelo PC você navega e mexe de verdade em todos os lugares do celular.';}
+function enfileirar(tipo,chave,valor){
+ try{if(window.KorvilFilaSync)KorvilFilaSync.enfileirar(tipo,chave,valor);}catch(e){}}
+/* Dispara o mecanismo real existente: ponte nativa do app
+   (KorvilApp/KorvilTelinha/Android) e/ou postMessage para quem
+   hospeda o index. Nunca desenha tela falsa: sem confirmação da
+   ponte, o estado fica "aguardando", nunca "conectado". */
+function pedirEspelho(alvo){
+ var pedido={tipo:'korvil-espelho-pedido',alvo:alvo,origem:original,
+  destino:'tela-inicial',controleTotal:true,quando:Date.now()};
+ var p=ponte(),metodos=['espelho','abrirEspelho','espelhar','mirror','abrirMirror'];
+ var chamou=false,retorno;
+ if(p)for(var i=0;i<metodos.length;i++){
+  if(typeof p[metodos[i]]==='function'){
+   try{retorno=p[metodos[i]](alvo,JSON.stringify(pedido));chamou=true;}catch(e){}
+   break;}}
+ try{if(window.parent&&window.parent!==window)window.parent.postMessage(pedido,'*');}catch(e){}
+ try{if(window.opener)window.opener.postMessage(pedido,'*');}catch(e){}
+ enfileirar('espelho-pedido',alvo,JSON.stringify(pedido));
+ return {chamou:chamou,retorno:retorno};}
+function voltarOriginal(){
+ estado.mostrando=original; salvarEstado(); fecharPanel();
+ var p=ponte(),metodos=['voltarEspelho','fecharEspelho','espelhoVoltar'];
+ if(p)for(var i=0;i<metodos.length;i++)
+  if(typeof p[metodos[i]]==='function'){try{p[metodos[i]]();}catch(e){}break;}
+ try{if(window.parent&&window.parent!==window)
+  window.parent.postMessage({tipo:'korvil-espelho-voltar',origem:original},'*');}catch(e){}
+ if(window.showToast)showToast('Original: '+nomeDev(original)+'.');}
+function linkAceitar(token){
+ var base=location.origin&&location.origin!=='null'
+  ? location.origin+location.pathname
+  : location.href.split(/[?#]/)[0];
+ return base+'?aceitar='+encodeURIComponent(token);}
+function canaisHTML(link,alvo){
+ var contato=ler(LS.contato,'')||'';
+ var texto='KORVIL: pedido de espelho do '+nomeDev(alvo)
+  +'. Toca para aceitar e conectar (fica salvo pra sempre): '+link;
+ var digitos=String(contato).replace(/\D/g,'');
+ var ehEmail=/@/.test(contato);
+ var wa=digitos.length>=10
+  ? 'https://wa.me/'+digitos+'?text='+encodeURIComponent(texto)
+  : 'https://api.whatsapp.com/send?text='+encodeURIComponent(texto);
+ var mail='mailto:'+(ehEmail?encodeURIComponent(contato):'')
+  +'?subject='+encodeURIComponent('KORVIL — aceitar espelho')
+  +'&body='+encodeURIComponent(texto);
+ var sms='sms:'+(digitos&&!ehEmail?digitos:'')+'?&body='+encodeURIComponent(texto);
+ return '<label for="v87Contato">Teu e-mail ou telefone (fica só neste aparelho)</label>'
+  +'<input id="v87Contato" type="text" autocomplete="off" value="'+esc(contato)
+  +'" placeholder="e-mail ou telefone com DDD">'
+  +'<p><b>Enviar pedido</b> — e-mail, WhatsApp e SMS abrem o app com a mensagem pronta; '
+  +'envio silencioso automático não existe sem um serviço por trás. '
+  +'A notificação é só neste aparelho/navegador.</p>'
+  +'<div class="v87-row">'
+  +'<button type="button" id="v87Notif">Notificação</button>'
+  +'<a class="v87-btn" id="v87Mail" href="'+esc(mail)+'">E-mail</a>'
+  +'<a class="v87-btn" id="v87Wa" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>'
+  +'<a class="v87-btn" id="v87Sms" href="'+esc(sms)+'">SMS</a>'
+  +'<button type="button" class="discreto" id="v87CopiarLink">Copiar link</button></div>';}
+function ligarCanais(link,alvo){
+ var inp=document.getElementById('v87Contato');
+ if(inp)inp.addEventListener('input',function(){
+  gravar(LS.contato,inp.value.trim());
+  var box=inp.closest('#v87Panel');
+  var novo=document.createElement('div'); novo.innerHTML=canaisHTML(link,alvo);
+  /* atualiza só os links, sem perder o foco do campo */
+  ['v87Mail','v87Wa','v87Sms'].forEach(function(id){
+   var a=document.getElementById(id),b=novo.querySelector('#'+id);
+   if(a&&b)a.href=b.href;});});
+ var notif=document.getElementById('v87Notif');
+ if(notif)notif.addEventListener('click',function(){
+  if(!('Notification' in window)){
+   if(window.showToast)showToast('Este navegador não tem notificação. Usa e-mail, WhatsApp ou SMS.');
+   return;}
+  Notification.requestPermission().then(function(per){
+   if(per!=='granted'){
+    if(window.showToast)showToast('Notificação não permitida neste navegador.');
+    return;}
+   var n=new Notification('KORVIL — pedido de espelho',{
+    body:'Toca para aceitar e conectar o espelho do '+nomeDev(alvo)+'.'});
+   n.onclick=function(){window.open(link,'_blank');};});});
+ var cp=document.getElementById('v87CopiarLink');
+ if(cp)cp.addEventListener('click',function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(link);
+  if(window.showToast)showToast('Link de aceitar copiado.');});}
+function painelEspelho(alvo,estadoTxt,extra){
+ abrirPanel('<h3>Espelho do '+nomeDev(alvo)+'</h3>'
+  +'<p>'+esc(aberturaReal(alvo))+'</p>'
+  +'<p class="v87-estado" id="v87EstadoEspelho">'+esc(estadoTxt)+'</p>'
+  +(extra||'')
+  +'<div class="v87-row"><button type="button" class="discreto" data-v87-voltar>Voltar ao original</button>'
+  +'<button type="button" class="discreto" data-v87-esquecer>Esquecer conexão</button>'
+  +'<button type="button" class="discreto" data-v87-fechar>Fechar</button></div>');
+ panel.querySelector('[data-v87-voltar]').addEventListener('click',voltarOriginal);
+ panel.querySelector('[data-v87-esquecer]').addEventListener('click',esquecerConexao);}
+function esquecerConexao(){
+ apagar(LS.senha); apagar(LS.pedido);
+ estado.conectado={celular:false,pc:false}; estado.mostrando=original;
+ salvarEstado(); fecharPanel();
+ if(window.showToast)showToast('Conexão esquecida. Na próxima, pede a senha uma vez de novo.');}
+function conectar(alvo){
+ estado.mostrando=alvo; salvarEstado();
+ var r=pedirEspelho(alvo);
+ var txt=r.chamou
+  ? 'Conectando… pedido enviado ao app; aguardando ele confirmar o espelho real.'
+  : 'Aguardando aceitar: neste navegador não há ponte do app, então o espelho real abre quando o outro aparelho aceitar pelo link e o app confirmar. Nada de tela falsa aqui.';
+ painelEspelho(alvo,txt,'');
+ if(r.retorno&&typeof r.retorno.then==='function'){
+  r.retorno.then(function(){marcarConectado(alvo,'Conectado: espelho real do '+nomeDev(alvo)+' aberto.');},
+   function(){var el=document.getElementById('v87EstadoEspelho');
+    if(el)el.textContent='O app recusou ou falhou ao abrir o espelho. Confere o outro aparelho e toca de novo.';});}
+ else if(r.retorno===true)marcarConectado(alvo,'Conectado: espelho real do '+nomeDev(alvo)+' aberto.');}
+function marcarConectado(alvo,txt){
+ estado.conectado[alvo]=true; estado.mostrando=alvo; salvarEstado();
+ var el=document.getElementById('v87EstadoEspelho');
+ if(el)el.textContent=txt;}
+function primeiraConexao(alvo){
+ abrirPanel('<h3>Primeira conexão: espelho do '+nomeDev(alvo)+'</h3>'
+  +'<p>'+esc(aberturaReal(alvo))+'</p>'
+  +'<p>Senha uma única vez: cria a senha da conexão agora. Fica salvo só o '
+  +'hash dela neste aparelho, a conexão fica salva pra sempre e reconecta '
+  +'sozinha, sem pedir de novo.</p>'
+  +'<label for="v87Senha">Senha da conexão (qualquer caractere)</label>'
+  +'<input id="v87Senha" type="password" autocomplete="new-password">'
+  +'<div class="v87-row"><button type="button" class="principal" id="v87Conectar">Conectar e salvar pra sempre</button>'
+  +'<button type="button" class="discreto" data-v87-fechar>Agora não</button></div>');
+ document.getElementById('v87Conectar').addEventListener('click',function(){
+  var senha=document.getElementById('v87Senha').value;
+  if(!senha){if(window.showToast)showToast('Digita a senha da conexão.');return;}
+  gravar(LS.senha,sha256(senha));
+  var token=Array.prototype.map.call(
+   (function(){var a=new Uint8Array(18);
+    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+    else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
+    return a;})(),
+   function(b){return (b<16?'0':'')+b.toString(16);}).join('');
+  gravar(LS.pedido,{hash:sha256(token),estado:'aguardando',alvo:alvo,
+   origem:original,quando:Date.now()});
+  var link=linkAceitar(token);
+  estado.mostrando=alvo; salvarEstado();
+  var r=pedirEspelho(alvo);
+  painelEspelho(alvo,
+   r.chamou?'Conectando… aguardando o outro aparelho aceitar (ou toca em Aceitar no link, em qualquer lugar).'
+           :'Aguardando aceitar: envia o pedido e toca em Aceitar no link, em qualquer lugar. Depois fica salvo pra sempre.',
+   canaisHTML(link,alvo));
+  ligarCanais(link,alvo);});}
+function reenviarPedido(alvo){
+ /* senha já criada uma vez: nunca pede de novo; gera link novo */
+ var token=Array.prototype.map.call(
+  (function(){var a=new Uint8Array(18);
+   if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
+   else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
+   return a;})(),
+  function(b){return (b<16?'0':'')+b.toString(16);}).join('');
+ gravar(LS.pedido,{hash:sha256(token),estado:'aguardando',alvo:alvo,
+  origem:original,quando:Date.now()});
+ var link=linkAceitar(token);
+ estado.mostrando=alvo; salvarEstado();
+ var r=pedirEspelho(alvo);
+ painelEspelho(alvo,
+  r.chamou?'Conectando… aguardando o outro aparelho aceitar (senha já salva, não pede de novo).'
+          :'Aguardando aceitar: envia o pedido de novo e toca em Aceitar no link, em qualquer lugar. Senha já salva, não pede de novo.',
+  canaisHTML(link,alvo));
+ ligarCanais(link,alvo);}
+function tocarDev(alvo){
+ if(alvo===original){voltarOriginal();return;}
+ var pedido=ler(LS.pedido,null);
+ if(pedido&&pedido.estado==='aceito')estado.conectado[alvo]=true;
+ if(estado.conectado[alvo]&&(ler(LS.senha,'')||(pedido&&pedido.estado==='aceito'))){conectar(alvo);return;}
+ if(ler(LS.senha,'')){reenviarPedido(alvo);return;}
+ primeiraConexao(alvo);}
+if(dev)dev.addEventListener('click',function(e){
+ var b=e.target.closest('[data-v87dev]');
+ if(b)tocarDev(b.getAttribute('data-v87dev'));});
+/* confirmação real vinda da ponte/app hospedeiro */
+window.addEventListener('message',function(e){
+ var d=e.data||{};
+ if(d.tipo==='korvil-espelho-estado'&&(d.alvo==='celular'||d.alvo==='pc')){
+  if(d.estado==='conectado')marcarConectado(d.alvo,'Conectado: espelho real do '+nomeDev(d.alvo)+' aberto.');
+  else{var el=document.getElementById('v87EstadoEspelho');
+   if(el)el.textContent='Estado do espelho: '+String(d.estado||'aguardando')+'.';}}});
+window.addEventListener('storage',function(e){
+ if(e.key===LS.pedido){
+  var p=ler(LS.pedido,null);
+  if(p&&p.estado==='aceito'&&p.alvo){estado.conectado[p.alvo]=true;salvarEstado();}}});
+/* aceitar em qualquer lugar: ?aceitar=TOKEN */
+var aceitar=params.get('aceitar');
+if(aceitar){
+ var hashAceite=sha256(aceitar);
+ abrirPanel('<h3>Aceitar conexão KORVIL</h3>'
+  +'<p>Pedido de espelho recebido. Aceitando, a conexão fica salva pra '
+  +'sempre neste aparelho e reconecta sozinha, sem senha de novo.</p>'
+  +'<div class="v87-row"><button type="button" class="principal" id="v87Aceitar">Aceitar e conectar</button>'
+  +'<button type="button" class="discreto" data-v87-fechar>Agora não</button></div>');
+ document.getElementById('v87Aceitar').addEventListener('click',function(){
+  var p=ler(LS.pedido,null)||{};
+  gravar(LS.pedido,{hash:hashAceite,estado:'aceito',
+   alvo:p.alvo||(original==='celular'?'pc':'celular'),
+   origem:p.origem||original,quando:Date.now()});
+  estado.conectado={celular:true,pc:true}; salvarEstado();
+  enfileirar('espelho-aceite','aceite',hashAceite);
+  var alvo=original==='celular'?'pc':'celular';
+  conectar(alvo);});}
+/* reconecta sozinha se ficou no espelho e a conexão está salva */
+pintarDev();
+if(!aceitar&&estado.mostrando!==original&&estado.conectado[estado.mostrando]){
+ var alvoSalvo=estado.mostrando;
+ setTimeout(function(){conectar(alvoSalvo);},600);}
+window.__korvilV87Espelho={tocarDev:tocarDev,voltarOriginal:voltarOriginal,
+ estado:function(){return estado;},original:original};
+})();
+</script>
+<script>
+(function(){
+/* V87 octaedro 3D topo direito: normal escuro sem neon; editando ou
+   Kai executando = neon correndo pelas bordas de fora pra dentro em
+   loop de 5s; Atualizar = neon cheio por 30s; Publicar = pulsando
+   coração por 10s. Publicar de verdade só com token no cofre do
+   aparelho; sem token, fila pendente e mensagem honesta. */
+var LS={gh:'korvil-v87-cofre-github',pub:'korvil-v87-publicacao-pendente'};
+function ler(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function apagar(k){try{localStorage.removeItem(k);}catch(e){}}
+var panel=document.getElementById('v87Panel');
+function abrirPanel(html){panel.innerHTML=html;panel.classList.add('open');}
+function fecharPanel(){panel.classList.remove('open');panel.innerHTML='';}
+var octa=document.getElementById('karaTop');
+if(!octa)return;
+octa.classList.add('v87-octa');
+octa.setAttribute('aria-label','Octaedro: atualizar e publicar');
+octa.title='Atualizar / Publicar';
+octa.innerHTML=
+ '<svg class="v87-octa-svg" viewBox="0 0 48 48" aria-hidden="true"><defs>'
+ +'<linearGradient id="v87f1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a4a"/><stop offset="1" stop-color="#0a1017"/></linearGradient>'
+ +'<linearGradient id="v87f2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16222e"/><stop offset="1" stop-color="#05080c"/></linearGradient>'
+ +'<linearGradient id="v87f3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c3c"/><stop offset="1" stop-color="#070b10"/></linearGradient>'
+ +'<linearGradient id="v87f4" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0c141d"/><stop offset="1" stop-color="#233647"/></linearGradient></defs>'
+ +'<polygon class="v87-face" points="24,3 6,24 24,24" fill="url(#v87f1)"/>'
+ +'<polygon class="v87-face" points="24,3 42,24 24,24" fill="url(#v87f2)"/>'
+ +'<polygon class="v87-face" points="6,24 24,45 24,24" fill="url(#v87f3)"/>'
+ +'<polygon class="v87-face" points="42,24 24,45 24,24" fill="url(#v87f4)"/>'
+ +'<path class="v87-neon" d="M24 3 L42 24 L24 45 L6 24 Z"/>'
+ +'<path class="v87-neon d2" d="M24 3 L24 24 L42 24"/>'
+ +'<path class="v87-neon d3" d="M6 24 L24 24 L24 45"/>'
+ +'<path class="v87-neon d4" d="M24 12 L33 24 L24 36 L15 24 Z"/>'
+ +'</svg>';
+var timerEdit=null,timerAtualizar=null,timerPublicar=null,kaiExecutando=false;
+function modoOcta(){
+ octa.classList.toggle('v87-editando',
+  !octa.classList.contains('v87-atualizando')
+  &&!octa.classList.contains('v87-publicando')
+  &&(kaiExecutando||!!timerEdit));}
+function editandoAgora(){
+ if(timerEdit)clearTimeout(timerEdit);
+ timerEdit=setTimeout(function(){timerEdit=null;modoOcta();},4000);
+ modoOcta();
+ /* auto-save sempre, já existente: garante a cada edição */
+ clearTimeout(editandoAgora._s);
+ editandoAgora._s=setTimeout(function(){
+  try{if(window.autosave)autosave();}catch(e){}},350);}
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))
+  editandoAgora();},true);
+document.addEventListener('submit',function(e){
+ if(e.target&&e.target.id==='kaiForm'){
+  kaiExecutando=true; modoOcta();
+  setTimeout(function(){kaiExecutando=false;modoOcta();},90000);}},true);
+var kaiMsgs=document.getElementById('kaiMsgs');
+if(kaiMsgs&&window.MutationObserver){
+ new MutationObserver(function(){
+  var ult=kaiMsgs.lastElementChild;
+  if(kaiExecutando&&ult&&ult.classList.contains('kai')
+   &&ult.textContent.trim()&&ult.textContent.trim()!=='…'){
+   kaiExecutando=false; modoOcta();}
+ }).observe(kaiMsgs,{childList:true,subtree:true,characterData:true});}
+function atualizar(){
+ fecharPanel();
+ octa.classList.remove('v87-editando','v87-publicando');
+ octa.classList.add('v87-atualizando');
+ if(timerAtualizar)clearTimeout(timerAtualizar);
+ timerAtualizar=setTimeout(function(){
+  octa.classList.remove('v87-atualizando'); modoOcta();},30000);
+ /* atualiza tudo em tempo real, local, sem publicar no GitHub */
+ try{if(window.autosave)autosave();}catch(e){}
+ try{if(window.markTab)markTab();}catch(e){}
+ var p=window.KorvilApp||window.KorvilTelinha||window.Android;
+ ['sincronizar','sync','sincronizarFila'].forEach(function(m){
+  if(p&&typeof p[m]==='function'){try{p[m]();}catch(e){}}});
+ try{if(window.parent&&window.parent!==window)
+  window.parent.postMessage({tipo:'korvil-atualizar',quando:Date.now()},'*');}catch(e){}
+ var pend=0;
+ try{if(window.KorvilFilaSync)pend=KorvilFilaSync.pendentes().length;}catch(e){}
+ if(window.showToast)showToast('Atualizando aqui, em tempo real'
+  +(pend?' · '+pend+' item(ns) da fila pra sincronizar':' · fila em dia')+'.');
+ fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/setup.json',
+  {cache:'no-store'})
+  .then(function(r){return r.json();})
+  .then(function(s){
+   if(window.showToast)showToast('Atualizado aqui. Versão mais nova no servidor: V'
+    +s.versionCode+' (instalar/atualizar o app é no botão Instalar/Atualizar).');})
+  .catch(function(){
+   if(window.showToast)showToast('Atualizado aqui no aparelho. Sem internet agora pra conferir versão nova.');});}
+function b64utf8(s){
+ var bytes=new TextEncoder().encode(s),bin='';
+ bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+ return btoa(bin);}
+function publicarDeVerdade(token){
+ var repo='korvil-app/korvil-app',path='app/index.html';
+ fecharPanel();
+ /* limpa campos sensíveis antes de montar o código */
+ panel.innerHTML='';
+ document.querySelectorAll('#v87Panel input').forEach(function(i){i.value='';});
+ var html='<!doctype html>\n'+document.documentElement.outerHTML;
+ var api='https://api.github.com/repos/'+repo+'/contents/'+path;
+ var cab={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+ return fetch(api+'?ref=main',{headers:cab})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(atual){
+   var corpo={message:'KORVIL V88: publicar index único (octaedro)',
+    content:b64utf8(html),branch:'main'};
+   if(atual&&atual.sha)corpo.sha=atual.sha;
+   return fetch(api,{method:'PUT',headers:cab,body:JSON.stringify(corpo)});})
+  .then(function(r){
+   return r.json().then(function(j){return {ok:r.ok,j:j};});})
+  .then(function(res){
+   if(!res.ok)throw new Error((res.j&&res.j.message)||'GitHub recusou');
+   apagar(LS.pub);
+   if(window.showToast)showToast('Publicado de verdade em '+repo+'/'+path
+    +' · commit '+String(res.j.commit&&res.j.commit.sha||'').slice(0,7)+'.');})
+  .catch(function(err){
+   gravar(LS.pub,{quando:Date.now(),estado:'pendente',erro:String(err.message||err)});
+   abrirPanel('<h3>Publicar</h3><p>Não publicou: '+String(err.message||err)
+    +'. Ficou na fila de publicação pendente aqui no aparelho; confere o '
+    +'token (permissão de escrita no repositório) e toca em Publicar de novo.</p>'
+    +'<div class="v87-row"><button type="button" class="discreto" data-v87-fechar>Fechar</button></div>');});}
+function publicar(){
+ octa.classList.remove('v87-editando','v87-atualizando');
+ octa.classList.add('v87-publicando');
+ if(timerPublicar)clearTimeout(timerPublicar);
+ timerPublicar=setTimeout(function(){
+  octa.classList.remove('v87-publicando'); modoOcta();},10000);
+ var token=ler(LS.gh,'');
+ if(token){publicarDeVerdade(token);return;}
+ gravar(LS.pub,{quando:Date.now(),estado:'pendente',motivo:'sem token'});
+ abrirPanel('<h3>Publicar</h3>'
+  +'<p>Ainda <b>não publicou</b>: falta o token do GitHub. Cola o token uma '
+  +'única vez aqui; ele fica salvo só neste aparelho (cofre local), nunca '
+  +'aparece na tela nem vai pro código. Com ele, Publicar faz o commit de '
+  +'verdade do index em korvil-app/korvil-app, app/index.html. '
+  +'Sem token, fica só a fila de publicação pendente.</p>'
+  +'<label for="v87Token">Token do GitHub (uma vez só)</label>'
+  +'<input id="v87Token" type="password" autocomplete="off">'
+  +'<div class="v87-row"><button type="button" class="principal" id="v87SalvarToken">Salvar no aparelho e publicar</button>'
+  +'<button type="button" class="discreto" data-v87-fechar>Agora não</button></div>');
+ document.getElementById('v87SalvarToken').addEventListener('click',function(){
+  var t=document.getElementById('v87Token').value.trim();
+  if(!t){if(window.showToast)showToast('Cola o token primeiro.');return;}
+  gravar(LS.gh,t);
+  document.getElementById('v87Token').value='';
+  publicarDeVerdade(t);});}
+/* V88: widget Kai no PC + configuracoes KORVIL/Kai no PC.
+   Toggles salvos (padrao ligado) em localStorage e na fila sync
+   existente (KorvilFilaSync), sem segredos; PC V88 le as chaves
+   de config widget_pc / configuracoes_pc. */
+function cfgPc(chave){var v=ler(chave,null);return v===null?(chave!=='widget_pc'):!!v;}
+function cfgPcGravar(chave,on){
+ gravar(chave,on);
+ try{if(window.KorvilFilaSync)KorvilFilaSync.enfileirar('config',chave,on?'1':'0');}catch(e){}
+ var p=window.KorvilApp||window.KorvilTelinha||window.Android;
+ ['sincronizar','sync','sincronizarFila'].forEach(function(m){
+  if(p&&typeof p[m]==='function'){try{p[m]();}catch(e){}}});
+ try{if(window.parent&&window.parent!==window)
+  window.parent.postMessage({tipo:'korvil-config-pc',chave:chave,ligado:on},'*');}catch(e){}}
+function menuOcta(){
+ var pend=ler(LS.pub,null);
+ abrirPanel('<h3>Octaedro KORVIL</h3>'
+  +'<button type="button" class="v87-menu-btn" id="v87Atualizar"><span>Atualizar<small>Tudo em tempo real aqui, sem publicar no GitHub</small></span></button>'
+  +'<button type="button" class="v87-menu-btn" id="v87Publicar"><span>Publicar<small>'
+  +(pend?'Publicação pendente na fila · ':'')
+  +'Commit de verdade do index, com token salvo só no aparelho</small></span></button>'
+  +'<button type="button" class="v87-menu-btn v88-toggle" id="v88WidgetPc" aria-pressed="'+cfgPc('widget_pc')+'"><span>Widget Kai no PC (evolução/tarefas tempo real)<small>Igual ao celular, na área de trabalho do PC</small></span><span class="v88-estado">'+(cfgPc('widget_pc')?'Ligado':'Desligado')+'</span></button>'
+  +'<button type="button" class="v87-menu-btn v88-toggle" id="v88ConfigPc" aria-pressed="'+cfgPc('configuracoes_pc')+'"><span>Configurações KORVIL/Kai no PC<small>Ativáveis e configuráveis no PC, sincronizado</small></span><span class="v88-estado">'+(cfgPc('configuracoes_pc')?'Ligado':'Desligado')+'</span></button>'
+  +'<button type="button" class="v87-menu-btn" id="v87Kara"><span>K-ARA<small>Armadura do KORVIL</small></span></button>'
+  +'<div class="v87-row"><button type="button" class="discreto" data-v87-fechar>Fechar</button></div>');
+ [['v88WidgetPc','widget_pc','Widget Kai no PC'],
+  ['v88ConfigPc','configuracoes_pc','Configurações KORVIL/Kai no PC']]
+ .forEach(function(it){
+  document.getElementById(it[0]).addEventListener('click',function(){
+   var on=!cfgPc(it[1]); cfgPcGravar(it[1],on);
+   this.setAttribute('aria-pressed',String(on));
+   this.querySelector('.v88-estado').textContent=on?'Ligado':'Desligado';
+   if(window.showToast)showToast(it[2]+': '+(on?'ligado':'desligado')
+    +' (salvo e na fila de sincronização com o PC).');});});
+ document.getElementById('v87Atualizar').addEventListener('click',atualizar);
+ document.getElementById('v87Publicar').addEventListener('click',publicar);
+ document.getElementById('v87Kara').addEventListener('click',function(){
+  fecharPanel();
+  if(window.showAnim)showAnim(
+   'https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif',
+   'CORPO COM ARMADURA','korvil','KORVIL','Todas juntas');});}
+window.__korvilV87OctaClick=function(){
+ if(panel.classList.contains('open'))fecharPanel(); else menuOcta();};
+window.__korvilV87Octa={atualizar:atualizar,publicar:publicar,menu:menuOcta};
 })();
 </script>
 </body>

@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 86,
-    "versionName": "9.5-korvil",
+    "versionCode": 88,
+    "versionName": "9.7-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v86.apk.b64",
-    "sha256_apk": "0e2755d8c80cd6fd8731b91cad8ff3780ebd5d31e16673959707c06f5dd8de3c",
+    "apk_b64": "korvil-v88.apk.b64",
+    "sha256_apk": "2d3001237ac557f321f163da569f1021bd508a8d43dd605085e2b87b0e89aacb",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 86,
-    "versionName": "9.5-korvil",
+    "versionCode": 88,
+    "versionName": "9.7-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v86.zip",
-    "sha256_zip": "2579134c60a4b232985ff53e62a9233202049ed0717ca819c584d461f58f02f4",
-    "configurado": "KORVIL V86 (correcao dele): 1) Arrastar SO o icone do Kai pro xzinho no meio da tela fecha SO o icone e MANTEM as bordas neon. 2) Abrir o chat do Kai e clicar no X do chat fecha tudo ao mesmo tempo, aplicativo todo (Kai+bordas), celular e PC. 3) Kai NAO mexe em nenhum lugar do celular/PC sozinho, em tempo real so observa: automacoes por gatilho, gestos de camera e troca automatica de cortina/painel desligados por padrao; clicar/rolar/abrir/agir so quando ele pedir diretamente. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
+    "zip": "korvil-kai-computador-v88.zip",
+    "sha256_zip": "d12af0de9c332cb96fa6b0797f5bd30747e1d0f45d9d7f64560154499f3d10a7",
+    "configurado": "KORVIL V88 celular+PC sincronizada (inclui V87): index unico canonico app/index.html, botoes CEL/PC (celular selecionado no celular, PC mostra espelho real do PC comecando na area de trabalho; no PC contrario), senha do espelho uma vez pra sempre, pedido app/navegador/e-mail/WhatsApp/SMS abrindo prontos com aceitar (contato so no aparelho), octaedro 3D escuro/neon 5s/Atualizar 30s/Publicar coracao 10s, abre no KORVIL logo+armadura, Genesis so na lateral. NOVO V88: widget do Kai no PC igual ao celular, evolucao/tarefas em tempo real, posicao padrao canto superior direito da tela inicial/area de trabalho, discreto, arrastavel, posicao/tamanho salvos, so mostra se ativar/adicionar; configuracoes KORVIL/Kai ativaveis e configuraveis de verdade no PC (geral+especiais, auto-save, fila offline, sem travar/cobrir janelas, cofre preservado). Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 86
+    "versionCode_sincronizado": 88
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 86,
-  "versionName": "9.5-korvil",
-  "notas": "KORVIL V86 (correcao dele): 1) Arrastar SO o icone do Kai pro xzinho no meio da tela fecha SO o icone e MANTEM as bordas neon. 2) Abrir o chat do Kai e clicar no X do chat fecha tudo ao mesmo tempo, aplicativo todo (Kai+bordas), celular e PC. 3) Kai NAO mexe em nenhum lugar do celular/PC sozinho, em tempo real so observa: automacoes por gatilho, gestos de camera e troca automatica de cortina/painel desligados por padrao; clicar/rolar/abrir/agir so quando ele pedir diretamente. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos."
+  "versionCode": 88,
+  "versionName": "9.7-korvil",
+  "notas": "KORVIL V88 celular+PC sincronizada (inclui V87): index unico canonico app/index.html, botoes CEL/PC (celular selecionado no celular, PC mostra espelho real do PC comecando na area de trabalho; no PC contrario), senha do espelho uma vez pra sempre, pedido app/navegador/e-mail/WhatsApp/SMS abrindo prontos com aceitar (contato so no aparelho), octaedro 3D escuro/neon 5s/Atualizar 30s/Publicar coracao 10s, abre no KORVIL logo+armadura, Genesis so na lateral. NOVO V88: widget do Kai no PC igual ao celular, evolucao/tarefas em tempo real, posicao padrao canto superior direito da tela inicial/area de trabalho, discreto, arrastavel, posicao/tamanho salvos, so mostra se ativar/adicionar; configuracoes KORVIL/Kai ativaveis e configuraveis de verdade no PC (geral+especiais, auto-save, fila offline, sem travar/cobrir janelas, cofre preservado). Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos."
 }

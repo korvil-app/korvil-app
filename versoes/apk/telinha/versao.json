@@ -1,14 +1,14 @@
 {
-  "versionCode": 86,
-  "versionName": "9.5-korvil",
-  "apk": "korvil-v86.apk.b64",
+  "versionCode": 88,
+  "versionName": "9.7-korvil",
+  "apk": "korvil-v88.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "0e2755d8c80cd6fd8731b91cad8ff3780ebd5d31e16673959707c06f5dd8de3c",
+  "sha256_apk": "2d3001237ac557f321f163da569f1021bd508a8d43dd605085e2b87b0e89aacb",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V86 (correcao dele): 1) Arrastar SO o icone do Kai pro xzinho no meio da tela fecha SO o icone e MANTEM as bordas neon. 2) Abrir o chat do Kai e clicar no X do chat fecha tudo ao mesmo tempo, aplicativo todo (Kai+bordas), celular e PC. 3) Kai NAO mexe em nenhum lugar do celular/PC sozinho, em tempo real so observa: automacoes por gatilho, gestos de camera e troca automatica de cortina/painel desligados por padrao; clicar/rolar/abrir/agir so quando ele pedir diretamente. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
+  "notas": "KORVIL V88 celular+PC sincronizada (inclui V87): index unico canonico app/index.html, botoes CEL/PC (celular selecionado no celular, PC mostra espelho real do PC comecando na area de trabalho; no PC contrario), senha do espelho uma vez pra sempre, pedido app/navegador/e-mail/WhatsApp/SMS abrindo prontos com aceitar (contato so no aparelho), octaedro 3D escuro/neon 5s/Atualizar 30s/Publicar coracao 10s, abre no KORVIL logo+armadura, Genesis so na lateral. NOVO V88: widget do Kai no PC igual ao celular, evolucao/tarefas em tempo real, posicao padrao canto superior direito da tela inicial/area de trabalho, discreto, arrastavel, posicao/tamanho salvos, so mostra se ativar/adicionar; configuracoes KORVIL/Kai ativaveis e configuraveis de verdade no PC (geral+especiais, auto-save, fila offline, sem travar/cobrir janelas, cofre preservado). Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v86.apk.b64"
+  "apk_b64": "korvil-v88.apk.b64"
 }
