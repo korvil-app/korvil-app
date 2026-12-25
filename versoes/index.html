@@ -1678,6 +1678,10 @@
         {id:'groq',   name:'Groq',   endpoint:'https://api.groq.com/openai/v1/chat/completions', model:'llama-3.3-70b-versatile'},
         {id:'openai', name:'OpenAI', endpoint:'https://api.openai.com/v1/chat/completions', model:'gpt-4o-mini'},
         {id:'gemini', name:'Gemini', endpoint:'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', model:'gemini-2.0-flash'},
+        {id:'openrouter', name:'OpenRouter', endpoint:'https://openrouter.ai/api/v1/chat/completions', model:'openai/gpt-4o-mini'},
+        {id:'anthropic', name:'Anthropic / Claude', endpoint:'https://api.anthropic.com/v1/chat/completions', model:'claude-3-5-haiku-latest'},
+        {id:'xai', name:'xAI / Grok', endpoint:'https://api.x.ai/v1/chat/completions', model:'grok-3-mini'},
+        {id:'deepseek', name:'DeepSeek', endpoint:'https://api.deepseek.com/chat/completions', model:'deepseek-chat'},
         {id:'custom', name:'Cloudflare / Personalizada', endpoint:'', model:''}
       ];
       var kaiCfg = {active:false, apis:{}};
@@ -1695,9 +1699,16 @@
         }
       }catch(e){}
       var kaiHistory = [];
+      try{ var ponteCofre=window.KorvilApp||window.KorvilTelinha;
+        if(ponteCofre&&ponteCofre.chavesSalvas){ var doCofre=JSON.parse(ponteCofre.chavesSalvas()||'null');
+          if(doCofre&&doCofre.apis)KAI_APIS.forEach(function(a){ var c=doCofre.apis[a.id];
+            if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); }); } }catch(e){}
       /* V118: chave salva no cofre fica ativa para sempre, nunca tira */
       KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key){ kaiCfg.active=true; kaiCfg.apis[a.id].on=true; } });
-      function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){} }
+      function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){}
+        try{ var ponte=window.KorvilApp||window.KorvilTelinha;
+          if(ponte&&ponte.salvarChaves&&KAI_APIS.some(function(a){return kaiCfg.apis[a.id].key;}))
+            ponte.salvarChaves(JSON.stringify(kaiCfg)); }catch(e){} }
       function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
       function kaiMsg(text, who){
         var box = document.getElementById('kaiMsgs');
@@ -1856,6 +1867,12 @@
           if(achados.apis[a.id]){ kaiCfg.apis[a.id].key = achados.apis[a.id]; }
           if(kaiCfg.apis[a.id].key) kaiCfg.apis[a.id].on = true;
         });
+        KAI_APIS.forEach(function(a){ var c=kaiCfg.apis[a.id];
+          if(c.key&&!c.endpoint)c.endpoint=a.endpoint;
+          if(c.key&&!c.model)c.model=a.model; });
+        if(achados.accountId&&kaiCfg.apis.custom.key&&!kaiCfg.apis.custom.endpoint){
+          kaiCfg.apis.custom.endpoint='https://api.cloudflare.com/client/v4/accounts/'+achados.accountId+'/ai/v1/chat/completions';
+          if(!kaiCfg.apis.custom.model)kaiCfg.apis.custom.model='@cf/meta/llama-3.1-8b-instruct'; }
         if(achados.endpoint) kaiCfg.apis.custom.endpoint = achados.endpoint;
         if(achados.model) kaiCfg.apis.custom.model = achados.model;
         kaiSave(); kaiRefresh(true);
@@ -1868,25 +1885,28 @@
         GEMINI:'gemini',GEMINIAPIKEY:'gemini',GOOGLEAI:'gemini',GOOGLEAPIKEY:'gemini',
         CLOUDFLARE:'custom',PERSONALIZADA:'custom',CUSTOM:'custom',
         CLOUDFLAREPERSONALIZADA:'custom',WORKER:'custom',CLOUDFLAREAPIKEY:'custom'};
-       var ROTULO={groq:'Groq',openai:'OpenAI',gemini:'Gemini',custom:'Cloudflare / Personalizada'};
-       var ORDEM=['groq','openai','gemini','custom'];
+       var ROTULO={groq:'Groq',openrouter:'OpenRouter',openai:'OpenAI',gemini:'Gemini',anthropic:'Anthropic / Claude',xai:'xAI / Grok',deepseek:'DeepSeek',custom:'Cloudflare / Personalizada'};
+       var ORDEM=['groq','openrouter','openai','gemini','anthropic','xai','deepseek','custom'];
        function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
+       function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
+       var NOMES={GROQ:'groq',OPENAI:'openai',OPENROUTER:'openrouter',GEMINI:'gemini',GOOGLEAI:'gemini',GOOGLE:'gemini',ANTHROPIC:'anthropic',CLAUDE:'anthropic',XAI:'xai',GROK:'xai',DEEPSEEK:'deepseek',CLOUDFLARE:'custom',PERSONALIZADA:'custom',CUSTOM:'custom',WORKER:'custom',ACCESSTOKEN:'custom'};
+       function limpar(v){return String(v||'').replace(/^[:=]+/,'').replace(/^["'`<(\[]+/,'').replace(/["'`>)\]},;.]+$/,'');}
+       function porPrefixo(tok){if(/^gsk_/i.test(tok))return'groq';if(/^sk-or-/i.test(tok))return'openrouter';if(/^sk-ant-/i.test(tok))return'anthropic';if(/^xai-/i.test(tok))return'xai';if(/^(AIza|AQ\.)/.test(tok))return'gemini';if(/^sk-/i.test(tok))return'openai';return null;}
+       function resolveNome(bruto){var n=norm(bruto);n=n.replace(/^CHAVE(DE|DA|DO)?/,'').replace(/(APIKEY|CHAVE|TOKEN|KEY)$/,'');if(NOMES[n])return NOMES[n];var ordem=['OPENROUTER','CLOUDFLARE','ANTHROPIC','DEEPSEEK','PERSONALIZADA','GEMINI','OPENAI','CLAUDE','GOOGLE','CUSTOM','WORKER','GROQ','XAI','GROK'];for(var i=0;i<ordem.length;i++){if(n.indexOf(ordem[i])>=0)return NOMES[ordem[i]];}return null;}
        function analisar(texto){
-        if(!texto||String(texto).indexOf('=')<0)return null;
-        var achados={apis:{}};
-        var re=/([A-Za-z][A-Za-z0-9_-]*(?:[ \/_-]+[A-Za-z0-9_-]+)*)\s*=\s*(\S+)/g;
-        var m, algum=false;
-        while((m=re.exec(String(texto)))!==null){
-         var nome=norm(m[1]);
-         var valor=m[2].replace(/[,;]+$/,'');
-         if(!valor)continue;
-         if(NOMES[nome]){ achados.apis[NOMES[nome]]=valor; algum=true; }
-         else if(nome==='ACCESSTOKEN'){ if(!achados.apis.custom){achados.apis.custom=valor; algum=true;} }
-         else if(nome==='CLOUDFLAREENDPOINT'||nome==='CUSTOMENDPOINT'||nome==='ENDPOINT'||nome==='URLAPI'){
-           achados.endpoint=valor; algum=true; }
-         else if(nome==='MODELO'||nome==='MODEL'||nome==='CUSTOMMODEL'||nome==='CLOUDFLAREMODEL'){
-           achados.model=valor; algum=true; }
+        if(!texto)return null;var achados={apis:{}};var algum=false;var t=String(texto);
+        try{var obj=JSON.parse(t);if(obj&&typeof obj==='object'&&!Array.isArray(obj))Object.keys(obj).forEach(function(k){var v=obj[k];if(typeof v==='string'&&v.length>=8){var n=norm(k);var id=resolveNome(k);if(id){achados.apis[id]=limpar(v);algum=true;}else if(n==='ACCOUNTID'||n==='CLOUDFLAREACCOUNTID'){achados.accountId=limpar(v);algum=true;}else if(n==='ENDPOINT'||n==='URLAPI'){achados.endpoint=limpar(v);algum=true;}else if(n==='MODEL'||n==='MODELO'){achados.model=limpar(v);algum=true;}}});}catch(e){}
+        var re=/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9_-]*(?:[ \/_-]+[A-Za-zÀ-ÿ0-9_-]+)*)\s*(?:=|:|-|–|\|)?\s*["'`]?([^\s,;]+)/g;var m;
+        while((m=re.exec(t))!==null){
+         var nomeBruto=m[1];var valor=limpar(m[2]);if(!valor||valor.length<8)continue;
+         var n=norm(nomeBruto);
+         if(n==='ACCOUNTID'||n==='CLOUDFLAREACCOUNTID'||n==='IDCONTA'||n==='CONTAID'){achados.accountId=valor;algum=true;continue;}
+         if(n==='ENDPOINT'||n==='CLOUDFLAREENDPOINT'||n==='CUSTOMENDPOINT'||n==='URLAPI'||n==='URL'){if(/^https?:\/\//i.test(valor)){achados.endpoint=valor;algum=true;}continue;}
+         if(n==='MODELO'||n==='MODEL'||n==='CUSTOMMODEL'||n==='CLOUDFLAREMODEL'){achados.model=valor;algum=true;continue;}
+         var id=resolveNome(nomeBruto);
+         if(id){achados.apis[id]=valor;algum=true;}
         }
+        t.split(/\s+/).forEach(function(tok){var v=limpar(tok);var id=porPrefixo(v);if(id&&v.length>=12&&!achados.apis[id]){achados.apis[id]=v;algum=true;}});
         return algum?achados:null;
        }
        function msgKai(html){
@@ -1905,7 +1925,7 @@
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
         msgKai('Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
-         +'GROQ = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
+         +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'Cola tudo, aperta enviar uma vez só, e eu salvo aqui no aparelho, só pra mim. '
          +'Elas não aparecem na conversa.');
@@ -3390,7 +3410,7 @@ if(octa){
 }
 })();
 </script>
-<script src="telinha-kai.js?v=124"></script>
+<script src="telinha-kai.js?v=125"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

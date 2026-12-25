@@ -295,15 +295,29 @@ final class EvolucaoAutomatica {
                     .getJSONObject(0).optString("text", "");
         }
         // groq / openai / custom: formato compativel com OpenAI
+        // V125: endereco/modelo padrao por API reconhecida; custom
+        // sem endereco nao chama endereco errado de outra API.
         String url = endpoint;
         if (url.isEmpty()) {
-            url = "groq".equals(id)
-                    ? "https://api.groq.com/openai/v1/chat/completions"
-                    : "https://api.openai.com/v1/chat/completions";
+            switch (id) {
+                case "groq": url = "https://api.groq.com/openai/v1/chat/completions"; break;
+                case "openrouter": url = "https://openrouter.ai/api/v1/chat/completions"; break;
+                case "anthropic": url = "https://api.anthropic.com/v1/chat/completions"; break;
+                case "xai": url = "https://api.x.ai/v1/chat/completions"; break;
+                case "deepseek": url = "https://api.deepseek.com/chat/completions"; break;
+                case "openai": url = "https://api.openai.com/v1/chat/completions"; break;
+                default: throw new IllegalStateException("sem endereco: " + id);
+            }
         }
         if (modelo.isEmpty()) {
-            modelo = "groq".equals(id)
-                    ? "llama-3.3-70b-versatile" : "gpt-4o-mini";
+            switch (id) {
+                case "groq": modelo = "llama-3.3-70b-versatile"; break;
+                case "openrouter": modelo = "openai/gpt-4o-mini"; break;
+                case "anthropic": modelo = "claude-3-5-haiku-latest"; break;
+                case "xai": modelo = "grok-3-mini"; break;
+                case "deepseek": modelo = "deepseek-chat"; break;
+                default: modelo = "gpt-4o-mini";
+            }
         }
         JSONObject corpo = new JSONObject()
                 .put("model", modelo)
