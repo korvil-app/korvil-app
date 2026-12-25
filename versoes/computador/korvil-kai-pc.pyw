@@ -70,8 +70,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 98
-VERSION_NAME = "10.7-korvil"
+VERSION_CODE = 102
+VERSION_NAME = "11.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -2617,6 +2617,21 @@ class KaiPC:
             # de chat (mesma do celular). Menu: botao direito.
             self.fechar_chat() if self.chat_aberto else self.abrir_chat()
 
+    def botao_mestre_ativar_tudo(self):
+        # V102 BOTAO MESTRE PC: um clique liga todas as configuracoes
+        # nativas/especiais do KORVIL em sequencia, sem item por item.
+        for chave in ("funcao_nativa","kai_bola","chat","bordas_neon","evolucoes",
+                      "voz_ligada","atualizacao_automatica","sincronizar_celular_pc",
+                      "iniciar_com_windows","modo_computador_v75","evolucoes_ativas",
+                      "widget_kai_ativado","traducao_ativa"):
+            self.config[chave]=True
+        salvar_json(ARQ_CONFIG, self.config)
+        try: self.definir_widget(True)
+        except Exception: pass
+        try: self.alternar_funcao_nativa(True)
+        except Exception: pass
+        threading.Thread(target=lambda:self.checar_atualizacao(manual=False),daemon=True).start()
+        self.responder("⚡ Botão mestre concluído, Criador: tudo ativado de uma vez no computador (bordas, Kai, voz, widget Evoluções, atualização automática, sincronização e iniciar com o Windows). Se o Windows pedir alguma confirmação de microfone/câmera, ela aparece na tela certa.")
     def _menu(self, ev):
         m = self.tk.Menu(self.root, tearoff=0, bg="#0b0018", fg="#f2ecff")
         m.add_command(label="⚡ Abrir aplicativo KORVIL", command=self.abrir_janela_app)
@@ -2639,7 +2654,8 @@ class KaiPC:
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
         m.add_command(label="⧉ Copiar código completo", command=self.copiar_codigo)
         m.add_command(label="🔐 Configurar senha — desbloquear tela", command=self.abrir_codigo_korvil)
-        m.add_command(label="⟳ Verificar atualização", command=lambda: self.checar_atualizacao(manual=True))
+        m.add_command(label="⟳ Verificar atualizações", command=lambda: self.checar_atualizacao(manual=True))
+        m.add_command(label="⚡ BOTÃO MESTRE — ativar tudo de uma vez", command=self.botao_mestre_ativar_tudo)
         m.add_separator()
         m.add_command(label="Sair", command=self.sair)
         m.tk_popup(ev.x_root, ev.y_root)
