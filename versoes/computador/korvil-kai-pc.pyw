@@ -875,12 +875,9 @@ class KaiPC:
         self.responder(f"Tem atualização: v{info.get('versionCode')} {nome}. "
                        "Atualiza por cima, sem desinstalar, preservando suas "
                        "configurações, chaves e conversa deste PC.")
-        if self.messagebox.askyesno(
-                "KORVIL — atualizar",
-                f"Atualizar para a v{info.get('versionCode')} {nome} por cima?\n"
-                "A versão atual fica guardada ao lado (nada é apagado) e suas "
-                "configurações/chaves locais são preservadas."):
-            threading.Thread(target=self._aplicar_atualizacao, args=(url,), daemon=True).start()
+        # v46 regra do dono: atualiza SOZINHO por cima, sem baixar de novo
+        # nem perguntar; versao antiga guardada ao lado, config/chaves ficam.
+        threading.Thread(target=self._aplicar_atualizacao, args=(url,), daemon=True).start()
 
     def _aplicar_atualizacao(self, url):
         self.set_estado("executando")
@@ -899,6 +896,14 @@ class KaiPC:
             shutil.copyfile(atual, copia)          # versão antiga guardada, nunca apagada
             tmp = atual.with_name("korvil-kai-pc-novo.pyw")
             tmp.write_text(novo_codigo, encoding="utf-8")
+            try:
+                import base64 as _b64
+                for _n in ("korvil.ico","korvil-bola.png","korvil.png","Instalar-KORVIL.pyw"):
+                    _u=BASE_REPO+_n+(".b64" if not _n.endswith(".pyw") else "")
+                    with urllib.request.urlopen(urllib.request.Request(_u,headers={"User-Agent":"KORVIL-PC"}),timeout=30) as _r:
+                        _d=_r.read()
+                    (atual.parent/_n).write_bytes(_b64.b64decode(_d) if _n.endswith((".ico",".png")) else _d)
+            except Exception: pass
             tmp.replace(atual)                     # troca só o programa; config fica local
             self.responder(f"Atualizado. Versão antiga guardada em {copia.name}. Reiniciando…")
             time.sleep(1)

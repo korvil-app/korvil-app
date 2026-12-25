@@ -8,7 +8,7 @@
   "versionCode": 46,
   "versionName": "5.5-korvil",
   "zip": "korvil-kai-computador-v46.zip",
-  "sha256_zip": "0a7b413e0093b1d3b7e3c497a26cbe49f9a27b2a6b0bf95fd2ef3ab3f87d825d",
+  "sha256_zip": "2c593308d44f2f98a1f96de8f21080d8768c8966478a1ad8edd4cda95effc107",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
