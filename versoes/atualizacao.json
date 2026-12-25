@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 76,
-    "versionName": "8.5-korvil",
+    "versionCode": 77,
+    "versionName": "8.6-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v76.apk.b64",
-    "sha256_apk": "5d2353026f5c514e5ce9a164ab187c827cce6aff829daf71b63ebc9885ef7f9c",
+    "apk_b64": "korvil-v77.apk.b64",
+    "sha256_apk": "c37ad71e12acc73e9f1f7f466fa8385db52ad9fbe847277c78d26ffaee39ee41",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 76,
-    "versionName": "8.5-korvil",
+    "versionCode": 77,
+    "versionName": "8.6-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v76.zip",
-    "sha256_zip": "ea72087e425b59f03d14e213308480505bf7b7fe4138278bd1a0a44589f7cb98",
-    "configurado": "KORVIL V76: versao mobile espelhada no Setup do computador + inverso computador espelhado no celular. Clicar/pedir espelho = ativar (ja instalado ativar), sem abrir chat sozinho (ativar modo computador nao abre mais chat). SO espelha se o KORVIL ja estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez, como ligacao; sem instalar no outro, nao espelha e avisa. Setup ganha botoes Mobile espelhada e Computador espelhado (korvil://computador-espelhado). PC menu bolinha idem + janela Mobile espelhada. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+    "zip": "korvil-kai-computador-v77.zip",
+    "sha256_zip": "918dbed35cfa844da0f82af558fcc2f942d413a145025fc540d8848ff9772049",
+    "configurado": "KORVIL V77: espelho nativo real dos dois lados. No celular, Computador espelhado abre a TELA do PC ao vivo; tocar/arrastar mexe o mouse de verdade, toque longo=botao direito, botoes Pastas (navega pastas do PC, abre arquivo/pasta la, cria pasta), Texto/Enter/Backspace/Esc digitam no PC. No computador, Mobile espelhada mostra a TELA do celular ao vivo; clicar/arrastar toca no celular (acessibilidade), Voltar/Inicio/Recentes/Notificacoes e Pastas do celular abrindo la. Mexer num muda no outro porque e o aparelho original. Online mesmo Wi-Fi: tela atualiza a cada 800ms, caiu reconecta sozinho, agenda/ponte/creditos sincronizam sozinhos a cada 30s quando pareado. Permissao so primeira vez: parear 6 digitos + tela ao vivo (olho) no celular + acessibilidade. Controlinho celular/computador no topo. Mesma assinatura, por cima, preserva config/chaves/cofre.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 76
+    "versionCode_sincronizado": 77
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 76,
-  "versionName": "8.5-korvil",
-  "notas": "KORVIL V76: versao mobile espelhada no Setup do computador + inverso computador espelhado no celular. Clicar/pedir espelho = ativar (ja instalado ativar), sem abrir chat sozinho (ativar modo computador nao abre mais chat). SO espelha se o KORVIL ja estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez, como ligacao; sem instalar no outro, nao espelha e avisa. Setup ganha botoes Mobile espelhada e Computador espelhado (korvil://computador-espelhado). PC menu bolinha idem + janela Mobile espelhada. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "versionCode": 77,
+  "versionName": "8.6-korvil",
+  "notas": "KORVIL V77: espelho nativo real dos dois lados. No celular, Computador espelhado abre a TELA do PC ao vivo; tocar/arrastar mexe o mouse de verdade, toque longo=botao direito, botoes Pastas (navega pastas do PC, abre arquivo/pasta la, cria pasta), Texto/Enter/Backspace/Esc digitam no PC. No computador, Mobile espelhada mostra a TELA do celular ao vivo; clicar/arrastar toca no celular (acessibilidade), Voltar/Inicio/Recentes/Notificacoes e Pastas do celular abrindo la. Mexer num muda no outro porque e o aparelho original. Online mesmo Wi-Fi: tela atualiza a cada 800ms, caiu reconecta sozinho, agenda/ponte/creditos sincronizam sozinhos a cada 30s quando pareado. Permissao so primeira vez: parear 6 digitos + tela ao vivo (olho) no celular + acessibilidade. Controlinho celular/computador no topo. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }

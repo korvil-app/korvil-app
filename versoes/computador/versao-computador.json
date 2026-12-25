@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V76: versao mobile espelhada no Setup do computador + inverso computador espelhado no celular. Clicar/pedir espelho = ativar (ja instalado ativar), sem abrir chat sozinho (ativar modo computador nao abre mais chat). SO espelha se o KORVIL ja estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez, como ligacao; sem instalar no outro, nao espelha e avisa. Setup ganha botoes Mobile espelhada e Computador espelhado (korvil://computador-espelhado). PC menu bolinha idem + janela Mobile espelhada. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V77: espelho nativo real dos dois lados. No celular, Computador espelhado abre a TELA do PC ao vivo; tocar/arrastar mexe o mouse de verdade, toque longo=botao direito, botoes Pastas (navega pastas do PC, abre arquivo/pasta la, cria pasta), Texto/Enter/Backspace/Esc digitam no PC. No computador, Mobile espelhada mostra a TELA do celular ao vivo; clicar/arrastar toca no celular (acessibilidade), Voltar/Inicio/Recentes/Notificacoes e Pastas do celular abrindo la. Mexer num muda no outro porque e o aparelho original. Online mesmo Wi-Fi: tela atualiza a cada 800ms, caiu reconecta sozinho, agenda/ponte/creditos sincronizam sozinhos a cada 30s quando pareado. Permissao so primeira vez: parear 6 digitos + tela ao vivo (olho) no celular + acessibilidade. Controlinho celular/computador no topo. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v76.zip.b64",
-  "versionCode": 76,
-  "versionName": "8.5-korvil",
-  "zip": "korvil-kai-computador-v76.zip",
-  "sha256_zip": "ea72087e425b59f03d14e213308480505bf7b7fe4138278bd1a0a44589f7cb98",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v77.zip.b64",
+  "versionCode": 77,
+  "versionName": "8.6-korvil",
+  "zip": "korvil-kai-computador-v77.zip",
+  "sha256_zip": "918dbed35cfa844da0f82af558fcc2f942d413a145025fc540d8848ff9772049",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 76
+    "versionCode_sincronizado": 77
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

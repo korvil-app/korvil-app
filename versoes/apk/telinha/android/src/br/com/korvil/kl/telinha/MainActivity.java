@@ -317,7 +317,15 @@ public class MainActivity extends Activity {
     private void tratarIntent(Intent intent) {
         if (intent != null && intent.getData() != null
                 && "korvil".equals(intent.getData().getScheme())) {
-            Atualizador.verificar(this); // link do navegador: atualiza por cima
+            String host = intent.getData().getHost();
+            if ("espelho".equals(host) || "computador-espelhado".equals(host)) {
+                // V76 inverso: celular espelha computador JA instalado.
+                // Clicar = ativar; so espelha se PC instalado/pareado no Wi-Fi.
+                MeshKai.responder(this, "espelho do computador", "espelho do computador");
+                startActivity(new Intent(this, EspelhoActivity.class)); // V77 tela real do PC
+            } else {
+                Atualizador.verificar(this); // link do navegador: atualiza por cima
+            }
         } else if (intent != null && ACAO_ASSISTENTE.equals(intent.getAction())) {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_ASSISTENTE);

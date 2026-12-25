@@ -1,14 +1,14 @@
 {
-  "versionCode": 76,
-  "versionName": "8.5-korvil",
-  "apk": "korvil-v76.apk.b64",
+  "versionCode": 77,
+  "versionName": "8.6-korvil",
+  "apk": "korvil-v77.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "5d2353026f5c514e5ce9a164ab187c827cce6aff829daf71b63ebc9885ef7f9c",
+  "sha256_apk": "c37ad71e12acc73e9f1f7f466fa8385db52ad9fbe847277c78d26ffaee39ee41",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V76: versao mobile espelhada no Setup do computador + inverso computador espelhado no celular. Clicar/pedir espelho = ativar (ja instalado ativar), sem abrir chat sozinho (ativar modo computador nao abre mais chat). SO espelha se o KORVIL ja estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez, como ligacao; sem instalar no outro, nao espelha e avisa. Setup ganha botoes Mobile espelhada e Computador espelhado (korvil://computador-espelhado). PC menu bolinha idem + janela Mobile espelhada. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+  "notas": "KORVIL V77: espelho nativo real dos dois lados. No celular, Computador espelhado abre a TELA do PC ao vivo; tocar/arrastar mexe o mouse de verdade, toque longo=botao direito, botoes Pastas (navega pastas do PC, abre arquivo/pasta la, cria pasta), Texto/Enter/Backspace/Esc digitam no PC. No computador, Mobile espelhada mostra a TELA do celular ao vivo; clicar/arrastar toca no celular (acessibilidade), Voltar/Inicio/Recentes/Notificacoes e Pastas do celular abrindo la. Mexer num muda no outro porque e o aparelho original. Online mesmo Wi-Fi: tela atualiza a cada 800ms, caiu reconecta sozinho, agenda/ponte/creditos sincronizam sozinhos a cada 30s quando pareado. Permissao so primeira vez: parear 6 digitos + tela ao vivo (olho) no celular + acessibilidade. Controlinho celular/computador no topo. Mesma assinatura, por cima, preserva config/chaves/cofre.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v76.apk.b64"
+  "apk_b64": "korvil-v77.apk.b64"
 }

@@ -16,6 +16,8 @@ public class ArquivosProvider extends ContentProvider {
     @Override public boolean onCreate() { return true; }
 
     private File arquivo(Uri uri) {
+        String caminho = uri.getQueryParameter("caminho"); // V77 espelho: abrir arquivo do celular
+        if (caminho != null && !caminho.isEmpty()) return new File(caminho);
         String nome = uri.getLastPathSegment();
         if (nome == null || !nome.equals("korvil-atualizacao.apk")) return null;
         return new File(getContext().getCacheDir(), nome);
@@ -31,7 +33,7 @@ public class ArquivosProvider extends ContentProvider {
     }
 
     @Override public String getType(Uri uri) {
-        return "application/vnd.android.package-archive";
+        String c=uri.getQueryParameter("caminho"); if(c!=null){String mt=android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(android.webkit.MimeTypeMap.getFileExtensionFromUrl(c).toLowerCase(java.util.Locale.ROOT)); return mt==null?"*/*":mt;} return "application/vnd.android.package-archive";
     }
 
     @Override

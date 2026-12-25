@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 76
-VERSION_NAME = "8.5-korvil"
+VERSION_CODE = 77
+VERSION_NAME = "8.6-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -725,6 +725,77 @@ def _mesh_estado(config):
         est["tela_jpeg_b64"]=base64.b64encode(buf.getvalue()).decode()
     except Exception: pass
     return est
+
+# V77 espelho nativo real: tela/mouse/teclado/pastas do PC de verdade
+def _tela_b64():
+    try:
+        from PIL import ImageGrab
+        import io
+        im=ImageGrab.grab(); im.thumbnail((1280,720)); buf=io.BytesIO(); im.save(buf,"JPEG",quality=60)
+        return base64.b64encode(buf.getvalue()).decode()
+    except Exception: return None
+def _mouse(req):
+    try:
+        import ctypes
+        u=ctypes.windll.user32; W=u.GetSystemMetrics(0); H=u.GetSystemMetrics(1)
+        x=int(float(req.get("x",.5))*W); y=int(float(req.get("y",.5))*H); acao=req.get("acao","clique")
+        if acao=="rolar": u.mouse_event(0x0800,0,0,int(req.get("delta",-5))*120,0); return True
+        u.SetCursorPos(x,y)
+        if acao=="arrastar":
+            u.mouse_event(0x0002,0,0,0,0); time.sleep(.15)
+            u.SetCursorPos(int(float(req.get("x2",.5))*W),int(float(req.get("y2",.5))*H)); time.sleep(.15)
+            u.mouse_event(0x0004,0,0,0,0)
+        elif acao in ("direito","longo"):
+            u.mouse_event(0x0008,0,0,0,0); u.mouse_event(0x0010,0,0,0,0)
+        elif acao=="duplo":
+            for _ in range(2): u.mouse_event(0x0002,0,0,0,0); u.mouse_event(0x0004,0,0,0,0)
+        elif acao!="mover":
+            u.mouse_event(0x0002,0,0,0,0); u.mouse_event(0x0004,0,0,0,0)
+        return True
+    except Exception: return False
+def _tecla(req):
+    try:
+        import ctypes
+        u=ctypes.windll.user32; texto=req.get("texto","")
+        if texto:
+            for ch in texto:
+                vk=u.VkKeyScanW(ch)
+                if vk!=-1:
+                    shift=(vk>>8)&1; code=vk&0xff
+                    if shift: u.keybd_event(0x10,0,0,0)
+                    u.keybd_event(code,0,0,0); u.keybd_event(code,0,2,0)
+                    if shift: u.keybd_event(0x10,0,2,0)
+            return True
+        mapa={"enter":0x0D,"backspace":0x08,"esc":0x1B,"tab":0x09,"espaco":0x20,"delete":0x2E,
+              "cima":0x26,"baixo":0x28,"esquerda":0x25,"direita":0x27,"win":0x5B,"alt_tab":None}
+        t=req.get("tecla","")
+        if t=="alt_tab":
+            u.keybd_event(0x12,0,0,0); u.keybd_event(0x09,0,0,0); u.keybd_event(0x09,0,2,0); u.keybd_event(0x12,0,2,0); return True
+        code=mapa.get(t)
+        if code: u.keybd_event(code,0,0,0); u.keybd_event(code,0,2,0); return True
+        return False
+    except Exception: return False
+def _pastas(caminho):
+    base=caminho or os.path.expanduser("~")
+    itens=[]
+    try:
+        for nome in sorted(os.listdir(base),key=lambda n:(not os.path.isdir(os.path.join(base,n)),n.lower()))[:300]:
+            cam=os.path.join(base,nome)
+            itens.append({"nome":nome,"caminho":cam,"pasta":os.path.isdir(cam),
+                          "tamanho":os.path.getsize(cam) if os.path.isfile(cam) else 0})
+    except Exception: pass
+    return base,itens
+def _arquivo_op(req):
+    try:
+        op=req.get("op"); cam=req.get("caminho","")
+        if op=="criar_pasta": os.makedirs(os.path.join(cam,req.get("nome","Nova pasta")),exist_ok=True); return True
+        if op=="renomear": os.rename(cam,os.path.join(os.path.dirname(cam),req.get("nome",""))); return True
+        if op=="apagar" and req.get("confirmado"):
+            if os.path.isdir(cam): os.rmdir(cam)
+            else: os.remove(cam)
+            return True
+        return False
+    except Exception: return False
 def _mesh_atender(config,conn):
     try:
         dados=b""
@@ -748,6 +819,16 @@ def _mesh_atender(config,conn):
                 try: resp_txt=_mesh_app._comando_local(cmd,normalizar(cmd),False)
                 except Exception as e: resp_txt=f"Erro no computador: {e}"
             resp={"ok":True,"resposta":resp_txt if isinstance(resp_txt,str) else "Comando recebido no computador."}
+        elif tipo=="tela":
+            b64=_tela_b64(); resp={"ok":bool(b64),"tela_jpeg_b64":b64} if b64 else {"ok":False,"erro":"sem captura (Pillow?)"}
+        elif tipo=="toque": resp={"ok":_mouse(req)}
+        elif tipo=="tecla": resp={"ok":_tecla(req)}
+        elif tipo=="pastas":
+            base,itens=_pastas(req.get("caminho","")); resp={"ok":True,"caminho":base,"itens":itens}
+        elif tipo=="abrir":
+            try: os.startfile(req.get("caminho","")); resp={"ok":True}
+            except Exception as e: resp={"ok":False,"erro":str(e)}
+        elif tipo=="arquivo_op": resp={"ok":_arquivo_op(req)}
         elif tipo in ("espelho","status"): resp={"ok":True,"estado":_mesh_estado(config)}
         elif tipo=="atualizar":
             if _mesh_app is not None: threading.Thread(target=_mesh_app._sincronizar_automatico,daemon=True).start()
@@ -782,7 +863,17 @@ def mesh_ligar(app):
                 if dados.decode(errors="ignore").startswith("KORVIL-MESH|celular"):
                     config.setdefault("mesh_v68",{})["peer_ip"]=addr[0]; salvar_json(ARQ_CONFIG,config)
         except Exception: pass
-    threading.Thread(target=servidor,daemon=True).start(); threading.Thread(target=descoberta,daemon=True).start()
+    def auto_sync():
+        while True:
+            time.sleep(30)
+            try:
+                if not config.get("modo_computador_v75",False): continue
+                if not config.get("mesh_v68",{}).get("token_peer"): continue
+                r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)})
+                if r and r.get("ok"):
+                    _mesclar_agenda(config,r.get("estado",{}).get("agenda","")); _mesclar_creditos(config,r.get("estado",{}).get("creditos",""))
+            except Exception: pass
+    threading.Thread(target=servidor,daemon=True).start(); threading.Thread(target=descoberta,daemon=True).start(); threading.Thread(target=auto_sync,daemon=True).start()
 def _mesh_enviar(config,req):
     ip=config.get("mesh_v68",{}).get("peer_ip")
     if not ip: return None
@@ -1073,18 +1164,85 @@ class KaiPC:
         m.tk_popup(ev.x_root, ev.y_root)
 
     def abrir_mobile_espelhada(self, estado):
-        # V76: janela da mobile espelhada (so com app instalado no celular)
+        # V77: tela do celular ao vivo aqui; clicar/arrastar toca no celular,
+        # pastas do celular navegaveis. Online atualiza sozinho (poll 800ms).
         try:
             if getattr(self,"_espelho_win",None) is not None and self._espelho_win.winfo_exists():
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — Mobile espelhada"); win.geometry("400x640")
-        win.configure(bg="#050b14")
-        txt=f"📱 {estado.get('nome','KORVIL celular')} V{estado.get('versao','?')}\n{estado.get('modelo','')}\nInstalado: sim\nAgenda sincronizada.\n\nComandar: Kai, controlar celular ..."
-        self.tk.Label(win,text=txt,bg="#050b14",fg="#eef4ff",justify="left",wraplength=360,font=("Segoe UI",12)).pack(padx=16,pady=16,anchor="w")
-        self.tk.Button(win,text="Atualizar espelho",command=lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "")).pack(pady=8)
-        self.tk.Button(win,text="Fechar",command=win.destroy).pack(pady=4)
+        win.title("KORVIL — 📱 Celular espelhado V77"); win.geometry("420x760"); win.configure(bg="#050b14")
+        topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
+        self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
+        self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
+        self.tk.Button(topo,text="📱",command=lambda: None).pack(side="right",padx=4)
+        status=self.tk.Label(win,text="Conectando no celular...",bg="#050b14",fg="#eef4ff",wraplength=400)
+        status.pack(padx=10)
+        tela=self.tk.Label(win,bg="black"); tela.pack(fill="both",expand=True,padx=8,pady=6)
+        self._espelho_aberto=True
+        def enviar(req):
+            threading.Thread(target=lambda: _mesh_enviar(self.config,req),daemon=True).start()
+        def rel(ev):
+            return (ev.x/max(1,tela.winfo_width()), ev.y/max(1,tela.winfo_height()))
+        press={}
+        def down(ev): press["p"]=rel(ev)
+        def up(ev):
+            x,y=rel(ev); x0,y0=press.get("p",(x,y))
+            if abs(x-x0)>.04 or abs(y-y0)>.04: enviar({"tipo":"toque","acao":"arrastar","x":x0,"y":y0,"x2":x,"y2":y})
+            else: enviar({"tipo":"toque","acao":"clique","x":x,"y":y})
+        tela.bind("<ButtonPress-1>",down); tela.bind("<ButtonRelease-1>",up)
+        tela.bind("<Button-3>",lambda ev: enviar({"tipo":"toque","acao":"longo","x":rel(ev)[0],"y":rel(ev)[1]}))
+        barra=self.tk.Frame(win,bg="#050b14"); barra.pack(fill="x",pady=6)
+        for rot,req in [("◀ Voltar",{"tipo":"tecla","tecla":"voltar"}),("⌂ Inicio",{"tipo":"tecla","tecla":"inicio"}),
+                        ("▦ Recentes",{"tipo":"tecla","tecla":"recentes"}),("🔔 Notif.",{"tipo":"tecla","tecla":"notificacoes"})]:
+            self.tk.Button(barra,text=rot,command=lambda r=req: enviar(r)).pack(side="left",padx=3)
+        self.tk.Button(barra,text="📁 Pastas",command=lambda: self._pastas_celular(win,status)).pack(side="left",padx=3)
+        def ciclo():
+            while getattr(self,"_espelho_aberto",False):
+                try:
+                    r=_mesh_enviar(self.config,{"tipo":"tela"})
+                    if r and r.get("ok") and r.get("tela_jpeg_b64"):
+                        dados=base64.b64decode(r["tela_jpeg_b64"])
+                        def mostrar(d=dados):
+                            try:
+                                from PIL import Image,ImageTk
+                                import io
+                                im=Image.open(io.BytesIO(d)); im.thumbnail((400,620))
+                                foto=ImageTk.PhotoImage(im); tela.configure(image=foto); tela.image=foto
+                                status.configure(text="📱 ao vivo — clicar/arrastar aqui toca no celular de verdade")
+                            except Exception: pass
+                        win.after(0,mostrar)
+                    else:
+                        win.after(0,lambda: status.configure(text="Sem tela do celular: ativa o olho do Kai no celular uma vez (permissao de tela), mesmo Wi-Fi e pareado. Tentando sozinho..."))
+                except Exception: pass
+                time.sleep(.8)
+        threading.Thread(target=ciclo,daemon=True).start()
+        win.protocol("WM_DELETE_WINDOW",lambda:(setattr(self,"_espelho_aberto",False),win.destroy()))
+    def _pastas_celular(self,win,status,caminho=""):
+        def buscar():
+            r=_mesh_enviar(self.config,{"tipo":"pastas","caminho":caminho})
+            if not r or not r.get("ok"):
+                win.after(0,lambda: status.configure(text="⚠ nao listou pastas do celular")); return
+            itens=r.get("itens",[]); base=r.get("caminho","")
+            def mostrar():
+                dlg=self.tk.Toplevel(win); dlg.title("📱 "+base); dlg.geometry("420x520"); dlg.configure(bg="#050b14")
+                lista=self.tk.Listbox(dlg,bg="#0a1626",fg="#eef4ff",font=("Segoe UI",11)); lista.pack(fill="both",expand=True)
+                lista.insert("end","⬆ Voltar")
+                for it in itens: lista.insert("end",("📁 " if it.get("pasta") else "📄 ")+it.get("nome",""))
+                def abrir(_ev=None):
+                    sel=lista.curselection()
+                    if not sel: return
+                    if sel[0]==0:
+                        dlg.destroy(); self._pastas_celular(win,status,os.path.dirname(base.rstrip("/"))); return
+                    it=itens[sel[0]-1]
+                    if it.get("pasta"): dlg.destroy(); self._pastas_celular(win,status,it.get("caminho",""))
+                    else:
+                        threading.Thread(target=lambda:_mesh_enviar(self.config,{"tipo":"abrir","caminho":it.get("caminho","")}),daemon=True).start()
+                        status.configure(text="Abrindo no celular: "+it.get("nome",""))
+                lista.bind("<Double-Button-1>",abrir)
+                self.tk.Button(dlg,text="Abrir selecionado",command=abrir).pack(pady=6)
+            win.after(0,mostrar)
+        threading.Thread(target=buscar,daemon=True).start()
     def alternar_modo_computador(self):
         ligado=not self.config.get("modo_computador_v75",False)
         self.config["modo_computador_v75"]=ligado; salvar_json(ARQ_CONFIG,self.config)

@@ -31,6 +31,7 @@ public class TelaService extends Service {
     static final String ACAO_INICIAR = "br.com.korvil.kl.telinha.TELA_INICIAR";
     static final String ACAO_PARAR = "br.com.korvil.kl.telinha.TELA_PARAR";
     static volatile boolean aoVivo;
+    static volatile String ultimoFrame; // V77 espelho pro PC
     static WebView webApp;
     static WebView webTelinha;
 
@@ -98,6 +99,7 @@ public class TelaService extends Service {
             ByteArrayOutputStream saida = new ByteArrayOutputStream();
             corte.compress(Bitmap.CompressFormat.JPEG, 70, saida);
             String b64 = Base64.encodeToString(saida.toByteArray(), Base64.NO_WRAP);
+            ultimoFrame = b64;
             String js = "window.__korvilFrame&&window.__korvilFrame('data:image/jpeg;base64,"
                     + b64 + "')";
             if (webApp != null) webApp.evaluateJavascript(js, null);

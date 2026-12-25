@@ -98,10 +98,14 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="korvil" android:host="atualizar" />
+                <data android:scheme="korvil" android:host="espelho" />
+                <data android:scheme="korvil" android:host="computador-espelhado" />
             </intent-filter>
             <meta-data android:name="android.app.shortcuts"
                 android:resource="@xml/atalhos_kai" />
         </activity>
+
+        <activity android:name=".EspelhoActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
 
         <activity
             android:name=".PlayerActivity"

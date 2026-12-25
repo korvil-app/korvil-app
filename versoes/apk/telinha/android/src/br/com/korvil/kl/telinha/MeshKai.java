@@ -12,12 +12,13 @@ final class MeshKai{
  private MeshKai(){} private static boolean ligado; private static Context app;
  private static final int UDP=47681,TCP=47682;
  private static SharedPreferences p(){return app.getSharedPreferences("mesh_v68",Context.MODE_PRIVATE);}
- static synchronized void ligar(Context c){app=c.getApplicationContext();if(ligado)return;ligado=true;
+ static boolean modoComputadorAtivo(Context c){return Automacoes.ajuste(c,"modo_computador_v75",false);} // V75 travado/desativado por padrao
+ static synchronized void ligar(Context c){app=c.getApplicationContext();if(!modoComputadorAtivo(c))return;if(ligado)return;ligado=true;
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
-  new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();}
+  new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",72);o.put("modelo",Build.MODEL);
-  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));}catch(Exception ignored){}return o;}
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",77).put("instalado",true);o.put("modelo",Build.MODEL);
+  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
   LinkedHashSet<String> s=new LinkedHashSet<>();String atual=a.getString("itens","");
@@ -40,11 +41,17 @@ final class MeshKai{
    resp.put("ok",feito).put("resposta",fala.length()>0?fala.toString():"Comando recebido no celular.");}
   else if(tipo.equals("espelho")||tipo.equals("status"))resp.put("ok",true).put("estado",estado());
   else if(tipo.equals("atualizar")){Atualizador.verificarAutomatico(app);resp.put("ok",true).put("resposta","Celular conferindo atualizacao sozinho.");}
+  else if(tipo.equals("tela")){resp.put("ok",TelaService.ultimoFrame!=null);if(TelaService.ultimoFrame!=null)resp.put("tela_jpeg_b64",TelaService.ultimoFrame);else resp.put("erro","ative a tela ao vivo no celular (olho do Kai) uma vez");}
+  else if(tipo.equals("toque"))resp.put("ok",toqueRemoto(req));
+  else if(tipo.equals("tecla"))resp.put("ok",teclaRemota(req));
+  else if(tipo.equals("pastas"))resp.put("ok",true).put("caminho",pastaBase(req.optString("caminho"))).put("itens",listarPastas(req.optString("caminho")));
+  else if(tipo.equals("abrir"))resp.put("ok",abrirRemoto(req.optString("caminho")));
+  else if(tipo.equals("arquivo_op"))resp.put("ok",arquivoOp(req));
   else resp.put("ok",false).put("erro","tipo desconhecido");
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|69|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|77|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -57,9 +64,70 @@ final class MeshKai{
    OutputStream o=s.getOutputStream();o.write((req.toString()+"\n").getBytes("UTF-8"));o.flush();
    String linha=new BufferedReader(new InputStreamReader(s.getInputStream(),"UTF-8")).readLine();
    return linha==null?null:new JSONObject(linha);}catch(Exception e){return null;}}
- static String responder(Context c,String f,String original){ligar(c);
-  boolean mesh=f.contains("mesh")||f.contains("espelho")||f.contains("controle remoto")||f.contains("controlar o computador")||f.contains("controla o computador")||f.contains("parear")||f.contains("sincroniza com o computador")||f.contains("rede local");
+
+
+ private static void autoSync(){while(true){try{Thread.sleep(30000);
+  if(!modoComputadorAtivo(app))continue;
+  if(p().getString("token_peer","").isEmpty())continue; // so pareado, online atualiza sozinho
+  JSONObject r=enviar(new JSONObject().put("tipo","sync").put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte")).put("creditos",estado().optString("creditos")));
+  if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}}
+ }catch(Exception ignored){}}}
+ static JSONObject enviarPublico(JSONObject req){ligar(app);return enviar(req);}
+ // V77 espelho nativo real: toque/tecla/pastas mexem no celular de verdade
+ private static boolean toqueRemoto(JSONObject req){try{
+  KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;if(a==null)return false;
+  android.util.DisplayMetrics dm=app.getResources().getDisplayMetrics();
+  float x=(float)req.optDouble("x",.5)*dm.widthPixels,y=(float)req.optDouble("y",.5)*dm.heightPixels;
+  String acao=req.optString("acao","clique");android.graphics.Path p=new android.graphics.Path();p.moveTo(x,y);
+  long dur=60;
+  if(acao.equals("arrastar")||acao.equals("rolar")){p.lineTo((float)req.optDouble("x2",.5)*dm.widthPixels,(float)req.optDouble("y2",.5)*dm.heightPixels);dur=350;}
+  else if(acao.equals("direito")||acao.equals("longo"))dur=650;
+  a.dispatchGesture(new android.accessibilityservice.GestureDescription.Builder()
+   .addStroke(new android.accessibilityservice.GestureDescription.StrokeDescription(p,0,dur)).build(),null,null);
+  return true;}catch(Exception e){return false;}}
+ private static boolean teclaRemota(JSONObject req){try{
+  KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;if(a==null)return false;
+  String t=req.optString("tecla","");
+  if(t.equals("voltar"))return a.acaoGlobal(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);
+  if(t.equals("inicio"))return a.acaoGlobal(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME);
+  if(t.equals("recentes"))return a.acaoGlobal(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_RECENTS);
+  if(t.equals("notificacoes"))return a.acaoGlobal(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS);
+  return false;}catch(Exception e){return false;}}
+ private static String pastaBase(String c){if(c==null||c.isEmpty())return android.os.Environment.getExternalStorageDirectory().getAbsolutePath();return c;}
+ private static JSONArray listarPastas(String c){JSONArray arr=new JSONArray();try{
+  java.io.File[] fs=new java.io.File(pastaBase(c)).listFiles();if(fs==null)return arr;
+  java.util.Arrays.sort(fs,(a,b)->a.isDirectory()!=b.isDirectory()?(a.isDirectory()?-1:1):a.getName().compareToIgnoreCase(b.getName()));
+  for(java.io.File f:fs){if(arr.length()>=300)break;arr.put(new JSONObject().put("nome",f.getName()).put("caminho",f.getAbsolutePath()).put("pasta",f.isDirectory()).put("tamanho",f.isFile()?f.length():0));}
+ }catch(Exception ignored){}return arr;}
+ private static boolean abrirRemoto(String c){try{java.io.File f=new java.io.File(c);
+  if(f.isDirectory()){android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_VIEW);
+   i.setDataAndType(android.net.Uri.parse("content://com.android.externalstorage.documents/document/primary%3A"+android.net.Uri.encode(c.replace("/storage/emulated/0/",""))),"vnd.android.document/directory");
+   i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);app.startActivity(i);return true;}
+  String mime=android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(
+   android.webkit.MimeTypeMap.getFileExtensionFromUrl(c).toLowerCase(java.util.Locale.ROOT));
+  android.content.Intent i=new android.content.Intent(android.content.Intent.ACTION_VIEW);
+  i.setDataAndType(android.net.Uri.parse("content://br.com.korvil.kl.telinha.arquivos/espelho?caminho="+android.net.Uri.encode(c)),mime==null?"*/*":mime);
+  i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK|android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+  app.startActivity(i);return true;}catch(Exception e){return false;}}
+ private static boolean arquivoOp(JSONObject req){try{String op=req.optString("op");
+  java.io.File f=new java.io.File(req.optString("caminho"));
+  if(op.equals("criar_pasta"))return new java.io.File(f,req.optString("nome")).mkdirs();
+  if(op.equals("renomear"))return f.renameTo(new java.io.File(f.getParent(),req.optString("nome")));
+  if(op.equals("apagar")&&req.optBoolean("confirmado"))return f.delete();
+  return false;}catch(Exception e){return false;}}
+ static String responder(Context c,String f,String original){
+  boolean pedeModo=(f.contains("modo computador")||f.contains("modo pc"));
+  if(pedeModo&&(f.contains("ativ")||f.contains("liga")||f.contains("destrava")||f.contains("desbloqueia"))){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();ligar(c);return "Modo computador reativado, Criador. Mesh, espelho e controle voltaram.";}
+  if(pedeModo&&(f.contains("desativ")||f.contains("desliga")||f.contains("trava")||f.contains("bloqueia"))){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",false).apply();return "Modo computador travado e desativado, Criador. Nao aparece nem abre chat automaticamente.";}
+  ligar(c);
+  boolean mesh=f.contains("mesh")||f.contains("espelho")||f.contains("espelhada")||f.contains("espelhado")||f.contains("espelhar")||f.contains("controle remoto")||f.contains("controlar o computador")||f.contains("controla o computador")||f.contains("parear")||f.contains("sincroniza com o computador")||f.contains("rede local");
   if(!mesh)return null;
+  if(!modoComputadorAtivo(c)){
+   // V76: pedir espelho = ativar (ja instalado ativar), sem abrir chat.
+   // So espelha se o outro estiver instalado/pareado, como ligacao.
+   if(f.contains("espelh")){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();ligar(c);}
+   else return "Modo computador esta travado e desativado por enquanto, Criador. Nao abre chat automaticamente. Pra espelhar, fala: Kai, espelho do computador (so se o KORVIL ja estiver instalado no computador).";
+  }
   if(f.contains("codigo"))return "Codigo de pareamento deste celular, Criador: "+p().getString("codigo","")+". Fala no computador: Kai, parear mesh "+p().getString("codigo","")+".";
   if(f.contains("parear")){String cod=original.replaceAll("\\D","");if(cod.length()!=6)return "Fala o codigo de 6 digitos do computador, Criador: Kai, parear mesh 123456.";
    try{JSONObject r=enviar(new JSONObject().put("tipo","parear").put("codigo",cod).put("token",""));
@@ -69,9 +137,9 @@ final class MeshKai{
    if(cmd.length()<3||cmd.equalsIgnoreCase(original.trim()))return "Fala assim, Criador: Kai, controlar computador abrir evolucoes. Ou: ativar camera no computador.";
    try{JSONObject r=enviar(new JSONObject().put("tipo","comando").put("comando",cmd));
     return r!=null?("Computador respondeu, Criador: "+r.optString("resposta","feito.")):"Computador nao respondeu, Criador. Mesmo Wi-Fi e pareado?";}catch(Exception e){return "Nao consegui controlar o computador agora, Criador.";}}
-  if(f.contains("espelho")){try{JSONObject r=enviar(new JSONObject().put("tipo","espelho"));
-   if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");return "Espelho do computador, Criador: "+(e==null?"conectado":e.optString("nome")+" V"+e.optInt("versao")+", agenda sincronizada.")+" Pra comandar: Kai, controlar computador ...";}
-  }catch(Exception ignored){}return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no PC e pareado uma vez.";}
+  if(f.contains("espelh")){try{JSONObject r=enviar(new JSONObject().put("tipo","espelho"));
+   if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");return "Computador espelhado no celular, Criador: "+(e==null?"conectado":e.optString("nome")+" V"+e.optInt("versao")+" instalado, agenda sincronizada.")+" Pra comandar: Kai, controlar computador ...";}
+  }catch(Exception ignored){}return "Nao espelhou, Criador: so espelha se o KORVIL ja estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez (como ligacao). Sem instalar no PC, nao espelha.";}
   // status/sync
   try{JSONObject r=enviar(new JSONObject().put("tipo","sync").put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte")).put("creditos",estado().optString("creditos")));
    if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}
