@@ -1705,7 +1705,7 @@
             if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); });
           if(doCofre&&doCofre.genesis&&doCofre.genesis.pem&&!(kaiCfg.genesis&&kaiCfg.genesis.pem))
             kaiCfg.genesis=doCofre.genesis; } }catch(e){}
-      /* V130 korvil-genesis: chave privada .pem no cofre para sempre,
+      /* V131 korvil-genesis: chave privada .pem no cofre para sempre,
          nunca apagar/desligar; token nasce por dentro (K-ONECTOR),
          sem ele colar token e sem pedir permissao toda vez.
          App ID publico do korvil-genesis: 6335737. */
@@ -1916,11 +1916,12 @@
        function resolveNome(bruto){var n=norm(bruto);n=n.replace(/^CHAVE(DE|DA|DO)?/,'').replace(/(APIKEY|CHAVE|TOKEN|KEY)$/,'');if(NOMES[n])return NOMES[n];var ordem=['GITHUB','OPENROUTER','CLOUDFLARE','ANTHROPIC','DEEPSEEK','PERSONALIZADA','GEMINI','OPENAI','CLAUDE','GOOGLE','CUSTOM','WORKER','GROQ','XAI','GROK'];for(var i=0;i<ordem.length;i++){if(n.indexOf(ordem[i])>=0)return NOMES[ordem[i]];}return null;}
        function analisar(texto){
         if(!texto)return null;var achados={apis:{}};var algum=false;var t=String(texto);
-        var pemM=t.match(/-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----/);
-        if(pemM){ var appM=t.match(/(?:app\s*id|appid|id do app)\s*[:=]?\s*(\d{4,})/i);
-          achados.genesis={pem:pemM[0].trim(),appId:appM?appM[1]:'6335737'};
-          achados.apis.github=pemM[0].trim(); algum=true;
-          t=t.replace(pemM[0],' '); }
+        function extrairPem(t){var u=String(t).replace(/[‐-―−]/g,'-');var m=u.match(/-{2,}\s*BEGIN\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}([\s\S]*?)-{2,}\s*END\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}/i);var corpo=null,rsa=false,ini=0,fim=u.length;if(m){corpo=m[2];rsa=!!m[1];ini=m.index;fim=m.index+m[0].length;}else{var b=u.match(/BEGIN\s+(RSA\s+)?PRIVATE\s+KEY([\s\S]*)/i);if(b){corpo=b[2];rsa=!!b[1];ini=b.index;}}if(corpo!=null){var b64=corpo.replace(/[^A-Za-z0-9+\/=]/g,'');if(b64.length>200){var pem='-----BEGIN '+(rsa?'RSA ':'')+'PRIVATE KEY-----\n'+b64.match(/.{1,64}/g).join('\n')+'\n-----END '+(rsa?'RSA ':'')+'PRIVATE KEY-----';return{pem:pem,ini:ini,fim:fim};}}var resto=u.replace(/[A-Za-z0-9+\/=\s]/g,'');var solto=u.replace(/[^A-Za-z0-9+\/=]/g,'');if(solto.length>1000&&resto.trim().length<20){var pem2='-----BEGIN RSA PRIVATE KEY-----\n'+solto.match(/.{1,64}/g).join('\n')+'\n-----END RSA PRIVATE KEY-----';return{pem:pem2,ini:0,fim:u.length};}return null;}
+        var pemX=extrairPem(t);
+        if(pemX){ var appM=t.match(/(?:app\s*id|appid|id do app)\s*[:=]?\s*(\d{4,})/i);
+          achados.genesis={pem:pemX.pem,appId:appM?appM[1]:'6335737'};
+          achados.apis.github=pemX.pem; algum=true;
+          t=t.slice(0,pemX.ini)+' '+t.slice(pemX.fim); }
         try{var obj=JSON.parse(t);if(obj&&typeof obj==='object'&&!Array.isArray(obj))Object.keys(obj).forEach(function(k){var v=obj[k];if(typeof v==='string'&&v.length>=8){var n=norm(k);var id=resolveNome(k);if(id){achados.apis[id]=limpar(v);algum=true;}else if(n==='ACCOUNTID'||n==='CLOUDFLAREACCOUNTID'){achados.accountId=limpar(v);algum=true;}else if(n==='ENDPOINT'||n==='URLAPI'){achados.endpoint=limpar(v);algum=true;}else if(n==='MODEL'||n==='MODELO'){achados.model=limpar(v);algum=true;}}});}catch(e){}
         var re=/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9_-]*(?:[ \/_-]+[A-Za-zÀ-ÿ0-9_-]+)*)\s*(?:=|:|-|–|\|)?\s*["'`]?([^\s,;]+)/g;var m;
         while((m=re.exec(t))!==null){
@@ -1949,7 +1950,7 @@
          if(window.__korvilSalvarChaves) window.__korvilSalvarChaves(achados);
          if(achados.genesis&&window.__korvilGenesisEnviar)setTimeout(window.__korvilGenesisEnviar,300);
         }
-       /* V130 K-ONECTOR/korvil-genesis no index (PC e celular):
+       /* V131 K-ONECTOR/korvil-genesis no index (PC e celular):
           JWT RS256 assinado no aparelho com a .pem do cofre (PKCS1
           embrulhado em PKCS8), token de instalacao por dentro,
           envio direto sem pedir permissao. Fila so limpa apos OK. */
@@ -2004,7 +2005,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V131. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'

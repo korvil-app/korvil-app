@@ -841,12 +841,12 @@ def analisar_chaves(texto):
     achadas={}
     if not texto: return achadas
     bruto=str(texto)
-    # V130 korvil-genesis: chave privada .pem inteira, com ou sem
+    # V131 korvil-genesis: chave privada .pem inteira, com ou sem
     # nome na frente (GITHUB = ... / KORVIL-GENESIS = ... / solta).
     # App ID publico 6335737; token nasce por dentro, sem colar token.
-    _pem=re.search(r"-----BEGIN (?:RSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA )?PRIVATE KEY-----",bruto)
+    _pem=re.search(r"-{2,}\s*BEGIN\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}([\s\S]*?)-{2,}\s*END\s+(RSA\s+)?PRIVATE\s+KEY\s*-{2,}",bruto.replace("\r","\n"),re.I)
     if _pem:
-        achadas["KORVIL_GENESIS_PEM"]=_pem.group(0).strip()
+        _b64=re.sub(r"[^A-Za-z0-9+/=]","",_pem.group(2)); _rsa="RSA " if _pem.group(1) else ""; achadas["KORVIL_GENESIS_PEM"]="-----BEGIN "+_rsa+"PRIVATE KEY-----\n"+"\n".join(_b64[i:i+64] for i in range(0,len(_b64),64))+"\n-----END "+_rsa+"PRIVATE KEY-----"
         achadas["KORVIL_GENESIS_APP_ID"]="6335737"
         bruto=bruto.replace(_pem.group(0)," ")
     # JSON
