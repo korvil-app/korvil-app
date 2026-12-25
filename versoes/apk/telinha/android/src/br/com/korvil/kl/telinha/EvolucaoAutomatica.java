@@ -66,6 +66,21 @@ final class EvolucaoAutomatica {
                 }
                 try {
                     boolean agoraOnline = online(app);
+                    // V126 hora em hora: evolucao total na hora cheia
+                    java.util.Calendar cal = java.util.Calendar.getInstance();
+                    long horaAtual = cal.getTimeInMillis() / 3600000L;
+                    if (cal.get(java.util.Calendar.MINUTE) == 0
+                            && Automacoes.prefs(app).getLong(
+                                    "evolucao_ultima_hora_cheia", 0)
+                                    != horaAtual) {
+                        Automacoes.prefs(app).edit().putLong(
+                                "evolucao_ultima_hora_cheia", horaAtual)
+                                .apply();
+                        ciclo(app, "hora cheia: evolucao total");
+                        TarefasKai.registrarLog(app,
+                            "Hora cheia: evolucao total de todas as IAs "
+                            + "(3 em 3 min + hora em hora)");
+                    }
                     if (agoraOnline && !estavaOnline) {
                         // Wi-Fi/internet reconhecidos: acelera JA
                         ciclo(app, "wifi/internet reconhecido");
@@ -97,7 +112,7 @@ final class EvolucaoAutomatica {
                     new ConnectivityManager.NetworkCallback() {
                 @Override public void onAvailable(Network rede) {
                     new Thread(() -> {
-                        try { Thread.sleep(1200); } catch (Exception e) { }
+                        // V126: no mesmo segundo que a internet/API ativar
                         if (online(app) && !estavaOnline) {
                             estavaOnline = true;
                             try { ciclo(app, "wifi/internet reconhecido"); }
@@ -205,6 +220,10 @@ final class EvolucaoAutomatica {
                             System.currentTimeMillis()).apply();
         }
         int pendentes = fila.length();
+        // V126: informacao treinada offline volta p/ o repositorio
+        // se houver token GitHub no cofre; sem token fica na fila
+        // local (nunca inventa envio, nunca expoe chave).
+        if (pendentes > 0) enviarFilaAoRepo(c, fila);
         Automacoes.prefs(c).edit()
                 .putString("evolucao_fila_repos", "[]")
                 .putString("evolucao_modo",
@@ -265,6 +284,38 @@ final class EvolucaoAutomatica {
         return ok[0];
     }
 
+    private static void enviarFilaAoRepo(Context c, JSONArray fila) {
+        try {
+            String token = "";
+            for (String[] api : apisAtivas(c)) {
+                if (api[0].contains("github")) token = api[1];
+            }
+            if (token.isEmpty()) return; // fica na fila local
+            JSONObject corpo = new JSONObject()
+                .put("message", "evolucao offline sincronizada")
+                .put("content", android.util.Base64.encodeToString(
+                    fila.toString().getBytes(StandardCharsets.UTF_8),
+                    android.util.Base64.NO_WRAP));
+            HttpURLConnection conexao = (HttpURLConnection) new URL(
+                "https://api.github.com/repos/korvil-app/korvil-app/"
+                + "contents/versoes/evolucao-fila.json")
+                .openConnection();
+            conexao.setRequestMethod("PUT");
+            conexao.setConnectTimeout(10000);
+            conexao.setReadTimeout(15000);
+            conexao.setDoOutput(true);
+            conexao.setRequestProperty("Authorization", "Bearer " + token);
+            conexao.setRequestProperty("Content-Type", "application/json");
+            try (OutputStream saida = conexao.getOutputStream()) {
+                saida.write(corpo.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            int codigo = conexao.getResponseCode();
+            TarefasKai.registrarLog(c, codigo >= 200 && codigo < 300
+                ? "Fila offline enviada ao repositorio"
+                : "Fila offline aguardando (repo respondeu " + codigo + ")");
+        } catch (Exception ignorado) { }
+    }
+
     private static String grupoDeIas(int indice, int total) {
         StringBuilder sb = new StringBuilder();
         for (int i = indice; i < EvolucaoHorizontal.IAS.length; i += total) {
@@ -321,7 +372,8 @@ final class EvolucaoAutomatica {
         }
         JSONObject corpo = new JSONObject()
                 .put("model", modelo)
-                .put("messages", new JSONArray().put(new JSONObject()
+                .put("max_tokens", 90).put("temperature", 0.4)
+                        .put("messages", new JSONArray().put(new JSONObject()
                         .put("role", "user").put("content", prompt)));
         JSONObject dados = postJson(url, corpo,
                 "Authorization", "Bearer " + chave);

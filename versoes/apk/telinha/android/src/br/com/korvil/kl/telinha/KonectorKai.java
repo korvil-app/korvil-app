@@ -142,6 +142,19 @@ final class KonectorKai {
                         .put("dono", ia[0]).put("quando", agora);
                 pares.put(par);
             }
+            // V126 motor local de scripts/logicas (offline, sem
+            // internet e sem gastar API): dedup real dos pares
+            // K-B.D por pergunta+dono, contagem de treino K-TP.
+            java.util.LinkedHashMap<String, JSONObject> unicos =
+                    new java.util.LinkedHashMap<>();
+            for (int i = 0; i < pares.length(); i++) {
+                JSONObject par = pares.optJSONObject(i);
+                if (par != null) unicos.put(
+                    par.optString("dono") + "|" + par.optString("pergunta"),
+                    par);
+            }
+            pares = new JSONArray();
+            for (JSONObject par : unicos.values()) pares.put(par);
             pares = cap(pares, 300);
 
             // 3) K-TP treina/testa: conta pares por dono e registra

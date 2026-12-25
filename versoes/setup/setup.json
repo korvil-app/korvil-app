@@ -2,21 +2,21 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "korvil-v125.apk",
-    "apk_b64": "korvil-v125.apk.b64",
+    "apk": "korvil-v126.apk",
+    "apk_b64": "korvil-v126.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 125,
+    "versionCode": 126,
     "sha256_apk": "83f1513315ae0a54511406457dd6a309993da8401f08335b60a67eae165faa56",
-    "versionName": "13.4-korvil",
+    "versionName": "13.5-korvil",
     "exige_apk_novo": true
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 125,
+    "versionCode": 126,
     "zip": "korvil-kai-computador-v102.zip",
     "zip_b64": "../computador/korvil-kai-computador-v102.zip.b64",
     "sha256_zip": "51d9fb0a05e82539cba66383a6a664759cd09821a9b34d5e4eefda04f99ca042",
-    "versionName": "13.4-korvil",
+    "versionName": "13.5-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
@@ -29,9 +29,9 @@
   },
   "nome": "KORVIL Setup",
   "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
-  "versionCode": 125,
-  "versionName": "13.4-korvil",
-  "conteudo_versionCode": 125,
+  "versionCode": 126,
+  "versionName": "13.5-korvil",
+  "conteudo_versionCode": 126,
   "exige_apk_novo": true,
   "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde."
 }

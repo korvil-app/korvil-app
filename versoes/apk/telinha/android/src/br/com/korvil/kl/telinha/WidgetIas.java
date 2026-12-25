@@ -78,8 +78,9 @@ final class WidgetIas {
                             desenhar(c, nome, cor, pct));
                 }
                 if (idNome != 0) {
-                    views.setTextViewText(idNome, nome + "\n"
-                            + String.format(Locale.ROOT, "%.0f%%", pct));
+                    views.setTextViewText(idNome, nome + " "
+                            + String.format(Locale.ROOT, "%.0f%%", pct)
+                            + "\n" + (ia.length > 1 ? ia[1] : ""));
                 }
             }
         } catch (Exception ignorado) { }
