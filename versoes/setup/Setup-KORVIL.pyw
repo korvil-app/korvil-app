@@ -42,7 +42,7 @@ def atualizar(abrir=True):
     nova = int(pc.get("versionCode", 0))
     atual = versao_instalada()
     if nova <= atual and PROGRAMA.exists():
-        return f"Ja esta na versao mais nova (v{atual}). Nada para baixar."
+        return f"Ja esta atualizado (V{atual})."
     try:
         codigo = baixar(pc.get("url_programa") or BASE_PC + "korvil-kai-pc.pyw").decode("utf-8")
         compile(codigo, "korvil-kai-pc.pyw", "exec")
@@ -71,7 +71,7 @@ def atualizar(abrir=True):
         return f"Atualizacao nao aplicada ({e}). Nada foi alterado."
     if abrir:
         subprocess.Popen([sys.executable, str(PROGRAMA)])
-    return f"Atualizado para v{nova} por cima, sem reinstalar. Configuracoes e chaves preservadas."
+    return ("Instalado" if atual==0 else "Atualizado")+f" V{nova}. Configuracoes e chaves preservadas."
 
 if __name__ == "__main__":
     resultado = atualizar(abrir="--sem-abrir" not in sys.argv)

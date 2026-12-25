@@ -1,68 +1,53 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Setup KORVIL — instalar / atualizar direto</title>
+<title>Setup KORVIL</title>
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
-.card{max-width:480px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:26px 20px;box-sizing:border-box}
-a.btn,button.btn{display:block;width:100%;margin-top:14px;padding:18px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer;box-sizing:border-box}
-a.sec,button.sec{background:#12203a;font-size:15px}
+.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:28px 20px;box-sizing:border-box}
+button.btn,a.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:19px;text-decoration:none;cursor:pointer;box-sizing:border-box}
+a.sec{background:#12203a;font-size:16px}
 #status{margin-top:16px;padding:14px;border-radius:14px;background:#07182b;border:1px solid #00f5d4;color:#c8fff4;font-weight:700;line-height:1.5;display:none}
-small{color:#9fb4d8;line-height:1.5}code{color:#00f5d4}</style></head>
-<body><div class="card"><h1>⚡ Setup KORVIL</h1>
-<p>Instala ou atualiza <b>por cima</b>, direto daqui.<br>Sem baixar APK separado, sem desinstalar.</p>
-<p id="ver"><small>Conferindo a versão no repositório…</small></p>
-<button class="btn" id="principal">📱 Instalar / Atualizar direto neste celular</button>
+#ver{color:#00f5d4;font-weight:800}</style></head>
+<body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">…</p>
+<button class="btn" id="principal">Instalar</button>
 <div id="status"></div>
-<button class="btn sec" id="direto">⬇ Não abriu nada? Instalar direto agora</button>
-<a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Setup do computador (só 1ª vez)</a>
-<a class="btn sec" href="../">Ver todas as versões</a>
-<p><small>Como funciona: o botão abre o KORVIL já instalado e ele atualiza
-sozinho por cima. Se o teu KORVIL é de versão antiga e não abre pelo link,
-esta página percebe e <b>prepara a instalação direta sozinha</b> — aí é só
-tocar no arquivo baixado e confirmar <b>Instalar</b> (esse toque é regra do
-Android, ninguém tira). Atualiza por cima: configurações, chaves e cofre
-continuam. Depois disso, nunca mais precisa baixar nada: atualiza sozinho.</small></p>
+<a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Computador</a>
 </div><script>
-var statusEl=document.getElementById('status');
+var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
 function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
+var versaoNova=0;
 fetch('setup.json').then(function(r){return r.json();}).then(function(s){
- document.getElementById('ver').innerHTML='<small>Versão atual no repositório: <code>v'+s.versionCode+' · '+s.versionName+'</code> (celular + PC sincronizados)</small>';
-}).catch(function(){document.getElementById('ver').innerHTML='<small>Sem internet para conferir agora.</small>';});
+ versaoNova=s.versionCode;
+ document.getElementById('ver').textContent='V'+s.versionCode;
+}).catch(function(){document.getElementById('ver').textContent='';});
+// Reconhece instalado quando o navegador permite; senão o clique resolve.
+if(navigator.getInstalledRelatedApps){
+ navigator.getInstalledRelatedApps().then(function(apps){
+  if(apps && apps.length) btn.textContent='Atualizar';
+ }).catch(function(){});
+}
 var preparando=false;
-async function prepararInstalacao(){
+async function preparar(){
  if(preparando)return; preparando=true;
- mostrar('Preparando a instalação direta… aguarda um pouquinho.');
+ mostrar('Preparando…');
  try{
   var s=await (await fetch('setup.json')).json();
   var b64=await (await fetch('../apk/telinha/'+s.celular.apk)).text();
   var bin=atob(b64.trim()); var bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a'); a.href=url; a.download='korvil.apk';
-  document.body.appendChild(a); a.click(); a.remove();
-  mostrar('✅ Pronto! Toca no arquivo baixado (na notificação ou em Downloads) e confirma INSTALAR. Ele atualiza por cima do KORVIL que já está aí — não desinstala nada e não perde configurações nem chaves.');
- }catch(err){
-  preparando=false;
-  mostrar('❌ Não consegui preparar agora. Confere a internet e toca no botão de novo.');
- }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  a.download='korvil.apk'; document.body.appendChild(a); a.click(); a.remove();
+  mostrar('✅ Toca no arquivo baixado e confirma INSTALAR. Atualiza por cima, sem perder nada.');
+ }catch(e){preparando=false;mostrar('❌ Confere a internet e toca de novo.');}
 }
-document.getElementById('direto').addEventListener('click',prepararInstalacao);
-if(new URLSearchParams(location.search).get('instalar')==='1'){
- mostrar('Teu KORVIL é de versão antiga e não abriu pelo link. Preparando a instalação direta…');
- prepararInstalacao();
-}
-document.getElementById('principal').addEventListener('click',function(){
- mostrar('Abrindo o KORVIL instalado para atualizar por cima…');
+if(new URLSearchParams(location.search).get('instalar')==='1') preparar();
+btn.addEventListener('click',function(){
+ mostrar('Abrindo o KORVIL…');
  var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
- var intent='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
  var abriu=false;
  document.addEventListener('visibilitychange',function(){if(document.hidden)abriu=true;});
  window.addEventListener('pagehide',function(){abriu=true;});
- location.href=intent;
- setTimeout(function(){
-  if(!abriu && !document.hidden){
-   mostrar('Não abriu pelo link (versão antiga). Preparando a instalação direta…');
-   prepararInstalacao();
-  }
- },2500);
+ location.href='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
+ setTimeout(function(){if(!abriu&&!document.hidden)preparar();},2500);
 });
 </script></body></html>
