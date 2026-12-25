@@ -29,20 +29,15 @@
       body{
         margin:0;color:var(--text);
         font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-        background:#eef0f2;
-        background-image:radial-gradient(#d4d9de 1px,transparent 1px);
-        background-size:22px 22px;
-        min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-        padding:14px 12px max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+        background:#000;
+        min-height:100dvh;display:block;padding:0;overflow:hidden;
       }
       /* Quadro branco: o app externo inteiro, menorzinho, dentro da moldura */
       .board{
-        width:min(980px,100%);background:#fff;border-radius:26px;padding:10px;
-        box-shadow:0 18px 50px rgba(15,23,32,.22),0 2px 8px rgba(15,23,32,.12);
+        width:100%;height:100dvh;background:#000;border-radius:0;padding:0;box-shadow:none;
       }
       .app{
-        position:relative;background:var(--bg);border-radius:18px;overflow:hidden;
-        height:min(760px,calc(100dvh - 128px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));min-height:480px;
+        position:relative;background:#000;border-radius:0;overflow:hidden;height:100dvh;min-height:0;
       }
       .board-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;width:min(980px,100%);margin-top:10px}
       .board-tools button{
@@ -627,8 +622,8 @@
       /* Centro da animação na mesma direção do ícone da barra superior,
          inteira e sem bloquear os cliques da lateral */
       #karaPanel figure{margin:0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;transform:translateX(calc(-1 * (var(--rail-w) + var(--names-w)) / 2))}
-      #karaPanel img{min-height:0;max-width:100%;max-height:calc(100% - 24px);object-fit:contain;border-radius:14px;border:1px solid #1e3a5f}
-      #karaPanel figcaption{margin-top:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+      #karaPanel img{min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;border:1px solid #1e3a5f}
+      #karaPanel figcaption{display:none}
       .corpo-fig svg{height:100%;width:auto;max-width:100%;display:block}
 
       @media (max-width:900px){
@@ -733,6 +728,8 @@
       </div>
       <button id="saveDlBtn" type="button" role="menuitem">Salvar tela como está<small>Baixar o arquivo completo, com a tela do jeito que está</small></button>
       <button id="saveCpBtn" type="button" role="menuitem">Copiar código completo<small>Copiar todo o código, com a tela do jeito que está</small></button>
+      <button id="menuUndoBtn" type="button" role="menuitem">Desfazer</button>
+      <button id="menuRedoBtn" type="button" role="menuitem">Refazer</button>
     </div>
 
     <aside class="rail" id="rail" aria-label="Serviços"></aside>
@@ -864,7 +861,7 @@
 
     <!-- K-ARA: animações originais, exatamente como foram mandadas -->
     <section id="karaPanel" aria-label="Animação">
-      <figure><img id="animImg" src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="CORPO COM ARMADURA"><figcaption id="animCap">CORPO COM ARMADURA</figcaption></figure>
+      <figure><img id="animImg" src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="CORPO COM ARMADURA"><figcaption id="animCap"></figcaption></figure>
     </section>
 
     <section id="kaiPanel" aria-label="Chat do K-A.I" aria-hidden="true">
@@ -944,8 +941,8 @@
     <div class="toast" id="toast" role="status"></div>
     </div>
     </div>
-    <div class="board-hint">Arraste por cima dos ícones para rolar · segure um ícone parado para mover (menu ↔ quadro, nunca duplica) · toque rápido abre</div>
-    <div class="board-tools">
+    
+    <div class="board-tools" hidden aria-hidden="true" style="display:none!important">
       <button id="saveBtn" class="save-primary" type="button">Salvar</button>
       <button id="undoBtn" type="button">Desfazer</button>
       <button id="redoBtn" type="button">Refazer</button>
@@ -1523,7 +1520,7 @@
       + '</div>'
       + '</div>'
       + '<div class="rail-foot"><div class="ver">v-2026</div><div class="date" id="railDate"></div>'
-      + '<div class="install-btn">INSTALAR<br>APP</div></div>';
+      + '<div id="railInstallSlot"></div></div>';
 
       /* Sem barra de rolagem antiga: nada de trilha, barrinha nem
          botões ▲ ▼. Rolar é arrastando por cima dos ícones das IAs
@@ -3056,10 +3053,11 @@ function pedirChaves(){
   
 <!-- KORVIL V66: botao canto inferior esquerdo. No app instalado = Atualizar
      (proprio app atualiza por cima); no navegador sem app = Instalar certo. -->
-<button id="korvilInstalarAtualizar" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 18px rgba(0,229,255,.45);cursor:pointer">Instalar</button>
+<button id="korvilInstalarAtualizar" style="width:100%;margin-top:8px;padding:9px 4px;border:0;border-radius:10px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:.62rem;line-height:1.3;box-shadow:0 4px 14px rgba(0,229,255,.35);cursor:pointer">Instalar</button>
 <script>
 (function(){
  var btn=document.getElementById('korvilInstalarAtualizar');
+ var slot=document.getElementById('railInstallSlot'); if(slot&&btn)slot.appendChild(btn);
  var SETUP='https://korvil-app.github.io/korvil-app/versoes/setup/';
  var noApp=!!(window.KorvilApp&&KorvilApp.versaoInstalada);
  fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/setup.json')
@@ -3095,6 +3093,223 @@ try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.
 <script>(function(){/* V90 auditoria: cerebro/treinador/algoritmos/K-O.D offline automatico = PENDENTE por ordem dele (aguardar), nao construido agora alem do existente. Kai nao mexe sozinho: espelho/acoes so ao clicar/mandar. */
 try{localStorage.setItem('korvil-v90-pendente-cerebro-offline',JSON.stringify({estado:'pendente-aguardando-ordem',itens:['cerebro Alfa','treinador','algoritmos','K-O.D offline automatico']}));}catch(e){}
 })();</script>
+
+<!-- Clone: colar / arrastar imagens, salvo automaticamente no aparelho -->
+<style>
+#cloneGallery{position:fixed;left:8px;right:8px;bottom:calc(var(--tabbar-h,62px) + 8px);z-index:96;display:none;background:rgba(5,7,9,.97);border:1px solid rgba(0,229,255,.4);border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.7);max-height:62dvh}
+#cloneGallery.open{display:block}
+#cloneGallery .cg-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#cloneGallery .cg-head b{font-size:.8rem;letter-spacing:.06em;margin-right:auto}
+#cloneGallery .cg-head button{background:#0a1626;border:1px solid rgba(0,229,255,.35);color:#dff6ff;border-radius:999px;padding:6px 10px;font-size:.68rem;font-weight:700;min-height:32px;cursor:pointer}
+#cloneGallery .cg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;overflow-y:auto;max-height:calc(62dvh - 58px)}
+#cloneGallery figure{margin:0;position:relative}
+#cloneGallery img{width:100%;height:92px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,229,255,.25);display:block;cursor:pointer;background:#000}
+#cloneGallery figcaption{font-size:.58rem;color:#9aa3ab;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cloneGallery .cg-del{position:absolute;top:4px;right:4px;width:24px;height:24px;min-height:24px;border-radius:50%;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;cursor:pointer}
+#cloneGallery .cg-empty{color:#9aa3ab;font-size:.78rem;padding:14px 4px;text-align:center}
+#cloneDrop{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(0,0,0,.82);border:3px dashed rgba(0,229,255,.8);color:#dff6ff;font-weight:800;font-size:1.05rem;pointer-events:none}
+#cloneDrop.on{display:grid}
+#cloneView{position:fixed;inset:0;z-index:121;display:none;place-items:center;background:rgba(0,0,0,.94);padding:14px}
+#cloneView.open{display:grid}
+#cloneView img{max-width:100%;max-height:92dvh;border-radius:12px;border:1px solid rgba(0,229,255,.4)}
+</style>
+<script>
+(function(){
+if(window.__cloneImagens)return;window.__cloneImagens=1;
+var bar=document.querySelector('.tabbar'),kaiMini=document.getElementById('kaiMini');
+var input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=true;input.hidden=true;
+var gal=document.createElement('section');gal.id='cloneGallery';gal.setAttribute('aria-label','Imagens salvas');
+gal.innerHTML='<div class="cg-head"><b>Imagens salvas</b>'
+ +'<button type="button" id="cgDl">Baixar completo</button>'
+ +'<button type="button" id="cgCp">Copiar código</button>'
+ +'<button type="button" id="cgClose">Fechar</button></div>'
+ +'<div class="cg-grid" id="cgGrid"><div class="cg-empty">Cola ou arrasta uma imagem pra cá. Salva automaticamente neste aparelho.</div></div>';
+var drop=document.createElement('div');drop.id='cloneDrop';drop.textContent='Solta a imagem aqui';
+var view=document.createElement('div');view.id='cloneView';view.innerHTML='<img alt="Imagem salva">';
+document.body.appendChild(gal);document.body.appendChild(drop);document.body.appendChild(view);document.body.appendChild(input);
+/* IndexedDB: salva no aparelho, sem botão salvar */
+var dbp=new Promise(function(res,rej){
+ var rq=indexedDB.open('korvil-clone-imagens',1);
+ rq.onupgradeneeded=function(){rq.result.createObjectStore('imgs',{keyPath:'id'});};
+ rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){rej(rq.error);};});
+function tx(mode,fn){return dbp.then(function(db){return new Promise(function(res,rej){
+ var t=db.transaction('imgs',mode),st=t.objectStore('imgs'),out;
+ try{out=fn(st);}catch(e){rej(e);return;}
+ t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out);};
+ t.onerror=function(){rej(t.error);};});});}
+function listar(){return tx('readonly',function(st){return st.getAll();}).then(function(a){
+ return (a||[]).sort(function(x,y){return y.quando-x.quando;});});}
+function toast(m){if(window.showToast)showToast(m);}
+function render(){
+ listar().then(function(imgs){
+  var g=document.getElementById('cgGrid');g.innerHTML='';
+  if(!imgs.length){g.innerHTML='<div class="cg-empty">Cola ou arrasta uma imagem pra cá. Salva automaticamente neste aparelho.</div>';return;}
+  imgs.forEach(function(im){
+   var f=document.createElement('figure');
+   var img=document.createElement('img');img.src=im.data;img.alt=im.nome||'Imagem salva';
+   img.addEventListener('click',function(){view.querySelector('img').src=im.data;view.classList.add('open');});
+   var del=document.createElement('button');del.type='button';del.className='cg-del';del.textContent='✕';del.title='Remover esta imagem';
+   del.addEventListener('click',function(){tx('readwrite',function(st){st.delete(im.id);}).then(render);});
+   var cap=document.createElement('figcaption');cap.textContent=im.nome||'imagem';
+   f.appendChild(img);f.appendChild(del);f.appendChild(cap);g.appendChild(f);});
+ }).catch(function(){toast('Não consegui ler as imagens salvas neste aparelho.');});}
+function salvarArquivos(files){
+ var imgs=[].filter.call(files||[],function(f){return f&&/^image\//.test(f.type);});
+ if(!imgs.length)return false;
+ var feitos=0;
+ imgs.forEach(function(f){
+  var r=new FileReader();
+  r.onload=function(){
+   var item={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),nome:f.name||'imagem colada',data:r.result,quando:Date.now(),onscreen:true,px:Math.round(innerWidth*.25),py:Math.round(innerHeight*.22),w:Math.round(Math.min(320,innerWidth*.6)),h:Math.round(Math.min(320,innerHeight*.4))};
+   tx('readwrite',function(st){st.put(item);}).then(function(){
+    feitos++;render();
+    if(feitos===imgs.length)toast(imgs.length>1?imgs.length+' imagens salvas automaticamente.':'Imagem salva automaticamente.');
+   }).catch(function(){toast('Não consegui salvar a imagem neste aparelho.');});};
+  r.readAsDataURL(f);});
+ return true;}
+document.getElementById('cgClose').addEventListener('click',function(){gal.classList.remove('open');});
+document.getElementById('cgDl').addEventListener('click',function(){var b=document.getElementById('saveDlBtn')||document.getElementById('dlBtn');if(b)b.click();});
+document.getElementById('cgCp').addEventListener('click',function(){var b=document.getElementById('saveCpBtn')||document.getElementById('cpBtn');if(b)b.click();});
+input.addEventListener('change',function(){salvarArquivos(input.files);input.value='';});
+function arquivosDe(dt){
+ var out=[],vistos=[];
+ function add(f){if(f&&/^image\//.test(f.type||'')&&vistos.indexOf(f)<0){vistos.push(f);out.push(f);}}
+ if(!dt)return out;
+ [].forEach.call(dt.files||[],add);
+ [].forEach.call(dt.items||[],function(it){
+  if(it&&it.kind==='file'&&/^image\//.test(it.type||'')){try{add(it.getAsFile());}catch(e){}}});
+ return out;}
+function salvarUrlImagem(url){
+ if(!url||!/^https?:|^data:image\//i.test(url))return false;
+ if(/^data:image\//i.test(url)){
+  var item={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),nome:'imagem colada',data:url,quando:Date.now(),onscreen:true,px:Math.round(innerWidth*.25),py:Math.round(innerHeight*.22),w:Math.round(Math.min(320,innerWidth*.6)),h:Math.round(Math.min(320,innerHeight*.4))};
+  tx('readwrite',function(st){st.put(item);}).then(function(){render();toast('Imagem salva automaticamente.');});
+  return true;}
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+  if(!/^image\//.test(b.type))throw 0;
+  salvarArquivos([new File([b],'imagem arrastada',{type:b.type})]);
+ }).catch(function(){toast('Essa imagem da página não deixou baixar direto. Cola ela aqui.');});
+ return true;}
+function urlDe(dt){
+ if(!dt)return '';
+ var u='';try{u=dt.getData('text/uri-list')||dt.getData('text/plain')||'';}catch(e){}
+ u=(u||'').split(/\r?\n/).filter(function(x){return x&&x[0]!=='#';})[0]||'';
+ if(/\.(png|jpe?g|gif|webp|avif|bmp|svg)(\?|#|$)/i.test(u))return u.trim();
+ try{var h=dt.getData('text/html')||'';var m=h.match(/<img[^>]+src=["']([^"']+)["']/i);if(m)return m[1];}catch(e){}
+ return '';}
+/* Qualquer lugar da tela: captura antes dos outros campos/handlers */
+window.addEventListener('paste',function(e){
+ var imgs=arquivosDe(e.clipboardData);
+ if(imgs.length&&salvarArquivos(imgs)){e.preventDefault();e.stopPropagation();return;}
+ var u=urlDe(e.clipboardData);
+ if(u&&salvarUrlImagem(u)){e.preventDefault();e.stopPropagation();}},true);
+var dragN=0;
+window.addEventListener('dragenter',function(e){
+ var t=e.dataTransfer&&e.dataTransfer.types;
+ if(t&&([].indexOf.call(t,'Files')>=0||[].indexOf.call(t,'text/html')>=0||[].indexOf.call(t,'text/uri-list')>=0)){dragN++;drop.classList.add('on');}},true);
+window.addEventListener('dragleave',function(e){if(!e.relatedTarget){dragN=0;drop.classList.remove('on');}},true);
+window.addEventListener('dragover',function(e){e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';},true);
+window.addEventListener('drop',function(e){e.preventDefault();e.stopPropagation();dragN=0;drop.classList.remove('on');
+ var imgs=arquivosDe(e.dataTransfer);
+ if(imgs.length){salvarArquivos(imgs);return;}
+ var u=urlDe(e.dataTransfer);
+ if(u)salvarUrlImagem(u);},true);
+view.addEventListener('click',function(){view.classList.remove('open');});
+render();
+})();
+</script>
+
+<!-- Clone exemplo dele: INSTALAR APP esquerda, v-2026 ao lado, Celular/Computador meio da barra, Fala/Kai direita, nada embaixo -->
+<style>
+html,body{background:#000!important;overflow:hidden!important}
+body{padding:0!important}
+.board,.app{width:100%!important;height:100dvh!important;background:#000!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.board-hint,.board-tools,#v90SetaBaixo{display:none!important}
+/* lateral esquerda: icones continuam embaixo, rolagem vertical ate a barra */
+.rail{bottom:var(--tabbar-h)!important;padding-bottom:0!important}
+.rail-scroll-wrap{flex:1!important;min-height:0!important}
+.rail-list{overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:14px!important;scrollbar-width:none}
+.rail-foot{display:none!important}
+/* barra inferior igual exemplo */
+.tabbar{align-items:center!important;gap:6px!important;padding:4px 6px!important;background:#000!important;border-top:1px solid rgba(0,229,255,.35)!important}
+.tab-spacer{display:none!important}
+.clone-tab-spacer{flex:1 1 8px;min-width:2px}
+#cloneInstallWrap{display:flex!important;align-items:stretch!important;gap:8px!important;flex:none!important;height:46px!important}
+#korvilInstalarAtualizar{width:118px!important;height:46px!important;margin:0!important;padding:4px 8px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#19b8e6,#0e7fd6)!important;color:#fff!important;font-weight:900!important;font-size:.72rem!important;line-height:1.15!important;letter-spacing:.04em!important;box-shadow:0 4px 14px rgba(14,127,214,.35)!important;cursor:pointer!important}
+#cloneVerWrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:72px!important;padding:2px 8px!important;background:#070809!important;border-radius:8px!important}
+#cloneVerWrap .ver{font-size:.72rem!important;font-weight:800!important;color:#e8edf0!important;line-height:1.2!important}
+#cloneVerWrap .date{font-size:.66rem!important;color:#9aa3ab!important;line-height:1.2!important}
+/* Celular/Computador no meio da barra */
+#v87Dev{position:static!important;transform:none!important;display:flex!important;gap:4px!important;padding:0!important;border:0!important;background:transparent!important;flex:none!important}
+#v87Dev button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:74px!important;height:46px!important;min-height:46px!important;padding:3px 4px!important;border-radius:8px!important;background:#07131d!important;border:1px solid rgba(0,229,255,.35)!important;color:#cfeef8!important;font-size:.62rem!important;font-weight:800!important}
+#v87Dev button svg{width:17px!important;height:17px!important}
+#v87Dev button.on{background:#0d2f47!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.7),0 0 10px rgba(0,229,255,.25)!important}
+#cloneAttach{width:38px!important;height:42px!important;min-height:42px!important;margin:0!important;flex:none!important}
+#kaiMini{margin:0!important;width:min(300px,30vw)!important;height:44px!important;flex:0 1 auto!important}
+.tab-btn[data-tab="kai"]{width:58px!important;flex:none!important}
+/* octaedro azul topo direito, sem mexer na funcao */
+#karaTop .v87-face{stroke:rgba(140,220,255,.75)!important}
+#karaTop .v87-octa-svg{filter:drop-shadow(0 0 7px rgba(0,160,255,.75))!important}
+@media (max-width:700px){
+ .tabbar{gap:3px!important;padding:4px 3px!important}
+ #cloneInstallWrap{gap:4px!important;height:44px!important}
+ #korvilInstalarAtualizar{width:66px!important;height:44px!important;font-size:.54rem!important;padding:2px!important}
+ #cloneVerWrap{min-width:42px!important;padding:2px 3px!important}
+ #cloneVerWrap .ver{font-size:.56rem!important}#cloneVerWrap .date{font-size:.54rem!important}
+ #v87Dev button{width:50px!important;height:44px!important;min-height:44px!important;font-size:.52rem!important}
+ #cloneAttach{display:none!important}
+ #kaiMini{width:auto!important;flex:1 1 64px!important;min-width:58px!important;height:42px!important;padding:0 9px!important;font-size:.68rem!important}
+ .tab-btn[data-tab="kai"]{width:46px!important}
+}
+</style>
+<script>
+(function(){
+if(window.__cloneExemplo)return;window.__cloneExemplo=1;
+var bar=document.querySelector('.tabbar');if(!bar)return;
+var dev=document.getElementById('v87Dev');
+var attach=document.getElementById('cloneAttach');
+var kaiMini=document.getElementById('kaiMini');
+var kaiTab=document.getElementById('kaiTab');
+var install=document.getElementById('korvilInstalarAtualizar');
+var foot=document.querySelector('.rail-foot');
+var wrap=document.createElement('div');wrap.id='cloneInstallWrap';
+var verWrap=document.createElement('div');verWrap.id='cloneVerWrap';
+if(foot){
+ var ver=foot.querySelector('.ver'),date=foot.querySelector('.date');
+ if(ver)verWrap.appendChild(ver);
+ if(date)verWrap.appendChild(date);
+}
+if(install)wrap.appendChild(install);
+wrap.appendChild(verWrap);
+function spacer(){var s=document.createElement('span');s.className='clone-tab-spacer';s.setAttribute('aria-hidden','true');return s;}
+bar.textContent='';
+bar.appendChild(wrap);
+if(attach)bar.appendChild(attach);
+bar.appendChild(spacer());
+if(dev)bar.appendChild(dev);
+bar.appendChild(spacer());
+if(kaiMini)bar.appendChild(kaiMini);
+if(kaiTab)bar.appendChild(kaiTab);
+function rotulo(){
+ if(!install)return;
+ var t=(install.textContent||'').trim();
+ if(t!=='INSTALAR APP'&&/^Instalar/i.test(t)){install.title=t;install.textContent='INSTALAR APP';}
+ else if(t!=='ATUALIZAR'&&/^Atualizar/i.test(t)){install.title=t;install.textContent='ATUALIZAR';}
+ else if(t!=='ATUALIZADO'&&/^Atualizado/i.test(t)){install.title=t;install.textContent='ATUALIZADO';}
+}
+rotulo();
+if(install&&window.MutationObserver){
+ new MutationObserver(rotulo).observe(install,{childList:true,characterData:true,subtree:true});
+}
+/* octaedro azul: so cor das faces, funcao igual */
+var octa=document.getElementById('karaTop');
+if(octa){
+ octa.querySelectorAll('stop').forEach(function(st,i){
+  st.setAttribute('stop-color',['#7dd7ff','#0e7fd6','#19b8e6','#063a63','#4fc3ff','#0a4d80','#2aa9e0','#052f4d'][i%8]);
+ });
+}
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -3746,5 +3961,139 @@ body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.
 var d=document.createElement('div');d.id='v90SetaBaixo';d.textContent='▲';document.body.appendChild(d);
 try{var bc=new BroadcastChannel('korvil-espelho');bc.onmessage=function(e){if(e.data&&e.data.tipo==='korvil-espelho-pedido'&&window.showToast)showToast('Pedido de espelho recebido. Aceita uma vez: fica salvo pra sempre.');};}catch(e){}
 })();</script>
+<!-- Clone (copia): tela toda preta sem branco; barra inferior igual a
+     imagem: Celular/Computador dentro da barra a esquerda, mesma altura
+     do Fala comigo, Kai a direita; Instalar embaixo do v-2026. -->
+<style>
+html,body{background:#000!important}
+body{padding:0!important;overflow:hidden!important}
+.board{width:100%!important;height:100dvh!important;background:#000!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.app{height:100dvh!important;min-height:0!important;border-radius:0!important;background:#000!important}
+.board-hint,.board-tools{display:none!important}
+/* v-2026 + Instalar: embaixo do v-2026, acima da barra inferior */
+.rail-foot{bottom:6px!important;background:#070809!important;padding-bottom:2px}
+.rail-list{padding-bottom:118px!important}
+#korvilInstalarAtualizar{margin-top:6px!important;padding:7px 2px!important;font-size:.6rem!important}
+/* barra inferior: Celular/Computador dentro dela, Fala comigo + Kai direita */
+.tabbar{align-items:center!important;padding:0!important;gap:0!important}
+.tab-spacer{display:none!important}
+#v87Dev{position:static!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:auto!important;display:flex!important;gap:2px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;flex:none!important;margin-right:auto!important}
+#v87Dev button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:66px!important;height:42px!important;min-height:42px!important;padding:3px 2px!important;border-radius:4px!important;background:#0a1626!important;color:#9fc6d8!important;font-size:.56rem!important;font-weight:700!important;letter-spacing:0!important;line-height:1!important}
+#v87Dev button svg{width:16px!important;height:16px!important}
+#v87Dev button.on{background:#0d2f47!important;color:#dff6ff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.55)!important}
+#kaiMini{margin:10px 4px 10px auto!important;width:min(220px,34vw)!important;flex:1 1 auto!important;min-width:0!important}
+.tab-btn[data-tab="kai"]{width:62px!important;flex:none!important}
+#v90SetaBaixo{display:none!important}
+@media (max-width:640px){
+ #v87Dev button{width:58px!important;font-size:.52rem!important}
+}
+</style>
+<script>(function(){
+var u=document.getElementById('menuUndoBtn'),r=document.getElementById('menuRedoBtn');
+if(u)u.addEventListener('click',function(){var b=document.getElementById('undoBtn');if(b)b.click();});
+if(r)r.addEventListener('click',function(){var b=document.getElementById('redoBtn');if(b)b.click();});
+/* move Celular/Computador pra dentro da barra inferior, a esquerda */
+var dev=document.getElementById('v87Dev'),bar=document.querySelector('.tabbar');
+if(dev&&bar){
+  dev.querySelectorAll('[data-v87dev]').forEach(function(b){
+    var nome=b.getAttribute('data-v87dev')==='celular'?'Celular':'Computador';
+    b.setAttribute('aria-label',nome);b.title=nome;
+    var svg=b.querySelector('svg');
+    b.textContent='';if(svg)b.appendChild(svg);
+    var t=document.createElement('span');t.textContent=nome;b.appendChild(t);
+  });
+  bar.insertBefore(dev,bar.firstChild);
+}
+})();</script>
+<!-- Clone exemplo dele (final): sem Paint; INSTALAR APP esquerda, v-2026 ao lado, Celular/Computador meio, Fala/Kai direita, nada embaixo -->
+<style>
+html,body{background:#000!important;overflow:hidden!important}
+body{padding:0!important}
+.board,.app{width:100%!important;height:100dvh!important;background:#000!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.board-hint,.board-tools,#v90SetaBaixo{display:none!important}
+.rail{bottom:var(--tabbar-h)!important;padding-bottom:0!important}
+.rail-scroll-wrap{flex:1!important;min-height:0!important}
+.rail-list{overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:14px!important;scrollbar-width:none}
+.rail-foot{display:none!important}
+.tabbar{align-items:center!important;gap:6px!important;padding:4px 6px!important;background:#000!important;border-top:1px solid rgba(0,229,255,.35)!important}
+.tab-spacer{display:none!important}
+.clone-tab-spacer{flex:1 1 8px;min-width:2px}
+#cloneInstallWrap{display:flex!important;align-items:stretch!important;gap:8px!important;flex:none!important;height:46px!important}
+#korvilInstalarAtualizar{width:118px!important;height:46px!important;margin:0!important;padding:4px 8px!important;border:0!important;border-radius:10px!important;background:linear-gradient(135deg,#19b8e6,#0e7fd6)!important;color:#fff!important;font-weight:900!important;font-size:.72rem!important;line-height:1.15!important;letter-spacing:.04em!important;box-shadow:0 4px 14px rgba(14,127,214,.35)!important;cursor:pointer!important}
+#cloneVerWrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:72px!important;padding:2px 8px!important;background:#070809!important;border-radius:8px!important}
+#cloneVerWrap .ver{font-size:.72rem!important;font-weight:800!important;color:#e8edf0!important;line-height:1.2!important}
+#cloneVerWrap .date{font-size:.66rem!important;color:#9aa3ab!important;line-height:1.2!important}
+#v87Dev{position:static!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;z-index:auto!important;display:flex!important;gap:4px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;flex:none!important;margin:0!important}
+#v87Dev button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:74px!important;height:46px!important;min-height:46px!important;padding:3px 4px!important;border-radius:8px!important;background:#07131d!important;border:1px solid rgba(0,229,255,.35)!important;color:#cfeef8!important;font-size:.62rem!important;font-weight:800!important;letter-spacing:0!important;line-height:1!important}
+#v87Dev button svg{width:17px!important;height:17px!important}
+#v87Dev button.on{background:#0d2f47!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.7),0 0 10px rgba(0,229,255,.25)!important}
+#cloneAttach{width:38px!important;height:42px!important;min-height:42px!important;margin:0!important;flex:none!important}
+#kaiMini{margin:0!important;width:min(300px,30vw)!important;height:44px!important;flex:0 1 auto!important}
+.tab-btn[data-tab="kai"]{width:58px!important;flex:none!important}
+#karaTop .v87-face{stroke:rgba(140,220,255,.75)!important}
+#karaTop .v87-octa-svg{filter:drop-shadow(0 0 7px rgba(0,160,255,.75))!important}
+@media (max-width:700px){
+ .tabbar{gap:3px!important;padding:4px 3px!important}
+ #cloneInstallWrap{gap:4px!important;height:44px!important}
+ #korvilInstalarAtualizar{width:66px!important;height:44px!important;font-size:.54rem!important;padding:2px!important}
+ #cloneVerWrap{min-width:42px!important;padding:2px 3px!important}
+ #cloneVerWrap .ver{font-size:.56rem!important}#cloneVerWrap .date{font-size:.54rem!important}
+ #v87Dev button{width:50px!important;height:44px!important;min-height:44px!important;font-size:.52rem!important}
+ #cloneAttach{display:none!important}
+ .clone-sem-anexar{width:30px!important;height:38px!important}
+ #kaiMini{width:auto!important;flex:1 1 64px!important;min-width:58px!important;height:42px!important;padding:0 9px!important;font-size:.68rem!important}
+ .tab-btn[data-tab="kai"]{width:46px!important}
+}
+</style>
+<script>
+(function(){
+var bar=document.querySelector('.tabbar');if(!bar)return;
+var dev=document.getElementById('v87Dev');
+var attach=document.getElementById('cloneAttach');
+var kaiMini=document.getElementById('kaiMini');
+var kaiTab=document.getElementById('kaiTab');
+var install=document.getElementById('korvilInstalarAtualizar');
+var wrap=document.getElementById('cloneInstallWrap');
+if(!wrap){wrap=document.createElement('div');wrap.id='cloneInstallWrap';}
+var verWrap=document.getElementById('cloneVerWrap');
+if(!verWrap){
+ verWrap=document.createElement('div');verWrap.id='cloneVerWrap';
+ var foot=document.querySelector('.rail-foot');
+ if(foot){var ver=foot.querySelector('.ver'),date=foot.querySelector('.date');
+  if(ver)verWrap.appendChild(ver);if(date)verWrap.appendChild(date);}
+ if(!verWrap.children.length)verWrap.innerHTML='<span class="ver">v-2026</span><span class="date">25/12</span>';
+}
+if(install&&install.parentNode!==wrap)wrap.appendChild(install);
+if(verWrap.parentNode!==wrap)wrap.appendChild(verWrap);
+if(dev)dev.querySelectorAll('[data-v87dev]').forEach(function(b){
+ var nome=b.getAttribute('data-v87dev')==='celular'?'Celular':'Computador';
+ b.setAttribute('aria-label',nome);
+ var svg=b.querySelector('svg');b.textContent='';if(svg)b.appendChild(svg);
+ var t=document.createElement('span');t.textContent=nome;b.appendChild(t);});
+function spacer(){var s=document.createElement('span');s.className='clone-tab-spacer';s.setAttribute('aria-hidden','true');return s;}
+bar.textContent='';
+bar.appendChild(wrap);
+if(attach)attach.remove();
+var semAnexar=document.createElement('span');semAnexar.setAttribute('aria-hidden','true');semAnexar.className='clone-sem-anexar';semAnexar.style.cssText='width:38px;height:42px;flex:none';bar.appendChild(semAnexar);
+bar.appendChild(spacer());
+if(dev)bar.appendChild(dev);
+bar.appendChild(spacer());
+if(kaiMini)bar.appendChild(kaiMini);
+if(kaiTab)bar.appendChild(kaiTab);
+function rotulo(){
+ if(!install)return;
+ var t=(install.textContent||'').trim();
+ if(t!=='INSTALAR APP'&&/^Instalar/i.test(t)){install.title=t;install.textContent='INSTALAR APP';}
+ else if(t!=='ATUALIZAR'&&/^Atualizar/i.test(t)){install.title=t;install.textContent='ATUALIZAR';}
+ else if(t!=='ATUALIZADO'&&/^Atualizado/i.test(t)){install.title=t;install.textContent='ATUALIZADO';}
+}
+rotulo();
+if(install&&window.MutationObserver)new MutationObserver(rotulo).observe(install,{childList:true,characterData:true,subtree:true});
+var octa=document.getElementById('karaTop');
+if(octa)octa.querySelectorAll('stop').forEach(function(st,i){
+ st.setAttribute('stop-color',['#7dd7ff','#0e7fd6','#19b8e6','#063a63','#4fc3ff','#0a4d80','#2aa9e0','#052f4d'][i%8]);});
+})();
+</script>
 </body>
+
 </html>
