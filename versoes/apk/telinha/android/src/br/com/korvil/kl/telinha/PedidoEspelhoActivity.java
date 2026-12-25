@@ -7,43 +7,30 @@ import android.media.projection.MediaProjectionManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.security.MessageDigest;
 
-/** V78: pedido de espelhamento vindo do PC portatil (sem instalar no PC).
- * Ele digita no PC qualquer senha, o pedido chega aqui, ele digita a
- * MESMA senha neste celular: bateu, conecta e transmite a tela nativa
- * real; errou, recusa. Senha nunca em claro na rede: so hash SHA-256. */
+/** V79: pedido de espelhamento vindo do PC portatil (sem instalar no PC).
+ * A senha ja foi digitada no PC e veio igual (so hash). Aqui e SO clicar
+ * ATIVAR, sem digitar senha de novo. A conexao fica salva pra sempre
+ * neste celular (hash), entao nas proximas vezes e so ATIVAR de novo. */
 public class PedidoEspelhoActivity extends Activity {
     private static final int REQ_TELA = 7801;
-    private String pedidoId = "", hashEsperado = "", nomePc = "PC";
-    private EditText campo;
+    private String pedidoId = "", nomePc = "PC";
+    private boolean conhecido;
     private TextView status;
     private Button controlinho;
-
-    static String hashSenha(String senha) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] d = md.digest(("KORVIL-ESPELHO-V78:" + senha).getBytes("UTF-8"));
-            StringBuilder sb = new StringBuilder();
-            for (byte b : d) sb.append(String.format("%02x", b));
-            return sb.toString();
-        } catch (Exception e) { return ""; }
-    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Intent i = getIntent();
         if (i != null) {
             pedidoId = i.getStringExtra("pedido_id") == null ? "" : i.getStringExtra("pedido_id");
-            hashEsperado = i.getStringExtra("senha_hash") == null ? "" : i.getStringExtra("senha_hash");
+            conhecido = i.getBooleanExtra("conhecido", false);
             nomePc = i.getStringExtra("nome_pc") == null ? "PC" : i.getStringExtra("nome_pc");
         }
         LinearLayout raiz = new LinearLayout(this);
@@ -58,20 +45,14 @@ public class PedidoEspelhoActivity extends Activity {
 
         TextView texto = new TextView(this);
         texto.setText("\n" + nomePc + " quer espelhar a tela deste celular.\n\n"
-                + "Digita aqui a MESMA senha que você digitou no PC:");
+                + (conhecido
+                    ? "✅ Conexão já salva: a senha já está igual.\nSó clica ATIVAR."
+                    : "A senha já veio igual do PC.\nSó clica ATIVAR — sem digitar nada aqui.\nA conexão fica salva pra sempre."));
         texto.setTextColor(Color.WHITE); texto.setTextSize(18);
         raiz.addView(texto);
 
-        campo = new EditText(this);
-        campo.setHint("Mesma senha do PC");
-        campo.setTextColor(Color.WHITE);
-        campo.setHintTextColor(Ui.PRATA);
-        campo.setTextSize(20);
-        campo.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        raiz.addView(campo);
-
-        Button conectar = Ui.botao(this, "✅ CONECTAR ESPELHADO");
-        conectar.setTextSize(19);
+        Button conectar = Ui.botao(this, "✅ ATIVAR ESPELHADO");
+        conectar.setTextSize(24);
         conectar.setOnClickListener(v -> confirmar());
         raiz.addView(conectar);
 
@@ -90,15 +71,9 @@ public class PedidoEspelhoActivity extends Activity {
     }
 
     private void confirmar() {
-        String senha = campo.getText().toString();
-        if (senha.isEmpty()) { status.setText("Digita a senha primeiro."); return; }
-        if (!hashSenha(senha).equals(hashEsperado)) {
-            status.setText("❌ Senha diferente da do PC. Não conectou. Confere e tenta de novo.");
-            return;
-        }
-        campo.setText("");
+        // V79: um toque so. Senha ja igual (hash veio do PC), sem digitar aqui.
         MeshKai.aceitarPedido(this, pedidoId);
-        status.setText("✅ Senha certa! Conectando… se o Android pedir, libera a captura de tela (só primeira vez).");
+        status.setText("✅ Ativado! Conexão salva pra sempre. Conectando… se o Android pedir, libera a captura de tela (só primeira vez).");
         if (TelaService.aoVivo) { conectado(); return; }
         MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
         startActivityForResult(mpm.createScreenCaptureIntent(), REQ_TELA);
@@ -116,13 +91,14 @@ public class PedidoEspelhoActivity extends Activity {
             else startService(servico);
             conectado();
         } else {
-            status.setText("Captura de tela não liberada: sem isso o PC não vê a tela. Toca em CONECTAR de novo e libera.");
+            status.setText("Captura de tela não liberada: sem isso o PC não vê a tela. Toca em ATIVAR de novo e libera.");
         }
     }
 
     private void conectado() {
         TelaService.espelhoPc = true;
-        status.setText("✅ Espelhando pro PC. Controlinho 📱💻 fica na tela pra parar.");
+        status.setText("✅ Espelhando pro PC. Tela do celular escura/quase apagada; tudo pelo PC. Controlinho 📱💻 pra parar.");
+        TelaService.escurecerCelular(this);
         mostrarControlinho();
         moveTaskToBack(true); // volta pra tela nativa real; ela e que vai pro PC
     }
@@ -152,6 +128,7 @@ public class PedidoEspelhoActivity extends Activity {
 
     private void pararEspelho() {
         TelaService.espelhoPc = false;
+        TelaService.restaurarBrilho(this);
         MeshKai.pararEspelho();
         Intent parar = new Intent(this, TelaService.class);
         parar.setAction(TelaService.ACAO_PARAR);

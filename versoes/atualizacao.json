@@ -11,18 +11,18 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 78,
-    "versionName": "8.7-korvil",
+    "versionCode": 79,
+    "versionName": "8.8-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v78.apk.b64",
+    "apk_b64": "korvil-v79.apk.b64",
     "sha256_apk": "0c5d4daa1a4afb9f66e1268c1cad4dcbce4b7c0a8fd476dbda632acdbf03949e",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 78,
-    "versionName": "8.7-korvil",
+    "versionCode": 79,
+    "versionName": "8.8-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 78,
-  "versionName": "8.7-korvil",
+  "versionCode": 79,
+  "versionName": "8.8-korvil",
   "notas": "KORVIL V78: espelhar celular no PC SEM instalar no PC e com senha. PC: abrir o arquivo unico Espelhar-Celular-KORVIL.pyw (portatil, sem instalar, sem atalho, sem iniciar com o Windows, sem abrir sozinho/chat), digitar qualquer senha e clicar CONECTAR ESPELHADO: ele acha o celular no mesmo Wi-Fi e envia o pedido direto pro app do celular (so hash da senha). Celular: aparece Pedido de espelhamento do PC; digitar a MESMA senha conecta e transmite a tela nativa real; senha errada recusa. Liberar captura de tela/acessibilidade so primeira vez. Controlinho celular/computador sempre visivel pra parar. PC mostra tela ao vivo, clicar/arrastar toca no celular, Voltar/Inicio/Recentes, reconecta sozinho no mesmo Wi-Fi. Bluetooth nao espelha tela. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
 }

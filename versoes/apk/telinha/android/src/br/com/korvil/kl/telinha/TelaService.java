@@ -18,6 +18,9 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.provider.Settings;
 import android.util.Base64;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
@@ -35,6 +38,38 @@ public class TelaService extends Service {
     static volatile String ultimoFramePng; // V78 PC portatil sem Pillow (tkinter le PNG)
     static volatile boolean espelhoPc;
     static WebView webApp;
+    /** V79: celular escuro/quase apagado enquanto espelha no PC.
+     * Limite honesto do Android: com a tela REALMENTE desligada/bloqueada a
+     * captura (MediaProjection) congela e gesto de acessibilidade nao executa.
+     * O mais perto real: brilho no minimo + tela nao apagar sozinha durante o
+     * espelho; tudo que mexer no PC ja acontece no celular. Restaura ao parar. */
+    static void escurecerCelular(Context c) {
+        try {
+            if (!Settings.System.canWrite(c)) return;
+            SharedPreferences pr = c.getSharedPreferences("espelho_v79", Context.MODE_PRIVATE);
+            if (!pr.getBoolean("escurecido", false)) {
+                pr.edit().putBoolean("escurecido", true)
+                    .putInt("brilho", Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 128))
+                    .putInt("modo", Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE, 0))
+                    .putInt("timeout", Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 60000))
+                    .apply();
+            }
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE,
+                    Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 1);
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 3600000);
+        } catch (Exception ignorado) { }
+    }
+    static void restaurarBrilho(Context c) {
+        try {
+            SharedPreferences pr = c.getSharedPreferences("espelho_v79", Context.MODE_PRIVATE);
+            if (!pr.getBoolean("escurecido", false) || !Settings.System.canWrite(c)) return;
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, pr.getInt("brilho", 128));
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS_MODE, pr.getInt("modo", 0));
+            Settings.System.putInt(c.getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, pr.getInt("timeout", 60000));
+            pr.edit().putBoolean("escurecido", false).apply();
+        } catch (Exception ignorado) { }
+    }
     static WebView webTelinha;
 
     private MediaProjection projecao;
@@ -70,7 +105,7 @@ public class TelaService extends Service {
 
         DisplayMetrics dm = new DisplayMetrics();
         ((WindowManager) getSystemService(WINDOW_SERVICE)).getDefaultDisplay().getRealMetrics(dm);
-        int largura = 540;
+        int largura = 720; // V79 maior pra ver bem no PC, mesma proporcao da tela real, sem cortar
         int altura = Math.max(1, largura * dm.heightPixels / dm.widthPixels);
         leitor = ImageReader.newInstance(largura, altura, PixelFormat.RGBA_8888, 2);
         display = projecao.createVirtualDisplay("korvil-tela", largura, altura, dm.densityDpi,

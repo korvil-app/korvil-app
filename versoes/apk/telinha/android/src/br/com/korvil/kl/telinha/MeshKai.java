@@ -17,7 +17,7 @@ final class MeshKai{
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",78).put("instalado",true);o.put("modelo",Build.MODEL);
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",79).put("instalado",true);o.put("modelo",Build.MODEL);
   o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
@@ -55,7 +55,7 @@ final class MeshKai{
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|78|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|79|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -119,7 +119,7 @@ final class MeshKai{
   if(op.equals("renomear"))return f.renameTo(new java.io.File(f.getParent(),req.optString("nome")));
   if(op.equals("apagar")&&req.optBoolean("confirmado"))return f.delete();
   return false;}catch(Exception e){return false;}}
- // V78 pedido com senha: PC portatil (sem instalar) manda hash, celular confirma mesma senha
+ // V79 pedido: PC manda hash da senha; celular so TOCA ATIVAR (senha ja igual, sem digitar de novo); conexao salva pra sempre
  private static JSONObject pedidoEspelho(JSONObject req,Socket s)throws Exception{
   String hash=req.optString("senha_hash");JSONObject resp=new JSONObject();
   if(hash.length()!=64){resp.put("ok",false).put("erro","sem senha");return resp;}
@@ -131,6 +131,7 @@ final class MeshKai{
   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   i.putExtra("pedido_id",id);i.putExtra("senha_hash",hash);
   i.putExtra("nome_pc",req.optString("nome_pc","PC"));
+  i.putExtra("conhecido",hash.equals(p().getString("espelho_hash_salvo","")));
   try{app.startActivity(i);}catch(Exception e){
    // fundo pode bloquear abertura: notificacao tocavel com o pedido
    try{android.app.NotificationManager nm=(android.app.NotificationManager)app.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -139,12 +140,12 @@ final class MeshKai{
      android.app.PendingIntent.FLAG_UPDATE_CURRENT|android.app.PendingIntent.FLAG_IMMUTABLE);
     nm.notify(7801,new android.app.Notification.Builder(app,"tela")
      .setContentTitle("Pedido de espelhamento do PC")
-     .setContentText("Toca e digita a mesma senha do PC pra conectar.")
+     .setContentText("Toca e clica ATIVAR pra espelhar. Sem digitar senha de novo.")
      .setSmallIcon(android.R.drawable.ic_menu_view).setContentIntent(pi).setAutoCancel(true).build());
    }catch(Exception ignored){}
   }
   resp.put("ok",true).put("aguardando",true).put("pedido_id",id)
-      .put("resposta","Pedido enviado pro celular. Digita a mesma senha no app do celular.");
+      .put("resposta","Pedido enviado pro celular. So clica ATIVAR no celular (senha ja igual, conexao salva pra sempre).");
   return resp;}
  private static JSONObject statusPedido(JSONObject req)throws Exception{
   JSONObject resp=new JSONObject();String id=req.optString("pedido_id");
@@ -157,13 +158,18 @@ final class MeshKai{
  static void aceitarPedido(Context c,String id){
   if(!id.equals(p().getString("pedido_id","")))return;
   Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();
+  // V79: salva a conexao pra sempre (hash da senha + PC); nunca senha em claro
   p().edit().putString("token_aceito",p().getString("pedido_token",""))
+   .putString("espelho_hash_salvo",p().getString("pedido_hash",""))
+   .putBoolean("espelho_conexao_salva",true)
    .putString("pedido_status","aceito").apply();ligar(c);}
  static void recusarPedido(String id){
   if(id.equals(p().getString("pedido_id","")))
    p().edit().putString("pedido_status","recusado").apply();}
  static void pararEspelho(){
   TelaService.espelhoPc=false;
+  if(app!=null)TelaService.restaurarBrilho(app);
+  // para a sessao, mas a conexao salva (hash) fica pra sempre: proxima vez so ATIVAR
   p().edit().putString("pedido_status","parado").putString("token_aceito","").apply();}
  static String responder(Context c,String f,String original){
   boolean pedeModo=(f.contains("modo computador")||f.contains("modo pc"));

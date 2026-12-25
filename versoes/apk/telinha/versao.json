@@ -1,14 +1,14 @@
 {
-  "versionCode": 78,
-  "versionName": "8.7-korvil",
-  "apk": "korvil-v78.apk.b64",
+  "versionCode": 79,
+  "versionName": "8.8-korvil",
+  "apk": "korvil-v79.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "0c5d4daa1a4afb9f66e1268c1cad4dcbce4b7c0a8fd476dbda632acdbf03949e",
+  "sha256_apk": "4faff21e14995c4f6908789dace54d10263a33606aebcc3f4483c2c7d187c377",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V78: espelhar celular no PC SEM instalar no PC e com senha. PC: abrir o arquivo unico Espelhar-Celular-KORVIL.pyw (portatil, sem instalar, sem atalho, sem iniciar com o Windows, sem abrir sozinho/chat), digitar qualquer senha e clicar CONECTAR ESPELHADO: ele acha o celular no mesmo Wi-Fi e envia o pedido direto pro app do celular (so hash da senha). Celular: aparece Pedido de espelhamento do PC; digitar a MESMA senha conecta e transmite a tela nativa real; senha errada recusa. Liberar captura de tela/acessibilidade so primeira vez. Controlinho celular/computador sempre visivel pra parar. PC mostra tela ao vivo, clicar/arrastar toca no celular, Voltar/Inicio/Recentes, reconecta sozinho no mesmo Wi-Fi. Bluetooth nao espelha tela. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V79: espelho celular->PC um toque so. PC portatil sem instalar: senha qualquer so na primeira vez, pedido chega no celular e la e SO clicar ATIVAR (senha ja igual, sem digitar de novo); conexao salva pra sempre nos dois (so hash). PC mostra a interface real inteira do celular SEM CORTAR, mesma proporcao, janela grande + Tela cheia, clicar/arrastar toca no celular. Captura maior 720px. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v78.apk.b64"
+  "apk_b64": "korvil-v79.apk.b64"
 }

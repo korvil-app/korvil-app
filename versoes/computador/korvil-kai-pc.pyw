@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 78
-VERSION_NAME = "8.7-korvil"
+VERSION_CODE = 79
+VERSION_NAME = "8.8-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1171,7 +1171,7 @@ class KaiPC:
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — 📱 Celular espelhado V77"); win.geometry("420x760"); win.configure(bg="#050b14")
+        win.title("KORVIL — 📱 Celular espelhado V79"); win.geometry("540x980"); win.configure(bg="#050b14")
         topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
         self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
         self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
@@ -1183,7 +1183,9 @@ class KaiPC:
         def enviar(req):
             threading.Thread(target=lambda: _mesh_enviar(self.config,req),daemon=True).start()
         def rel(ev):
-            return (ev.x/max(1,tela.winfo_width()), ev.y/max(1,tela.winfo_height()))
+            iw=getattr(tela,"_iw",tela.winfo_width()); ih=getattr(tela,"_ih",tela.winfo_height())
+            ox=max(0,(tela.winfo_width()-iw)//2); oy=max(0,(tela.winfo_height()-ih)//2)
+            return (min(max((ev.x-ox)/max(1,iw),0),1), min(max((ev.y-oy)/max(1,ih),0),1))
         press={}
         def down(ev): press["p"]=rel(ev)
         def up(ev):
@@ -1207,8 +1209,8 @@ class KaiPC:
                             try:
                                 from PIL import Image,ImageTk
                                 import io
-                                im=Image.open(io.BytesIO(d)); im.thumbnail((400,620))
-                                foto=ImageTk.PhotoImage(im); tela.configure(image=foto); tela.image=foto
+                                im=Image.open(io.BytesIO(d)); im.thumbnail((520,880))  # V79 tela inteira, sem cortar, maior pra ver bem
+                                foto=ImageTk.PhotoImage(im); tela.configure(image=foto); tela.image=foto; tela._iw,tela._ih=im.width,im.height; tela._iw,tela._ih=im.width,im.height
                                 status.configure(text="📱 ao vivo — clicar/arrastar aqui toca no celular de verdade")
                             except Exception: pass
                         win.after(0,mostrar)
