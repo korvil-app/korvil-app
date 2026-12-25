@@ -1,30 +1,30 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 69,
-  "versionName": "7.8-korvil",
+  "versionCode": 70,
+  "versionName": "7.9-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 69,
-    "versionName": "7.8-korvil",
+    "versionCode": 70,
+    "versionName": "7.9-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v69.apk.b64",
-    "sha256_apk": "c2d44ee8b56f68a7ff92cefb927a26e25dd19bfcc4b65df18e86dc1f60c34006",
+    "apk": "korvil-v70.apk.b64",
+    "sha256_apk": "76fad997886e7d2aa325c26434a94af62c933d1636e202b1904d2b62847e6eb0",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 69,
-    "versionName": "7.8-korvil",
+    "versionCode": 70,
+    "versionName": "7.9-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v69.zip",
-    "sha256_zip": "9cace5fe15dee9173bcebb1396d9c82fff7bc1c1946bd5718a321621e604440d",
+    "zip": "korvil-kai-computador-v70.zip",
+    "sha256_zip": "6b22f611d8df1e2edf5caff346852f1889060229626d20271b18e469b5035446",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v69.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v70.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
   },
-  "notas": "KORVIL V69 celular+PC Ponte Kai->K-A.I: fala 'Kai, manda pro K-A.I criar tal coisa' e o comando entra numa fila salva nos dois (sincroniza pela Mesh), tenta executar no aparelho com as APIs dele + offline, status da fila por voz, 'copia fila do K-A.I'/'compartilha fila' deixa pronto pra colar no chat do K-A.I executar de verdade. Honesto: K-A.I aqui nao tem API propria, nenhuma API inventada, Kai nao manda sozinho pra ca. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "notas": "KORVIL V70 celular+PC Ponte arquivo texto no repositorio (tipo chat): 'Kai, manda pro K-A.I criar tal coisa' guarda na fila e envia a linha para versoes/ponte/comandos.txt usando o token GitHub do dono guardado SO no cofre do aparelho (caixa de chaves, nunca no codigo/repo/log; texto sem segredos). K-A.I le o arquivo, executa e responde em versoes/ponte/respostas.txt; 'Kai, respostas da ponte' le as ultimas. Sem token, nao envia e orienta colar na caixa de chaves; copia/compartilha fila continua. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }

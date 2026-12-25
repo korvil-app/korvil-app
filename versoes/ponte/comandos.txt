@@ -1,0 +1,5 @@
+# Ponte Kai -> K-A.I (chat por arquivo de texto) V70
+# O Kai (celular/PC) escreve aqui os comandos do dono, um por linha:
+# [data hora] [celular|computador] id | pendente | comando
+# O K-A.I le este arquivo, executa e responde em respostas.txt.
+# NUNCA colocar chave/token/senha aqui: segredo fica so no cofre do aparelho.

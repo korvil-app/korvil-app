@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 69
-VERSION_NAME = "7.8-korvil"
+VERSION_CODE = 70
+VERSION_NAME = "7.9-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -413,7 +413,7 @@ def ativacao_responder(config,texto,app=None):
 # ---------- v68 Rede Mesh + Sistema Espelho + controle remoto ----------
 import socket as _socket, uuid as _uuid
 
-# ---------- v69 ponte Kai -> K-A.I (sem API inventada) ----------
+# ---------- v70 ponte Kai -> K-A.I (sem API inventada) ----------
 def _ponte_linhas(config):
     return "\n".join("|".join([str(i.get(k,"")) for k in ("id","origem","estado","texto")]) for i in config.get("ponte_kai_v69",[]))
 def _mesclar_ponte(config,linhas):
@@ -426,10 +426,62 @@ def _mesclar_ponte(config,linhas):
 def _ponte_texto(config):
     pend=[i for i in config.get("ponte_kai_v69",[]) if i.get("estado")!="concluido"]
     if not pend: return "Fila do K-A.I vazia, Criador."
-    return "Comandos pro K-A.I (ponte Kai V69):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
+    return "Comandos pro K-A.I (ponte Kai V70):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
+
+# ---- v70: ponte arquivo texto no repositorio (tipo chat) ----
+# Kai escreve em versoes/ponte/comandos.txt; K-A.I le, executa e
+# responde em respostas.txt. Token GitHub so do cofre local.
+PONTE_REPO="korvil-app/korvil-app"; PONTE_ARQ="versoes/ponte/comandos.txt"
+def _sem_segredo(t):
+    return re.sub(r"(ghp_|github_pat_|gsk_|sk-ant-|sk-|AIza|xai-)[A-Za-z0-9_\-]{8,}","[chave escondida]",t or "")
+def _token_github(config):
+    for n,v in (config.get("chaves") or {}).items():
+        if isinstance(v,str) and (v.startswith(("ghp_","github_pat_")) or "github" in n.lower()):
+            return v
+    return ""
+def _ponte_enviar_repo(config):
+    token=_token_github(config)
+    if not token: return False
+    import urllib.request, base64 as _b64
+    api=f"https://api.github.com/repos/{PONTE_REPO}/contents/{PONTE_ARQ}"
+    def req(metodo,corpo=None):
+        r=urllib.request.Request(api,data=corpo,method=metodo,headers={
+            "Accept":"application/vnd.github+json","User-Agent":"KORVIL-Kai",
+            "Authorization":"Bearer "+token,"Content-Type":"application/json"})
+        with urllib.request.urlopen(r,timeout=20) as resp: return json.loads(resp.read().decode())
+    atual=""; sha=None
+    try:
+        o=req("GET"); sha=o.get("sha")
+        atual=_b64.b64decode(o.get("content","")).decode("utf-8","replace")
+    except Exception: pass
+    novo=atual; add=0
+    for i in config.get("ponte_kai_v69",[]):
+        if i.get("estado")=="concluido" or i.get("id") in atual: continue
+        novo+=f"[{time.strftime('%Y-%m-%d %H:%M')}] [{i.get('origem')}] {i.get('id')} | pendente | {_sem_segredo(i.get('texto',''))}\n"; add+=1
+    if not add: return True
+    corpo={"message":"Kai: comandos ponte V70","content":_b64.b64encode(novo.encode()).decode()}
+    if sha: corpo["sha"]=sha
+    req("PUT",json.dumps(corpo).encode()); return True
+def _ponte_ler_respostas():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{PONTE_REPO}/main/versoes/ponte/respostas.txt",timeout=15) as r:
+            txt=r.read().decode("utf-8","replace").strip()
+    except Exception: txt=""
+    if not txt: return "Ainda sem resposta do K-A.I no arquivo da ponte, Criador."
+    return "Respostas do K-A.I na ponte:\n"+"\n".join(txt.splitlines()[-5:])
 def ponte_responder(config,texto):
     f=normalizar(texto)
     if not any(k in f for k in ("k-a.i","k a i","ponte","fila de comando","fila do kai")): return None
+    if "resposta" in f: return _ponte_ler_respostas()
+    if any(k in f for k in ("repositorio","repo","arquivo")) or ("envia" in f and "ponte" in f):
+        if not _token_github(config):
+            return "Pra mandar pro arquivo do repositorio, cola teu token do GitHub na caixa de chaves (fica so no cofre deste PC, nunca no repo). Sem token eu guardo na fila e voce copia aqui."
+        try:
+            _ponte_enviar_repo(config)
+            return "Fila mandada pro arquivo versoes/ponte/comandos.txt do repositorio, Criador. O K-A.I le la, executa e responde em respostas.txt; fala 'respostas da ponte' pra eu ler."
+        except Exception:
+            return "Nao consegui mandar pro repositorio agora, Criador. A fila continua salva aqui; tenta de novo com internet."
     if "copia" in f or "copiar" in f:
         txt=_ponte_texto(config)
         try:
@@ -448,8 +500,10 @@ def ponte_responder(config,texto):
         return "Fala assim, Criador: Kai, manda pro K-A.I criar tal coisa. Eu guardo na fila, tento aqui com tuas APIs e offline, e a fila vai pronta pra colar la."
     config.setdefault("ponte_kai_v69",[]).append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente","texto":cmd})
     salvar_json(ARQ_CONFIG,config)
+    try: _ponte_enviar_repo(config)
+    except Exception: pass
     pend=sum(1 for i in config["ponte_kai_v69"] if i.get("estado")!="concluido")
-    return f"Guardado na fila pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Sem API dele eu nao mando sozinho; fala 'copia fila do K-A.I' e cola la."
+    return f"Guardado na fila pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Mandei pro arquivo do repositorio se o token do GitHub estiver no cofre; fala 'respostas da ponte' pra ler a resposta dele."
 
 MESH_UDP=47681; MESH_TCP=47682; _mesh_app=None
 def _mesh_codigo(config):
