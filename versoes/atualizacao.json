@@ -19,7 +19,7 @@
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
     "apk_b64": "korvil-v137.apk.b64",
     "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
-    "sha256_apk": "087af8f7d4181d57ab2809988f8c619bd60c8b770258f919e021197ca482bedf",
+    "sha256_apk": "e079fa41bd1fa15e6714bc2b1793218aa8749c025f72137c9de0cbf568906623",
     "apk": "korvil-v137.apk",
     "conteudo_versionCode": 137,
     "nativo_versionCode": 137,

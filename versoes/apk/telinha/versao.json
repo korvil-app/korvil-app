@@ -11,7 +11,7 @@
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "apk_b64": "korvil-v137.apk.b64",
   "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
-  "sha256_apk": "087af8f7d4181d57ab2809988f8c619bd60c8b770258f919e021197ca482bedf",
+  "sha256_apk": "e079fa41bd1fa15e6714bc2b1793218aa8749c025f72137c9de0cbf568906623",
   "migracao_unica": "Assinatura diferente da instalada: troca unica guiada no setup V97. Assinatura universal movel clonavel, nenhuma fixa. Da V97 em diante atualiza por cima.",
   "conteudo_versionCode": 137,
   "nativo_versionCode": 137,
