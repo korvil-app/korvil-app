@@ -24,9 +24,14 @@ public class KaiAcessibilidadeService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         instancia = this;
+        // v53: barra sobe p/ camada de acessibilidade (acima da cortina)
+        HologramaKorvil.removerBarra(this);
+        new Handler(Looper.getMainLooper()).postDelayed(
+                () -> HologramaKorvil.mostrarBarra(this), 300);
     }
 
     private String ultimoApp = "";
+    private long ultimaTrocaCortina;
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent evento) {
@@ -35,8 +40,42 @@ public class KaiAcessibilidadeService extends AccessibilityService {
         CharSequence pacote = evento.getPackageName();
         if (pacote == null) return;
         String app = pacote.toString();
-        if (app.equals(ultimoApp) || app.equals(getPackageName())) return;
+        // v53: cortina nativa (rosa) abriu arrastando o topo -> fecha
+        // ela e abre o painel KORVIL azul no lugar, sem sobrepor.
+        if (app.equals("com.android.systemui")
+                && NativoPermanente.ligada(this)
+                && !HologramaKorvil.painelAberto()
+                && System.currentTimeMillis() - ultimaTrocaCortina > 700) {
+            ultimaTrocaCortina = System.currentTimeMillis();
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                performGlobalAction(15); // DISMISS_NOTIFICATION_SHADE
+            } else {
+                performGlobalAction(GLOBAL_ACTION_BACK);
+            }
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    () -> HologramaKorvil.abrirPainelDireto(this), 220);
+            return;
+        }
+        // v40: foreground proprio = index sem bordas; qualquer outro
+        // pacote (tela inicial, app, navegador) = bordas + bolinha.
+        if (app.equals(getPackageName())) {
+            // So janela de Activity propria conta como "dentro do app";
+            // menu/bolinha overlay do proprio pacote nao esconde nada.
+            CharSequence classe = evento.getClassName();
+            if (classe != null && classe.toString().contains("Activity")) {
+                BordasNeon.entrarNoApp(this);
+            }
+            return;
+        }
+        BordasNeon.sairDoApp(this);
+        if (app.equals(ultimoApp)) return;
         ultimoApp = app;
+        // Acompanhamento da tela ao vivo, em silencio: guarda onde
+        // ele esta (dentro/fora dos apps) sem falar nada.
+        Automacoes.prefs(this).edit()
+                .putString("tela_atual", app)
+                .putLong("tela_atual_quando", System.currentTimeMillis())
+                .apply();
         Automacoes.disparar(this, "app aberto", app);
         // Modo foco automático: app da lista dele -> não perturbe.
         if (Automacoes.ajuste(this, "modo_foco", false)) {
@@ -269,6 +308,26 @@ public class KaiAcessibilidadeService extends AccessibilityService {
                         + ", Criador."));
     }
 
+    /** v58: setinha esquerda/direita = barra de rolagem vertical.
+     *  Arrastar a setinha p/ baixo rola a tela p/ baixo (e p/ cima
+     *  rola p/ cima), proporcional ao arrasto, sem abrir menu. */
+    static void rolarPorSetinha(float dyPx) {
+        KaiAcessibilidadeService s = instancia;
+        if (s == null || Math.abs(dyPx) < 24) return;
+        android.graphics.Point tela = new android.graphics.Point();
+        android.view.WindowManager wm = (android.view.WindowManager)
+                s.getSystemService(WINDOW_SERVICE);
+        wm.getDefaultDisplay().getRealSize(tela);
+        int x = tela.x / 2;
+        int meio = tela.y / 2;
+        int dist = (int) Math.min(tela.y * 0.45,
+                Math.abs(dyPx) * 2.2f);
+        // arrastou p/ baixo = ver mais abaixo: dedo sobe na tela
+        int deY = dyPx > 0 ? meio + dist / 2 : meio - dist / 2;
+        int paraY = dyPx > 0 ? meio - dist / 2 : meio + dist / 2;
+        s.gesto(x, deY, x, paraY, 320, () -> { });
+    }
+
     void digitar(String texto, Consumer<String> falar) {
         AccessibilityNodeInfo foco = null;
         try {
@@ -368,5 +427,47 @@ public class KaiAcessibilidadeService extends AccessibilityService {
                         fim.run();
                     }
                 }, null);
+    }
+
+    // v39: ações das bordas neon / WhatsApp agendado
+    boolean acaoGlobal(int acao){ try{ return performGlobalAction(acao); }catch(Exception e){ return false; } }
+
+    /** V80: digitar pelo PC no campo focado do celular (texto real). */
+    boolean digitarTexto(String texto, boolean apagar) {
+        try {
+            AccessibilityNodeInfo no = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            if (no == null) return false;
+            CharSequence atual = no.getText();
+            String base = atual == null ? "" : atual.toString();
+            // dica/placeholder nao e texto de verdade
+            if (android.os.Build.VERSION.SDK_INT >= 26 && no.isShowingHintText()) base = "";
+            String novo;
+            if (apagar) novo = base.isEmpty() ? "" : base.substring(0, base.length() - 1);
+            else novo = base + texto;
+            android.os.Bundle args = new android.os.Bundle();
+            args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, novo);
+            return no.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args);
+        } catch (Exception e) { return false; }
+    }
+    boolean clicarUmDe(String[] rotulos){ AccessibilityNodeInfo n=acharNo(rotulos); return n!=null && clicar(n); }
+    boolean digitarCampo(String texto){
+        try{ AccessibilityNodeInfo raiz=getRootInActiveWindow(); if(raiz==null) return false;
+            AccessibilityNodeInfo foco=raiz.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            if(foco==null||!foco.isEditable()) foco=acharEditavel(raiz,0);
+            if(foco==null) return false;
+            android.os.Bundle a=new android.os.Bundle();
+            a.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,texto);
+            return foco.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,a);
+        }catch(Exception e){ return false; }
+    }
+    private AccessibilityNodeInfo acharEditavel(AccessibilityNodeInfo n,int nivel){
+        if(n==null||nivel>12) return null;
+        if(n.isEditable()) return n;
+        for(int i=0;i<n.getChildCount();i++){ AccessibilityNodeInfo r=acharEditavel(n.getChild(i),nivel+1); if(r!=null) return r; }
+        return null;
+    }
+    boolean enviarMensagemNaTela(String texto){
+        if(texto!=null&&!texto.isEmpty()) digitarCampo(texto);
+        return clicarUmDe(new String[]{"Enviar","Send"});
     }
 }

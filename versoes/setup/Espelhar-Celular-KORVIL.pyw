@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""KORVIL V79 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
+"""KORVIL V80 - Espelhar Celular no PC, PORTATIL, SEM INSTALAR.
 
 Abre este arquivo, digita qualquer senha (so na primeira vez), clica
 CONECTAR ESPELHADO. O pedido vai direto pro app KORVIL do celular e la
@@ -28,7 +28,7 @@ import tkinter as tk
 
 UDP = 47681
 TCP = 47682
-VERSAO = 79
+VERSAO = 80
 
 
 def hash_senha(senha):
@@ -152,7 +152,7 @@ class Espelho:
         self.larg = self.alt = 1
         self.cheia = False
         self.salvo = ler_salvo()
-        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V79")
+        raiz.title("KORVIL - Espelhar Celular no PC (sem instalar) V80")
         raiz.configure(bg="#050b14")
         # janela grande de verdade: quase a altura da tela do PC
         alt_tela = raiz.winfo_screenheight()
@@ -204,6 +204,12 @@ class Espelho:
         self.tela.bind("<ButtonPress-1>",
                        lambda e: setattr(self, "inicio_arrasto", (e.x, e.y)))
         self.tela.bind("<ButtonRelease-1>", self.soltar)
+        self.tela.bind("<MouseWheel>", self.rolar)
+        self.tela.bind("<Button-4>", lambda e: self.rolar(e, 1))
+        self.tela.bind("<Button-5>", lambda e: self.rolar(e, -1))
+        self.tela.bind("<ButtonPress-1>", lambda e: (self.tela.focus_set(),
+                       setattr(self, "inicio_arrasto", (e.x, e.y))), add="+")
+        self.tela.bind("<Key>", self.digitar)
         raiz.bind("<Escape>", lambda e: self._sair_cheia())
         raiz.protocol("WM_DELETE_WINDOW", self.fechar)
 
@@ -228,7 +234,7 @@ class Espelho:
             ips = descobrir_celular(ip_salvo=self.salvo.get("ip", ""))
             if not ips:
                 self.dizer("Não achei o celular. Confere: mesmo Wi-Fi, app KORVIL "
-                           "aberto/atualizado V79 no celular. Tenta de novo.")
+                           "aberto/atualizado V80 no celular. Tenta de novo.")
                 return
             ultimo_erro = None
             for ip in ips:
@@ -242,7 +248,7 @@ class Espelho:
                 except Exception as e:
                     ultimo_erro = str(e)
             else:
-                self.dizer("Celular não respondeu: %s. Mesmo Wi-Fi? App V79 aberto?" % ultimo_erro)
+                self.dizer("Celular não respondeu: %s. Mesmo Wi-Fi? App V80 aberto?" % ultimo_erro)
                 return
             self.pedido_id = r.get("pedido_id", "")
             self.dizer("Pedido no celular! Lá é só clicar ATIVAR (sem digitar senha)…")
@@ -258,8 +264,14 @@ class Espelho:
                     self.rodando = True
                     salvar_conexao(senha_hash, self.ip)  # pra sempre
                     self.salvo = {"senha_hash": senha_hash, "ip": self.ip}
-                    self.dizer("✅ Conectado e salvo pra sempre! Tela inteira do celular, "
-                               "sem cortar. Clicar/arrastar aqui toca no celular.")
+                    est = r.get("estado") or {}
+                    if est.get("acessibilidade_ligada") is False:
+                        self.dizer("Conectado, mas pra MEXER falta liberar no celular: "
+                                   "toca em LIBERAR MEXER PELO PC lá e ativa o KORVIL/Kai "
+                                   "na Acessibilidade (só 1 vez).")
+                    else:
+                        self.dizer("✅ Conectado e salvo pra sempre! Tela inteira do celular, "
+                                   "sem cortar. Clicar/arrastar/rolar/digitar aqui mexe no celular.")
                     self.raiz.after(0, self._esconder_topo)
                     self._loop_tela()
                     return
@@ -268,7 +280,7 @@ class Espelho:
                     return
             self.dizer("Demorou: pedido expirou. Clica CONECTAR de novo.")
         except Exception as e:
-            self.dizer("Erro: %s. Mesmo Wi-Fi? App V79 aberto no celular?" % e)
+            self.dizer("Erro: %s. Mesmo Wi-Fi? App V80 aberto no celular?" % e)
         finally:
             self.raiz.after(0, lambda: self.botao.config(state="normal"))
 
@@ -281,8 +293,19 @@ class Espelho:
 
     def _loop_tela(self):
         falhas = 0
+        voltas = 0
         while self.rodando:
             try:
+                voltas += 1
+                if voltas % 8 == 1:  # confere se da pra mexer, avisa em vez de falhar calado
+                    try:
+                        st = enviar(self.ip, {"tipo": "status", "token": self.token}, timeout=5)
+                        est = (st or {}).get("estado") or {}
+                        if est.get("acessibilidade_ligada") is False:
+                            self.dizer("⚠ Pra MEXER pelo PC: no celular toca LIBERAR MEXER "
+                                       "PELO PC e ativa KORVIL/Kai na Acessibilidade (1 vez).")
+                    except Exception:
+                        pass
                 r = enviar(self.ip, {"tipo": "tela_png", "token": self.token}, timeout=10)
                 if r and r.get("ok") and r.get("tela_png_b64"):
                     falhas = 0
@@ -332,6 +355,12 @@ class Espelho:
     def toque(self, e, acao):
         if not self.rodando:
             return
+        try:
+            marca = self.tela.create_oval(e.x - 14, e.y - 14, e.x + 14, e.y + 14,
+                                          outline="#00e5ff", width=3)
+            self.raiz.after(350, lambda: self.tela.delete(marca))
+        except tk.TclError:
+            pass
         x, y = self._rel(e)
         threading.Thread(target=self._enviar_seguro,
                          args=({"tipo": "toque", "token": self.token,
@@ -379,10 +408,39 @@ class Espelho:
             self.raiz.after(200, self._redesenhar)
 
     def _enviar_seguro(self, req):
+        # V80: erro do celular aparece aqui (antes era engolido e parecia
+        # que clicar nao fazia nada, sem dizer o motivo)
         try:
-            enviar(self.ip, req, timeout=5)
-        except Exception:
-            pass
+            r = enviar(self.ip, req, timeout=5)
+            if r is not None and not r.get("ok") and r.get("erro"):
+                self.dizer("⚠ " + str(r["erro"]))
+        except Exception as e:
+            self.dizer("⚠ Sem resposta do celular (%s). Mesmo Wi-Fi?" % e)
+
+    def rolar(self, e, sentido=None):
+        if not self.rodando:
+            return
+        d = sentido if sentido is not None else (1 if getattr(e, "delta", 0) > 0 else -1)
+        x, y = self._rel(e)
+        # rolar pra cima no PC = arrastar o dedo pra baixo no celular
+        y2 = min(max(y + (0.22 if d > 0 else -0.22), 0.0), 1.0)
+        threading.Thread(target=self._enviar_seguro,
+                         args=({"tipo": "toque", "token": self.token, "x": x, "y": y,
+                                "x2": x, "y2": y2, "acao": "rolar"},),
+                         daemon=True).start()
+
+    def digitar(self, e):
+        if not self.rodando:
+            return
+        if e.keysym == "BackSpace":
+            req = {"tipo": "texto", "token": self.token, "texto": "", "apagar": True}
+        elif e.keysym in ("Return", "KP_Enter"):
+            req = {"tipo": "texto", "token": self.token, "texto": "\n"}
+        elif e.char and len(e.char) == 1 and e.char.isprintable():
+            req = {"tipo": "texto", "token": self.token, "texto": e.char}
+        else:
+            return
+        threading.Thread(target=self._enviar_seguro, args=(req,), daemon=True).start()
 
     def fechar(self):
         self.rodando = False

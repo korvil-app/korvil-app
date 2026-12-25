@@ -71,6 +71,46 @@ public class TelaService extends Service {
         } catch (Exception ignorado) { }
     }
     static WebView webTelinha;
+    private static android.os.PowerManager.WakeLock travaTela;
+    private static android.net.wifi.WifiManager.WifiLock travaWifi;
+    /** V80: tela com aparencia apagada (brilho minimo) SEM apagar de verdade.
+     * Sem isto, se "modificar configuracoes" nao estava liberado, a tela
+     * apagava no timeout normal -> captura congelava e gesto nao executava
+     * (era o "nao ta funcionando" mexendo pelo PC). WakeLock DIM mantem a
+     * tela tecnicamente acesa no escuro, sem precisar deixar tela ligada
+     * clara; WifiLock impede o Wi-Fi dormir junto. Solta ao parar. */
+    static synchronized void manterAcordadoEscuro(Context c) {
+        try {
+            if (travaTela == null) {
+                android.os.PowerManager pm = (android.os.PowerManager)
+                        c.getSystemService(Context.POWER_SERVICE);
+                travaTela = pm.newWakeLock(
+                        android.os.PowerManager.SCREEN_DIM_WAKE_LOCK
+                                | android.os.PowerManager.ON_AFTER_RELEASE,
+                        "korvil:espelho-escuro");
+                travaTela.setReferenceCounted(false);
+            }
+            if (!travaTela.isHeld()) travaTela.acquire(4 * 3600000L);
+        } catch (Exception ignorado) { }
+        try {
+            if (travaWifi == null) {
+                android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager)
+                        c.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                travaWifi = wm.createWifiLock(
+                        android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY,
+                        "korvil:espelho-wifi");
+                travaWifi.setReferenceCounted(false);
+            }
+            if (!travaWifi.isHeld()) travaWifi.acquire();
+        } catch (Exception ignorado) { }
+        escurecerCelular(c);
+    }
+    static synchronized void soltarAcordado() {
+        try { if (travaTela != null && travaTela.isHeld()) travaTela.release(); }
+        catch (Exception ignorado) { }
+        try { if (travaWifi != null && travaWifi.isHeld()) travaWifi.release(); }
+        catch (Exception ignorado) { }
+    }
 
     private MediaProjection projecao;
     private VirtualDisplay display;
@@ -111,6 +151,7 @@ public class TelaService extends Service {
         display = projecao.createVirtualDisplay("korvil-tela", largura, altura, dm.densityDpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, leitor.getSurface(), null, handler);
         aoVivo = true;
+        if (espelhoPc) manterAcordadoEscuro(this);
         ciclo = new Runnable() {
             @Override public void run() {
                 capturar(largura, altura);
@@ -151,6 +192,8 @@ public class TelaService extends Service {
 
     private void parar() {
         aoVivo = false;
+        ultimoFramePng = null;
+        if (espelhoPc) { espelhoPc = false; restaurarBrilho(this); soltarAcordado(); }
         if (ciclo != null) handler.removeCallbacks(ciclo);
         try { if (display != null) display.release(); } catch (Exception e) { }
         try { if (leitor != null) leitor.close(); } catch (Exception e) { }

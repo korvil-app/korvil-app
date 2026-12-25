@@ -1,34 +1,34 @@
 {
   "nome": "Setup Atualizador KORVIL",
-  "versionCode": 79,
-  "versionName": "8.8-korvil",
+  "versionCode": 80,
+  "versionName": "8.9-korvil",
   "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "link_celular_instalado": "korvil://atualizar",
   "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
   "celular": {
-    "versionCode": 79,
-    "versionName": "8.8-korvil",
+    "versionCode": 80,
+    "versionName": "8.9-korvil",
     "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v79.apk.b64",
-    "sha256_apk": "4faff21e14995c4f6908789dace54d10263a33606aebcc3f4483c2c7d187c377",
+    "apk": "korvil-v80.apk.b64",
+    "sha256_apk": "0b907a09550e634bd74adf74ee132207a379e73676808826eb42fdc222df6af6",
     "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
     "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
   },
   "computador": {
-    "versionCode": 79,
-    "versionName": "8.8-korvil",
+    "versionCode": 80,
+    "versionName": "8.9-korvil",
     "plataforma": "computador-windows",
     "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v79.zip",
-    "sha256_zip": "25cd43ba513b308a986ad8f09f16c03cec53cd85eab5cfd3694164377a3a8e9b",
+    "zip": "korvil-kai-computador-v80.zip",
+    "sha256_zip": "b579b76c10aede91c8a396f4c750378023f58e9dd1ce6a89a617f7b19f7057e4",
     "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v79.zip.b64",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v80.zip.b64",
     "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho.",
     "espelhar_sem_instalar": "versoes/setup/Espelhar-Celular-KORVIL.pyw"
   },
-  "notas": "KORVIL V79: espelho celular->PC um toque so. PC portatil sem instalar: senha qualquer so na primeira vez, pedido chega no celular e la e SO clicar ATIVAR (senha ja igual, sem digitar de novo); conexao salva pra sempre nos dois (so hash). PC mostra a interface real inteira do celular SEM CORTAR, mesma proporcao, janela grande + Tela cheia, clicar/arrastar toca no celular. Captura maior 720px. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "mobile_espelhada": "Setup no computador > Mobile espelhada: so espelha se app ja instalado/aberto no celular, mesmo Wi-Fi, pareado uma vez. Ja instalado = clicar ativa.",
   "computador_espelhado": "Setup no celular > Computador espelhado (korvil://computador-espelhado): so espelha se KORVIL ja instalado/aberto no computador.",
-  "espelhar_sem_instalar": "PC: abrir Espelhar-Celular-KORVIL.pyw, digitar qualquer senha, CONECTAR ESPELHADO; celular digita a mesma senha no pedido. Mesmo Wi-Fi, sem instalar no PC."
+  "espelhar_sem_instalar": "PC: abrir Espelhar-Celular-KORVIL.pyw, CONECTAR; celular so ATIVAR (1a vez LIBERAR MEXER PELO PC se pedir). Mesmo Wi-Fi, sem instalar no PC, mexer pelo PC no celular real com tela dele escura sem apagar."
 }

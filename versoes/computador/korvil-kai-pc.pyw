@@ -40,7 +40,7 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 79
+VERSION_CODE = 80
 VERSION_NAME = "8.8-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
@@ -1171,7 +1171,7 @@ class KaiPC:
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — 📱 Celular espelhado V79"); win.geometry("540x980"); win.configure(bg="#050b14")
+        win.title("KORVIL — 📱 Celular espelhado V80"); win.geometry("540x980"); win.configure(bg="#050b14")
         topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
         self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
         self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
@@ -1181,7 +1181,11 @@ class KaiPC:
         tela=self.tk.Label(win,bg="black"); tela.pack(fill="both",expand=True,padx=8,pady=6)
         self._espelho_aberto=True
         def enviar(req):
-            threading.Thread(target=lambda: _mesh_enviar(self.config,req),daemon=True).start()
+            def _vai():
+                r=_mesh_enviar(self.config,req)
+                if r is not None and not r.get("ok") and r.get("erro"):
+                    win.after(0,lambda: status.configure(text="⚠ "+str(r["erro"])))
+            threading.Thread(target=_vai,daemon=True).start()
         def rel(ev):
             iw=getattr(tela,"_iw",tela.winfo_width()); ih=getattr(tela,"_ih",tela.winfo_height())
             ox=max(0,(tela.winfo_width()-iw)//2); oy=max(0,(tela.winfo_height()-ih)//2)
@@ -1194,6 +1198,10 @@ class KaiPC:
             else: enviar({"tipo":"toque","acao":"clique","x":x,"y":y})
         tela.bind("<ButtonPress-1>",down); tela.bind("<ButtonRelease-1>",up)
         tela.bind("<Button-3>",lambda ev: enviar({"tipo":"toque","acao":"longo","x":rel(ev)[0],"y":rel(ev)[1]}))
+        def _rolar(ev,d=None):
+            x,y=rel(ev); dd=d if d is not None else (1 if getattr(ev,"delta",0)>0 else -1)
+            enviar({"tipo":"toque","acao":"rolar","x":x,"y":y,"x2":x,"y2":min(max(y+(.22 if dd>0 else -.22),0),1)})
+        tela.bind("<MouseWheel>",_rolar); tela.bind("<Button-4>",lambda ev:_rolar(ev,1)); tela.bind("<Button-5>",lambda ev:_rolar(ev,-1))
         barra=self.tk.Frame(win,bg="#050b14"); barra.pack(fill="x",pady=6)
         for rot,req in [("◀ Voltar",{"tipo":"tecla","tecla":"voltar"}),("⌂ Inicio",{"tipo":"tecla","tecla":"inicio"}),
                         ("▦ Recentes",{"tipo":"tecla","tecla":"recentes"}),("🔔 Notif.",{"tipo":"tecla","tecla":"notificacoes"})]:

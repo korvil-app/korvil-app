@@ -22,7 +22,7 @@ if [ -z "$KS_PASS" ] && [ -f "$HOME/workspace/private/korvil-assinatura/senha.ke
   KS_PASS="$(cat "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt")"
 fi
 KS_PASS="${KS_PASS:-android}"
-SAIDA="${SAIDA:-../korvil-v79.apk}"
+SAIDA="${SAIDA:-../korvil-v80.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -65,7 +65,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 79 --version-name "8.8-korvil" \
+  --java build/gen --version-code 80 --version-name "8.9-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \

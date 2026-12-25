@@ -1,6 +1,6 @@
 {
   "nome": "KORVIL - configuracao central de atualizacao e assinatura",
-  "atualizado_em": "2026-12-24",
+  "atualizado_em": "2026-12-25",
   "regra_do_dono": "Atualizar tudo em qualquer lugar onde o KORVIL estiver editando estes programas: acesso de atualizar em todas as contas dele, em todos os lugares e repositorios interligados, sem uma conta unica assinando. Todos os aplicativos e todas as versoes ja instaladas, em todos os dispositivos e nos celulares de qualquer pessoa, se atualizam sozinhos por cima, sem desinstalar/instalar a cada versao.",
   "limite_do_dono": "So para atualizar, nao para mostrar as coisas que nao e para mostrar para eles: o canal publico de atualizacao leva somente a versao liberada para clientes, sem conteudo do dono, privado ou interno, sem chaves de API, sem senha/chave de assinatura e sem dados de alunos/clientes.",
   "assinatura": {
@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 79,
-    "versionName": "8.8-korvil",
+    "versionCode": 80,
+    "versionName": "8.9-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v79.apk.b64",
-    "sha256_apk": "0c5d4daa1a4afb9f66e1268c1cad4dcbce4b7c0a8fd476dbda632acdbf03949e",
+    "apk_b64": "korvil-v80.apk.b64",
+    "sha256_apk": "0b907a09550e634bd74adf74ee132207a379e73676808826eb42fdc222df6af6",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 79,
-    "versionName": "8.8-korvil",
+    "versionCode": 80,
+    "versionName": "8.9-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v78.zip",
-    "sha256_zip": "8a29ed69d2d17dd876c1ddc0a7a1068b0880bbbf370d5adbda79bc7429f8cf6d",
-    "configurado": "KORVIL V78: espelhar celular no PC SEM instalar no PC e com senha. PC: abrir o arquivo unico Espelhar-Celular-KORVIL.pyw (portatil, sem instalar, sem atalho, sem iniciar com o Windows, sem abrir sozinho/chat), digitar qualquer senha e clicar CONECTAR ESPELHADO: ele acha o celular no mesmo Wi-Fi e envia o pedido direto pro app do celular (so hash da senha). Celular: aparece Pedido de espelhamento do PC; digitar a MESMA senha conecta e transmite a tela nativa real; senha errada recusa. Liberar captura de tela/acessibilidade so primeira vez. Controlinho celular/computador sempre visivel pra parar. PC mostra tela ao vivo, clicar/arrastar toca no celular, Voltar/Inicio/Recentes, reconecta sozinho no mesmo Wi-Fi. Bluetooth nao espelha tela. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+    "zip": "korvil-kai-computador-v80.zip",
+    "sha256_zip": "b579b76c10aede91c8a396f4c750378023f58e9dd1ce6a89a617f7b19f7057e4",
+    "configurado": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 78
+    "versionCode_sincronizado": 80
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 79,
-  "versionName": "8.8-korvil",
-  "notas": "KORVIL V78: espelhar celular no PC SEM instalar no PC e com senha. PC: abrir o arquivo unico Espelhar-Celular-KORVIL.pyw (portatil, sem instalar, sem atalho, sem iniciar com o Windows, sem abrir sozinho/chat), digitar qualquer senha e clicar CONECTAR ESPELHADO: ele acha o celular no mesmo Wi-Fi e envia o pedido direto pro app do celular (so hash da senha). Celular: aparece Pedido de espelhamento do PC; digitar a MESMA senha conecta e transmite a tela nativa real; senha errada recusa. Liberar captura de tela/acessibilidade so primeira vez. Controlinho celular/computador sempre visivel pra parar. PC mostra tela ao vivo, clicar/arrastar toca no celular, Voltar/Inicio/Recentes, reconecta sozinho no mesmo Wi-Fi. Bluetooth nao espelha tela. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
+  "versionCode": 80,
+  "versionName": "8.9-korvil",
+  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
 }

@@ -1,14 +1,14 @@
 {
-  "versionCode": 79,
-  "versionName": "8.8-korvil",
-  "apk": "korvil-v79.apk.b64",
+  "versionCode": 80,
+  "versionName": "8.9-korvil",
+  "apk": "korvil-v80.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "4faff21e14995c4f6908789dace54d10263a33606aebcc3f4483c2c7d187c377",
+  "sha256_apk": "0b907a09550e634bd74adf74ee132207a379e73676808826eb42fdc222df6af6",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V79: espelho celular->PC um toque so. PC portatil sem instalar: senha qualquer so na primeira vez, pedido chega no celular e la e SO clicar ATIVAR (senha ja igual, sem digitar de novo); conexao salva pra sempre nos dois (so hash). PC mostra a interface real inteira do celular SEM CORTAR, mesma proporcao, janela grande + Tela cheia, clicar/arrastar toca no celular. Captura maior 720px. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v79.apk.b64"
+  "apk_b64": "korvil-v80.apk.b64"
 }

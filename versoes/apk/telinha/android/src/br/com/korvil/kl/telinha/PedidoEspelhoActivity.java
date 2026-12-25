@@ -24,6 +24,8 @@ public class PedidoEspelhoActivity extends Activity {
     private boolean conhecido;
     private TextView status;
     private Button controlinho;
+    private Button liberarMexer;
+    private boolean capturaOk;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -64,17 +66,40 @@ public class PedidoEspelhoActivity extends Activity {
         });
         raiz.addView(recusar);
 
+        // V80: sem acessibilidade ligada, o PC ve a tela mas NAO mexe
+        // (gesto nao executa). Era o defeito: nada avisava. Botao grande
+        // guia liberar uma vez; depois fica salvo pra sempre.
+        liberarMexer = Ui.botao(this, "🖐 LIBERAR MEXER PELO PC (1 vez)");
+        liberarMexer.setTextSize(19);
+        liberarMexer.setOnClickListener(v -> {
+            status.setText("Na tela que abrir: Acessibilidade > KORVIL/Kai > ativar. Depois volta aqui.");
+            try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
+            catch (Exception e) { Toast.makeText(this, "Abre Configurações > Acessibilidade > KORVIL", Toast.LENGTH_LONG).show(); }
+        });
+        liberarMexer.setVisibility(KaiAcessibilidadeService.instancia == null
+                ? android.view.View.VISIBLE : android.view.View.GONE);
+        raiz.addView(liberarMexer);
+
         status = new TextView(this);
         status.setTextColor(Ui.PRATA); status.setTextSize(15);
         raiz.addView(status);
         setContentView(raiz);
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        if (liberarMexer != null)
+            liberarMexer.setVisibility(KaiAcessibilidadeService.instancia == null
+                    ? android.view.View.VISIBLE : android.view.View.GONE);
+        // voltou de liberar a acessibilidade com captura ja ok: conecta e some
+        if (capturaOk && KaiAcessibilidadeService.instancia != null) conectado();
+    }
+
     private void confirmar() {
         // V79: um toque so. Senha ja igual (hash veio do PC), sem digitar aqui.
         MeshKai.aceitarPedido(this, pedidoId);
         status.setText("✅ Ativado! Conexão salva pra sempre. Conectando… se o Android pedir, libera a captura de tela (só primeira vez).");
-        if (TelaService.aoVivo) { conectado(); return; }
+        if (TelaService.aoVivo) { capturaOk = true; depoisDaCaptura(); return; }
         MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
         startActivityForResult(mpm.createScreenCaptureIntent(), REQ_TELA);
     }
@@ -89,16 +114,31 @@ public class PedidoEspelhoActivity extends Activity {
             servico.putExtra("dados", dados);
             if (Build.VERSION.SDK_INT >= 26) startForegroundService(servico);
             else startService(servico);
-            conectado();
+            capturaOk = true;
+            depoisDaCaptura();
         } else {
+            MeshKai.recusarPedido(pedidoId);
             status.setText("Captura de tela não liberada: sem isso o PC não vê a tela. Toca em ATIVAR de novo e libera.");
         }
     }
 
-    private void conectado() {
+    private void depoisDaCaptura() {
         TelaService.espelhoPc = true;
-        status.setText("✅ Espelhando pro PC. Tela do celular escura/quase apagada; tudo pelo PC. Controlinho 📱💻 pra parar.");
-        TelaService.escurecerCelular(this);
+        TelaService.manterAcordadoEscuro(this);
+        if (KaiAcessibilidadeService.instancia == null) {
+            // nao some da frente: sem isso o PC nao mexe. Guia liberar 1 vez.
+            liberarMexer.setVisibility(android.view.View.VISIBLE);
+            status.setText("⚠ Falta 1 coisa pra MEXER pelo PC: toca em LIBERAR MEXER PELO PC e ativa o KORVIL/Kai na Acessibilidade (só primeira vez, fica salvo). A tela já está espelhando.");
+            return;
+        }
+        conectado();
+    }
+
+    private void conectado() {
+        if (!capturaOk) return;
+        TelaService.espelhoPc = true;
+        status.setText("✅ Espelhando pro PC e mexendo pelo PC. Tela do celular escura/quase apagada, sem precisar deixar ligada clara. Controlinho 📱💻 pra parar.");
+        TelaService.manterAcordadoEscuro(this);
         mostrarControlinho();
         moveTaskToBack(true); // volta pra tela nativa real; ela e que vai pro PC
     }
@@ -129,6 +169,7 @@ public class PedidoEspelhoActivity extends Activity {
     private void pararEspelho() {
         TelaService.espelhoPc = false;
         TelaService.restaurarBrilho(this);
+        TelaService.soltarAcordado();
         MeshKai.pararEspelho();
         Intent parar = new Intent(this, TelaService.class);
         parar.setAction(TelaService.ACAO_PARAR);

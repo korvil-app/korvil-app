@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V79: espelho celular->PC um toque so. PC portatil sem instalar: senha qualquer so na primeira vez, pedido chega no celular e la e SO clicar ATIVAR (senha ja igual, sem digitar de novo); conexao salva pra sempre nos dois (so hash). PC mostra a interface real inteira do celular SEM CORTAR, mesma proporcao, janela grande + Tela cheia, clicar/arrastar toca no celular. Captura maior 720px. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V80: mexer no espelho do celular pelo PC corrigido (nao funcionava). Causas: acessibilidade desligada fazia gesto nao executar e erro era engolido; clique deslocado (coordenada sem barra de navegacao x captura tamanho real); clique curto; tela apagava no timeout e congelava. Agora: celular guia LIBERAR MEXER PELO PC 1 vez (fica salvo), erro aparece no PC, coordenada tamanho real, gesto conferido, tela escura/quase apagada SEM apagar (trava de tela+Wi-Fi), clicar/arrastar/rolar/digitar mexe no celular real. PC portatil sem instalar, conexao salva pra sempre, tela inteira sem cortar. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v79.zip.b64",
-  "versionCode": 79,
-  "versionName": "8.8-korvil",
-  "zip": "korvil-kai-computador-v79.zip",
-  "sha256_zip": "25cd43ba513b308a986ad8f09f16c03cec53cd85eab5cfd3694164377a3a8e9b",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v80.zip.b64",
+  "versionCode": 80,
+  "versionName": "8.9-korvil",
+  "zip": "korvil-kai-computador-v80.zip",
+  "sha256_zip": "b579b76c10aede91c8a396f4c750378023f58e9dd1ce6a89a617f7b19f7057e4",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 79
+    "versionCode_sincronizado": 80
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"

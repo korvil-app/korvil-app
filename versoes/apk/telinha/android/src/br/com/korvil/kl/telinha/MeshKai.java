@@ -17,8 +17,8 @@ final class MeshKai{
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",79).put("instalado",true);o.put("modelo",Build.MODEL);
-  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);}catch(Exception ignored){}return o;}
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",80).put("instalado",true);o.put("modelo",Build.MODEL);
+  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
   LinkedHashSet<String> s=new LinkedHashSet<>();String atual=a.getString("itens","");
@@ -46,8 +46,9 @@ final class MeshKai{
   else if(tipo.equals("tela")){resp.put("ok",TelaService.ultimoFrame!=null);if(TelaService.ultimoFrame!=null)resp.put("tela_jpeg_b64",TelaService.ultimoFrame);else resp.put("erro","ative a tela ao vivo no celular (olho do Kai) uma vez");}
   else if(tipo.equals("tela_png")){resp.put("ok",TelaService.ultimoFramePng!=null);if(TelaService.ultimoFramePng!=null)resp.put("tela_png_b64",TelaService.ultimoFramePng);else resp.put("erro","libera a captura de tela no celular (pedido de espelhamento)");}
   else if(tipo.equals("parar_espelho")){pararEspelho();resp.put("ok",true);}
-  else if(tipo.equals("toque"))resp.put("ok",toqueRemoto(req));
-  else if(tipo.equals("tecla"))resp.put("ok",teclaRemota(req));
+  else if(tipo.equals("toque"))resp=toqueResp(req);
+  else if(tipo.equals("tecla"))resp=teclaResp(req);
+  else if(tipo.equals("texto"))resp=textoResp(req);
   else if(tipo.equals("pastas"))resp.put("ok",true).put("caminho",pastaBase(req.optString("caminho"))).put("itens",listarPastas(req.optString("caminho")));
   else if(tipo.equals("abrir"))resp.put("ok",abrirRemoto(req.optString("caminho")));
   else if(tipo.equals("arquivo_op"))resp.put("ok",arquivoOp(req));
@@ -55,7 +56,7 @@ final class MeshKai{
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|79|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|80|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -78,17 +79,63 @@ final class MeshKai{
  }catch(Exception ignored){}}}
  static JSONObject enviarPublico(JSONObject req){ligar(app);return enviar(req);}
  // V77 espelho nativo real: toque/tecla/pastas mexem no celular de verdade
+ // V80: mexer pelo PC de verdade. Causas do nao-funcionar na V79 corrigidas:
+ // 1) acessibilidade desligada = gesto nao executa e o erro era engolido em
+ //    silencio (PC nao mostrava nada) -> agora erro volta pro PC e o celular
+ //    guia liberar; 2) coordenadas usavam DisplayMetrics (sem barra de
+ //    navegacao) mas a captura usa tamanho REAL -> clique deslocado embaixo;
+ //    agora os dois usam tamanho real; 3) clique de 60ms curto demais em
+ //    alguns aparelhos -> 120ms; 4) dispatchGesture fora da thread principal
+ //    sem conferir resultado -> agora na principal, com callback conferido.
+ static String erroMexer(){
+  if(KaiAcessibilidadeService.instancia==null)
+   return "acessibilidade desligada no celular: libera KORVIL/Kai em Configuracoes > Acessibilidade (so primeira vez) pra mexer pelo PC";
+  try{android.os.PowerManager pm=(android.os.PowerManager)app.getSystemService(Context.POWER_SERVICE);
+   if(pm!=null&&!pm.isInteractive())return "tela do celular desligada/bloqueada: aperta o botao liga/desliga e desbloqueia uma vez; depois o espelho mantem ela escura sem apagar";
+  }catch(Exception ignored){}
+  return null;}
+ private static JSONObject toqueResp(JSONObject req)throws Exception{
+  JSONObject resp=new JSONObject();String erro=erroMexer();
+  if(erro!=null)return resp.put("ok",false).put("erro",erro);
+  boolean ok=toqueRemoto(req);
+  return resp.put("ok",ok).put("erro",ok?"":"gesto nao executou no celular; confere acessibilidade ligada");}
+ private static JSONObject teclaResp(JSONObject req)throws Exception{
+  JSONObject resp=new JSONObject();String erro=erroMexer();
+  if(erro!=null)return resp.put("ok",false).put("erro",erro);
+  boolean ok=teclaRemota(req);
+  return resp.put("ok",ok).put("erro",ok?"":"tecla nao executou no celular");}
+ private static JSONObject textoResp(JSONObject req)throws Exception{
+  JSONObject resp=new JSONObject();String erro=erroMexer();
+  if(erro!=null)return resp.put("ok",false).put("erro",erro);
+  KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;
+  boolean ok=a!=null&&a.digitarTexto(req.optString("texto",""),req.optBoolean("apagar",false));
+  return resp.put("ok",ok).put("erro",ok?"":"toca num campo de texto no espelho primeiro, depois digita");}
  private static boolean toqueRemoto(JSONObject req){try{
-  KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;if(a==null)return false;
-  android.util.DisplayMetrics dm=app.getResources().getDisplayMetrics();
-  float x=(float)req.optDouble("x",.5)*dm.widthPixels,y=(float)req.optDouble("y",.5)*dm.heightPixels;
+  final KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;if(a==null)return false;
+  android.graphics.Point real=new android.graphics.Point();
+  ((android.view.WindowManager)app.getSystemService(Context.WINDOW_SERVICE))
+   .getDefaultDisplay().getRealSize(real); // mesmo tamanho da captura, sem deslocar
+  float x=(float)req.optDouble("x",.5)*real.x,y=(float)req.optDouble("y",.5)*real.y;
   String acao=req.optString("acao","clique");android.graphics.Path p=new android.graphics.Path();p.moveTo(x,y);
-  long dur=60;
-  if(acao.equals("arrastar")||acao.equals("rolar")){p.lineTo((float)req.optDouble("x2",.5)*dm.widthPixels,(float)req.optDouble("y2",.5)*dm.heightPixels);dur=350;}
-  else if(acao.equals("direito")||acao.equals("longo"))dur=650;
-  a.dispatchGesture(new android.accessibilityservice.GestureDescription.Builder()
-   .addStroke(new android.accessibilityservice.GestureDescription.StrokeDescription(p,0,dur)).build(),null,null);
-  return true;}catch(Exception e){return false;}}
+  long dur=120;
+  if(acao.equals("arrastar")||acao.equals("rolar")){
+   float x2=(float)req.optDouble("x2",.5)*real.x,y2=(float)req.optDouble("y2",.5)*real.y;
+   for(int i=1;i<=8;i++)p.lineTo(x+(x2-x)*i/8f,y+(y2-y)*i/8f);
+   dur=acao.equals("rolar")?300:450;}
+  else if(acao.equals("direito")||acao.equals("longo"))dur=700;
+  final android.accessibilityservice.GestureDescription g=
+   new android.accessibilityservice.GestureDescription.Builder()
+   .addStroke(new android.accessibilityservice.GestureDescription.StrokeDescription(p,0,dur)).build();
+  final java.util.concurrent.CountDownLatch trava=new java.util.concurrent.CountDownLatch(1);
+  final boolean[] feito={false};
+  new android.os.Handler(android.os.Looper.getMainLooper()).post(()->{
+   boolean enviou=a.dispatchGesture(g,new android.accessibilityservice.AccessibilityService.GestureResultCallback(){
+    public void onCompleted(android.accessibilityservice.GestureDescription gd){feito[0]=true;trava.countDown();}
+    public void onCancelled(android.accessibilityservice.GestureDescription gd){trava.countDown();}
+   },null);
+   if(!enviou)trava.countDown();});
+  trava.await(2,java.util.concurrent.TimeUnit.SECONDS);
+  return feito[0];}catch(Exception e){return false;}}
  private static boolean teclaRemota(JSONObject req){try{
   KaiAcessibilidadeService a=KaiAcessibilidadeService.instancia;if(a==null)return false;
   String t=req.optString("tecla","");
@@ -162,7 +209,7 @@ final class MeshKai{
   p().edit().putString("token_aceito",p().getString("pedido_token",""))
    .putString("espelho_hash_salvo",p().getString("pedido_hash",""))
    .putBoolean("espelho_conexao_salva",true)
-   .putString("pedido_status","aceito").apply();ligar(c);}
+   .putString("pedido_status","aceito").apply();ligar(c);TelaService.manterAcordadoEscuro(c);}
  static void recusarPedido(String id){
   if(id.equals(p().getString("pedido_id","")))
    p().edit().putString("pedido_status","recusado").apply();}
@@ -170,7 +217,7 @@ final class MeshKai{
   TelaService.espelhoPc=false;
   if(app!=null)TelaService.restaurarBrilho(app);
   // para a sessao, mas a conexao salva (hash) fica pra sempre: proxima vez so ATIVAR
-  p().edit().putString("pedido_status","parado").putString("token_aceito","").apply();}
+  p().edit().putString("pedido_status","parado").apply();}
  static String responder(Context c,String f,String original){
   boolean pedeModo=(f.contains("modo computador")||f.contains("modo pc"));
   if(pedeModo&&(f.contains("ativ")||f.contains("liga")||f.contains("destrava")||f.contains("desbloqueia"))){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();ligar(c);return "Modo computador reativado, Criador. Mesh, espelho e controle voltaram.";}
