@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "V95 (10.4-korvil): mesmo aplicativo mascara/ponte, UM index so, sem regredir V94 (gesto minimizar livre, widget logos originais rolando com %, evolucao so hora atual, senha hash 'Kai, desbloquear tela', bordas 4 setas, chat igual celular, aparelho atual selecionado, espelho pedido a quem aceita). Novo: 1) Traducao todos os idiomas: pacotes em traducoes/ (122 idiomas, JSON por idioma + idiomas.json), botao no teclado/chat p/ escolher idioma que fala/digita e idioma destino, responde em texto e fala em voz traduzido (TTS destino); texto livre pelo motor online (precisa internet, nao e offline total), chave so no cofre do aparelho. 2) Ponte de armazenamento extra (ponte-armazenamento/): listar/baixar sob demanda, enviar so com token do cofre; LIMITE REAL: nao aumenta memoria interna nem funde GitHub/Google como memoria interna/RAM; expansao fisica e cartao SD, liberar espaco guiado. 3) K-ONVERTOR leve: diminui arquivos do KORVIL/do dono (imagem, .gz reversivel, antes/depois), original p/ lixeira, confirmacao antes de excluir; LIMITE REAL: nao comprime Android/Windows nem apps de terceiros sem quebrar. 4) Lixeira KORVIL com historico (data/origem, restaurar/reciclar, esvaziar com confirmacao) p/ exclusoes dentro do app; exclusoes fora do app nem sempre recuperaveis. 5) Guardiao de Bateria (bateria/guardiao-bateria.json + README): monitora nivel/saude/temperatura, modos normal/economia/extremo, alertas, reconhece automaticamente a fonte conectada sem escolher uma unica forma (tomada eletrica, USB, sem fio, dock; solar via painel/carregador conectado aparece como USB/AC); LIMITE REAL: software nao cria energia nem carrega sem fonte fisica conectada; otimizar reduz consumo, nao multiplica a bateria fisica. 6) 10 poderes nativos (poderes/dez-poderes.json): Kai tela apagada, automacao local/horario/bateria, resumo notificacoes com permissao, resposta automatica so com aprovacao, reconhecer tela acessibilidade com confirmacao, traducao ligacao/video onde Android permitir, organizar fotos/arquivos sem apagar sem confirmacao, seguranca golpe/link/app suspeito avisando, saude sensores reais, casa inteligente so aparelho compativel conectado. 7) Central de Conexoes (conexoes/redes.json): WhatsApp, Gmail, Instagram, Facebook, Threads, Messenger, YouTube, TikTok, Telegram, X, GitHub, Drive, Calendar; conectar rapido abre login oficial, sessao salva no aparelho, reconhecimento automatico, comandos por rede com confirmacao antes de enviar/postar/apagar; senha so nas telas oficiais, para sempre = ate a rede expirar/revogar. 8) K-ONVERSA voz do Kai (konversa/fluxo.json + dicionario.json): fala Kai uma vez, bipe, tela desligada liga e pergunta o que quer fazer, comando ativo sem interromper, 3s de silencio executa, confirmar certeza/dicas conforme assunto, pronuncias/verbos/palavras-chave combinadas; limite: wake word tela apagada depende de permissao/servico/aparelho. 9) Precisao/memoria: Kai com acesso permitido a memoria dos repositorios, offline com cache local citando fonte, online API/internet juntando os dois, nunca inventar (perguntar/confirmar), chaves so cofre (memoria/indice-memoria.json). Setup so Celular/Computador, atualiza por cima, antigas intactas.",
+  "notas": "V101 (11.0-korvil) revisao completa unica: setup/index/DNA/manifestos/assinatura movel alinhados, DNA visivel V101, abertura do instalado sem item nao encontrado, molde sem baixar APK, APK V101 instalavel primeira vez. V95 (10.4-korvil): mesmo aplicativo mascara/ponte, UM index so, sem regredir V94 (gesto minimizar livre, widget logos originais rolando com %, evolucao so hora atual, senha hash 'Kai, desbloquear tela', bordas 4 setas, chat igual celular, aparelho atual selecionado, espelho pedido a quem aceita). Novo: 1) Traducao todos os idiomas: pacotes em traducoes/ (122 idiomas, JSON por idioma + idiomas.json), botao no teclado/chat p/ escolher idioma que fala/digita e idioma destino, responde em texto e fa",
   "plataforma": "computador-windows",
   "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v98.zip.b64",
-  "versionCode": 100,
-  "versionName": "10.9-korvil",
-  "zip": "korvil-kai-computador-v98.zip",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v101.zip.b64",
+  "versionCode": 101,
+  "versionName": "11.0-korvil",
+  "zip": "korvil-kai-computador-v101.zip",
   "sha256_zip": "328d6bd0b32fcb66abe2cf53306b4abec8aef9174069b84d754e388431a2c00a",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 98
+    "versionCode_sincronizado": 101
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json",
@@ -28,7 +28,6 @@
     "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
     "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 98,
-  "exige_instalador_novo": false,
-  "exige_apk_novo": false
+  "conteudo_versionCode": 101,
+  "exige_instalador_novo": false
 }

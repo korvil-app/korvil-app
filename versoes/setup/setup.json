@@ -2,21 +2,21 @@
   "atualizacao_json": "../atualizacao.json",
   "atualizado_em": "2026-12-25",
   "celular": {
-    "apk": "../apk/telinha/korvil-v98.apk",
-    "apk_b64": "../apk/telinha/korvil-v98.apk.b64",
+    "apk": "korvil-v101.apk",
+    "apk_b64": "korvil-v101.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 100,
-    "sha256_apk": "f96ada333b4499e125a5638235c720be7d643a1792f00b1800c26fe36a98d0a5",
-    "versionName": "10.9-korvil",
+    "versionCode": 101,
+    "sha256_apk": "61499657e3acb698f7213ba03777ec0108279c825c5f5e7641f38243f68e2360",
+    "versionName": "11.0-korvil",
     "exige_apk_novo": false
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 100,
-    "zip": "../computador/korvil-kai-computador-v98.zip",
-    "zip_b64": "../computador/korvil-kai-computador-v98.zip.b64",
+    "versionCode": 101,
+    "zip": "korvil-kai-computador-v101.zip",
+    "zip_b64": "../computador/korvil-kai-computador-v101.zip.b64",
     "sha256_zip": "328d6bd0b32fcb66abe2cf53306b4abec8aef9174069b84d754e388431a2c00a",
-    "versionName": "10.9-korvil",
+    "versionName": "11.0-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
@@ -29,9 +29,9 @@
   },
   "nome": "KORVIL Setup",
   "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
-  "versionCode": 100,
-  "versionName": "10.9-korvil",
-  "conteudo_versionCode": 100,
+  "versionCode": 101,
+  "versionName": "11.0-korvil",
+  "conteudo_versionCode": 101,
   "exige_apk_novo": false,
   "regra_molde": "Ja instalado: tocar Celular/Computador NUNCA baixa APK/programa; abre direto o KORVIL ja atualizado pelo repo. Baixar molde so na opcao separada 'primeira vez, ainda nao tenho instalado', com confirmacao."
 }
