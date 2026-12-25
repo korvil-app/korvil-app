@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V99</title>
+<title>KORVIL — Setup V100</title>
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -44,7 +44,7 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V99 · já instalado abre direto, sem baixar APK</p>
+<p class="sub" id="versao">Setup V100 · já instalado abre direto, sem baixar APK</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
@@ -59,7 +59,7 @@ Computador<small id="subComputador">abre o já instalado, sem baixar</small>
 <section class="ajuda" id="painelCelular" style="display:none">
 <h2>Você já tem o KORVIL instalado neste celular?</h2>
 <p><b>Já tenho instalado (normal):</b> não baixa aplicativo de novo, não baixa APK solto. O instalado é só o molde/máscara; o conteúdo novo já está no repositório e entra direto nele.</p>
-<p><a id="abrirInstalado" href="intent:#Intent;package=br.com.korvil.kl.telinha;end" style="display:block;text-align:center;background:rgba(0,229,255,.15);border:1px solid #00e5ff;border-radius:14px;padding:16px;color:#fff;font-weight:900;text-decoration:none">Abrir meu KORVIL já atualizado</a></p>
+<p><a id="abrirInstalado" href="intent://abrir#Intent;scheme=korvil;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=br.com.korvil.kl.telinha;component=br.com.korvil.kl.telinha/br.com.korvil.kl.telinha.MainActivity;S.browser_fallback_url=https%3A%2F%2Fkorvil-app.github.io%2Fkorvil-app%2Fapp%2Findex.html%3Fatualizar%3D100;end" style="display:block;text-align:center;background:rgba(0,229,255,.15);border:1px solid #00e5ff;border-radius:14px;padding:16px;color:#fff;font-weight:900;text-decoration:none">Abrir meu KORVIL já atualizado</a></p>
 <p>Se não abrir, abre o ícone do KORVIL na tela do celular: ele carrega o index novo do repositório sozinho.</p>
 <p><b>Primeira vez neste celular, ou função nativa nova pedindo molde novo:</b> aí sim baixa o molde uma vez.</p>
 <p><a href="#" id="baixarMolde" style="color:#7fe7ff;font-weight:900">Primeira vez, ainda não tenho instalado — baixar o molde</a></p>
@@ -83,7 +83,7 @@ Computador<small id="subComputador">abre o já instalado, sem baixar</small>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V99 — SÓ Celular e Computador.
+/* KORVIL Setup V100 — SÓ Celular e Computador.
    Correções V97 (download acontecia, instalar por cima falhava):
    - NÃO marca "instalado" antes da hora (bug: localStorage marcava a
      versão como instalada no clique e o setup nunca tentava de novo).
@@ -116,7 +116,7 @@ document.getElementById('subCelular').textContent=aparelho==='celular'?'Este apa
 document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · abre sem baixar':'Outro aparelho';
 document.getElementById('ajudaCelular').style.display=aparelho==='celular'?'':'none';
 try{localStorage.removeItem('korvil-setup-instalado');}catch(e){}
-var cfg={versionCode:99,versionName:'10.8-korvil',
+var cfg={versionCode:100,versionName:'10.9-korvil',
  celular:{b64:'../apk/telinha/korvil-v98.apk.b64',nomeArq:'korvil-v98.apk',sha256:'',tipo:'application/vnd.android.package-archive'},
  computador:{b64:'../computador/korvil-kai-computador-v98.zip.b64',nomeArq:'korvil-kai-computador-v98.zip',sha256:'',tipo:'application/zip'}};
 function aplicar(m,base){
@@ -203,7 +203,23 @@ function jaInstaladoAuto(){
  return Promise.resolve(false);
 }
 var abrirEl=document.getElementById('abrirInstalado');
-if(abrirEl)abrirEl.addEventListener('click',function(){try{localStorage.setItem('korvil-molde-instalado','1');}catch(e){}});
+if(abrirEl)abrirEl.addEventListener('click',function(){
+ try{localStorage.setItem('korvil-molde-instalado','1');}catch(e){}
+ /* V100: intent completo (MAIN+LAUNCHER+componente MainActivity) abre o
+    app instalado; se o navegador nao conseguir, cai no index unico
+    atualizado, sem 'item nao encontrado' e sem baixar APK. */
+ var saiu=false;
+ function marcar(){saiu=true;}
+ document.addEventListener('visibilitychange',function(){if(document.hidden)marcar();});
+ window.addEventListener('pagehide',marcar);
+ window.addEventListener('blur',marcar);
+ setTimeout(function(){
+  if(!saiu&&!document.hidden){
+   estado('Abrindo o KORVIL atualizado pelo index, sem baixar nada…');
+   location.href='../../app/index.html?atualizar='+Date.now();
+  }
+ },1600);
+});
 jaInstaladoAuto().then(function(sim){
  if(sim){
   estado('KORVIL ja instalado neste '+nome[aparelho]+' reconhecido. Toca em '+(aparelho==='celular'?'Celular':'Computador')+' para atualizar por cima, sem baixar nada.');
