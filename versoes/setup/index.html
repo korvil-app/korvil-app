@@ -24,7 +24,7 @@
 <a class="btn sec" id="mobileEspelhada" href="Mobile-Espelhada-KORVIL.pyw" download>📱 Celular espelhado no computador</a>
 </div>
 <div id="status"></div>
-<p style="color:#9fd8ff;line-height:1.5">Só 2 versões: celular e computador. Original instala normal. Espelhado só funciona se o KORVIL já estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez — clicar já espelha o conectado, sem clique extra.</p>
+<p style="color:#9fd8ff;line-height:1.5">Só 2 versões: celular e computador. Original instala normal. Espelhado só funciona se o KORVIL já estiver instalado e aberto no outro aparelho, mesmo Wi-Fi e pareado uma vez — clicar já espelha o conectado, sem clique extra. Permissão/pareamento só na primeira vez; depois fica salvo e não pede de novo.</p>
 </div><script>
 var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
 function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
@@ -72,4 +72,11 @@ document.getElementById('mobileEspelhada').addEventListener('click',function(){
 document.getElementById('pcEspelhado').addEventListener('click',function(){
  mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador conectado, sem clique extra. Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
 });
-</script></body></html>
+</script>
+<!-- korvil-controlinho -->
+<div id="korvil-controlinho" style="position:fixed;right:10px;bottom:10px;z-index:99999;display:flex;gap:6px;background:#0b101ccc;border:1px solid #00e5ff;border-radius:999px;padding:5px;backdrop-filter:blur(4px)">
+<a href="?v=76" title="Celular" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">📱</a>
+<a href="?v=76" title="Computador" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">💻</a>
+</div>
+<script>try{if(!localStorage.getItem('korvil_permissao_1x')){localStorage.setItem('korvil_permissao_1x','1');}}catch(e){}</script>
+</body></html>
