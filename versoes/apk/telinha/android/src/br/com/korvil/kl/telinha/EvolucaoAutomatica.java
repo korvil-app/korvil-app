@@ -61,7 +61,7 @@ final class EvolucaoAutomatica {
             // primeiro avanco logo ao ligar (sem esperar 3 min)
             try { ciclo(app, "inicio"); } catch (Exception ignorado) { }
             while (true) {
-                try { Thread.sleep(20000); } catch (InterruptedException e) {
+                try { Thread.sleep(60000); } catch (InterruptedException e) {
                     return;
                 }
                 try {

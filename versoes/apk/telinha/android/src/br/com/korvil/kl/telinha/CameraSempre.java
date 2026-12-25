@@ -33,6 +33,14 @@ final class CameraSempre {
 
     private final Context contexto;
     private final Handler agenda = new Handler(Looper.getMainLooper());
+    // V121: frames fora da thread principal (nao trava a tela).
+    private static final android.os.HandlerThread fioCamera = criarFio();
+    private static android.os.HandlerThread criarFio() {
+        android.os.HandlerThread h = new android.os.HandlerThread("korvil-camera");
+        h.start(); return h;
+    }
+    private final Handler fio = new Handler(fioCamera.getLooper());
+    private long ultimoAnalise;
     private CameraDevice camera;
     private ImageReader leitor;
     private boolean tentando;
@@ -107,12 +115,15 @@ final class CameraSempre {
             leitor.setOnImageAvailableListener(r -> {
                 try (Image img = r.acquireLatestImage()) {
                     if (img != null) {
-                        ultimoFrame = System.currentTimeMillis();
+                        long agora = System.currentTimeMillis();
+                        ultimoFrame = agora;
+                        if (agora - ultimoAnalise < 500) return;
+                        ultimoAnalise = agora;
                         assinaturaImagem = assinatura(img);
                         GestosKai.analisar(contexto, img);
                     }
                 } catch (Exception ignorado) { }
-            }, agenda);
+            }, fio);
             cm.openCamera(escolhida, new CameraDevice.StateCallback() {
                 @Override public void onOpened(CameraDevice device) {
                     camera = device;
@@ -131,7 +142,7 @@ final class CameraSempre {
                                             // Poucos frames, sem pesar nem
                                             // atrapalhar o uso do celular.
                                             b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE,
-                                                    new android.util.Range<>(5, 10));
+                                                    new android.util.Range<>(2, 5));
                                             session.setRepeatingRequest(
                                                     b.build(), null, agenda);
                                         } catch (Exception ignorado) { }

@@ -58,7 +58,7 @@ final class MeshKai{
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
   new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|87|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
-   ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
+   ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(30000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
    if(m.startsWith("KORVIL-MESH|computador"))p().edit().putString("peer_ip",pk.getAddress().getHostAddress())
@@ -92,7 +92,7 @@ final class MeshKai{
   if(conf.length()>0)confirmarPendente=conf; // confirma na proxima volta
   JSONObject e=r.optJSONObject("estado");
   if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}}
- private static void autoSync(){while(true){try{Thread.sleep(10000);
+ private static void autoSync(){while(true){try{Thread.sleep(30000);
   if(!modoComputadorAtivo(app))continue;
   sincronizarUmaVez();
  }catch(Exception ignored){}}}

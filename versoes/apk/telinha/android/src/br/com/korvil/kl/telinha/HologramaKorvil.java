@@ -124,7 +124,7 @@ final class HologramaKorvil {
     // ---------- 1) barra superior animada ----------
     static synchronized void mostrarBarra(Context ctx) {
         final Context c = ctx.getApplicationContext();
-        if (!barraLigada(c) || !Settings.canDrawOverlays(c)) return;
+        if (BordasNeon.dentroDoApp() || !barraLigada(c) || !Settings.canDrawOverlays(c)) return;
         AGENDA.post(() -> {
             WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
             Point tela = new Point();
@@ -291,11 +291,16 @@ final class HologramaKorvil {
         BarraView(Context c) { super(c); }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
-            AGENDA.postDelayed(this::tic, 160);
+            if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 160);
         }
+        @Override protected void onVisibilityChanged(View v, int vis) {
+            super.onVisibilityChanged(v, vis);
+            if (vis == VISIBLE) { AGENDA.removeCallbacks(ticRun); tic(); }
+        }
+        private final Runnable ticRun = this::tic;
         private void tic() {
             if (getVisibility() == VISIBLE) invalidate();
-            if (isAttachedToWindow()) AGENDA.postDelayed(this::tic, 160);
+            if (isAttachedToWindow()) if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 160);
         }
         @Override protected void onDraw(Canvas cv) {
             Context c = getContext();
@@ -486,11 +491,16 @@ final class HologramaKorvil {
         EnergiaView(Context c) { super(c); }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
-            AGENDA.postDelayed(this::tic, 130);
+            if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 130);
         }
+        @Override protected void onVisibilityChanged(View v, int vis) {
+            super.onVisibilityChanged(v, vis);
+            if (vis == VISIBLE) { AGENDA.removeCallbacks(ticRun); tic(); }
+        }
+        private final Runnable ticRun = this::tic;
         private void tic() {
             if (getVisibility() == VISIBLE) invalidate();
-            if (isAttachedToWindow()) AGENDA.postDelayed(this::tic, 130);
+            if (isAttachedToWindow()) if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 130);
         }
         @Override protected void onDraw(Canvas cv) {
             Context c = getContext();
@@ -562,11 +572,16 @@ final class HologramaKorvil {
         private long inicio = System.currentTimeMillis();
         OctaedroMini(Context c) { super(c); }
         @Override protected void onAttachedToWindow() {
-            super.onAttachedToWindow(); AGENDA.postDelayed(this::tic, 140);
+            super.onAttachedToWindow(); if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 140);
         }
+        @Override protected void onVisibilityChanged(View v, int vis) {
+            super.onVisibilityChanged(v, vis);
+            if (vis == VISIBLE) { AGENDA.removeCallbacks(ticRun); tic(); }
+        }
+        private final Runnable ticRun = this::tic;
         private void tic() {
             if (getVisibility() == VISIBLE) invalidate();
-            if (isAttachedToWindow()) AGENDA.postDelayed(this::tic, 140);
+            if (isAttachedToWindow()) if (getVisibility() == VISIBLE) AGENDA.postDelayed(ticRun, 140);
         }
         @Override protected void onDraw(Canvas cv) {
             float t = (System.currentTimeMillis() - inicio) / 1000f;
@@ -914,7 +929,7 @@ final class HologramaKorvil {
         // v51: painel substitui o nativo desde o topo (y=0), opaco;
         // so a faixa do gesto home embaixo fica livre p/ sair.
         int faixaTopo = 0;
-        int faixaBaixo = Ui.dp(c, 52);
+        int faixaBaixo = Ui.dp(c, 56); // V94 gesto livre
         int alturaPainel = tela.y - faixaBaixo;
         WindowManager.LayoutParams p = new WindowManager.LayoutParams(
                 tela.x, alturaPainel, tipoJanela(),

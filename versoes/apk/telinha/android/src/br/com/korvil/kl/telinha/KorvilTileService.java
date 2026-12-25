@@ -8,13 +8,10 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
 /**
- * Botão KORVIL no menu superior do Android (painel rápido).
- * v18: UM toque chama o Kai (bolinha + chat aberto + escuta, bip e
- * "Estou te ouvindo, Criador") — antes um toque desligava o serviço
- * e parecia que nada acontecia. Segurar abre as configurações e
- * permissões do Kai (QS_TILE_PREFERENCES no manifesto).
- * O que esse botão vai virar depois ele ainda vai definir; por
- * enquanto chamar o Kai é o comportamento mínimo, sem inventar modos.
+ * Botão do corvo KORVIL no menu superior do Android.
+ * V121: ALTERNA liga/desliga a cada toque: ligado abre o pop-up e
+ * liga a voz; desligado some da tela e desliga a voz, sem travar.
+ * Segurar abre as configurações (QS_TILE_PREFERENCES).
  */
 public class KorvilTileService extends TileService {
     @Override
@@ -47,14 +44,14 @@ public class KorvilTileService extends TileService {
     private void atualizarTile() {
         Tile tile = getQsTile();
         if (tile == null) return;
-        boolean ouvindo = OverlayService.rodando;
+        boolean ouvindo = OverlayService.popupAberto;
         tile.setLabel("KORVIL");
         tile.setIcon(Icon.createWithResource(this, R.drawable.ic_corvo_kai));
         tile.setState(ouvindo ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         if (Build.VERSION.SDK_INT >= 29) {
             tile.setSubtitle(ouvindo
-                    ? "K-A.I ouvindo — toque: pop-up"
-                    : "Toque: pop-up do K-A.I");
+                    ? "Ligado — toque para desligar"
+                    : "Desligado — toque para ligar");
         }
         tile.updateTile();
     }

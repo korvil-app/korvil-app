@@ -591,13 +591,10 @@ public class MainActivity extends Activity {
         }
         if (web != null) {
             web.onResume();
-            if (jaAbriu) {
-                // Voltou para o primeiro plano: a página do index
-                // aparece de novo dentro do aplicativo, sem tela preta.
-                if (status != null) {
-                    status.setVisibility(View.VISIBLE);
-                    status.setText("Carregando o index KORVIL…");
-                }
+            if (jaAbriu && web.getUrl() == null) {
+                // V121: nao recarrega o index inteiro a cada volta
+                // (travava o app/celular); so carrega se estiver vazio.
+                // Atualizacao nova entra pelo Atualizador, sem cache.
                 tentouReserva = false;
                 web.loadUrl(INDEX_URL);
             }
@@ -622,6 +619,7 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         emPrimeiroPlano = false;
+        if (web != null) web.onPause(); // V121: pausa animacao fora da tela
         // v40: saiu do index -> bolinha flutuante + 4 bordas neon fora.
         BordasNeon.sairDoApp(this);
         // Saiu do app: a bolinha do Kai aparece fora automaticamente,

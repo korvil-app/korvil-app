@@ -174,7 +174,7 @@ final class BordasNeon {
             // V94: seta de baixo ACIMA da faixa do gesto nativo
             // (antes colada no rodape, centro, capturava o arrastar
             // de baixo p/ cima e nao minimizava/mostrava home).
-            {(tela.x - larg) / 2, tela.y - alt},
+            {(tela.x - larg) / 2, tela.y - alt - Ui.dp(c, 56)}, // V121: faixa do gesto nativo livre
             {0, (tela.y - larg) / 2}, {tela.x - alt, (tela.y - larg) / 2}};
         for (int i = 0; i < 4; i++) { // v64: setinha de cima tambem (faltava)
             final String lado = lados[i];

@@ -147,6 +147,9 @@ public class OverlayService extends Service {
     private AnelKai anelBolha;
     private AnelKai anelChat;
     private int estadoAnel = AnelKai.PARADO;
+    // V121: botao do corvo de cima alterna liga/desliga.
+    static volatile boolean popupAberto;
+    private int ciclosVigia;
 
     private void definirEstadoAnel(int estado) {
         estadoAnel = estado;
@@ -265,7 +268,24 @@ public class OverlayService extends Service {
             return START_STICKY;
         }
         if (ACAO_POPUP.equals(acao)) {
-            mostrarPopup("menu");
+            // V121: corvo de cima ALTERNA: aberto -> some da tela e
+            // desliga a voz; fechado -> abre e liga. Sem travar.
+            if (popupAberto) {
+                popupAberto = false;
+                if (janelaAtual != null) {
+                    try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+                    janelaAtual = null;
+                }
+                Automacoes.definirBotaoVoz(this, false);
+                if (voz != null) voz.stop();
+                falando = false; falaGuardada = null; falaPendente = null;
+                agenda.removeCallbacks(verificarFalaGuardada);
+                Toast.makeText(this, "KORVIL desligado, Criador.",
+                        Toast.LENGTH_SHORT).show();
+            } else {
+                Automacoes.definirBotaoVoz(this, true);
+                mostrarPopup("menu");
+            }
             return START_STICKY;
         }
         if (ACAO_DESLIGAR.equals(acao)) {
@@ -366,6 +386,7 @@ public class OverlayService extends Service {
     }
 
     private void trocarJanela(View v, WindowManager.LayoutParams p) {
+        if (!(v instanceof ScrollView)) popupAberto = false;
         if (janelaAtual != null) {
             try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
         }
@@ -502,7 +523,7 @@ public class OverlayService extends Service {
                             params.x = esquerda ? margem : t.x - v.getWidth() - margem;
                             if (grudarNoCanto) {
                                 boolean cima = params.y + v.getHeight() / 2 < t.y / 2;
-                                params.y = cima ? margem : t.y - v.getHeight() - margem;
+                                params.y = cima ? margem : t.y - v.getHeight() - Ui.dp(OverlayService.this, 64); // V121 gesto nativo livre
                             }
                             wm.updateViewLayout(janelaAtual, params);
                         }
@@ -1833,7 +1854,10 @@ public class OverlayService extends Service {
      *  automaticamente, a lista de tarefas das evolucoes. */
     private void atualizarWidgetTempoReal() {
         try {
-            if (KaiWidgetProvider.temWidget(this)) {
+            android.os.PowerManager pmw = (android.os.PowerManager)
+                    getSystemService(POWER_SERVICE);
+            if ((pmw == null || pmw.isInteractive())
+                    && KaiWidgetProvider.temWidget(this)) {
                 String estado = falando ? "Falando com voce"
                         : (aguardandoComando || conversaLive)
                                 ? "Conversando em tempo real"
@@ -1841,7 +1865,7 @@ public class OverlayService extends Service {
                 KaiWidgetProvider.atualizarAgora(this, estado);
             }
         } catch (Exception ignorado) { }
-        agenda.postDelayed(this::atualizarWidgetTempoReal, 2000);
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 20000);
     }
 
     /** Evolucao sempre de hora em hora em ponto, hora inteira
@@ -1933,7 +1957,10 @@ public class OverlayService extends Service {
             }
         } catch (Exception ignorado) { }
         agenda.postDelayed(this::vigiaNativo, 30000);
-        agenda.postDelayed(() -> Atualizador.verificarAutomatico(this), 1800000); // v63 Setup: confere de 30 em 30min, baixa no maximo de 6 em 6h
+        // V121: antes cada vigia (30s) agendava outro atualizador de
+        // 30min e acumulava milhares de callbacks travando o celular.
+        // Agora confere 1 vez a cada 60 vigias = 30min, sem acumular.
+        if (++ciclosVigia % 60 == 0) Atualizador.verificarAutomatico(this);
     }
 
     private void verificarPeriodico() {
@@ -2558,6 +2585,7 @@ public class OverlayService extends Service {
     }
 
     private void mostrarPopup(String pagina) {
+        popupAberto = true;
         BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) {
             Intent permissoes = new Intent(this, PermissoesActivity.class);
@@ -2673,7 +2701,7 @@ public class OverlayService extends Service {
 
         Point t = tela();
         int largura = Math.min(Ui.dp(this, 360), t.x - Ui.dp(this, 16));
-        int altura = Math.min(Ui.dp(this, 600), t.y - Ui.dp(this, 80));
+        int altura = Math.min(Ui.dp(this, 600), t.y - Ui.dp(this, 128));
         WindowManager.LayoutParams p = novosParams(largura, altura, true);
         p.x = Math.max(Ui.dp(this, 8), (t.x - largura) / 2);
         p.y = Ui.dp(this, 48);
