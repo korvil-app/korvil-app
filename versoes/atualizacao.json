@@ -27,7 +27,8 @@
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
     "zip": "korvil-kai-computador-v45.zip",
-    "sha256_zip": "81d219a172e45e47ebb75f6b7b12c419fa75f99c91890d87db86dd573ebe0894"
+    "sha256_zip": "2d39a5b27532c4180f77466029053a6e3dbaf57bdf080df63618870f39b106e7",
+    "configurado": "Padroes ligados: Kai bola/chat, bordas/barra/Torre K/evolucoes, voz botao, atualizacao automatica sincronizada, iniciar com Windows preparado, primeira abertura guiada, caixa unica chaves, baixar/copiar."
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",

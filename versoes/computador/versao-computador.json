@@ -1,14 +1,14 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL/Kai v45 computador Windows: Kai bola/chat, 4 bordas neon abrem/fecham, barra holograma topo com bateria/evoluções 3min-hora, Torre K animada elevadores/setores, caixa única de chaves só neste PC, baixar/copiar completo. Atualiza por cima preservando config/chaves.",
+  "notas": "KORVIL/Kai v45 computador Windows: Kai bola/chat, 4 bordas neon abrem/fecham, barra holograma topo com bateria/evoluções 3min-hora, Torre K animada elevadores/setores, caixa única de chaves só neste PC, baixar/copiar completo. Atualiza por cima preservando config/chaves. Configurado: padroes ligados, iniciar com Windows preparado, primeira abertura guiada sem travar, voz botao liga/desliga.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
   "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v45.zip.b64",
   "versionCode": 45,
   "versionName": "5.4-korvil",
   "zip": "korvil-kai-computador-v45.zip",
-  "sha256_zip": "81d219a172e45e47ebb75f6b7b12c419fa75f99c91890d87db86dd573ebe0894",
+  "sha256_zip": "2d39a5b27532c4180f77466029053a6e3dbaf57bdf080df63618870f39b106e7",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",

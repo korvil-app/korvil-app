@@ -48,6 +48,8 @@ URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
 URL_ZIP = BASE_REPO + "korvil-kai-computador-v45.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
+# Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
+PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":True,"torre_k":True,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":True}
 
 # ---------- pastas locais (config/chaves/conversa: só neste aparelho) ----------
 if IS_WINDOWS:
@@ -173,6 +175,11 @@ class KaiPC:
         self.tk = tk
         self.messagebox = messagebox
         self.config = ler_json(ARQ_CONFIG, {})
+        if not isinstance(self.config,dict): self.config={}
+        self._primeira_vez=not self.config.get("configurado_v45")
+        for k,v in PADROES.items(): self.config.setdefault(k,v)
+        self.config["configurado_v45"]=True; salvar_json(ARQ_CONFIG,self.config)
+        self._preparar_iniciar_windows()
         self.conversa = ler_json(ARQ_CONVERSA, [])
         if not isinstance(self.conversa, list):
             self.conversa = []
@@ -239,7 +246,7 @@ class KaiPC:
                             ("🔐 Código KORVIL", self.abrir_codigo_korvil),
                             ("⟳ Atualizar", lambda: self.checar_atualizacao(manual=True)),
                             ("🔑 Chaves (caixa única)", self.abrir_caixa_chaves),
-                            ("🗼 Torre K", self.abrir_torre_k),
+                            ("🗼 Torre K", self.abrir_torre_k),("🔊 Voz: ligada", self.alternar_voz),("⚙ Configurações", self.abrir_configuracoes),
                             ("Sair", self.sair)):
             tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533", fg="#e8e0ff",
                       relief="flat", padx=6, pady=3).pack(side="left", padx=2)
@@ -251,8 +258,9 @@ class KaiPC:
             self._v45_init()
         except Exception as e:
             self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
-        threading.Thread(target=self._iniciar_escuta, daemon=True).start()
-        threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
+        if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
+        if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
+        if self._primeira_vez and self.config.get("primeira_abertura_guiada",True): self.root.after(600,self.abrir_configuracoes)
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
@@ -343,10 +351,41 @@ class KaiPC:
         salvar_json(ARQ_CONFIG, self.config)
 
     # ---------- v45 PC: bordas neon, barra holograma, evoluções, Torre K, chaves ----------
+
+    def _preparar_iniciar_windows(self):
+        """Opção padrão preparada: atalho na pasta Inicializar do Windows (sem admin)."""
+        if not IS_WINDOWS or not self.config.get("iniciar_com_windows",True): return
+        try:
+            startup=Path(os.environ.get("APPDATA",""))/"Microsoft/Windows/Start Menu/Programs/Startup"
+            startup.mkdir(parents=True,exist_ok=True)
+            alvo=Path(__file__).resolve()
+            (startup/"KORVIL-Kai.bat").write_text(f'@echo off\r\nstart "" pyw -3 "{alvo}" 2>nul || start "" pythonw "{alvo}"\r\n',encoding="utf-8")
+        except Exception: pass
+    def alternar_voz(self):
+        self.config["voz_ligada"]=not self.config.get("voz_ligada",True); salvar_json(ARQ_CONFIG,self.config)
+        self.responder("🔊 Voz ligada. Chame: Kai." if self.config["voz_ligada"] else "🔇 Voz desligada. Só mensagens, sem falar.")
+        if self.config["voz_ligada"]: threading.Thread(target=self._iniciar_escuta,daemon=True).start()
+    def abrir_configuracoes(self):
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — configuração rápida"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("520x560")
+        self.tk.Label(win,text="⚡ KORVIL configurado — tudo ligado por padrão",bg="#07001a",fg="#00f5d4",font=("Segoe UI",13,"bold"),wraplength=480).pack(padx=12,pady=10)
+        self.tk.Label(win,text="Primeira abertura guiada, sem travar: confira, cole as chaves se quiser e toque Começar. Pode fechar no X a qualquer hora.",bg="#07001a",fg="#e8e0ff",wraplength=480).pack(padx=12)
+        vars={}
+        nomes=[("kai_bola","Kai bola flutuante"),("chat","Chat do Kai"),("bordas_neon","4 bordas neon"),("barra_topo","Barra holograma no topo"),("torre_k","Torre K animada"),("evolucoes","Evoluções 3min / hora cheia"),("voz_ligada","Voz (botão liga/desliga)"),("atualizacao_automatica","Atualização automática"),("sincronizar_celular_pc","Sincronizar celular ↔ PC"),("iniciar_com_windows","Iniciar com o Windows")]
+        for k,rot in nomes:
+            v=self.tk.BooleanVar(value=bool(self.config.get(k,True))); vars[k]=v
+            self.tk.Checkbutton(win,text=rot,variable=v,bg="#07001a",fg="#ffffff",selectcolor="#762ed0",activebackground="#07001a",activeforeground="#00f5d4",font=("Segoe UI",11)).pack(anchor="w",padx=30)
+        def salvar():
+            for k,v in vars.items(): self.config[k]=bool(v.get())
+            salvar_json(ARQ_CONFIG,self.config); self._preparar_iniciar_windows(); win.destroy()
+            self.responder("✅ Configuração salva e ativa. Bordas/barra/voz novas valem ao reabrir; o resto já está ligado.")
+        for rot,cmd in [("🔑 Colar todas as chaves (caixa única)",self.abrir_caixa_chaves),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("✅ Começar",salvar)]:
+            self.tk.Button(win,text=rot,command=cmd,bg="#762ed0",fg="white",relief="flat",padx=10,pady=6).pack(fill="x",padx=30,pady=4)
     def _v45_init(self):
         self._menus={}; self._setas={}; self._menu_aberto=None; self._menu_timer=None
         self._evolucoes=self.config.get("evolucoes",[])
-        self._criar_barra_topo(); self._criar_bordas(); self._tick_v45()
+        if self.config.get("barra_topo",True): self._criar_barra_topo()
+        if self.config.get("bordas_neon",True): self._criar_bordas()
+        self._tick_v45()
     def _janela(self,w,h,x,y):
         t=self.tk.Toplevel(self.root); t.overrideredirect(True); t.attributes("-topmost",True)
         t.configure(bg="#020812"); t.geometry(f"{w}x{h}+{x}+{y}"); return t
@@ -408,7 +447,7 @@ class KaiPC:
             prox3=180-(agora.minute%3)*60-agora.second; proxh=3600-agora.minute*60-agora.second
             bat=f"⚡{pct}%" if pct is not None else "🔋--%"
             if carreg: bat+=" carregando"
-            self._barra_lbl.configure(text=f"🐦‍⬛ KAI {agora:%H:%M:%S}   {bat}   📈 evolução: avanço em {prox3//60}:{prox3%60:02d} · hora cheia em {proxh//60}:{proxh%60:02d}   bordas neon ativas — clique na setinha abre, clique de novo fecha")
+            getattr(self,"_barra_lbl",None) and self._barra_lbl.configure(text=f"🐦‍⬛ KAI {agora:%H:%M:%S}   {bat}   📈 evolução: avanço em {prox3//60}:{prox3%60:02d} · hora cheia em {proxh//60}:{proxh%60:02d}   bordas neon ativas — clique na setinha abre, clique de novo fecha")
             if agora.second==0 and agora.minute%3==0:
                 reg={"quando":agora.isoformat(timespec="seconds"),"texto":"Avanço de 3 minutos registrado" if agora.minute else "Evolução da hora cheia concluída"}
                 if not self._evolucoes or self._evolucoes[-1].get("quando")!=reg["quando"]:
@@ -571,6 +610,7 @@ class KaiPC:
             threading.Thread(target=self._iniciar_escuta, daemon=True).start()
 
     def falar(self, texto):
+        if not self.config.get("voz_ligada",True): return
         self.set_estado("falando")
         def _fala():
             try:
