@@ -4039,6 +4039,141 @@ limpar();setTimeout(limpar,800);setTimeout(limpar,2500);})();
 }catch(e){}}
 religar();setTimeout(religar,700);setTimeout(religar,2000);})();
 </script>
+
+<style>/* V111 chat do Kai certo, dentro e fora */
+#kaiPanel{width:min(320px,calc(100% - 16px))!important;height:min(540px,calc(100% - var(--header-h) - var(--tabbar-h) - 18px))!important;right:8px;bottom:calc(var(--tabbar-h) + 8px);z-index:46!important}
+@media (max-width:760px){#kaiPanel{width:min(260px,calc(100% - 16px))!important}}
+#kaiForm{position:relative}
+#kv111IconesBtn{flex:none;width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid rgba(0,229,255,.4);background:rgba(34,200,242,.08);color:#9adcf2;font-size:18px;cursor:pointer}
+#kv111Icones{position:absolute;left:0;bottom:calc(100% + 6px);display:none;flex-direction:row;gap:6px;padding:6px;border-radius:999px;background:rgba(8,10,14,.97);border:1px solid rgba(0,229,255,.35);z-index:5}
+#kv111Icones.open{display:flex}
+#kv111Icones button{flex:none}
+#kaiPanel .kai-head{display:none!important}
+#kaiPanel .kai-top{cursor:grab;touch-action:none;user-select:none}
+#kaiPanel .kai-top:active{cursor:grabbing}
+#kaiMsgs{flex:1;min-height:120px;overflow-y:auto}
+#kaiCfgBtn,#kaiClose{width:32px;height:32px;min-height:32px;flex:none}
+</style>
+<script>/* V111: menu/chat do Kai igual ao aprovado, dentro e fora.
+ Um clique no icone/Fala comigo abre o chat certo; arraste pelo topo
+ para mover; Video; APIs ligadas puxando do cofre sem desligar;
+ Colar chaves cola e envia de uma vez; Fala comigo. */
+(function(){if(window.__kv111Kai)return;window.__kv111Kai=1;
+ var panel=document.getElementById('kaiPanel'); if(!panel)return;
+ var top=panel.querySelector('.kai-top');
+ var gear=document.getElementById('kaiCfgBtn'),close=document.getElementById('kaiClose');
+ if(top&&gear&&gear.parentNode!==top)top.appendChild(gear);
+ if(top&&close&&close.parentNode!==top)top.appendChild(close);
+ function ponte(){return window.KorvilApp||window.KorvilTelinha||null;}
+ function ligarApisDoCofre(){
+  try{var p=ponte(),cfg=null;
+   try{cfg=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}
+   if(p&&p.chavesSalvas){var s=p.chavesSalvas(); if(s){var n=JSON.parse(s);
+     if(n&&n.apis){cfg=cfg||{active:true,apis:{}};cfg.apis=cfg.apis||{};
+       Object.keys(n.apis).forEach(function(id){
+         if(n.apis[id]&&n.apis[id].key&&!(cfg.apis[id]&&cfg.apis[id].key))cfg.apis[id]=n.apis[id];});}}}
+   if(cfg&&cfg.apis){cfg.active=true;
+     Object.keys(cfg.apis).forEach(function(id){if(cfg.apis[id]&&cfg.apis[id].key)cfg.apis[id].on=true;});
+     localStorage.setItem('korvil-kai-api',JSON.stringify(cfg));}
+  }catch(e){}
+  var sw=document.getElementById('kaiApiSwitch');
+  if(sw&&sw.getAttribute('aria-checked')!=='true')sw.click();
+  var all=document.getElementById('kaiAllOn'); if(all)all.click();
+ }
+ function abrirChat(){
+  var aberto=panel.classList.contains('open');
+  panel.classList.toggle('open',!aberto);
+  panel.setAttribute('aria-hidden',aberto?'true':'false');
+  var tab=document.getElementById('kaiTab');
+  if(tab)tab.setAttribute('aria-pressed',aberto?'false':'true');
+  if(!aberto){ligarApisDoCofre();
+    var msgs=document.getElementById('kaiMsgs');
+    if(msgs&&!msgs.children.length){var d=document.createElement('div');
+      d.className='kai-msg kai';
+      d.textContent='Fala, Criador. Sou o Kai. APIs ligadas do cofre. Fala comigo.';
+      msgs.appendChild(d);}
+    var inp=document.getElementById('kaiInput'); if(inp)setTimeout(function(){inp.focus();},60);}
+ }
+ ['kaiTab','kaiMini'].forEach(function(id){var b=document.getElementById(id);
+  if(b)b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();abrirChat();},true);});
+ window.korvilChamarKai=function(){if(!panel.classList.contains('open'))abrirChat();};
+ /* arraste para mover pelo topo */
+ if(top){var drag=null;
+  top.addEventListener('pointerdown',function(e){
+   if(e.target.closest('button'))return;
+   var r=panel.getBoundingClientRect();
+   drag={x:e.clientX-r.left,y:e.clientY-r.top};
+   panel.style.left=r.left+'px';panel.style.top=r.top+'px';
+   panel.style.right='auto';panel.style.bottom='auto';
+   top.setPointerCapture(e.pointerId);});
+  top.addEventListener('pointermove',function(e){if(!drag)return;
+   var w=panel.offsetWidth,h=panel.offsetHeight;
+   panel.style.left=Math.max(4,Math.min(innerWidth-w-4,e.clientX-drag.x))+'px';
+   panel.style.top=Math.max(4,Math.min(innerHeight-h-4,e.clientY-drag.y))+'px';});
+  ['pointerup','pointercancel'].forEach(function(ev){
+   top.addEventListener(ev,function(){drag=null;});});}
+ /* Colar chaves: cola do cofre/clipboard e envia de uma vez */
+ var colar=document.getElementById('kv104Colar');
+ if(colar)colar.addEventListener('click',function(e){
+  e.preventDefault();e.stopImmediatePropagation();
+  var inp=document.getElementById('kaiInput'),form=document.getElementById('kaiForm'),p=ponte();
+  function usar(texto){if(!texto){if(inp)inp.focus();return;}
+   if(inp){inp.value=texto;inp.focus();}
+   var ev=new Event('paste',{bubbles:true,cancelable:true});
+   ev.clipboardData={getData:function(){return texto;}};
+   if(inp)inp.dispatchEvent(ev);
+   setTimeout(function(){if(form&&form.requestSubmit)form.requestSubmit();},80);}
+  var texto=''; try{if(p&&p.textoCopiado)texto=p.textoCopiado();}catch(err){}
+  if(texto)usar(texto);
+  else if(navigator.clipboard&&navigator.clipboard.readText)
+    navigator.clipboard.readText().then(usar).catch(function(){if(inp)inp.focus();});
+  else if(inp)inp.focus();
+ },true);
+ /* Video dentro: camera com aviso se nao der */
+ var vid=document.getElementById('kv104Video');
+ if(vid)vid.addEventListener('click',function(e){
+  if(window.KorvilTelinha)return; /* fora: botao nativo Video cuida */
+  e.preventDefault();e.stopImmediatePropagation();
+  var msgs=document.getElementById('kaiMsgs');
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+    if(msgs){var d=document.createElement('div');d.className='kai-msg kai';
+      d.textContent='Video nao abriu neste aparelho agora, Criador.';msgs.appendChild(d);}return;}
+  navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){
+    var v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.srcObject=st;
+    v.style.cssText='width:100%;max-height:220px;border-radius:12px';
+    if(msgs){msgs.appendChild(v);msgs.scrollTop=1e9;}
+  }).catch(function(){if(msgs){var d=document.createElement('div');d.className='kai-msg kai';
+    d.textContent='Permite camera e microfone para o video, Criador.';msgs.appendChild(d);}});
+ },true);
+
+ /* V111 detalhe: botoes de baixo num botaozinho so; clicar mostra
+    os icones de lado por cima, sem empurrar/atrapalhar o chat.
+    Caixa de digitar embaixo fica como estava, visivel para ler.
+    Nao mexe na armadura nem no menu lateral esquerdo. */
+ (function(){
+  var form=document.getElementById('kaiForm'); if(!form)return;
+  var btn=document.createElement('button');btn.id='kv111IconesBtn';btn.type='button';
+  btn.textContent='\u2630';btn.title='Mostrar icones';btn.setAttribute('aria-label','Mostrar icones do chat');
+  var tray=document.createElement('div');tray.id='kv111Icones';
+  form.insertBefore(btn,form.firstChild);form.appendChild(tray);
+  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+    tray.classList.toggle('open');});
+  function recolher(){
+    Array.prototype.slice.call(form.querySelectorAll('button')).forEach(function(b){
+      if(b===btn||b.classList.contains('kai-send')||b.parentNode===tray)return;
+      tray.appendChild(b);});
+    /* funcao igual nao duplica: mantem um de cada id */
+    var vistos={};
+    Array.prototype.slice.call(tray.querySelectorAll('button')).forEach(function(b){
+      if(b.id&&vistos[b.id])b.remove(); else if(b.id)vistos[b.id]=1;});
+  }
+  recolher();
+  new MutationObserver(recolher).observe(form,{childList:true});
+  var img=document.getElementById('animImg'); if(img)img.style.maxWidth='';
+ })();
+ ligarApisDoCofre();
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
