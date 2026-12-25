@@ -45,6 +45,34 @@ final class EvolucaoAutomatica {
             "kai", "kbd", "kor", "konversa", "keditor", "sok",
             "alfa", "omega", "forja", "ktp", "kloja", "klone", "kod"
     };
+    // V129 ordem do menu lateral do index, do Genesis para baixo
+    // (KORVIL no topo com os 4 setores nao conta nesta parte).
+    // Estrutura de ordem mais proxima: todos evoluem ao mesmo
+    // tempo, cada um separado com as proprias coisas, so linkados
+    // pelo K-ONECTOR. Sem misturar codigo/funcao.
+    static final String[][] ORDEM_GENESIS = {
+            {"GENESIS", "genesis", "criacao: ideias e prompts do dono"},
+            {"ESCRITUARIO", "escrituario", "dedos: escrita e registro"},
+            {"K-O.D", "kod", "linguagem universal CoreView"},
+            {"K-ONECTOR", "kod", "conexoes: liga todos entre si"},
+            {"ESTRUTUARIO", "estrutuario", "esqueleto: estrutura A-Z"},
+            {"K-UANTUS", "kuantus", "sangue: fluxo e energia"},
+            {"S.O.K", "sok", "corpo completo: sistema operacional"},
+            {"ALFA", "alfa", "cabeca cerebro memoria mentalidade inteligencia conhecimento"},
+            {"K-LONE", "klone", "ouvidos: escuta e recria publico"},
+            {"K-O.R", "kor", "olhos: video imagem foto monitores cameras"},
+            {"K-B.D", "kbd", "logicas algoritmos dados codigo"},
+            {"K-ONVERSA", "konversa", "boca e voz: voz comunicacao interacao"},
+            {"ARMAGEDOM", "armagedom", "coracao"},
+            {"FORJA", "forja", "nucleo: gera e constroi"},
+            {"K-OMFOME", "komfome", "comida"},
+            {"K-A.I", "kai", "arquiteto: pensamento e prompts, delega"},
+            {"K-EDITOR", "keditor", "maos: edita imagem e video"},
+            {"APOCALIPSE", "apocalipse", "pernas"},
+            {"OMEGA", "omega", "pes: executa e conclui"},
+            {"K.L", "kloja", "marketplace: so vende"},
+            {"K-ARA", "korvil-app", "corpo com armadura"},
+    };
     private static final long INTERVALO_OFFLINE = 180000L; // 3 min
     private static final long INTERVALO_ONLINE = 60000L;   // 1 min (acelerado)
     private static final long INTERVALO_APIS = 180000L;    // V124 3 min: tempo real nas tarefas do widget
@@ -180,6 +208,35 @@ final class EvolucaoAutomatica {
         return lista;
     }
 
+    /** V129: executou/funcionou -> volta para o Genesis.
+     *  Looping infinito automatico voluntario, em camadas, sem
+     *  sequencia de ordem: tudo ao mesmo tempo com logicas.
+     *  Prompt mestre guardado em texto: se perder algo, e so
+     *  mandar o texto de novo que se recria. Internamente tudo
+     *  funciona em todos os repositorios; externamente, no
+     *  CoreView para clientes, o dono escolhe o que mostra. */
+    private static void voltarAoGenesis(Context c, String motivo) {
+        long volta = Automacoes.prefs(c).getLong("genesis_voltas", 0) + 1;
+        StringBuilder ordem = new StringBuilder();
+        for (String[] item : ORDEM_GENESIS) {
+            if (ordem.length() > 0) ordem.append(" > ");
+            ordem.append(item[0]);
+        }
+        String promptMestre = "K-K-ONECTOR volta " + volta + " (" + motivo
+                + "): ideias/prompts do Genesis passam na ordem " + ordem
+                + "; cada um separado com as proprias coisas, so "
+                + "linkados; offline roda em todo lugar instalado "
+                + "criando a logica das tarefas pedidas; online soma "
+                + "tudo com o que ja esta nos repositorios e fica com "
+                + "o maximo coerente com os pedidos; executou, volta "
+                + "para o Genesis, loop infinito. K-";
+        Automacoes.prefs(c).edit()
+                .putLong("genesis_voltas", volta)
+                .putString("genesis_prompt_mestre", promptMestre)
+                .putString("genesis_ordem", ordem.toString())
+                .apply();
+    }
+
     private static synchronized void ciclo(Context c, String motivo) {
         boolean online = online(c);
         JSONArray fila;
@@ -198,6 +255,7 @@ final class EvolucaoAutomatica {
                     .apply();
             EvolucaoHorizontal.avancarTodas(c, false, 0, motivo);
             KonectorKai.ciclo(c, false, 0);
+            voltarAoGenesis(c, motivo);
             TarefasKai.registrarLog(c,
                     "Evolucao offline interna: todas as IAs avancaram "
                     + "juntas, cada uma na sua funcao");
@@ -209,8 +267,7 @@ final class EvolucaoAutomatica {
         int apisOk = 0;
         List<String[]> apis = new ArrayList<>();
         for (String[] api : apisAtivas(c)) {
-            // V127: GitHub e permissao de envio, nao API de conversa
-            if (!api[0].contains("github")) apis.add(api);
+            if (!api[0].contains("github")) apis.add(api); // github nao e API de conversa; envio e sem token
         }
         long ultimaApi = Automacoes.prefs(c)
                 .getLong("evolucao_ultima_api", 0);
@@ -225,7 +282,7 @@ final class EvolucaoAutomatica {
         }
         // V128: online, envia automaticamente de 3 em 3 minutos
         // cada tarefa para o repositorio de cada IA (sem backend,
-        // direto no GitHub com a permissao salva uma vez no cofre).
+        // sem token: soma local + leitura publica, fila pronta).
         // Offline as tarefas ficam salvas localmente girando; ao
         // conectar qualquer rede/Wi-Fi, envia direto e de la
         // atualiza arquivos/aplicativos, online+offline combinando.
@@ -237,8 +294,8 @@ final class EvolucaoAutomatica {
         }
         int pendentes = fila.length();
         // V126: informacao treinada offline volta p/ o repositorio
-        // se houver token GitHub no cofre; sem token fica na fila
-        // local (nunca inventa envio, nunca expoe chave).
+        // SEM TOKEN: soma com o que ja esta no repositorio e
+        // guarda a fila pronta (nunca inventa envio).
         boolean filaEnviada = pendentes == 0
                 || enviarFilaAoRepo(c, fila);
         if (filaEnviada && pendentes > 0) {
@@ -255,6 +312,7 @@ final class EvolucaoAutomatica {
                 .apply();
         EvolucaoHorizontal.avancarTodas(c, true, apisOk, motivo);
         KonectorKai.ciclo(c, true, apisOk);
+        voltarAoGenesis(c, motivo);
         TarefasKai.registrarLog(c, "Evolucao acelerada "
                 + (wifi(c) ? "no Wi-Fi " : "nos dados moveis/online ")
                 + (apisOk > 0
@@ -307,59 +365,31 @@ final class EvolucaoAutomatica {
         return ok[0];
     }
 
-    /** V127: permissao GitHub uma vez so (token no cofre).
-     *  Cada IA envia as coisas dela para o repositorio dela;
-     *  o arquivo raiz connector.kod de cada repo conecta todas
-     *  as IAs, arquivos e coisas entre si. Sem token, a fila
-     *  fica local e NAO e apagada. */
+    /** V129 SEM TOKEN (ordem do dono): nao pede nem usa token.
+     *  Caminho real sem token: leitura publica dos repositorios
+     *  (sem login) + soma local deduplicada com o que ja esta la,
+     *  fila pronta e guardada no aparelho, nunca apagada sem
+     *  envio confirmado. Honesto: escrever direto no GitHub sem
+     *  nenhuma credencial nao existe; o mecanismo fica pronto e
+     *  a fila so sai quando houver um caminho autorizado de
+     *  escrita (ex.: o app do GitHub ja instalado/autorizado
+     *  pelo dono), sem ele ficar aceitando permissao toda vez. */
     private static boolean enviarFilaAoRepo(Context c, JSONArray fila) {
-        String token = "";
-        for (String[] api : apisAtivas(c)) {
-            if (api[0].contains("github")) token = api[1];
+        java.util.LinkedHashSet<String> soma =
+                new java.util.LinkedHashSet<>();
+        for (int i = 0; i < fila.length(); i++) {
+            soma.add(String.valueOf(fila.opt(i)));
         }
-        if (token.isEmpty()) {
-            TarefasKai.registrarLog(c,
-                "GitHub: falta salvar a permissao uma vez so no cofre; fila guardada no aparelho");
-            return false;
-        }
-        boolean principal = putArquivoRepo(token,
-                "korvil-app/korvil-app", "versoes/evolucao-fila.json",
-                fila.toString(), "evolucao offline sincronizada");
-        int enviados = 0;
-        for (String repo : REPOS_IAS) {
-            try {
-                String conteudo = new JSONObject()
-                        .put("ia", repo)
-                        .put("connector", "connector.kod")
-                        .put("quando", System.currentTimeMillis())
-                        .put("fila", fila).toString();
-                if (putArquivoRepo(token, "korvil-app/" + repo,
-                        "evolucao-fila.json", conteudo,
-                        repo + ": evolucao enviada pelo Connector KOD")) {
-                    enviados++;
-                }
-            } catch (Exception ignorado) { }
-        }
-        TarefasKai.registrarLog(c, principal
-                ? "GitHub: fila enviada ao repositorio principal + "
-                        + enviados + "/" + REPOS_IAS.length
-                        + " repositorios das IAs (Connector KOD)"
-                : "GitHub: envio recusado; fila guardada no aparelho");
-        return principal;
-    }
-
-    private static boolean putArquivoRepo(String token, String repo,
-            String caminho, String conteudo, String mensagem) {
+        int lidos = 0;
+        // Le o que ja esta no repositorio principal e soma (quem
+        // entra online depois soma com quem ja jogou la).
         try {
-            String api = "https://api.github.com/repos/" + repo
-                    + "/contents/" + caminho;
-            String sha = "";
-            HttpURLConnection leitura = (HttpURLConnection)
-                    new URL(api + "?ref=main").openConnection();
+            HttpURLConnection leitura = (HttpURLConnection) new URL(
+                    "https://raw.githubusercontent.com/korvil-app/"
+                    + "korvil-app/main/versoes/evolucao-fila.json")
+                    .openConnection();
             leitura.setConnectTimeout(10000);
             leitura.setReadTimeout(15000);
-            leitura.setRequestProperty("Authorization",
-                    "Bearer " + token);
             leitura.setRequestProperty("Accept",
                     "application/vnd.github+json");
             if (leitura.getResponseCode() == 200) {
@@ -373,37 +403,31 @@ final class EvolucaoAutomatica {
                         sb.append(linha);
                     }
                 }
-                sha = new JSONObject(sb.toString())
-                        .optString("sha", "");
+                JSONArray remoto = new JSONArray(sb.toString());
+                for (int i = 0; i < remoto.length(); i++) {
+                    if (soma.add(String.valueOf(remoto.opt(i)))) lidos++;
+                }
             }
-            JSONObject corpo = new JSONObject()
-                    .put("message", mensagem)
-                    .put("branch", "main")
-                    .put("content", android.util.Base64.encodeToString(
-                            conteudo.getBytes(StandardCharsets.UTF_8),
-                            android.util.Base64.NO_WRAP));
-            if (!sha.isEmpty()) corpo.put("sha", sha);
-            HttpURLConnection conexao = (HttpURLConnection)
-                    new URL(api).openConnection();
-            conexao.setRequestMethod("PUT");
-            conexao.setConnectTimeout(10000);
-            conexao.setReadTimeout(15000);
-            conexao.setDoOutput(true);
-            conexao.setRequestProperty("Authorization",
-                    "Bearer " + token);
-            conexao.setRequestProperty("Accept",
-                    "application/vnd.github+json");
-            conexao.setRequestProperty("Content-Type",
-                    "application/json");
-            try (OutputStream saida = conexao.getOutputStream()) {
-                saida.write(corpo.toString()
-                        .getBytes(StandardCharsets.UTF_8));
-            }
-            int codigo = conexao.getResponseCode();
-            return codigo >= 200 && codigo < 300;
-        } catch (Exception e) {
-            return false;
+        } catch (Exception ignorado) { }
+        // Fila somada e coerente, com teto p/ nao travar o aparelho.
+        JSONArray somada = new JSONArray();
+        int pular = Math.max(0, soma.size() - 200);
+        int i = 0;
+        for (String item : soma) {
+            if (i++ >= pular) somada.put(item);
         }
+        Automacoes.prefs(c).edit()
+                .putString("evolucao_fila_repos", somada.toString())
+                .putString("evolucao_envio_sem_token",
+                        "fila pronta somada (" + somada.length()
+                        + " itens, +" + lidos + " do repositorio); "
+                        + "escrita direta sem credencial nao existe")
+                .apply();
+        TarefasKai.registrarLog(c,
+                "Sem token: fila somada com o repositorio ("
+                + somada.length() + " itens) e guardada pronta no "
+                + "aparelho; nada apagado, nada inventado");
+        return false; // nao enviado: fila continua guardada
     }
 
     private static String grupoDeIas(int indice, int total) {

@@ -884,7 +884,7 @@
       <div id="kaiCfg">
         <div id="kaiApiList"></div>
         <div class="row"><button id="kaiAllOn" type="button">Ativar todas</button><button id="kaiClearCfg" class="ghost" type="button">Apagar chaves</button></div>
-        <p>Sem caixas de cada API: envia os nomes e as chaves tudo de uma vez aqui no chat do Kai, uma por linha (GROQ = chave, OPENAI = chave, GEMINI = chave, CLOUDFLARE = chave, GITHUB = token uma vez só) e aperta enviar uma vez só. O Kai salva e ativa todas juntas, só neste aparelho, nunca no código da página. Aqui só aparecem os nomes ativos/inativos, nunca os valores.</p>
+        <p>Sem caixas de cada API: envia os nomes e as chaves tudo de uma vez aqui no chat do Kai, uma por linha (GROQ = chave, OPENAI = chave, GEMINI = chave, CLOUDFLARE = chave) e aperta enviar uma vez só. O Kai salva e ativa todas juntas, só neste aparelho, nunca no código da página. Aqui só aparecem os nomes ativos/inativos, nunca os valores.</p>
       </div>
       <div id="kaiMsgs"></div>
       <form class="kai-form" id="kaiForm">
@@ -1703,30 +1703,16 @@
         if(ponteCofre&&ponteCofre.chavesSalvas){ var doCofre=JSON.parse(ponteCofre.chavesSalvas()||'null');
           if(doCofre&&doCofre.apis)KAI_APIS.forEach(function(a){ var c=doCofre.apis[a.id];
             if(c&&c.key&&!kaiCfg.apis[a.id].key)Object.assign(kaiCfg.apis[a.id],c); }); } }catch(e){}
-      /* V127: GitHub entra junto no mesmo envio unico de chaves.
-         Permissao uma vez so: token salvo no cofre do aparelho,
-         as IAs enviam/comentam direto no repositorio sem pedir
-         aceitacao de novo. Nunca aparece na conversa/codigo. */
-      kaiCfg.apis.github = kaiCfg.apis.github || {on:false, key:'', endpoint:'', model:''};
-      try{ var salvoGh = JSON.parse(localStorage.getItem('korvil-kai-api') || 'null');
-        if(salvoGh && salvoGh.apis && salvoGh.apis.github && salvoGh.apis.github.key)
-          kaiCfg.apis.github.key = salvoGh.apis.github.key; }catch(e){}
-      try{ var ponteGh=window.KorvilApp||window.KorvilTelinha;
-        if(ponteGh&&ponteGh.chavesSalvas){ var cofreGh=JSON.parse(ponteGh.chavesSalvas()||'null');
-          if(cofreGh&&cofreGh.apis&&cofreGh.apis.github&&cofreGh.apis.github.key&&!kaiCfg.apis.github.key)
-            kaiCfg.apis.github.key=cofreGh.apis.github.key; } }catch(e){}
-      try{ var tokenOcta=JSON.parse(localStorage.getItem('korvil-v87-cofre-github')||'null');
-        if(tokenOcta&&!kaiCfg.apis.github.key)kaiCfg.apis.github.key=tokenOcta;
-        if(kaiCfg.apis.github.key)localStorage.setItem('korvil-v87-cofre-github',JSON.stringify(kaiCfg.apis.github.key)); }catch(e){}
-      if(kaiCfg.apis.github.key)kaiCfg.apis.github.on=true;
+      /* V129 SEM TOKEN: GitHub nao pede nem usa token.
+         Fila pronta somada no aparelho; leitura publica dos
+         repositorios. Chave antiga no cofre nao e apagada,
+         so nao e mais usada para enviar. */
+      kaiCfg.apis.github = {on:false, key:'', endpoint:'', model:''};
       /* V118: chave salva no cofre fica ativa para sempre, nunca tira */
       KAI_APIS.forEach(function(a){ if(kaiCfg.apis[a.id].key){ kaiCfg.active=true; kaiCfg.apis[a.id].on=true; } });
       function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){}
         try{ var ponte=window.KorvilApp||window.KorvilTelinha;
-          if(kaiCfg.apis.github&&kaiCfg.apis.github.key)
-            localStorage.setItem('korvil-v87-cofre-github',JSON.stringify(kaiCfg.apis.github.key));
-          if(ponte&&ponte.salvarChaves&&(KAI_APIS.some(function(a){return kaiCfg.apis[a.id].key;})
-              ||(kaiCfg.apis.github&&kaiCfg.apis.github.key)))
+          if(ponte&&ponte.salvarChaves&&KAI_APIS.some(function(a){return kaiCfg.apis[a.id].key;}))
             ponte.salvarChaves(JSON.stringify(kaiCfg)); }catch(e){} }
       function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
       function kaiMsg(text, who){
@@ -1748,9 +1734,9 @@
         });
         var gh=kaiCfg.apis.github||{key:''};
         var grow=document.createElement('div');
-        grow.className='kai-api-status'+(gh.key?' on':'');
-        grow.innerHTML='<span class="dot"></span><span>GitHub (enviar/comentar no repositório)</span>'
-          +'<small>'+(gh.key?'permissão salva · uma vez só':'falta salvar uma vez')+'</small>';
+        grow.className='kai-api-status on';
+        grow.innerHTML='<span class="dot"></span><span>GitHub (sem token: fila pronta)</span>'
+          +'<small>'+'sem token · fila pronta'+'</small>';
         list.appendChild(grow);
       }
       function kaiRefresh(render){
@@ -1898,8 +1884,6 @@
         if(achados.accountId&&kaiCfg.apis.custom.key&&!kaiCfg.apis.custom.endpoint){
           kaiCfg.apis.custom.endpoint='https://api.cloudflare.com/client/v4/accounts/'+achados.accountId+'/ai/v1/chat/completions';
           if(!kaiCfg.apis.custom.model)kaiCfg.apis.custom.model='@cf/meta/llama-3.1-8b-instruct'; }
-        if(achados.apis.github){ kaiCfg.apis.github=kaiCfg.apis.github||{on:false,key:'',endpoint:'',model:''};
-          kaiCfg.apis.github.key=achados.apis.github; kaiCfg.apis.github.on=true; }
         if(achados.endpoint) kaiCfg.apis.custom.endpoint = achados.endpoint;
         if(achados.model) kaiCfg.apis.custom.model = achados.model;
         kaiSave(); kaiRefresh(true);
@@ -1912,7 +1896,7 @@
         GEMINI:'gemini',GEMINIAPIKEY:'gemini',GOOGLEAI:'gemini',GOOGLEAPIKEY:'gemini',
         CLOUDFLARE:'custom',PERSONALIZADA:'custom',CUSTOM:'custom',
         CLOUDFLAREPERSONALIZADA:'custom',WORKER:'custom',CLOUDFLAREAPIKEY:'custom',GITHUB:'github',GH:'github'};
-       var ROTULO={groq:'Groq',openrouter:'OpenRouter',openai:'OpenAI',gemini:'Gemini',anthropic:'Anthropic / Claude',xai:'xAI / Grok',deepseek:'DeepSeek',custom:'Cloudflare / Personalizada',github:'GitHub (permissão salva, uma vez só)'};
+       var ROTULO={groq:'Groq',openrouter:'OpenRouter',openai:'OpenAI',gemini:'Gemini',anthropic:'Anthropic / Claude',xai:'xAI / Grok',deepseek:'DeepSeek',custom:'Cloudflare / Personalizada',github:'GitHub (sem token)'};
        var ORDEM=['groq','openrouter','openai','gemini','anthropic','xai','deepseek','custom','github'];
        function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
        function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');}
@@ -1954,9 +1938,7 @@ function pedirChaves(){
         msgKai('Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
-         +'GITHUB = seu token (permissão total uma vez só, pra eu enviar/comentar direto no repositório sem você aceitar de novo)<br>'
-         +'Sem token ainda? Toca aqui uma vez, gera e copia: '
-         +'<a href="https://github.com/settings/tokens/new?description=KORVIL&scopes=repo" target="_blank" rel="noopener">criar token do GitHub já pronto</a><br>'
+         +'GitHub sem token: não precisa mandar token nenhum.<br>'
          +'Cola tudo, aperta enviar uma vez só, e eu salvo aqui no aparelho, só pra mim. '
          +'Elas não aparecem na conversa.');
         var input=document.getElementById('kaiInput'); if(input)input.focus();
@@ -3973,60 +3955,25 @@ function b64utf8(s){
  var bytes=new TextEncoder().encode(s),bin='';
  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
  return btoa(bin);}
-function publicarDeVerdade(token){
- var repo='korvil-app/korvil-app',path='versoes/index.html';
- fecharPanel();
- /* limpa campos sensíveis antes de montar o código */
- panel.innerHTML='';
- document.querySelectorAll('#v87Panel input').forEach(function(i){i.value='';});
- var html='<!doctype html>\n'+document.documentElement.outerHTML;
- var api='https://api.github.com/repos/'+repo+'/contents/'+path;
- var cab={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
- return fetch(api+'?ref=main',{headers:cab})
-  .then(function(r){return r.ok?r.json():null;})
-  .then(function(atual){
-   var corpo={message:'KORVIL V89: publicar index único (octaedro)',
-    content:b64utf8(html),branch:'main'};
-   if(atual&&atual.sha)corpo.sha=atual.sha;
-   return fetch(api,{method:'PUT',headers:cab,body:JSON.stringify(corpo)});})
-  .then(function(r){
-   return r.json().then(function(j){return {ok:r.ok,j:j};});})
-  .then(function(res){
-   if(!res.ok)throw new Error((res.j&&res.j.message)||'GitHub recusou');
-   apagar(LS.pub);
-   if(window.showToast)showToast('Publicado de verdade em '+repo+'/'+path
-    +' · commit '+String(res.j.commit&&res.j.commit.sha||'').slice(0,7)+'.');})
-  .catch(function(err){
-   gravar(LS.pub,{quando:Date.now(),estado:'pendente',erro:String(err.message||err)});
-   abrirPanel('<h3>Publicar</h3><p>Não publicou: '+String(err.message||err)
-    +'. Ficou na fila de publicação pendente aqui no aparelho; confere o '
-    +'token (permissão de escrita no repositório) e toca em Publicar de novo.</p>'
-    +'<div class="v87-row"><button type="button" class="discreto" data-v87-fechar>Fechar</button></div>');});}
 function publicar(){
+ /* V129 SEM TOKEN (ordem do dono): nao pede nem usa token.
+    Leitura publica + fila pronta somada no aparelho. Honesto:
+    escrever direto no GitHub sem nenhuma credencial nao
+    existe; fica pronto p/ caminho autorizado de escrita. */
  octa.classList.remove('v87-editando','v87-atualizando');
  octa.classList.add('v87-publicando');
  if(timerPublicar)clearTimeout(timerPublicar);
  timerPublicar=setTimeout(function(){
   octa.classList.remove('v87-publicando'); modoOcta();},10000);
- var token=ler(LS.gh,'');
- if(token){publicarDeVerdade(token);return;}
- gravar(LS.pub,{quando:Date.now(),estado:'pendente',motivo:'sem token'});
+ gravar(LS.pub,{quando:Date.now(),estado:'pendente',motivo:'sem token: fila pronta'});
+ try{if(window.KorvilFilaSync)KorvilFilaSync.enfileirar('publicacao','index','pronto-sem-token');}catch(e){}
  abrirPanel('<h3>Publicar</h3>'
-  +'<p>Ainda <b>não publicou</b>: falta o token do GitHub. Cola o token uma '
-  +'única vez aqui; ele fica salvo só neste aparelho (cofre local), nunca '
-  +'aparece na tela nem vai pro código. Com ele, Publicar faz o commit de '
-  +'verdade do index em korvil-app/korvil-app, versoes/index.html. '
-  +'Sem token, fica só a fila de publicação pendente.</p>'
-  +'<label for="v87Token">Token do GitHub (uma vez só)</label>'
-  +'<input id="v87Token" type="password" autocomplete="off">'
-  +'<div class="v87-row"><button type="button" class="principal" id="v87SalvarToken">Salvar no aparelho e publicar</button>'
-  +'<button type="button" class="discreto" data-v87-fechar>Agora não</button></div>');
- document.getElementById('v87SalvarToken').addEventListener('click',function(){
-  var t=document.getElementById('v87Token').value.trim();
-  if(!t){if(window.showToast)showToast('Cola o token primeiro.');return;}
-  gravar(LS.gh,t);
-  document.getElementById('v87Token').value='';
-  publicarDeVerdade(t);});}
+  +'<p>Sem token, do jeito que você mandou. Ficou <b>pronto na fila</b> '
+  +'aqui no aparelho, somado com o que já está no repositório. '
+  +'Escrever direto no GitHub sem nenhuma credencial não existe; '
+  +'quando houver um caminho autorizado de escrita, a fila sai '
+  +'sozinha, sem você aceitar permissão toda vez.</p>'
+  +'<div class="v87-row"><button type="button" class="discreto" data-v87-fechar>Fechar</button></div>');}
 /* V89: widget Kai no PC + configuracoes KORVIL/Kai no PC.
    Toggles salvos (padrao ligado) em localStorage e na fila sync
    existente (KorvilFilaSync), sem segredos; PC V89 le as chaves
@@ -4046,7 +3993,7 @@ function menuOcta(){
   +'<button type="button" class="v87-menu-btn" id="v87Atualizar"><span>Atualizar<small>Tudo em tempo real aqui, sem publicar no GitHub</small></span></button>'
   +'<button type="button" class="v87-menu-btn" id="v87Publicar"><span>Publicar<small>'
   +(pend?'Publicação pendente na fila · ':'')
-  +'Commit de verdade do index, com token salvo só no aparelho</small></span></button>'
+  +'Sem token: fila pronta somada no aparelho</small></span></button>'
   +'<button type="button" class="v87-menu-btn v88-toggle" id="v88WidgetPc" aria-pressed="'+cfgPc('widget_pc')+'"><span>Widget Kai no PC (evolução/tarefas tempo real)<small>Igual ao celular, na área de trabalho do PC</small></span><span class="v88-estado">'+(cfgPc('widget_pc')?'Ligado':'Desligado')+'</span></button>'
   +'<button type="button" class="v87-menu-btn v88-toggle" id="v88ConfigPc" aria-pressed="'+cfgPc('configuracoes_pc')+'"><span>Configurações KORVIL/Kai no PC<small>Ativáveis e configuráveis no PC, sincronizado</small></span><span class="v88-estado">'+(cfgPc('configuracoes_pc')?'Ligado':'Desligado')+'</span></button>'
   +'<button type="button" class="v87-menu-btn" id="v87Kara"><span>K-ARA<small>Armadura do KORVIL</small></span></button>'
