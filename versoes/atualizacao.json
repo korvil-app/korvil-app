@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 70,
-    "versionName": "7.9-korvil",
+    "versionCode": 71,
+    "versionName": "8.0-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v70.apk.b64",
-    "sha256_apk": "76fad997886e7d2aa325c26434a94af62c933d1636e202b1904d2b62847e6eb0",
+    "apk_b64": "korvil-v71.apk.b64",
+    "sha256_apk": "98bcbd3f84438e252d4756eeefb4ebffeba769be65af65504bbd5d2578ec81fa",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 70,
-    "versionName": "7.9-korvil",
+    "versionCode": 71,
+    "versionName": "8.0-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v70.zip",
-    "sha256_zip": "6b22f611d8df1e2edf5caff346852f1889060229626d20271b18e469b5035446",
-    "configurado": "KORVIL V69 celular+PC Ponte Kai->K-A.I: fala 'Kai, manda pro K-A.I criar tal coisa' e o comando entra numa fila salva nos dois (sincroniza pela Mesh), tenta executar no aparelho com as APIs dele + offline, status da fila por voz, 'copia fila do K-A.I'/'compartilha fila' deixa pronto pra colar no chat do K-A.I executar de verdade. Honesto: K-A.I aqui nao tem API propria, nenhuma API inventada, Kai nao manda sozinho pra ca. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+    "zip": "korvil-kai-computador-v71.zip",
+    "sha256_zip": "6b5cdd8c0140e0712ab56f8f83071aa8629a76ea5f7881420ad72ff17ab3efb9",
+    "configurado": "KORVIL V71 celular+PC Tudo que falar pro Kai sincroniza sozinho na ponte: voz e chat digitado entram automatico na fila, sincronizam celular/PC pela Mesh e vao pro arquivo versoes/ponte/comandos.txt do repositorio (token GitHub do dono so no cofre do aparelho) - nao precisa falar 'manda pro K-A.I' nem explicar pra passar; o K-A.I le, entende, executa e responde em respostas.txt ('Kai, respostas da ponte'). As APIs que ele ja colocou (chaves no cofre) continuam em uso pelo Kai junto do offline; nenhuma API inventada. Senha/chave/token/codigo e confirmacao curta nunca sincronizam. Mesma assinatura, por cima, preserva config/chaves/cofre.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 69
+    "versionCode_sincronizado": 71
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 70,
-  "versionName": "7.9-korvil",
-  "notas": "KORVIL V69 celular+PC Ponte Kai->K-A.I: fala 'Kai, manda pro K-A.I criar tal coisa' e o comando entra numa fila salva nos dois (sincroniza pela Mesh), tenta executar no aparelho com as APIs dele + offline, status da fila por voz, 'copia fila do K-A.I'/'compartilha fila' deixa pronto pra colar no chat do K-A.I executar de verdade. Honesto: K-A.I aqui nao tem API propria, nenhuma API inventada, Kai nao manda sozinho pra ca. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "versionCode": 71,
+  "versionName": "8.0-korvil",
+  "notas": "KORVIL V71 celular+PC Tudo que falar pro Kai sincroniza sozinho na ponte: voz e chat digitado entram automatico na fila, sincronizam celular/PC pela Mesh e vao pro arquivo versoes/ponte/comandos.txt do repositorio (token GitHub do dono so no cofre do aparelho) - nao precisa falar 'manda pro K-A.I' nem explicar pra passar; o K-A.I le, entende, executa e responde em respostas.txt ('Kai, respostas da ponte'). As APIs que ele ja colocou (chaves no cofre) continuam em uso pelo Kai junto do offline; nenhuma API inventada. Senha/chave/token/codigo e confirmacao curta nunca sincronizam. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }

@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> retornoArquivoWeb;
     private boolean pediuPermissaoBolha;
     private boolean telinhaAtivada;
+    static volatile boolean emPrimeiroPlano;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -63,7 +64,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setDatabaseEnabled(true);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK); // offline usa o que ja baixou
         s.setTextZoom(100);
         web.setBackgroundColor(Ui.PRETO);
         web.setWebViewClient(new WebViewClient() {
@@ -84,7 +85,7 @@ public class MainActivity extends Activity {
                     + "m.addEventListener('click',function(){"
                     + "if(window.KorvilApp)KorvilApp.ativarTelinha();});}"
                     + "})()", null);
-                v.evaluateJavascript(Ui.JS_CHAT, null);
+                v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA, null);
             }
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req,
@@ -96,10 +97,12 @@ public class MainActivity extends Activity {
                     if (status != null) status.setText(
                             "Carregando o index do fluxo…");
                     v.loadUrl(RESERVA_URL);
-                } else if (status != null) {
-                    status.setVisibility(View.VISIBLE);
-                    status.setText("Não carregou o index do fluxo. Confere a internet "
-                            + "e toca aqui para tentar de novo.");
+                } else {
+                    // Sem internet: Kai interno offline, mesmas caixas de
+                    // API e mesmo cofre de chaves do online.
+                    if (status != null) status.setVisibility(View.GONE);
+                    v.loadDataWithBaseURL(INTERNO_URL, OfflineKai.html(),
+                            "text/html", "utf-8", null);
                 }
             }
         });
@@ -146,11 +149,47 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public void anexar(String tipo) {
                 runOnUiThread(() -> pedirAnexo(tipo));
             }
+            @android.webkit.JavascriptInterface public void sincronizarPonte(String texto) {
+                PonteKai.registrarAutomatico(MainActivity.this, texto);
+            }
             @android.webkit.JavascriptInterface public void flash(boolean ligar) {
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
                 i.setAction(OverlayService.ACAO_FLASH);
                 i.putExtra("ligar", ligar);
                 runOnUiThread(() -> iniciarServico(i));
+            }
+            @android.webkit.JavascriptInterface public String textoCopiado() {
+                try {
+                    android.content.ClipboardManager cm =
+                            (android.content.ClipboardManager) MainActivity.this
+                                    .getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                    if (cm != null && cm.hasPrimaryClip()
+                            && cm.getPrimaryClip().getItemCount() > 0) {
+                        CharSequence texto = cm.getPrimaryClip()
+                                .getItemAt(0).coerceToText(MainActivity.this);
+                        return texto != null ? texto.toString() : "";
+                    }
+                } catch (Exception ignorado) { }
+                return "";
+            }
+            @android.webkit.JavascriptInterface public void salvarChaves(String json) {
+                CofreChaves.salvar(MainActivity.this, json);
+            }
+            @android.webkit.JavascriptInterface public String chavesSalvas() {
+                return CofreChaves.ler(MainActivity.this);
+            }
+            @android.webkit.JavascriptInterface public String exportarCofre(String senha) {
+                return CofreChaves.exportarBackup(MainActivity.this, senha);
+            }
+            @android.webkit.JavascriptInterface public boolean importarCofre(String texto, String senha) {
+                return CofreChaves.importarBackup(MainActivity.this, texto, senha);
+            }
+            @android.webkit.JavascriptInterface public int versaoInstalada() {
+                try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
+                catch (Exception e) { return 0; }
+            }
+            @android.webkit.JavascriptInterface public void atualizarApp() {
+                runOnUiThread(() -> Atualizador.verificar(MainActivity.this));
             }
             @android.webkit.JavascriptInterface public void falarTexto(String texto) {
                 // A resposta falada sai pelo serviço da telinha (dentro e fora).
@@ -276,7 +315,10 @@ public class MainActivity extends Activity {
     }
 
     private void tratarIntent(Intent intent) {
-        if (intent != null && ACAO_ASSISTENTE.equals(intent.getAction())) {
+        if (intent != null && intent.getData() != null
+                && "korvil".equals(intent.getData().getScheme())) {
+            Atualizador.verificar(this); // link do navegador: atualiza por cima
+        } else if (intent != null && ACAO_ASSISTENTE.equals(intent.getAction())) {
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_ASSISTENTE);
             iniciarServico(servico);
@@ -347,6 +389,22 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        emPrimeiroPlano = true;
+        // v40: index normal do app, sem bordas neon dentro dele.
+        BordasNeon.entrarNoApp(this);
+        // Abrir o KORVIL religa o Kai (depois de desligar no X).
+        getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                .putBoolean("bolinha_auto", true)
+                .putBoolean("escuta_kai", true).apply();
+        // Widget de evolucoes na tela inicial: pede uma vez, o
+        // Android mostra a confirmacao e ele confirma.
+        if (!getSharedPreferences("korvil", MODE_PRIVATE)
+                .getBoolean("widget_pedido", false)
+                && !KaiWidgetProvider.temWidget(this)) {
+            getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                    .putBoolean("widget_pedido", true).apply();
+            KaiWidgetProvider.pedirWidget(this);
+        }
         if (pediuPermissaoBolha && Settings.canDrawOverlays(this)) {
             pediuPermissaoBolha = false;
             ligarBolhaDoSistema();
@@ -379,6 +437,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        emPrimeiroPlano = false;
+        // v40: saiu do index -> bolinha flutuante + 4 bordas neon fora.
+        BordasNeon.sairDoApp(this);
         // Saiu do app: a bolinha do Kai aparece fora automaticamente,
         // sem precisar clicar no Kai antes.
         telinhaAtivada = true;
@@ -457,8 +518,8 @@ public class MainActivity extends Activity {
                     || rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT)) return;
             android.content.SharedPreferences prefs =
                     getSharedPreferences("korvil", MODE_PRIVATE);
-            if (prefs.getBoolean("assistentePedidoV18", false)) return;
-            prefs.edit().putBoolean("assistentePedidoV18", true).apply();
+            if (prefs.getBoolean("assistentePedidoV20", false)) return;
+            prefs.edit().putBoolean("assistentePedidoV20", true).apply();
             new AlertDialog.Builder(this)
                     .setTitle("K-A.I assistente principal")
                     .setMessage("Quer deixar o Kai como o assistente principal do celular, "

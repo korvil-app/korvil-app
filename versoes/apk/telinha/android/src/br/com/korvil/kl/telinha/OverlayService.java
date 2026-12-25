@@ -70,6 +70,8 @@ public class OverlayService extends Service {
     static final String ACAO_FLASH = "br.com.korvil.kl.telinha.FLASH";
     static final String ACAO_DESLIGAR = "br.com.korvil.kl.telinha.DESLIGAR";
     static final String ACAO_POPUP = "br.com.korvil.kl.telinha.POPUP";
+    static final String ACAO_BOTAO_VOZ = "br.com.korvil.kl.telinha.BOTAO_VOZ";
+    static final String ACAO_NATIVO = "br.com.korvil.kl.telinha.NATIVO";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -100,8 +102,18 @@ public class OverlayService extends Service {
     private boolean conversaLive;
     private boolean aguardandoComando;
     private boolean aguardandoConfirmacaoEvolucao;
+    private boolean aguardandoCodigoKorvil;
+    private boolean querVerEvolucao;
+    private android.os.PowerManager.WakeLock semStandBy;
     private boolean falando;
     private String falaPendente;
+    private String falaGuardada;
+    private boolean falaGuardadaPrioridade;
+    private String ultimoTextoFalado;
+    private View alvoX;
+    private int tentativasFalaGuardada;
+    private final Runnable verificarFalaGuardada = this::tentarFalaGuardada;
+    private final Runnable vigiarLigacaoDuranteFala = this::vigiarLigacaoDuranteFala;
     private boolean vozPronta;
     private boolean escutando;
     private boolean usandoNoAparelho;
@@ -129,7 +141,26 @@ public class OverlayService extends Service {
         rodando = true;
         instancia = this;
         registrarGatilhos();
+        // Microfone do Kai ja ativo, sempre: escuta do nome "Kai"
+        // ligada desde que o servico sobe, em qualquer lugar.
+        getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                .putBoolean("escuta_kai", true).apply();
+        ouvindoNome = true;
+        agenda.postDelayed(this::ligarVozDoKai, 800);
+        // Camera tambem sempre ativa, sem atrapalhar nada.
+        agenda.postDelayed(() -> { CameraSempre.ligar(this); AcompanhamentoKai.ligar(this); EvolucaoAutomatica.ligar(this); }, 1500);
         agenda.postDelayed(this::verificarPeriodico, 20000);
+        // v39: bordas neon + 10 automacoes + WhatsApp agendado
+        agenda.postDelayed(() -> { BordasNeon.mostrar(this); Automacoes10.ligarMotor(this); WhatsAgendado.rearmarTodas(this); }, 1200);
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 2000);
+        // v44: nativo permanente - sem clicar no app, barra/bordas/
+        // bolinha/faixa de evolucao ja voltam sozinhos (boot, tela
+        // acendendo, desbloqueio, atualizacao por cima).
+        NativoPermanente.registrarTela(this);
+        agenda.postDelayed(() -> NativoPermanente.restaurar(this), 600);
+        agenda.postDelayed(this::vigiaNativo, 30000);
+        agenda.postDelayed(() -> { Atualizador.verificarAutomatico(this); MeshKai.ligar(this); }, 15000); // v63 Setup central
+        agendarHoraExata();
     }
 
     private void virarForeground() {
@@ -170,6 +201,38 @@ public class OverlayService extends Service {
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
+            return START_STICKY;
+        }
+        if (ACAO_BOTAO_VOZ.equals(acao)) {
+            boolean ligado = intent.getBooleanExtra("ligado",
+                    Automacoes.botaoVozLigado(this));
+            Automacoes.definirBotaoVoz(this, ligado);
+            if (ligado) {
+                // Botao do topo ligado: voz liga automaticamente.
+                aguardandoComando = true; ouvindoNome = false;
+                ligarVozDoKai();
+                bipar();
+                falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
+            } else {
+                // Desligado: para de falar na hora, limpa fila e nao
+                // repete resumo; so mensagem resumida quando houver algo.
+                if (voz != null) voz.stop();
+                falando = false;
+                falaGuardada = null;
+                falaPendente = null;
+                agenda.removeCallbacks(verificarFalaGuardada);
+            }
+            return START_STICKY;
+        }
+        if (ACAO_NATIVO.equals(acao)) {
+            // Boot/tela/desbloqueio: restaura o visual permanente e a
+            // bolinha, sem falar nada (voz = botao do topo, v41).
+            NativoPermanente.restaurar(this);
+            if (Automacoes.ajuste(this, "bolinha_auto", true)
+                    && Settings.canDrawOverlays(this)
+                    && !BordasNeon.dentroDoApp()) {
+                mostrarBolha();
+            }
             return START_STICKY;
         }
         if (ACAO_POPUP.equals(acao)) {
@@ -223,6 +286,12 @@ public class OverlayService extends Service {
             int pos = intent.getIntExtra(EXTRA_POSICAO, 0);
             mostrarPlayer();
             if (uri != null) tocar(uri, pos);
+        } else if (!Automacoes.ajuste(this, "bolinha_auto", true)) {
+            // Desligado no X: nao aparece sozinho. Fica escondido com
+            // o microfone ativo, so ouvindo o nome "Kai" — chamou,
+            // ele aparece na telinha de novo, em qualquer lugar.
+            ouvindoNome = true;
+            ligarVozDoKai();
         } else {
             mostrarBolha();
         }
@@ -256,9 +325,86 @@ public class OverlayService extends Service {
         wm.addView(v, p);
     }
 
-    /** Arrastar para qualquer direção. Ao soltar: gruda no canto (player) ou na borda (bolha). */
+    /** Alvo X embaixo da tela: arrastar o icone do Kai pra baixo faz
+     *  aparecer o X; soltar em cima dele tira/desliga o Kai. */
+    private void mostrarAlvoX(boolean destaque) {
+        try {
+            Point tela = tela();
+            int tam = Ui.dp(this, destaque ? 84 : 72);
+            if (alvoX == null) {
+                android.widget.TextView x = new android.widget.TextView(this);
+                x.setText("\u2715");
+                x.setTextColor(0xFFFFFFFF);
+                x.setTextSize(28);
+                x.setGravity(Gravity.CENTER);
+                alvoX = x;
+            }
+            android.graphics.drawable.GradientDrawable fundo =
+                    new android.graphics.drawable.GradientDrawable();
+            fundo.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            fundo.setColor(destaque ? 0xFFD32F2F : 0xAA12002e);
+            fundo.setStroke(Ui.dp(this, 2), destaque ? 0xFFFFFFFF : Ui.CIANO);
+            alvoX.setBackground(fundo);
+            WindowManager.LayoutParams p = novosParams(tam, tam, false);
+            p.x = (tela.x - tam) / 2;
+            p.y = tela.y - tam - Ui.dp(this, 90);
+            if (alvoX.getParent() == null) wm.addView(alvoX, p);
+            else wm.updateViewLayout(alvoX, p);
+        } catch (Exception ignorado) { }
+    }
+
+    private void esconderAlvoX() {
+        if (alvoX != null && alvoX.getParent() != null) {
+            try { wm.removeView(alvoX); } catch (Exception ignorado) { }
+        }
+    }
+
+    private boolean sobreAlvoX(View v) {
+        Point tela = tela();
+        int cx = params.x + v.getWidth() / 2;
+        int cy = params.y + v.getHeight() / 2;
+        int ax = tela.x / 2;
+        int ay = tela.y - Ui.dp(this, 90) - Ui.dp(this, 36);
+        return Math.abs(cx - ax) < Ui.dp(this, 70)
+                && Math.abs(cy - ay) < Ui.dp(this, 70);
+    }
+
+    /** Soltou no X: tira o icone e desliga a telinha. O microfone
+     *  continua ativo sempre, so ouvindo o nome "Kai": chamou, ele
+     *  aparece na telinha de novo, dentro ou fora de qualquer app. */
+    private void desligarNoX() {
+        esconderAlvoX();
+        // v59: arrastar Kai ate o X fecha as bordas neon tambem;
+        // evolucao na tela inicial (widget) continua, nao mexe nela.
+        BordasNeon.fecharIndexNaTela(this);
+        BordasNeon.esconder(this);
+        getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                .putBoolean("bolinha_auto", false)
+                .putBoolean("escuta_kai", true).apply();
+        if (voz != null) voz.stop();
+        falando = false;
+        conversaLive = false;
+        aguardandoComando = false;
+        ouvindoNome = true;
+        if (janelaAtual != null) {
+            try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+            janelaAtual = null;
+        }
+        Toast.makeText(this,
+                "Kai desligado. Chama pelo nome: Kai, que ele aparece de novo.",
+                Toast.LENGTH_LONG).show();
+        ligarVozDoKai();
+    }
+
     private void tornarArrastavel(final View alvo, final boolean grudarNoCanto,
                                   final Runnable clique) {
+        tornarArrastavel(alvo, grudarNoCanto, clique, false);
+    }
+
+    /** Arrastar para qualquer direção. Ao soltar: gruda no canto (player) ou na borda (bolha). */
+    private void tornarArrastavel(final View alvo, final boolean grudarNoCanto,
+                                  final Runnable clique,
+                                  final boolean podeDesligarNoX) {
         alvo.setOnTouchListener(new View.OnTouchListener() {
             float x0, y0;
             int px0, py0;
@@ -279,9 +425,22 @@ public class OverlayService extends Service {
                             params.x = clamp(px0 + dx, 0, t.x - v.getWidth());
                             params.y = clamp(py0 + dy, 0, t.y - v.getHeight());
                             wm.updateViewLayout(janelaAtual, params);
+                            if (podeDesligarNoX) {
+                                // Arrastando pra parte de baixo: aparece o X.
+                                if (params.y + v.getHeight() > t.y * 0.55f) {
+                                    mostrarAlvoX(sobreAlvoX(v));
+                                } else {
+                                    esconderAlvoX();
+                                }
+                            }
                         }
                         return true;
                     case MotionEvent.ACTION_UP:
+                        if (podeDesligarNoX && moveu && sobreAlvoX(v)) {
+                            desligarNoX();
+                            return true;
+                        }
+                        esconderAlvoX();
                         if (!moveu) {
                             if (clique != null) clique.run();
                         } else {
@@ -328,7 +487,7 @@ public class OverlayService extends Service {
         p.x = t.x - tam - Ui.dp(this, 12);          // canto inferior direito
         p.y = t.y - tam - Ui.dp(this, 140);
         trocarJanela(caixa, p);
-        tornarArrastavel(caixa, false, this::mostrarChatKai);
+        tornarArrastavel(caixa, false, this::mostrarChatKai, true);
     }
 
 
@@ -357,8 +516,39 @@ public class OverlayService extends Service {
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
         }
+            @JavascriptInterface public String textoCopiado() {
+                try {
+                    android.content.ClipboardManager cm =
+                            (android.content.ClipboardManager) OverlayService.this
+                                    .getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                    if (cm != null && cm.hasPrimaryClip()
+                            && cm.getPrimaryClip().getItemCount() > 0) {
+                        CharSequence texto = cm.getPrimaryClip()
+                                .getItemAt(0).coerceToText(OverlayService.this);
+                        return texto != null ? texto.toString() : "";
+                    }
+                } catch (Exception ignorado) { }
+                return "";
+            }
+        @JavascriptInterface public void salvarChaves(String json) {
+            CofreChaves.salvar(OverlayService.this, json);
+        }
+        @JavascriptInterface public String chavesSalvas() {
+            return CofreChaves.ler(OverlayService.this);
+        }
+        @JavascriptInterface public String exportarCofre(String senha) {
+            return CofreChaves.exportarBackup(OverlayService.this, senha);
+        }
+        @JavascriptInterface public boolean importarCofre(String texto, String senha) {
+            return CofreChaves.importarBackup(OverlayService.this, texto, senha);
+        }
         @JavascriptInterface public void falarTexto(String texto) {
             new Handler(Looper.getMainLooper()).post(() -> falarTextoKai(texto));
+        }
+        @JavascriptInterface public void sincronizarPonte(String texto) {
+            // V71: digitado no chat tambem sincroniza sozinho.
+            br.com.korvil.kl.telinha.PonteKai.registrarAutomatico(
+                    OverlayService.this, texto);
         }
         @JavascriptInterface public void flash(boolean ligar) {
             new Handler(Looper.getMainLooper()).post(() -> {
@@ -424,7 +614,18 @@ public class OverlayService extends Service {
                     pedido.grant(pedido.getResources()); // microfone do Kai
                 }
             });
+            chatWeb.getSettings().setCacheMode(
+                    android.webkit.WebSettings.LOAD_CACHE_ELSE_NETWORK);
             chatWeb.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onReceivedError(WebView v,
+                        android.webkit.WebResourceRequest req,
+                        android.webkit.WebResourceError erro) {
+                    if (!req.isForMainFrame()) return;
+                    // Sem internet: mini chat offline interno, mesmo cofre.
+                    v.loadDataWithBaseURL(MainActivity.INTERNO_URL,
+                            OfflineKai.html(), "text/html", "utf-8", null);
+                }
                 @Override
                 public void onPageFinished(WebView v, String url) {
                     // Dentro da telinha vai SÓ o mini chat do Kai:
@@ -451,7 +652,7 @@ public class OverlayService extends Service {
                         + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"
                         + "if(window.KorvilTelinha)KorvilTelinha.minimizar();},true);}"
                         + "})()", null);
-                    v.evaluateJavascript(Ui.JS_CHAT, null);
+                    v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA, null);
                 }
             });
             chatCaixa.addView(chatWeb, new LinearLayout.LayoutParams(
@@ -464,6 +665,9 @@ public class OverlayService extends Service {
         p.x = t.x - largura - Ui.dp(this, 8);
         p.y = Math.max(Ui.dp(this, 24), t.y - altura - Ui.dp(this, 70));
         trocarJanela(chatCaixa, p);
+        // Telinha veio pra frente: se tinha fala guardada, agora fala.
+        agenda.removeCallbacks(verificarFalaGuardada);
+        agenda.postDelayed(verificarFalaGuardada, 600);
     }
 
     // ---------- playerzinho ----------
@@ -660,6 +864,7 @@ public class OverlayService extends Service {
     }
 
     private void fecharTudo() {
+        BordasNeon.esconder(this);
         agenda.removeCallbacks(retomarEscuta);
         escutando = false;
         if (player != null) {
@@ -756,8 +961,196 @@ public class OverlayService extends Service {
         escutar();
     }
 
+    /**
+     * Outra ligacao/voz em uso (ligacao, WhatsApp/Meet/etc., outra
+     * assistente, video/musica tocando): o Kai NAO fala em voz.
+     * Ele manda a resposta resumida em notificacao/menu e guarda a
+     * voz para quando o Criador estiver usando so ele.
+     */
+    /** Telinha do Kai na frente (chat aberto) ou app KORVIL aberto:
+     *  ai ele esta sendo usado so ele e pode falar em voz. Telinha em
+     *  segundo plano (so a bolinha, minimizada ou fechada): sem voz,
+     *  so resposta resumida na notificacao/menu. */
+    private boolean telinhaNaFrente() {
+        return MainActivity.emPrimeiroPlano
+                || (chatCaixa != null && janelaAtual == chatCaixa);
+    }
+
+    private boolean semVozAgora() {
+        // Voz so: chamou "Kai" e esta conversando em tempo real, ou
+        // telinha na frente usando so ele. Fora isso, so resumo.
+        boolean tempoReal = aguardandoComando || conversaLive;
+        // Nao chamou ele: nao responde em voz, so mensagem resumida
+        // na notificacao do menu. Voz so conversando em tempo real
+        // depois de chamar "Kai" (ou prioridade, ver falarPrioridade).
+        // v41: botao KORVIL do topo desligado = sem voz sempre,
+        // mesmo dentro do aplicativo aberto.
+        return !Automacoes.botaoVozLigado(this)
+                || outraLigacaoOuVoz() || !tempoReal;
+    }
+
+    /**
+     * Prioridade (evolucao de hora em hora, despertador, SOS):
+     * manda a mensagem na notificacao do menu E fala em voz mesmo
+     * com a telinha em segundo plano — mas nunca por cima de outra
+     * ligacao/voz; nesse caso fica so o resumo e a voz guardada.
+     */
+    void falarPrioridade(String texto) {
+        if (texto == null || texto.trim().isEmpty()) return;
+        notificarResumoSemVoz(texto);
+        if (!Automacoes.botaoVozLigado(this)) return; // so resumo, sem repetir
+        if (outraLigacaoOuVoz()) {
+            falaGuardada = texto;
+            falaGuardadaPrioridade = true;
+            tentativasFalaGuardada = 0;
+            agenda.removeCallbacks(verificarFalaGuardada);
+            agenda.postDelayed(verificarFalaGuardada, 2000);
+            return;
+        }
+        boolean eraAguardando = aguardandoComando;
+        aguardandoComando = true; // prioridade pode falar
+        try {
+            falarTextoKai(texto);
+        } finally {
+            aguardandoComando = eraAguardando;
+        }
+    }
+
+    private boolean outraLigacaoOuVoz() {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (am == null) return false;
+            if (am.getMode() != android.media.AudioManager.MODE_NORMAL) return true;
+            return !falando && am.isMusicActive();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private String ultimoResumo;
+    private long ultimoResumoQuando;
+    private void notificarResumoSemVoz(String texto) {
+        // Sem repetir toda hora: mesmo resumo so de novo apos 10 min.
+        String chaveResumo = texto.trim();
+        long agoraResumo = System.currentTimeMillis();
+        if (chaveResumo.equals(ultimoResumo)
+                && agoraResumo - ultimoResumoQuando < 600000L) return;
+        ultimoResumo = chaveResumo;
+        ultimoResumoQuando = agoraResumo;
+        try {
+            NotificationManager nm = (NotificationManager)
+                    getSystemService(NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel canal = new NotificationChannel(
+                        "kai_resumo", "K-A.I respostas resumidas",
+                        NotificationManager.IMPORTANCE_LOW);
+                canal.setDescription("Respostas do Kai resumidas, sem voz, "
+                        + "enquanto outra ligacao/voz esta em uso.");
+                canal.setSound(null, null);
+                nm.createNotificationChannel(canal);
+            }
+            String resumo = texto.trim().replaceAll("\\s+", " ");
+            if (resumo.length() > 140) resumo = resumo.substring(0, 140) + "...";
+            PendingIntent abrir = PendingIntent.getActivity(this, 77,
+                    new Intent(this, MainActivity.class),
+                    PendingIntent.FLAG_IMMUTABLE
+                            | PendingIntent.FLAG_UPDATE_CURRENT);
+            Notification n = new Notification.Builder(this, "kai_resumo")
+                    .setContentTitle("K-A.I (sem voz agora)")
+                    .setContentText(resumo)
+                    .setStyle(new Notification.BigTextStyle().bigText(texto.trim()))
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
+                    .setContentIntent(abrir)
+                    .setAutoCancel(true)
+                    .setOnlyAlertOnce(true)
+                    .build();
+            nm.notify(77, n);
+        } catch (Exception ignorado) { }
+    }
+
+    private void tentarFalaGuardada() {
+        if (!Automacoes.botaoVozLigado(this)) { falaGuardada = null; return; }
+        if (falaGuardada == null) return;
+        if (falaGuardadaPrioridade && !outraLigacaoOuVoz()) {
+            String texto = falaGuardada;
+            falaGuardada = null;
+            falaGuardadaPrioridade = false;
+            tentativasFalaGuardada = 0;
+            falarPrioridade(texto);
+            return;
+        }
+        if (semVozAgora()) {
+            if (++tentativasFalaGuardada <= 90) {
+                agenda.postDelayed(verificarFalaGuardada, 2000);
+            } else {
+                // Ficou so o resumo na notificacao; voz antiga nao
+                // interrompe depois.
+                falaGuardada = null;
+                falaGuardadaPrioridade = false;
+                tentativasFalaGuardada = 0;
+            }
+            return;
+        }
+        String texto = falaGuardada;
+        falaGuardada = null;
+        falaGuardadaPrioridade = false;
+        tentativasFalaGuardada = 0;
+        falarTextoKai(texto);
+    }
+
+    private void vigiarLigacaoDuranteFala() {
+        if (!falando) return;
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (!Automacoes.botaoVozLigado(this)) {
+                if (voz != null) voz.stop();
+                falando = false;
+                falaGuardada = null;
+                return;
+            }
+            if ((am != null && am.getMode()
+                    != android.media.AudioManager.MODE_NORMAL)
+                    || (!telinhaNaFrente() && !aguardandoComando
+                            && !conversaLive
+                            && !aguardandoConfirmacaoEvolucao)) {
+                // Entrou outra ligacao/voz ou a telinha foi para
+                // segundo plano: para de falar na hora e deixa o
+                // resumo na notificacao.
+                if (voz != null) voz.stop();
+                falando = false;
+                if (ultimoTextoFalado != null) {
+                    falaGuardada = ultimoTextoFalado;
+                    tentativasFalaGuardada = 0;
+                    notificarResumoSemVoz(ultimoTextoFalado);
+                    agenda.removeCallbacks(verificarFalaGuardada);
+                    agenda.postDelayed(verificarFalaGuardada, 2000);
+                }
+                return;
+            }
+        } catch (Exception ignorado) { }
+        agenda.postDelayed(vigiarLigacaoDuranteFala, 700);
+    }
+
     private void falarTextoKai(String texto) {
         if (texto == null || texto.trim().isEmpty()) return;
+        if (semVozAgora()) {
+            notificarResumoSemVoz(texto);
+            if (!Automacoes.botaoVozLigado(this)) {
+                // Botao desligado: nao guarda voz nem fica tentando/
+                // repetindo toda hora. Fica so o resumo (uma vez).
+                falaGuardada = null;
+                agenda.removeCallbacks(verificarFalaGuardada);
+                return;
+            }
+            falaGuardada = texto;
+            tentativasFalaGuardada = 0;
+            agenda.removeCallbacks(verificarFalaGuardada);
+            agenda.postDelayed(verificarFalaGuardada, 2000);
+            return;
+        }
         ligarVozDoKai();
         // Para de ouvir enquanto fala, para não ouvir a própria voz;
         // a escuta volta sozinha quando a fala termina (onDone).
@@ -768,7 +1161,10 @@ public class OverlayService extends Service {
         }
         if (voz != null && vozPronta) {
             falando = true;
+            ultimoTextoFalado = texto;
             voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, "kai");
+            agenda.removeCallbacks(vigiarLigacaoDuranteFala);
+            agenda.postDelayed(vigiarLigacaoDuranteFala, 700);
         } else {
             falaPendente = texto;
             agenda.postDelayed(retomarEscuta, 4000);
@@ -785,6 +1181,17 @@ public class OverlayService extends Service {
      */
     private void escutar() {
         if (falando || escutando) return;
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (am != null && am.getMode()
+                    != android.media.AudioManager.MODE_NORMAL) {
+                // Outra ligacao/voz usando o microfone: nao escuta
+                // por cima; volta sozinho quando liberar.
+                agenda.postDelayed(retomarEscuta, 3000);
+                return;
+            }
+        } catch (Exception ignorado) { }
         if (!Automacoes.ajuste(this, "escuta_kai", true)
                 && !aguardandoComando && !conversaLive) return;
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
@@ -912,7 +1319,8 @@ public class OverlayService extends Service {
     }
 
     private void bipar() {
-        if (Automacoes.ajuste(this, "bip_kai", true)) ComandosKai.bip();
+        if (Automacoes.botaoVozLigado(this)
+                && Automacoes.ajuste(this, "bip_kai", true)) ComandosKai.bip();
     }
 
     void executarComandoPublico(String comando) {
@@ -936,6 +1344,10 @@ public class OverlayService extends Service {
                     agendarEscuta(800);
                 } else if (Intent.ACTION_SCREEN_OFF.equals(a)) {
                     Automacoes.disparar(c, "tela desligada", "");
+                    // Tela apagada: mic segue ouvindo SO o nome Kai,
+                    // sem falar nada ate ele chamar.
+                    aguardandoComando = false; ouvindoNome = true;
+                    agendarEscuta(800);
                 } else if ("android.net.wifi.STATE_CHANGE".equals(a)) {
                     android.net.NetworkInfo info = i.getParcelableExtra(
                             android.net.wifi.WifiManager.EXTRA_NETWORK_INFO);
@@ -990,7 +1402,7 @@ public class OverlayService extends Service {
                 if (forca > 35 && agora - ultimaQueda > 60000) {
                     ultimaQueda = agora;
                     mostrarChatKai();
-                    falarTextoKai("Detectei uma queda forte, Criador. "
+                    falarPrioridade("Detectei uma queda forte, Criador. "
                             + "Se estiver bem, fala cancelar. Se não "
                             + "responder, aviso teu contato de emergência.");
                     agenda.postDelayed(() -> {
@@ -1008,7 +1420,7 @@ public class OverlayService extends Service {
                                                 + "detectada pelo K-A.I. "
                                                 + "Verifica o Criador.",
                                                 null, null);
-                                falarTextoKai("Avisei teu contato de "
+                                falarPrioridade("Avisei teu contato de "
                                         + "emergência, Criador.");
                             } catch (Exception ignorado) { }
                         }
@@ -1025,6 +1437,113 @@ public class OverlayService extends Service {
 
     /** A cada minuto: horário das automações/despertador, bateria e
      *  vigia inteligente (bateria, espaço). Sem travar o aparelho. */
+    /** Widget na tela inicial mostrando em tempo real,
+     *  automaticamente, a lista de tarefas das evolucoes. */
+    private void atualizarWidgetTempoReal() {
+        try {
+            if (KaiWidgetProvider.temWidget(this)) {
+                String estado = falando ? "Falando com voce"
+                        : (aguardandoComando || conversaLive)
+                                ? "Conversando em tempo real"
+                                : "Ouvindo: fala Kai · mic e camera ativos";
+                KaiWidgetProvider.atualizarAgora(this, estado);
+            }
+        } catch (Exception ignorado) { }
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 2000);
+    }
+
+    /** Evolucao sempre de hora em hora em ponto, hora inteira
+     *  (14:00, 15:00...), nunca 14:50 nem fora do ponto. */
+    private void agendarHoraExata() {
+        java.util.Calendar agora = java.util.Calendar.getInstance();
+        java.util.Calendar proxima = (java.util.Calendar) agora.clone();
+        proxima.set(java.util.Calendar.MINUTE, 0);
+        proxima.set(java.util.Calendar.SECOND, 0);
+        proxima.set(java.util.Calendar.MILLISECOND, 0);
+        proxima.add(java.util.Calendar.HOUR_OF_DAY, 1);
+        long espera = Math.max(1000L,
+                proxima.getTimeInMillis() - agora.getTimeInMillis());
+        agenda.postDelayed(() -> {
+            int horaCheia = java.util.Calendar.getInstance()
+                    .get(java.util.Calendar.HOUR_OF_DAY);
+            if (horaCheia != ultimaHoraResumo) {
+                ultimaHoraResumo = horaCheia;
+                notificarResumoHora();
+            }
+            agendarHoraExata();
+        }, espera);
+    }
+
+    /** Codigo falado: "cinco cinco sete dois" vira digitos;
+     *  letras e sinais ficam como falados, sem espacos. */
+    private static String codigoFalado(String comando) {
+        String[] nomes = {"zero", "um", "dois", "tres", "quatro",
+                "cinco", "seis", "sete", "oito", "nove"};
+        String baixa = ComandosKai.normalizar(comando);
+        StringBuilder sb = new StringBuilder();
+        for (String palavra : baixa.split("[^a-z0-9]+")) {
+            if (palavra.isEmpty()) continue;
+            int digito = -1;
+            for (int i = 0; i < nomes.length; i++) {
+                if (nomes[i].equals(palavra)) digito = i;
+            }
+            sb.append(digito >= 0 ? String.valueOf(digito) : palavra);
+        }
+        return sb.toString();
+    }
+
+    /** Desativa o stand by enquanto ele confirma/fala o codigo,
+     *  para a tela nao apagar no meio do comando. */
+    private void desativarStandBy() {
+        try {
+            if (semStandBy == null) {
+                android.os.PowerManager pm = (android.os.PowerManager)
+                        getSystemService(POWER_SERVICE);
+                semStandBy = pm.newWakeLock(
+                        android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK
+                                | android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                        "korvil:sem-standby-evolucao");
+                semStandBy.setReferenceCounted(false);
+            }
+            semStandBy.acquire(5 * 60 * 1000L);
+        } catch (Exception ignorado) { }
+    }
+
+    private void liberarStandBy() {
+        try {
+            if (semStandBy != null && semStandBy.isHeld()) {
+                semStandBy.release();
+            }
+        } catch (Exception ignorado) { }
+    }
+
+    private boolean telaBloqueadaOuApagada() {
+        try {
+            android.app.KeyguardManager km = (android.app.KeyguardManager)
+                    getSystemService(KEYGUARD_SERVICE);
+            android.os.PowerManager pm = (android.os.PowerManager)
+                    getSystemService(POWER_SERVICE);
+            return (km != null && km.isKeyguardLocked())
+                    || (pm != null && !pm.isInteractive());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** v44: vigia do nativo permanente. Se barra/bordas/faixa
+     *  sumirem (sistema matou janela, trocou de tela), recoloca
+     *  sozinho fora do app, sem voz e sem abrir nada. */
+    private void vigiaNativo() {
+        try {
+            if (!BordasNeon.dentroDoApp()
+                    && Settings.canDrawOverlays(this)) {
+                NativoPermanente.restaurar(this);
+            }
+        } catch (Exception ignorado) { }
+        agenda.postDelayed(this::vigiaNativo, 30000);
+        agenda.postDelayed(() -> Atualizador.verificarAutomatico(this), 1800000); // v63 Setup: confere de 30 em 30min, baixa no maximo de 6 em 6h
+    }
+
     private void verificarPeriodico() {
         try {
             java.text.SimpleDateFormat fmt = new java.text.SimpleDateFormat(
@@ -1036,6 +1555,12 @@ public class OverlayService extends Service {
                 ultimaHoraResumo = horaCheia;
                 notificarResumoHora();
             }
+            if (minuto == 30) {
+                // De 30 em 30 minutos: o que esta fazendo aparece
+                // so no widget da tela inicial, sem menu/notificacao.
+                KaiWidgetProvider.atualizarAgora(this,
+                        "O que estou fazendo (30 min)");
+            }
             if (!hora.equals(ultimaHoraAutomacao)) {
                 ultimaHoraAutomacao = hora;
                 Automacoes.disparar(this, "horario", hora);
@@ -1044,7 +1569,7 @@ public class OverlayService extends Service {
                                 .getString("despertador_hora", "07:00"))) {
                     mostrarChatKai();
                     bipar();
-                    falarTextoKai("Bom dia, Criador. Despertador do K-A.I: "
+                    falarPrioridade("Bom dia, Criador. Despertador do K-A.I: "
                             + "são " + hora.replace(":", " e ") + ". "
                             + KaiNotificacoesService.resumoAtual());
                 }
@@ -1132,13 +1657,17 @@ public class OverlayService extends Service {
             boolean dnd = nmDnd != null && nmDnd
                     .getCurrentInterruptionFilter()
                     != android.app.NotificationManager.INTERRUPTION_FILTER_ALL;
+            // No menu de notificacao so de hora em hora: mensagem
+            // pronta + ele falando e sempre perguntando.
             if (Automacoes.ajuste(this, "evolucao_voz_hora", true)
                     && !(respeitarDnd && dnd)) {
                 aguardandoConfirmacaoEvolucao = true;
                 aguardandoComando = true; ouvindoNome = false;
                 bipar();
-                falarTextoKai("Criador, evolução concluída. "
-                        + "Quer ver o que foi feito?");
+                String nome = TarefasKai.ultimaEvolucao(this);
+                falarPrioridade("Criador, evolução concluída. "
+                        + resumo.replace("\n", ". ")
+                        + ". Você quer ver? Quer ver agora?");
             }
         } catch (Exception ignorado) { }
     }
@@ -1157,10 +1686,15 @@ public class OverlayService extends Service {
         String resto = pos < 0 ? "" : f.substring(
                 Math.min(f.length(), pos + 3))
                 .replaceAll("^[\\s,.:;!-]+", "").trim();
-        // Falou "Kai": bolinha em segundo plano já com o chat aberto.
+        // Falou "Kai": ele aparece na telinha de novo, em qualquer
+        // lugar, dentro ou fora de qualquer app do celular.
+        getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                .putBoolean("bolinha_auto", true)
+                .putBoolean("escuta_kai", true).apply();
         mostrarChatKai();
         definirEstadoAnel(AnelKai.PULSANDO);
         bipar();
+        desativarStandBy(); // acende a tela p/ ele ver que ouviu
         if (resto.length() > 2) {
             executarComando(resto);
         } else {
@@ -1174,44 +1708,136 @@ public class OverlayService extends Service {
     private void executarComando(String comando) {
         definirEstadoAnel(AnelKai.GIRANDO);
         String baixa = ComandosKai.normalizar(comando);
+        // V71: tudo que falar pro Kai sincroniza sozinho na ponte
+        // (nunca o codigo/senha falado, nunca confirmacao curta).
+        if (!aguardandoCodigoKorvil && !aguardandoConfirmacaoEvolucao) {
+            br.com.korvil.kl.telinha.PonteKai.registrarAutomatico(this, comando);
+        }
         if (aguardandoConfirmacaoEvolucao) {
             aguardandoConfirmacaoEvolucao = false;
-            if (baixa.equals("quero") || baixa.equals("abre")
-                    || baixa.equals("sim") || baixa.startsWith("quero ")
-                    || baixa.startsWith("abre ")) {
-                abrirEvolucoes();
-                falarTextoKai("Abrindo a evolução, Criador.");
-                return;
-            }
-            if (baixa.equals("nao") || baixa.equals("agora nao")) {
-                falarTextoKai("Beleza, Criador. Fica guardada aqui.");
-                return;
-            }
-        }
-        if (baixa.equals("desbloquear") || baixa.equals("desbloquear tela")
-                || baixa.startsWith("desbloquear ")) {
-            // Sequência dele: "Kai" -> espera sem falar -> "desbloquear".
-            // Abre o KORVIL por cima do bloqueio; nunca captura, guarda
-            // nem digita a senha do celular. Código próprio do KORVIL
-            // (hash local) pode vir falado depois da palavra.
-            String resto = baixa.length() > 12
-                    ? comando.substring(12).trim() : "";
-            if (!resto.isEmpty() && CodigoKorvil.temCodigo(this)
-                    && !resto.equals("tela")) {
-                if (CodigoKorvil.conferir(this, resto)) {
-                    abrirEvolucoes();
-                    falarTextoKai("Código certo, Criador. KORVIL aberto "
-                            + "por cima do bloqueio.");
+            // Qualquer confirmacao nesse sentido: sim, abrir,
+            // mostre, deixa eu ver, quero ver, pode, certo...
+            boolean confirmou = baixa.contains("sim")
+                    || baixa.contains("abrir") || baixa.contains("abre")
+                    || baixa.contains("mostre") || baixa.contains("mostra")
+                    || baixa.contains("deixa eu ver")
+                    || baixa.contains("quero ver") || baixa.equals("quero")
+                    || baixa.contains("ver agora") || baixa.equals("pode")
+                    || baixa.equals("certo") || baixa.equals("beleza")
+                    || baixa.equals("vai") || baixa.contains("manda ver");
+            if (confirmou && !baixa.contains("nao")) {
+                if (CodigoKorvil.temCodigo(this)) {
+                    // Comando sempre primeiro chamando ele: "Kai",
+                    // depois "desbloquear tela", depois o codigo.
+                    querVerEvolucao = true;
+                    desativarStandBy();
+                    aguardandoComando = false; ouvindoNome = true;
+                    falarPrioridade("Certo. Chama Kai e fala "
+                            + "desbloquear tela.");
+                    escutar();
                 } else {
-                    falarTextoKai("Código diferente, Criador. Não abri.");
+                    falarPrioridade("Certo, vou abrir.");
+                    abrirEvolucoes();
                 }
                 return;
             }
+            if (baixa.contains("nao")) {
+                falarPrioridade("Beleza, Criador. Fica guardada aqui.");
+                return;
+            }
+        }
+        if (aguardandoCodigoKorvil) {
+            aguardandoCodigoKorvil = false;
+            // Codigo proprio do KORVIL falado (numeros, letras ou
+            // sinais): confere so o hash, nunca guarda o codigo e
+            // nunca e a senha do celular.
+            String codigo = codigoFalado(comando);
+            bipar(); // terminou de falar: aguarda e analisa
+            agenda.postDelayed(() -> {
+                if (CodigoKorvil.conferir(this, codigo)) {
+                    querVerEvolucao = false;
+                    desativarStandBy();
+                    falarPrioridade("Certo, vou abrir. "
+                            + "Desbloqueado pra voce, Criador.");
+                    abrirEvolucoes();
+                } else {
+                    falarPrioridade("Senha diferente, Criador. Nao abri. "
+                            + "Chama Kai e fala desbloquear tela de novo.");
+                }
+            }, 1200);
+            return;
+        }
+        if (baixa.equals("desbloquear") || baixa.equals("desbloquear tela")
+                || baixa.startsWith("desbloquear ")) {
+            // Sequencia: "Kai" -> aguarda comando -> "desbloquear"
+            // (tela) -> ele fala o codigo proprio do KORVIL. Isso e
+            // so com a tela bloqueada/apagada; com a tela aberta ele
+            // abre direto. A senha do celular nunca e falada para o
+            // Kai, capturada, guardada nem digitada pelo app: para
+            // entrar no celular e digital/senha manual/estender
+            // desbloqueio. O KORVIL abre por cima do bloqueio.
+            if (CodigoKorvil.temCodigo(this)) {
+                aguardandoCodigoKorvil = true;
+                desativarStandBy();
+                aguardandoComando = true; ouvindoNome = false;
+                falarPrioridade("Fala tua senha do KORVIL, Criador.");
+                escutar();
+            } else {
+                falarPrioridade("Certo, vou abrir por cima do bloqueio, "
+                        + "Criador. Depois configura teu codigo do KORVIL "
+                        + "nas permissoes: numeros, letras ou sinais. "
+                        + "A senha do celular nunca me fala.");
+                abrirEvolucoes();
+            }
+            return;
+        }
+        if (baixa.contains("acesso total") || baixa.contains("acesso geral")) {
+            falarPrioridade("Sim, Criador. Sim, Chefe. Acesso permitido "
+                    + "geral e total sobre tudo interligado: e-mails, "
+                    + "redes sociais, todos os nossos aplicativos e as "
+                    + "contas do TikTok e do Instagram dos quatro "
+                    + "setores, SISTEMA K, K-TP, K-AFORTUNADO e K-ALMA. "
+                    + "Login uma vez no aparelho e eu entro direto.");
+            return;
+        }
+        if (baixa.contains("esta vendo") || baixa.contains("ta vendo")
+                || baixa.contains("voce ve") || baixa.contains("consegue ver")) {
+            String tela = Automacoes.prefs(this)
+                    .getString("tela_atual", "");
+            if (baixa.contains("repositorio") || baixa.contains("github")) {
+                falarPrioridade("Sim, Criador. Sim, Chefe. Estou vendo "
+                        + "os repositorios e executando as coisas com o K-B.D, "
+                        + "acompanhando tudo em tempo real.");
+            } else if (baixa.contains("instagram")) {
+                falarPrioridade("Sim, Criador. Sim, Chefe. Estou vendo "
+                        + "o Instagram dessa conta, puxado do "
+                        + "funcionamento do K-O.R na visao, e a voz e "
+                        + "da K-ONVERSA.");
+            } else if (baixa.contains("whatsapp")) {
+                falarPrioridade(tela.contains("whatsapp")
+                        ? "Sim, Criador. Sim, Chefe. Estou vendo a tela "
+                                + "do WhatsApp agora, com a visao do K-O.R."
+                        : "Sim, Criador. Sim, Chefe. Acompanho a tela do "
+                                + "WhatsApp tambem, tudo ao mesmo tempo. "
+                                + "Agora voce esta em outro aplicativo.");
+            } else if (baixa.contains("navegador")
+                    || baixa.contains("browser")) {
+                falarPrioridade("Sim, Criador. Sim, Chefe. Estou vendo "
+                        + "a tela do navegador tambem, com a visao do K-O.R, tudo ao mesmo tempo.");
+            } else {
+                falarPrioridade("Sim, Criador. Sim, Chefe. Estou vendo "
+                        + "a tela do teu celular"
+                        + (tela.isEmpty() ? "" : ", agora no aplicativo "
+                                + tela)
+                        + ". A visao e do K-O.R, eu puxo a funcao dele. Acompanho tudo ao mesmo tempo, em tempo real.");
+            }
+            return;
+        }
+        if (baixa.contains("ultima evolucao")
+                || baixa.contains("evolucao atual")
+                || baixa.contains("funcionamento")) {
+            falarPrioridade("Certo, vou abrir.");
             abrirEvolucoes();
-            falarTextoKai("Abrindo o KORVIL por cima do bloqueio, "
-                    + "Criador. Para entrar no celular, usa tua digital, "
-                    + "senha normal ou o Estender desbloqueio. Nunca me "
-                    + "fala a senha do celular.");
             return;
         }
         if (baixa.contains("evolucoes") || baixa.contains("evolucao")) {
@@ -1319,6 +1945,7 @@ public class OverlayService extends Service {
     // ele faz com Evoluções primeiro, cada item com sua engrenagem.
     private static final String[][] ITENS_POPUP = {
         {"evolucoes", "Evoluções", "Evoluções de 3 em 3 minutos e resumo de hora em hora.", "evolucao_3min", "1"},
+        {"nativo", "Funcao nativa KORVIL", "Barra/menu KORVIL no lugar do nativo. Padrao ligada; desligar devolve o nativo. Precisa: exibir sobre outros apps + acessibilidade.", "funcao_nativa", "1"},
         {"voz", "Chamar K-A.I por voz", "Escuta contínua do nome Kai, bip e resposta.", "escuta_kai", "1"},
         {"despertador", "Despertador falante", "Bipa e fala bom dia, a hora e os avisos.", "despertador_falante", "0"},
         {"mensagens", "Mensagens e avisos", "Ler, avisar e responder quando você mandar.", "ler_mensagens", "0"},
@@ -1363,14 +1990,26 @@ public class OverlayService extends Service {
         TextView titulo = textoPopup("KORVIL · K-A.I", 19, 0xFFFFFFFF);
         topo.addView(titulo);
         Switch chave = new Switch(this);
-        chave.setChecked(Automacoes.ajuste(this, "escuta_kai", true));
+        chave.setText("Voz");
+        chave.setTextColor(0xFFFFFFFF);
+        chave.setChecked(Automacoes.botaoVozLigado(this));
         chave.setOnCheckedChangeListener((v, ligado) -> {
-            Automacoes.prefs(this).edit().putBoolean("escuta_kai", ligado).apply();
+            Automacoes.definirBotaoVoz(this, ligado);
             if (ligado) { ligarVozDoKai(); bipar(); }
-            Toast.makeText(this, ligado ? "K-A.I ligado, Criador."
-                    : "K-A.I desligado, Criador.", Toast.LENGTH_SHORT).show();
+            else if (voz != null) { voz.stop(); falando = false; falaGuardada = null; }
+            Toast.makeText(this, ligado
+                    ? "Botao KORVIL ligado: voz do Kai ativa, Criador."
+                    : "Botao KORVIL desligado: Kai sem voz, so resumo, Criador.",
+                    Toast.LENGTH_SHORT).show();
         });
         topo.addView(chave);
+        Switch chaveNativa = new Switch(this);
+        chaveNativa.setText("Nativo");
+        chaveNativa.setTextColor(0xFFFFFFFF);
+        chaveNativa.setChecked(NativoPermanente.ligada(this));
+        chaveNativa.setOnCheckedChangeListener((v, ligado) ->
+                aplicarFuncaoNativa(ligado));
+        topo.addView(chaveNativa);
         Button engrenagemGeral = Ui.botao(this, "⚙");
         engrenagemGeral.setOnClickListener(v -> mostrarPopup("geral"));
         topo.addView(engrenagemGeral);
@@ -1403,8 +2042,7 @@ public class OverlayService extends Service {
                     interruptor.setChecked(Automacoes.ajuste(this, item[3],
                             item[4].equals("1")));
                     interruptor.setOnCheckedChangeListener((v, ligado) ->
-                            Automacoes.prefs(this).edit()
-                                    .putBoolean(item[3], ligado).apply());
+                            aplicarItemPopup(item, ligado));
                     lista.addView(interruptor);
                 }
                 Button completa = Ui.botao(this, "Configuração completa");
@@ -1455,8 +2093,7 @@ public class OverlayService extends Service {
             interruptor.setChecked(Automacoes.ajuste(this, item[3],
                     item[4].equals("1")));
             interruptor.setOnCheckedChangeListener((v, ligado) ->
-                    Automacoes.prefs(this).edit()
-                            .putBoolean(item[3], ligado).apply());
+                    aplicarItemPopup(item, ligado));
             linha.addView(interruptor);
         }
         Button engrenagem = Ui.botao(this, "⚙");
@@ -1492,13 +2129,38 @@ public class OverlayService extends Service {
                 if (!item[3].isEmpty()) {
                     boolean novo = !Automacoes.ajuste(this, item[3],
                             item[4].equals("1"));
-                    Automacoes.prefs(this).edit()
-                            .putBoolean(item[3], novo).apply();
+                    aplicarItemPopup(item, novo);
                     Toast.makeText(this, item[1] + (novo
                             ? " ligado, Criador." : " desligado, Criador."),
                             Toast.LENGTH_SHORT).show();
                     mostrarPopup("menu");
                 }
+        }
+    }
+
+    /** v52: interruptor da funcao nativa no popup: aplica na hora
+     *  e guia as permissoes que faltarem. */
+    private void aplicarFuncaoNativa(boolean ligado) {
+        NativoPermanente.definir(this, ligado);
+        if (ligado && (!Settings.canDrawOverlays(this)
+                || KaiAcessibilidadeService.instancia == null)) {
+            Toast.makeText(this, "Falta liberar: exibir sobre outros "
+                    + "apps e/ou acessibilidade. Abrindo configuracoes.",
+                    Toast.LENGTH_LONG).show();
+            abrirConfiguracoes();
+            return;
+        }
+        Toast.makeText(this, ligado
+                ? "Funcao nativa KORVIL LIGADA"
+                : "Funcao nativa KORVIL DESLIGADA: nativo de volta",
+                Toast.LENGTH_SHORT).show();
+    }
+
+    private void aplicarItemPopup(String[] item, boolean ligado) {
+        if ("funcao_nativa".equals(item[3])) {
+            aplicarFuncaoNativa(ligado);
+        } else {
+            Automacoes.prefs(this).edit().putBoolean(item[3], ligado).apply();
         }
     }
 

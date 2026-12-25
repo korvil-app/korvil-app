@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 70
-VERSION_NAME = "7.9-korvil"
+VERSION_CODE = 71
+VERSION_NAME = "8.0-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -413,7 +413,7 @@ def ativacao_responder(config,texto,app=None):
 # ---------- v68 Rede Mesh + Sistema Espelho + controle remoto ----------
 import socket as _socket, uuid as _uuid
 
-# ---------- v70 ponte Kai -> K-A.I (sem API inventada) ----------
+# ---------- v71 ponte Kai -> K-A.I (sem API inventada) ----------
 def _ponte_linhas(config):
     return "\n".join("|".join([str(i.get(k,"")) for k in ("id","origem","estado","texto")]) for i in config.get("ponte_kai_v69",[]))
 def _mesclar_ponte(config,linhas):
@@ -426,9 +426,9 @@ def _mesclar_ponte(config,linhas):
 def _ponte_texto(config):
     pend=[i for i in config.get("ponte_kai_v69",[]) if i.get("estado")!="concluido"]
     if not pend: return "Fila do K-A.I vazia, Criador."
-    return "Comandos pro K-A.I (ponte Kai V70):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
+    return "Comandos pro K-A.I (ponte Kai V71):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
 
-# ---- v70: ponte arquivo texto no repositorio (tipo chat) ----
+# ---- v71: ponte arquivo texto no repositorio (tipo chat) ----
 # Kai escreve em versoes/ponte/comandos.txt; K-A.I le, executa e
 # responde em respostas.txt. Token GitHub so do cofre local.
 PONTE_REPO="korvil-app/korvil-app"; PONTE_ARQ="versoes/ponte/comandos.txt"
@@ -459,7 +459,7 @@ def _ponte_enviar_repo(config):
         if i.get("estado")=="concluido" or i.get("id") in atual: continue
         novo+=f"[{time.strftime('%Y-%m-%d %H:%M')}] [{i.get('origem')}] {i.get('id')} | pendente | {_sem_segredo(i.get('texto',''))}\n"; add+=1
     if not add: return True
-    corpo={"message":"Kai: comandos ponte V70","content":_b64.b64encode(novo.encode()).decode()}
+    corpo={"message":"Kai: comandos ponte V71","content":_b64.b64encode(novo.encode()).decode()}
     if sha: corpo["sha"]=sha
     req("PUT",json.dumps(corpo).encode()); return True
 def _ponte_ler_respostas():
@@ -470,6 +470,31 @@ def _ponte_ler_respostas():
     except Exception: txt=""
     if not txt: return "Ainda sem resposta do K-A.I no arquivo da ponte, Criador."
     return "Respostas do K-A.I na ponte:\n"+"\n".join(txt.splitlines()[-5:])
+
+# ---- v71: sincroniza automatico tudo que falar/digitar pro Kai ----
+# Nao precisa falar "manda pro K-A.I": tudo entra na fila, sincroniza
+# com o celular pela Mesh e vai pro arquivo comandos.txt do repo
+# (token GitHub so no cofre). APIs ja colocadas continuam em uso.
+# Senha/chave/token/codigo nunca sincroniza.
+def _ponte_registrar_automatico(config,texto):
+    try:
+        t=" ".join((texto or "").split()); f=normalizar(t)
+        if len(t)<3: return False
+        if f in ("kai","sim","nao","certo","beleza","pode","quero","vai","obrigado","obrigada","ok","tchau"): return False
+        if any(k in f for k in ("k-a.i","k a i","ponte","fila de comando","fila do kai")): return False
+        if any(k in f for k in ("senha","chave","token","desbloquear","codigo korvil","api key","apikey")): return False
+        if re.search(r"(ghp_|github_pat_|gsk_|sk-ant-|sk-|AIza|xai-)[A-Za-z0-9_\-]{8,}",t): return False
+        if re.search(r"\b(GROQ|OPENAI|GEMINI|GITHUB|CLOUDFLARE)\s*=",t): return False
+        itens=config.setdefault("ponte_kai_v69",[])
+        for i in itens[-5:]:
+            if i.get("estado")!="concluido" and normalizar(i.get("texto",""))==f: return False
+        itens.append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente","texto":_sem_segredo(t)})
+        salvar_json(ARQ_CONFIG,config)
+        try: _ponte_enviar_repo(config)
+        except Exception: pass
+        return True
+    except Exception:
+        return False
 def ponte_responder(config,texto):
     f=normalizar(texto)
     if not any(k in f for k in ("k-a.i","k a i","ponte","fila de comando","fila do kai")): return None
@@ -494,16 +519,16 @@ def ponte_responder(config,texto):
             if i.get("estado")!="concluido": i["estado"]="concluido"; n+=1
         salvar_json(ARQ_CONFIG,config); return f"{n} comando(s) marcado(s) concluido(s) na ponte, Criador."
     if "fila" in f or "status" in f:
-        return _ponte_texto(config)+"\nPonte: sem API do K-A.I, a fila fica salva aqui e no celular pela Mesh; fala 'copia fila do K-A.I' e cola la que ele faz."
+        return _ponte_texto(config)+"\nPonte V71: tudo que voce fala pra mim ja sincroniza sozinho aqui, no celular pela Mesh e no arquivo do repositorio (com teu token no cofre). Nao precisa mandar passar. Fala 'respostas da ponte' pra ler o que o K-A.I fez."
     cmd=re.sub(r"(?i)^.*?(manda|passa|envia|comando|pede)r?( pro| para o| pra| ao)? k[- ]?a\.?i\.?[: ]*","",texto).strip()
     if len(cmd)<3 or cmd.lower()==texto.strip().lower():
-        return "Fala assim, Criador: Kai, manda pro K-A.I criar tal coisa. Eu guardo na fila, tento aqui com tuas APIs e offline, e a fila vai pronta pra colar la."
+        return "Nao precisa mandar passar, Criador: fala direto o que quer que eu ja sincronizo sozinho na ponte pro K-A.I ler, entender e executar, e sigo fazendo aqui com tuas APIs e offline."
     config.setdefault("ponte_kai_v69",[]).append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente","texto":cmd})
     salvar_json(ARQ_CONFIG,config)
     try: _ponte_enviar_repo(config)
     except Exception: pass
     pend=sum(1 for i in config["ponte_kai_v69"] if i.get("estado")!="concluido")
-    return f"Guardado na fila pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Mandei pro arquivo do repositorio se o token do GitHub estiver no cofre; fala 'respostas da ponte' pra ler a resposta dele."
+    return f"Sincronizado na ponte pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Daqui pra frente nao precisa mandar passar: tudo que voce falar pra mim sincroniza sozinho."
 
 MESH_UDP=47681; MESH_TCP=47682; _mesh_app=None
 def _mesh_codigo(config):
@@ -1777,6 +1802,8 @@ class KaiPC:
             return False
 
     def _executar(self, texto, por_voz):
+        # V71: tudo que falar/digitar pro Kai sincroniza sozinho.
+        _ponte_registrar_automatico(self.config, texto)
         self.set_estado("executando")
         t = normalizar(texto)
         resp = None
