@@ -1,11 +1,11 @@
 {
   "versionCode": 54,
-  "versionName": "6.3-korvil",
-  "apk": "korvil-v54.apk.b64",
+  "versionName": "6.4-korvil",
+  "apk": "korvil-v55.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "168274d78acb8f8c57b342ff1f7e3b008c6235d9c357eefa1834627e09488e4b",
+  "sha256_apk": "c75229a24b75a222c1f0445f29dc108f75f6fa3295cc38d5cce2090d242d464d",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v54 PC+celular sincronizados: senha pontinhos funcionando digitando 2x confirmar (hash local), padrao pontinhos acendem e desenha 2x; evolucao na hora pergunta quer ver, sim aguarda Kai > desbloquear tela > senha falada, aguarda analisar e abre sobre bloqueio; tela desligada mic ouve so Kai, bipa, acende tela, responde estou ouvindo, sem falar toda hora; funcao nativa padrao ligada barra/menu animado no lugar do celular sem perder infos; sem duplicar, bateria so raio+porcentagem, Wi-Fi/movel so ligados animados unicos, sininho notificacao.",
+  "notas": "KORVIL v55 PC+celular sincronizados: hora uma so, simbolo KORVIL K+raio sem quadradinho no topo e botao menu cima, sininho amarelo unico, sem duplicar nada;  senha pontinhos funcionando digitando 2x confirmar (hash local), padrao pontinhos acendem e desenha 2x; evolucao na hora pergunta quer ver, sim aguarda Kai > desbloquear tela > senha falada, aguarda analisar e abre sobre bloqueio; tela desligada mic ouve so Kai, bipa, acende tela, responde estou ouvindo, sem falar toda hora; funcao nativa padrao ligada barra/menu animado no lugar do celular sem perder infos; sem duplicar, bateria so raio+porcentagem, Wi-Fi/movel so ligados animados unicos, sininho notificacao.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }
