@@ -201,7 +201,7 @@ final class MeshKai{
    resp.put("ok",false).put("erro","pedido nao encontrado");return resp;}
   String st=p().getString("pedido_status","aguardando");
   resp.put("ok",true).put("status",st);
-  if(st.equals("aceito")){descobrirAdb(app);resp.put("token",p().getString("pedido_token","")).put("estado",estado());}
+  if(st.equals("aceito")){if(!adbWifiLigado(app))ativarWifiDepuracaoAutomatico(app);descobrirAdb(app);resp.put("token",p().getString("pedido_token","")).put("estado",estado());}
   return resp;}
  static void aceitarPedido(Context c,String id){
   if(!id.equals(p().getString("pedido_id","")))return;
@@ -210,7 +210,10 @@ final class MeshKai{
   p().edit().putString("token_aceito",p().getString("pedido_token",""))
    .putString("espelho_hash_salvo",p().getString("pedido_hash",""))
    .putBoolean("espelho_conexao_salva",true)
-   .putString("pedido_status","aceito").apply();ligar(c);descobrirAdb(c);}
+   .putString("pedido_status","aceito").apply();ligar(c);
+  // V83: mesmo tempo do ATIVAR ja liga Wi-Fi/depuracao e descobre o
+  // endereco: o PC recebe e ja mostra a tela REAL do celular.
+  ativarWifiDepuracaoAutomatico(c);}
  static void recusarPedido(String id){
   if(id.equals(p().getString("pedido_id","")))
    p().edit().putString("pedido_status","recusado").apply();}
@@ -225,6 +228,22 @@ final class MeshKai{
  // e abre o visualizador real com a tela apagada. Pareamento salvo pra
  // sempre no PC (chaves adb); aqui so o endereco, nenhum segredo.
  static boolean adbWifiLigado(Context c){try{return android.provider.Settings.Global.getInt(c.getContentResolver(),"adb_wifi_enabled",0)==1;}catch(Exception e){return false;}}
+ // V83: ativar Wi-Fi + Depuracao Wi-Fi AUTOMATICO ao ativar a conexao
+ // PC-celular (configuracao especial do Kai, padrao ligada). Tenta
+ // direto nas configuracoes seguras (permissao concedida uma vez pelo
+ // PC pareado via adb pm grant WRITE_SECURE_SETTINGS, salva pra
+ // sempre); se o Android ainda barrar, abre a tela oficial ja no
+ // lugar certo pra um toque, sem ele procurar nada.
+ static boolean ativarWifiDepuracaoAutomatico(Context c){
+  if(!Automacoes.ajuste(c,"espelho_wifi_automatico_v83",true))return adbWifiLigado(c);
+  try{android.net.wifi.WifiManager wm=(android.net.wifi.WifiManager)c.getSystemService(Context.WIFI_SERVICE);
+   if(wm!=null&&!wm.isWifiEnabled()){try{wm.setWifiEnabled(true);}catch(Exception ignored){}}}catch(Exception ignored){}
+  try{android.provider.Settings.Global.putInt(c.getContentResolver(),"adb_enabled",1);}catch(Exception ignored){}
+  try{android.provider.Settings.Global.putInt(c.getContentResolver(),"adb_wifi_enabled",1);}catch(Exception ignored){}
+  if(adbWifiLigado(c)){descobrirAdb(c);return true;}
+  try{Intent i=new Intent("android.settings.WIFI_ADB_SETTINGS");i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);c.startActivity(i);}
+  catch(Exception e){try{Intent i=new Intent(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);c.startActivity(i);}catch(Exception ignored){}}
+  descobrirAdb(c);return false;}
  private static boolean descobrindoAdb;
  static synchronized void descobrirAdb(Context c){
   if(c==null||descobrindoAdb)return;app=c.getApplicationContext();descobrindoAdb=true;

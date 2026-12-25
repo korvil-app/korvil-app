@@ -42,8 +42,13 @@ public class KaiAcessibilidadeService extends AccessibilityService {
         String app = pacote.toString();
         // v53: cortina nativa (rosa) abriu arrastando o topo -> fecha
         // ela e abre o painel KORVIL azul no lugar, sem sobrepor.
+        // V83 BUG corrigido: com a barrinha DESATIVADA (padrao), puxar
+        // de cima e o menu NATIVO do celular e ele FICA aberto. Antes
+        // a acessibilidade fechava a cortina nativa toda vez que ele
+        // puxava (saia sozinho) e abria o painel KORVIL no lugar.
+        // So troca pelo painel KORVIL se a barrinha estiver ATIVADA.
         if (app.equals("com.android.systemui")
-                && NativoPermanente.ligada(this)
+                && HologramaKorvil.barraLigada(this)
                 && !HologramaKorvil.painelAberto()
                 && System.currentTimeMillis() - ultimaTrocaCortina > 700) {
             ultimaTrocaCortina = System.currentTimeMillis();

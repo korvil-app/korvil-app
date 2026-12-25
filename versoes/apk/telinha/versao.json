@@ -1,14 +1,14 @@
 {
-  "versionCode": 82,
-  "versionName": "9.1-korvil",
-  "apk": "korvil-v82.apk.b64",
+  "versionCode": 83,
+  "versionName": "9.2-korvil",
+  "apk": "korvil-v83.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "2f745dae1324a817d7cf90e688532a4dbcb5a38e6a045cc9d57db9d76787eb60",
+  "sha256_apk": "ca5d13c886cc0048fab151d963525c7a9702ba3c58592c8014e5d807c9b3367f",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V82: conectar facil igual antes + espelho REAL. PC portatil sem instalar, mesmo uso/visual: senha no PC, CONECTAR, pedido chega no celular ja com a senha certa e la SO clica ATIVAR, sem digitar de novo e sem pedir ligar captura/espelho de tela no celular; ao ativar ja conecta no visualizador nativo real (ADB Wi-Fi + scrcpy oficial --turn-screen-off, nada falso/nao e gravacao), celular normal/apagado, mexer no PC faz real nele, so mostra la se desbloquear pelo PC (Alt+P+PIN) ou fisico. Celular descobre sozinho o endereco ADB e entrega pro PC depois do ATIVAR. Conexao e pareamento salvos pra sempre; pareamento com codigo so aparece na primeirissima vez se o PC nunca pareou (limite Android). Programa PC tambem abre o espelho real. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V83: 1) BUG menu de cima corrigido: puxar de cima abre o menu NATIVO do celular e ele FICA aberto, nao sai sozinho (antes a acessibilidade fechava a cortina nativa toda vez mesmo com a barrinha desativada; agora so troca pelo painel KORVIL se a barrinha estiver ativada). 2) Wi-Fi/Depuracao Wi-Fi AUTOMATICO no mesmo tempo de ativar a conexao PC-celular (ATIVAR): liga sozinho e o PC ja mostra a tela REAL do celular; configuracao tambem nas configuracoes especiais do Kai (Espelho real: ativar Wi-Fi/Depuracao automatico, padrao ligada + botao ativar agora). PC concede uma vez a permissao pro app ligar sozinho, salvo pra sempre; se Android barrar na primeirissima vez, abre direto na tela oficial pra um toque. 3) Conectar facil igual antes: senha no PC, CONECTAR, celular so ATIVAR, ja conecta no espelho real (nada falso), celular apagado, mexer no PC faz real nele. Mesma assinatura, atualiza por cima, sem apagar antigas.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v82.apk.b64"
+  "apk_b64": "korvil-v83.apk.b64"
 }

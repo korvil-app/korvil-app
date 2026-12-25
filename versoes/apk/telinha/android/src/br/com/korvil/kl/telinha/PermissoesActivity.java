@@ -79,6 +79,62 @@ public class PermissoesActivity extends Activity {
         lpGuiado.bottomMargin = Ui.dp(this, 18);
         lista.addView(guiado, lpGuiado);
 
+        // v52: configuracao VISIVEL da funcao nativa, logo no topo
+        secao("Funcao nativa KORVIL (menu de cima)");
+        ajuste("Modo computador (travado por enquanto)", "modo_computador_v75", false,
+                "TRAVADO/DESATIVADO por padrao (V75): o modo computador "
+                + "nao aparece, nao sincroniza e nao abre chat "
+                + "automaticamente. So volta se voce ativar aqui "
+                + "dentro do Kai (ou falar: Kai, ativar modo computador).");
+        ajuste("Barrinha animada de cima", "barra_topo_v73", false,
+                "DESATIVADA por padrao (V73): a barrinha animada do topo "
+                + "nao aparece. So aparece se voce ativar aqui dentro "
+                + "do Kai (ou falar: Kai, ativar barrinha). Desativar "
+                + "some na hora. O menu/painel continua nas setinhas.");
+        ajuste("Espelho real: ativar Wi-Fi/Depuracao automatico", "espelho_wifi_automatico_v83", true,
+                "Padrao LIGADA (V83). Assim que voce ativar a conexao do "
+                + "PC com o celular (ATIVAR no pedido), o Wi-Fi e a "
+                + "Depuracao Wi-Fi ligam no mesmo tempo e o PC ja mostra "
+                + "a tela REAL do celular, sem voce procurar configuracao. "
+                + "Se o Android barrar na primeirissima vez, abre direto "
+                + "na tela oficial pra um toque; depois fica salvo pra "
+                + "sempre. Da pra ativar por aqui tambem no botao abaixo.");
+        botaoAcao("Ativar Wi-Fi/Depuracao agora (espelho real)", () -> {
+            boolean ok = MeshKai.ativarWifiDepuracaoAutomatico(this);
+            android.widget.Toast.makeText(this, ok
+                ? "Wi-Fi/Depuracao ligados: PC ja pode mostrar a tela real."
+                : "Abri a tela oficial: liga a Depuracao Wi-Fi uma vez.",
+                android.widget.Toast.LENGTH_LONG).show();
+            montar();
+        });
+        ajuste("Ativar funcao nativa KORVIL", "funcao_nativa", true,
+                "Padrao LIGADA. Ligada: o menu/painel KORVIL abre no lugar "
+                + "do nativo ao puxar de cima (sem a barrinha, que fica "
+                + "desativada ate ativar acima) e tocar/arrastar abre "
+                + "o menu/painel KORVIL no lugar do nativo, sem duplicar. "
+                + "Desligada: barra e painel KORVIL somem na hora e o "
+                + "menu nativo do celular volta. Precisa liberar uma vez: "
+                + "1) Exibir sobre outros apps  2) Acessibilidade do "
+                + "KORVIL/Kai. Ao ligar, ele te leva na tela que falta.");
+        TextView estadoNativo = new TextView(this);
+        estadoNativo.setText("Estado agora: funcao "
+                + (NativoPermanente.ligada(this) ? "LIGADA" : "DESLIGADA")
+                + " | sobre outros apps: "
+                + (Settings.canDrawOverlays(this) ? "liberado" : "FALTA")
+                + " | acessibilidade: "
+                + (acessibilidadeLigada() ? "liberada" : "FALTA"));
+        estadoNativo.setTextColor(Ui.CIANO);
+        estadoNativo.setTextSize(14);
+        lista.addView(estadoNativo);
+        botaoAcao("1) Liberar: exibir sobre outros apps", () ->
+                abrirPacote(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+        botaoAcao("2) Liberar: acessibilidade do KORVIL/Kai", () ->
+                abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS));
+        botaoAcao("Mostrar menu KORVIL agora", () -> {
+            NativoPermanente.definir(this, true);
+            montar();
+        });
+
         // 1) Assistente principal: quem está hoje e botão para trocar.
         String atual = assistenteAtual();
         item("Kai como assistente principal", assistentePrimario(),
@@ -249,9 +305,55 @@ public class PermissoesActivity extends Activity {
         interruptor.setTextSize(16);
         interruptor.setChecked(Automacoes.ajuste(this, chave, padrao));
         interruptor.setPadding(0, Ui.dp(this, 12), 0, Ui.dp(this, 2));
-        interruptor.setOnCheckedChangeListener((v, ligado) ->
+        interruptor.setOnCheckedChangeListener((v, ligado) -> {
+            if ("funcao_nativa".equals(chave)) {
+                // v52: aplica na hora + guia as permissoes que faltam
+                NativoPermanente.definir(this, ligado);
+                if (ligado && !Settings.canDrawOverlays(this)) {
+                    android.widget.Toast.makeText(this,
+                            "Passo 1: libera Exibir sobre outros apps "
+                            + "para o KORVIL. Volta e liga de novo se precisar.",
+                            android.widget.Toast.LENGTH_LONG).show();
+                    abrirPacote(Settings.ACTION_MANAGE_OVERLAY_PERMISSION);
+                } else if (ligado && !acessibilidadeLigada()) {
+                    android.widget.Toast.makeText(this,
+                            "Passo 2: Aplicativos instalados > KORVIL/Kai "
+                            + "> ativar acessibilidade.",
+                            android.widget.Toast.LENGTH_LONG).show();
+                    abrir(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+                } else {
+                    android.widget.Toast.makeText(this, ligado
+                            ? "Funcao nativa KORVIL LIGADA"
+                            : "Funcao nativa KORVIL DESLIGADA: barra/menu "
+                              + "nativos de volta",
+                            android.widget.Toast.LENGTH_SHORT).show();
+                }
+            } else if ("modo_computador_v75".equals(chave)) {
+                Automacoes.prefs(this).edit().putBoolean(chave, ligado).apply();
+                if (ligado) MeshKai.ligar(this);
+                android.widget.Toast.makeText(this, ligado
+                        ? "Modo computador ATIVADO"
+                        : "Modo computador TRAVADO/DESATIVADO",
+                        android.widget.Toast.LENGTH_SHORT).show();
+            } else if ("barra_topo_v73".equals(chave)) {
+                // V73: aplica na hora; desativada = barrinha some
+                HologramaKorvil.definirBarra(this, ligado);
+                android.widget.Toast.makeText(this, ligado
+                        ? "Barrinha animada de cima ATIVADA"
+                        : "Barrinha animada de cima DESATIVADA",
+                        android.widget.Toast.LENGTH_SHORT).show();
+            } else if ("botao_korvil_voz".equals(chave)) {
+                Automacoes.definirBotaoVoz(this, ligado);
+                Intent servico = new Intent(this, OverlayService.class);
+                servico.setAction(OverlayService.ACAO_BOTAO_VOZ);
+                servico.putExtra("ligado", ligado);
+                try { startForegroundService(servico); }
+                catch (Exception e) { startService(servico); }
+            } else {
                 Automacoes.prefs(this).edit()
-                        .putBoolean(chave, ligado).apply());
+                        .putBoolean(chave, ligado).apply();
+            }
+        });
         lista.addView(interruptor);
         TextView texto = new TextView(this);
         texto.setText(explicacao);
@@ -291,7 +393,57 @@ public class PermissoesActivity extends Activity {
     }
 
     private void montarAjustesEAutomacoes() {
+        secao("Acesso total geral — tudo interligado");
+        TextView acessoTexto = new TextView(this);
+        acessoTexto.setText("Acesso permitido geral e total do Kai sobre "
+                + "tudo que e interligado: e-mails, todas as redes "
+                + "sociais e todos os nossos aplicativos. Contas dos "
+                + "quatro setores: SISTEMA K, K-TP, K-AFORTUNADO e "
+                + "K-ALMA, no TikTok, Instagram e onde mais tiver. "
+                + "Login uma vez neste aparelho; senha nunca no chat, "
+                + "nunca no codigo. Depois ele entra direto.");
+        acessoTexto.setTextColor(Ui.PRATA);
+        acessoTexto.setTextSize(14);
+        lista.addView(acessoTexto);
+        String[][] contas = {
+            {"E-mails (Gmail)", "com.google.android.gm", "https://mail.google.com"},
+            {"Instagram — SISTEMA K / K-TP / K-AFORTUNADO / K-ALMA",
+                    "com.instagram.android", "https://www.instagram.com"},
+            {"TikTok — SISTEMA K / K-TP / K-AFORTUNADO / K-ALMA",
+                    "com.zhiliaoapp.musically", "https://www.tiktok.com"},
+            {"WhatsApp", "com.whatsapp", "https://web.whatsapp.com"},
+            {"YouTube", "com.google.android.youtube", "https://www.youtube.com"},
+            {"Facebook", "com.facebook.katana", "https://www.facebook.com"},
+            {"GitHub — todos os repositorios", "com.github.android",
+                    "https://github.com/korvil-app"},
+        };
+        for (String[] conta : contas) {
+            Button b = Ui.botao(this, "Acesso direto: " + conta[0]);
+            final String pacote = conta[1];
+            final String url = conta[2];
+            b.setOnClickListener(v -> {
+                try {
+                    Intent i = getPackageManager()
+                            .getLaunchIntentForPackage(pacote);
+                    if (i != null) startActivity(i);
+                    else startActivity(new Intent(Intent.ACTION_VIEW,
+                            Uri.parse(url)));
+                } catch (Exception e) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW,
+                                Uri.parse(url)));
+                    } catch (Exception ignorado) { }
+                }
+            });
+            lista.addView(b);
+        }
+
         secao("Voz e chamada \"Kai\" (K-ONVERSA)");
+        ajuste("Botão KORVIL do topo — voz do Kai", "botao_korvil_voz", false,
+                "Chave geral da voz: desligado, o Kai não fala em voz "
+                + "em lugar nenhum (nem abrindo o app), só manda "
+                + "mensagem resumida sem repetir. Ligado aqui ou no "
+                + "botão KORVIL do menu superior, a voz liga sozinha.");
         ajuste("Escuta contínua do nome Kai", "escuta_kai", true,
                 "Ele fica esperando você falar o nome dele. Depende do "
                 + "microfone liberado e do Android não dormir o app "
@@ -309,7 +461,8 @@ public class PermissoesActivity extends Activity {
         TextView gesto = new TextView(this);
         gesto.setText("Gesto diagonal da ponta para o meio: chama quem "
                 + "estiver como assistente principal (item no topo). "
-                + "Botão do menu superior: um toque chama o K-A.I; "
+                + "Botão KORVIL do menu superior: um toque liga/"
+                + "desliga a voz do Kai (aceso = voz ligada); "
                 + "segurar abre esta tela.");
         gesto.setTextColor(Ui.PRATA);
         gesto.setTextSize(13);
@@ -385,6 +538,9 @@ public class PermissoesActivity extends Activity {
         atualizarAgora.setOnClickListener(v -> Atualizador.verificar(this));
         lista.addView(atualizarAgora);
 
+        montarV39();
+        montarV43();
+        montarV44();
         montarAutomacoes();
         montarTarefas();
         montarCodigoKorvil();
@@ -475,6 +631,19 @@ public class PermissoesActivity extends Activity {
         lista.addView(avancar);
     }
 
+    private android.widget.EditText campoSenha54(String dica) {
+        android.widget.EditText c = new android.widget.EditText(this);
+        c.setHint(dica);
+        c.setTextColor(0xFFFFFFFF);
+        c.setHintTextColor(0xFF9A8FC7);
+        c.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        c.setTransformationMethod(
+                android.text.method.PasswordTransformationMethod.getInstance());
+        c.setSingleLine(true);
+        return c;
+    }
+
     /** Código próprio do KORVIL + evolução por voz + bloqueio. */
     private void montarCodigoKorvil() {
         secao("Evolução por voz e bloqueio");
@@ -530,59 +699,54 @@ public class PermissoesActivity extends Activity {
                 + "de \"Kai, desbloquear\". Guardado só como hash neste "
                 + "aparelho; o computador tem o dele, sincroniza só a "
                 + "existência/configuração, nunca o código em texto. "
-                + "Padrão do sistema riscando pontinhos fica manual; "
-                + "abaixo dá para criar o padrão próprio do KORVIL "
-                + "tocando nos pontinhos na tua ordem.");
+                + "Sem pontinhos: so colocar, repetir e confirmar. " + "Pode ser a mesma senha do teu celular, falada ou digitada; fica so hash local.");
         explica.setTextColor(Ui.PRATA);
         explica.setTextSize(13);
         lista.addView(explica);
-        android.widget.EditText campo = new android.widget.EditText(this);
-        campo.setHint("Teu código do KORVIL");
-        campo.setTextColor(0xFFFFFFFF);
-        campo.setHintTextColor(0xFF9A8FC7);
-        campo.setInputType(android.text.InputType.TYPE_CLASS_TEXT
-                | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        // v54: senha com pontinhos funcionando, digitada 2x (nova +
+        // confirmacao); so salva hash se as duas forem iguais.
+        android.widget.EditText campo = campoSenha54("Colocar senha KORVIL (numero/texto/simbolos)");
         lista.addView(campo);
-        Button salvar = Ui.botao(this, "Salvar código próprio (hash local)");
+        android.widget.EditText campo2 = campoSenha54("Repetir a senha");
+        lista.addView(campo2);
+        Button salvar = Ui.botao(this, "Confirmar senha (hash local)");
         salvar.setOnClickListener(v -> {
             String codigo = campo.getText().toString();
+            String confirma = campo2.getText().toString();
             if (codigo.length() < 4) {
                 android.widget.Toast.makeText(this,
-                        "Código curto demais, Criador. Pelo menos 4.",
+                        "Senha curta demais. Pelo menos 4.",
                         android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            if (!codigo.equals(confirma)) {
+                android.widget.Toast.makeText(this,
+                        "As duas senhas nao sao iguais. Digita de novo.",
+                        android.widget.Toast.LENGTH_LONG).show();
+                campo2.setText("");
                 return;
             }
             CodigoKorvil.definir(this, codigo);
-            campo.setText("");
+            campo.setText(""); campo2.setText("");
+            android.widget.Toast.makeText(this,
+                    "Senha KORVIL salva (so hash).",
+                    android.widget.Toast.LENGTH_LONG).show();
             montar();
         });
         lista.addView(salvar);
-        final StringBuilder padrao = new StringBuilder();
-        for (int linha = 0; linha < 3; linha++) {
-            LinearLayout fileira = new LinearLayout(this);
-            fileira.setOrientation(LinearLayout.HORIZONTAL);
-            for (int coluna = 0; coluna < 3; coluna++) {
-                final int numero = linha * 3 + coluna + 1;
-                Button ponto = Ui.botao(this, "●");
-                ponto.setOnClickListener(v -> padrao.append(numero));
-                fileira.addView(ponto);
-            }
-            lista.addView(fileira);
-        }
-        Button salvarPadrao = Ui.botao(this,
-                "Salvar padrão próprio do KORVIL");
-        salvarPadrao.setOnClickListener(v -> {
-            if (padrao.length() < 4) {
-                android.widget.Toast.makeText(this,
-                        "Toca em pelo menos 4 pontinhos, Criador.",
-                        android.widget.Toast.LENGTH_LONG).show();
-                return;
-            }
-            CodigoKorvil.definir(this, "padrao:" + padrao);
-            padrao.setLength(0);
-            montar();
-        });
-        lista.addView(salvarPadrao);
+        // v64: sem pontinhos/padrao. So colocar + repetir + confirmar.
+        // Mesma senha que ele usa no celular pode ser colocada aqui:
+        // fica so hash local; nunca captura/digita a senha do sistema.
+        ajuste("Ativar confirmacao por digital", "desbloqueio_digital", false,
+                "Ligado: confirma por digital, sem digitar manualmente. "
+                + "A digital e conferida pelo Android; nada fica guardado.");
+        Button testarDigital = Ui.botao(this, "Confirmar por digital agora");
+        testarDigital.setOnClickListener(v -> DigitalKai.confirmar(this,
+                ok -> android.widget.Toast.makeText(this, ok
+                        ? "Digital confirmada, Criador."
+                        : "Digital nao confirmada (ou nao cadastrada).",
+                        android.widget.Toast.LENGTH_LONG).show()));
+        lista.addView(testarDigital);
     }
 
 
@@ -638,6 +802,105 @@ public class PermissoesActivity extends Activity {
                                     | android.app.PendingIntent.FLAG_MUTABLE);
             lm.addProximityAlert(lat, lng, 200f, -1, pendente);
         } catch (Exception ignorado) { }
+    }
+
+
+    // v39: bordas neon, papel de parede Torre Corvo, WhatsApp agendado
+    // e as 10 automacoes autonomas (interruptor proprio cada uma).
+    private void montarV39() {
+        secao("Bordas neon + Torre Corvo + WhatsApp agendado (v39)");
+        ajuste("Bordas neon nas 4 laterais", "bordas_neon", true,
+                "Linhas azul turquesa/ciano por cima de todas as telas e apps, "
+                + "com setinha no meio de cada borda abrindo o menu dela. "
+                + "Nao bloqueia o app do meio. Precisa de exibir sobre outros "
+                + "apps; acoes dentro dos apps usam a acessibilidade do K-A.I.");
+        botaoAcao("Mostrar bordas neon agora", () -> {
+            Automacoes.prefs(this).edit().putBoolean("bordas_neon", true).apply();
+            Intent i = new Intent(this, OverlayService.class);
+            i.setAction(OverlayService.ACAO_BOLHA);
+            try { startForegroundService(i); } catch (Exception e) { startService(i); }
+            BordasNeon.mostrar(this);
+        });
+        botaoAcao("Papel de parede vivo Torre Corvo", () ->
+                TorreCorvoWallpaper.pedirAtivar(this));
+        botaoAcao("Programar mensagem do WhatsApp", () ->
+                startActivity(new Intent(this, AgendarActivity.class)));
+        secao("10 automacoes autonomas do Kai (v39)");
+        for (String[] item : Automacoes10.ITENS) {
+            ajuste(item[1], "auto10_" + item[0], false, item[2]);
+        }
+        campoTexto("Pagina para vigiar (preco/pagina)", "vigiar_url", "",
+                "Endereco publico da pagina; o Kai avisa se ela mudar.");
+        botaoAcao("Salvar este lugar (chegar/sair)", () ->
+                android.widget.Toast.makeText(this,
+                        Automacoes10.salvarLugarAtual(this),
+                        android.widget.Toast.LENGTH_LONG).show());
+        botaoAcao("NFC / QR: abrir", () ->
+                startActivity(new Intent(this, NfcActivity.class)));
+        botaoAcao("Reuniao: marcar inicio/fim e resumir", () ->
+                android.widget.Toast.makeText(this,
+                        Automacoes10.alternarReuniao(this),
+                        android.widget.Toast.LENGTH_LONG).show());
+        botaoAcao("Backup e limpeza agora", () ->
+                android.widget.Toast.makeText(this,
+                        Automacoes10.backupELimpeza(this),
+                        android.widget.Toast.LENGTH_LONG).show());
+        botaoAcao("Agenda: proximas 24h e conflitos", () ->
+                android.widget.Toast.makeText(this,
+                        Automacoes10.resumoAgenda(this),
+                        android.widget.Toast.LENGTH_LONG).show());
+    }
+
+    // v43: holograma KORVIL - barra superior animada, painel ao
+    // puxar de cima e widget octaedro (tudo liga/desliga).
+    private void montarV43() {
+        secao("Holograma KORVIL (v43)");
+        ajuste("Barrinha animada de cima (desativada por padrao)", "barra_topo_v73", false,
+                "So aparece se ativar aqui: cobre a barra de cima fora do app: hora, bateria como "
+                + "painel de energia animado, icones pulsando, neon "
+                + "correndo e corvo voando. Nao bloqueia toques. "
+                + "Dentro do app ela some, igual as bordas.");
+        botaoAcao("Ativar barrinha animada agora", () -> {
+            BordasNeon.mostrar(this);
+            HologramaKorvil.definirBarra(this, true);
+            montar();
+        });
+        botaoAcao("Abrir painel holograma (puxar de cima)", () ->
+                HologramaKorvil.abrirPainel(this));
+        botaoAcao("Widget octaedro na tela inicial", () -> {
+            if (!OctaedroWidgetProvider.pedirWidget(this)) {
+                android.widget.Toast.makeText(this,
+                        "Segura a tela inicial > Widgets > KORVIL Octaedro.",
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    // v44: nativo permanente + faixa de evolucao no topo.
+    private void montarV44() {
+        secao("Nativo permanente + evolucao no topo (v44)");
+        ajuste("Faixa do Kai no topo (evolucoes em tempo real)",
+                "faixa_evolucao_topo", true,
+                "Logo abaixo da barra superior, fora do app: o que o "
+                + "Kai esta fazendo agora, proximo avanco de 3 minutos "
+                + "e conclusao da hora cheia, contando ao vivo. "
+                + "Nao bloqueia toque e nao fala nada.");
+        botaoAcao("Restaurar visual permanente agora", () -> {
+            Intent i = new Intent(this, OverlayService.class);
+            i.setAction(OverlayService.ACAO_NATIVO);
+            try { startForegroundService(i); } catch (Exception e) { startService(i); }
+            NativoPermanente.restaurar(this);
+        });
+    }
+
+    private void botaoAcao(String nome, Runnable acao) {
+        Button b = Ui.botao(this, nome);
+        b.setOnClickListener(v -> acao.run());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(this, 8);
+        lista.addView(b, lp);
     }
 
     private void montarAutomacoes() {
@@ -847,7 +1110,7 @@ public class PermissoesActivity extends Activity {
             return;
         } catch (Exception ignorado) { }
         new AlertDialog.Builder(this)
-                .setTitle("Kai assistente principal")
+                .setTitle("K-A.I assistente principal")
                 .setMessage("Abre Configurações > Aplicativos > Aplicativos "
                         + "padrão > Assistente digital e escolhe o Kai.")
                 .setPositiveButton("Beleza", null)
@@ -928,6 +1191,9 @@ public class PermissoesActivity extends Activity {
     private String[] permissoesAparelho() {
         java.util.ArrayList<String> listaPerms = new java.util.ArrayList<>();
         listaPerms.add(android.Manifest.permission.CAMERA);
+        listaPerms.add(android.Manifest.permission.RECORD_AUDIO);
+        listaPerms.add(android.Manifest.permission.BODY_SENSORS);
+        if (Build.VERSION.SDK_INT >= 29) listaPerms.add(android.Manifest.permission.ACTIVITY_RECOGNITION);
         listaPerms.add(android.Manifest.permission.ACCESS_FINE_LOCATION);
         listaPerms.add(android.Manifest.permission.READ_CONTACTS);
         listaPerms.add(android.Manifest.permission.READ_CALENDAR);

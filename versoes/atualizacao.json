@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 82,
-    "versionName": "9.1-korvil",
+    "versionCode": 83,
+    "versionName": "9.2-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v82.apk.b64",
-    "sha256_apk": "2f745dae1324a817d7cf90e688532a4dbcb5a38e6a045cc9d57db9d76787eb60",
+    "apk_b64": "korvil-v83.apk.b64",
+    "sha256_apk": "ca5d13c886cc0048fab151d963525c7a9702ba3c58592c8014e5d807c9b3367f",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 82,
-    "versionName": "9.1-korvil",
+    "versionCode": 83,
+    "versionName": "9.2-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v82.zip",
-    "sha256_zip": "08d0420ee8d4bd1156dee3f0ce7154cdfe74fcb32f081d815f4cce7bb9f0750d",
-    "configurado": "KORVIL V82: conectar facil igual antes + espelho REAL. PC portatil sem instalar, mesmo uso/visual: senha no PC, CONECTAR, pedido chega no celular ja com a senha certa e la SO clica ATIVAR, sem digitar de novo e sem pedir ligar captura/espelho de tela no celular; ao ativar ja conecta no visualizador nativo real (ADB Wi-Fi + scrcpy oficial --turn-screen-off, nada falso/nao e gravacao), celular normal/apagado, mexer no PC faz real nele, so mostra la se desbloquear pelo PC (Alt+P+PIN) ou fisico. Celular descobre sozinho o endereco ADB e entrega pro PC depois do ATIVAR. Conexao e pareamento salvos pra sempre; pareamento com codigo so aparece na primeirissima vez se o PC nunca pareou (limite Android). Programa PC tambem abre o espelho real. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+    "zip": "korvil-kai-computador-v83.zip",
+    "sha256_zip": "df472e892ae125b32a4b61a00bba9675a6a51632dbec2fcc678359d6d6eca946",
+    "configurado": "KORVIL V83: 1) BUG menu de cima corrigido: puxar de cima abre o menu NATIVO do celular e ele FICA aberto, nao sai sozinho (antes a acessibilidade fechava a cortina nativa toda vez mesmo com a barrinha desativada; agora so troca pelo painel KORVIL se a barrinha estiver ativada). 2) Wi-Fi/Depuracao Wi-Fi AUTOMATICO no mesmo tempo de ativar a conexao PC-celular (ATIVAR): liga sozinho e o PC ja mostra a tela REAL do celular; configuracao tambem nas configuracoes especiais do Kai (Espelho real: ativar Wi-Fi/Depuracao automatico, padrao ligada + botao ativar agora). PC concede uma vez a permissao pro app ligar sozinho, salvo pra sempre; se Android barrar na primeirissima vez, abre direto na tela oficial pra um toque. 3) Conectar facil igual antes: senha no PC, CONECTAR, celular so ATIVAR, ja conecta no espelho real (nada falso), celular apagado, mexer no PC faz real nele. Mesma assinatura, atualiza por cima, sem apagar antigas.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 82
+    "versionCode_sincronizado": 83
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 82,
-  "versionName": "9.1-korvil",
-  "notas": "KORVIL V82: conectar facil igual antes + espelho REAL. PC portatil sem instalar, mesmo uso/visual: senha no PC, CONECTAR, pedido chega no celular ja com a senha certa e la SO clica ATIVAR, sem digitar de novo e sem pedir ligar captura/espelho de tela no celular; ao ativar ja conecta no visualizador nativo real (ADB Wi-Fi + scrcpy oficial --turn-screen-off, nada falso/nao e gravacao), celular normal/apagado, mexer no PC faz real nele, so mostra la se desbloquear pelo PC (Alt+P+PIN) ou fisico. Celular descobre sozinho o endereco ADB e entrega pro PC depois do ATIVAR. Conexao e pareamento salvos pra sempre; pareamento com codigo so aparece na primeirissima vez se o PC nunca pareou (limite Android). Programa PC tambem abre o espelho real. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas."
+  "versionCode": 83,
+  "versionName": "9.2-korvil",
+  "notas": "KORVIL V83: 1) BUG menu de cima corrigido: puxar de cima abre o menu NATIVO do celular e ele FICA aberto, nao sai sozinho (antes a acessibilidade fechava a cortina nativa toda vez mesmo com a barrinha desativada; agora so troca pelo painel KORVIL se a barrinha estiver ativada). 2) Wi-Fi/Depuracao Wi-Fi AUTOMATICO no mesmo tempo de ativar a conexao PC-celular (ATIVAR): liga sozinho e o PC ja mostra a tela REAL do celular; configuracao tambem nas configuracoes especiais do Kai (Espelho real: ativar Wi-Fi/Depuracao automatico, padrao ligada + botao ativar agora). PC concede uma vez a permissao pro app ligar sozinho, salvo pra sempre; se Android barrar na primeirissima vez, abre direto na tela oficial pra um toque. 3) Conectar facil igual antes: senha no PC, CONECTAR, celular so ATIVAR, ja conecta no espelho real (nada falso), celular apagado, mexer no PC faz real nele. Mesma assinatura, atualiza por cima, sem apagar antigas."
 }

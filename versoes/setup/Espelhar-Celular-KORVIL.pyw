@@ -36,7 +36,7 @@ import zipfile
 
 UDP = 47681
 TCP = 47682
-VERSAO = 82
+VERSAO = 83
 API_SCRCPY = "https://api.github.com/repos/Genymobile/scrcpy/releases/latest"
 
 
@@ -391,8 +391,8 @@ class Espelho:
                 est = (r or {}).get("estado") or {}
                 ip = est.get("adb_ip") or ip
                 porta = str(est.get("adb_porta") or porta)
-                if est.get("adb_wifi_ligado") is False and not ip:
-                    break
+                # V83: ao ATIVAR o celular liga Wi-Fi/depuracao no mesmo
+                # tempo; espera ele descobrir e entregar o endereco.
             except Exception:
                 pass
         if not ip or not porta:
@@ -429,6 +429,17 @@ class Espelho:
                            "No celular: Depuração Wi-Fi > Parear com código.")
                 self.raiz.after(0, lambda: self.parear_frame.pack(fill="x", pady=4))
                 return
+            # V83: concede uma vez (salvo pra sempre) a permissao pro
+            # app ligar Wi-Fi/Depuracao sozinho ao ativar a conexao, e
+            # ja deixa a depuracao ligada pra proxima vez conectar direto.
+            try:
+                rodar([adb, "-s", alvo, "shell", "pm", "grant",
+                       "br.com.korvil.kl.telinha",
+                       "android.permission.WRITE_SECURE_SETTINGS"], timeout=20)
+                rodar([adb, "-s", alvo, "shell", "settings", "put",
+                       "global", "adb_wifi_enabled", "1"], timeout=20)
+            except Exception:
+                pass
             salvar_conexao(self.senha_hash, self.ip, ip, porta)
             self.salvo = ler_salvo()
             cmd = [scrcpy, "-s", alvo, "--stay-awake", "--turn-screen-off",

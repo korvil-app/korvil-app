@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 82
-VERSION_NAME = "9.1-korvil"
+VERSION_CODE = 83
+VERSION_NAME = "9.2-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1175,7 +1175,7 @@ class KaiPC:
                 try:
                     req=urllib.request.Request("https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Espelhar-Celular-KORVIL.pyw",headers={"User-Agent":"KORVIL-V82"})
                     dados=urllib.request.urlopen(req,timeout=30).read()
-                    if b"VERSAO = 82" in dados: arq.write_bytes(dados)
+                    if b"VERSAO = 83" in dados: arq.write_bytes(dados)
                 except Exception: pass
                 if not arq.exists(): raise RuntimeError("sem o arquivo do espelho; abre o Setup e baixa Espelhar-Celular-KORVIL.pyw")
                 exe=sys.executable or "pythonw"
