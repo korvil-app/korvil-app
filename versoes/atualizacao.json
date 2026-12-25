@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 61,
-    "versionName": "7.0-korvil",
+    "versionCode": 62,
+    "versionName": "7.1-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v61.apk.b64",
-    "sha256_apk": "efdbb7c989156819629c8fceda385e48e6bc4d88151427623f5ebee2d431ada4",
+    "apk_b64": "korvil-v62.apk.b64",
+    "sha256_apk": "6bf330d0f7accf52449c4fcfe8721798e3bb29b94d17601e9784480671896a27",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 61,
-    "versionName": "7.0-korvil",
+    "versionCode": 62,
+    "versionName": "7.1-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v61.zip",
-    "sha256_zip": "aea85aa428a6645139b9e0b9e30a0ec1812467ccb3e3a5cdca69a7a1313022b6",
-    "configurado": "KORVIL v61 PC+celular sincronizados: Kai puxa as ferramentas de todas as IAs pelo konector (voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, cerebro/memoria/mentalidade Alfa, K-TP treina o cerebro, K-B.D logicas, K-O.D linguagem Kod, listas de ligacoes); evolucao 3 em 3 min offline interno, online acelera e APIs buscam junto com o offline. Index nao mexidos. Inclui v60.",
+    "zip": "korvil-kai-computador-v62.zip",
+    "sha256_zip": "3d63d47d97b3a1a1f8e5781b6569a50b38ad40d5c8922a86e7bde1beb06b6684",
+    "configurado": "KORVIL v62 PC+celular sincronizados: treinador K-TP interno do cerebro do Alfa (logicas Kod dos pares do K-B.D, imagens por assinatura visual do K-O.R sem guardar foto, combinacoes de ferramentas das IAs, reconhecer existentes por hash reforcando sem duplicar) + v61 konector (Kai puxa ferramentas: voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, Alfa cerebro/memoria/mentalidade, K-TP treina, K-B.D logicas, K-O.D Kod); evolucao 3min offline, online APIs junto. Index nao mexidos.",
     "instalador": "Instalar-KORVIL.pyw janela grande v50"
   },
   "como_publicar_nova_versao": [
@@ -43,6 +43,6 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 61
+    "versionCode_sincronizado": 62
   }
 }

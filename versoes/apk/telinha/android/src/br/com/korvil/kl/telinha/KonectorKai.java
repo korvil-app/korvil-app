@@ -73,6 +73,7 @@ final class KonectorKai {
     /** Resposta falada quando perguntam das ferramentas/cerebro. */
     static String responderSeForDoKonector(Context c, String frase) {
         if (frase == null) return null;
+        if (frase.contains("treinador")) return TreinadorKtp.resumo(c);
         boolean pergunta = frase.contains("ferramenta")
                 || frase.contains("conector") || frase.contains("konector")
                 || frase.contains("cerebro") || frase.contains("quem cuida")
@@ -176,6 +177,7 @@ final class KonectorKai {
                     .putString("konector_ultimo_kod", comandoKod)
                     .putLong("konector_ultimo_ciclo", agora)
                     .apply();
+            TreinadorKtp.ciclo(c, online, apisOk);
         } catch (Exception ignorado) { }
     }
 }

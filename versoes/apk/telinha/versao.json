@@ -1,11 +1,11 @@
 {
-  "versionCode": 61,
-  "versionName": "7.0-korvil",
-  "apk": "korvil-v61.apk.b64",
+  "versionCode": 62,
+  "versionName": "7.1-korvil",
+  "apk": "korvil-v62.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "efdbb7c989156819629c8fceda385e48e6bc4d88151427623f5ebee2d431ada4",
+  "sha256_apk": "6bf330d0f7accf52449c4fcfe8721798e3bb29b94d17601e9784480671896a27",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v61 PC+celular sincronizados: Kai puxa as ferramentas de todas as IAs pelo konector (voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, cerebro/memoria/mentalidade Alfa, K-TP treina o cerebro, K-B.D logicas, K-O.D linguagem Kod, listas de ligacoes); evolucao 3 em 3 min offline interno, online acelera e APIs buscam junto com o offline. Index nao mexidos. Inclui v60.",
+  "notas": "KORVIL v62 PC+celular sincronizados: treinador K-TP interno do cerebro do Alfa (logicas Kod dos pares do K-B.D, imagens por assinatura visual do K-O.R sem guardar foto, combinacoes de ferramentas das IAs, reconhecer existentes por hash reforcando sem duplicar) + v61 konector (Kai puxa ferramentas: voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, Alfa cerebro/memoria/mentalidade, K-TP treina, K-B.D logicas, K-O.D Kod); evolucao 3min offline, online APIs junto. Index nao mexidos.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }

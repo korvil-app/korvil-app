@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v61 (7.0-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v62 (7.1-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,14 +40,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 61
-VERSION_NAME = "7.0-korvil"
+VERSION_CODE = 62
+VERSION_NAME = "7.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v61.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v62.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -417,7 +417,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v61", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v62", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -876,6 +876,49 @@ class KaiPC:
             self.config["alfa_mentalidade"]="um dono por funcao; sem duplicar; offline evolui sempre; online+APIs acelera junto; Kai puxa a ferramenta do dono certo; nao mexer nos index"
             self.config["konector_ligacoes"]=[f"{k} -> {v}" for k,v in FERRAMENTAS_KONEKTOR.items()]
         except Exception: pass
+
+    def _ciclo_treinador_ktp(self,online,apis_ok):
+        # v62 treinador K-TP interno do cerebro do Alfa: logicas,
+        # imagens (assinatura/hash, sem guardar foto) e combinacoes;
+        # reconhecer existentes por hash: reforca, nunca duplica.
+        try:
+            import hashlib as _h
+            banco=self.config.get("treinador_ktp_banco") or []
+            indice={i.get("hash"):i for i in banco if isinstance(i,dict)}
+            novos=reconhecidos=0
+            def registrar(tipo,conteudo):
+                nonlocal novos,reconhecidos
+                chave=_h.sha256(f"{tipo}|{conteudo}".encode()).hexdigest()[:16]
+                if chave in indice:
+                    indice[chave]["reforcos"]=indice[chave].get("reforcos",0)+1; reconhecidos+=1
+                else:
+                    item={"hash":chave,"tipo":tipo,"conteudo":conteudo,"reforcos":0}
+                    banco.append(item); indice[chave]=item; novos+=1
+            donos=set()
+            for par in self.config.get("konector_pares_kbd") or []:
+                dono=par.get("dono")
+                if not dono or dono in donos: continue
+                donos.add(dono)
+                registrar("logica",f"kod se pedido de {dono} entao kai puxa ferramenta do {dono} e responde: {par.get('resposta','')}")
+            # imagens existentes do proprio programa: assinatura por hash
+            import os as _os
+            pasta=_os.path.dirname(_os.path.abspath(__file__))
+            for nome in ("korvil.png","korvil-bola.png","korvil.ico"):
+                caminho=_os.path.join(pasta,nome)
+                if _os.path.exists(caminho):
+                    with open(caminho,"rb") as f: dados=f.read()
+                    registrar("imagem","assinatura visual "+nome+" "+_h.sha256(dados).hexdigest()[:16])
+            itens=list(FERRAMENTAS_KONEKTOR.items())
+            base=int(time.time()//180)%len(itens)
+            for k in range(6):
+                a=itens[(base+k*3)%len(itens)]; b=itens[(base+k*3+7)%len(itens)]
+                if a[1]==b[1]: continue
+                registrar("combinacao",f"kod combinar {a[0]} do {a[1]} + {b[0]} do {b[1]} -> kai executa junto, um dono por funcao")
+            self.config["treinador_ktp_banco"]=banco[-600:]
+            self.config["treinador_ktp_ciclos"]=self.config.get("treinador_ktp_ciclos",0)+1
+            self.config["treinador_ktp_novos_ultimo"]=novos
+            self.config["treinador_ktp_reconhecidos_ultimo"]=reconhecidos
+        except Exception: pass
     def _usar_todas_apis_paralelo(self):
         chaves={k:v for k,v in self.config.get("chaves",{}).items() if v and k in ("GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY")}
         if not chaves: return 0
@@ -919,6 +962,7 @@ class KaiPC:
                 self.config["evolucao_ultima_api"]=time.time()
         self._avancar_todas_horizontal(online,apis_ok,motivo)
         self._ciclo_konector(online,apis_ok)
+        self._ciclo_treinador_ktp(online,apis_ok)
         reg={"quando":datetime.now().isoformat(timespec="seconds"),
              "texto":("Evolucao acelerada online"+(f" com {apis_ok} API(s) em paralelo + offline" if apis_ok else " + offline")+": todas as IAs avancaram juntas") if online else "Evolucao offline interna: todas as IAs avancaram juntas, cada uma na sua funcao"}
         self._evolucoes=(self._evolucoes+[reg])[-200:]; self.config["evolucoes"]=self._evolucoes
