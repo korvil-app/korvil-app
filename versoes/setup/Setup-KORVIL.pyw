@@ -32,7 +32,7 @@ def versao_instalada():
         pass
     return 0
 
-def atualizar(abrir=True):
+def atualizar(abrir=True, espelho=False):
     """Confere o Setup central e atualiza por cima. Retorna texto do resultado."""
     try:
         setup = json.loads(baixar(SETUP_URL, 20).decode("utf-8"))
@@ -42,7 +42,10 @@ def atualizar(abrir=True):
     nova = int(pc.get("versionCode", 0))
     atual = versao_instalada()
     if nova <= atual and PROGRAMA.exists():
-        return f"Ja esta atualizado (V{atual})."
+        if abrir:
+            args=[sys.executable, str(PROGRAMA)] + (["--espelho-celular"] if espelho else [])
+            subprocess.Popen(args)
+        return f"Ja esta atualizado (V{atual})." + (" Espelhando o celular conectado..." if espelho else "")
     try:
         codigo = baixar(pc.get("url_programa") or BASE_PC + "korvil-kai-pc.pyw").decode("utf-8")
         compile(codigo, "korvil-kai-pc.pyw", "exec")
@@ -70,11 +73,12 @@ def atualizar(abrir=True):
     except Exception as e:
         return f"Atualizacao nao aplicada ({e}). Nada foi alterado."
     if abrir:
-        subprocess.Popen([sys.executable, str(PROGRAMA)])
+        args=[sys.executable, str(PROGRAMA)] + (["--espelho-celular"] if espelho else [])
+        subprocess.Popen(args)
     return ("Instalado" if atual==0 else "Atualizado")+f" V{nova}. Configuracoes e chaves preservadas."
 
 if __name__ == "__main__":
-    resultado = atualizar(abrir="--sem-abrir" not in sys.argv)
+    resultado = atualizar(abrir="--sem-abrir" not in sys.argv, espelho="--espelho-celular" in sys.argv)
     try:
         import tkinter as tk
         from tkinter import messagebox

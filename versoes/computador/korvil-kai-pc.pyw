@@ -975,6 +975,10 @@ class KaiPC:
         # chat, bordas, voz nem mesh automaticamente. So a bolinha fica
         # p/ reativar manual no menu (botao direito). Atualizacao segue
         # silenciosa, sem abrir chat.
+        if "--espelho-celular" in sys.argv:
+            # Clicou Mobile espelhada no Setup: ativa e espelha o celular
+            # conectado sozinho, sem clique extra (so se app instalado la).
+            self.config["modo_computador_v75"]=True; salvar_json(ARQ_CONFIG,self.config)
         if self.config.get("modo_computador_v75",False):
             try:
                 self._v45_init()
@@ -983,6 +987,8 @@ class KaiPC:
             if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
             mesh_ligar(self)
             if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
+            if "--espelho-celular" in sys.argv:
+                self.root.after(1500, lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "Mobile espelhada: confere celular instalado."))
         if self.config.get("atualizacao_automatica",True): threading.Thread(target=self._sincronizar_automatico, daemon=True).start()
 
     # ---------- bolinha / animação neon ----------
