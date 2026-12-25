@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KORVIL — Setup V99</title>
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -189,6 +190,27 @@ document.getElementById('baixarMoldePc').addEventListener('click',confirmarMolde
 document.getElementById('baixarMolde').addEventListener('click',confirmarMolde);
 btnCel.addEventListener('click',function(){tocar('celular');});
 btnPc.addEventListener('click',function(){tocar('computador');});
+/* Reconhecer automaticamente se ja esta instalado:
+   ponte do app, getInstalledRelatedApps (Chrome/Android) ou marca local
+   gravada ao abrir o instalado. Ja instalado = so atualizar por cima,
+   sem baixar nada. Sem confirmacao, o padrao continua NAO baixar. */
+function jaInstaladoAuto(){
+ if(ponte())return Promise.resolve(true);
+ try{if(localStorage.getItem('korvil-molde-instalado')==='1')return Promise.resolve(true);}catch(e){}
+ if(navigator.getInstalledRelatedApps){
+  return navigator.getInstalledRelatedApps().then(function(a){return !!(a&&a.length);}).catch(function(){return false;});
+ }
+ return Promise.resolve(false);
+}
+var abrirEl=document.getElementById('abrirInstalado');
+if(abrirEl)abrirEl.addEventListener('click',function(){try{localStorage.setItem('korvil-molde-instalado','1');}catch(e){}});
+jaInstaladoAuto().then(function(sim){
+ if(sim){
+  estado('KORVIL ja instalado neste '+nome[aparelho]+' reconhecido. Toca em '+(aparelho==='celular'?'Celular':'Computador')+' para atualizar por cima, sem baixar nada.');
+  var painel=document.getElementById(aparelho==='celular'?'painelCelular':'painelComputador');
+  if(painel)painel.style.display='';
+ }
+});
 var baseSetup=new URL('./',location.href).href;
 Promise.allSettled([
  baixarJSON(new URL('../atualizacao.json',baseSetup).href).then(function(m){aplicar(m,new URL('../',baseSetup).href);}),
