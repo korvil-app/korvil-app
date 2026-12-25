@@ -3424,9 +3424,9 @@ css.textContent='#kv95Panel{position:fixed;right:8px;bottom:76px;z-index:9998;wi
 document.head.appendChild(css);
 
 var panel=document.createElement('section');panel.id='kv95Panel';panel.style.display='none';
-panel.setAttribute('aria-label','KORVIL V95: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
+panel.setAttribute('aria-label','KORVIL V100: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
 var opts=LANGS.map(function(l){return '<option value="'+l[0]+'">'+esc(l[1])+' ('+l[0]+')</option>';}).join('');
-panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V95</b>'
+panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V100</b>'
 +'<button type="button" class="ghost" id="kv95Fechar" aria-label="Fechar">✕</button></div>'
 +'<h3>Tradução — todos os idiomas</h3>'
 +'<label>Idioma que eu falo/digito<select id="kv95De">'+opts+'</select></label>'
@@ -3853,9 +3853,10 @@ var ROTAS=[[/c[aâ]mera|monitora|vis[aã]o|olho/,'core'],[/voz|idioma|som|m[uú]
 function norm(s){return (s||'').toLowerCase();}
 function rota(t){for(var i=0;i<ROTAS.length;i++)if(ROTAS[i][0].test(t))return ROTAS[i][1];return 'kai';}
 var atual='kai';
-var b=document.createElement('button');b.textContent='🧬 V96';b.title='Prompt Mestre V96 — donas, Connector, Genes/Ômega';
+var b=document.createElement('button');b.textContent='🧬 V100';b.title='Prompt Mestre V100 — donas, Connector, Genes/Ômega';
 b.style.cssText='position:fixed;right:10px;bottom:86px;z-index:99999;background:#12002b;color:#00f5d4;border:1px solid #00f5d4;border-radius:999px;padding:8px 12px;font-weight:700';
 document.body.appendChild(b);
+fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(m){if(m&&m.versionCode){window.__korvilVersaoAtual=m.versionCode;b.textContent='🧬 V'+m.versionCode;b.title='Prompt Mestre V'+m.versionCode+' — donas, Connector, Genes/Ômega';}}).catch(function(){});
 var p=document.createElement('div');p.style.cssText='display:none;position:fixed;right:10px;bottom:130px;z-index:99999;width:min(92vw,380px);max-height:72vh;overflow:auto;background:#050b14;color:#e8f6ff;border:1px solid #7b2ff7;border-radius:16px;padding:14px;font:14px system-ui';
 document.body.appendChild(p);
 function vozCfg(ia){try{return JSON.parse(localStorage.getItem('korvilV96Voz_'+ia)||'{}')}catch(e){return{}}}
@@ -3864,7 +3865,7 @@ function logEvo(txt){var k='korvilV96Genes';var a=[];try{a=JSON.parse(localStora
 function montar(){
  var ias=Object.keys(DONAS).map(function(k){return '<option value="'+k+'"'+(k===atual?' selected':'')+'>'+DONAS[k]+'</option>'}).join('');
  var c=vozCfg(atual);
- p.innerHTML='<b style="color:#00f5d4">🧬 KORVIL V96 — Prompt Mestre</b><br><small>Kai primeiro, primário. Chamar outra: ela aparece no lugar, só naquele momento. Fechar volta o Kai.</small>'
+ p.innerHTML='<b style="color:#00f5d4">🧬 KORVIL V'+(window.__korvilVersaoAtual||100)+' — Prompt Mestre</b><br><small>Kai primeiro, primário. Chamar outra: ela aparece no lugar, só naquele momento. Fechar volta o Kai.</small>'
  +'<br><br>IA ativa: <select id="v96ia">'+ias+'</select> <span id="v96dona"></span>'
  +'<br><br><input id="v96cmd" style="width:100%" placeholder="Ex.: Kai, abre a câmera / cria monitoramento">'
  +'<button id="v96exec">Executar / delegar à dona certa</button><div id="v96out"></div>'
@@ -3881,7 +3882,7 @@ function montar(){
  var rec,chunks=[];p.querySelector('#v96gravar').onclick=function(){if(rec&&rec.state==='recording'){rec.stop();this.textContent='🎙 Gravar minha voz';return;}var btn=this;navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob(chunks));p.querySelector('#v96sons').appendChild(a);};rec.start();btn.textContent='⏹ Parar gravação';}).catch(function(){p.querySelector('#v96sons').textContent='Microfone não permitido neste aparelho.';});};
  p.querySelector('#v96som').onchange=function(e){var f=e.target.files[0];if(!f)return;var a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(f);p.querySelector('#v96sons').appendChild(a);};
  p.querySelector('#v96buscar').onclick=function(){var q=p.querySelector('#v96busca').value;if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q+' som audio'),' _blank');};
- var a=logEvo('Evolução V96 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
+ var a=logEvo('Evolução V100 aberta: donas separadas, Connector em looping, cérebro Alfa junto.');
  p.querySelector('#v96evo').textContent='Hora atual: '+a.length+' prompt(s) Genes→Ômega. '+(navigator.onLine?'Online+offline juntos.':'Offline pelo cérebro local.');
 }
 b.onclick=function(){p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')montar();};

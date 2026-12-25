@@ -5,18 +5,18 @@
     "apk": "../apk/telinha/korvil-v98.apk",
     "apk_b64": "../apk/telinha/korvil-v98.apk.b64",
     "versao_json": "../apk/telinha/versao.json",
-    "versionCode": 98,
+    "versionCode": 100,
     "sha256_apk": "f96ada333b4499e125a5638235c720be7d643a1792f00b1800c26fe36a98d0a5",
-    "versionName": "10.7-korvil",
+    "versionName": "10.9-korvil",
     "exige_apk_novo": false
   },
   "computador": {
     "versao_json": "../computador/versao-computador.json",
-    "versionCode": 98,
+    "versionCode": 100,
     "zip": "../computador/korvil-kai-computador-v98.zip",
     "zip_b64": "../computador/korvil-kai-computador-v98.zip.b64",
     "sha256_zip": "328d6bd0b32fcb66abe2cf53306b4abec8aef9174069b84d754e388431a2c00a",
-    "versionName": "10.7-korvil",
+    "versionName": "10.9-korvil",
     "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
     "arquivos": {
       "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",

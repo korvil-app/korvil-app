@@ -5,8 +5,8 @@
   "plataforma": "computador-windows",
   "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
   "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v98.zip.b64",
-  "versionCode": 98,
-  "versionName": "10.7-korvil",
+  "versionCode": 100,
+  "versionName": "10.9-korvil",
   "zip": "korvil-kai-computador-v98.zip",
   "sha256_zip": "328d6bd0b32fcb66abe2cf53306b4abec8aef9174069b84d754e388431a2c00a",
   "sincronizacao_automatica": {
@@ -29,5 +29,6 @@
     "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
   "conteudo_versionCode": 98,
-  "exige_instalador_novo": false
+  "exige_instalador_novo": false,
+  "exige_apk_novo": false
 }

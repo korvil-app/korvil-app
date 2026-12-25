@@ -12,8 +12,8 @@
     "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
   },
   "celular": {
-    "versionCode": 98,
-    "versionName": "10.7-korvil",
+    "versionCode": 100,
+    "versionName": "10.9-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
@@ -26,8 +26,8 @@
     "exige_apk_novo": false
   },
   "computador": {
-    "versionCode": 98,
-    "versionName": "10.7-korvil",
+    "versionCode": 100,
+    "versionName": "10.9-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
