@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v59 (6.8-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v60 (6.9-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,19 +40,42 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 59
-VERSION_NAME = "6.8-korvil"
+VERSION_CODE = 60
+VERSION_NAME = "6.9-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v59.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v60.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
 PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
 
+
+
+# ---------- v60: todas as IAs em horizontal, rodando, % atualizando ----------
+# Offline interno: avanca todas juntas de 3 em 3 min, cada uma na sua
+# funcao. Wi-Fi/internet reconhecido: acelera na hora (1 em 1 min) e usa
+# TODAS as APIs ativas em paralelo junto com o offline. 20 passos=100%.
+IAS_HORIZONTAIS=[
+ ("ALFA","memoria e origem","#F5C542"),("K-A.I","pensamento e prompts","#00E5FF"),
+ ("K-B.D","logica, dados e codigo","#762ED0"),("K-O.R","cameras e visual","#00F5D4"),
+ ("K-ONVERSA","voz e pronuncia","#FF6EC7"),("K-EDITOR","imagem e video","#FF9F1C"),
+ ("SISTEMA K","documentos e servicos","#4CC9F0"),("K-TP","treino e transformacao","#2EC4B6"),
+ ("K-AFORTUNADO","financas","#FFD60A"),("K-ALMA","saude e cuidados","#80FFDB"),
+ ("S.O.K.","orquestra tudo","#B388FF"),("OMEGA","executa e conclui","#FF5252"),
+ ("FORJA","gera e constroi","#FF6D00"),("K.L","loja","#C77DFF"),
+ ("K-OMFOME","comida","#FFB703"),("K-LONE","clona e recria","#E0E0E0"),
+ ("K-O.D","linguagem propria","#69F0AE")]
+PASSOS_NIVEL=20
+def _online_agora():
+    try:
+        import socket
+        with socket.create_connection(("1.1.1.1",53),timeout=2): return True
+    except Exception:
+        return False
 
 # ---------- v50: parser de chaves (varios formatos, testado) ----------
 NOMES_CHAVES={"GROQ":"GROQ_API_KEY","GROQAPIKEY":"GROQ_API_KEY",
@@ -385,7 +408,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v59", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v60", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -655,6 +678,7 @@ class KaiPC:
         self._evolucoes=self.config.get("evolucoes",[])
         # v47: SEM barra superior sobre abas/janelas. So linhas externas.
         if self.config.get("funcao_nativa",True) and self.config.get("bordas_neon",True): self._criar_bordas()
+        self._online_v60=False; self._vigia_horizontal()
         self._tick_v45()
     def _janela(self,w,h,x,y):
         t=self.tk.Toplevel(self.root); t.overrideredirect(True); t.attributes("-topmost",True)
@@ -793,6 +817,103 @@ class KaiPC:
                     self._evolucoes=(self._evolucoes+[reg])[-200:]; self.config["evolucoes"]=self._evolucoes; salvar_json(ARQ_CONFIG,self.config)
         except Exception: pass
         self.root.after(1000,self._tick_v45)
+    # ----- v60 motor horizontal -----
+    def _estado_horizontal(self):
+        est=self.config.get("evolucao_horizontal_v60")
+        if not isinstance(est,dict): est={}
+        self.config["evolucao_horizontal_v60"]=est
+        return est
+    def _pct_horizontal(self,nome):
+        item=self._estado_horizontal().get(nome) or {}
+        passos=item.get("passos",0)
+        ultimo=self.config.get("evolucao_ultimo_avanco",0)
+        intervalo=self.config.get("evolucao_intervalo_s",180)
+        fracao=min(1.0,max(0.0,(time.time()-ultimo)/intervalo)) if ultimo else 0
+        return min(99.9,(passos+fracao)*100.0/PASSOS_NIVEL)
+    def _modo_horizontal(self):
+        if not getattr(self,"_online_v60",False): return "offline interno"
+        return self.config.get("evolucao_modo_atual","online + offline (acelerado)")
+    def _linha_horizontal(self):
+        inicio=int(time.time()//4)%len(IAS_HORIZONTAIS)
+        partes=[f"{IAS_HORIZONTAIS[(inicio+k)%len(IAS_HORIZONTAIS)][0]} {self._pct_horizontal(IAS_HORIZONTAIS[(inicio+k)%len(IAS_HORIZONTAIS)][0]):.1f}%" for k in range(3)]
+        return "▶ "+self._modo_horizontal()+" · "+"  →  ".join(partes)+"  →  ..."
+    def _avancar_todas_horizontal(self,online,apis_ok,motivo):
+        est=self._estado_horizontal()
+        for nome,funcao,cor in IAS_HORIZONTAIS:
+            item=est.get(nome) or {}
+            passos=item.get("passos",0)+1; nivel=item.get("nivel",1)
+            if passos>=PASSOS_NIVEL: passos=0; nivel+=1
+            est[nome]={"passos":passos,"nivel":nivel,"ciclos":item.get("ciclos",0)+1,
+                       "modo":("online+APIs+offline" if apis_ok else "online+offline") if online else "offline interno",
+                       "quando":datetime.now().isoformat(timespec="seconds")}
+        self.config["evolucao_ultimo_avanco"]=time.time()
+        self.config["evolucao_intervalo_s"]=60 if online else 180
+        self.config["evolucao_modo_atual"]=("online + APIs + offline (acelerado)" if apis_ok else "online + offline (acelerado)") if online else "offline interno"
+        salvar_json(ARQ_CONFIG,self.config)
+    def _usar_todas_apis_paralelo(self):
+        chaves={k:v for k,v in self.config.get("chaves",{}).items() if v and k in ("GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY")}
+        if not chaves: return 0
+        resultados={}
+        def chamar(nome,chave,grupo):
+            prompt=f"Em pt-BR, UMA frase curta e concreta: melhoria para evoluir agora estas partes do sistema KORVIL: {grupo}."
+            try:
+                if nome=="GEMINI_API_KEY":
+                    modelo=self.config.get("modelo_gemini","gemini-2.0-flash")
+                    corpo=json.dumps({"contents":[{"parts":[{"text":prompt}]}]}).encode()
+                    req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",data=corpo,headers={"Content-Type":"application/json","x-goog-api-key":chave})
+                    with urllib.request.urlopen(req,timeout=15) as r: dados=json.loads(r.read().decode())
+                    resultados[nome]=dados["candidates"][0]["content"]["parts"][0]["text"].strip()
+                else:
+                    url,modelo=(("https://api.groq.com/openai/v1/chat/completions",self.config.get("modelo_groq","llama-3.3-70b-versatile")) if nome=="GROQ_API_KEY" else ("https://api.openai.com/v1/chat/completions",self.config.get("modelo_openai","gpt-4o-mini")))
+                    corpo=json.dumps({"model":modelo,"messages":[{"role":"user","content":prompt}]}).encode()
+                    req=urllib.request.Request(url,data=corpo,headers={"Content-Type":"application/json","Authorization":"Bearer "+chave})
+                    with urllib.request.urlopen(req,timeout=15) as r: dados=json.loads(r.read().decode())
+                    resultados[nome]=dados["choices"][0]["message"]["content"].strip()
+            except Exception:
+                pass
+        nomes=list(chaves)
+        fios=[]
+        for i,nome in enumerate(nomes):
+            grupo=", ".join(f"{n} ({f})" for j,(n,f,c) in enumerate(IAS_HORIZONTAIS) if j%len(nomes)==i)
+            t=threading.Thread(target=chamar,args=(nome,chaves[nome],grupo),daemon=True); t.start(); fios.append(t)
+        for t in fios: t.join(timeout=20)
+        for nome,texto in resultados.items():
+            if texto:
+                self.config["evolucao_api_"+nome]=texto[:140]
+                self._evolucoes=(self._evolucoes+[{"quando":datetime.now().isoformat(timespec="seconds"),"texto":f"Evolucao com API {nome}: {texto[:120]}"}])[-200:]
+        self.config["evolucoes"]=self._evolucoes
+        return len([t for t in resultados.values() if t])
+    def _ciclo_horizontal(self,motivo):
+        online=_online_agora(); self._online_v60=online
+        apis_ok=0
+        if online:
+            ultima=self.config.get("evolucao_ultima_api",0)
+            if time.time()-ultima>=900 or "reconhecido" in motivo or "inicio" in motivo:
+                apis_ok=self._usar_todas_apis_paralelo()
+                self.config["evolucao_ultima_api"]=time.time()
+        self._avancar_todas_horizontal(online,apis_ok,motivo)
+        reg={"quando":datetime.now().isoformat(timespec="seconds"),
+             "texto":("Evolucao acelerada online"+(f" com {apis_ok} API(s) em paralelo + offline" if apis_ok else " + offline")+": todas as IAs avancaram juntas") if online else "Evolucao offline interna: todas as IAs avancaram juntas, cada uma na sua funcao"}
+        self._evolucoes=(self._evolucoes+[reg])[-200:]; self.config["evolucoes"]=self._evolucoes
+        salvar_json(ARQ_CONFIG,self.config)
+    def _vigia_horizontal(self):
+        # reconhece Wi-Fi/internet ligando e acelera na hora; senao
+        # offline 3min / online 1min, sempre todas juntas
+        def rodar():
+            estava=_online_agora(); self._online_v60=estava
+            try: self._ciclo_horizontal("inicio")
+            except Exception: pass
+            while True:
+                time.sleep(20)
+                try:
+                    agora=_online_agora(); self._online_v60=agora
+                    if agora and not estava:
+                        self._ciclo_horizontal("wifi/internet reconhecido")
+                    elif time.time()-self.config.get("evolucao_ultimo_avanco",0)>=(60 if agora else 180):
+                        self._ciclo_horizontal("online" if agora else "offline")
+                    estava=agora
+                except Exception: pass
+        threading.Thread(target=rodar,daemon=True).start()
     def abrir_evolucoes(self):
         self.abrir_chat()
         import re as _re, datetime as _dt
@@ -803,7 +924,36 @@ class KaiPC:
             s=_re.sub(r"[:|_\-]+"," ",s); s=_re.sub(r"\s+"," ",s).strip() or "Evolucao atualizada"
             return (s[:42]+"...") if len(s)>42 else s[0].upper()+s[1:]
         linhas="\n".join(f"• {e.get('quando','')} — {_tit(e.get('texto',''))}" for e in self._evolucoes if str(e.get('quando','')).startswith(_h)) or "Ainda sem registros nesta hora; avanços a cada 3 min, conclusão na hora cheia pontual."
-        self.responder("📈 Evoluções em tempo real:\n"+linhas)
+        self.responder("📈 Evoluções em tempo real:\n"+linhas+"\n"+self._linha_horizontal())
+        # v60: janela propria - tarefas em cima, TODAS em horizontal
+        # rodando embaixo, porcentagem de cada uma atualizando
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — Evoluções"); win.attributes("-topmost",True)
+        win.configure(bg="#050b14"); win.geometry("920x430")
+        self.tk.Label(win,text="📈 Evoluções — hora atual (3 em 3 min, hora cheia pontual)",bg="#050b14",fg="#00f5ff",font=("Segoe UI",13,"bold")).pack(padx=14,pady=(12,4),anchor="w")
+        txt=self.tk.Text(win,height=7,bg="#0a1626",fg="white",font=("Segoe UI",10)); txt.pack(fill="x",padx=14); txt.insert("1.0",linhas); txt.configure(state="disabled")
+        titulo=self.tk.Label(win,text="",bg="#050b14",fg="#00f5d4",font=("Segoe UI",12,"bold")); titulo.pack(padx=14,pady=(10,2),anchor="w")
+        cv=self.tk.Canvas(win,height=150,bg="#02182E",highlightbackground="#00e5ff",highlightthickness=1); cv.pack(fill="x",padx=14,pady=6)
+        estado={"x":0}
+        def desenha():
+            if not cv.winfo_exists(): return
+            titulo.configure(text="Todas evoluindo juntas · "+self._modo_horizontal())
+            cv.delete("all"); larg=150; total=larg*len(IAS_HORIZONTAIS); w=cv.winfo_width() or 890
+            estado["x"]=(estado["x"]+3)%max(1,total)
+            for i,(nome,funcao,cor) in enumerate(IAS_HORIZONTAIS):
+                x=i*larg-estado["x"]
+                for xx in (x,x+total):
+                    if xx+larg<0 or xx>w: continue
+                    pct=self._pct_horizontal(nome); nivel=(self._estado_horizontal().get(nome) or {}).get("nivel",1)
+                    cv.create_rectangle(xx+6,12,xx+larg-6,138,outline=cor,width=2,fill="#03263F")
+                    cv.create_text(xx+larg/2,36,text=nome,fill=cor,font=("Segoe UI",11,"bold"))
+                    cv.create_text(xx+larg/2,58,text=funcao,fill="#C0C8D4",font=("Segoe UI",8),width=larg-16)
+                    cv.create_text(xx+larg/2,88,text=f"{pct:.1f}%",fill="white",font=("Segoe UI",16,"bold"))
+                    cv.create_text(xx+larg/2,108,text=f"nivel {nivel}",fill="#C0C8D4",font=("Segoe UI",9))
+                    cv.create_rectangle(xx+16,122,xx+larg-16,130,outline=cor)
+                    cv.create_rectangle(xx+16,122,xx+16+(larg-32)*pct/100,130,fill=cor,outline="")
+            win.after(120,desenha)
+        desenha()
+        self.tk.Button(win,text="✕ Fechar",command=win.destroy,bg="#762ed0",fg="white",relief="flat",pady=8).pack(fill="x",padx=14,pady=8)
     def _confirmar_chaves_grande(self,nomes,ok=True,inativas=None):
         # v46: confirmacao GRANDE na tela, so nomes (nunca valores)
         win=self.tk.Toplevel(self.root); win.title("KORVIL — chaves"); win.attributes("-topmost",True)

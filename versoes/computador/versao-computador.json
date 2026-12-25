@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL v59 PC+celular sincronizados: seta esquerda botao Index KORVIL na tela abre index original direto no fundo navegavel lateral IAs sem evolucoes nessa tela; arrastar Kai ate X desativa Kai e bordas, evolucao tela inicial continua. Inclui v58.",
+  "notas": "KORVIL v60 PC+celular sincronizados: embaixo das tarefas todas as IAs em horizontal rodando com porcentagem atualizando; offline evolui internamente todas juntas cada uma na sua funcao (3 em 3 min); Wi-Fi/internet reconhecido automaticamente acelera (1 em 1 min) usando todas as APIs ativas em paralelo junto com o offline. Inclui v59.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v59.zip.b64",
-  "versionCode": 59,
-  "versionName": "6.8-korvil",
-  "zip": "korvil-kai-computador-v59.zip",
-  "sha256_zip": "17a350f18f3b3f45d90e93aa66b5831e010b3e9b90ae60bfbf262fb01a11e845",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v60.zip.b64",
+  "versionCode": 60,
+  "versionName": "6.9-korvil",
+  "zip": "korvil-kai-computador-v60.zip",
+  "sha256_zip": "1331d14ff6fa3b418708ccb17afa3d7999a6c4161a9103228a6c8e37e27be1e5",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 59
+    "versionCode_sincronizado": 60
   },
   "instalador": "Instalar-KORVIL.pyw (janela grande v52)"
 }
