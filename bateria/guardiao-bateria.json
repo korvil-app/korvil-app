@@ -1,0 +1,22 @@
+{
+  "nome": "KORVIL — Guardião de Bateria",
+  "quem_cuida": "Guardião de Bateria do KORVIL (módulo do app celular + PC + index único)",
+  "versao": "V95 (10.4-korvil)",
+  "missao": "Otimizar o consumo para a bateria demorar muito mais para descarregar e reconhecer automaticamente qualquer fonte de energia conectada, sem o dono precisar escolher uma única forma.",
+  "fontes_reconhecidas_automaticamente": [
+    {"fonte": "eletrica_tomada", "como_reconhece": "Android BatteryManager plugged=AC quando o carregador de tomada está ligado"},
+    {"fonte": "usb_computador_ou_powerbank", "como_reconhece": "plugged=USB"},
+    {"fonte": "sem_fio", "como_reconhece": "plugged=WIRELESS (base/carregador sem fio real conectado)"},
+    {"fonte": "solar", "como_reconhece": "Painel solar ligado por cabo/USB aparece para o Android como USB ou AC do carregador conectado; o guardião detecta a carga e a velocidade que o Android expõe, sem precisar escolher 'solar' na mão"},
+    {"fonte": "dock_base", "como_reconhece": "plugged=DOCK quando o aparelho expõe"}
+  ],
+  "modos": {
+    "normal": {"acima_de_pct": 50, "acoes": ["monitorar nível/saúde/temperatura", "alertar ao conectar/desconectar fonte"]},
+    "economia": {"abaixo_de_pct": 50, "acoes": ["sugerir/ajustar brilho onde a permissão permitir", "pausar sincronizações do próprio KORVIL", "reduzir animações do overlay"]},
+    "extremo": {"abaixo_de_pct": 20, "acoes": ["alertas em 20/15/10%", "só o essencial do KORVIL", "guiar para ligar Economia de bateria do Android", "mostrar apps que mais consomem onde o Android permitir (acesso ao uso)"]}
+  },
+  "alertas_pct": [20, 15, 10],
+  "alerta_cheia_pct": 95,
+  "limite_honesto": "Software não cria energia nem carrega sem fonte física conectada. Solar, elétrica, USB e sem fio dependem do carregador/painel/base real ligado ao aparelho. Otimização reduz o consumo e faz durar mais; não multiplica a bateria física nem aumenta os mAh.",
+  "privacidade": "Histórico de carga fica só no aparelho. Nenhuma senha/chave neste arquivo."
+}

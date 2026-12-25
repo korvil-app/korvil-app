@@ -3380,6 +3380,366 @@ if(octa){
 }
 })();
 </script>
+<!-- KORVIL V95 (10.4-korvil): traducao todos idiomas (botao no teclado/chat,
+     idioma que fala -> idioma destino, texto + voz), ponte de armazenamento
+     extra, K-ONVERTOR leve e lixeira com historico. Limites honestos na tela. -->
+<script>
+(function(){
+'use strict';
+var LANGS=[["pt","Português","pt-BR"],["en","Inglês","en-US"],["es","Espanhol","es-ES"],["fr","Francês","fr-FR"],["de","Alemão","de-DE"],["it","Italiano","it-IT"],["nl","Holandês","nl-NL"],["ru","Russo","ru-RU"],["uk","Ucraniano","uk-UA"],["pl","Polonês","pl-PL"],["cs","Tcheco","cs-CZ"],["sk","Eslovaco","sk-SK"],["hu","Húngaro","hu-HU"],["ro","Romeno","ro-RO"],["bg","Búlgaro","bg-BG"],["el","Grego","el-GR"],["tr","Turco","tr-TR"],["ar","Árabe","ar-SA"],["he","Hebraico","he-IL"],["fa","Persa","fa-IR"],["ur","Urdu","ur-PK"],["hi","Hindi","hi-IN"],["bn","Bengali","bn-IN"],["ta","Tâmil","ta-IN"],["te","Telugu","te-IN"],["mr","Marata","mr-IN"],["gu","Gujarati","gu-IN"],["pa","Punjabi","pa-IN"],["kn","Canarês","kn-IN"],["ml","Malaiala","ml-IN"],["zh","Chinês (simplificado)","zh-CN"],["zh-TW","Chinês (tradicional)","zh-TW"],["ja","Japonês","ja-JP"],["ko","Coreano","ko-KR"],["vi","Vietnamita","vi-VN"],["th","Tailandês","th-TH"],["id","Indonésio","id-ID"],["ms","Malaio","ms-MY"],["tl","Tagalo/Filipino","fil-PH"],["sw","Suaíli","sw-KE"],["am","Amárico","am-ET"],["ha","Hauçá","ha-NG"],["yo","Iorubá","yo-NG"],["ig","Igbo","ig-NG"],["zu","Zulu","zu-ZA"],["xh","Xhosa","xh-ZA"],["af","Africâner","af-ZA"],["sv","Sueco","sv-SE"],["no","Norueguês","nb-NO"],["da","Dinamarquês","da-DK"],["fi","Finlandês","fi-FI"],["is","Islandês","is-IS"],["et","Estoniano","et-EE"],["lv","Letão","lv-LV"],["lt","Lituano","lt-LT"],["hr","Croata","hr-HR"],["sr","Sérvio","sr-RS"],["bs","Bósnio","bs-BA"],["sl","Esloveno","sl-SI"],["mk","Macedônio","mk-MK"],["sq","Albanês","sq-AL"],["hy","Armênio","hy-AM"],["ka","Georgiano","ka-GE"],["az","Azeri","az-AZ"],["kk","Cazaque","kk-KZ"],["uz","Uzbeque","uz-UZ"],["ky","Quirguiz","ky-KG"],["tg","Tadjique","tg-TJ"],["mn","Mongol","mn-MN"],["ne","Nepalês","ne-NP"],["si","Cingalês","si-LK"],["km","Khmer","km-KH"],["lo","Laosiano","lo-LA"],["my","Birmanês","my-MM"],["ps","Pachto","ps-AF"],["ku","Curdo","ku-TR"],["ca","Catalão","ca-ES"],["eu","Basco","eu-ES"],["gl","Galego","gl-ES"],["cy","Galês","cy-GB"],["ga","Irlandês","ga-IE"],["mt","Maltês","mt-MT"],["lb","Luxemburguês","lb-LU"],["ht","Crioulo haitiano","ht-HT"],["la","Latim","la"],["eo","Esperanto","eo"],["haw","Havaiano","haw-US"],["mi","Maori","mi-NZ"],["sm","Samoano","sm-WS"],["st","Soto","st-ZA"],["sn","Shona","sn-ZW"],["so","Somali","so-SO"],["su","Sundanês","su-ID"],["jw","Javanês","jv-ID"],["mg","Malgaxe","mg-MG"],["ny","Chichewa","ny-MW"],["rw","Quiniaruanda","rw-RW"],["gd","Gaélico escocês","gd-GB"],["co","Corso","co-FR"],["fy","Frísio","fy-NL"],["yi","Iídiche","yi"],["sa","Sânscrito","sa-IN"],["or","Oriá","or-IN"],["as","Assamês","as-IN"],["sd","Sindi","sd-PK"],["ug","Uigur","ug-CN"],["bo","Tibetano","bo-CN"],["dz","Dzongkha","dz-BT"],["ti","Tigrínia","ti-ER"],["tt","Tártaro","tt-RU"],["ba","Basquir","ba-RU"],["cv","Chuvache","cv-RU"],["ce","Checheno","ce-RU"],["sah","Iacuto","sah-RU"],["mhr","Mari","mhr-RU"],["udm","Udmurte","udm-RU"],["os","Osseta","os-RU"],["av","Avar","av-RU"],["kbd","Cabardiano","kbd-RU"],["gn","Guarani","gn-PY"],["qu","Quíchua","qu-PE"],["ay","Aimará","ay-BO"]];
+function $(id){return document.getElementById(id);}
+function toast(m){if(window.showToast)showToast(m);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function vozDe(cod){for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===cod)return LANGS[i][2];return cod;}
+function nomeDe(cod){for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===cod)return LANGS[i][1];return cod;}
+function fmtBytes(n){if(!n&&n!==0)return'?';var u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<4){n/=1024;i++;}return n.toFixed(n>=100?0:1)+' '+u[i];}
+
+/* ---------- lixeira com historico (IndexedDB, so neste aparelho) ---------- */
+function abrirDB(){return new Promise(function(res,rej){
+ var r=indexedDB.open('korvil-v95',1);
+ r.onupgradeneeded=function(){r.result.createObjectStore('lixeira',{keyPath:'id',autoIncrement:true});};
+ r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+function lixeiraAdd(nome,origem,blob){return abrirDB().then(function(db){return new Promise(function(res,rej){
+ var tx=db.transaction('lixeira','readwrite');
+ tx.objectStore('lixeira').add({nome:nome,origem:origem,data:new Date().toISOString(),tamanho:blob?blob.size:0,blob:blob||null});
+ tx.oncomplete=function(){res();};tx.onerror=function(){rej(tx.error);};});});}
+function lixeiraListar(){return abrirDB().then(function(db){return new Promise(function(res,rej){
+ var out=[],cur=db.transaction('lixeira').objectStore('lixeira').openCursor();
+ cur.onsuccess=function(){var c=cur.result;if(c){out.push(c.value);c.continue();}else res(out.reverse());};
+ cur.onerror=function(){rej(cur.error);};});});}
+function lixeiraApagar(id){return abrirDB().then(function(db){return new Promise(function(res,rej){
+ var tx=db.transaction('lixeira','readwrite');tx.objectStore('lixeira').delete(id);
+ tx.oncomplete=res;tx.onerror=function(){rej(tx.error);};});});}
+function baixarBlob(blob,nome){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+
+/* ---------- painel V95 ---------- */
+var css=document.createElement('style');
+css.textContent='#kv95Panel{position:fixed;right:8px;bottom:76px;z-index:9998;width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 96px);overflow:auto;background:rgba(8,2,20,.97);border:1px solid #762ed0;border-radius:14px;color:#e8e0ff;padding:12px;font-size:13px;box-shadow:0 0 24px rgba(118,46,208,.55)}'
++'#kv95Panel h3{margin:10px 0 6px;color:#00f5d4;font-size:14px}#kv95Panel select,#kv95Panel input[type=text],#kv95Panel input[type=password]{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;margin:3px 0;background:#0b1116;color:#fff;border:1px solid rgba(0,229,255,.35)}'
++'#kv95Panel button{padding:8px 11px;border-radius:8px;background:#762ed0;color:#fff;border:0;margin:3px 3px 3px 0;cursor:pointer}'
++'#kv95Panel .ghost{background:transparent;border:1px solid #762ed0;color:#cdb4ff}'
++'#kv95Panel .limite{color:#b79cff;font-size:12px}#kv95Saida{background:#0b1116;border:1px solid rgba(0,229,255,.35);border-radius:10px;padding:9px;min-height:2.2em;white-space:pre-wrap;word-break:break-word}'
++'.kv95-item{border-top:1px solid rgba(118,46,208,.4);padding:6px 0}';
+document.head.appendChild(css);
+
+var panel=document.createElement('section');panel.id='kv95Panel';panel.style.display='none';
+panel.setAttribute('aria-label','KORVIL V95: tradução, ponte de armazenamento, K-ONVERTOR e lixeira');
+var opts=LANGS.map(function(l){return '<option value="'+l[0]+'">'+esc(l[1])+' ('+l[0]+')</option>';}).join('');
+panel.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#00f5d4">🌐 KORVIL V95</b>'
++'<button type="button" class="ghost" id="kv95Fechar" aria-label="Fechar">✕</button></div>'
++'<h3>Tradução — todos os idiomas</h3>'
++'<label>Idioma que eu falo/digito<select id="kv95De">'+opts+'</select></label>'
++'<label>Traduzir para<select id="kv95Para">'+opts+'</select></label>'
++'<div><button type="button" id="kv95Traduzir">Traduzir texto do chat</button>'
++'<button type="button" id="kv95Falar">🎙 Falar no meu idioma</button>'
++'<button type="button" class="ghost" id="kv95Ouvir">🔊 Ouvir tradução</button></div>'
++'<div id="kv95Saida" aria-live="polite">Escolhe os idiomas, escreve/fala no chat e aperta Traduzir. Respondo em texto aqui e falo em voz no idioma destino.</div>'
++'<p class="limite">Pacotes de todos os idiomas no repositório (traducoes/). Texto livre traduz pelo motor online MyMemory (precisa de internet, limite diário grátis) — não é offline total. Chave de API de tradução, se um dia usar, fica só no cofre deste aparelho, nunca no código/repositório.</p>'
++'<h3>Ponte de armazenamento extra</h3>'
++'<p class="limite">Limite real: isto <b>não aumenta a memória interna</b> do celular nem junta GitHub/Google como memória interna/RAM do Android — isso não existe de verdade. O que dá: arquivos do KORVIL guardados no repositório/nuvem, listados e baixados sob demanda aqui, liberando espaço interno. Expansão física é o cartão SD. Mover vídeos/apps pesados e liberar espaço guiado também ajuda.</p>'
++'<div id="kv95Espaco" class="limite"></div>'
++'<div><button type="button" id="kv95PonteListar">Listar arquivos da ponte</button>'
++'<button type="button" class="ghost" id="kv95Liberar">Liberar espaço (cache desta página)</button></div>'
++'<div id="kv95PonteLista"></div>'
++'<label>Enviar arquivo para a ponte (só com teu token, guardado só neste aparelho)<input type="password" id="kv95Token" autocomplete="off" placeholder="token GitHub (fica só aqui)"></label>'
++'<input type="file" id="kv95PonteArquivo"><button type="button" id="kv95PonteEnviar">Enviar para a ponte</button>'
++'<h3>K-ONVERTOR leve</h3>'
++'<p class="limite">Diminui arquivos teus/do KORVIL (imagem recomprimida, qualquer arquivo em .gz reversível), mostrando antes/depois. Limite real: não dá para comprimir o Android/sistema nativo nem apps de terceiros sem quebrar — nesses, o caminho é liberar espaço/mover para SD/ponte. Nada é apagado sem tua confirmação; o original vai para a lixeira KORVIL.</p>'
++'<input type="file" id="kv95ConvArquivo"><div><button type="button" id="kv95Converter">Converter / diminuir</button></div>'
++'<div id="kv95ConvSaida" class="limite"></div>'
++'<h3>Lixeira KORVIL — histórico</h3>'
++'<p class="limite">Tudo que for excluído dentro do KORVIL fica aqui com data e origem, para restaurar/reciclar. Exclusões fora do app (sistema/outros apps) nem sempre dá para recuperar.</p>'
++'<input type="file" id="kv95LixArquivo"><div><button type="button" id="kv95LixAdd">Mandar arquivo para a lixeira</button>'
++'<button type="button" class="ghost" id="kv95LixAtualizar">Atualizar histórico</button>'
++'<button type="button" class="ghost" id="kv95LixEsvaziar">Esvaziar lixeira</button></div>'
++'<div id="kv95LixLista"></div>';
+document.body.appendChild(panel);
+
+var de=$('kv95De'),para=$('kv95Para');
+de.value=localStorage.getItem('korvil.v95.idiomaDe')||'pt';
+para.value=localStorage.getItem('korvil.v95.idiomaPara')||'en';
+[de,para].forEach(function(s){s.addEventListener('change',function(){
+ localStorage.setItem('korvil.v95.idiomaDe',de.value);
+ localStorage.setItem('korvil.v95.idiomaPara',para.value);});});
+$('kv95Fechar').addEventListener('click',function(){panel.style.display='none';});
+
+/* botao no teclado/chat */
+function montarBotao(){
+ var form=$('kaiForm');if(!form||$('kv95Btn'))return !!form;
+ var b=document.createElement('button');b.type='button';b.id='kv95Btn';b.className='kai-ico';
+ b.textContent='🌐';b.title='Traduzir: escolher idioma que falo e idioma destino';
+ b.setAttribute('aria-label','Traduzir: escolher idioma que falo e idioma destino');
+ b.style.fontSize='17px';
+ b.addEventListener('click',function(){
+  panel.style.display=panel.style.display==='none'?'':'none';
+  if(panel.style.display!==''){mostrarEspaco();renderLixeira();}});
+ form.insertBefore(b,form.firstChild);return true;}
+if(!montarBotao())setTimeout(montarBotao,600);
+
+/* ---------- traducao texto + voz ---------- */
+var ultimaTraducao='';
+function falarTraduzido(texto){
+ if(!texto||!window.speechSynthesis){toast('Voz não funciona neste navegador.');return;}
+ var u=new SpeechSynthesisUtterance(texto);u.lang=vozDe(para.value);
+ var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(para.value.toLowerCase())===0;});
+ if(vs.length)u.voice=vs[0];
+ speechSynthesis.cancel();speechSynthesis.speak(u);}
+function traduzir(texto){
+ texto=(texto||'').trim();
+ if(!texto){$('kv95Saida').textContent='Escreve ou fala algo no chat primeiro, Criador.';return;}
+ if(de.value===para.value){ultimaTraducao=texto;
+  $('kv95Saida').textContent=texto+'\n(mesmo idioma dos dois lados)';
+  falarTraduzido(texto);return;}
+ $('kv95Saida').textContent='Traduzindo de '+nomeDe(de.value)+' para '+nomeDe(para.value)+'…';
+ var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(texto.slice(0,500))
+  +'&langpair='+encodeURIComponent(de.value+'|'+para.value);
+ fetch(url).then(function(r){return r.json();}).then(function(j){
+  var t=j&&j.responseData&&j.responseData.translatedText;
+  if(!t||/INVALID|QUERY LENGTH|MYMEMORY WARNING/i.test(t))throw new Error((j&&j.responseDetails)||'motor sem resposta');
+  ultimaTraducao=t;
+  $('kv95Saida').textContent=t;
+  var msgs=$('kaiMsgs');
+  if(msgs){var d=document.createElement('div');d.className='kai-msg kai';
+   d.textContent='🌐 '+nomeDe(de.value)+' → '+nomeDe(para.value)+': '+t;
+   msgs.appendChild(d);msgs.scrollTop=1e9;}
+  falarTraduzido(t);
+ }).catch(function(e){
+  $('kv95Saida').textContent='Não consegui traduzir agora ('+e.message+'). Precisa de internet; tenta de novo ou troca os idiomas.';});}
+$('kv95Traduzir').addEventListener('click',function(){
+ var i=$('kaiInput');traduzir(i?i.value:'');});
+$('kv95Ouvir').addEventListener('click',function(){falarTraduzido(ultimaTraducao);});
+$('kv95Falar').addEventListener('click',function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Voz não funciona neste navegador. Digita pra mim.');return;}
+ var rec=new SR();rec.lang=vozDe(de.value);
+ rec.onresult=function(ev){var t=ev.results[0][0].transcript;
+  var i=$('kaiInput');if(i)i.value=t;traduzir(t);};
+ rec.onerror=function(){toast('Não consegui ouvir. Tenta de novo.');};
+ rec.start();toast('Ouvindo em '+nomeDe(de.value)+'…');});
+
+/* ---------- ponte de armazenamento ---------- */
+function mostrarEspaco(){
+ if(navigator.storage&&navigator.storage.estimate){
+  navigator.storage.estimate().then(function(e){
+   $('kv95Espaco').textContent='Espaço desta página/aparelho (estimativa do navegador): usando '
+    +fmtBytes(e.usage)+' de '+fmtBytes(e.quota)+'.';}).catch(function(){});}}
+$('kv95Liberar').addEventListener('click',function(){
+ if(!confirm('Liberar o cache desta página? Não apaga tuas senhas/chaves nem a lixeira KORVIL.'))return;
+ var jobs=[];
+ if(window.caches)jobs.push(caches.keys().then(function(ks){
+  return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+ Promise.all(jobs).then(function(){toast('Cache liberado.');mostrarEspaco();})
+ .catch(function(){toast('Não consegui liberar o cache aqui.');});});
+$('kv95PonteListar').addEventListener('click',function(){
+ var box=$('kv95PonteLista');box.textContent='Listando a ponte…';
+ fetch('https://api.github.com/repos/korvil-app/korvil-app/contents/ponte-armazenamento')
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(function(itens){
+  if(!Array.isArray(itens)||!itens.length){box.textContent='Ponte vazia por enquanto.';return;}
+  box.innerHTML=itens.filter(function(i){return i.type==='file';}).map(function(i){
+   return '<div class="kv95-item">'+esc(i.name)+' · '+fmtBytes(i.size)
+    +' <a href="'+esc(i.download_url)+'" download style="color:#00f5d4">baixar</a></div>';}).join('')
+   ||'Ponte vazia por enquanto.';})
+ .catch(function(e){box.textContent='Não consegui listar a ponte ('+e.message+'). Precisa de internet.';});});
+$('kv95PonteEnviar').addEventListener('click',function(){
+ var f=$('kv95PonteArquivo').files[0],token=$('kv95Token').value.trim();
+ if(!f){toast('Escolhe o arquivo primeiro.');return;}
+ if(!token){toast('Para enviar precisa do teu token (fica só neste aparelho). Sem token, só listar/baixar.');return;}
+ if(!confirm('Enviar "'+f.name+'" ('+fmtBytes(f.size)+') para a ponte pública do repositório? Não envia nada pessoal, senha ou chave.'))return;
+ localStorage.setItem('korvil.v95.tokenPonte',token);
+ var rd=new FileReader();
+ rd.onload=function(){
+  var b64=String(rd.result).split(',')[1];
+  fetch('https://api.github.com/repos/korvil-app/korvil-app/contents/ponte-armazenamento/'+encodeURIComponent(f.name),{
+   method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},
+   body:JSON.stringify({message:'KORVIL V95 ponte: '+f.name,content:b64})})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);toast('Arquivo na ponte.');$('kv95PonteListar').click();})
+  .catch(function(e){toast('Não enviou: '+e.message);});};
+ rd.readAsDataURL(f);});
+var tokenSalvo=localStorage.getItem('korvil.v95.tokenPonte');
+if(tokenSalvo)$('kv95Token').value=tokenSalvo;
+
+/* ---------- K-ONVERTOR leve ---------- */
+$('kv95Converter').addEventListener('click',function(){
+ var f=$('kv95ConvArquivo').files[0],box=$('kv95ConvSaida');
+ if(!f){toast('Escolhe o arquivo primeiro.');return;}
+ box.textContent='Convertendo '+f.name+' ('+fmtBytes(f.size)+')…';
+ function fim(blob,nome,nota){
+  var pct=f.size?Math.round((1-blob.size/f.size)*100):0;
+  box.innerHTML='Antes: '+fmtBytes(f.size)+' → depois: '+fmtBytes(blob.size)
+   +' ('+(pct>0?pct+'% menor':pct<0?Math.abs(pct)+'% maior':'mesmo tamanho')+'). '+esc(nota)
+   +'<br><button type="button" id="kv95ConvBaixar">Baixar convertido</button>';
+  $('kv95ConvBaixar').addEventListener('click',function(){baixarBlob(blob,nome);});
+  lixeiraAdd(f.name,'K-ONVERTOR: original antes de converter',f)
+   .then(function(){renderLixeira();toast('Original guardado na lixeira KORVIL (reciclável).');})
+   .catch(function(){});}
+ if(/^image\//.test(f.type)){
+  var img=new Image(),url=URL.createObjectURL(f);
+  img.onload=function(){
+   var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+   c.getContext('2d').drawImage(img,0,0);URL.revokeObjectURL(url);
+   c.toBlob(function(b){if(b)fim(b,f.name.replace(/\.[^.]+$/,'')+'.webp','Imagem recomprimida em WebP, mesmo tamanho de tela.');
+    else box.textContent='Não consegui converter esta imagem aqui.';},'image/webp',0.82);};
+  img.onerror=function(){box.textContent='Não consegui abrir esta imagem aqui.';};
+  img.src=url;
+ }else if(window.CompressionStream){
+  new Response(f.stream().pipeThrough(new CompressionStream('gzip'))).blob()
+   .then(function(b){fim(b,f.name+'.gz','Compactado em .gz reversível (descompacta para o original igual).');})
+   .catch(function(e){box.textContent='Não consegui compactar aqui: '+e.message;});
+ }else box.textContent='Este navegador não compacta aqui. Usa o app do celular/PC.';});
+
+/* ---------- lixeira: historico / restaurar / reciclar ---------- */
+function renderLixeira(){
+ var box=$('kv95LixLista');if(!box)return;
+ lixeiraListar().then(function(itens){
+  if(!itens.length){box.innerHTML='<div class="limite">Lixeira vazia.</div>';return;}
+  box.innerHTML='';
+  itens.forEach(function(it){
+   var d=document.createElement('div');d.className='kv95-item';
+   d.innerHTML='<b>'+esc(it.nome)+'</b> · '+fmtBytes(it.tamanho)+'<br><span class="limite">'
+    +esc(new Date(it.data).toLocaleString('pt-BR'))+' · origem: '+esc(it.origem)+'</span><br>';
+   var bR=document.createElement('button');bR.type='button';bR.textContent='Restaurar / reciclar';
+   bR.addEventListener('click',function(){
+    if(it.blob)baixarBlob(it.blob,it.nome);
+    if(confirm('Restaurado. Tirar "'+it.nome+'" do histórico da lixeira?'))
+     lixeiraApagar(it.id).then(renderLixeira);});
+   var bX=document.createElement('button');bX.type='button';bX.className='ghost';bX.textContent='Apagar de vez';
+   bX.addEventListener('click',function(){
+    if(confirm('Apagar "'+it.nome+'" de vez? Isso não tem volta.'))
+     lixeiraApagar(it.id).then(renderLixeira);});
+   d.appendChild(bR);d.appendChild(bX);box.appendChild(d);});
+ }).catch(function(){box.textContent='Lixeira indisponível neste navegador.';});}
+$('kv95LixAtualizar').addEventListener('click',renderLixeira);
+$('kv95LixAdd').addEventListener('click',function(){
+ var f=$('kv95LixArquivo').files[0];
+ if(!f){toast('Escolhe o arquivo primeiro.');return;}
+ if(!confirm('Mandar "'+f.name+'" para a lixeira KORVIL? Fica no histórico, dá para restaurar/reciclar.'))return;
+ lixeiraAdd(f.name,'excluído por você no KORVIL',f).then(function(){
+  renderLixeira();toast('Na lixeira, com histórico.');});});
+$('kv95LixEsvaziar').addEventListener('click',function(){
+ if(!confirm('Esvaziar a lixeira KORVIL inteira? Isso apaga o histórico e não tem volta.'))return;
+ lixeiraListar().then(function(itens){
+  return Promise.all(itens.map(function(i){return lixeiraApagar(i.id);}));})
+ .then(function(){renderLixeira();toast('Lixeira esvaziada.');});});
+})();
+</script>
+<!-- KORVIL V95: Guardiao de Bateria no index (regras em bateria/guardiao-bateria.json) -->
+<script>
+(function(){
+'use strict';
+function montar(){
+ var panel=document.getElementById('kv95Panel');if(!panel)return false;
+ if(document.getElementById('kv95Bateria'))return true;
+ var sec=document.createElement('div');sec.id='kv95Bateria';
+ sec.innerHTML='<h3>🔋 Guardião de Bateria</h3>'
+ +'<div id="kv95BatEstado" class="limite">Lendo a bateria…</div>'
+ +'<div><button type="button" id="kv95BatAtualizar">Atualizar bateria</button></div>'
+ +'<p class="limite">Reconhece automaticamente a fonte conectada, sem escolher uma única forma: tomada (elétrica), USB/computador/powerbank, sem fio, dock — painel solar ligado por cabo aparece como a fonte do carregador conectado. Modos normal/economia/extremo reduzem o consumo para demorar muito mais para descarregar. Limite real: software não cria energia nem carrega sem fonte física conectada; solar/elétrica/sem fio dependem do carregador/painel/base real ligado ao aparelho. Otimizar faz durar mais, não multiplica a bateria física.</p>';
+ panel.appendChild(sec);
+ function mostrar(){
+  var box=document.getElementById('kv95BatEstado');
+  if(!navigator.getBattery){box.textContent='Este navegador não expõe a bateria. No app do celular o Guardião lê nível, saúde, temperatura e fonte (tomada/USB/sem fio/solar via carregador).';return;}
+  navigator.getBattery().then(function(b){
+   function txt(){
+    var pct=Math.round(b.level*100);
+    var modo=pct<=20?'extremo':(pct<50?'economia':'normal');
+    box.textContent='Bateria em '+pct+'% · '+(b.charging?'carregando (fonte conectada reconhecida automaticamente)':'descarregando')
+     +' · modo '+modo
+     +(b.charging&&isFinite(b.chargingTime)?' · cheia em ~'+Math.round(b.chargingTime/60)+' min':'')
+     +(!b.charging&&isFinite(b.dischargingTime)?' · dura ~'+Math.round(b.dischargingTime/60)+' min neste ritmo':'')+'.';
+   }
+   txt();b.onlevelchange=txt;b.onchargingchange=txt;
+  }).catch(function(){box.textContent='Não consegui ler a bateria aqui.';});
+ }
+ document.getElementById('kv95BatAtualizar').addEventListener('click',mostrar);
+ mostrar();return true;
+}
+if(!montar())setTimeout(montar,700);
+})();
+</script>
+<!-- KORVIL V95: 10 poderes nativos (regras em poderes/dez-poderes.json) -->
+<script>
+(function(){
+'use strict';
+var ITENS=[
+ ['1. Kai ouvindo com tela apagada','Tile/voz prioridade e assistente, como já definido. Limite: permissão de microfone/assistente e regras do Android.'],
+ ['2. Automação por local, horário e bateria','Regras locais no aparelho. Local só com permissão de localização.'],
+ ['3. IA resumindo notificações e mensagens','Só com tua permissão, dados só no aparelho.'],
+ ['4. Resposta automática inteligente','Gera o rascunho e espera tua aprovação. Nunca envia sozinho.'],
+ ['5. Reconhecimento de tela para agir nos apps','Acessibilidade, só com permissão e tua confirmação antes de agir.'],
+ ['6. Tradução de ligação e vídeo ao vivo','Legenda/voz onde o Android permitir. Limite: ligação nativa não expõe o áudio do outro lado.'],
+ ['7. Organização de fotos e arquivos','Propõe por data/tipo/pasta. Não apaga nem move sem confirmação.'],
+ ['8. Segurança: golpe, link e app suspeito','Detecta e avisa. Não bloqueia/apaga sozinho sem você.'],
+ ['9. Saúde: sono, passos, treino e lembretes','Sensores/permissões reais. Sem sensor, não inventa dado.'],
+ ['10. Casa inteligente por voz','Luz, TV e tomadas só de aparelho compatível conectado por você.']];
+function montar(){
+ var panel=document.getElementById('kv95Panel');if(!panel)return false;
+ if(document.getElementById('kv95Poderes'))return true;
+ var sec=document.createElement('div');sec.id='kv95Poderes';
+ sec.innerHTML='<h3>⚡ 10 poderes nativos</h3>'+ITENS.map(function(i){
+  return '<div class="kv95-item"><b>'+i[0]+'</b><br><span class="limite">'+i[1]+'</span></div>';}).join('')
+ +'<p class="limite">No celular cada poder mostra o estado da permissão e o botão de ativar. Aqui no index/PC fica o espelho do que está ligado.</p>';
+ panel.appendChild(sec);return true;
+}
+if(!montar())setTimeout(montar,800);
+})();
+</script>
+<!-- KORVIL V95: Central de Conexoes (regras em conexoes/redes.json) -->
+<script>
+(function(){
+'use strict';
+var REDES=[['whatsapp','WhatsApp','https://web.whatsapp.com/','manda mensagem no WhatsApp para …'],
+['gmail','Gmail','https://mail.google.com/','lê meu Gmail'],
+['instagram','Instagram','https://www.instagram.com/accounts/login/','posta no Instagram'],
+['facebook','Facebook','https://www.facebook.com/login/','posta no Facebook'],
+['threads','Threads','https://www.threads.net/login','posta no Threads'],
+['messenger','Messenger','https://www.messenger.com/login/','manda mensagem no Messenger'],
+['youtube','YouTube','https://www.youtube.com/','procura … no YouTube'],
+['tiktok','TikTok','https://www.tiktok.com/login','posta no TikTok'],
+['telegram','Telegram','https://web.telegram.org/','manda mensagem no Telegram'],
+['x','X','https://x.com/login','posta no X'],
+['github','GitHub','https://github.com/login','vê meus repositórios'],
+['google-drive','Google Drive','https://drive.google.com/','procura … no Drive'],
+['google-calendar','Google Calendar','https://calendar.google.com/','lê minha agenda']];
+function estado(){try{return JSON.parse(localStorage.getItem('korvil.v95.conexoes')||'{}');}catch(e){return{};}}
+function salvar(e){localStorage.setItem('korvil.v95.conexoes',JSON.stringify(e));}
+function montar(){
+ var panel=document.getElementById('kv95Panel');if(!panel)return false;
+ if(document.getElementById('kv95Conexoes'))return true;
+ var sec=document.createElement('div');sec.id='kv95Conexoes';
+ sec.innerHTML='<h3>🔗 Central de Conexões</h3>'
+ +'<p class="limite">Conectar rápido abre o login oficial de cada rede e a sessão fica salva neste aparelho para não pedir de novo. Limite real: login/senha só nas telas oficiais, nunca capturo senha; “para sempre” é até a rede expirar/revogar a sessão; cada rede só libera o que a API/permissão dela permite; nada conecta sem você fazer o login. Comando de tarefa sempre pede tua confirmação antes de enviar/postar/apagar.</p>'
+ +'<div id="kv95RedesLista"></div>';
+ panel.appendChild(sec);
+ function render(){
+  var e=estado(),box=document.getElementById('kv95RedesLista');box.innerHTML='';
+  REDES.forEach(function(r){
+   var d=document.createElement('div');d.className='kv95-item';
+   var ligado=!!e[r[0]];
+   d.innerHTML='<b>'+r[1]+'</b> · '+(ligado?'conectada neste aparelho'+(e[r[0]].conta?' ('+e[r[0]].conta+')':''):'não conectada')
+    +'<br><span class="limite">Comando: “Kai, '+r[3]+'”</span><br>';
+   var b=document.createElement('button');b.type='button';
+   b.textContent=ligado?'Abrir '+r[1]:'Conectar rápido';
+   b.addEventListener('click',function(){
+    window.open(r[2],'_blank','noopener');
+    if(!ligado&&confirm('Abri o login oficial do '+r[1]+'. Depois de entrar lá, marco como conectada neste aparelho?')){
+     var conta=prompt('Qual conta ficou conectada no '+r[1]+'? (nome/e-mail, opcional)','')||'';
+     var e2=estado();e2[r[0]]={conta:conta,desde:new Date().toISOString()};salvar(e2);render();}
+   });
+   d.appendChild(b);
+   if(ligado){var x=document.createElement('button');x.type='button';x.className='ghost';x.textContent='Desconectar aqui';
+    x.addEventListener('click',function(){
+     if(confirm('Desconectar o '+r[1]+' aqui? A sessão na rede continua até você sair lá.')){
+      var e2=estado();delete e2[r[0]];salvar(e2);render();}});
+    d.appendChild(x);}
+   box.appendChild(d);});
+ }
+ render();return true;
+}
+if(!montar())setTimeout(montar,900);
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL — versão de COMPUTADOR (Windows) V94 (10.3-korvil)
+KORVIL — versão de COMPUTADOR (Windows) V95 (10.4-korvil)
 Forma certa (imagens do KORVIL): aplicativo aberto sobre a área de
 trabalho nativa (fundo/ícones do Windows não são mexidos) =
 widget "K-A.I — Evoluções" no superior direito (sem barras) +
@@ -22,6 +22,15 @@ PC = original. Configurações KORVIL/Kai completas no PC
 (--widget / --configuracoes).
 Senha do espelho: uma vez pra
 sempre (hash salvo dos dois lados, reconecta sozinho).
+V95: tradução todos os idiomas no chat (seletor origem/destino,
+texto + voz TTS SAPI no destino, pacotes traducoes/idiomas.json
+cacheados com fallback embutido, motor plugável com chave só no
+cofre ou MyMemory público sem chave); ponte de armazenamento
+extra sob demanda (ponte-armazenamento/ do repo, limite honesto:
+não aumenta memória interna nem funde GitHub/Google); K-ONVERTOR
+leve (comprimir arquivos escolhidos, antes/depois, original pra
+Lixeira KORVIL reversível com confirmação); Lixeira KORVIL com
+histórico data/origem + ponte Lixeira do Windows.
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -61,12 +70,12 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 94
-VERSION_NAME = "10.3-korvil"
+VERSION_CODE = 95
+VERSION_NAME = "10.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
-# V94: auto-update SOMENTE pelo manifesto do setup
+# V95: auto-update SOMENTE pelo manifesto do setup (igual V94)
 # (versoes/atualizacao.json; reserva: setup.json e o manifesto do
 # computador). Nunca baixar programa/arquivo solto adivinhado: só
 # a URL que o manifesto indicar, atualizando por cima e
@@ -76,7 +85,7 @@ URL_SETUP = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoe
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":True,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False}
+PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":True,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False,"traducao_origem":"pt","traducao_destino":"en","traducao_ativa":False}
 
 
 
@@ -1113,6 +1122,524 @@ try {
 """
 
 
+
+# ---------- V95 (ordem 2026-12-25): traducao / ponte de armazenamento /
+# K-ONVERTOR leve / Lixeira KORVIL. So biblioteca padrao (PIL so se ja
+# existir no PC, nunca exigido). Limites honestos na tela: nada disso
+# aumenta a memoria interna do PC/celular nem funde GitHub/Google como
+# memoria interna; a ponte e pasta remota sob demanda, baixar ocupa
+# espaco local de verdade.
+TRADUCOES_BASE = "https://korvil-app.github.io/korvil-app/traducoes/"
+PONTE_ARM_PASTA = "ponte-armazenamento"
+PASTA_TRADUCOES = PASTA_LOCAL / "traducoes"
+PASTA_LIXEIRA = PASTA_LOCAL / "lixeira-korvil"
+ARQ_LIXEIRA = PASTA_LIXEIRA / "historico.json"
+# Fallback embutido (pt/en/es primeiro); a lista completa vem de
+# traducoes/idiomas.json (buscado/cacheado) e amplia esta.
+IDIOMAS_EMBUTIDOS = [
+    ("pt", "Portugues", "pt-BR"), ("en", "English", "en-US"),
+    ("es", "Espanol", "es-ES"), ("fr", "Francais", "fr-FR"),
+    ("de", "Deutsch", "de-DE"), ("it", "Italiano", "it-IT"),
+    ("nl", "Nederlands", "nl-NL"), ("ru", "Russkiy", "ru-RU"),
+    ("uk", "Ukrainska", "uk-UA"), ("pl", "Polski", "pl-PL"),
+    ("cs", "Cestina", "cs-CZ"), ("sv", "Svenska", "sv-SE"),
+    ("da", "Dansk", "da-DK"), ("no", "Norsk", "nb-NO"),
+    ("fi", "Suomi", "fi-FI"), ("el", "Ellinika", "el-GR"),
+    ("tr", "Turkce", "tr-TR"), ("ar", "Arabiyya", "ar-SA"),
+    ("he", "Ivrit", "he-IL"), ("fa", "Farsi", "fa-IR"),
+    ("hi", "Hindi", "hi-IN"), ("bn", "Bangla", "bn-IN"),
+    ("ta", "Tamil", "ta-IN"), ("te", "Telugu", "te-IN"),
+    ("ur", "Urdu", "ur-PK"), ("zh", "Zhongwen", "zh-CN"),
+    ("ja", "Nihongo", "ja-JP"), ("ko", "Hangugeo", "ko-KR"),
+    ("vi", "Tieng Viet", "vi-VN"), ("th", "Thai", "th-TH"),
+    ("id", "Bahasa Indonesia", "id-ID"), ("ms", "Bahasa Melayu", "ms-MY"),
+    ("tl", "Tagalog", "fil-PH"), ("ro", "Romana", "ro-RO"),
+    ("hu", "Magyar", "hu-HU"), ("bg", "Balgarski", "bg-BG"),
+    ("hr", "Hrvatski", "hr-HR"), ("sr", "Srpski", "sr-RS"),
+    ("sk", "Slovencina", "sk-SK"), ("sl", "Slovenscina", "sl-SI"),
+    ("lt", "Lietuviu", "lt-LT"), ("lv", "Latviesu", "lv-LV"),
+    ("et", "Eesti", "et-EE"), ("ca", "Catala", "ca-ES"),
+    ("eu", "Euskara", "eu-ES"), ("gl", "Galego", "gl-ES"),
+    ("sw", "Kiswahili", "sw-KE"), ("yo", "Yoruba", "yo-NG"),
+    ("ha", "Hausa", "ha-NG"), ("am", "Amharic", "am-ET"),
+    ("ne", "Nepali", "ne-NP"), ("si", "Sinhala", "si-LK"),
+    ("km", "Khmer", "km-KH"), ("my", "Myanmar", "my-MM"),
+    ("ka", "Kartuli", "ka-GE"), ("hy", "Hayeren", "hy-AM"),
+    ("az", "Azarbaycan", "az-AZ"), ("kk", "Qazaq", "kk-KZ"),
+    ("uz", "Ozbek", "uz-UZ"), ("mn", "Mongol", "mn-MN"),
+    ("is", "Islenska", "is-IS"), ("ga", "Gaeilge", "ga-IE"),
+    ("cy", "Cymraeg", "cy-GB"), ("mt", "Malti", "mt-MT"),
+    ("sq", "Shqip", "sq-AL"), ("mk", "Makedonski", "mk-MK"),
+    ("bs", "Bosanski", "bs-BA"), ("af", "Afrikaans", "af-ZA"),
+    ("zu", "isiZulu", "zu-ZA"), ("xh", "isiXhosa", "xh-ZA"),
+    ("ps", "Pashto", "ps-AF"), ("ku", "Kurdish", "ku-TR"),
+    ("la", "Latina", "la"), ("eo", "Esperanto", "eo"),
+]
+NOMES_IDIOMA_PT = {
+    "portugues": "pt", "ingles": "en", "espanhol": "es", "frances": "fr",
+    "alemao": "de", "italiano": "it", "holandes": "nl", "russo": "ru",
+    "ucraniano": "uk", "polones": "pl", "tcheco": "cs", "sueco": "sv",
+    "dinamarques": "da", "noruegues": "no", "finlandes": "fi",
+    "grego": "el", "turco": "tr", "arabe": "ar", "hebraico": "he",
+    "persa": "fa", "hindi": "hi", "chines": "zh", "japones": "ja",
+    "coreano": "ko", "vietnamita": "vi", "tailandes": "th",
+    "indonesio": "id", "malaio": "ms", "romeno": "ro", "hungaro": "hu",
+    "bulgaro": "bg", "croata": "hr", "servio": "sr", "catalao": "ca",
+    "suaile": "sw", "latim": "la", "esperanto": "eo",
+}
+PS_FALA_IDIOMA = r"""
+param([string]$Texto, [string]$Cultura)
+try {
+  Add-Type -AssemblyName System.Speech
+  $voz = New-Object System.Speech.Synthesis.SpeechSynthesizer
+  $prefixo = ($Cultura -split '-')[0]
+  $v = $voz.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -eq $Cultura } | Select-Object -First 1
+  if (-not $v) { $v = $voz.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.TwoLetterISOLanguageName -eq $prefixo } | Select-Object -First 1 }
+  if ($v) { $voz.SelectVoice($v.VoiceInfo.Name) }
+  $voz.Speak($Texto)
+} catch {}
+"""
+
+
+def _v95_fmt_tamanho(n):
+    try:
+        n = float(n)
+    except Exception:
+        return "?"
+    for unidade in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024 or unidade == "TB":
+            return f"{n:.0f} {unidade}" if unidade == "B" else f"{n:.1f} {unidade}"
+        n /= 1024.0
+    return f"{n:.1f} TB"
+
+
+def _v95_http_json(url, dados=None, cabecalhos=None, timeout=20):
+    cab = {"User-Agent": f"KORVIL-PC-v{VERSION_CODE}"}
+    cab.update(cabecalhos or {})
+    corpo = None
+    if dados is not None:
+        corpo = json.dumps(dados).encode("utf-8")
+        cab.setdefault("Content-Type", "application/json")
+    req = urllib.request.Request(url, data=corpo, headers=cab)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _v95_idiomas():
+    """Embutidos + cache de traducoes/idiomas.json (se ja baixado)."""
+    mapa = {c: (c, nome, cultura) for c, nome, cultura in IDIOMAS_EMBUTIDOS}
+    try:
+        bruto = ler_json(PASTA_TRADUCOES / "idiomas.json", None)
+        itens = bruto if isinstance(bruto, list) else (
+            bruto.get("idiomas") if isinstance(bruto, dict) else None)
+        if isinstance(itens, dict):
+            itens = [{"codigo": k, "nome": v} if isinstance(v, str)
+                     else dict(v or {}, codigo=k) for k, v in itens.items()]
+        for i in itens or []:
+            if not isinstance(i, dict):
+                continue
+            codigo = str(i.get("codigo") or i.get("code") or "").strip().lower()
+            if not codigo:
+                continue
+            mapa[codigo] = (codigo,
+                            str(i.get("nome") or i.get("name") or codigo),
+                            str(i.get("cultura") or i.get("bcp47")
+                                or i.get("tts") or codigo))
+    except Exception:
+        pass
+    ordem = {c: n for n, (c, _nome, _cul) in enumerate(IDIOMAS_EMBUTIDOS)}
+    return sorted(mapa.values(), key=lambda x: (ordem.get(x[0], 999), x[1]))
+
+
+def _v95_cultura(codigo):
+    for c, _nome, cultura in _v95_idiomas():
+        if c == codigo:
+            return cultura
+    return codigo or "pt-BR"
+
+
+def _v95_atualizar_pacotes_idiomas(codigos=()):
+    """Busca idiomas.json + pacote de cada codigo e cacheia local.
+    Falha de rede/pacote ainda nao publicado: mantem o fallback
+    embutido, sem inventar. Retorna quantos arquivos cacheou."""
+    feitos = 0
+    try:
+        PASTA_TRADUCOES.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return 0
+    alvos = ["idiomas.json"] + [f"{c}.json" for c in codigos if c]
+    for nome in alvos:
+        try:
+            req = urllib.request.Request(TRADUCOES_BASE + nome,
+                                         headers={"User-Agent": "KORVIL-PC"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                dados = r.read()
+            json.loads(dados.decode("utf-8"))  # so cacheia JSON valido
+            (PASTA_TRADUCOES / nome).write_bytes(dados)
+            feitos += 1
+        except Exception:
+            pass
+    return feitos
+
+
+def _v95_frase_pacote(texto, destino):
+    """Frase pronta do pacote traducoes/<destino>.json cacheado
+    (frases/strings), se existir. None se nao houver."""
+    try:
+        pacote = ler_json(PASTA_TRADUCOES / f"{destino}.json", None)
+        if isinstance(pacote, dict):
+            frases = pacote.get("frases") or pacote.get("strings") or {}
+            if isinstance(frases, dict):
+                achado = frases.get(texto) or frases.get(texto.strip().lower())
+                if isinstance(achado, str) and achado.strip():
+                    return achado.strip()
+    except Exception:
+        pass
+    return None
+
+
+def traduzir_texto(config, texto, origem, destino):
+    """(traduzido, motor) ou (None, erro_honesto). Motor plugavel:
+    chave so do cofre local (TRADUCAO_API_KEY/DEEPL_API_KEY no chat ->
+    cofre; endpoint opcional em config['traducao_endpoint'], padrao
+    LibreTranslate). Sem chave: MyMemory publico sem chave, com
+    limite dele; se cair, erro honesto, nunca traducao inventada."""
+    texto = (texto or "").strip()
+    origem = (origem or "pt").lower()
+    destino = (destino or "en").lower()
+    if not texto:
+        return None, "texto vazio"
+    if origem == destino:
+        return texto, "mesmo idioma"
+    pronta = _v95_frase_pacote(texto, destino)
+    if pronta:
+        return pronta, f"pacote traducoes/{destino}.json (cache local)"
+    chaves = config.get("chaves") or {}
+    chave_deepl = chaves.get("DEEPL_API_KEY") or ""
+    chave = (chaves.get("TRADUCAO_API_KEY")
+             or chaves.get("LIBRETRANSLATE_API_KEY") or "")
+    erros = []
+    if chave_deepl:
+        try:
+            dados = urllib.parse.urlencode({
+                "text": texto, "source_lang": origem.upper(),
+                "target_lang": destino.upper()}).encode()
+            req = urllib.request.Request(
+                "https://api-free.deepl.com/v2/translate", data=dados,
+                headers={"Authorization": "DeepL-Auth-Key " + chave_deepl,
+                         "User-Agent": "KORVIL-PC"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                o = json.loads(r.read().decode("utf-8"))
+            return o["translations"][0]["text"], "DeepL (chave do cofre local)"
+        except Exception as e:
+            erros.append(f"DeepL: {e}")
+    if chave:
+        try:
+            endpoint = (config.get("traducao_endpoint")
+                        or "https://libretranslate.com/translate")
+            o = _v95_http_json(endpoint, {
+                "q": texto, "source": origem, "target": destino,
+                "format": "text", "api_key": chave}, timeout=25)
+            if o.get("translatedText"):
+                return o["translatedText"], "motor plugavel (chave do cofre local)"
+            erros.append("motor plugavel sem resultado")
+        except Exception as e:
+            erros.append(f"motor plugavel: {e}")
+    # Sem chave (ou motor com chave caiu): endpoint publico sem chave.
+    try:
+        partes = [texto[i:i + 450] for i in range(0, len(texto), 450)]
+        saida = []
+        for parte in partes:
+            q = urllib.parse.urlencode(
+                {"q": parte, "langpair": f"{origem}|{destino}"})
+            o = _v95_http_json(
+                "https://api.mymemory.translated.net/get?" + q, timeout=25)
+            traduzido = ((o.get("responseData") or {}).get("translatedText")
+                         or "").strip()
+            if not traduzido or "INVALID" in traduzido.upper()[:20]:
+                raise ValueError(str(o.get("responseDetails") or "sem resultado"))
+            saida.append(traduzido)
+        return " ".join(saida), "MyMemory publico sem chave (limite diario dele)"
+    except Exception as e:
+        erros.append(f"MyMemory: {e}")
+    return None, ("Nao consegui traduzir agora (sem internet ou limite do "
+                  "motor gratuito). Nada foi inventado. Detalhe: "
+                  + "; ".join(erros))
+
+
+# ---------- V95 Lixeira KORVIL (historico reversivel) ----------
+def _lixeira_historico():
+    itens = ler_json(ARQ_LIXEIRA, [])
+    return itens if isinstance(itens, list) else []
+
+
+def _lixeira_salvar(itens):
+    try:
+        PASTA_LIXEIRA.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+    salvar_json(ARQ_LIXEIRA, itens)
+
+
+def _tamanho_caminho(caminho):
+    caminho = Path(caminho)
+    try:
+        if caminho.is_file():
+            return caminho.stat().st_size
+        return sum(p.stat().st_size for p in caminho.rglob("*") if p.is_file())
+    except Exception:
+        return 0
+
+
+def lixeira_korvil_mover(caminho, origem="app KORVIL"):
+    """Move arquivo/pasta p/ a Lixeira KORVIL (reversivel, com
+    historico data/origem). Nunca apaga de vez aqui."""
+    caminho = Path(caminho)
+    if not caminho.exists():
+        return None, "arquivo nao existe mais"
+    try:
+        PASTA_LIXEIRA.mkdir(parents=True, exist_ok=True)
+        ident = f"{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
+        guardado = PASTA_LIXEIRA / f"{ident}__{caminho.name}"
+        tamanho = _tamanho_caminho(caminho)
+        shutil.move(str(caminho), str(guardado))
+        itens = _lixeira_historico()
+        item = {"id": ident, "nome": caminho.name,
+                "original": str(caminho), "guardado": str(guardado),
+                "origem": origem, "tamanho": tamanho,
+                "quando": datetime.now().isoformat(timespec="seconds")}
+        itens.append(item)
+        _lixeira_salvar(itens)
+        return item, ""
+    except Exception as e:
+        return None, str(e)
+
+
+def lixeira_korvil_restaurar(ident):
+    itens = _lixeira_historico()
+    item = next((i for i in itens if i.get("id") == ident), None)
+    if not item:
+        return None, "item nao esta no historico"
+    guardado = Path(item.get("guardado", ""))
+    if not guardado.exists():
+        return None, "arquivo guardado sumiu da lixeira"
+    destino = Path(item.get("original") or (Path.home() / item.get("nome", "arquivo")))
+    try:
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        if destino.exists():  # nunca sobrescrever: volta com sufixo
+            destino = destino.with_name(
+                f"{destino.stem} (restaurado {datetime.now():%H%M%S}){destino.suffix}")
+        shutil.move(str(guardado), str(destino))
+        _lixeira_salvar([i for i in itens if i.get("id") != ident])
+        return str(destino), ""
+    except Exception as e:
+        return None, str(e)
+
+
+def lixeira_korvil_reciclar(ident):
+    """Exclusao definitiva de UM item (so com confirmacao na tela)."""
+    itens = _lixeira_historico()
+    item = next((i for i in itens if i.get("id") == ident), None)
+    if not item:
+        return False, "item nao esta no historico"
+    try:
+        guardado = Path(item.get("guardado", ""))
+        if guardado.is_dir():
+            shutil.rmtree(guardado)
+        elif guardado.exists():
+            guardado.unlink()
+        _lixeira_salvar([i for i in itens if i.get("id") != ident])
+        return True, ""
+    except Exception as e:
+        return False, str(e)
+
+
+def lixeira_korvil_esvaziar():
+    """Exclusao definitiva de tudo (so com confirmacao na tela)."""
+    itens = _lixeira_historico()
+    liberado = 0
+    for item in itens:
+        liberado += int(item.get("tamanho") or 0)
+        try:
+            guardado = Path(item.get("guardado", ""))
+            if guardado.is_dir():
+                shutil.rmtree(guardado, ignore_errors=True)
+            elif guardado.exists():
+                guardado.unlink()
+        except Exception:
+            pass
+    _lixeira_salvar([])
+    return len(itens), liberado
+
+
+def lixeira_windows_enviar(caminho):
+    """Ponte p/ a Lixeira do Windows (onde der): PowerShell +
+    Microsoft.VisualBasic FileIO SendToRecycleBin. True/False."""
+    if not IS_WINDOWS:
+        return False
+    caminho = Path(caminho)
+    if not caminho.exists():
+        return False
+    metodo = "DeleteDirectory" if caminho.is_dir() else "DeleteFile"
+    ps = ("Add-Type -AssemblyName Microsoft.VisualBasic; "
+          f"[Microsoft.VisualBasic.FileIO.FileSystem]::{metodo}("
+          "$env:KORVIL_ALVO,'OnlyErrorDialogs','SendToRecycleBin')")
+    try:
+        env = dict(os.environ, KORVIL_ALVO=str(caminho))
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps],
+                           timeout=60, env=env,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        return r.returncode == 0 and not caminho.exists()
+    except Exception:
+        return False
+
+
+# ---------- V95 ponte de armazenamento extra (sob demanda) ----------
+def ponte_armazenamento_listar(config):
+    """Lista ponte-armazenamento/ do repo (leitura publica; token do
+    cofre so se ja existir, p/ limite da API). (itens, erro)."""
+    api = (f"https://api.github.com/repos/{PONTE_REPO}/contents/"
+           f"{PONTE_ARM_PASTA}")
+    cab = {"Accept": "application/vnd.github+json"}
+    token = _token_github(config)
+    if token:
+        cab["Authorization"] = "Bearer " + token
+    try:
+        o = _v95_http_json(api, cabecalhos=cab, timeout=25)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return [], ("A pasta ponte-armazenamento/ ainda nao existe no "
+                        "repositorio (o coordenador publica). Nada inventado.")
+        return [], f"GitHub respondeu {e.code} ao listar a ponte."
+    except Exception as e:
+        return [], f"Sem acesso a ponte agora ({e}). Confere a internet."
+    if not isinstance(o, list):
+        return [], "Resposta inesperada do GitHub ao listar a ponte."
+    return [{"nome": i.get("name", ""), "tipo": i.get("type", "file"),
+             "tamanho": i.get("size", 0), "caminho": i.get("path", ""),
+             "download": i.get("download_url", "")}
+            for i in o if isinstance(i, dict)], ""
+
+
+def ponte_armazenamento_baixar(item, pasta_destino):
+    """Baixa UM arquivo sob demanda (ocupa espaco local de verdade)."""
+    url = item.get("download") or (
+        f"https://raw.githubusercontent.com/{PONTE_REPO}/main/"
+        + urllib.parse.quote(item.get("caminho", "")))
+    pasta_destino = Path(pasta_destino)
+    pasta_destino.mkdir(parents=True, exist_ok=True)
+    destino = pasta_destino / Path(item.get("nome") or "arquivo").name
+    if destino.exists():
+        destino = destino.with_name(
+            f"{destino.stem} ({datetime.now():%H%M%S}){destino.suffix}")
+    req = urllib.request.Request(url, headers={"User-Agent": "KORVIL-PC"})
+    with urllib.request.urlopen(req, timeout=120) as r, \
+            open(destino, "wb") as f:
+        shutil.copyfileobj(r, f, 1024 * 256)
+    return destino
+
+
+def ponte_armazenamento_enviar(config, caminho):
+    """Envia p/ ponte-armazenamento/ SO com token do cofre local.
+    Limite honesto: API de conteudo do GitHub nao e disco; arquivo
+    grande demais e recusado aqui em vez de fingir que subiu."""
+    token = _token_github(config)
+    if not token:
+        return None, ("Pra enviar pra ponte, cola teu token do GitHub na "
+                      "caixa de chaves (fica so no cofre deste PC, nunca "
+                      "no repo). Leitura/baixar nao precisa de token.")
+    caminho = Path(caminho)
+    if not caminho.is_file():
+        return None, "Escolhe um arquivo (pasta nao sobe inteira pela ponte)."
+    tamanho = caminho.stat().st_size
+    if tamanho > 40 * 1024 * 1024:
+        return None, (f"Arquivo de {_v95_fmt_tamanho(tamanho)}: grande demais "
+                      "pra ponte pelo GitHub (limite pratico ~40 MB aqui). "
+                      "Comprime no K-ONVERTOR ou divide antes.")
+    import base64 as _b64
+    rel = f"{PONTE_ARM_PASTA}/{caminho.name}"
+    api = (f"https://api.github.com/repos/{PONTE_REPO}/contents/"
+           + urllib.parse.quote(rel))
+    cab = {"Accept": "application/vnd.github+json",
+           "Authorization": "Bearer " + token}
+    sha = None
+    try:
+        sha = _v95_http_json(api, cabecalhos=cab, timeout=25).get("sha")
+    except Exception:
+        pass
+    corpo = {"message": f"KORVIL ponte armazenamento: {caminho.name}",
+             "content": _b64.b64encode(caminho.read_bytes()).decode()}
+    if sha:
+        corpo["sha"] = sha
+    try:
+        _v95_http_json(api, corpo, cabecalhos=cab, timeout=180)
+    except Exception as e:
+        return None, f"Nao subiu pra ponte ({e}). Arquivo local intacto."
+    return rel, ""
+
+
+def espaco_livre_local():
+    try:
+        uso = shutil.disk_usage(str(Path.home()))
+        return uso.free, uso.total
+    except Exception:
+        return 0, 0
+
+
+# ---------- V95 K-ONVERTOR leve (comprimir o que ele escolher) ----------
+EXT_IMAGEM = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff"}
+
+
+def konvertor_comprimir(caminho):
+    """Comprime UM arquivo escolhido: imagem via PIL se ja existir
+    (redimensiona/recomprime), senao zip deflate nivel 9 ao lado.
+    Retorna dict antes/depois/destino/motor ou erro honesto. Nao
+    comprime Windows nem apps de terceiros: so o arquivo escolhido.
+    Original NAO e mexido aqui (a tela pergunta e manda p/ Lixeira
+    KORVIL, reversivel)."""
+    import zipfile
+    caminho = Path(caminho)
+    if not caminho.is_file():
+        return {"erro": "escolhe um arquivo (pasta nao entra no K-ONVERTOR leve)"}
+    antes = caminho.stat().st_size
+    if caminho.suffix.lower() in EXT_IMAGEM:
+        try:
+            from PIL import Image
+            destino = caminho.with_name(caminho.stem + "-korvil.jpg")
+            n = 1
+            while destino.exists():
+                n += 1
+                destino = caminho.with_name(f"{caminho.stem}-korvil{n}.jpg")
+            with Image.open(caminho) as img:
+                img = img.convert("RGB")
+                img.thumbnail((1920, 1920))
+                img.save(destino, "JPEG", quality=75, optimize=True)
+            return {"antes": antes, "depois": destino.stat().st_size,
+                    "destino": str(destino),
+                    "motor": "imagem recomprimida (PIL, ate 1920px, qualidade 75)"}
+        except ImportError:
+            pass  # sem PIL: cai pro zip e a tela explica o guia
+        except Exception:
+            pass
+    destino = caminho.with_name(caminho.name + ".zip")
+    n = 1
+    while destino.exists():
+        n += 1
+        destino = caminho.with_name(f"{caminho.name}-{n}.zip")
+    try:
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED,
+                             compresslevel=9) as z:
+            z.write(caminho, arcname=caminho.name)
+    except Exception as e:
+        return {"erro": str(e)}
+    motor = "zip (deflate nivel 9)"
+    if caminho.suffix.lower() in EXT_IMAGEM:
+        motor += ("; sem PIL neste PC a imagem nao recomprime de verdade "
+                  "(guia: py -m pip install pillow, uma vez)")
+    return {"antes": antes, "depois": destino.stat().st_size,
+            "destino": str(destino), "motor": motor}
+
+
 # ---------- v67 agendas/rotinas/tarefas separadas dele e de cada IA ----------
 DONOS_AGENDA=[("KORVIL",["korvil","criador","minha","meu"]),("ALFA",["alfa"]),("K-A.I",["kai","k a i"]),("K-B.D",["kbd","k b d"]),("K-O.R",["kor","k o r"]),("K-ONVERSA",["konversa","k conversa"]),("K-EDITOR",["keditor","k editor","editor"]),("SISTEMA K",["sistema k"]),("K-TP",["ktp","k tp"]),("K-AFORTUNADO",["kafortunado","afortunado"]),("K-ALMA",["kalma","alma"]),("S.O.K.",["sok","s o k"]),("OMEGA",["omega"]),("FORJA",["forja"]),("K.L",["kl","loja"]),("K-OMFOME",["komfome","omfome"]),("K-LONE",["klone","lone"]),("K-O.D",["kod","k o d"])]
 def _dono_agenda(f):
@@ -1924,6 +2451,45 @@ class KaiPC:
             bg="#063b3b", fg="#00f5d4", relief="flat", padx=6).pack(side="right", padx=2)
         tk.Button(botoes, text="🎤", command=self.ouvir_agora, bg="#1a0533",
             fg="#e8e0ff", relief="flat", padx=6).pack(side="right", padx=2)
+        # V95: seletor de traducao no chat (origem -> destino + liga/desliga)
+        from tkinter import ttk as _ttk
+        _linha_trad = tk.Frame(self.painel, bg="#0b0018")
+        _linha_trad.pack(fill="x", padx=8, pady=(0, 4))
+        _codigos = [c for c, _n, _cul in _v95_idiomas()]
+        self._sel_origem = _ttk.Combobox(_linha_trad, values=_codigos,
+            state="readonly", width=5)
+        self._sel_origem.set(self.config.get("traducao_origem", "pt"))
+        self._sel_origem.pack(side="left")
+        tk.Label(_linha_trad, text="→", bg="#0b0018", fg="#8f86b8").pack(side="left", padx=2)
+        self._sel_destino = _ttk.Combobox(_linha_trad, values=_codigos,
+            state="readonly", width=5)
+        self._sel_destino.set(self.config.get("traducao_destino", "en"))
+        self._sel_destino.pack(side="left")
+        def _guardar_idiomas_chat(_e=None):
+            self.config["traducao_origem"] = self._sel_origem.get() or "pt"
+            self.config["traducao_destino"] = self._sel_destino.get() or "en"
+            salvar_json(ARQ_CONFIG, self.config)
+            threading.Thread(target=_v95_atualizar_pacotes_idiomas,
+                args=((self.config["traducao_origem"],
+                       self.config["traducao_destino"]),), daemon=True).start()
+        self._sel_origem.bind("<<ComboboxSelected>>", _guardar_idiomas_chat)
+        self._sel_destino.bind("<<ComboboxSelected>>", _guardar_idiomas_chat)
+        def _alternar_traducao_chat():
+            _guardar_idiomas_chat()
+            self.config["traducao_ativa"] = not self.config.get("traducao_ativa", False)
+            salvar_json(ARQ_CONFIG, self.config)
+            self._v95_sincronizar_seletores_chat()
+            self.responder("🌐 Tradução LIGADA: respondo texto + voz em "
+                + self.config["traducao_destino"] + "." if self.config["traducao_ativa"]
+                else "🌐 Tradução desligada no chat.")
+        self._btn_traducao_chat = tk.Button(_linha_trad,
+            text=("🌐 Tradução: LIGADA" if self.config.get("traducao_ativa", False)
+                  else "🌐 Tradução: desligada"),
+            command=_alternar_traducao_chat, bg="#063b3b", fg="#00f5d4",
+            relief="flat", font=("Segoe UI", 9), padx=6)
+        self._btn_traducao_chat.pack(side="left", padx=4)
+        tk.Button(_linha_trad, text="🌐", command=self.abrir_traducao,
+            bg="#1a0533", fg="#e8e0ff", relief="flat", padx=6).pack(side="right")
         self.texto = tk.Text(self.painel, width=46, height=16, bg="#07000f", fg="#f2ecff",
                              insertbackground="#00f5d4", wrap="word", relief="flat",
                              font=("Segoe UI", 10))
@@ -1972,7 +2538,7 @@ class KaiPC:
             def _pedir_nativa():
                 try:
                     ok=self.messagebox.askyesno("KORVIL — função nativa nova",
-                        "A V94 traz função nativa nova (bordas com 4 setas, widget que expande e chat igual ao celular).\n\nAtivar agora?\nDepois dá pra mudar em Configurações especiais.")
+                        "A V95 traz função nativa nova (tradução todos os idiomas, ponte de armazenamento, K-ONVERTOR leve e Lixeira KORVIL; bordas com 4 setas, widget que expande e chat igual ao celular continuam).\n\nAtivar agora?\nDepois dá pra mudar em Configurações especiais.")
                     self.alternar_funcao_nativa(bool(ok))
                     self.config["funcao_nativa"]=bool(ok)
                     self.config["funcao_nativa_versao_vista"]=VERSION_CODE
@@ -2064,6 +2630,10 @@ class KaiPC:
         m.add_command(label=("💻 PC — original" + ("" if _cel else " ● selecionado")), command=self.voltar_pc_original)
         m.add_command(label=("📱 CEL — celular espelhado" + (" ● selecionado" if _cel else "")), command=self.abrir_cel_espelhado)
         m.add_command(label="💻 Computador espelhado no celular", command=lambda: self.responder(mesh_responder(self.config,"computador espelhado") or "Computador espelhado: confere celular instalado."))
+        m.add_command(label="🌐 Tradução — todos os idiomas", command=self.abrir_traducao)
+        m.add_command(label="☁ Ponte de armazenamento extra", command=self.abrir_ponte_armazenamento)
+        m.add_command(label="🗜 K-ONVERTOR leve (comprimir)", command=self.abrir_konvertor)
+        m.add_command(label="♻ Lixeira KORVIL", command=self.abrir_lixeira_korvil)
         m.add_command(label="Abrir/fechar chat", command=lambda: self.fechar_chat() if self.chat_aberto else self.abrir_chat())
         m.add_command(label="🎤 Ouvir agora (diga: Kai)", command=self.ouvir_agora)
         m.add_command(label="⬇ Baixar arquivo completo", command=self.baixar_completo)
@@ -2120,7 +2690,7 @@ class KaiPC:
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — 📱 CEL espelhado V94"); win.geometry("540x980"); win.configure(bg="#050b14")
+        win.title("KORVIL — 📱 CEL espelhado V95"); win.geometry("540x980"); win.configure(bg="#050b14")
         topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
         self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
         self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
@@ -2696,7 +3266,7 @@ class KaiPC:
         except Exception: pass
         tk=self.tk
         win=tk.Toplevel(self.root); self._config_win=win
-        win.title("Configurações especiais KORVIL/Kai — V94"); win.configure(bg="#050b14")
+        win.title("Configurações especiais KORVIL/Kai — V95"); win.configure(bg="#050b14")
         win.geometry("540x680"); win.minsize(420,480)
         win.attributes("-topmost",False)
         def fechar():
@@ -2820,6 +3390,11 @@ class KaiPC:
         for ent in entradas.values():
             ent.bind("<KeyRelease>",agendar_contato)
             ent.bind("<FocusOut>",salvar_contato)
+        secao("V95 — tradução, ponte, K-ONVERTOR, lixeira")
+        botao("🌐 Tradução — todos os idiomas (texto + voz)",self.abrir_traducao,"#762ed0")
+        botao("☁ Ponte de armazenamento extra (sob demanda)",self.abrir_ponte_armazenamento)
+        botao("🗜 K-ONVERTOR leve (comprimir arquivos)",self.abrir_konvertor)
+        botao("♻ Lixeira KORVIL (histórico/restaurar)",self.abrir_lixeira_korvil)
         secao("Acessos")
         botao("⟳ Atualizar agora (puxa do repositório, por cima)",lambda:self.checar_atualizacao(manual=True),"#063b3b")
         botao("🔑 Chaves — caixa única (todas de uma vez)",self.abrir_caixa_chaves,"#762ed0")
@@ -2924,7 +3499,7 @@ class KaiPC:
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 K-A.I — Evoluções",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 K-A.I — Evoluções",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("🌐 Tradução — todos os idiomas",self.abrir_traducao),("☁ Ponte de armazenamento",self.abrir_ponte_armazenamento),("🗜 K-ONVERTOR leve",self.abrir_konvertor),("♻ Lixeira KORVIL",self.abrir_lixeira_korvil),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         # v53: octaedros turquesa/ciano animados no painel
         cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
         def _oct(i=[0]):
@@ -3500,6 +4075,721 @@ class KaiPC:
                     self.set_estado("aguardando")
         threading.Thread(target=_fala, daemon=True).start()
 
+    # ---------- V95: traducao / ponte / K-ONVERTOR / Lixeira ----------
+    def falar_idioma(self, texto, cultura):
+        """TTS SAPI no idioma destino (PowerShell/System.Speech, igual
+        ao falar existente). Sem voz instalada daquele idioma, usa a
+        voz padrao do Windows e o texto continua na tela."""
+        if not self.config.get("voz_ligada", True):
+            return
+        self.set_estado("falando")
+
+        def _fala():
+            try:
+                if IS_WINDOWS:
+                    script = PASTA_LOCAL / "fala-kai-idioma.ps1"
+                    script.write_text(PS_FALA_IDIOMA, encoding="utf-8")
+                    subprocess.run(
+                        ["powershell", "-NoProfile", "-ExecutionPolicy",
+                         "Bypass", "-File", str(script), "-Texto",
+                         texto[:600], "-Cultura", cultura or "pt-BR"],
+                        timeout=60,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except Exception:
+                pass
+            finally:
+                if self.estado == "falando":
+                    self.set_estado("aguardando")
+        threading.Thread(target=_fala, daemon=True).start()
+
+    def _v95_janela(self, titulo, tamanho="560x620"):
+        tk = self.tk
+        win = tk.Toplevel(self.root)
+        win.title(titulo)
+        win.configure(bg="#050b14")
+        win.geometry(tamanho)
+        win.attributes("-topmost", True)
+        return win
+
+    def _v95_rotulo(self, pai, texto, cor="#e0fbff", tamanho=10, **kw):
+        rot = self.tk.Label(pai, text=texto, bg="#050b14", fg=cor,
+                            font=("Segoe UI", tamanho), justify="left",
+                            wraplength=520, **kw)
+        rot.pack(padx=14, pady=4, anchor="w")
+        return rot
+
+    def _v95_botao(self, pai, texto, comando, cor="#1a0533"):
+        btn = self.tk.Button(pai, text=texto, command=comando, bg=cor,
+                             fg="#e8e0ff", relief="flat",
+                             font=("Segoe UI", 11), pady=8)
+        btn.pack(fill="x", padx=14, pady=3)
+        return btn
+
+    def _v95_idiomas_rotulos(self):
+        return [f"{c} — {nome}" for c, nome, _cul in _v95_idiomas()]
+
+    def _v95_codigo_rotulo(self, rotulo, padrao):
+        codigo = str(rotulo or "").split("—")[0].strip().lower()
+        return codigo or padrao
+
+    def abrir_traducao(self):
+        """Traducao todos os idiomas: seletor origem/destino, texto +
+        voz TTS no destino. Reconhecimento: o existente do Windows
+        (idioma instalado nele); sem reconhecedor, texto continua."""
+        from tkinter import ttk
+        tk = self.tk
+        win = self._v95_janela(f"KORVIL — 🌐 Tradução V{VERSION_CODE}")
+        self._v95_rotulo(win, "🌐 Tradução — todos os idiomas",
+                         cor="#00f5ff", tamanho=15)
+        self._v95_rotulo(
+            win, "Escolhe o idioma que tu fala/digita e o destino. Com a "
+            "tradução ligada no chat, eu entendo no teu idioma e respondo "
+            "texto + voz no destino. Lista/pacotes: traducoes/idiomas.json "
+            "do repositório (cache local; sem rede vale o embutido pt/en/es "
+            "e mais). Motor: chave só do cofre local (cola "
+            "TRADUCAO_API_KEY=... ou DEEPL_API_KEY=... no chat) ou, sem "
+            "chave, MyMemory público com o limite dele — se cair, eu aviso, "
+            "não invento tradução. Voz: SAPI do Windows; se não tiver voz "
+            "daquele idioma instalada, fala com a voz padrão e o texto "
+            "fica na tela. Fala reconhecida: o reconhecedor já instalado "
+            "no Windows (geralmente pt-BR); sem ele, usa o texto.",
+            cor="#8f86b8", tamanho=9)
+        rotulos = self._v95_idiomas_rotulos()
+        linha = tk.Frame(win, bg="#050b14")
+        linha.pack(fill="x", padx=14, pady=6)
+        tk.Label(linha, text="Eu falo/digito:", bg="#050b14", fg="#e0fbff",
+                 font=("Segoe UI", 10)).pack(side="left")
+        var_origem = tk.StringVar(value=next(
+            (r for r in rotulos if r.startswith(
+                self.config.get("traducao_origem", "pt") + " ")), rotulos[0]))
+        var_destino = tk.StringVar(value=next(
+            (r for r in rotulos if r.startswith(
+                self.config.get("traducao_destino", "en") + " ")), rotulos[1]))
+        ttk.Combobox(linha, textvariable=var_origem, values=rotulos,
+                     state="readonly", width=18).pack(side="left", padx=4)
+        tk.Label(linha, text="→ destino:", bg="#050b14", fg="#e0fbff",
+                 font=("Segoe UI", 10)).pack(side="left")
+        ttk.Combobox(linha, textvariable=var_destino, values=rotulos,
+                     state="readonly", width=18).pack(side="left", padx=4)
+        entrada = tk.Text(win, height=5, bg="#150330", fg="#ffffff",
+                          insertbackground="#00f5d4", relief="flat",
+                          font=("Segoe UI", 11), wrap="word")
+        entrada.pack(fill="x", padx=14, pady=4)
+        saida = tk.Text(win, height=5, bg="#07000f", fg="#f2ecff",
+                        relief="flat", font=("Segoe UI", 11), wrap="word",
+                        state="disabled")
+        saida.pack(fill="x", padx=14, pady=4)
+        estado = self._v95_rotulo(win, "", cor="#00f5d4", tamanho=9)
+        ultimo = {"texto": ""}
+
+        def guardar():
+            self.config["traducao_origem"] = self._v95_codigo_rotulo(
+                var_origem.get(), "pt")
+            self.config["traducao_destino"] = self._v95_codigo_rotulo(
+                var_destino.get(), "en")
+            salvar_json(ARQ_CONFIG, self.config)
+            self._v95_sincronizar_seletores_chat()
+            return (self.config["traducao_origem"],
+                    self.config["traducao_destino"])
+
+        def mostrar(texto):
+            saida.configure(state="normal")
+            saida.delete("1.0", "end")
+            saida.insert("end", texto)
+            saida.configure(state="disabled")
+
+        def traduzir():
+            origem, destino = guardar()
+            texto = entrada.get("1.0", "end").strip()
+            if not texto:
+                estado.configure(text="Digita ou cola o texto primeiro, Criador.")
+                return
+            estado.configure(text="Traduzindo…")
+
+            def faz():
+                traduzido, motor = traduzir_texto(
+                    self.config, texto, origem, destino)
+
+                def pronto():
+                    if traduzido is None:
+                        mostrar("")
+                        estado.configure(text=motor)
+                    else:
+                        ultimo["texto"] = traduzido
+                        mostrar(traduzido)
+                        estado.configure(text=f"Motor: {motor}.")
+                        self.responder(f"🌐 {origem}→{destino}: {traduzido}")
+                        self.falar_idioma(traduzido, _v95_cultura(destino))
+                self.root.after(0, pronto)
+            threading.Thread(target=faz, daemon=True).start()
+
+        def ligar_chat():
+            guardar()
+            self.config["traducao_ativa"] = not self.config.get(
+                "traducao_ativa", False)
+            salvar_json(ARQ_CONFIG, self.config)
+            self._v95_sincronizar_seletores_chat()
+            estado.configure(text=(
+                "Tradução LIGADA no chat: respondo texto + voz no destino."
+                if self.config["traducao_ativa"] else
+                "Tradução desligada no chat (volta ao normal pt)."))
+
+        def ouvir_traduzir():
+            guardar()
+            self._v95_ouvir_traduzir = True
+            estado.configure(
+                text="Diz \"Kai\" e fala a frase: eu traduzo e respondo "
+                     "no destino (texto + voz).")
+            self.ouvir_agora()
+
+        self._v95_botao(win, "🌐 Traduzir agora (texto + voz no destino)",
+                        traduzir, cor="#762ed0")
+        self._v95_botao(win, "🔊 Ouvir a tradução de novo",
+                        lambda: self.falar_idioma(
+                            ultimo["texto"] or saida.get("1.0", "end").strip(),
+                            _v95_cultura(guardar()[1])))
+        self._v95_botao(win, "🎤 Falar e traduzir (reconhecedor do Windows)",
+                        ouvir_traduzir)
+        self._v95_botao(
+            win, "💬 Ligar/desligar tradução nas respostas do chat",
+            ligar_chat, cor="#063b3b")
+        tk.Label(win, text="Endpoint do motor plugável (opcional, sem chave "
+                 "aqui — chave só no cofre):", bg="#050b14", fg="#8f86b8",
+                 font=("Segoe UI", 9)).pack(padx=14, anchor="w")
+        campo_endpoint = tk.Entry(win, bg="#150330", fg="#ffffff",
+                                  insertbackground="#00f5d4", relief="flat")
+        campo_endpoint.insert(0, self.config.get("traducao_endpoint", ""))
+        campo_endpoint.pack(fill="x", padx=14, pady=4, ipady=4)
+
+        def salvar_endpoint(_e=None):
+            self.config["traducao_endpoint"] = campo_endpoint.get().strip()
+            salvar_json(ARQ_CONFIG, self.config)
+        campo_endpoint.bind("<FocusOut>", salvar_endpoint)
+
+        def atualizar_pacotes():
+            origem, destino = guardar()
+            estado.configure(text="Buscando pacotes de idiomas…")
+
+            def faz():
+                n = _v95_atualizar_pacotes_idiomas((origem, destino))
+                self.root.after(0, lambda: estado.configure(text=(
+                    f"Pacotes cacheados: {n}. Reabre esta janela pra ver a "
+                    "lista completa." if n else
+                    "Pacotes ainda não publicados ou sem rede: vale o "
+                    "fallback embutido (pt/en/es e mais), sem inventar.")))
+            threading.Thread(target=faz, daemon=True).start()
+        self._v95_botao(win, "⬇ Atualizar pacotes de idiomas do repositório",
+                        atualizar_pacotes)
+
+    def _v95_sincronizar_seletores_chat(self):
+        try:
+            if getattr(self, "_sel_origem", None) is not None:
+                self._sel_origem.set(self.config.get("traducao_origem", "pt"))
+                self._sel_destino.set(self.config.get("traducao_destino", "en"))
+            if getattr(self, "_btn_traducao_chat", None) is not None:
+                self._btn_traducao_chat.configure(text=(
+                    "🌐 Tradução: LIGADA" if self.config.get(
+                        "traducao_ativa", False) else "🌐 Tradução: desligada"))
+        except Exception:
+            pass
+
+    def abrir_ponte_armazenamento(self):
+        """Ponte de armazenamento extra com limite honesto na tela."""
+        tk = self.tk
+        win = self._v95_janela(
+            f"KORVIL — ☁ Ponte de armazenamento V{VERSION_CODE}", "600x680")
+        self._v95_rotulo(win, "☁ Ponte de armazenamento extra",
+                         cor="#00f5ff", tamanho=15)
+        livre, total = espaco_livre_local()
+        rot_espaco = self._v95_rotulo(
+            win, f"Espaço livre NESTE PC: {_v95_fmt_tamanho(livre)} de "
+            f"{_v95_fmt_tamanho(total)}.", cor="#00f5d4", tamanho=11)
+        self._v95_rotulo(
+            win, "Limite honesto: isto NÃO aumenta a memória interna do "
+            "PC nem do celular e NÃO funde GitHub/Google como memória "
+            "interna. É uma pasta remota (ponte-armazenamento/ do "
+            "repositório korvil-app): listar é leitura pública, baixar é "
+            "sob demanda e ocupa espaço local de verdade, enviar só com "
+            "teu token do cofre local. App só abre o que baixar.",
+            cor="#ffb703", tamanho=9)
+        lista = tk.Listbox(win, bg="#07000f", fg="#f2ecff", relief="flat",
+                           font=("Segoe UI", 10), height=12)
+        lista.pack(fill="both", expand=True, padx=14, pady=4)
+        estado = self._v95_rotulo(win, "Tocando em Atualizar lista…",
+                                  cor="#00f5d4", tamanho=9)
+        itens = {"lista": []}
+
+        def atualizar():
+            estado.configure(text="Listando ponte-armazenamento/ …")
+
+            def faz():
+                achados, erro = ponte_armazenamento_listar(self.config)
+
+                def pronto():
+                    itens["lista"] = achados
+                    lista.delete(0, "end")
+                    for i in achados:
+                        marca = "📁" if i["tipo"] == "dir" else "📄"
+                        lista.insert("end", f"{marca} {i['nome']}  "
+                                     f"({_v95_fmt_tamanho(i['tamanho'])})")
+                    estado.configure(text=erro or (
+                        f"{len(achados)} item(ns) na ponte. Seleciona um "
+                        "arquivo e baixa sob demanda."))
+                    livre2, total2 = espaco_livre_local()
+                    rot_espaco.configure(
+                        text=f"Espaço livre NESTE PC: "
+                             f"{_v95_fmt_tamanho(livre2)} de "
+                             f"{_v95_fmt_tamanho(total2)}.")
+                self.root.after(0, pronto)
+            threading.Thread(target=faz, daemon=True).start()
+
+        def selecionado():
+            sel = lista.curselection()
+            return itens["lista"][sel[0]] if sel else None
+
+        def baixar():
+            item = selecionado()
+            if not item:
+                estado.configure(text="Seleciona um arquivo da lista primeiro.")
+                return
+            if item["tipo"] == "dir":
+                estado.configure(
+                    text="Pasta não baixa inteira: baixa arquivo por arquivo.")
+                return
+            destino_pasta = Path.home() / "Downloads" / "KORVIL-ponte"
+            estado.configure(text=f"Baixando {item['nome']} sob demanda…")
+
+            def faz():
+                try:
+                    destino = ponte_armazenamento_baixar(item, destino_pasta)
+                    msg = (f"Baixado: {destino} "
+                           f"({_v95_fmt_tamanho(destino.stat().st_size)} "
+                           "ocupando espaço local, como arquivo normal).")
+                except Exception as e:
+                    msg = f"Não baixou ({e}). Nada foi mexido local."
+                self.root.after(0, lambda: (estado.configure(text=msg),
+                                            atualizar()))
+            threading.Thread(target=faz, daemon=True).start()
+
+        def enviar():
+            from tkinter import filedialog
+            caminho = filedialog.askopenfilename(
+                parent=win, title="Enviar arquivo pra ponte de armazenamento")
+            if not caminho:
+                return
+            if not self.messagebox.askyesno(
+                    "KORVIL — confirmar envio",
+                    f"Enviar pra ponte-armazenamento/ do repositório?\n\n"
+                    f"{caminho}\n\nSó sobe com teu token do cofre local. "
+                    "O arquivo local continua onde está."):
+                return
+            estado.configure(text="Enviando pra ponte…")
+
+            def faz():
+                rel, erro = ponte_armazenamento_enviar(self.config, caminho)
+                msg = erro or f"Na ponte: {rel} (baixar depois é sob demanda)."
+                self.root.after(0, lambda: (estado.configure(text=msg),
+                                            atualizar()))
+            threading.Thread(target=faz, daemon=True).start()
+
+        def liberar_guiado():
+            """Candidatos a liberar: só lista; mover p/ Lixeira KORVIL
+            (reversível) só o selecionado e com confirmação."""
+            pasta = Path.home() / "Downloads"
+            candidatos = []
+            try:
+                for p in pasta.iterdir():
+                    if p.is_file() and p.stat().st_size >= 50 * 1024 * 1024:
+                        candidatos.append(p)
+            except Exception:
+                pass
+            candidatos.sort(key=lambda p: -p.stat().st_size)
+            if not candidatos:
+                estado.configure(
+                    text="Nenhum arquivo grande (50 MB+) em Downloads pra "
+                         "sugerir. Nada foi apagado.")
+                return
+            janela = self._v95_janela("KORVIL — liberar espaço (guiado)",
+                                      "560x480")
+            self._v95_rotulo(
+                janela, "Arquivos grandes em Downloads. Seleciona e manda "
+                "pra Lixeira KORVIL (reversível, dá pra restaurar) — "
+                "nada apaga de vez aqui, e só com tua confirmação.",
+                cor="#ffb703", tamanho=9)
+            caixa = tk.Listbox(janela, bg="#07000f", fg="#f2ecff",
+                               relief="flat", font=("Segoe UI", 10), height=12)
+            caixa.pack(fill="both", expand=True, padx=14, pady=4)
+            for p in candidatos:
+                caixa.insert("end", f"{p.name}  "
+                             f"({_v95_fmt_tamanho(p.stat().st_size)})")
+
+            def mover():
+                sel = caixa.curselection()
+                if not sel:
+                    return
+                alvo = candidatos[sel[0]]
+                if not self.messagebox.askyesno(
+                        "KORVIL — confirmar",
+                        f"Mover pra Lixeira KORVIL (reversível)?\n\n{alvo}\n"
+                        f"{_v95_fmt_tamanho(alvo.stat().st_size)} liberados "
+                        "de Downloads; restaurar volta pro lugar."):
+                    return
+                item, erro = lixeira_korvil_mover(
+                    alvo, origem="ponte: liberar espaço guiado")
+                estado.configure(text=erro or (
+                    f"Movido pra Lixeira KORVIL: {item['nome']} "
+                    f"({_v95_fmt_tamanho(item['tamanho'])}). Restaurar na "
+                    "Lixeira KORVIL."))
+                janela.destroy()
+                atualizar()
+            self._v95_botao(janela, "♻ Mover selecionado pra Lixeira KORVIL",
+                            mover, cor="#762ed0")
+
+        def armazenamento_windows():
+            try:
+                if IS_WINDOWS:
+                    os.startfile("ms-settings:storagesense")
+                    estado.configure(
+                        text="Abri o Armazenamento do Windows (limpeza "
+                             "oficial dele; eu não apago nada por lá).")
+                else:
+                    estado.configure(text="Isso é do Windows; aqui não tem.")
+            except Exception as e:
+                estado.configure(text=f"Não abriu o Armazenamento ({e}).")
+
+        self._v95_botao(win, "⟳ Atualizar lista da ponte", atualizar,
+                        cor="#063b3b")
+        self._v95_botao(win, "⬇ Baixar selecionado (sob demanda)", baixar,
+                        cor="#762ed0")
+        self._v95_botao(win, "⬆ Enviar arquivo pra ponte (token do cofre)",
+                        enviar)
+        self._v95_botao(win, "🧹 Liberar espaço guiado (Downloads grandes)",
+                        liberar_guiado)
+        self._v95_botao(win, "⚙ Armazenamento do Windows (oficial)",
+                        armazenamento_windows)
+        atualizar()
+
+    def abrir_konvertor(self):
+        """K-ONVERTOR leve: comprimir arquivos escolhidos por ele."""
+        tk = self.tk
+        win = self._v95_janela(f"KORVIL — 🗜 K-ONVERTOR leve V{VERSION_CODE}",
+                               "600x640")
+        self._v95_rotulo(win, "🗜 K-ONVERTOR leve", cor="#00f5ff", tamanho=15)
+        self._v95_rotulo(
+            win, "Comprime só os arquivos que TU escolher: imagem "
+            "recomprimida (PIL, se já existir neste PC) ou zip nível 9, "
+            "com antes/depois na tela. Limite honesto: NÃO comprime o "
+            "Windows nem apps de terceiros, e arquivo já comprimido "
+            "(vídeo, zip, jpg) quase não diminui. Original só sai do "
+            "lugar com tua confirmação, pra Lixeira KORVIL (reversível).",
+            cor="#ffb703", tamanho=9)
+        lista = tk.Listbox(win, bg="#07000f", fg="#f2ecff", relief="flat",
+                           font=("Segoe UI", 10), height=8)
+        lista.pack(fill="x", padx=14, pady=4)
+        resultado = tk.Text(win, height=9, bg="#07000f", fg="#f2ecff",
+                            relief="flat", font=("Segoe UI", 10),
+                            wrap="word", state="disabled")
+        resultado.pack(fill="both", expand=True, padx=14, pady=4)
+        estado = self._v95_rotulo(win, "Escolhe os arquivos primeiro.",
+                                  cor="#00f5d4", tamanho=9)
+        escolhidos = {"caminhos": []}
+
+        def escolher():
+            from tkinter import filedialog
+            caminhos = filedialog.askopenfilenames(
+                parent=win, title="K-ONVERTOR: arquivos pra comprimir")
+            if not caminhos:
+                return
+            escolhidos["caminhos"] = list(caminhos)
+            lista.delete(0, "end")
+            for c in caminhos:
+                p = Path(c)
+                lista.insert("end", f"{p.name}  "
+                             f"({_v95_fmt_tamanho(p.stat().st_size)})")
+            estado.configure(text=f"{len(caminhos)} arquivo(s) escolhido(s).")
+
+        def mostrar(linhas):
+            resultado.configure(state="normal")
+            resultado.delete("1.0", "end")
+            resultado.insert("end", "\n".join(linhas))
+            resultado.configure(state="disabled")
+
+        def comprimir():
+            caminhos = escolhidos["caminhos"]
+            if not caminhos:
+                estado.configure(text="Escolhe os arquivos primeiro, Criador.")
+                return
+            estado.configure(text="Comprimindo…")
+
+            def faz():
+                linhas = []
+                feitos = []
+                for c in caminhos:
+                    r = konvertor_comprimir(c)
+                    if r.get("erro"):
+                        linhas.append(f"✕ {Path(c).name}: {r['erro']}")
+                        continue
+                    economia = r["antes"] - r["depois"]
+                    pct = (100 * economia // r["antes"]) if r["antes"] else 0
+                    linhas.append(
+                        f"✓ {Path(c).name}: {_v95_fmt_tamanho(r['antes'])} → "
+                        f"{_v95_fmt_tamanho(r['depois'])} "
+                        f"({'-' if economia >= 0 else '+'}{abs(pct)}%) · "
+                        f"{r['motor']}\n   {r['destino']}")
+                    feitos.append((c, r))
+
+                def pronto():
+                    mostrar(linhas)
+                    estado.configure(text="Pronto. Originais intactos por "
+                                          "enquanto.")
+                    if feitos and self.messagebox.askyesno(
+                            "KORVIL — confirmar",
+                            "Mover os ORIGINAIS pra Lixeira KORVIL "
+                            "(reversível, dá pra restaurar)?\n\n"
+                            "Os comprimidos ficam onde estão. Sem confirmar, "
+                            "nada sai do lugar."):
+                        movidos = 0
+                        for c, _r in feitos:
+                            item, _erro = lixeira_korvil_mover(
+                                c, origem="K-ONVERTOR leve")
+                            movidos += 1 if item else 0
+                        estado.configure(
+                            text=f"{movidos} original(is) na Lixeira KORVIL "
+                                 "(restaurar lá). Comprimidos prontos.")
+                        self.responder(
+                            f"🗜 K-ONVERTOR: {len(feitos)} comprimido(s), "
+                            f"{movidos} original(is) na Lixeira KORVIL "
+                            "(reversível).")
+                self.root.after(0, pronto)
+            threading.Thread(target=faz, daemon=True).start()
+
+        self._v95_botao(win, "📂 Escolher arquivos", escolher, cor="#063b3b")
+        self._v95_botao(win, "🗜 Comprimir escolhidos", comprimir,
+                        cor="#762ed0")
+
+    def abrir_lixeira_korvil(self):
+        """Lixeira KORVIL com histórico + ponte Lixeira do Windows."""
+        tk = self.tk
+        win = self._v95_janela(f"KORVIL — ♻ Lixeira KORVIL V{VERSION_CODE}",
+                               "620x680")
+        self._v95_rotulo(win, "♻ Lixeira KORVIL", cor="#00f5ff", tamanho=15)
+        self._v95_rotulo(
+            win, "Exclusões de dentro do app vêm pra cá com data/origem: "
+            "restaurar volta pro lugar original (sem sobrescrever), "
+            "reciclar/esvaziar apaga de vez só com confirmação. Ponte: "
+            "dá pra mandar arquivo pra Lixeira do Windows e abrir ela.",
+            cor="#8f86b8", tamanho=9)
+        lista = tk.Listbox(win, bg="#07000f", fg="#f2ecff", relief="flat",
+                           font=("Segoe UI", 10), height=14)
+        lista.pack(fill="both", expand=True, padx=14, pady=4)
+        estado = self._v95_rotulo(win, "", cor="#00f5d4", tamanho=9)
+        itens = {"lista": []}
+
+        def atualizar():
+            itens["lista"] = _lixeira_historico()
+            lista.delete(0, "end")
+            total = 0
+            for i in itens["lista"]:
+                total += int(i.get("tamanho") or 0)
+                lista.insert(
+                    "end", f"{str(i.get('quando', ''))[:16].replace('T', ' ')}"
+                    f" · {i.get('nome', '?')} · "
+                    f"{_v95_fmt_tamanho(i.get('tamanho', 0))} · "
+                    f"origem: {i.get('origem', '?')}")
+            estado.configure(text=(
+                f"{len(itens['lista'])} item(ns), "
+                f"{_v95_fmt_tamanho(total)} guardados na Lixeira KORVIL."
+                if itens["lista"] else "Lixeira KORVIL vazia, Criador."))
+
+        def selecionado():
+            sel = lista.curselection()
+            return itens["lista"][sel[0]] if sel else None
+
+        def restaurar():
+            item = selecionado()
+            if not item:
+                estado.configure(text="Seleciona um item primeiro.")
+                return
+            destino, erro = lixeira_korvil_restaurar(item["id"])
+            estado.configure(text=erro or f"Restaurado: {destino}")
+            atualizar()
+
+        def reciclar():
+            item = selecionado()
+            if not item:
+                estado.configure(text="Seleciona um item primeiro.")
+                return
+            if not self.messagebox.askyesno(
+                    "KORVIL — confirmar exclusão definitiva",
+                    f"Reciclar de vez (sem volta)?\n\n{item.get('nome')} · "
+                    f"{_v95_fmt_tamanho(item.get('tamanho', 0))}\n"
+                    f"Origem: {item.get('origem')} · {item.get('quando')}"):
+                return
+            ok, erro = lixeira_korvil_reciclar(item["id"])
+            estado.configure(text=erro or "Reciclado de vez.")
+            atualizar()
+
+        def esvaziar():
+            if not itens["lista"]:
+                estado.configure(text="Já está vazia, Criador.")
+                return
+            total = sum(int(i.get("tamanho") or 0) for i in itens["lista"])
+            if not self.messagebox.askyesno(
+                    "KORVIL — confirmar esvaziar",
+                    f"Esvaziar a Lixeira KORVIL de vez (sem volta)?\n\n"
+                    f"{len(itens['lista'])} item(ns), "
+                    f"{_v95_fmt_tamanho(total)} liberados."):
+                return
+            n, liberado = lixeira_korvil_esvaziar()
+            estado.configure(text=f"Esvaziada: {n} item(ns), "
+                                  f"{_v95_fmt_tamanho(liberado)} liberados.")
+            atualizar()
+
+        def mandar_windows():
+            from tkinter import filedialog
+            caminho = filedialog.askopenfilename(
+                parent=win, title="Mandar arquivo pra Lixeira do Windows")
+            if not caminho:
+                return
+            if not self.messagebox.askyesno(
+                    "KORVIL — confirmar",
+                    f"Mandar pra Lixeira do Windows?\n\n{caminho}\n\n"
+                    "Restaurar depois é pela Lixeira do Windows."):
+                return
+            ok = lixeira_windows_enviar(caminho)
+            estado.configure(text=(
+                "Foi pra Lixeira do Windows." if ok else
+                "Não consegui mandar pra Lixeira do Windows aqui "
+                "(só Windows). Posso guardar na Lixeira KORVIL pelo "
+                "K-ONVERTOR/ponte, reversível."))
+
+        def abrir_windows():
+            try:
+                if IS_WINDOWS:
+                    subprocess.Popen(["explorer.exe",
+                                      "shell:RecycleBinFolder"])
+                    estado.configure(text="Abri a Lixeira do Windows.")
+                else:
+                    estado.configure(text="Lixeira do Windows só no Windows.")
+            except Exception as e:
+                estado.configure(text=f"Não abriu ({e}).")
+
+        self._v95_botao(win, "↩ Restaurar selecionado", restaurar,
+                        cor="#063b3b")
+        self._v95_botao(win, "♻ Reciclar selecionado (definitivo, confirma)",
+                        reciclar)
+        self._v95_botao(win, "🗑 Esvaziar Lixeira KORVIL (confirma)", esvaziar,
+                        cor="#5c0a0a")
+        self._v95_botao(win, "🪟 Mandar arquivo pra Lixeira do Windows",
+                        mandar_windows)
+        self._v95_botao(win, "🪟 Abrir Lixeira do Windows", abrir_windows)
+        atualizar()
+
+    def _v95_comando(self, texto, t, por_voz):
+        """Comandos V95 no chat/voz. None = nao e comando V95."""
+        if "conexoes" in t or "redes sociais" in t or "conectar" in t:
+            return ("Central de Conexões, Criador: WhatsApp, Gmail, "
+                    "Instagram, Facebook, Threads, Messenger, YouTube, "
+                    "TikTok, Telegram, X, GitHub, Drive e Calendar. "
+                    "Conectar rápido abre o login oficial de cada uma e "
+                    "a sessão fica salva no aparelho; eu reconheço qual "
+                    "está conectada. Comando por rede (manda mensagem "
+                    "no WhatsApp, lê meu Gmail, posta no Instagram) "
+                    "sempre com tua confirmação antes de enviar/postar/"
+                    "apagar. Limite honesto: senha só nas telas "
+                    "oficiais, nunca capturo; 'para sempre' é até a "
+                    "rede expirar/revogar; nada conecta sem você logar. "
+                    "Lista em conexoes/redes.json; abre pelo painel "
+                    "V95 do index/celular.")
+        if "10 poderes" in t or "dez poderes" in t or t == "poderes":
+            return ("10 poderes nativos, Criador: 1 Kai ouvindo com tela "
+                    "apagada (permissão/assistente), 2 automação local/"
+                    "horário/bateria, 3 resumo de notificações só com "
+                    "permissão, 4 resposta automática só com tua "
+                    "aprovação (nunca envio sozinho), 5 reconhecer tela "
+                    "via acessibilidade com confirmação, 6 tradução de "
+                    "ligação/vídeo onde o Android permitir (ligação "
+                    "nativa não expõe o outro lado), 7 organizar fotos/"
+                    "arquivos sem apagar sem confirmação, 8 segurança "
+                    "golpe/link/app suspeito avisando, 9 saúde sono/"
+                    "passos/treino com sensor real, 10 casa inteligente "
+                    "só aparelho compatível conectado. No celular cada "
+                    "um mostra permissão e botão ativar; aqui é o "
+                    "espelho. Regras em poderes/dez-poderes.json.")
+        if "bateria" in t or "guardiao de bateria" in t or "carregar" in t:
+            pct, carreg = self._bateria()
+            if pct is None:
+                return ("Guardião de Bateria, Criador: neste PC não li a "
+                        "bateria agora. No celular ele monitora nível, "
+                        "saúde, temperatura e reconhece automaticamente a "
+                        "fonte conectada (tomada, USB, sem fio; solar via "
+                        "painel/carregador ligado). Limite honesto: "
+                        "software não cria energia nem carrega sem fonte "
+                        "física conectada; otimizar reduz o consumo, não "
+                        "multiplica a bateria física.")
+            modo = "extremo" if pct <= 20 else ("economia" if pct < 50 else "normal")
+            return (f"Guardião de Bateria, Criador: {pct}%, "
+                    f"{'carregando, fonte conectada reconhecida automaticamente' if carreg else 'descarregando'}, "
+                    f"modo {modo}. Regras em bateria/guardiao-bateria.json "
+                    "no repositório. Limite honesto: não carrego sem "
+                    "fonte física (tomada/USB/sem fio/solar via painel "
+                    "ligado); otimizar faz durar mais, não multiplica a "
+                    "bateria física.")
+        if any(p in t for p in ("ponte de armazenamento",
+                                "armazenamento extra",
+                                "ponte armazenamento")):
+            self.root.after(0, self.abrir_ponte_armazenamento)
+            livre, total = espaco_livre_local()
+            return (f"Abri a ponte de armazenamento, Criador. Livre neste "
+                    f"PC: {_v95_fmt_tamanho(livre)} de "
+                    f"{_v95_fmt_tamanho(total)}. Limite honesto: não "
+                    "aumenta a memória interna nem funde GitHub como "
+                    "memória — é pasta remota sob demanda.")
+        if any(p in t for p in ("konvertor", "k-onvertor", "k onvertor",
+                                "comprimir arquivo", "comprime arquivo")):
+            self.root.after(0, self.abrir_konvertor)
+            return ("Abri o K-ONVERTOR leve, Criador: escolhe os arquivos, "
+                    "eu mostro antes/depois e o original só vai pra "
+                    "Lixeira KORVIL com tua confirmação. Não comprimo "
+                    "Windows nem apps de terceiros.")
+        if "lixeira" in t:
+            self.root.after(0, self.abrir_lixeira_korvil)
+            itens = _lixeira_historico()
+            total = sum(int(i.get("tamanho") or 0) for i in itens)
+            return (f"Abri a Lixeira KORVIL, Criador: {len(itens)} "
+                    f"item(ns), {_v95_fmt_tamanho(total)} guardados, com "
+                    "data/origem, restaurar e reciclar com confirmação.")
+        m = re.match(r"^(?:traduzir|traduz|traducao|tradução)\b[:\s]*(.*)$",
+                     texto.strip(), re.I)
+        if m or t in ("tradutor", "abrir tradutor", "abrir traducao"):
+            resto = (m.group(1) if m else "").strip()
+            destino = self.config.get("traducao_destino", "en")
+            m2 = re.match(r"^(?:para|pro|pra)\s+(\S+)\s*[:\-]?\s+(.+)$",
+                          resto, re.I)
+            if m2 and normalizar(m2.group(1)) in NOMES_IDIOMA_PT:
+                destino = NOMES_IDIOMA_PT[normalizar(m2.group(1))]
+                resto = m2.group(2).strip()
+            else:
+                m3 = re.match(r"^(.+?)\s+(?:para|pro|pra)\s+(\S+)$",
+                              resto, re.I)
+                if m3 and normalizar(m3.group(2)) in NOMES_IDIOMA_PT:
+                    destino = NOMES_IDIOMA_PT[normalizar(m3.group(2))]
+                    resto = m3.group(1).strip()
+            if not resto:
+                self.root.after(0, self.abrir_traducao)
+                return ("Abri a tradução, Criador: escolhe teu idioma e o "
+                        "destino, digita ou fala, e eu respondo texto + "
+                        "voz no destino. Ou fala: traduzir <frase> para "
+                        "inglês.")
+            origem = self.config.get("traducao_origem", "pt")
+            traduzido, motor = traduzir_texto(
+                self.config, resto, origem, destino)
+            if traduzido is None:
+                return motor
+            self.falar_idioma(traduzido, _v95_cultura(destino))
+            return f"🌐 {origem}→{destino}: {traduzido}  (motor: {motor})"
+        return None
+
     # ---------- baixar completo / copiar código (sempre visíveis) ----------
     def abrir_codigo_korvil(self):
         """Campo da senha do "Kai, desbloquear tela" no PC: numeros,
@@ -3845,8 +5135,27 @@ class KaiPC:
             else:
                 self.responder("Senha diferente, Criador. Nao abri. Fala: Kai, desbloquear tela, de novo.", falar=por_voz)
             return
+        # V95: falar e traduzir (botao na janela de traducao)
+        if getattr(self, "_v95_ouvir_traduzir", False):
+            self._v95_ouvir_traduzir = False
+            _origem = self.config.get("traducao_origem", "pt")
+            _destino = self.config.get("traducao_destino", "en")
+            _trad, _motor = traduzir_texto(self.config, texto, _origem, _destino)
+            if _trad is None:
+                self.responder(_motor, falar=por_voz)
+            else:
+                self.responder(f"🌐 {_origem}→{_destino}: {_trad}")
+                self.falar_idioma(_trad, _v95_cultura(_destino))
+            return
         # V71: tudo que falar/digitar pro Kai sincroniza sozinho.
         _ponte_registrar_automatico(self.config, texto)
+        # V95: traducao ligada + origem != pt: entendo no idioma dele
+        if (self.config.get("traducao_ativa", False)
+                and self.config.get("traducao_origem", "pt") not in ("pt", "auto")):
+            _trad, _motor = traduzir_texto(
+                self.config, texto, self.config["traducao_origem"], "pt")
+            if _trad:
+                texto = _trad
         self.set_estado("executando")
         t = normalizar(texto)
         resp = None
@@ -3858,10 +5167,22 @@ class KaiPC:
             resp = f"Deu erro aqui, Criador: {e}"
         finally:
             self.set_estado("aguardando")
-        if resp:
-            self.responder(resp, falar=por_voz)
+        if resp and isinstance(resp, str):
+            # V95: traducao ligada -> texto + voz no idioma destino
+            _destino = self.config.get("traducao_destino", "en")
+            if self.config.get("traducao_ativa", False) and _destino != "pt":
+                _trad, _motor = traduzir_texto(self.config, resp, "pt", _destino)
+                if _trad:
+                    self.responder(_trad)
+                    self.falar_idioma(_trad, _v95_cultura(_destino))
+                else:
+                    self.responder(resp + "\n(" + _motor + ")", falar=por_voz)
+            else:
+                self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        _v95=self._v95_comando(texto,t,por_voz)
+        if _v95: return _v95
         _cr=creditos_responder(self.config,texto)
         if _cr: return _cr
         _po=ponte_responder(self.config,texto)
@@ -3970,7 +5291,9 @@ class KaiPC:
         if t in ("ajuda", "o que voce faz", "comandos"):
             return ("Posso: abrir app/site pelo nome (\"abrir youtube\", \"abrir calculadora\"), "
                     "pesquisar no Google, volume/mudo, play/pause, bloquear a tela, "
-                    "captura de tela, horas/data, minimizar o chat, baixar o arquivo "
+                    "captura de tela, horas/data, minimizar o chat, tradução todos os "
+                    "idiomas (\"traduzir ... para inglês\"), ponte de armazenamento, "
+                    "K-ONVERTOR leve, Lixeira KORVIL, baixar o arquivo "
                     "completo, copiar o código completo e verificar atualização. "
                     "Chamando \"Kai\" por voz eu acordo com bip. "
                     "Para respostas de IA completas, cole uma vez no chat: "

@@ -1,0 +1,863 @@
+{
+ "nome": "KORVIL — pacotes de tradução de todos os idiomas",
+ "versao": "V95 (10.4-korvil)",
+ "total_idiomas": 122,
+ "uso": "Botão 🌐 no teclado/chat: escolher idioma que fala/digita e idioma destino; responde em texto e fala em voz traduzido (TTS no idioma destino).",
+ "limite_honesto": "Frases da interface traduzidas nos idiomas principais; nos demais, frases base em português até traduzir o pacote. Texto livre traduz pelo motor online (precisa de internet); chave de API, se usar, fica só no cofre do aparelho, nunca no repositório.",
+ "idiomas": [
+  {
+   "codigo": "pt",
+   "nome_pt": "Português",
+   "voz": "pt-BR",
+   "arquivo": "pt.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "en",
+   "nome_pt": "Inglês",
+   "voz": "en-US",
+   "arquivo": "en.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "es",
+   "nome_pt": "Espanhol",
+   "voz": "es-ES",
+   "arquivo": "es.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "fr",
+   "nome_pt": "Francês",
+   "voz": "fr-FR",
+   "arquivo": "fr.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "de",
+   "nome_pt": "Alemão",
+   "voz": "de-DE",
+   "arquivo": "de.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "it",
+   "nome_pt": "Italiano",
+   "voz": "it-IT",
+   "arquivo": "it.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "nl",
+   "nome_pt": "Holandês",
+   "voz": "nl-NL",
+   "arquivo": "nl.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ru",
+   "nome_pt": "Russo",
+   "voz": "ru-RU",
+   "arquivo": "ru.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "uk",
+   "nome_pt": "Ucraniano",
+   "voz": "uk-UA",
+   "arquivo": "uk.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "pl",
+   "nome_pt": "Polonês",
+   "voz": "pl-PL",
+   "arquivo": "pl.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "cs",
+   "nome_pt": "Tcheco",
+   "voz": "cs-CZ",
+   "arquivo": "cs.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sk",
+   "nome_pt": "Eslovaco",
+   "voz": "sk-SK",
+   "arquivo": "sk.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "hu",
+   "nome_pt": "Húngaro",
+   "voz": "hu-HU",
+   "arquivo": "hu.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ro",
+   "nome_pt": "Romeno",
+   "voz": "ro-RO",
+   "arquivo": "ro.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "bg",
+   "nome_pt": "Búlgaro",
+   "voz": "bg-BG",
+   "arquivo": "bg.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "el",
+   "nome_pt": "Grego",
+   "voz": "el-GR",
+   "arquivo": "el.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "tr",
+   "nome_pt": "Turco",
+   "voz": "tr-TR",
+   "arquivo": "tr.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ar",
+   "nome_pt": "Árabe",
+   "voz": "ar-SA",
+   "arquivo": "ar.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "he",
+   "nome_pt": "Hebraico",
+   "voz": "he-IL",
+   "arquivo": "he.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "fa",
+   "nome_pt": "Persa",
+   "voz": "fa-IR",
+   "arquivo": "fa.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ur",
+   "nome_pt": "Urdu",
+   "voz": "ur-PK",
+   "arquivo": "ur.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "hi",
+   "nome_pt": "Hindi",
+   "voz": "hi-IN",
+   "arquivo": "hi.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "bn",
+   "nome_pt": "Bengali",
+   "voz": "bn-IN",
+   "arquivo": "bn.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ta",
+   "nome_pt": "Tâmil",
+   "voz": "ta-IN",
+   "arquivo": "ta.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "te",
+   "nome_pt": "Telugu",
+   "voz": "te-IN",
+   "arquivo": "te.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mr",
+   "nome_pt": "Marata",
+   "voz": "mr-IN",
+   "arquivo": "mr.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "gu",
+   "nome_pt": "Gujarati",
+   "voz": "gu-IN",
+   "arquivo": "gu.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "pa",
+   "nome_pt": "Punjabi",
+   "voz": "pa-IN",
+   "arquivo": "pa.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "kn",
+   "nome_pt": "Canarês",
+   "voz": "kn-IN",
+   "arquivo": "kn.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ml",
+   "nome_pt": "Malaiala",
+   "voz": "ml-IN",
+   "arquivo": "ml.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "zh",
+   "nome_pt": "Chinês (simplificado)",
+   "voz": "zh-CN",
+   "arquivo": "zh.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "zh-TW",
+   "nome_pt": "Chinês (tradicional)",
+   "voz": "zh-TW",
+   "arquivo": "zh-TW.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ja",
+   "nome_pt": "Japonês",
+   "voz": "ja-JP",
+   "arquivo": "ja.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "ko",
+   "nome_pt": "Coreano",
+   "voz": "ko-KR",
+   "arquivo": "ko.json",
+   "frases_traduzidas": true
+  },
+  {
+   "codigo": "vi",
+   "nome_pt": "Vietnamita",
+   "voz": "vi-VN",
+   "arquivo": "vi.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "th",
+   "nome_pt": "Tailandês",
+   "voz": "th-TH",
+   "arquivo": "th.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "id",
+   "nome_pt": "Indonésio",
+   "voz": "id-ID",
+   "arquivo": "id.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ms",
+   "nome_pt": "Malaio",
+   "voz": "ms-MY",
+   "arquivo": "ms.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "tl",
+   "nome_pt": "Tagalo/Filipino",
+   "voz": "fil-PH",
+   "arquivo": "tl.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sw",
+   "nome_pt": "Suaíli",
+   "voz": "sw-KE",
+   "arquivo": "sw.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "am",
+   "nome_pt": "Amárico",
+   "voz": "am-ET",
+   "arquivo": "am.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ha",
+   "nome_pt": "Hauçá",
+   "voz": "ha-NG",
+   "arquivo": "ha.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "yo",
+   "nome_pt": "Iorubá",
+   "voz": "yo-NG",
+   "arquivo": "yo.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ig",
+   "nome_pt": "Igbo",
+   "voz": "ig-NG",
+   "arquivo": "ig.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "zu",
+   "nome_pt": "Zulu",
+   "voz": "zu-ZA",
+   "arquivo": "zu.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "xh",
+   "nome_pt": "Xhosa",
+   "voz": "xh-ZA",
+   "arquivo": "xh.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "af",
+   "nome_pt": "Africâner",
+   "voz": "af-ZA",
+   "arquivo": "af.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sv",
+   "nome_pt": "Sueco",
+   "voz": "sv-SE",
+   "arquivo": "sv.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "no",
+   "nome_pt": "Norueguês",
+   "voz": "nb-NO",
+   "arquivo": "no.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "da",
+   "nome_pt": "Dinamarquês",
+   "voz": "da-DK",
+   "arquivo": "da.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "fi",
+   "nome_pt": "Finlandês",
+   "voz": "fi-FI",
+   "arquivo": "fi.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "is",
+   "nome_pt": "Islandês",
+   "voz": "is-IS",
+   "arquivo": "is.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "et",
+   "nome_pt": "Estoniano",
+   "voz": "et-EE",
+   "arquivo": "et.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "lv",
+   "nome_pt": "Letão",
+   "voz": "lv-LV",
+   "arquivo": "lv.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "lt",
+   "nome_pt": "Lituano",
+   "voz": "lt-LT",
+   "arquivo": "lt.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "hr",
+   "nome_pt": "Croata",
+   "voz": "hr-HR",
+   "arquivo": "hr.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sr",
+   "nome_pt": "Sérvio",
+   "voz": "sr-RS",
+   "arquivo": "sr.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "bs",
+   "nome_pt": "Bósnio",
+   "voz": "bs-BA",
+   "arquivo": "bs.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sl",
+   "nome_pt": "Esloveno",
+   "voz": "sl-SI",
+   "arquivo": "sl.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mk",
+   "nome_pt": "Macedônio",
+   "voz": "mk-MK",
+   "arquivo": "mk.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sq",
+   "nome_pt": "Albanês",
+   "voz": "sq-AL",
+   "arquivo": "sq.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "hy",
+   "nome_pt": "Armênio",
+   "voz": "hy-AM",
+   "arquivo": "hy.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ka",
+   "nome_pt": "Georgiano",
+   "voz": "ka-GE",
+   "arquivo": "ka.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "az",
+   "nome_pt": "Azeri",
+   "voz": "az-AZ",
+   "arquivo": "az.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "kk",
+   "nome_pt": "Cazaque",
+   "voz": "kk-KZ",
+   "arquivo": "kk.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "uz",
+   "nome_pt": "Uzbeque",
+   "voz": "uz-UZ",
+   "arquivo": "uz.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ky",
+   "nome_pt": "Quirguiz",
+   "voz": "ky-KG",
+   "arquivo": "ky.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "tg",
+   "nome_pt": "Tadjique",
+   "voz": "tg-TJ",
+   "arquivo": "tg.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mn",
+   "nome_pt": "Mongol",
+   "voz": "mn-MN",
+   "arquivo": "mn.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ne",
+   "nome_pt": "Nepalês",
+   "voz": "ne-NP",
+   "arquivo": "ne.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "si",
+   "nome_pt": "Cingalês",
+   "voz": "si-LK",
+   "arquivo": "si.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "km",
+   "nome_pt": "Khmer",
+   "voz": "km-KH",
+   "arquivo": "km.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "lo",
+   "nome_pt": "Laosiano",
+   "voz": "lo-LA",
+   "arquivo": "lo.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "my",
+   "nome_pt": "Birmanês",
+   "voz": "my-MM",
+   "arquivo": "my.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ps",
+   "nome_pt": "Pachto",
+   "voz": "ps-AF",
+   "arquivo": "ps.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ku",
+   "nome_pt": "Curdo",
+   "voz": "ku-TR",
+   "arquivo": "ku.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ca",
+   "nome_pt": "Catalão",
+   "voz": "ca-ES",
+   "arquivo": "ca.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "eu",
+   "nome_pt": "Basco",
+   "voz": "eu-ES",
+   "arquivo": "eu.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "gl",
+   "nome_pt": "Galego",
+   "voz": "gl-ES",
+   "arquivo": "gl.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "cy",
+   "nome_pt": "Galês",
+   "voz": "cy-GB",
+   "arquivo": "cy.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ga",
+   "nome_pt": "Irlandês",
+   "voz": "ga-IE",
+   "arquivo": "ga.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mt",
+   "nome_pt": "Maltês",
+   "voz": "mt-MT",
+   "arquivo": "mt.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "lb",
+   "nome_pt": "Luxemburguês",
+   "voz": "lb-LU",
+   "arquivo": "lb.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ht",
+   "nome_pt": "Crioulo haitiano",
+   "voz": "ht-HT",
+   "arquivo": "ht.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "la",
+   "nome_pt": "Latim",
+   "voz": "la",
+   "arquivo": "la.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "eo",
+   "nome_pt": "Esperanto",
+   "voz": "eo",
+   "arquivo": "eo.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "haw",
+   "nome_pt": "Havaiano",
+   "voz": "haw-US",
+   "arquivo": "haw.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mi",
+   "nome_pt": "Maori",
+   "voz": "mi-NZ",
+   "arquivo": "mi.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sm",
+   "nome_pt": "Samoano",
+   "voz": "sm-WS",
+   "arquivo": "sm.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "st",
+   "nome_pt": "Soto",
+   "voz": "st-ZA",
+   "arquivo": "st.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sn",
+   "nome_pt": "Shona",
+   "voz": "sn-ZW",
+   "arquivo": "sn.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "so",
+   "nome_pt": "Somali",
+   "voz": "so-SO",
+   "arquivo": "so.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "su",
+   "nome_pt": "Sundanês",
+   "voz": "su-ID",
+   "arquivo": "su.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "jw",
+   "nome_pt": "Javanês",
+   "voz": "jv-ID",
+   "arquivo": "jw.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mg",
+   "nome_pt": "Malgaxe",
+   "voz": "mg-MG",
+   "arquivo": "mg.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ny",
+   "nome_pt": "Chichewa",
+   "voz": "ny-MW",
+   "arquivo": "ny.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "rw",
+   "nome_pt": "Quiniaruanda",
+   "voz": "rw-RW",
+   "arquivo": "rw.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "gd",
+   "nome_pt": "Gaélico escocês",
+   "voz": "gd-GB",
+   "arquivo": "gd.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "co",
+   "nome_pt": "Corso",
+   "voz": "co-FR",
+   "arquivo": "co.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "fy",
+   "nome_pt": "Frísio",
+   "voz": "fy-NL",
+   "arquivo": "fy.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "yi",
+   "nome_pt": "Iídiche",
+   "voz": "yi",
+   "arquivo": "yi.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sa",
+   "nome_pt": "Sânscrito",
+   "voz": "sa-IN",
+   "arquivo": "sa.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "or",
+   "nome_pt": "Oriá",
+   "voz": "or-IN",
+   "arquivo": "or.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "as",
+   "nome_pt": "Assamês",
+   "voz": "as-IN",
+   "arquivo": "as.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sd",
+   "nome_pt": "Sindi",
+   "voz": "sd-PK",
+   "arquivo": "sd.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ug",
+   "nome_pt": "Uigur",
+   "voz": "ug-CN",
+   "arquivo": "ug.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "bo",
+   "nome_pt": "Tibetano",
+   "voz": "bo-CN",
+   "arquivo": "bo.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "dz",
+   "nome_pt": "Dzongkha",
+   "voz": "dz-BT",
+   "arquivo": "dz.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ti",
+   "nome_pt": "Tigrínia",
+   "voz": "ti-ER",
+   "arquivo": "ti.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "tt",
+   "nome_pt": "Tártaro",
+   "voz": "tt-RU",
+   "arquivo": "tt.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ba",
+   "nome_pt": "Basquir",
+   "voz": "ba-RU",
+   "arquivo": "ba.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "cv",
+   "nome_pt": "Chuvache",
+   "voz": "cv-RU",
+   "arquivo": "cv.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ce",
+   "nome_pt": "Checheno",
+   "voz": "ce-RU",
+   "arquivo": "ce.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "sah",
+   "nome_pt": "Iacuto",
+   "voz": "sah-RU",
+   "arquivo": "sah.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "mhr",
+   "nome_pt": "Mari",
+   "voz": "mhr-RU",
+   "arquivo": "mhr.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "udm",
+   "nome_pt": "Udmurte",
+   "voz": "udm-RU",
+   "arquivo": "udm.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "os",
+   "nome_pt": "Osseta",
+   "voz": "os-RU",
+   "arquivo": "os.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "av",
+   "nome_pt": "Avar",
+   "voz": "av-RU",
+   "arquivo": "av.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "kbd",
+   "nome_pt": "Cabardiano",
+   "voz": "kbd-RU",
+   "arquivo": "kbd.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "gn",
+   "nome_pt": "Guarani",
+   "voz": "gn-PY",
+   "arquivo": "gn.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "qu",
+   "nome_pt": "Quíchua",
+   "voz": "qu-PE",
+   "arquivo": "qu.json",
+   "frases_traduzidas": false
+  },
+  {
+   "codigo": "ay",
+   "nome_pt": "Aimará",
+   "voz": "ay-BO",
+   "arquivo": "ay.json",
+   "frases_traduzidas": false
+  }
+ ]
+}

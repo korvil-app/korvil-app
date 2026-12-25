@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KORVIL — Setup V94</title>
+<title>KORVIL — Setup V95</title>
 <meta name="theme-color" content="#000000">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -34,7 +34,7 @@ button:disabled{opacity:.55;cursor:wait}
 </head>
 <body>
 <h1>KORVIL</h1>
-<p class="sub" id="versao">Setup V94 · instala e atualiza por cima, sem desinstalar</p>
+<p class="sub" id="versao">Setup V95 · instala e atualiza por cima, sem desinstalar</p>
 <div class="botoes">
 <button type="button" id="btnCelular" aria-label="Celular">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
@@ -49,7 +49,7 @@ Computador<small id="subComputador">Versão Windows</small>
 <script>
 (function(){
 'use strict';
-/* KORVIL Setup V94 — SÓ Celular e Computador.
+/* KORVIL Setup V95 — SÓ Celular e Computador.
    PC: Computador baixa/atualiza só Windows, nunca APK.
    Celular: Celular baixa/atualiza só APK, nunca Windows.
    Botão do outro aparelho: não baixa nada, só instrução curta.
@@ -79,9 +79,9 @@ document.getElementById('subCelular').textContent=aparelho==='celular'?'Este apa
 document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · Windows':'Outro aparelho';
 
 /* padrões V94 (manifestos podem apontar arquivo/hash novos) */
-var cfg={versionCode:94,
- celular:{arquivo:'../apk/telinha/korvil-v94.apk',b64:'../apk/telinha/korvil-v94.apk.b64'},
- computador:{arquivo:'../computador/korvil-kai-computador-v94.zip',b64:'../computador/korvil-kai-computador-v94.zip.b64'}};
+var cfg={versionCode:95,
+ celular:{arquivo:'../apk/telinha/korvil-v95.apk',b64:'../apk/telinha/korvil-v95.apk.b64'},
+ computador:{arquivo:'../computador/korvil-kai-computador-v95.zip',b64:'../computador/korvil-kai-computador-v95.zip.b64'}};
 function aplicar(m,base){
  if(!m)return;
  var v=m.versionCode||(m.celular&&m.celular.versionCode)||(m.computador&&m.computador.versionCode);

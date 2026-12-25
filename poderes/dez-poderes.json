@@ -1,0 +1,17 @@
+{
+  "nome": "KORVIL — 10 poderes nativos (V95)",
+  "versao": "V95 (10.4-korvil)",
+  "regra": "Tudo nativo direto no celular, espelhado no PC/index onde fizer sentido, um index só. Nada age sozinho sem permissão/confirmação do dono onde indicado.",
+  "poderes": [
+    {"n":1,"nome":"Kai ouvindo com tela apagada","como":"Tile/voz prioridade e assistente do Android, como já definido","limite":"Depende de permissão de microfone/assistente e das regras do Android para escuta em segundo plano"},
+    {"n":2,"nome":"Automação por local, horário e bateria","como":"Regras locais no aparelho","limite":"Local só com permissão de localização"},
+    {"n":3,"nome":"IA resumindo notificações e mensagens","como":"Leitura de notificações só com permissão dele, resumo no aparelho","limite":"Sem permissão, não lê nada; dados ficam no aparelho"},
+    {"n":4,"nome":"Resposta automática inteligente","como":"Rascunho gerado para ele aprovar","limite":"Nunca envia sozinho sem aprovação dele"},
+    {"n":5,"nome":"Reconhecimento de tela para agir nos apps","como":"Acessibilidade, só com permissão","limite":"Confirmação dele antes de agir em outro app"},
+    {"n":6,"nome":"Tradução de ligação e vídeo ao vivo","como":"Legenda/voz do áudio que o Android permitir capturar, com consentimento","limite":"Ligação nativa não expõe o áudio do outro lado para apps comuns"},
+    {"n":7,"nome":"Organização automática de fotos e arquivos","como":"Proposta por data/tipo/pasta para ele aprovar","limite":"Não apaga nem move sem confirmação"},
+    {"n":8,"nome":"Segurança contra golpe, link e app suspeito","como":"Heurística local e aviso","limite":"Avisa; não bloqueia/apaga sozinho sem ele"},
+    {"n":9,"nome":"Saúde: sono, passos, treino e lembretes","como":"Sensores e permissões reais do aparelho","limite":"Sem sensor/permissão, não inventa dado"},
+    {"n":10,"nome":"Casa inteligente por voz: luz, TV e tomadas","como":"Descoberta local e comandos só para aparelho compatível que ele conectar","limite":"Sem aparelho compatível conectado, não inventa controle"}
+  ]
+}

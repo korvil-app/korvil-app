@@ -1,0 +1,99 @@
+{
+ "nome": "KORVIL — Central de Conexões (redes sociais e serviços)",
+ "versao": "V95 (10.4-korvil)",
+ "regra": "Conectar rápido abre o login oficial de cada rede; sessão salva no aparelho/cofre para não pedir de novo; reconhecimento automático de qual rede/conta está conectada; comandos de tarefas por rede sempre com confirmação do dono antes de enviar/postar/apagar.",
+ "limite_honesto": "Login/senha só nas telas oficiais, nunca capturar senha. 'Para sempre' = sessão salva até a rede expirar ou revogar. Cada rede só libera o que a API/permissão dela permite. Nada conecta a conta dele sem ele fazer o login.",
+ "redes": [
+  {
+   "id": "whatsapp",
+   "nome": "WhatsApp",
+   "login_oficial": "https://web.whatsapp.com/",
+   "pacote_android": "com.whatsapp",
+   "comandos_exemplo": "manda mensagem no WhatsApp para …: …"
+  },
+  {
+   "id": "gmail",
+   "nome": "Gmail",
+   "login_oficial": "https://mail.google.com/",
+   "pacote_android": "com.google.android.gm",
+   "comandos_exemplo": "lê meu Gmail / manda e-mail para …"
+  },
+  {
+   "id": "instagram",
+   "nome": "Instagram",
+   "login_oficial": "https://www.instagram.com/accounts/login/",
+   "pacote_android": "com.instagram.android",
+   "comandos_exemplo": "posta no Instagram / abre meu Instagram"
+  },
+  {
+   "id": "facebook",
+   "nome": "Facebook",
+   "login_oficial": "https://www.facebook.com/login/",
+   "pacote_android": "com.facebook.katana",
+   "comandos_exemplo": "posta no Facebook / abre meu Facebook"
+  },
+  {
+   "id": "threads",
+   "nome": "Threads",
+   "login_oficial": "https://www.threads.net/login",
+   "pacote_android": "com.instagram.barcelona",
+   "comandos_exemplo": "posta no Threads"
+  },
+  {
+   "id": "messenger",
+   "nome": "Messenger",
+   "login_oficial": "https://www.messenger.com/login/",
+   "pacote_android": "com.facebook.orca",
+   "comandos_exemplo": "manda mensagem no Messenger para …"
+  },
+  {
+   "id": "youtube",
+   "nome": "YouTube",
+   "login_oficial": "https://www.youtube.com/",
+   "pacote_android": "com.google.android.youtube",
+   "comandos_exemplo": "abre o YouTube / procura … no YouTube"
+  },
+  {
+   "id": "tiktok",
+   "nome": "TikTok",
+   "login_oficial": "https://www.tiktok.com/login",
+   "pacote_android": "com.zhiliaoapp.musically",
+   "comandos_exemplo": "abre meu TikTok / posta no TikTok"
+  },
+  {
+   "id": "telegram",
+   "nome": "Telegram",
+   "login_oficial": "https://web.telegram.org/",
+   "pacote_android": "org.telegram.messenger",
+   "comandos_exemplo": "manda mensagem no Telegram para …"
+  },
+  {
+   "id": "x",
+   "nome": "X",
+   "login_oficial": "https://x.com/login",
+   "pacote_android": "com.twitter.android",
+   "comandos_exemplo": "posta no X / abre meu X"
+  },
+  {
+   "id": "github",
+   "nome": "GitHub",
+   "login_oficial": "https://github.com/login",
+   "pacote_android": "com.github.android",
+   "comandos_exemplo": "abre meu GitHub / vê meus repositórios"
+  },
+  {
+   "id": "google-drive",
+   "nome": "Google Drive",
+   "login_oficial": "https://drive.google.com/",
+   "pacote_android": "com.google.android.apps.docs",
+   "comandos_exemplo": "abre meu Drive / procura … no Drive"
+  },
+  {
+   "id": "google-calendar",
+   "nome": "Google Calendar",
+   "login_oficial": "https://calendar.google.com/",
+   "pacote_android": "com.google.android.calendar",
+   "comandos_exemplo": "lê minha agenda / marca … na agenda"
+  }
+ ]
+}
