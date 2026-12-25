@@ -11,24 +11,24 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 71,
-    "versionName": "8.0-korvil",
+    "versionCode": 72,
+    "versionName": "8.1-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v71.apk.b64",
-    "sha256_apk": "98bcbd3f84438e252d4756eeefb4ebffeba769be65af65504bbd5d2578ec81fa",
+    "apk_b64": "korvil-v72.apk.b64",
+    "sha256_apk": "c1272e0693be5a1439413848f54800ec43828f56de952540132065bf51668a99",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 71,
-    "versionName": "8.0-korvil",
+    "versionCode": 72,
+    "versionName": "8.1-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v71.zip",
-    "sha256_zip": "6b5cdd8c0140e0712ab56f8f83071aa8629a76ea5f7881420ad72ff17ab3efb9",
-    "configurado": "KORVIL V71 celular+PC Tudo que falar pro Kai sincroniza sozinho na ponte: voz e chat digitado entram automatico na fila, sincronizam celular/PC pela Mesh e vao pro arquivo versoes/ponte/comandos.txt do repositorio (token GitHub do dono so no cofre do aparelho) - nao precisa falar 'manda pro K-A.I' nem explicar pra passar; o K-A.I le, entende, executa e responde em respostas.txt ('Kai, respostas da ponte'). As APIs que ele ja colocou (chaves no cofre) continuam em uso pelo Kai junto do offline; nenhuma API inventada. Senha/chave/token/codigo e confirmacao curta nunca sincronizam. Mesma assinatura, por cima, preserva config/chaves/cofre.",
+    "zip": "korvil-kai-computador-v72.zip",
+    "sha256_zip": "6cdd92c6ccf4df814ff75a6ee60a2285a4386e3c2b20b9832b51d270e88abd5b",
+    "configurado": "KORVIL V72 celular+PC Aviso destacado aos 80% dos creditos de cada conta do site (Kai, Sistema K, KORVIL, K-TP e as novas que ele criar): notificacao fixa de alta prioridade no celular e aviso destacado no PC, fica ate ele confirmar ou renovar. Troca de conta NUNCA sozinho: so depois de 'Kai, confirma trocar conta', ai registra a passagem na ponte pra proxima conta executar e abre pra ele entrar (login/senha dele, nunca capturados). Contas interligadas salvas ('Kai, mostra as contas interligadas'), adicionar outra direto pelo Kai com login Google escolhendo o e-mail no celular e salvando so nome/e-mail (PC: abre login Google e ele fala o e-mail). Todas interligadas entre si so pelo Kai, automatico, sem configurar individual; permissao uma vez no Kai, salva pra sempre. Kai confere versoes/ponte/creditos.txt sozinho (K-A.I de cada conta escreve conta|pct) e sincroniza celular/PC pela Mesh. Honesto: Kai nao le creditos do site sozinho, sem API disso. Mesma assinatura, por cima, preserva config/chaves/cofre.",
     "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
@@ -43,7 +43,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 71
+    "versionCode_sincronizado": 72
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -51,7 +51,7 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   },
-  "versionCode": 71,
-  "versionName": "8.0-korvil",
-  "notas": "KORVIL V71 celular+PC Tudo que falar pro Kai sincroniza sozinho na ponte: voz e chat digitado entram automatico na fila, sincronizam celular/PC pela Mesh e vao pro arquivo versoes/ponte/comandos.txt do repositorio (token GitHub do dono so no cofre do aparelho) - nao precisa falar 'manda pro K-A.I' nem explicar pra passar; o K-A.I le, entende, executa e responde em respostas.txt ('Kai, respostas da ponte'). As APIs que ele ja colocou (chaves no cofre) continuam em uso pelo Kai junto do offline; nenhuma API inventada. Senha/chave/token/codigo e confirmacao curta nunca sincronizam. Mesma assinatura, por cima, preserva config/chaves/cofre."
+  "versionCode": 72,
+  "versionName": "8.1-korvil",
+  "notas": "KORVIL V72 celular+PC Aviso destacado aos 80% dos creditos de cada conta do site (Kai, Sistema K, KORVIL, K-TP e as novas que ele criar): notificacao fixa de alta prioridade no celular e aviso destacado no PC, fica ate ele confirmar ou renovar. Troca de conta NUNCA sozinho: so depois de 'Kai, confirma trocar conta', ai registra a passagem na ponte pra proxima conta executar e abre pra ele entrar (login/senha dele, nunca capturados). Contas interligadas salvas ('Kai, mostra as contas interligadas'), adicionar outra direto pelo Kai com login Google escolhendo o e-mail no celular e salvando so nome/e-mail (PC: abre login Google e ele fala o e-mail). Todas interligadas entre si so pelo Kai, automatico, sem configurar individual; permissao uma vez no Kai, salva pra sempre. Kai confere versoes/ponte/creditos.txt sozinho (K-A.I de cada conta escreve conta|pct) e sincroniza celular/PC pela Mesh. Honesto: Kai nao le creditos do site sozinho, sem API disso. Mesma assinatura, por cima, preserva config/chaves/cofre."
 }

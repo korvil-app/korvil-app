@@ -1555,6 +1555,9 @@ public class OverlayService extends Service {
                 ultimaHoraResumo = horaCheia;
                 notificarResumoHora();
             }
+            // V72: confere creditos das contas (80% = aviso destacado fixo)
+            CreditosContas.verificarArquivo(this);
+            CreditosContas.mostrarDestacado(this);
             if (minuto == 30) {
                 // De 30 em 30 minutos: o que esta fazendo aparece
                 // so no widget da tela inicial, sem menu/notificacao.

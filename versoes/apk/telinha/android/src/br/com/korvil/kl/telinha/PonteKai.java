@@ -2,8 +2,8 @@ package br.com.korvil.kl.telinha;
 import android.content.*;
 import org.json.*;
 import java.util.*;
-/** V71 Ponte Kai -> K-A.I (aqui no chat).
- * V71: TUDO que o dono fala/digita pro Kai sincroniza SOZINHO nesta
+/** V72 Ponte Kai -> K-A.I (aqui no chat).
+ * V72: TUDO que o dono fala/digita pro Kai sincroniza SOZINHO nesta
  * ponte (fila local + Mesh celular/PC + arquivo comandos.txt no repo
  * quando o token GitHub esta no cofre) - nao precisa falar "manda pro
  * K-A.I" nem explicar pra passar. O K-A.I le o arquivo, entende e
@@ -29,13 +29,13 @@ final class PonteKai{
   salvar(c,f);}
  private static int pendentes(JSONArray f){int n=0;for(int i=0;i<f.length();i++){JSONObject o=f.optJSONObject(i);
   if(o!=null&&!"concluido".equals(o.optString("estado")))n++;}return n;}
- private static String textoFila(Context c){JSONArray f=fila(c);StringBuilder s=new StringBuilder("Comandos pro K-A.I (ponte Kai V71):\n");
+ private static String textoFila(Context c){JSONArray f=fila(c);StringBuilder s=new StringBuilder("Comandos pro K-A.I (ponte Kai V72):\n");
   int n=0;for(int i=0;i<f.length();i++){JSONObject o=f.optJSONObject(i);if(o==null||"concluido".equals(o.optString("estado")))continue;
    s.append(++n).append(". [").append(o.optString("origem")).append("] ").append(o.optString("texto")).append("\n");}
   return n==0?"Fila do K-A.I vazia, Criador.":s.toString().trim();}
 
 
- // ---- V71: sincroniza automatico tudo que falar pro Kai ----
+ // ---- V72: sincroniza automatico tudo que falar pro Kai ----
  private static boolean sensivel(String f,String original){
   if(f.contains("senha")||f.contains("chave")||f.contains("token")
    ||f.contains("desbloquear")||f.contains("codigo korvil")
@@ -64,7 +64,7 @@ final class PonteKai{
    salvar(c,fila);enviarRepo(c);return true;
   }catch(Exception e){return false;}}
 
- // ---- V71: ponte arquivo texto no repositorio (tipo chat) ----
+ // ---- V72: ponte arquivo texto no repositorio (tipo chat) ----
  // Kai escreve comandos em versoes/ponte/comandos.txt no repo dele;
  // o K-A.I daqui le esse arquivo, executa e responde em respostas.txt.
  // Token GitHub: so do cofre do aparelho (caixa de chaves), nunca no
@@ -110,7 +110,7 @@ final class PonteKai{
      .append("] [").append(o.optString("origem")).append("] ").append(o.optString("id"))
      .append(" | pendente | ").append(semSegredo(o.optString("texto")).replace("\n"," ")).append("\n");add++;}
    if(add==0)return;
-   JSONObject corpo=new JSONObject().put("message","Kai: comandos ponte V71")
+   JSONObject corpo=new JSONObject().put("message","Kai: comandos ponte V72")
     .put("content",android.util.Base64.encodeToString(novo.toString().getBytes("UTF-8"),android.util.Base64.NO_WRAP));
    if(sha!=null)corpo.put("sha",sha);
    http("PUT",api,token,corpo.toString());
@@ -125,6 +125,12 @@ final class PonteKai{
   String[] ls=out[0].trim().split("\n");StringBuilder s=new StringBuilder("Respostas do K-A.I na ponte:\n");
   for(int i=Math.max(0,ls.length-5);i<ls.length;i++)s.append(ls[i]).append("\n");
   return s.toString().trim();}
+ /** V72: registra direto na fila+repo (ex.: troca de conta confirmada). */
+ static void registrarDireto(Context c,String texto){try{
+  JSONArray fila=fila(c);
+  fila.put(new JSONObject().put("id","c"+System.currentTimeMillis())
+   .put("origem","celular").put("estado","pendente").put("texto",semSegredo(texto)));
+  salvar(c,fila);enviarRepo(c);}catch(Exception ignored){}}
  static String responder(Context c,String f,String original){
   boolean ponte=f.contains("k-a.i")||f.contains("k a i")||f.contains("ponte")||f.contains("fila de comando")||f.contains("fila do kai");
   if(!ponte)return null;
@@ -144,7 +150,7 @@ final class PonteKai{
     try{o.put("estado","concluido");}catch(Exception ignored){}n++;}}
    salvar(c,fila);return n+" comando(s) marcado(s) concluido(s) na ponte, Criador.";}
   if(f.contains("fila")||f.contains("status")||f.contains("ponte")&&f.contains("como"))
-   return textoFila(c)+"\nPonte V71: tudo que voce fala pra mim ja sincroniza sozinho aqui, no PC pela Mesh e no arquivo do repositorio (com teu token no cofre). Nao precisa mandar passar. Fala 'respostas da ponte' pra ler o que o K-A.I fez.";
+   return textoFila(c)+"\nPonte V72: tudo que voce fala pra mim ja sincroniza sozinho aqui, no PC pela Mesh e no arquivo do repositorio (com teu token no cofre). Nao precisa mandar passar. Fala 'respostas da ponte' pra ler o que o K-A.I fez.";
   // mandar comando: "manda pro k-a.i X" / "passa pro k-a.i X" / "comando pro k-a.i X"
   String cmd=original.replaceAll("(?i)^.*?(manda|passa|envia|comando|pede)(r)?( pro| para o| pra| ao)? k[- ]?a\\.?i\\.?[: ]*","").trim();
   if(cmd.length()<3||cmd.equalsIgnoreCase(original.trim()))

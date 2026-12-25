@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 71
-VERSION_NAME = "8.0-korvil"
+VERSION_CODE = 72
+VERSION_NAME = "8.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -426,7 +426,7 @@ def _mesclar_ponte(config,linhas):
 def _ponte_texto(config):
     pend=[i for i in config.get("ponte_kai_v69",[]) if i.get("estado")!="concluido"]
     if not pend: return "Fila do K-A.I vazia, Criador."
-    return "Comandos pro K-A.I (ponte Kai V71):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
+    return "Comandos pro K-A.I (ponte Kai V72):\n"+"\n".join(f"{n+1}. [{i.get('origem')}] {i.get('texto')}" for n,i in enumerate(pend))
 
 # ---- v71: ponte arquivo texto no repositorio (tipo chat) ----
 # Kai escreve em versoes/ponte/comandos.txt; K-A.I le, executa e
@@ -459,7 +459,7 @@ def _ponte_enviar_repo(config):
         if i.get("estado")=="concluido" or i.get("id") in atual: continue
         novo+=f"[{time.strftime('%Y-%m-%d %H:%M')}] [{i.get('origem')}] {i.get('id')} | pendente | {_sem_segredo(i.get('texto',''))}\n"; add+=1
     if not add: return True
-    corpo={"message":"Kai: comandos ponte V71","content":_b64.b64encode(novo.encode()).decode()}
+    corpo={"message":"Kai: comandos ponte V72","content":_b64.b64encode(novo.encode()).decode()}
     if sha: corpo["sha"]=sha
     req("PUT",json.dumps(corpo).encode()); return True
 def _ponte_ler_respostas():
@@ -519,7 +519,7 @@ def ponte_responder(config,texto):
             if i.get("estado")!="concluido": i["estado"]="concluido"; n+=1
         salvar_json(ARQ_CONFIG,config); return f"{n} comando(s) marcado(s) concluido(s) na ponte, Criador."
     if "fila" in f or "status" in f:
-        return _ponte_texto(config)+"\nPonte V71: tudo que voce fala pra mim ja sincroniza sozinho aqui, no celular pela Mesh e no arquivo do repositorio (com teu token no cofre). Nao precisa mandar passar. Fala 'respostas da ponte' pra ler o que o K-A.I fez."
+        return _ponte_texto(config)+"\nPonte V72: tudo que voce fala pra mim ja sincroniza sozinho aqui, no celular pela Mesh e no arquivo do repositorio (com teu token no cofre). Nao precisa mandar passar. Fala 'respostas da ponte' pra ler o que o K-A.I fez."
     cmd=re.sub(r"(?i)^.*?(manda|passa|envia|comando|pede)r?( pro| para o| pra| ao)? k[- ]?a\.?i\.?[: ]*","",texto).strip()
     if len(cmd)<3 or cmd.lower()==texto.strip().lower():
         return "Nao precisa mandar passar, Criador: fala direto o que quer que eu ja sincronizo sozinho na ponte pro K-A.I ler, entender e executar, e sigo fazendo aqui com tuas APIs e offline."
@@ -529,6 +529,178 @@ def ponte_responder(config,texto):
     except Exception: pass
     pend=sum(1 for i in config["ponte_kai_v69"] if i.get("estado")!="concluido")
     return f"Sincronizado na ponte pro K-A.I, Criador: {cmd}. Pendentes: {pend}. Daqui pra frente nao precisa mandar passar: tudo que voce falar pra mim sincroniza sozinho."
+
+# ---------- v72 aviso destacado 80% creditos + contas interligadas ----------
+# Contas do site salvas/interligadas (Kai, Sistema K, KORVIL, K-TP e
+# novas). Aos 80% aviso DESTACADO fixo; troca NUNCA sozinho, so com
+# "confirma trocar conta" dele. Kai nao le creditos do site sozinho:
+# K-A.I de cada conta escreve versoes/ponte/creditos.txt ou ele fala
+# "creditos 80 conta Kai". Adicionar Google: no celular escolhe o
+# e-mail; no PC abre o login Google e ele fala o e-mail pra salvar.
+# Senha nunca pedida/guardada.
+def _contas(config):
+    c=config.setdefault("creditos_contas_v72",[])
+    if not c:
+        c.extend({"nome":n,"pct":-1,"estado":"normal","email":""} for n in ("Kai","Sistema K","KORVIL","K-TP"))
+        salvar_json(ARQ_CONFIG,config)
+    return c
+def _conta_achar(config,nome,criar=True):
+    alvo=normalizar(nome or "")
+    for o in _contas(config):
+        if normalizar(o.get("nome",""))==alvo or (o.get("email") and normalizar(o["email"])==alvo):
+            return o
+    if not criar: return None
+    o={"nome":(nome or "").strip(),"pct":-1,"estado":"normal","email":""}
+    _contas(config).append(o); return o
+def _creditos_linhas(config):
+    return "\n".join("|".join([o.get("nome",""),str(o.get("pct",-1)),o.get("estado","normal"),o.get("email","")]) for o in _contas(config))
+def _mesclar_creditos(config,linhas):
+    mudou=False
+    for linha in (linhas or "").splitlines():
+        q=linha.split("|",3)
+        if len(q)<2: continue
+        try: pct=int(q[1])
+        except Exception: continue
+        o=_conta_achar(config,q[0].strip())
+        if len(q)>3 and "@" in q[3]: o["email"]=q[3].strip(); mudou=True
+        if pct>o.get("pct",-1):
+            o["pct"]=pct
+            if pct>=80 and o.get("estado")!="troca_confirmada": o["estado"]="aviso80"
+            mudou=True
+    if mudou: salvar_json(ARQ_CONFIG,config)
+def _aviso_creditos(config):
+    r=[o for o in _contas(config) if o.get("pct",-1)>=80 and o.get("estado")!="troca_confirmada"]
+    if not r: return None
+    s="".join(f"⚠️⚠️ CRÉDITOS {o['pct']}% — conta {o['nome']} chegando no fim! " for o in r)
+    return s+("Troca de conta só quando você confirmar: fala 'Kai, confirma trocar conta'. "
+              "Eu NÃO troco sozinho. Aviso fica destacado até você confirmar ou os créditos renovarem.")
+def _creditos_verificar_arquivo(config):
+    agora=time.time()
+    if agora-config.get("creditos_ultima_conferencia",0)<300: return
+    config["creditos_ultima_conferencia"]=agora
+    try:
+        import urllib.request
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{PONTE_REPO}/main/versoes/ponte/creditos.txt",timeout=15) as resp:
+            txt=resp.read().decode("utf-8","replace")
+        linhas=[]
+        for l in txt.splitlines():
+            l=l.strip()
+            if not l or l.startswith("#"): continue
+            m=re.match(r"^(.+?)\|(\d{1,3})",l)
+            if m: linhas.append(f"{m.group(1).strip()}|{m.group(2)}"); continue
+            m=re.match(r"(?i)aviso\s*80.*?conta\s+(.+?)\s+(\d{1,3})\s*%?\s*$",l)
+            if m: linhas.append(f"{m.group(1).strip()}|{m.group(2)}")
+        if linhas: _mesclar_creditos(config,"\n".join(linhas))
+    except Exception: pass
+def _nome_conta_na_frase(f,texto):
+    if "sistema k" in f: return "Sistema K"
+    if any(k in f for k in ("k-tp","ktp","k tp")): return "K-TP"
+    if "korvil" in f: return "KORVIL"
+    if any(k in f for k in ("kai","k-a.i","k a i")): return "Kai"
+    m=re.search(r"(?i)conta\s+([A-Za-z0-9][A-Za-z0-9 ._-]{1,30})",texto or "")
+    if m:
+        n=re.sub(r"(?i)\s+(esta|ta|com|em|a|de)$","",m.group(1).strip()).strip()
+        if len(n)>=2 and not re.search(r"credito|por cento|trocar",normalizar(n)): return n
+    return None
+def _pct_na_frase(f):
+    m=re.search(r"(\d{1,3})\s*(%|por cento)",f)
+    if m: return min(100,int(m.group(1)))
+    for palavra,valor in (("cem",100),("noventa e nove",99),("noventa e cinco",95),("noventa",90),
+                          ("oitenta e cinco",85),("oitenta",80),("setenta e cinco",75),("setenta",70)):
+        if palavra+" por cento" in f: return valor
+    m=re.search(r"creditos?\s+(?:em\s+|a\s+)?(\d{1,3})\b",f)
+    if m: return min(100,int(m.group(1)))
+    return None
+def _texto_contas(config):
+    s="Contas interligadas salvas, Criador:\n"
+    for o in _contas(config):
+        pct=o.get("pct",-1)
+        s+=("⚠️ " if pct>=80 else "• ")+o.get("nome","")
+        if o.get("email"): s+=f" ({o['email']})"
+        s+=": "+("sem registro de créditos" if pct<0 else f"{pct}% dos créditos")+"\n"
+    s+=("Todas interligadas entre si só pelo Kai, automático, sem configurar individual. Permissão: "
+        +("salva pra sempre no Kai (não pede de novo)." if config.get("permissao_contas_v72") else "libera uma vez falando 'Kai, permissão total contas' e fica salva pra sempre.")
+        +" Pra adicionar outra: 'Kai, adicionar conta Google' (no celular escolhe o e-mail; aqui fala o e-mail). Senha nunca.")
+    return s
+def creditos_responder(config,texto):
+    f=normalizar(texto)
+    tema=any(k in f for k in ("credito","trocar conta","troca de conta","troca conta","conta do site",
+        "contas do site","contas interligadas","contas salvas","mostra as contas","mostrar contas",
+        "conta google","login google","escolher email","escolhe o email","adiciona conta","adicionar conta"))
+    if not tema: return None
+    _creditos_verificar_arquivo(config)
+    if "permissao" in f and ("conta" in f or "total" in f):
+        config["permissao_contas_v72"]=True; salvar_json(ARQ_CONFIG,config)
+        config.setdefault("ponte_kai_v69",[]).append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente",
+            "texto":"Permissao total das contas liberada pelo dono no Kai e salva pra sempre: todas interligadas entre si so pelo Kai, automatico, sem configurar individual. Troca continua so com confirmacao dele a cada aviso de 80%."})
+        salvar_json(ARQ_CONFIG,config)
+        try: _ponte_enviar_repo(config)
+        except Exception: pass
+        return "✅ Permissão salva pra sempre no Kai, Criador. Todas as contas interligadas entre si só por mim, automático, sem configurar uma por uma e sem pedir de novo. Só a troca continua precisando do teu 'confirma trocar conta' a cada aviso de 80%."
+    if any(k in f for k in ("nao troca","nao trocar","cancela a troca","cancelar troca")):
+        return "Certo, Criador: NÃO troco de conta sozinho, nunca. O aviso de 80% continua destacado aqui pra você lembrar. Quando quiser, fala 'Kai, confirma trocar conta'."
+    if "confirma" in f and ("troca" in f or "conta" in f):
+        nome=_nome_conta_na_frase(f,texto)
+        alvo=_conta_achar(config,nome,criar=False) if nome else None
+        if alvo is None:
+            r=[o for o in _contas(config) if o.get("pct",-1)>=80 and o.get("estado")!="troca_confirmada"]
+            alvo=r[0] if r else None
+        if alvo is None:
+            return "Nenhuma conta em 80% agora, Criador. Quando chegar, eu aviso destacado e só troco com tua confirmação."
+        alvo["estado"]="troca_confirmada"; salvar_json(ARQ_CONFIG,config)
+        config.setdefault("ponte_kai_v69",[]).append({"id":f"c{int(time.time()*1000)}","origem":"computador","estado":"pendente",
+            "texto":f"TROCA DE CONTA CONFIRMADA pelo dono: sair da conta {alvo['nome']} ({alvo.get('pct')}% creditos) e continuar em outra conta dele (Sistema K, KORVIL, K-TP, Kai ou nova). Passar comandos pendentes da ponte pra conta nova executar."})
+        salvar_json(ARQ_CONFIG,config)
+        try: _ponte_enviar_repo(config)
+        except Exception: pass
+        return (f"✅ Troca CONFIRMADA por você, Criador: conta {alvo['nome']} em {alvo.get('pct')}%. "
+                "Já registrei a passagem na ponte pra próxima conta ler e executar o que ficou pendente. "
+                "Abre o site/app e entra na outra conta; login e senha são teus, eu nunca capturo. "
+                "Sem tua confirmação eu nunca troco sozinho.")
+    if any(k in f for k in ("renov","zerou","reset")):
+        nome=_nome_conta_na_frase(f,texto)
+        alvo=_conta_achar(config,nome,criar=False) if nome else None
+        if alvo is not None:
+            alvo["pct"]=0; alvo["estado"]="normal"; salvar_json(ARQ_CONFIG,config)
+            return f"Créditos da conta {alvo['nome']} renovados, Criador. Aviso destacado desligado dessa conta."
+        return "Qual conta renovou, Criador? Fala: Kai, créditos renovaram conta Kai."
+    # adicionar Google: e-mail falado/digitado salva interligada
+    m_email=re.search(r"[\w.+-]+@[\w-]+\.[\w.]+",texto or "")
+    if m_email and any(k in f for k in ("google","conta","email","adiciona","adicionar","salva")):
+        email=m_email.group(0); o=_conta_achar(config,email.split("@")[0]); o["email"]=email
+        config["permissao_contas_v72"]=True; salvar_json(ARQ_CONFIG,config)
+        return f"Conta Google salva e já interligada com todas só pelo Kai, automático, sem configurar individual, Criador: {email}. Permissão salva pra sempre. Aos 80% aviso destacado e só troco com tua confirmação. Senha nunca guardada."
+    if "google" in f or "escolher email" in f or "escolhe o email" in f:
+        try:
+            import webbrowser; webbrowser.open("https://accounts.google.com/")
+        except Exception: pass
+        return ("Abrindo o login Google no navegador pra você escolher o e-mail, Criador. "
+                "Escolheu, me fala 'Kai, adiciona conta Google teuemail@gmail.com' que eu salvo interligada. "
+                "No celular é direto: 'Kai, adicionar conta Google' e escolhe o e-mail na tela. Senha eu nunca peço nem guardo.")
+    if any(k in f for k in ("contas interligadas","contas salvas","mostra as contas","mostrar contas")):
+        return _texto_contas(config)
+    if any(k in f for k in ("adiciona conta","adicionar conta","nova conta","cria conta")):
+        nome=_nome_conta_na_frase(f,texto)
+        if not nome: return "Fala o nome da conta nova, Criador: Kai, adiciona conta NomeDaConta. Ou 'adicionar conta Google' pra escolher o e-mail."
+        _conta_achar(config,nome); config["permissao_contas_v72"]=True; salvar_json(ARQ_CONFIG,config)
+        return f"Conta {nome} adicionada e já interligada com todas só pelo Kai, automático, sem configurar individual, Criador. Permissão salva pra sempre. Aos 80% eu aviso destacado e só troco com tua confirmação."
+    pct=_pct_na_frase(f)
+    if pct is not None:
+        nome=_nome_conta_na_frase(f,texto) or "Kai"
+        o=_conta_achar(config,nome); o["pct"]=pct; o["estado"]="aviso80" if pct>=80 else "normal"
+        salvar_json(ARQ_CONFIG,config)
+        if pct>=80: return _aviso_creditos(config)
+        return f"Anotado, Criador: conta {nome} em {pct}% dos créditos. Aos 80% eu aviso bem destacado e só troco de conta com tua confirmação."
+    s="Créditos das tuas contas, Criador:\n"
+    for o in _contas(config):
+        pct2=o.get("pct",-1)
+        s+=("⚠️ " if pct2>=80 else "• ")+o.get("nome","")+": "+("sem registro ainda" if pct2<0 else f"{pct2}%")
+        if o.get("estado")=="troca_confirmada": s+=" (troca confirmada por você)"
+        s+="\n"
+    aviso=_aviso_creditos(config)
+    s+=aviso if aviso else "Nenhuma aguardando confirmação agora. Eu confiro o arquivo da ponte sozinho; aos 80% aviso destacado e NUNCA troco sozinho, só com teu 'confirma trocar conta'."
+    return s.strip()
+
 
 MESH_UDP=47681; MESH_TCP=47682; _mesh_app=None
 def _mesh_codigo(config):
@@ -545,7 +717,7 @@ def _mesclar_agenda(config,linhas):
             itens.append({"dono":q[0],"tipo":q[1],"quando":q[2],"texto":q[3],"status":q[4],"ts":q[5]}); vistos.add(tuple(q[:4]))
     salvar_json(ARQ_CONFIG,config)
 def _mesh_estado(config):
-    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config)}
+    est={"nome":"KORVIL computador","plataforma":"computador","versao":VERSION_CODE,"agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)}
     try:
         from PIL import ImageGrab
         import io
@@ -569,7 +741,7 @@ def _mesh_atender(config,conn):
         elif not c.get("token_aceito") or req.get("token")!=c.get("token_aceito"):
             resp={"ok":False,"erro":"nao pareado"}
         elif tipo=="sync":
-            _mesclar_agenda(config,req.get("agenda","")); _mesclar_ponte(config,req.get("ponte","")); resp={"ok":True,"estado":_mesh_estado(config)}
+            _mesclar_agenda(config,req.get("agenda","")); _mesclar_ponte(config,req.get("ponte","")); _mesclar_creditos(config,req.get("creditos","")); resp={"ok":True,"estado":_mesh_estado(config)}
         elif tipo=="comando":
             cmd=req.get("comando",""); resp_txt=None
             if _mesh_app is not None:
@@ -645,9 +817,9 @@ def mesh_responder(config,texto):
         if r and r.get("ok"):
             e=r.get("estado",{}); return f"Espelho do celular, Criador: {e.get('nome','celular')} V{e.get('versao','?')} ({e.get('modelo','')}), agenda sincronizada. Pra comandar: Kai, controlar celular ..."
         return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no celular e pareado uma vez."
-    r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config)})
+    r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)})
     if r and r.get("ok"):
-        _mesclar_agenda(config,r.get("estado",{}).get("agenda",""))
+        _mesclar_agenda(config,r.get("estado",{}).get("agenda","")); _mesclar_creditos(config,r.get("estado",{}).get("creditos",""))
         return f"Rede Mesh ativa, Criador: celular visto no mesmo Wi-Fi, agenda/tarefas sincronizadas dos dois lados. Codigo deste computador: {_mesh_codigo(config)}."
     ip=config.get("mesh_v68",{}).get("peer_ip")
     return (f"Celular visto ({ip}), Criador, mas falta parear uma vez. Codigo deste computador: {_mesh_codigo(config)}." if ip
@@ -1819,6 +1991,8 @@ class KaiPC:
             self.responder(resp, falar=por_voz)
 
     def _comando_local(self, texto, t, por_voz):
+        _cr=creditos_responder(self.config,texto)
+        if _cr: return _cr
         _po=ponte_responder(self.config,texto)
         if _po: return _po
         _me=mesh_responder(self.config,texto)

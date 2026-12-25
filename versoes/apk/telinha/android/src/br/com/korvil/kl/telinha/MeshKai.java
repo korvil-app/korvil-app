@@ -16,8 +16,8 @@ final class MeshKai{
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",69);o.put("modelo",Build.MODEL);
-  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));}catch(Exception ignored){}return o;}
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",72);o.put("modelo",Build.MODEL);
+  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
   LinkedHashSet<String> s=new LinkedHashSet<>();String atual=a.getString("itens","");
@@ -34,7 +34,7 @@ final class MeshKai{
    else resp.put("ok",false).put("erro","codigo diferente");}
   else if(!req.optString("token").equals(p().getString("token_aceito",""))||p().getString("token_aceito","").isEmpty())
    resp.put("ok",false).put("erro","nao pareado");
-  else if(tipo.equals("sync")){mesclarAgenda(req.optString("agenda"));PonteKai.mesclar(app,req.optString("ponte"));resp.put("ok",true).put("estado",estado());}
+  else if(tipo.equals("sync")){mesclarAgenda(req.optString("agenda"));PonteKai.mesclar(app,req.optString("ponte"));CreditosContas.mesclar(app,req.optString("creditos"));resp.put("ok",true).put("estado",estado());}
   else if(tipo.equals("comando")){String cmd=req.optString("comando");StringBuilder fala=new StringBuilder();
    boolean feito=ComandosKai.executar(app,norm(cmd),cmd,t->{if(fala.length()>0)fala.append(" ");fala.append(t);});
    resp.put("ok",feito).put("resposta",fala.length()>0?fala.toString():"Comando recebido no celular.");}
@@ -73,8 +73,8 @@ final class MeshKai{
    if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");return "Espelho do computador, Criador: "+(e==null?"conectado":e.optString("nome")+" V"+e.optInt("versao")+", agenda sincronizada.")+" Pra comandar: Kai, controlar computador ...";}
   }catch(Exception ignored){}return "Espelho ainda nao conectou, Criador. Mesmo Wi-Fi, KORVIL aberto no PC e pareado uma vez.";}
   // status/sync
-  try{JSONObject r=enviar(new JSONObject().put("tipo","sync").put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte")));
-   if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));}
+  try{JSONObject r=enviar(new JSONObject().put("tipo","sync").put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte")).put("creditos",estado().optString("creditos")));
+   if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}
     return "Rede Mesh ativa, Criador: computador visto no mesmo Wi-Fi, agenda/tarefas sincronizadas dos dois lados. Codigo deste celular: "+p().getString("codigo","")+".";}
   }catch(Exception ignored){}
   String ip=p().getString("peer_ip","");

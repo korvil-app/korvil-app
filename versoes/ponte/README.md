@@ -1,4 +1,4 @@
-# Ponte Kai -> K-A.I (V71)
+# Ponte Kai -> K-A.I (V72)
 
 Chat por arquivo de texto no repositorio, sem API inventada.
 
@@ -15,3 +15,11 @@ Chat por arquivo de texto no repositorio, sem API inventada.
 
 Segredos nunca entram aqui: senha/chave/token/codigo e confirmacao curta
 nunca sincronizam; padroes de chave sao escondidos antes de enviar.
+
+## Creditos 80% + contas interligadas (V72)
+- K-A.I de cada conta, ao chegar em 80% dos creditos, escreve `conta|pct` em `creditos.txt`.
+- Kai confere sozinho, avisa DESTACADO e fixo, e NUNCA troca de conta sozinho: so com
+  'Kai, confirma trocar conta' do dono; ai registra a passagem em comandos.txt.
+- Contas salvas/interligadas: Kai, Sistema K, KORVIL, K-TP e novas (Google: escolher e-mail
+  no celular, salvar so nome/e-mail; senha nunca). Todas interligadas entre si so pelo Kai,
+  automatico, sem configurar individual; permissao uma vez no Kai, salva pra sempre.

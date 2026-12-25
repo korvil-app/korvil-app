@@ -1,0 +1,5 @@
+# Creditos das contas do site (V72) - K-A.I de cada conta escreve aqui
+# Formato: conta|pct   (ex.: Kai|80)  ou  AVISO80 conta Kai 80
+# Aos 80% o Kai avisa DESTACADO e fixo no celular e no PC.
+# Troca de conta NUNCA sozinho: so com 'Kai, confirma trocar conta' do dono.
+# Contas: Kai, Sistema K, KORVIL, K-TP e as novas que ele adicionar.
