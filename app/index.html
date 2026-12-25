@@ -20,7 +20,7 @@
         --violet:#8b5cf6;
         --cyan:#22c8f2;
         --green:#10c98d;
-        --rail-w:122px;
+        --rail-w:104px;
         --header-h:60px;
         --tabbar-h:62px;
       }
@@ -231,7 +231,7 @@
       /* Menuzinho vertical dos nomes das partes do corpo, à direita do
          menu lateral, alinhado linha a linha com cada ícone da lateral.
          Só os nomes que ele ditou; os outros ficam só com o espaço. */
-      :root{--names-w:92px}
+      :root{--names-w:80px}
       #bodyNames{position:absolute;left:var(--rail-w);top:var(--header-h);bottom:var(--tabbar-h);width:var(--names-w);z-index:29;background:#090b0c;border-right:1px solid var(--line-soft);overflow:hidden}
       #bodyNamesList{display:flex;flex-direction:column;gap:4px;padding:14px 6px 10px 2px;will-change:transform}
       .body-name{flex:none;display:flex;align-items:center;font-size:.66rem;font-weight:700;letter-spacing:.02em;color:#cfd8de;text-transform:uppercase;white-space:nowrap}
@@ -631,7 +631,7 @@
         .catalog{grid-template-columns:1fr 1fr}
       }
       @media (max-width:640px){
-        :root{--rail-w:84px;--header-h:54px;--names-w:76px}
+        :root{--rail-w:74px;--header-h:54px;--names-w:66px}
         .body-name{font-size:.56rem}
         .body-name.dna-base{font-size:.62rem}
         .dna-helix{left:auto;right:1px;width:46px}
@@ -1697,7 +1697,27 @@
       })();
       var kaiHistory = [];
       function kaiSave(){ try{ localStorage.setItem('korvil-kai-api', JSON.stringify(kaiCfg)); }catch(e){} }
-      function kaiReady(){ return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id]; return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
+      /* V112 API tempo real: o cofre nativo entrega as chaves DEPOIS
+         que a pagina carrega; reler cofre+local a cada uso, senao o
+         chat fica com config vazia e nao responde. Nunca desliga. */
+      function kaiRecarregarCofre(){
+        function mesclar(cfg){ if(!cfg||!cfg.apis)return;
+          KAI_APIS.forEach(function(a){ var n=cfg.apis[a.id]; if(!n)return;
+            var c=kaiCfg.apis[a.id];
+            if(n.key&&!c.key)c.key=n.key;
+            if(n.endpoint&&!c.endpoint)c.endpoint=n.endpoint;
+            if(n.model&&!c.model)c.model=n.model;
+            if(c.key)c.on=true; }); }
+        try{ mesclar(JSON.parse(localStorage.getItem('korvil-kai-api')||'null')); }catch(e){}
+        try{ var ponte=window.KorvilApp||window.KorvilTelinha;
+          if(ponte&&ponte.chavesSalvas){ var txt=ponte.chavesSalvas();
+            if(txt)mesclar(JSON.parse(txt)); } }catch(e){}
+        var tem=KAI_APIS.some(function(a){return !!kaiCfg.apis[a.id].key;});
+        if(tem){ kaiCfg.active=true; kaiSave(); }
+      }
+      function kaiReady(){ kaiRecarregarCofre();
+        return KAI_APIS.filter(function(a){ var c=kaiCfg.apis[a.id];
+          return kaiCfg.active && c.on && c.key && c.endpoint && c.model; }); }
       function kaiMsg(text, who){
         var box = document.getElementById('kaiMsgs');
         var d = document.createElement('div');
@@ -1802,18 +1822,42 @@
         rec.onerror = function(){ showToast('Não consegui ouvir. Tenta de novo.'); };
         rec.start(); showToast('Ouvindo…');
       });
-      function kaiAsk(api, msgs){
+      function kaiAsk(api, msgs, onDelta){
         var c = kaiCfg.apis[api.id];
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 45000) : null;
         return fetch(c.endpoint, {
           method:'POST',
           headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + c.key},
-          body:JSON.stringify({model:c.model, messages:msgs})
-        }).then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
-        .then(function(res){
-          var reply = res.j && res.j.choices && res.j.choices[0] && res.j.choices[0].message && res.j.choices[0].message.content;
-          if(!res.ok || !reply) throw new Error((res.j && res.j.error && res.j.error.message) || 'sem resposta');
-          return {api:api, reply:reply};
-        });
+          body:JSON.stringify({model:c.model, messages:msgs, stream:true}),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function(r){
+          var ct = (r.headers.get('content-type')||'');
+          if(r.ok && r.body && r.body.getReader && ct.indexOf('text/event-stream')>=0){
+            var reader=r.body.getReader(), dec=new TextDecoder(), buf='', reply='';
+            function ler(){ return reader.read().then(function(parte){
+              if(parte.done){ if(timer)clearTimeout(timer);
+                if(!reply) throw new Error('sem resposta');
+                return {api:api, reply:reply}; }
+              buf += dec.decode(parte.value,{stream:true});
+              var linhas=buf.split('\n'); buf=linhas.pop();
+              linhas.forEach(function(l){ l=l.trim();
+                if(l.indexOf('data:')!==0)return;
+                var dado=l.slice(5).trim(); if(dado==='[DONE]')return;
+                try{ var j=JSON.parse(dado);
+                  var d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+                  if(d){ reply+=d; if(onDelta)onDelta(reply); } }catch(e){} });
+              return ler(); }); }
+            return ler();
+          }
+          return r.json().then(function(j){ if(timer)clearTimeout(timer);
+            var reply = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+            if(!r.ok || !reply) throw new Error((j && j.error && j.error.message) || 'sem resposta');
+            if(onDelta)onDelta(reply);
+            return {api:api, reply:reply}; });
+        }).catch(function(err){ if(timer)clearTimeout(timer);
+          if(err && err.name==='AbortError') throw new Error(api.name+' demorou demais');
+          throw err; });
       }
       document.getElementById('kaiInput').addEventListener('keydown', function(e){
         if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); document.getElementById('kaiForm').requestSubmit(); }
@@ -1833,7 +1877,7 @@
         var wait = kaiMsg('…', 'kai');
         var msgs = [{role:'system', content:'Você é o Kai, K-A.I, IA geral do KORVIL. Responda em português brasileiro, direto e curto.'}].concat(kaiHistory.slice(-12));
         var chain = Promise.reject(new Error(''));
-        ready.forEach(function(api){ chain = chain.catch(function(){ return kaiAsk(api, msgs); }); });
+        ready.forEach(function(api){ chain = chain.catch(function(){ return kaiAsk(api, msgs, function(t){ wait.textContent=t; document.getElementById('kaiMsgs').scrollTop=1e9; }); }); });
         chain.then(function(res){
           wait.textContent = res.reply;
           kaiHistory.push({role:'assistant', content:res.reply});
@@ -3164,7 +3208,7 @@ function pedirChaves(){
 #headerLogo img{width:100%!important;height:100%!important;object-fit:cover!important;transform:scale(1.18);display:block}
 .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 #v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
-body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
+/* V112: SEM bordas neon dentro do index/app; bordas so fora (nativo) */ body::before{content:none!important;display:none!important}
 #v90SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
 </style>
 <script>(function(){if(window.__korvilV90)return;window.__korvilV90=1;
@@ -4174,6 +4218,34 @@ religar();setTimeout(religar,700);setTimeout(religar,2000);})();
  ligarApisDoCofre();
 })();
 </script>
+<style>/* V112 menu lateral menor: mostra so ate SISTEMA K, resto rolando para cima */
+.rail{bottom:auto!important;height:min(438px,calc(100dvh - var(--header-h) - var(--tabbar-h)))!important;border-bottom:1px solid var(--line-soft);border-bottom-right-radius:14px}
+#bodyNames{bottom:auto!important;height:min(438px,calc(100dvh - var(--header-h) - var(--tabbar-h)))!important;border-bottom:1px solid var(--line-soft)}
+.rail-list{scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.45) transparent}
+.rail-list::-webkit-scrollbar{width:3px!important;height:0;display:block!important}
+.rail-list::-webkit-scrollbar-thumb{background:rgba(0,229,255,.45);border-radius:99px}
+.rail-foot{position:fixed!important;left:2px;bottom:calc(var(--tabbar-h) + 6px)!important}
+@media (max-width:760px){.rail,#bodyNames{height:min(382px,calc(100dvh - var(--header-h) - var(--tabbar-h)))!important}}
+/* V112 chat Kai UM de cada: sem caixa/topo/botoes duplicados */
+#kaiPanel .kai-head{display:none!important}
+#kaiColarChaves{display:none!important}
+</style>
+<script>/* V112 dedupe chat Kai: remove qualquer duplicado que injecao antiga criar */
+(function(){if(window.__kv112Dedupe)return;window.__kv112Dedupe=1;
+ function dedupe(){
+  ['kaiPanel','kaiTop','kv104Video','kv104Colar','kaiColarChaves','kaiCfgBtn','kaiClose','kaiMini','kaiTab','kv111IconesBtn'].forEach(function(id){
+   var els=document.querySelectorAll('#'+id);
+   for(var i=1;i<els.length;i++)els[i].remove();});
+  var colar=document.querySelectorAll('#kv104Colar,#kaiColarChaves');
+  for(var i=1;i<colar.length;i++)colar[i].remove();
+  var tops=document.querySelectorAll('#kaiPanel .kai-top');
+  for(var i=1;i<tops.length;i++)tops[i].remove();
+  var heads=document.querySelectorAll('#kaiPanel .kai-head');
+  for(var i=0;i<heads.length;i++)heads[i].remove();
+ }
+ dedupe(); new MutationObserver(dedupe).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -4813,7 +4885,7 @@ window.__korvilV87Octa={atualizar:atualizar,publicar:publicar,menu:menuOcta};
 #headerLogo img{width:100%!important;height:100%!important;object-fit:cover!important;transform:scale(1.18);display:block}
 .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 #v87Dev{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:10px!important;transform:translateX(-50%)!important;z-index:90!important}
-body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);box-shadow:inset 0 0 14px rgba(0,229,255,.35);pointer-events:none;z-index:80}
+/* V112: SEM bordas neon dentro do index/app; bordas so fora (nativo) */ body::before{content:none!important;display:none!important}
 #v90SetaBaixo{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:89;color:#00e5ff;font-size:15px;text-shadow:0 0 10px #00e5ff;pointer-events:none}
 </style>
 <script>(function(){if(window.__korvilV90)return;window.__korvilV90=1;
