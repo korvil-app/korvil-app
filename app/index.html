@@ -3311,7 +3311,7 @@ body{padding:0!important}
 #cloneVerWrap .date{font-size:.66rem!important;color:#9aa3ab!important;line-height:1.2!important}
 /* Celular/Computador no meio da barra */
 #v87Dev{position:static!important;transform:none!important;display:flex!important;gap:4px!important;padding:0!important;border:0!important;background:transparent!important;flex:none!important}
-#v87Dev button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:74px!important;height:46px!important;min-height:46px!important;padding:3px 4px!important;border-radius:8px!important;background:#07131d!important;border:1px solid rgba(0,229,255,.35)!important;color:#cfeef8!important;font-size:.62rem!important;font-weight:800!important}
+#v87Dev button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:88px!important;height:46px!important;min-height:46px!important;padding:3px 4px!important;border-radius:8px!important;background:#07131d!important;border:1px solid rgba(0,229,255,.35)!important;color:#cfeef8!important;font-size:.62rem!important;font-weight:800!important}
 #v87Dev button svg{width:17px!important;height:17px!important}
 #v87Dev button.on{background:#0d2f47!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,229,255,.7),0 0 10px rgba(0,229,255,.25)!important}
 #cloneAttach{width:38px!important;height:42px!important;min-height:42px!important;margin:0!important;flex:none!important}
@@ -3326,7 +3326,7 @@ body{padding:0!important}
  #korvilInstalarAtualizar{width:66px!important;height:44px!important;font-size:.54rem!important;padding:2px!important}
  #cloneVerWrap{min-width:42px!important;padding:2px 3px!important}
  #cloneVerWrap .ver{font-size:.56rem!important}#cloneVerWrap .date{font-size:.54rem!important}
- #v87Dev button{width:50px!important;height:44px!important;min-height:44px!important;font-size:.52rem!important}
+ #v87Dev button{width:62px!important;height:44px!important;min-height:44px!important;font-size:.52rem!important}
  #cloneAttach{display:none!important}
  #kaiMini{width:auto!important;flex:1 1 64px!important;min-width:58px!important;height:42px!important;padding:0 9px!important;font-size:.68rem!important}
  .tab-btn[data-tab="kai"]{width:46px!important}
@@ -3526,7 +3526,7 @@ estado.mostrando=original; /* V90: abre no original selecionado (CEL no celular,
 estado.conectado=estado.conectado||{celular:false,pc:false};
 function salvarEstado(){estado.quando=Date.now();gravar(LS.modo,estado);pintarDev();}
 function outro(d){return d==='celular'?'pc':'celular';}
-function nomeDev(d){return d==='celular'?'celular':'PC';}
+function nomeDev(d){return d==='celular'?'celular':'computador';}
 /* ---------- botões CEL/PC discretos, sempre visíveis ---------- */
 var header=document.querySelector('header');
 var dev=document.getElementById('v87Dev');
@@ -3535,9 +3535,9 @@ if(!dev&&header){
  dev.setAttribute('role','group'); dev.setAttribute('aria-label','Original ou espelho: celular e PC');
  dev.innerHTML=
   '<button type="button" data-v87dev="celular" aria-label="Celular" title="Celular">'
-  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>CEL</button>'
-  +'<button type="button" data-v87dev="pc" aria-label="PC" title="PC">'
-  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>PC</button>';
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>Celular</button>'
+  +'<button type="button" data-v87dev="pc" aria-label="Computador" title="Computador">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>Computador</button>';
  header.appendChild(dev);}
 function pintarDev(){
  if(!dev)return;
@@ -3592,7 +3592,7 @@ function pintarDev(){if(!dev)return;
 function salvarEstado(){estado.quando=Date.now();gravar(LS.modo,estado);pintarDev();}
 function abrirPanel(html){panel.innerHTML=html;panel.classList.add('open');}
 function fecharPanel(){panel.classList.remove('open');panel.innerHTML='';}
-function nomeDev(d){return d==='celular'?'celular':'PC';}
+function nomeDev(d){return d==='celular'?'celular':'computador';}
 function aberturaReal(alvo){
  return alvo==='pc'
   ? 'Abrindo a área de trabalho / tela inicial real do PC: pelo celular você navega e mexe de verdade em todos os lugares do PC.'
@@ -3606,7 +3606,7 @@ function enfileirar(tipo,chave,valor){
 function pedirEspelho(alvo){
  var pedido={tipo:'korvil-espelho-pedido',alvo:alvo,origem:original,
   destino:'tela-inicial',controleTotal:true,quando:Date.now()};
- var p=ponte(),metodos=['espelho','abrirEspelho','espelhar','mirror','abrirMirror'];
+ var p=ponte(),metodos=[alvo==='pc'?'espelhoPc':'espelhoCelular','espelho','abrirEspelho','espelhar','mirror','abrirMirror'];
  var chamou=false,retorno;
  if(p)for(var i=0;i<metodos.length;i++){
   if(typeof p[metodos[i]]==='function'){
@@ -3630,36 +3630,33 @@ function linkAceitar(token){
   : location.href.split(/[?#]/)[0];
  return base+'?aceitar='+encodeURIComponent(token);}
 function canaisHTML(link,alvo){
- var contato=ler(LS.contato,'')||''; var contatoEmail=ler('korvil-v89-cofre-email',/@/.test(contato)?contato:'')||''; var contatoTel=ler('korvil-v89-cofre-telefone',/@/.test(contato)?'':contato)||'';
+ var contato=ler(LS.contato,'')||''; var contatoTel=ler('korvil-v89-cofre-telefone',/@/.test(contato)?'':contato)||'';
  var texto='KORVIL: pedido de espelho do '+nomeDev(alvo)
   +'. Toca para aceitar e conectar (fica salvo pra sempre): '+link;
  var digitos=String(contatoTel).replace(/\D/g,'');
- var ehEmail=/@/.test(contatoEmail);
  var wa=digitos.length>=10
   ? 'https://wa.me/'+digitos+'?text='+encodeURIComponent(texto)
-  : 'https://api.whatsapp.com/send?text='+encodeURIComponent(texto);
- var mail='mailto:'+(ehEmail?encodeURIComponent(contatoEmail):'')
-  +'?subject='+encodeURIComponent('KORVIL — aceitar espelho')
+  : 'https://wa.me/?text='+encodeURIComponent(texto);
+ var mail='mailto:korvil.kai@gmail.com'
+  +'?subject='+encodeURIComponent('KORVIL — aceitar espelho do '+nomeDev(alvo))
   +'&body='+encodeURIComponent(texto);
  var sms='sms:'+(digitos?digitos:'')+'?&body='+encodeURIComponent(texto);
- return '<label for="v89Email">Teu e-mail (fica só neste aparelho)</label>'
-  +'<input id="v89Email" type="email" autocomplete="off" value="'+esc(contatoEmail)+'" placeholder="e-mail">'
-  +'<label for="v89Tel">Teu telefone/WhatsApp (fica só neste aparelho)</label>'
+ return '<label for="v89Tel">Teu telefone/WhatsApp (opcional, fica só neste aparelho; sem ele, escolhe o contato ao abrir)</label>'
   +'<input id="v89Tel" type="tel" autocomplete="off" value="'+esc(contatoTel)+'" placeholder="telefone com DDD">'
-  +'<p><b>Enviar tudo ao mesmo tempo</b> — outro aparelho, navegador, e-mail, WhatsApp e SMS de uma vez; '
-  +'envio silencioso automático não existe sem um serviço por trás. '
-  +'A notificação é só neste aparelho/navegador.</p>'
+  +'<p><b>Pedido só para quem vai aceitar</b> (o '+nomeDev(alvo)+'), nunca para este aparelho: '
+  +'app do outro aparelho, e-mail korvil.kai@gmail.com, notificação/link no navegador, WhatsApp e SMS ao mesmo tempo. '
+  +'Sem um serviço por trás, e-mail/WhatsApp/SMS abrem prontos para enviar; quem aceita só confirma, sem senha.</p>'
   +'<div class="v87-row">'
   +'<button type="button" id="v89Tudo">Enviar tudo ao mesmo tempo</button>'
-  +'<button type="button" id="v87Notif">Notificação</button>'
+  +'<button type="button" id="v87Notif">Notificação/link</button>'
   +'<a class="v87-btn" id="v87Mail" href="'+esc(mail)+'">E-mail</a>'
   +'<a class="v87-btn" id="v87Wa" href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp</a>'
   +'<a class="v87-btn" id="v87Sms" href="'+esc(sms)+'">SMS</a>'
   +'<button type="button" class="discreto" id="v87CopiarLink">Copiar link</button></div>';}
 function ligarCanais(link,alvo){
- var inpE=document.getElementById('v89Email'),inpT=document.getElementById('v89Tel');
- function salvarContatos(){if(inpE)gravar('korvil-v89-cofre-email',inpE.value.trim());if(inpT)gravar('korvil-v89-cofre-telefone',inpT.value.trim());}
- [inpE,inpT].forEach(function(inp){if(inp)inp.addEventListener('input',function(){salvarContatos();
+ var inpT=document.getElementById('v89Tel');
+ function salvarContatos(){if(inpT)gravar('korvil-v89-cofre-telefone',inpT.value.trim());}
+ [inpT].forEach(function(inp){if(inp)inp.addEventListener('input',function(){salvarContatos();
   var box=inp.closest('#v87Panel');
   var novo=document.createElement('div'); novo.innerHTML=canaisHTML(link,alvo);
   /* atualiza só os links, sem perder o foco do campo */
@@ -3672,28 +3669,25 @@ function ligarCanais(link,alvo){
   /* TUDO AO MESMO TEMPO: notificacao + ponte/app + navegador + e-mail + WhatsApp + SMS.
      Sem servico por tras, e-mail/SMS/WhatsApp abrem prontos (navegador pode bloquear
      aberturas multiplas); nenhum contato/senha sai do aparelho pro codigo/repo. */
-  var nb=document.getElementById('v87Notif'); if(nb)nb.click();
-  try{if(window.BroadcastChannel)new BroadcastChannel('korvil-espelho').postMessage({tipo:'korvil-espelho-pedido',alvo:alvo,link:link});}catch(e){}
+  var p=ponte();
+  if(p&&typeof p.abrirContato==='function'){
+   try{p.abrirContato('email','korvil.kai@gmail.com',link);}catch(e){}
+   try{p.abrirContato('whatsapp','',link);}catch(e){}
+   try{p.abrirContato('sms','',link);}catch(e){}}
   try{if(window.parent&&window.parent!==window)window.parent.postMessage({tipo:'korvil-espelho-pedido',alvo:alvo,link:link},'*');}catch(e){}
   ['v87Mail','v87Wa','v87Sms'].forEach(function(id){var a=document.getElementById(id);
-   if(a&&a.href&&!/^(mailto:\?|sms:\?&|https:\/\/api\.whatsapp\.com\/send\?)/.test(a.href)){
-    try{window.open(a.href,'_blank');}catch(e){}}});
+   if(a&&a.href){try{window.open(a.href,'_blank');}catch(e){}}});
   if(window.showToast)showToast('Pedido disparado pra tudo ao mesmo tempo. Aceita em um lugar só: fica salvo pra sempre.');}
  if(tudo)tudo.addEventListener('click',dispararTudo);
  /* ao abrir o painel do pedido, ja dispara tudo junto (uma vez por painel) */
  setTimeout(dispararTudo,350);
  var notif=document.getElementById('v87Notif');
  if(notif)notif.addEventListener('click',function(){
-  if(!('Notification' in window)){
-   if(window.showToast)showToast('Este navegador não tem notificação. Usa e-mail, WhatsApp ou SMS.');
-   return;}
-  Notification.requestPermission().then(function(per){
-   if(per!=='granted'){
-    if(window.showToast)showToast('Notificação não permitida neste navegador.');
-    return;}
-   var n=new Notification('KORVIL — pedido de espelho',{
-    body:'Toca para aceitar e conectar o espelho do '+nomeDev(alvo)+'.'});
-   n.onclick=function(){window.open(link,'_blank');};});});
+  /* notificação/link vai para quem aceita abrir no outro aparelho;
+     nunca notifica este aparelho que fez o pedido */
+  if(navigator.share){navigator.share({title:'KORVIL — aceitar espelho',text:'Pedido de espelho do '+nomeDev(alvo)+'. Toca para aceitar:',url:link}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(link);
+   if(window.showToast)showToast('Link copiado: abre ele no '+nomeDev(alvo)+' para aceitar.');}});
  var cp=document.getElementById('v87CopiarLink');
  if(cp)cp.addEventListener('click',function(){
   if(navigator.clipboard)navigator.clipboard.writeText(link);
@@ -3813,6 +3807,7 @@ if(aceitar){
    alvo:p.alvo||(original==='celular'?'pc':'celular'),
    origem:p.origem||original,quando:Date.now()});
   estado.conectado={celular:true,pc:true}; salvarEstado();
+  var p=ponte(); if(p&&typeof p.aceitarPedidoEspelho==='function'){try{p.aceitarPedidoEspelho();}catch(e){}}
   enfileirar('espelho-aceite','aceite',hashAceite);
   var alvo=original==='celular'?'pc':'celular';
   conectar(alvo);});}

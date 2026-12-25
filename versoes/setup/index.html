@@ -1,85 +1,174 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Setup KORVIL V90</title>
-<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
-.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:24px 20px;box-sizing:border-box}
-.topo{display:flex;gap:12px}.topo button{flex:1;padding:16px;border-radius:16px;border:2px solid #274b73;background:#12203a;color:#fff;font-size:30px;cursor:pointer}
-.topo button.ativo{border-color:#00f5d4;background:#0b3550;box-shadow:0 0 18px #00e5ff66}
-.topo small{display:block;font-size:14px;font-weight:800;margin-top:4px}
-.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:19px;text-decoration:none;cursor:pointer;box-sizing:border-box}
-.sec{background:#12203a}
-#status{margin-top:16px;padding:14px;border-radius:14px;background:#07182b;border:1px solid #00f5d4;color:#c8fff4;font-weight:700;line-height:1.5;display:none}
-#ver{color:#00f5d4;font-weight:800}</style></head>
-<body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">V90</p>
-<div class="topo">
-<button id="icoCelular" type="button">📱<small>Celular</small></button>
-<button id="icoComputador" type="button">💻<small>Computador</small></button>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KORVIL — Setup V92</title>
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#000;color:#eaf6fb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+ padding:24px;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;border:2px solid rgba(0,229,255,.85);
+ box-shadow:inset 0 0 18px rgba(0,229,255,.35),inset 0 0 60px rgba(118,46,208,.25);pointer-events:none}
+h1{font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:.22em;font-weight:900;text-align:center;
+ background:linear-gradient(90deg,#00e5ff,#762ED0,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 12px rgba(0,229,255,.45))}
+.sub{color:#9fb6c2;font-size:.95rem;text-align:center}
+.botoes{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:100%;max-width:640px}
+button{flex:1 1 220px;max-width:300px;min-height:190px;border-radius:22px;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ background:linear-gradient(160deg,#07131d,#0a0618);color:#dff6ff;
+ border:1px solid rgba(0,229,255,.45);box-shadow:0 0 18px rgba(0,229,255,.18),inset 0 0 24px rgba(118,46,208,.18);
+ font:inherit;font-size:1.35rem;font-weight:900;letter-spacing:.04em;padding:22px 14px}
+button svg{width:64px;height:64px;stroke:#00e5ff;filter:drop-shadow(0 0 8px rgba(0,229,255,.8))}
+button small{font-size:.82rem;font-weight:700;color:#9fb6c2;letter-spacing:0}
+button.aqui{border-color:rgba(0,229,255,.95);box-shadow:0 0 28px rgba(0,229,255,.5),inset 0 0 30px rgba(0,229,255,.15)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait}
+#estado{min-height:2.6em;max-width:640px;text-align:center;color:#7fe7ff;font-weight:700;line-height:1.45}
+@media (max-width:560px){button{min-height:160px;font-size:1.15rem}button svg{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<h1>KORVIL</h1>
+<p class="sub" id="versao">Setup V92 · instala e atualiza por cima, sem desinstalar</p>
+<div class="botoes">
+<button type="button" id="btnCelular" aria-label="Celular">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>
+Celular<small id="subCelular">APK do celular</small>
+</button>
+<button type="button" id="btnComputador" aria-label="Computador">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>
+Computador<small id="subComputador">Versão Windows</small>
+</button>
 </div>
-<div id="painelCelular">
-<button class="btn" id="principal">📱 Celular original — Instalar / Atualizar</button>
-<a class="btn sec" id="pcEspelhado" href="intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;end">💻 Computador espelhado no celular</a>
-</div>
-<div id="painelComputador" style="display:none">
-<a class="btn" href="Setup-KORVIL.pyw" download>💻 Computador original — Instalar / Atualizar</a>
-<a class="btn" id="espelharSenha" href="Espelhar-Celular-KORVIL.pyw" download>📱 Espelhar celular SEM instalar (senha)</a>
-<a class="btn" id="espelharReal" href="Espelhar-Celular-REAL-KORVIL.pyw" download>📱💻 ESPELHO REAL — tela do celular apagada</a>
-<a class="btn" id="exemploReal" href="exemplo-espelho-real.html">👀 Exemplo do espelho real (testar)</a>
-<a class="btn sec" id="mobileEspelhada" href="Mobile-Espelhada-KORVIL.pyw" download>📱 Celular espelhado no computador</a>
-</div>
-<div id="status"></div>
-<p style="color:#9fd8ff;line-height:1.5">V90: botões CEL/PC, senha uma vez pra sempre e conexão salva. No PC abre Espelhar-Celular-KORVIL.pyw SEM instalar, digita a senha, clica CONECTAR e no celular só clica ATIVAR (senha já certa, sem pedir captura de tela lá) — já conecta no espelho REAL, celular apagado/normal, PC mexendo de verdade. Conexão salva pra sempre. Mesmo Wi-Fi. Original instala normal; espelhado é o outro aparelho de verdade.</p>
-</div><script>
-var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
-function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
-function trocar(qual){
- document.getElementById('painelCelular').style.display=qual==='celular'?'block':'none';
- document.getElementById('painelComputador').style.display=qual==='computador'?'block':'none';
- document.getElementById('icoCelular').className=qual==='celular'?'ativo':'';
- document.getElementById('icoComputador').className=qual==='computador'?'ativo':'';
+<p id="estado" role="status" aria-live="polite">Conferindo atualização…</p>
+<script>
+(function(){
+'use strict';
+/* KORVIL Setup V92 — SÓ Celular e Computador.
+   PC: Computador baixa/atualiza só Windows, nunca APK.
+   Celular: Celular baixa/atualiza só APK, nunca Windows.
+   Botão do outro aparelho: não baixa nada, só instrução curta.
+   Ao abrir: confere atualizacao.json (+ setup.json); já instalado
+   atualiza por cima sozinho (ponte do app; sem ponte, baixa só o
+   arquivo certo deste aparelho quando já baixou por aqui antes). */
+var estadoEl=document.getElementById('estado');
+var btnCel=document.getElementById('btnCelular');
+var btnPc=document.getElementById('btnComputador');
+function estado(t){estadoEl.textContent=t;}
+function ponte(){return window.KorvilApp||window.KorvilTelinha||window.Android||null;}
+function detectar(){
+ var m=(new URLSearchParams(location.search).get('modo')||'').toLowerCase();
+ if(m==='celular'||m==='cel')return 'celular';
+ if(m==='pc'||m==='computador')return 'computador';
+ if(ponte())return 'celular';
+ if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||''))return 'celular';
+ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820)return 'celular';
+ return 'computador';
 }
-document.getElementById('icoCelular').addEventListener('click',function(){trocar('celular');});
-document.getElementById('icoComputador').addEventListener('click',function(){trocar('computador');});
-trocar(/Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador');
-fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
- document.getElementById('ver').textContent='V'+s.versionCode;
-}).catch(function(){});
-if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){
- if(apps&&apps.length)btn.textContent='📱 Celular original — Atualizar';}).catch(function(){});}
-var preparando=false;
-async function preparar(){
- if(preparando)return;preparando=true;mostrar('Preparando…');
- try{
-  var s=await (await fetch('setup.json?v='+Date.now(),{cache:'no-store'})).json();
-  var b64=await (await fetch('../apk/telinha/'+s.celular.apk+'?v='+Date.now(),{cache:'no-store'})).text();
-  var bin=atob(b64.trim());var bytes=new Uint8Array(bin.length);
+var aparelho=detectar();
+var outro=aparelho==='celular'?'computador':'celular';
+var nome={celular:'celular',computador:'computador'};
+(btnCel.classList.toggle('aqui',aparelho==='celular'));
+(btnPc.classList.toggle('aqui',aparelho==='computador'));
+document.getElementById('subCelular').textContent=aparelho==='celular'?'Este aparelho · APK':'Outro aparelho';
+document.getElementById('subComputador').textContent=aparelho==='computador'?'Este aparelho · Windows':'Outro aparelho';
+
+/* padrões V92 (manifestos podem apontar arquivo/hash novos) */
+var cfg={versionCode:92,
+ celular:{arquivo:'../apk/telinha/korvil-v92.apk',b64:'../apk/telinha/korvil-v92.apk.b64'},
+ computador:{arquivo:'../computador/korvil-kai-computador-v92.zip',b64:'../computador/korvil-kai-computador-v92.zip.b64'}};
+function aplicar(m,base){
+ if(!m)return;
+ var v=m.versionCode||(m.celular&&m.celular.versionCode)||(m.computador&&m.computador.versionCode);
+ if(v)cfg.versionCode=Math.max(cfg.versionCode,Number(v)||0);
+ function arq(o,chaves,prefixo){for(var i=0;i<chaves.length;i++)if(o&&o[chaves[i]]){var v=String(o[chaves[i]]);if(prefixo&&v.indexOf('/')<0)v=prefixo+v;return new URL(v,base).href;}return null;}
+ var c=m.celular||{},p=m.computador||{};
+ var ca=arq(c,['apk','url_apk','arquivo'],'apk/telinha/'),cb=arq(c,['apk_b64','url_apk_b64'],'apk/telinha/');
+ var pa=arq(p,['zip','exe','url_zip','url_exe','arquivo'],'computador/'),pb=arq(p,['zip_b64','url_zip_b64','exe_b64'],'computador/');
+ if(ca&&/\.apk($|\?)/i.test(ca))cfg.celular.arquivo=ca;
+ if(cb)cfg.celular.b64=cb;
+ if(pa&&/\.(zip|exe)($|\?)/i.test(pa))cfg.computador.arquivo=pa;
+ if(pb)cfg.computador.b64=pb;
+}
+function baixarJSON(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+function versaoInstalada(){
+ var p=ponte();
+ try{if(p&&p.versaoInstalada)return Number(p.versaoInstalada())||0;}catch(e){}
+ try{return Number(localStorage.getItem('korvil-setup-instalado'))||0;}catch(e){return 0;}
+}
+function marcarInstalado(){try{localStorage.setItem('korvil-setup-instalado',String(cfg.versionCode));}catch(e){}}
+function baixarArquivo(url,nomeArq){
+ var a=document.createElement('a');a.href=url;a.download=nomeArq||'';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function baixarB64(url){
+ return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();})
+ .then(function(t){
+  var bin=atob(t.replace(/\s+/g,'')),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  a.download='korvil.apk';document.body.appendChild(a);a.click();a.remove();
-  mostrar('✅ Toca no arquivo baixado e confirma INSTALAR. Atualiza por cima, sem perder nada.');
- }catch(e){preparando=false;mostrar('❌ Confere a internet e toca de novo.');}
+  var nomeArq=decodeURIComponent(url.split('/').pop()).replace(/\.b64$/i,'');
+  var blob=new Blob([bytes],{type:'application/octet-stream'});
+  baixarArquivo(URL.createObjectURL(blob),nomeArq);
+ });
 }
-if(new URLSearchParams(location.search).get('instalar')==='1')preparar();
-btn.addEventListener('click',function(){
- mostrar('Abrindo o KORVIL…');
- var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
- var abriu=false;
- document.addEventListener('visibilitychange',function(){if(document.hidden)abriu=true;});
- window.addEventListener('pagehide',function(){abriu=true;});
- location.href='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
- setTimeout(function(){if(!abriu&&!document.hidden)preparar();},2500);
+/* baixa SÓ o arquivo certo deste aparelho (direto; se não existir, .b64) */
+function baixarCerto(){
+ var c=cfg[aparelho];
+ estado('Baixando KORVIL V'+cfg.versionCode+' para este '+nome[aparelho]+'… Atualiza por cima, sem desinstalar.');
+ marcarInstalado();
+ return fetch(c.arquivo,{method:'HEAD',cache:'no-store'})
+  .then(function(r){if(!r.ok)throw 0;baixarArquivo(c.arquivo);})
+  .catch(function(){return baixarB64(c.b64);})
+  .then(function(){estado('Download da V'+cfg.versionCode+' iniciado neste '+nome[aparelho]+'. Abre o arquivo baixado para instalar/atualizar por cima.');})
+  .catch(function(){estado('Não consegui baixar agora. Confere a internet e toca de novo em '+(aparelho==='celular'?'Celular':'Computador')+'.');});
+}
+function atualizarPorCima(){
+ var p=ponte(),metodos=['atualizarApp','atualizarComputador','atualizar'];
+ if(p)for(var i=0;i<metodos.length;i++)
+  if(typeof p[metodos[i]]==='function'){
+   try{p[metodos[i]]();estado('Atualizando por cima para a V'+cfg.versionCode+' neste '+nome[aparelho]+'…');marcarInstalado();return true;}
+   catch(e){}
+  }
+ return false;
+}
+function tocar(alvo){
+ if(alvo!==aparelho){
+  estado('Aqui é o '+nome[aparelho]+': não baixo arquivo do '+nome[outro]+' aqui. '
+   +'Abre este setup no '+nome[outro]+' e toca em '+(outro==='celular'?'Celular':'Computador')
+   +', ou no app toca em '+(outro==='celular'?'Celular':'Computador')+' para espelhar o '+nome[outro]+' real.');
+  return;
+ }
+ if(atualizarPorCima())return;
+ baixarCerto();
+}
+btnCel.addEventListener('click',function(){tocar('celular');});
+btnPc.addEventListener('click',function(){tocar('computador');});
+
+/* ao abrir: confere atualizacao.json + setup.json e atualiza sozinho
+   por cima quando já instalado neste aparelho */
+var baseSetup=new URL('./',location.href).href;
+Promise.allSettled([
+ baixarJSON(new URL('../atualizacao.json',baseSetup).href).then(function(m){aplicar(m,new URL('../',baseSetup).href);}),
+ baixarJSON(new URL('setup.json',baseSetup).href).then(function(m){aplicar(m,baseSetup);})
+]).then(function(){
+ document.getElementById('versao').textContent='Setup V'+cfg.versionCode+' · instala e atualiza por cima, sem desinstalar';
+ var instalada=versaoInstalada();
+ if(instalada&&instalada<cfg.versionCode){
+  estado('Nova versão V'+cfg.versionCode+' (instalada: V'+instalada+'). Atualizando por cima neste '+nome[aparelho]+'…');
+  if(!atualizarPorCima())baixarCerto();
+ }else if(instalada>=cfg.versionCode){
+  estado('Já está na V'+instalada+' neste '+nome[aparelho]+'. Para o '+nome[outro]+', abre este setup nele ou espelha pelo app.');
+ }else{
+  estado('Este aparelho: '+nome[aparelho]+'. Toca em '+(aparelho==='celular'?'Celular':'Computador')
+   +' para baixar/atualizar a V'+cfg.versionCode+' aqui.');
+ }
 });
-document.getElementById('mobileEspelhada').addEventListener('click',function(){
- mostrar('📱 Abre o arquivo baixado uma vez e ele já espelha o celular conectado, sem clique extra. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez.');
-});
-document.getElementById('pcEspelhado').addEventListener('click',function(){
- mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador conectado, sem clique extra. Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
-});
+})();
 </script>
-<!-- korvil-controlinho -->
-<div id="korvil-controlinho" style="position:fixed;right:10px;bottom:10px;z-index:99999;display:flex;gap:6px;background:#0b101ccc;border:1px solid #00e5ff;border-radius:999px;padding:5px;backdrop-filter:blur(4px)">
-<a href="?v=88" title="Celular" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">📱</a>
-<a href="?v=88" title="Computador" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">💻</a>
-</div>
-<script>try{if(!localStorage.getItem('korvil_permissao_1x')){localStorage.setItem('korvil_permissao_1x','1');}}catch(e){}</script>
-</body></html>
+</body>
+</html>

@@ -1,37 +1,22 @@
 {
-  "nome": "Setup Atualizador KORVIL",
-  "versionCode": 90,
-  "versionName": "9.9-korvil",
-  "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
-  "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "link_celular_instalado": "korvil://atualizar",
-  "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
+  "atualizacao_json": "../atualizacao.json",
+  "atualizado_em": "2026-12-25",
   "celular": {
-    "versionCode": 90,
-    "versionName": "9.9-korvil",
-    "pacote": "br.com.korvil.kl.telinha",
-    "apk": "korvil-v90.apk.b64",
-    "sha256_apk": "7a2554b3196f8bc10422b3d9ad9287b9f4f673d2c21cf84444f65965356af5f4",
-    "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-    "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
+    "apk": "../apk/telinha/korvil-v92.apk",
+    "apk_b64": "../apk/telinha/korvil-v92.apk.b64",
+    "versao_json": "../apk/telinha/versao.json",
+    "versionCode": 92,
+    "sha256_apk": "1182df93390f2f365272a6a7b5ec5e41ff0d763af8d0ea9c8661ebc338ef5f8e"
   },
   "computador": {
-    "versionCode": 90,
-    "versionName": "9.9-korvil",
-    "plataforma": "computador-windows",
-    "arquivo": "korvil-kai-pc.pyw",
-    "zip": "korvil-kai-computador-v90.zip",
-    "sha256_zip": "6fd4057bdb009bbc18409803f6fdb67430574bf9693104c7a250a01ebaa38bd5",
-    "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v90.zip.b64",
-    "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho.",
-    "espelhar_sem_instalar": "versoes/setup/Espelhar-Celular-KORVIL.pyw",
-    "espelhar_real": "versoes/setup/Espelhar-Celular-REAL-KORVIL.pyw"
+    "versao_json": "../computador/versao-computador.json",
+    "versionCode": 92,
+    "zip": "../computador/korvil-kai-computador-v92.zip",
+    "zip_b64": "../computador/korvil-kai-computador-v92.zip.b64",
+    "sha256_zip": "3a72de22a6e3359a37f8938a21ce2f5f10619e91b015e0ca789f73db29b81982"
   },
-  "notas": "KORVIL V90 celular+PC sincronizada (auditoria completa da V89): UM index unico app/index.html pra todas versoes, sem duplicar; abre KORVIL logo original circular/armadura sem branco, Genesis so lateral; botoes CEL/PC embaixo e abre sempre no original selecionado (CEL no celular, PC no PC), espelho real do outro so ao clicar; senha uma vez pra sempre, pedido ao mesmo tempo outro aparelho/navegador/e-mail/WhatsApp/SMS (contato so no aparelho; sem servico, abrem prontos), aceitar uma vez pra sempre; octaedro 3D escuro/neon 5s/Atualizar 30s sem publicar/Publicar commit coracao 10s; bordas neon todos lados, seta inferior pra cima acima da barra de tarefas no PC, widget Evolucoes mantido, chat Kai igual celular, bola some com chat aberto, xzinho so icone mantem bordas, X chat fecha tudo, Kai nao mexe sozinho; permissao total permanente no repo; baixar/copiar visiveis; auto-save. Cerebro/treinador/algoritmos/K-O.D offline automatico: pendente aguardando ordem. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
-  "mobile_espelhada": "Setup no computador > Mobile espelhada: so espelha se app ja instalado/aberto no celular, mesmo Wi-Fi, pareado uma vez. Ja instalado = clicar ativa.",
-  "computador_espelhado": "Setup no celular > Computador espelhado (korvil://computador-espelhado): so espelha se KORVIL ja instalado/aberto no computador.",
-  "espelhar_sem_instalar": "PC: Espelhar-Celular-KORVIL.pyw senha+CONECTAR; celular so ATIVAR (senha ja certa, sem captura de tela); ja conecta espelho REAL, celular apagado. Salvo pra sempre.",
-  "espelhar_real": "Mesmo arquivo/fluxo facil da V82: senha no PC -> ATIVAR no celular -> visualizador real, tela apagada.",
-  "exemplo_espelho_real": "versoes/setup/exemplo-espelho-real.html (exemplo testavel, nao e o celular real)"
+  "nome": "KORVIL Setup",
+  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações.",
+  "versionCode": 92,
+  "versionName": "10.1-korvil"
 }

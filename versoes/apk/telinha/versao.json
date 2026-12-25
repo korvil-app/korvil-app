@@ -1,14 +1,16 @@
 {
-  "versionCode": 90,
-  "versionName": "9.9-korvil",
-  "apk": "korvil-v90.apk.b64",
+  "versionCode": 92,
+  "versionName": "10.1-korvil",
+  "apk": "korvil-v92.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "7a2554b3196f8bc10422b3d9ad9287b9f4f673d2c21cf84444f65965356af5f4",
-  "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL V90 celular+PC sincronizada (auditoria completa da V89): UM index unico app/index.html pra todas versoes, sem duplicar; abre KORVIL logo original circular/armadura sem branco, Genesis so lateral; botoes CEL/PC embaixo e abre sempre no original selecionado (CEL no celular, PC no PC), espelho real do outro so ao clicar; senha uma vez pra sempre, pedido ao mesmo tempo outro aparelho/navegador/e-mail/WhatsApp/SMS (contato so no aparelho; sem servico, abrem prontos), aceitar uma vez pra sempre; octaedro 3D escuro/neon 5s/Atualizar 30s sem publicar/Publicar commit coracao 10s; bordas neon todos lados, seta inferior pra cima acima da barra de tarefas no PC, widget Evolucoes mantido, chat Kai igual celular, bola some com chat aberto, xzinho so icone mantem bordas, X chat fecha tudo, Kai nao mexe sozinho; permissao total permanente no repo; baixar/copiar visiveis; auto-save. Cerebro/treinador/algoritmos/K-O.D offline automatico: pendente aguardando ordem. Mesma assinatura permanente, atualiza por cima, sem apagar antigas, sem segredos.",
+  "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
+  "notas": "KORVIL V92 celular+PC: UM index unico app/index.html (commit 416b676a) servindo os dois, sem duplicar, sem apagar antigas. Nova assinatura universal KORVIL 9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F vale p/ celular e computador, qualquer versao.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json",
   "setup": "../../setup/setup.json",
   "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
-  "apk_b64": "korvil-v90.apk.b64"
+  "apk_b64": "korvil-v92.apk.b64",
+  "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
+  "sha256_apk": "1182df93390f2f365272a6a7b5ec5e41ff0d763af8d0ea9c8661ebc338ef5f8e",
+  "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC."
 }

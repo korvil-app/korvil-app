@@ -1,27 +1,31 @@
 # -*- coding: utf-8 -*-
 """
-Instalador KORVIL V88 (Windows) - clique duplo neste arquivo.
-Janela GRANDE primeiro: botao Instalar, barra de progresso, confirmacao
-"INSTALADO" com atalho na Area de Trabalho e Menu Iniciar (icone corvo).
-Nada instala escondido e nada abre so as bordas: instalar e visivel,
-passo a passo, e no fim abre o aplicativo KORVIL completo.
-Depois de instalado, o app se atualiza sozinho pelo GitHub
-(versoes/computador), sem baixar de novo.
+Instalador KORVIL V92 (10.1-korvil, Windows) - vem no pacote do
+setup (botao Computador); atualiza POR CIMA da versao anterior,
+sem desinstalar e sem baixar programa/arquivo solto: copia so os
+arquivos deste pacote. Configuracoes, cofre de chaves e conversa
+ficam em %APPDATA%/KORVIL (fora da pasta do programa) e sao
+preservados intactos.
+Forma certa ao abrir: widget "K-A.I — Evoluções" no superior
+direito (sem barras), icone circular do Kai no direito inferior
+(clique abre a mesma caixa de chat do celular), bordas neon
+azuis so com o aplicativo aberto. Icone KORVIL com logo original
+na Area de Trabalho abre o index original unico. Depois de
+instalado, o auto-update e pelo manifesto do setup
+(versoes/atualizacao.json), sem baixar solto.
 """
-import base64
 import os
 import shutil
 import subprocess
 import sys
 import threading
-import urllib.request
 from pathlib import Path
 
 ORIGEM = Path(__file__).resolve().parent
 DESTINO = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "KORVIL"
-BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 ARQUIVOS = ["korvil-kai-pc.pyw", "Espelhar-Celular-KORVIL.pyw", "Espelhar-Celular-REAL-KORVIL.pyw", "korvil.ico", "korvil.png", "korvil-bola.png"]
-INDEX_URL = "https://korvil-app.github.io/korvil-app/app/index.html"  # V88: index unico igual APK
+INDEX_URL = "https://korvil-app.github.io/korvil-app/app/index.html"  # index original unico, igual APK
+VERSAO = "V92 (10.1-korvil)"
 
 
 def pythonw():
@@ -48,72 +52,63 @@ def pasta_area_trabalho():
 
 def criar_atalho(destino_lnk, alvo, ico, descricao="KORVIL", args="--app"):
     destino_lnk.parent.mkdir(parents=True, exist_ok=True)
+    esc = lambda p: str(p).replace("'", "''")
     ps = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut('%s');"
           "$s.TargetPath='%s';$s.Arguments='\"%s\" %s';"
-          "$s.WorkingDirectory='%s';$s.IconLocation='%s';"
-          "$s.Description='%s';$s.Save()"
-          % (destino_lnk, pythonw(), alvo, args, DESTINO, ico, descricao))
+          "$s.WorkingDirectory='%s';"
+          % (esc(destino_lnk), esc(pythonw()), esc(alvo), args, esc(DESTINO)))
+    if Path(ico).exists():  # logo original do pacote
+        ps += "$s.IconLocation='%s';" % esc(ico)
+    ps += "$s.Description='%s';$s.Save()" % esc(descricao)
     subprocess.run(["powershell", "-NoProfile", "-Command", ps], timeout=20,
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return destino_lnk.exists()
 
 
-def baixar(nome):
-    """Reserva: se o arquivo nao veio no zip, baixa do repositorio."""
-    if nome.endswith(".pyw"):
-        url, b64 = BASE_REPO + nome, False
-    else:
-        url, b64 = BASE_REPO + nome + ".b64", True
-    with urllib.request.urlopen(url, timeout=30) as r:
-        dados = r.read()
-    if b64:
-        dados = base64.b64decode(dados)
-    (DESTINO / nome).write_bytes(dados)
-
-
 def instalar(avisar):
-    """avisar(percentual, texto). Levanta excecao se algo falhar."""
+    """avisar(percentual, texto). Copia so o pacote local, por cima.
+    Nao toca em %APPDATA%/KORVIL (config/cofre/conversa).
+    Retorna (ok_desktop, ok_menu, faltando)."""
     avisar(5, "Preparando a pasta do KORVIL...")
     DESTINO.mkdir(parents=True, exist_ok=True)
+    faltando = []
     for i, nome in enumerate(ARQUIVOS):
-        avisar(15 + i * 15, "Copiando %s..." % nome)
+        avisar(15 + i * 11, "Copiando %s..." % nome)
         f = ORIGEM / nome
         if f.exists() and f.resolve() != (DESTINO / nome).resolve():
             shutil.copy2(f, DESTINO / nome)
-        elif not (DESTINO / nome).exists() and nome.startswith("korvil"):
-            baixar(nome)
+        elif not (DESTINO / nome).exists():
+            faltando.append(nome)  # nao baixa solto; avisa no fim
+    obrigatorios = [n for n in faltando if n.endswith(".pyw")]
+    if obrigatorios:
+        raise RuntimeError(
+            "pacote incompleto (faltou %s); baixe de novo pelo setup, "
+            "botao Computador" % ", ".join(obrigatorios))
     # guarda o proprio instalador junto, para reinstalar sem baixar
     try:
-        shutil.copy2(Path(__file__).resolve(), DESTINO / "Instalar-KORVIL.pyw")
+        if Path(__file__).resolve() != (DESTINO / "Instalar-KORVIL.pyw").resolve():
+            shutil.copy2(Path(__file__).resolve(), DESTINO / "Instalar-KORVIL.pyw")
     except Exception:
         pass
     alvo = DESTINO / "korvil-kai-pc.pyw"
     ico = DESTINO / "korvil.ico"
-    if not alvo.exists():
-        raise RuntimeError("O programa korvil-kai-pc.pyw nao foi copiado.")
-    avisar(80, "Criando atalho KORVIL na Area de Trabalho...")
+    avisar(80, "Criando icone KORVIL na Area de Trabalho...")
     ok_desktop = criar_atalho(pasta_area_trabalho() / "KORVIL.lnk", alvo, ico)
     avisar(90, "Criando atalho KORVIL no Menu Iniciar...")
     menu = (Path(os.environ.get("APPDATA", str(Path.home())))
             / "Microsoft/Windows/Start Menu/Programs/KORVIL.lnk")
     ok_menu = criar_atalho(menu, alvo, ico)
-    # iniciar com o Windows (sem admin)
+    # iniciar com o Windows (sem admin): forma certa ao ligar
     try:
         startup = (Path(os.environ.get("APPDATA", str(Path.home())))
                    / "Microsoft/Windows/Start Menu/Programs/Startup")
-        criar_atalho(startup / "KORVIL.lnk", alvo, ico)
+        criar_atalho(startup / "KORVIL.lnk", alvo, ico, args="")
     except Exception:
         pass
-    # V88: atalhos simples Widget Kai (superior direito) + Configuracoes
-    try:
-        criar_atalho(pasta_area_trabalho() / "Widget Kai KORVIL.lnk", alvo, ico,
-                     "Widget Kai KORVIL - evolucao e tarefas em tempo real", "--widget")
-        criar_atalho(pasta_area_trabalho() / "Configuracoes KORVIL.lnk", alvo, ico,
-                     "Configuracoes KORVIL/Kai", "--configuracoes")
-    except Exception:
-        pass
+    # Sem atalhos extras na Area de Trabalho: so o icone KORVIL.
+    # Widget/icone do Kai/bordas abrem com o aplicativo.
     avisar(100, "Pronto!")
-    return ok_desktop, ok_menu
+    return ok_desktop, ok_menu, faltando
 
 
 def abrir_app():
@@ -127,7 +122,7 @@ def janela():
     from tkinter import ttk
 
     r = tk.Tk()
-    r.title("Instalar KORVIL")
+    r.title("Instalar KORVIL " + VERSAO)
     r.configure(bg="#050b14")
     r.geometry("900x640")
     r.minsize(760, 560)
@@ -160,21 +155,22 @@ def janela():
             img = None
     tk.Label(topo, text="Instalar KORVIL", bg="#0b0018", fg="#00f5d4",
              font=("Segoe UI", 34, "bold")).pack(side="left", padx=6, pady=18)
-    tk.Label(topo, text="V88", bg="#0b0018", fg="#b79cff",
+    tk.Label(topo, text=VERSAO, bg="#0b0018", fg="#b79cff",
              font=("Segoe UI", 16, "bold")).pack(side="left", pady=26)
 
     corpo = tk.Frame(r, bg="#050b14")
     corpo.pack(fill="both", expand=True, padx=36, pady=18)
     tk.Label(corpo,
-             text="Clique no botao grande abaixo. O KORVIL instala de verdade:\n"
-                  "• aplicativo KORVIL (nome/icone KORVIL, nao Kai): abre o index unico igual ao APK\n"
-                  "• CEL/PC: PC original; CEL espelho real do celular, senha uma vez pra sempre\n"
-                  "• sem animacao/menu duplicado do PC: so a do index/celular\n"
-                  "• atalho KORVIL com icone do corvo na Area de Trabalho\n"
-                  "• atalho KORVIL no Menu Iniciar e iniciar com o Windows\n"
-                  "• widget do Kai no canto superior direito da area de trabalho (evolucao/tarefas tempo real)\n"
-                  "• configuracoes KORVIL/Kai configuraveis de verdade no PC\n"
-                  "• depois ele se atualiza sozinho pelo GitHub, sem baixar de novo",
+             text="Clique no botao grande abaixo. O KORVIL instala/atualiza por cima,\n"
+                  "sem desinstalar e sem baixar programa solto:\n"
+                  "• icone KORVIL (logo original) na Area de Trabalho: abre o index original\n"
+                  "• widget K-A.I — Evoluções no superior direito, sem barras\n"
+                  "• icone circular do Kai no direito inferior: clique abre o chat do celular\n"
+                  "• bordas neon azuis so com o aplicativo aberto; X do chat fecha tudo\n"
+                  "• arrastar so o icone do Kai ate o X inferior fecha so o icone\n"
+                  "• CEL/PC: PC original; CEL espelho real do celular, senha uma vez\n"
+                  "• configuracoes, cofre de chaves e conversa preservados\n"
+                  "• auto-update pelo setup (atualizacao.json), celular e PC juntos",
              bg="#050b14", fg="#f2ecff", font=("Segoe UI", 15),
              justify="left").pack(anchor="w", pady=(4, 18))
 
@@ -191,17 +187,20 @@ def janela():
         r.after(0, lambda: (barra.configure(value=pct),
                             status.configure(text=texto, fg="#00f5d4")))
 
-    def sucesso(ok_desktop, ok_menu):
+    def sucesso(ok_desktop, ok_menu, faltando=()):
         barra.configure(value=100)
         onde = []
         if ok_desktop:
             onde.append("Area de Trabalho")
         if ok_menu:
             onde.append("Menu Iniciar")
+        aviso = ("\n⚠ Sem %s no pacote: o icone pode ficar generico; "
+                 "atualize pelo setup." % ", ".join(faltando)) if faltando else ""
         status.configure(
-            text="✅ INSTALADO! Atalho KORVIL criado: %s.\n"
-                 "Clique no atalho KORVIL (icone do corvo) para abrir o aplicativo."
-                 % (" e ".join(onde) if onde else "pasta do KORVIL"),
+            text="✅ INSTALADO %s! Icone KORVIL criado: %s.\n"
+                 "Clique no icone KORVIL para abrir o index; widget, icone do "
+                 "Kai e bordas aparecem com o aplicativo.%s"
+                 % (VERSAO, " e ".join(onde) if onde else "pasta do KORVIL", aviso),
             fg="#00f5d4", font=("Segoe UI", 16, "bold"))
         btn_instalar.configure(text="✅ INSTALADO", state="disabled", bg="#063b3b")
         btn_abrir.pack(fill="x", pady=(12, 0))
@@ -210,7 +209,7 @@ def janela():
 
     def erro(e):
         barra.configure(value=0)
-        status.configure(text="❌ Nao instalou: %s\nConfira a internet e clique Instalar de novo." % e,
+        status.configure(text="❌ Nao instalou: %s\nBaixe o pacote de novo pelo setup (botao Computador) e clique Instalar." % e,
                          fg="#ff7b7b", font=("Segoe UI", 14, "bold"))
         btn_instalar.configure(state="normal", text="⬇  INSTALAR KORVIL AGORA")
 
@@ -218,8 +217,8 @@ def janela():
         btn_instalar.configure(state="disabled", text="Instalando...")
         def trabalho():
             try:
-                ok_d, ok_m = instalar(avisar)
-                r.after(0, lambda: sucesso(ok_d, ok_m))
+                ok_d, ok_m, faltando = instalar(avisar)
+                r.after(0, lambda: sucesso(ok_d, ok_m, faltando))
             except Exception as e:
                 r.after(0, lambda: erro(e))
         threading.Thread(target=trabalho, daemon=True).start()

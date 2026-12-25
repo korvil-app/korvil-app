@@ -1,15 +1,23 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL — versão de COMPUTADOR (Windows) V90
-Ícone/nome instalado: KORVIL (igual APK), abre só o index único
-https://korvil-app.github.io/korvil-app/app/index.html . Minimizar/2º plano: K-A.I no canto inferior
-direito + bordas neon; Kai não mexe sozinho, só quando mandar.
+KORVIL — versão de COMPUTADOR (Windows) V92 (10.1-korvil)
+Forma certa (imagens do KORVIL): aplicativo aberto sobre a área de
+trabalho nativa (fundo/ícones do Windows não são mexidos) =
+widget "K-A.I — Evoluções" no superior direito (sem barras) +
+ícone circular do Kai no direito inferior + bordas neon azuis em
+volta. Clique no ícone do Kai abre a mesma caixa de chat do
+celular, no lado direito: arraste pelo topo para mover, Vídeo,
+APIs, Colar chaves, Fala comigo. Arrastar SÓ o ícone do Kai até
+o X no meio inferior fecha só o ícone (bordas/app continuam);
+o X do chat fecha tudo (chat, ícone, widget e bordas). Ícone
+KORVIL com logo original na Área de Trabalho abre o index
+original único https://korvil-app.github.io/korvil-app/app/index.html
+(dentro do index: sem bordas/bola/widget; fechar o index volta
+à forma certa). Kai não mexe sozinho, só quando mandar.
 Botões CEL/PC: PC = original selecionado; CEL = espelho real do
-celular; voltar PC = original. V90: Widget Kai na área de trabalho
-(só abre se ativar/adicionar; nasce no canto superior direito da
-área de trabalho; mostra evolução/tarefas em tempo real)
-e janela Configurações KORVIL/Kai completa e real no PC
-(--widget / --configuracoes; atalhos criáveis nas Configurações).
+celular (mecanismo existente, arquivo local do pacote); voltar
+PC = original. Configurações KORVIL/Kai completas no PC
+(--widget / --configuracoes).
 Senha do espelho: uma vez pra
 sempre (hash salvo dos dois lados, reconecta sozinho).
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
@@ -51,19 +59,22 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 90
-VERSION_NAME = "9.9-korvil"
+VERSION_CODE = 92
+VERSION_NAME = "10.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
+# V92: auto-update SOMENTE pelo manifesto do setup
+# (versoes/atualizacao.json; reserva: setup.json e o manifesto do
+# computador). Nunca baixar programa/arquivo solto adivinhado: só
+# a URL que o manifesto indicar, atualizando por cima e
+# preservando config/cofre/conversa locais (%APPDATA%\KORVIL).
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
-URL_SETUP = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/setup.json"  # v63 Setup central: salvo no repo, nao baixa setup toda hora
-URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v64.zip.b64"
+URL_SETUP = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/setup.json"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
-PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":False,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False}
+PADROES={"funcao_nativa":True,"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False,"modo_computador_v75":True,"evolucoes_ativas":True,"widget_kai_ativado":True,"widget_kai_largura":340,"widget_kai_altura":280,"espelho_wifi_automatico":False}
 
 
 
@@ -273,7 +284,7 @@ def salvar_json(caminho, dados):
         pass
 
 
-# ---------- V90: fila offline de configuracoes + widget (puros) ----------
+# ---------- V92: fila offline de configuracoes + widget (puros) ----------
 # Nunca entram na fila: chaves/segredos, contato de pedidos, codigo KORVIL.
 _CHAVES_NUNCA_FILA=("chaves","contato_pedidos","codigo_korvil_hash",
     "codigo_korvil_sal","mesh_v68","fila_sync_config","evolucoes",
@@ -294,7 +305,7 @@ def _fila_sync_registrar(config,chave,valor,online=None):
           if isinstance(i,dict) and i.get("chave")!=chave]
     fila.append({"chave":str(chave),"valor":valor,
         "quando":datetime.now().isoformat(timespec="seconds"),
-        "origem":"pc-v90","online":online,"estado":"pendente"})
+        "origem":"pc-v92","online":online,"estado":"pendente"})
     config["fila_sync_config"]=fila[-200:]
     return True
 def _widget_geometria(config,larg_tela,alt_tela):
@@ -318,7 +329,7 @@ def _tarefas_pendentes(config,limite=3):
             for i in itens[-limite:]][::-1]
 def criar_atalhos_desktop_v90():
     """Atalhos na Area de Trabalho (so Windows, so quando ele pede):
-    'Widget Kai KORVIL' (--widget) e 'Configuracoes KORVIL'
+    'K-A.I — Evoluções' (--widget) e 'Configuracoes KORVIL'
     (--configuracoes). Retorna lista dos criados."""
     if not IS_WINDOWS: return []
     criados=[]
@@ -328,7 +339,7 @@ def criar_atalhos_desktop_v90():
         if exe.name.lower()=="python.exe" and (exe.parent/"pythonw.exe").exists():
             exe=exe.parent/"pythonw.exe"
         area=Path.home()/"Desktop"; area.mkdir(parents=True,exist_ok=True)
-        for nome,arg,desc in (("Widget Kai KORVIL","--widget","Widget Kai KORVIL - evolucao e tarefas"),
+        for nome,arg,desc in (("K-A.I — Evoluções","--widget","K-A.I — Evoluções"),
                               ("Configurações KORVIL","--configuracoes","Configurações KORVIL/Kai")):
             d=area/(nome+".lnk")
             esc=lambda p: str(p).replace("'","''")
@@ -913,7 +924,7 @@ def _mesh_atender(config,conn):
         elif tipo=="arquivo_op": resp={"ok":_arquivo_op(req)}
         elif tipo in ("espelho","status"): resp={"ok":True,"estado":_mesh_estado(config)}
         elif tipo=="atualizar":
-            if _mesh_app is not None: threading.Thread(target=_mesh_app._sincronizar_automatico,daemon=True).start()
+            if _mesh_app is not None: threading.Thread(target=lambda:_mesh_app.checar_atualizacao(manual=False),daemon=True).start()
             resp={"ok":True,"resposta":"Computador conferindo atualizacao sozinho."}
         else: resp={"ok":False,"erro":"tipo desconhecido"}
         conn.sendall((json.dumps(resp)+"\n").encode())
@@ -922,8 +933,10 @@ def _mesh_atender(config,conn):
         try: conn.close()
         except Exception: pass
 def mesh_ligar(app):
-    if not app.config.get("modo_computador_v75",False): return  # V75 travado/desativado
-    global _mesh_app; _mesh_app=app; config=app.config; _mesh_codigo(config)
+    if not app.config.get("modo_computador_v75",True): return
+    global _mesh_app
+    if _mesh_app is app: return  # ja ligado: nao duplicar servidor
+    _mesh_app=app; config=app.config; _mesh_codigo(config)
     def servidor():
         try:
             with _socket.socket() as ss:
@@ -949,7 +962,7 @@ def mesh_ligar(app):
         while True:
             time.sleep(30)
             try:
-                if not config.get("modo_computador_v75",False): continue
+                if not config.get("modo_computador_v75",True): continue
                 if not config.get("sincronizar_celular_pc",True): continue
                 if not config.get("mesh_v68",{}).get("token_peer"): continue
                 r=_mesh_enviar(config,{"tipo":"sync","agenda":_agenda_linhas(config),"ponte":_ponte_linhas(config),"creditos":_creditos_linhas(config)})
@@ -1052,7 +1065,24 @@ class KaiPC:
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
         # v50: animacao/config SO do index igual celular; PC nao duplica
-        self.config.setdefault("barra_topo",False)  # V90: desativada por padrao, escolha salva fica
+        self.config.setdefault("barra_topo",False)  # desativada por padrao, escolha salva fica
+        # V92 forma certa (uma vez): a V90/V91 deixava Kai/widget na
+        # posicao errada (meio da tela) e o modo travado impedia o
+        # clique de abrir o chat. Reseta SO posicoes/forma; config,
+        # cofre de chaves, conversa, senha do espelho e demais
+        # escolhas salvas ficam intactos. Depois desta vez, a
+        # posicao que ele arrastar manda e nunca muda sozinha.
+        if not self.config.get("forma_v92"):
+            self.config["forma_v92"]=True
+            self.config["modo_computador_v75"]=True
+            self.config["funcao_nativa"]=True
+            self.config["bordas_neon"]=True
+            self.config["widget_kai_ativado"]=True
+            for _k in ("pos_x","pos_y","widget_kai_x","widget_kai_y"):
+                self.config.pop(_k,None)
+        # Abrir o aplicativo = forma certa ligada (bordas/widget/icone).
+        self.config["kai_fechado_no_x"]=False
+        self.config["kai_icone_fechado"]=False
         self._index_aberto=False; self._menus={}; self._setas={}; self._linhas=[]
         self._menu_aberto=None; self._menu_timer=None; self._online_v60=False
         self._v45_iniciado=False; self._widget_win=None; self._config_win=None
@@ -1063,7 +1093,7 @@ class KaiPC:
             self.config["contato_pedidos"]={"nome":"","telefone":"","email":""}
         if not isinstance(self.config.get("fila_sync_config"),list):
             self.config["fila_sync_config"]=[]
-        # V90: migra modo CEL/PC do V87 sem perder a escolha nem a senha salva
+        # migra modo CEL/PC (chave antiga mantida p/ nao perder a escolha) do V87 sem perder a escolha nem a senha salva
         if "espelho_modo_v90" not in self.config and ("espelho_modo_v88" in self.config or "espelho_modo_v87" in self.config):
             self.config["espelho_modo_v90"]=self.config.pop("espelho_modo_v88",self.config.pop("espelho_modo_v87","pc"))
         else:
@@ -1102,11 +1132,12 @@ class KaiPC:
             except Exception:
                 pass
         self.root.configure(bg="#010203")
-        # V90: sem posicao salva, K-A.I nasce no canto inferior direito
-        # (acima da barra de tarefas); posicao salva nunca muda sozinha.
+        # V92: sem posicao salva, icone circular do Kai nasce no
+        # direito inferior (acima da barra de tarefas); posicao
+        # salva (arrastada por ele) nunca muda sozinha.
         _sw, _sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
         x = max(0, min(int(self.config.get("pos_x", _sw - 116)), _sw - 100))
-        y = max(24, min(int(self.config.get("pos_y", _sh - 170)), _sh - 100))
+        y = max(24, min(int(self.config.get("pos_y", _sh - 176)), _sh - 100))
         self.root.geometry(f"96x96+{x}+{y}")
 
         self.canvas = tk.Canvas(self.root, width=96, height=96, bg="#010203",
@@ -1123,24 +1154,58 @@ class KaiPC:
         self.canvas.bind("<ButtonRelease-1>", self._release_ev)
         self.canvas.bind("<Button-3>", self._menu)
 
-        # ---- mini chat (mesma janela) ----
-        self.painel = tk.Frame(self.root, bg="#0b0018", highlightbackground="#762ed0",
-                               highlightthickness=1)
-        topo = tk.Frame(self.painel, bg="#0b0018")
+        # ---- caixa de chat: a MESMA do celular, lado direito ----
+        # Topo arrastavel ("arraste para mover"), X fecha TUDO,
+        # minimizar volta so pro icone; botoes: Video, APIs,
+        # Colar chaves, Fala comigo. Sem caixa "KORVIL V90" no meio
+        # e sem Baixar/Copiar aqui (ficam no menu/bordas).
+        self.painel = tk.Frame(self.root, bg="#0b0018", highlightbackground="#00aaff",
+                               highlightthickness=2)
+        topo = tk.Frame(self.painel, bg="#0b0018", cursor="fleur")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  V90", bg="#0b0018", fg="#00f5d4",
-                 font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
+        rot_titulo = tk.Label(topo, text="⚡ K-A.I", bg="#0b0018", fg="#00f5d4",
+                 font=("Segoe UI", 11, "bold"), cursor="fleur")
+        rot_titulo.pack(side="left", padx=8, pady=4)
+        rot_arraste = tk.Label(topo, text="✥ Arraste para mover", bg="#0b0018",
+                 fg="#8f86b8", font=("Segoe UI", 9), cursor="fleur")
+        rot_arraste.pack(side="left", padx=2, pady=4)
         tk.Button(topo, text="✕", command=self.fechar_tudo_kai, bg="#5c0a0a",
                   fg="#ffffff", relief="flat").pack(side="right", padx=4, pady=4)
-        tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
+        tk.Button(topo, text="—", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
+        self._chat_arr = {"on": False, "x": 0, "y": 0, "mx": 0, "my": 0}
+        def _chat_down(ev):
+            self._chat_arr.update(on=True, x=ev.x_root, y=ev.y_root,
+                                  mx=self.root.winfo_x(), my=self.root.winfo_y())
+        def _chat_move(ev):
+            if self._chat_arr["on"]:
+                self.root.geometry(f"+{self._chat_arr['mx'] + ev.x_root - self._chat_arr['x']}"
+                                   f"+{self._chat_arr['my'] + ev.y_root - self._chat_arr['y']}")
+        def _chat_up(ev):
+            self._chat_arr["on"] = False
+        for _w in (topo, rot_titulo, rot_arraste):
+            _w.bind("<ButtonPress-1>", _chat_down)
+            _w.bind("<B1-Motion>", _chat_move)
+            _w.bind("<ButtonRelease-1>", _chat_up)
+        botoes = tk.Frame(self.painel, bg="#0b0018")
+        botoes.pack(fill="x", padx=6, pady=(2, 4))
+        self._btn_apis = None
+        for rotulo, cmd in (("🎥 Vídeo", self.abrir_video),
+                            ("🔌 APIs", self.mostrar_apis),
+                            ("🔑 Colar chaves", self.abrir_caixa_chaves),
+                            ("🎤 Fala comigo", self.ouvir_agora)):
+            _b = tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533",
+                           fg="#e8e0ff", relief="flat", padx=8, pady=4)
+            _b.pack(side="left", padx=2)
+            if rotulo.endswith("APIs"):
+                self._btn_apis = _b
         self.texto = tk.Text(self.painel, width=46, height=16, bg="#07000f", fg="#f2ecff",
                              insertbackground="#00f5d4", wrap="word", relief="flat",
                              font=("Segoe UI", 10))
         self.texto.pack(fill="both", expand=True, padx=6)
         self.texto.configure(state="disabled")
         linha = tk.Frame(self.painel, bg="#0b0018")
-        linha.pack(fill="x", padx=6, pady=4)
+        linha.pack(fill="x", padx=6, pady=6)
         self.entrada = tk.Entry(linha, bg="#150330", fg="#ffffff",
                                 insertbackground="#00f5d4", relief="flat",
                                 font=("Segoe UI", 11))
@@ -1148,58 +1213,38 @@ class KaiPC:
         self.entrada.bind("<Return>", lambda e: self.enviar())
         tk.Button(linha, text="Enviar", command=self.enviar, bg="#762ed0", fg="white",
                   relief="flat", padx=10).pack(side="left", padx=4)
-        tk.Button(linha, text="🎤 Ouvir", command=self.ouvir_agora, bg="#063b3b",
-                  fg="#00f5d4", relief="flat", padx=8).pack(side="left")
-        botoes = tk.Frame(self.painel, bg="#0b0018")
-        botoes.pack(fill="x", padx=6, pady=(0, 6))
-        for rotulo, cmd in (("⬇ Baixar arquivo completo", self.baixar_completo),
-                            ("⧉ Copiar código completo", self.copiar_codigo),
-                            ("🔐 Código KORVIL", self.abrir_codigo_korvil),
-                            ("⟳ Atualizar", lambda: self.checar_atualizacao(manual=True)),
-                            ("🔑 Chaves (caixa única)", self.abrir_caixa_chaves),
-                            ("⚡ Abrir index KORVIL", self.abrir_janela_app),("🔊 Voz: ligada", self.alternar_voz),
-                            ("Sair", self.sair)):
-            tk.Button(botoes, text=rotulo, command=cmd, bg="#1a0533", fg="#e8e0ff",
-                      relief="flat", padx=6, pady=3).pack(side="left", padx=2)
+        self._atualizar_botao_apis()
 
         for msg in self.conversa[-30:]:
             self._mostrar(msg.get("quem", "Kai"), msg.get("texto", ""), salvar=False)
         self._animar()
-        # V75: modo computador TRAVADO/DESATIVADO por padrao: nao abre
-        # chat, bordas, voz nem mesh automaticamente. So a bolinha fica
-        # p/ reativar manual no menu (botao direito). Atualizacao segue
-        # silenciosa, sem abrir chat.
+        # V92: aplicativo aberto = bordas neon azuis + widget
+        # "K-A.I — Evoluções" (superior direito) + icone do Kai
+        # (direito inferior). Sem modo travado: clique no icone
+        # abre o chat. Fechar tudo pelo X do chat fecha as bordas.
         if "--espelho-celular" in sys.argv:
-            # Clicou Mobile espelhada no Setup: ativa e espelha o celular
-            # conectado sozinho, sem clique extra (so se app instalado la).
             self.config["modo_computador_v75"]=True; salvar_json(ARQ_CONFIG,self.config)
-        if self.config.get("modo_computador_v75",False):
-            try:
-                self._v45_init()
-            except Exception as e:
-                self._mostrar('Kai', f'Bordas/barra PC não abriram ({e}); chat continua.')
-            if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
-            mesh_ligar(self)
-            if "--app" in sys.argv: self.root.after(300,self.abrir_janela_app)
-            if "--espelho-celular" in sys.argv:
-                self.root.after(1500, lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "Mobile espelhada: confere celular instalado."))
+        try:
+            self._v45_init()
+        except Exception as e:
+            self._mostrar('Kai', f'Bordas do PC não abriram ({e}); chat continua.')
+        if self.config.get("voz_ligada",True):
+            threading.Thread(target=self._iniciar_escuta, daemon=True).start()
+        mesh_ligar(self)
         self._iniciar_sync_se_ligado()
-        # V90 widget Evolucoes MANTIDO como ele colocou (topo direito,
-        # posicao salva preservada). So nao abre se ele desligar.
-        if not self.config.get("widget_v90_mantido"):
-            self.config["widget_v90_mantido"]=True
-            self.config["widget_kai_ativado"]=True
-            salvar_json(ARQ_CONFIG,self.config)
         if "--widget" in sys.argv:
             self.config["widget_kai_ativado"]=True; salvar_json(ARQ_CONFIG,self.config)
-            self.root.after(400,self.abrir_widget)
-        elif self.config.get("widget_kai_ativado",False):
+        if self.config.get("widget_kai_ativado",True):
             self.root.after(600,self.abrir_widget)
         if "--configuracoes" in sys.argv or "--configurações" in sys.argv:
             self.root.after(500,self.abrir_configuracoes)
-        if (self.config.get("espelho_wifi_automatico",False)
-                and self.config.get("espelho_modo_v90","pc")=="cel"
-                and self.config.get("modo_computador_v75",False)):
+        if "--app" in sys.argv:
+            # Icone KORVIL da Area de Trabalho: abre o index original.
+            self.root.after(300,self.abrir_janela_app)
+        if "--espelho-celular" in sys.argv:
+            self.root.after(1500, lambda: self.responder(mesh_responder(self.config,"mobile espelhada") or "Mobile espelhada: confere celular instalado."))
+        elif (self.config.get("espelho_wifi_automatico",False)
+                and self.config.get("espelho_modo_v90","pc")=="cel"):
             self.root.after(2500,self.abrir_cel_espelhado)
 
     # ---------- bolinha / animação neon ----------
@@ -1220,11 +1265,13 @@ class KaiPC:
         self._press = (ev.x_root, ev.y_root, self.root.winfo_x(), self.root.winfo_y())
 
     def _drag_ev(self, ev):
+        if self.chat_aberto: return  # chat arrasta pelo topo dele
         dx, dy = ev.x_root - self._press[0], ev.y_root - self._press[1]
         if abs(dx) + abs(dy) > 3:
             self._arrastou = True
             self.root.geometry(f"+{self._press[2] + dx}+{self._press[3] + dy}")
-            # v59: arrastar Kai pra baixo mostra o X; soltar nele fecha bordas
+            # V92: arrastar SO o icone do Kai pra baixo mostra o X
+            # no meio inferior; soltar nele fecha SO o icone.
             sh=self.root.winfo_screenheight()
             if ev.y_root > sh-220: self._mostrar_alvo_x()
             else: self._esconder_alvo_x()
@@ -1245,15 +1292,17 @@ class KaiPC:
         self._esconder_alvo_x()
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         if self._arrastou and abs(ev.x_root-sw//2)<70 and abs(ev.y_root-(sh-126))<70:
-            # v59: soltou no X = fecha bordas/menus; evolucao continua
-            self.fechar_so_icone_kai()  # V86: xzinho fecha SO icone, mantem bordas
+            # V92: soltou o icone no X do meio inferior = fecha SO
+            # o icone; bordas, widget e aplicativo continuam.
+            self.fechar_so_icone_kai()
             return
         if self._arrastou:
             self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
             salvar_json(ARQ_CONFIG, self.config)
         else:
-            if not self.config.get("modo_computador_v75",False): self._menu(ev)
-            else: self.fechar_chat() if self.chat_aberto else self.abrir_chat()
+            # Clique no icone circular do Kai: abre/fecha a caixa
+            # de chat (mesma do celular). Menu: botao direito.
+            self.fechar_chat() if self.chat_aberto else self.abrir_chat()
 
     def _menu(self, ev):
         m = self.tk.Menu(self.root, tearoff=0, bg="#0b0018", fg="#f2ecff")
@@ -1261,9 +1310,9 @@ class KaiPC:
         m.add_checkbutton(label="Função nativa KORVIL (bordas/menu)", onvalue=True, offvalue=False,
                           variable=self._var_nativa(), command=lambda:self.alternar_funcao_nativa(self._var_nativa().get()))
         m.add_command(label="⚙ Configuração da função nativa", command=self.abrir_config_funcao_nativa)
-        m.add_command(label=("🧩 Widget Kai: ATIVADO (tocar desativa)" if self.config.get("widget_kai_ativado",False) else "🧩 Widget Kai na área de trabalho (tocar ativa)"), command=lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False)))
+        m.add_command(label=("🧩 K-A.I — Evoluções: ATIVADO (tocar desativa)" if self.config.get("widget_kai_ativado",False) else "🧩 K-A.I — Evoluções (tocar ativa)"), command=lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False)))
         m.add_command(label="⚙ Configurações KORVIL/Kai", command=self.abrir_configuracoes)
-        m.add_command(label=("🔒 Modo computador: TRAVADO/DESATIVADO (tocar reativa)" if not self.config.get("modo_computador_v75",False) else "✅ Modo computador: ATIVADO (tocar trava/desativa)"), command=self.alternar_modo_computador)
+        m.add_command(label=("✅ Modo computador: ATIVADO (tocar desativa bordas/voz)" if self.config.get("modo_computador_v75",True) else "○ Modo computador: DESATIVADO (tocar ativa)"), command=self.alternar_modo_computador)
         _cel = self.config.get("espelho_modo_v90", "pc") == "cel"
         m.add_command(label=("💻 PC — original" + ("" if _cel else " ● selecionado")), command=self.voltar_pc_original)
         m.add_command(label=("📱 CEL — celular espelhado" + (" ● selecionado" if _cel else "")), command=self.abrir_cel_espelhado)
@@ -1279,11 +1328,11 @@ class KaiPC:
         m.tk_popup(ev.x_root, ev.y_root)
 
     def abrir_cel_espelhado(self):
-        # V90 CEL: mostra o espelho REAL do celular (mecanismo existente).
+        # V92 CEL: espelho REAL do celular (mecanismo existente).
         self.config["espelho_modo_v90"] = "cel"; salvar_json(ARQ_CONFIG, self.config)
         self.responder(mesh_responder(self.config, "mobile espelhada") or "CEL: confere celular instalado/aberto, mesmo Wi-Fi.")
     def voltar_pc_original(self):
-        # V90 PC: volta ao computador original; conexao do espelho
+        # PC: volta ao computador original; conexao do espelho
         # continua salva pra sempre (sem senha de novo ao voltar pro CEL).
         self.config["espelho_modo_v90"] = "pc"; salvar_json(ARQ_CONFIG, self.config)
         w = getattr(self, "_espelho_win", None)
@@ -1293,22 +1342,24 @@ class KaiPC:
         except Exception: pass
         self.responder("💻 PC original selecionado, Criador. Pra ver o celular de novo: CEL (sem senha, conexao salva).")
     def abrir_mobile_espelhada(self, estado):
-        # V82: espelho REAL, nada falso. Abre o portatil de senha facil
-        # (senha no PC -> ATIVAR no celular -> visualizador real, celular
-        # apagado). Baixa o arquivo do repo se ainda nao tiver local.
+        # Espelho REAL existente (ADB Wi-Fi + scrcpy, tela do
+        # celular apagada). V92: usa o arquivo LOCAL que veio no
+        # pacote do setup (ao lado do programa ou em
+        # %APPDATA%\KORVIL); nunca baixa arquivo solto. Senha so
+        # na 1a vez; conexao salva reconecta sozinha.
         def _abrir():
             try:
-                base=Path(os.environ.get("APPDATA") or Path.home())/"KORVIL"
-                base.mkdir(parents=True,exist_ok=True)
-                arq=base/"Espelhar-Celular-KORVIL.pyw"
-                try:
-                    req=urllib.request.Request("https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Espelhar-Celular-KORVIL.pyw",headers={"User-Agent":"KORVIL-V90"})
-                    dados=urllib.request.urlopen(req,timeout=30).read()
-                    if b"VERSAO = 88" in dados: arq.write_bytes(dados)
-                except Exception: pass
-                if not arq.exists(): raise RuntimeError("sem o arquivo do espelho; abre o Setup e baixa Espelhar-Celular-KORVIL.pyw")
-                exe=sys.executable or "pythonw"
-                subprocess.Popen([exe,str(arq)],cwd=str(base))
+                candidatos=[Path(__file__).resolve().parent/"Espelhar-Celular-KORVIL.pyw",
+                            Path(__file__).resolve().parent/"Espelhar-Celular-REAL-KORVIL.pyw",
+                            PASTA_LOCAL/"Espelhar-Celular-KORVIL.pyw",
+                            PASTA_LOCAL/"Espelhar-Celular-REAL-KORVIL.pyw"]
+                arq=next((c for c in candidatos if c.exists()),None)
+                if arq is None:
+                    raise RuntimeError("arquivo do espelho nao esta neste PC; atualize pelo setup (botao Computador), sem baixar solto")
+                exe=Path(sys.executable or "pythonw")
+                if exe.name.lower()=="python.exe" and (exe.parent/"pythonw.exe").exists():
+                    exe=exe.parent/"pythonw.exe"
+                subprocess.Popen([str(exe),str(arq)],cwd=str(arq.parent))
                 self.config["espelho_modo_v90"]="cel"; salvar_json(ARQ_CONFIG,self.config)
                 self.responder("📱 CEL selecionado: espelho REAL aberto. Senha so na 1a vez; depois reconecta sozinho. Voltar: PC original.")
             except Exception as e:
@@ -1322,7 +1373,7 @@ class KaiPC:
                 self._espelho_win.lift(); return
         except Exception: pass
         win=self.tk.Toplevel(self.root); self._espelho_win=win
-        win.title("KORVIL — 📱 CEL espelhado V90"); win.geometry("540x980"); win.configure(bg="#050b14")
+        win.title("KORVIL — 📱 CEL espelhado V92"); win.geometry("540x980"); win.configure(bg="#050b14")
         topo=self.tk.Frame(win,bg="#050b14"); topo.pack(fill="x")
         self.tk.Label(topo,text="📱 Celular espelhado",bg="#050b14",fg="#00e5ff",font=("Segoe UI",13,"bold")).pack(side="left",padx=10,pady=6)
         self.tk.Button(topo,text="💻",command=lambda: self.responder("💻 Voce ja esta no computador original.")).pack(side="right",padx=4)
@@ -1405,49 +1456,98 @@ class KaiPC:
             win.after(0,mostrar)
         threading.Thread(target=buscar,daemon=True).start()
     def alternar_modo_computador(self):
-        ligado=not self.config.get("modo_computador_v75",False)
+        ligado=not self.config.get("modo_computador_v75",True)
         self.config["modo_computador_v75"]=ligado; salvar_json(ARQ_CONFIG,self.config)
         if ligado:
-            if not getattr(self,"_v45_iniciado",False):
-                try: self._v45_init()
+            self.config["kai_fechado_no_x"]=False
+            self.config["kai_icone_fechado"]=False
+            salvar_json(ARQ_CONFIG,self.config)
+            try: self._v45_init()
+            except Exception: pass
+            if self.config.get("funcao_nativa",True) and self.config.get("bordas_neon",True) and not getattr(self,"_linhas",None):
+                try: self._criar_bordas()
                 except Exception: pass
+            if self.config.get("widget_kai_ativado",True): self.abrir_widget()
+            try: self.root.deiconify(); self.root.lift()
+            except Exception: pass
             mesh_ligar(self)
             if self.config.get("voz_ligada",True): threading.Thread(target=self._iniciar_escuta, daemon=True).start()
-            self.responder("Modo computador reativado, Criador. Chat nao abre sozinho.")
+            self.responder("Modo computador ativado, Criador: bordas, widget e icone do Kai na tela.")
         else:
-            self.fechar_chat(); self._fechar_menu()
-            for w in list(getattr(self,"_linhas",[])):
-                try:w.withdraw()
-                except Exception:pass
-            for win,b,seta in list(getattr(self,"_setas",{}).values()):
-                try:win.withdraw()
-                except Exception:pass
+            self.fechar_tudo_kai()
+    def _garantir_forma_app(self):
+        """Aplicativo aberto = bordas + widget + icone (forma certa)."""
+        self.config["kai_fechado_no_x"]=False
+        self.config["kai_icone_fechado"]=False
+        if self.config.get("funcao_nativa",True) and self.config.get("bordas_neon",True) and not getattr(self,"_linhas",None):
+            try: self._criar_bordas()
+            except Exception: pass
+        if self.config.get("widget_kai_ativado",True) and not getattr(self,"_widget_escondido",False):
+            try: self.abrir_widget()
+            except Exception: pass
+    def _atualizar_botao_apis(self):
+        b=getattr(self,"_btn_apis",None)
+        if b is None: return
+        try:
+            ativas,_in=status_chaves(self.config.get("chaves") or {})
+            b.configure(text=f"🔌 APIs ({len(ativas)} ligada{'s' if len(ativas)!=1 else ''})")
+        except Exception: pass
+    def mostrar_apis(self):
+        # So NOMES das APIs, nunca valores das chaves.
+        ativas,inativas=status_chaves(self.config.get("chaves") or {})
+        self._atualizar_botao_apis()
+        self.responder("🔌 APIs ligadas neste PC: "
+            +(", ".join(ativas) if ativas else "nenhuma ainda")
+            +". Sem chave: "+(", ".join(inativas) if inativas else "nenhuma")
+            +". Para cadastrar: botao Colar chaves (fica so no cofre deste PC).")
+    def abrir_video(self):
+        """Botao Video da caixa de chat: camera nativa do Windows."""
+        self.abrir_chat()
+        if IS_WINDOWS:
+            try:
+                os.startfile("microsoft.windows.camera:")  # app Camera do Windows
+                self.responder("🎥 Vídeo: câmera do Windows aberta, Criador.")
+                return
+            except Exception:
+                pass
+        self.responder("🎥 Vídeo: não achei o app Câmera do Windows neste PC, Criador. O chat continua normal.")
     def abrir_chat(self):
-        self.config["kai_fechado_no_x"]=False; salvar_json(ARQ_CONFIG,self.config)
-        if not self.config.get("modo_computador_v75",False):
-            return  # V75 travado: chat nunca abre automaticamente
+        # Mesma caixa do celular, no lado direito (nunca no meio).
+        self._garantir_forma_app()
+        salvar_json(ARQ_CONFIG,self.config)
+        try: self.root.deiconify(); self.root.attributes("-topmost",True); self.root.lift()
+        except Exception: pass
         if self.chat_aberto:
-            return
+            self._atualizar_botao_apis(); return
         self.chat_aberto = True
-        x, y = self.root.winfo_x(), self.root.winfo_y()
+        self._icone_pos = (self.root.winfo_x(), self.root.winfo_y())
         self.canvas.pack_forget()
         self.painel.pack(fill="both", expand=True)
-        larg, alt = 420, 470
+        larg, alt = 420, 520
         sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
-        x = max(0, min(x, sw - larg)); y = max(0, min(y, sh - alt))
+        x = max(0, sw - larg - 16)                       # lado direito
+        y = max(16, min(self._icone_pos[1] - alt + 96, sh - alt - 56))
         self.root.geometry(f"{larg}x{alt}+{x}+{y}")
+        self._atualizar_botao_apis()
         self.entrada.focus_set()
 
     def fechar_so_icone_kai(self):
-        # V86: xzinho fecha SO o icone do Kai; bordas continuam.
-        self.config["kai_fechado_no_x"]=False; salvar_json(ARQ_CONFIG,self.config)
-        try:self.fechar_chat()
-        except Exception:pass
+        # Arrastou o icone ate o X do meio inferior: fecha SO o
+        # icone. Bordas neon, widget e aplicativo continuam.
+        # Reabre pelo menu das bordas (Chat) ou reabrindo o app.
+        self.config["kai_icone_fechado"]=True
+        self.config["kai_fechado_no_x"]=False
+        salvar_json(ARQ_CONFIG,self.config)
+        self._esconder_alvo_x()
+        if self.chat_aberto:
+            self.chat_aberto=False
+            try: self.painel.pack_forget(); self.canvas.pack(side="top")
+            except Exception: pass
         self.root.withdraw()
     def fechar_tudo_kai(self):
-        # V86: X do chat = fecha Kai E bordas juntos, aplicativo todo.
-        # Arrastar icone pro xzinho NAO entra aqui: so fecha o icone.
-        self._fechar_menu()
+        # X do chat = fecha TUDO: chat, icone, widget e bordas.
+        # Reabrir o aplicativo (icone KORVIL) volta a forma certa.
+        self._fechar_menu(); self._esconder_alvo_x()
         for w in list(getattr(self,"_linhas",[])):
             try:w.destroy()
             except Exception:pass
@@ -1456,17 +1556,29 @@ class KaiPC:
             try:win.destroy()
             except Exception:pass
         self._setas={}
-        self.config["kai_fechado_no_x"]=True; salvar_json(ARQ_CONFIG,self.config)
-        try:self.fechar_chat()
-        except Exception:pass
+        win=getattr(self,"_widget_win",None)
+        if win is not None:
+            try: win.destroy()
+            except Exception: pass
+            self._widget_win=None
+        self.config["kai_fechado_no_x"]=True
+        self.config["kai_icone_fechado"]=True
+        salvar_json(ARQ_CONFIG,self.config)
+        if self.chat_aberto:
+            self.chat_aberto=False
+            try: self.painel.pack_forget(); self.canvas.pack(side="top")
+            except Exception: pass
         self.root.withdraw()
     def fechar_chat(self):
+        # Minimizar: volta so pro icone circular (posicao dele).
         if not self.chat_aberto:
             return
         self.chat_aberto = False
-        x, y = self.root.winfo_x(), self.root.winfo_y()
         self.painel.pack_forget()
         self.canvas.pack(side="top")
+        x, y = getattr(self,"_icone_pos",(self.root.winfo_x(), self.root.winfo_y()))
+        sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
+        x = max(0, min(int(x), sw - 100)); y = max(24, min(int(y), sh - 100))
         self.root.geometry(f"96x96+{x}+{y}")
         self.config["pos_x"], self.config["pos_y"] = x, y
         salvar_json(ARQ_CONFIG, self.config)
@@ -1474,29 +1586,41 @@ class KaiPC:
     # ---------- v45 PC: bordas neon, barra holograma, evoluções, Torre K, chaves ----------
 
     def _criar_atalhos(self):
-        """v46: app visivel - atalho KORVIL (icone corvo) Area de Trabalho + Menu Iniciar."""
+        """Icone KORVIL (logo original korvil.ico do pacote) na Area
+        de Trabalho + Menu Iniciar; clicar abre o index original
+        (--app). Nao mexe nos outros icones/fundo nativos."""
         if not IS_WINDOWS: return
         try:
-            import subprocess
             alvo=Path(__file__).resolve(); ico=alvo.parent/"korvil.ico"
             exe=Path(sys.executable)
             if exe.name.lower()=="python.exe" and (exe.parent/"pythonw.exe").exists(): exe=exe.parent/"pythonw.exe"
-            destinos=[Path.home()/"Desktop"/"KORVIL.lnk",
+            area=Path.home()/"Desktop"
+            try:
+                r=subprocess.run(["powershell","-NoProfile","-Command",
+                    "[Environment]::GetFolderPath('Desktop')"],
+                    capture_output=True,text=True,timeout=15,
+                    creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+                if r.stdout.strip(): area=Path(r.stdout.strip())
+            except Exception: pass
+            destinos=[area/"KORVIL.lnk",
                       Path(os.environ.get("APPDATA",""))/"Microsoft/Windows/Start Menu/Programs/KORVIL.lnk"]
+            esc=lambda p: str(p).replace("'","''")
             for d in destinos:
                 d.parent.mkdir(parents=True,exist_ok=True)
-                ps=(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{d}');"
-                    f"$s.TargetPath='{exe}';$s.Arguments='\"{alvo}\" --app';"
-                    f"$s.WorkingDirectory='{alvo.parent}';$s.IconLocation='{ico}';"
-                    f"$s.Description='KORVIL';$s.Save()")
+                ps=(f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{esc(d)}');"
+                    f"$s.TargetPath='{esc(exe)}';$s.Arguments='\"{esc(alvo)}\" --app';"
+                    f"$s.WorkingDirectory='{esc(alvo.parent)}';"
+                    +(f"$s.IconLocation='{esc(ico)}';" if ico.exists() else "")
+                    +"$s.Description='KORVIL';$s.Save()")
                 subprocess.run(["powershell","-NoProfile","-Command",ps],timeout=15,
                                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         except Exception: pass
-    INDEX_URL="https://korvil-app.github.io/korvil-app/app/index.html"  # V90: index unico, igual APK/espelho
+    INDEX_URL="https://korvil-app.github.io/korvil-app/app/index.html"  # index unico original, igual APK/espelho
     def abrir_janela_app(self):
-        """v47: abre o MESMO index do celular (lista de IAs a esquerda),
-        sem mudar nada e sem janela inventada. Dentro: sem bordas/bola.
-        Kai e so a bola flutuante fora do index."""
+        """Abre o index original unico (mesmo do celular), sem mudar
+        nada e sem janela inventada. Dentro do index: sem bordas,
+        sem icone do Kai e sem widget; fechar o index volta a
+        forma certa (bordas/widget/icone)."""
         import shutil as _sh
         navegadores=[r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                      r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -1521,13 +1645,13 @@ class KaiPC:
             self.root.after(0,lambda:self._esconder_bordas(False))
         threading.Thread(target=esperar,daemon=True).start()
     def _esconder_bordas(self,esconder):
-        """Dentro do index KORVIL: sem bordas, sem setinhas, sem bola."""
+        """Dentro do index: sem bordas/setas/widget/icone. Fora:
+        forma certa de volta (se o app nao foi fechado no X)."""
         self._index_aberto=bool(esconder)
-        if not esconder and not self.config.get("funcao_nativa",True):
-            esconder=True  # bordas nao voltam; bola sim (abaixo)
-            try:
-                if not self.chat_aberto: self.root.deiconify(); self.root.lift()
-            except Exception: pass
+        if not esconder and self.config.get("kai_fechado_no_x",False):
+            esconder=True  # fechou tudo no X: nada volta sozinho
+        elif not esconder and not self.config.get("funcao_nativa",True):
+            esconder=True  # bordas desligadas por ele; icone volta abaixo
         for strip in list(getattr(self,"_linhas",[])):
             try: strip.withdraw() if esconder else strip.deiconify()
             except Exception: pass
@@ -1537,15 +1661,26 @@ class KaiPC:
         for m in list(getattr(self,"_menus",{}).values()):
             try: m.withdraw() if esconder else m.deiconify()
             except Exception: pass
+        win=getattr(self,"_widget_win",None)
+        if win is not None:
+            try:
+                if esconder or not self.config.get("widget_kai_ativado",True):
+                    win.withdraw()
+                else:
+                    win.deiconify(); win.lift()
+            except Exception: pass
         try:
-            if self._index_aberto: self.root.withdraw()
-            elif not self.chat_aberto: self.root.deiconify(); self.root.lift()
+            if self._index_aberto or self.config.get("kai_fechado_no_x",False) \
+                    or self.config.get("kai_icone_fechado",False):
+                if not self.chat_aberto: self.root.withdraw()
+            elif not self.chat_aberto:
+                self.root.deiconify(); self.root.lift()
         except Exception: pass
     def _preparar_iniciar_windows(self):
         """Opção padrão preparada: atalho na pasta Inicializar do Windows (sem admin)."""
         self._aplicar_iniciar_windows(bool(self.config.get("iniciar_com_windows",True)))
     def _aplicar_iniciar_windows(self,ligado):
-        """V90 efeito real: ligado cria o .bat no Inicializar; desligado remove."""
+        """Efeito real: ligado cria o .bat no Inicializar; desligado remove."""
         if not IS_WINDOWS: return
         try:
             startup=Path(os.environ.get("APPDATA",""))/"Microsoft/Windows/Start Menu/Programs/Startup"
@@ -1610,7 +1745,7 @@ class KaiPC:
             bg="#03263F",fg="#00f5ff",selectcolor="#762ed0",activebackground="#03263F",activeforeground="#ffffff",font=("Segoe UI",13,"bold"),padx=10,pady=10).pack(fill="x",padx=16,pady=14)
         self.tk.Button(win,text="Abrir index/configurações KORVIL (igual celular)",command=lambda:(win.destroy(),self.abrir_janela_app()),bg="#762ed0",fg="white",relief="flat",pady=10).pack(fill="x",padx=16,pady=4)
         self.tk.Button(win,text="✕ Fechar",command=win.destroy,bg="#062A44",fg="white",relief="flat",pady=8).pack(fill="x",padx=16,pady=4)
-    # ---------- V90: Configurações reais + Widget Kai ----------
+    # ---------- Configurações reais + widget K-A.I — Evoluções ----------
     def _iniciar_sync_se_ligado(self):
         if self.config.get("atualizacao_automatica",True) and not getattr(self,"_sync_thread_on",False):
             self._sync_thread_on=True
@@ -1647,7 +1782,7 @@ class KaiPC:
         início só se ficar ligado)."""
         self.config["widget_kai_ativado"]=bool(ligado)
         self._config_salvar("widget_kai_ativado",bool(ligado))
-        if ligado: self.abrir_widget()
+        if ligado: self._widget_escondido=False; self.abrir_widget()
         else: self.fechar_widget(desativar=False)
         var=(getattr(self,"_config_vars",{}) or {}).get("widget_kai_ativado")
         if var is not None:
@@ -1668,9 +1803,12 @@ class KaiPC:
                 try: var.set(False)
                 except Exception: pass
     def abrir_widget(self):
-        """Widget discreto na área de trabalho: janela normal (arrastar,
-        minimizar, fechar e redimensionar do próprio Windows), sem
-        topmost agressivo. Clique no corpo abre as Evoluções."""
+        """Widget "K-A.I — Evoluções" no superior direito, sobre a
+        area de trabalho nativa. Sem barras e sem janela "Widget
+        Kai KORVIL": so texto (modo, ultima evolucao, tarefas e
+        IAs com %). Arrastar pelo topo move e salva; clique no
+        corpo abre as Evolucoes; X fecha e desativa; — esconde
+        mantendo ativado (volta pelo menu das bordas/config)."""
         win=getattr(self,"_widget_win",None)
         try:
             if win is not None and win.winfo_exists():
@@ -1678,36 +1816,64 @@ class KaiPC:
         except Exception: pass
         tk=self.tk
         win=tk.Toplevel(self.root); self._widget_win=win
-        win.title("Widget Kai KORVIL"); win.configure(bg="#050b14")
-        win.attributes("-topmost",False)  # discreto, não cobre tudo
+        win.title("K-A.I — Evoluções"); win.configure(bg="#050b14",
+            highlightbackground="#00aaff", highlightthickness=2)
+        win.overrideredirect(True)  # widget, nao janela comum
+        win.attributes("-topmost",True)
         try: win.attributes("-alpha",0.97)
         except Exception: pass
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         w,h,x,y=_widget_geometria(self.config,sw,sh)
         win.geometry(f"{w}x{h}+{x}+{y}"); win.minsize(260,200)
-        topo=tk.Frame(win,bg="#0b0018"); topo.pack(fill="x")
-        tk.Label(topo,text="⚡ K-A.I · Widget KORVIL V90",bg="#0b0018",
-            fg="#00f5d4",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=5)
+        topo=tk.Frame(win,bg="#0b0018",cursor="fleur"); topo.pack(fill="x")
+        rot_titulo=tk.Label(topo,text="⚡ K-A.I — Evoluções",bg="#0b0018",
+            fg="#00f5d4",font=("Segoe UI",11,"bold"),cursor="fleur")
+        rot_titulo.pack(side="left",padx=8,pady=5)
+        tk.Button(topo,text="✕",command=lambda:self.fechar_widget(desativar=True),
+            bg="#5c0a0a",fg="#ffffff",relief="flat",padx=8).pack(side="right",padx=4,pady=4)
+        tk.Button(topo,text="—",command=lambda:(setattr(self,"_widget_escondido",True),win.withdraw()),bg="#1a0533",
+            fg="#e8e0ff",relief="flat",padx=8).pack(side="right",padx=4,pady=4)
         tk.Button(topo,text="⚙",command=self.abrir_configuracoes,bg="#1a0533",
             fg="#e8e0ff",relief="flat",padx=8).pack(side="right",padx=4,pady=4)
+        arr={"on":False,"x":0,"y":0,"mx":0,"my":0}
+        def _down(ev): arr.update(on=True,x=ev.x_root,y=ev.y_root,mx=win.winfo_x(),my=win.winfo_y())
+        def _move(ev):
+            if arr["on"]: win.geometry(f"+{arr['mx']+ev.x_root-arr['x']}+{arr['my']+ev.y_root-arr['y']}")
+        def _up(ev):
+            arr["on"]=False; salvar_geo()
+        for _w in (topo,rot_titulo):
+            _w.bind("<ButtonPress-1>",_down); _w.bind("<B1-Motion>",_move)
+            _w.bind("<ButtonRelease-1>",_up)
         rot_modo=tk.Label(win,text="",bg="#050b14",fg="#00e5ff",
             font=("Segoe UI",9,"bold"),anchor="w")
         rot_modo.pack(fill="x",padx=10,pady=(6,0))
         rot_tarefas=tk.Label(win,text="",bg="#050b14",fg="#f2ecff",
             font=("Segoe UI",9),anchor="w",justify="left",wraplength=max(220,w-24))
         rot_tarefas.pack(fill="x",padx=10,pady=(2,0))
-        cv=tk.Canvas(win,bg="#02182E",highlightbackground="#762ed0",
-            highlightthickness=1)
-        cv.pack(fill="both",expand=True,padx=10,pady=6)
-        tk.Label(win,text="Clique aqui: Evoluções · X fecha e desativa · minimizar mantém ativado",
-            bg="#050b14",fg="#8f86b8",font=("Segoe UI",8)).pack(padx=10,pady=(0,6))
-        for alvo in (win,rot_modo,rot_tarefas,cv):
+        rot_ias=tk.Label(win,text="",bg="#02182E",fg="#e8e0ff",
+            font=("Segoe UI",9),anchor="nw",justify="left",
+            highlightbackground="#762ed0",highlightthickness=1)
+        rot_ias.pack(fill="both",expand=True,padx=10,pady=6)
+        rodape=tk.Frame(win,bg="#050b14"); rodape.pack(fill="x",padx=10,pady=(0,6))
+        tk.Label(rodape,text="Clique: Evoluções · arraste o topo p/ mover",
+            bg="#050b14",fg="#8f86b8",font=("Segoe UI",8)).pack(side="left")
+        grip=tk.Label(rodape,text="↘",bg="#050b14",fg="#00e5ff",
+            font=("Segoe UI",11,"bold"),cursor="sizing")
+        grip.pack(side="right")
+        tam={"on":False,"x":0,"y":0,"w":w,"h":h}
+        def _gdown(ev): tam.update(on=True,x=ev.x_root,y=ev.y_root,w=win.winfo_width(),h=win.winfo_height())
+        def _gmove(ev):
+            if tam["on"]:
+                win.geometry(f"{max(260,tam['w']+ev.x_root-tam['x'])}x{max(200,tam['h']+ev.y_root-tam['y'])}")
+        def _gup(ev): tam["on"]=False; salvar_geo()
+        grip.bind("<ButtonPress-1>",_gdown); grip.bind("<B1-Motion>",_gmove)
+        grip.bind("<ButtonRelease-1>",_gup)
+        for alvo in (rot_modo,rot_tarefas,rot_ias):
             alvo.bind("<ButtonRelease-1>",lambda e:self.abrir_evolucoes())
             alvo.configure(cursor="hand2")
         geo={"timer":None}
         def salvar_geo(_e=None):
             try:
-                if win.state()!="normal": return
                 self.config["widget_kai_x"]=win.winfo_x()
                 self.config["widget_kai_y"]=win.winfo_y()
                 self.config["widget_kai_largura"]=win.winfo_width()
@@ -1715,7 +1881,6 @@ class KaiPC:
                 if geo["timer"]: win.after_cancel(geo["timer"])
                 geo["timer"]=win.after(700,lambda:salvar_json(ARQ_CONFIG,self.config))
             except Exception: pass
-        win.bind("<Configure>",salvar_geo)
         win.protocol("WM_DELETE_WINDOW",lambda:self.fechar_widget(desativar=True))
         def atualizar():
             try:
@@ -1731,29 +1896,20 @@ class KaiPC:
                 linhas=[]
                 if ultima:
                     linhas.append("Última: "+str(ultima.get("texto",""))[:70])
-                linhas += (["Tarefas:"]+["• "+s for s in tarefas]) if tarefas else ["Sem tarefas pendentes na agenda."]
+                linhas += (["Tarefas:"]+["• "+t for t in tarefas]) if tarefas else ["Sem tarefas pendentes na agenda."]
                 rot_tarefas.configure(text="\n".join(linhas),
                     wraplength=max(220,win.winfo_width()-24))
-                cv.delete("all")
-                larg=max(220,win.winfo_width()-44); alt=max(60,cv.winfo_height())
                 inicio=int(time.time()//4)%len(IAS_HORIZONTAIS)
-                passo=max(18,(alt-8)//6)
-                for k in range(6):
-                    nome,funcao,cor=IAS_HORIZONTAIS[(inicio+k)%len(IAS_HORIZONTAIS)]
-                    pct=self._pct_horizontal(nome); yy=6+k*passo
-                    cv.create_text(8,yy+7,text=nome,fill=cor,anchor="w",
-                        font=("Segoe UI",9,"bold"))
-                    cv.create_text(larg-2,yy+7,text=f"{pct:.1f}%",fill="white",
-                        anchor="e",font=("Segoe UI",9,"bold"))
-                    cv.create_rectangle(96,yy+3,larg-52,yy+11,outline=cor)
-                    cv.create_rectangle(96,yy+3,96+max(0,(larg-148)*pct/100),
-                        yy+11,fill=cor,outline="")
+                rot_ias.configure(text="\n".join(
+                    f"{IAS_HORIZONTAIS[(inicio+k)%len(IAS_HORIZONTAIS)][0]}"
+                    f"  {self._pct_horizontal(IAS_HORIZONTAIS[(inicio+k)%len(IAS_HORIZONTAIS)][0]):.1f}%"
+                    for k in range(6)))  # texto puro, SEM barras
             except Exception: pass
             try: win.after(1000,atualizar)
             except Exception: pass
         atualizar()
     def abrir_configuracoes(self):
-        """V90: Configurações KORVIL/Kai completas e reais no PC.
+        """V92: Configurações KORVIL/Kai completas e reais no PC.
         Janela normal (título, minimizar/fechar do Windows), auto-save,
         efeito imediato onde já existe função. Index continua único."""
         win=getattr(self,"_config_win",None)
@@ -1763,7 +1919,7 @@ class KaiPC:
         except Exception: pass
         tk=self.tk
         win=tk.Toplevel(self.root); self._config_win=win
-        win.title("Configurações KORVIL/Kai — V90"); win.configure(bg="#050b14")
+        win.title("Configurações KORVIL/Kai — V92"); win.configure(bg="#050b14")
         win.geometry("540x680"); win.minsize(420,480)
         win.attributes("-topmost",False)
         def fechar():
@@ -1813,9 +1969,9 @@ class KaiPC:
                 relief="flat",font=("Segoe UI",11),pady=9).pack(
                 fill="x",padx=16,pady=3)
         secao("Kai no PC")
-        toggle("modo_computador_v75","Modo computador (chat/bordas/voz/espelho)",False,
+        toggle("modo_computador_v75","Modo computador (chat/bordas/voz/espelho)",True,
             lambda v: self.alternar_modo_computador()
-                if bool(self.config.get("modo_computador_v75",False))!=v else None)
+                if bool(self.config.get("modo_computador_v75",True))!=v else None)
         toggle("funcao_nativa","Função nativa KORVIL (bordas/menu)",True,
             lambda v:self.alternar_funcao_nativa(v))
         toggle("bordas_neon","Bordas neon",True,self._aplicar_bordas_neon)
@@ -1825,7 +1981,7 @@ class KaiPC:
         toggle("voz_ligada","Voz do Kai (chamar: Kai)",True,
             lambda v: self.alternar_voz()
                 if bool(self.config.get("voz_ligada",True))!=v else None)
-        toggle("widget_kai_ativado","Widget Kai na área de trabalho",False,
+        toggle("widget_kai_ativado","K-A.I — Evoluções (widget superior direito)",True,
             lambda v:self.definir_widget(v))
         secao("Evolução, atualização e sincronização")
         toggle("evolucoes_ativas","Evoluções (3 min / hora cheia)",True,
@@ -1890,14 +2046,14 @@ class KaiPC:
         secao("Acessos")
         botao("🔑 Chaves — caixa única (todas de uma vez)",self.abrir_caixa_chaves,"#762ed0")
         botao("⚡ Abrir index KORVIL (único, igual celular)",self.abrir_janela_app)
-        botao("🧩 Abrir Widget Kai agora",lambda:self.definir_widget(True))
-        botao("📌 Criar atalhos na Área de Trabalho (Widget + Configurações)",
+        botao("🧩 Abrir K-A.I — Evoluções agora",lambda:self.definir_widget(True))
+        botao("📌 Criar atalhos na Área de Trabalho (Evoluções + Configurações)",
             self.criar_atalhos_widget_config)
         botao("⬇ Baixar arquivo completo",self.baixar_completo)
         botao("⧉ Copiar código completo",self.copiar_codigo)
         botao("✕ Fechar configurações",fechar,"#062A44")
-        tk.Label(dentro,text="Kai não mexe sozinho: widget e espelho automático "
-            "só ligam se você ativar aqui, no menu ou pelo atalho.",
+        tk.Label(dentro,text="Kai não mexe sozinho: só executa quando você mandar. "
+            "Espelho automático só liga se você ativar aqui.",
             bg="#050b14",fg="#8f86b8",font=("Segoe UI",9),wraplength=480,
             justify="left").pack(padx=16,pady=(10,16),anchor="w")
         win.lift(); win.focus_set()
@@ -1905,7 +2061,7 @@ class KaiPC:
         """Cria os atalhos sem travar a tela (PowerShell em thread)."""
         def faz():
             criados=criar_atalhos_desktop_v90()
-            msg=("📌 Atalhos criados na Área de Trabalho: Widget Kai KORVIL + "
+            msg=("📌 Atalhos criados na Área de Trabalho: K-A.I — Evoluções + "
                  "Configurações KORVIL." if len(criados)==2 else
                  "📌 Atalhos: "+(", ".join(criados) if criados else
                  "não criou agora (só no Windows; confere a Área de Trabalho)."))
@@ -1948,15 +2104,18 @@ class KaiPC:
     def _criar_barra_topo(self):
         return  # v50: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
     def _criar_bordas(self):
-        if self.config.get("kai_fechado_no_x",False): return  # V85
+        # Bordas neon azuis SO com o aplicativo aberto; fechar
+        # tudo no X do chat destroi as bordas junto.
+        if self.config.get("kai_fechado_no_x",False): return
+        if getattr(self,"_linhas",None): return  # nunca duplicar
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
         # NENHUMA barra/setinha em cima: area das abas do navegador livre.
         # V73: barrinha de cima DESATIVADA por padrao; so entra se ativar
-        # V90: bordas neon TODOS os lados; cima so linha (sem setinha
+        # Bordas neon azuis TODOS os lados; cima so linha (sem setinha
         # sobre as abas). Seta de baixo ▲ acima da barra de tarefas
         # (area util do Windows), nunca embaixo dela.
-        specs={"baixo":(sw,2,0,sh-2,"▲"),"esquerda":(2,sh,0,0,"▶"),"direita":(2,sh,sw-2,0,"◀"),"cima":(sw,2,0,0,None)}
+        specs={"baixo":(sw,3,0,sh-3,"▲"),"esquerda":(3,sh,0,0,"▶"),"direita":(3,sh,sw-3,0,"◀"),"cima":(sw,3,0,0,None)}
         _fundo=sh
         if IS_WINDOWS:
             try:
@@ -1968,7 +2127,7 @@ class KaiPC:
             except Exception: pass
         self._fundo_util=_fundo
         for lado,(w,h,x,y,seta) in specs.items():
-            strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff"); self._clique_atravessa(strip); self._linhas.append(strip)
+            strip=self._janela(w,h,x,y); strip.configure(bg="#00aaff")  # azul neon; self._clique_atravessa(strip); self._linhas.append(strip)
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
             if lado=="baixo": aw,ah,bx,by=36,18,sw//2-18,max(0,getattr(self,"_fundo_util",sh)-18)
             else: aw,ah,bx,by=18,36,(0 if lado=="esquerda" else sw-18),sh//2-18
@@ -1986,7 +2145,7 @@ class KaiPC:
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 Widget Kai",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 K-A.I — Evoluções",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         # v53: octaedros turquesa/ciano animados no painel
         cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
         def _oct(i=[0]):
@@ -2062,7 +2221,7 @@ class KaiPC:
         self._menu_aberto=None
     def _tick_v45(self):
         try:
-            if not self.chat_aberto and not getattr(self,"_index_aberto",False) and not self.config.get("kai_fechado_no_x",False):
+            if not self.chat_aberto and not getattr(self,"_index_aberto",False) and not self.config.get("kai_fechado_no_x",False) and not self.config.get("kai_icone_fechado",False):
                 self.root.deiconify(); self.root.attributes("-topmost",True); self.root.lift()
             agora=datetime.now(); pct,carreg=self._bateria()
             prox3=180-(agora.minute%3)*60-agora.second; proxh=3600-agora.minute*60-agora.second
@@ -2289,7 +2448,7 @@ class KaiPC:
         self.tk.Button(win,text="✅ Entendi",command=win.destroy,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=12).pack(fill="x",padx=24,pady=16)
         win.bind("<Escape>",lambda e:win.destroy())
     def abrir_caixa_chaves(self):
-        win=self.tk.Toplevel(self.root); win.title("KORVIL — todas as chaves de uma vez"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x520")
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — Colar chaves"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x520")
         self.tk.Label(win,text="Cole TODAS as chaves de uma vez (com nomes). Ficam só neste PC.",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold"),wraplength=520).pack(padx=10,pady=8)
         _at,_in=status_chaves(self.config.get("chaves",{}))
         self.tk.Label(win,text="✅ Ativas: "+(", ".join(_at) or "nenhuma")+"\n○ Inativas: "+", ".join(_in),bg="#03263F",fg="#00f5ff",font=("Segoe UI",10,"bold"),wraplength=520,justify="left").pack(padx=10,pady=(0,6),anchor="w")
@@ -2300,7 +2459,7 @@ class KaiPC:
             ch=self.config.get("chaves",{}); ch.update(achadas); self.config["chaves"]=ch
             cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config)  # automatico, cofre p/ sempre
             _at,_in=status_chaves(ch)
-            txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(_at,inativas=_in)
+            txt.delete("1.0","end"); win.destroy(); self._atualizar_botao_apis(); self._confirmar_chaves_grande(_at,inativas=_in)
             self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(_at)+". Inativas: "+", ".join(_in)+". (valores não mostrados)")
         self.tk.Button(win,text="🔑 Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=14).pack(fill="x",padx=10,pady=8)
         linha2=self.tk.Frame(win,bg="#03263F"); linha2.pack(fill="x",padx=10,pady=(0,8))
@@ -2323,7 +2482,7 @@ class KaiPC:
             novas=cofre_importar_backup(Path(caminho).read_text(encoding="utf-8"),senha)
             if not novas: self._confirmar_chaves_grande([],ok=False); return
             ch=self.config.get("chaves",{}); ch.update(novas); self.config["chaves"]=ch
-            cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config); win.destroy()
+            cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config); win.destroy(); self._atualizar_botao_apis()
             self._confirmar_chaves_grande(status_chaves(ch)[0],inativas=status_chaves(ch)[1])
         self.tk.Button(linha2,text="🔐 Exportar backup cifrado",command=exportar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True,padx=(0,4))
         self.tk.Button(linha2,text="🔓 Importar backup",command=importar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True)
@@ -2332,31 +2491,24 @@ class KaiPC:
         self.abrir_janela_app()
 
     def _sincronizar_automatico(self):
-        """Celular<->PC sincronizados: confere os dois manifestos ao abrir e a cada 30min.
-        Alvo = maior versionCode dos dois; PC só troca pelo arquivo PC da mesma versão
-        (nunca downgrade, nunca arquivo da outra plataforma), preservando config/chaves
-        locais (%APPDATA%/KORVIL fica fora do programa). Sem reinstalar."""
+        """Auto-update pelo setup: confere versoes/atualizacao.json
+        ao abrir e a cada 30 min (celular e PC juntos, mesma
+        versao). So troca pelo pacote PC indicado no manifesto,
+        por cima, sem desinstalar e sem baixar solto, preservando
+        config/cofre/conversa (APPDATA/KORVIL, fora do programa)."""
         self._sync_thread_on=True
         while True:
             try:
-                if not self.config.get("atualizacao_automatica",True):
-                    time.sleep(60); continue
-                def _get(u):
-                    req=urllib.request.Request(u,headers={"User-Agent":"KORVIL-PC"})
-                    with urllib.request.urlopen(req,timeout=20) as r: return json.loads(r.read().decode())
-                setup=_get(URL_SETUP); vpc=setup.get('computador') or _get(URL_VERSAO); vcel=setup.get('celular') or _get(URL_VERSAO_CELULAR)
-                alvo=max(int(vpc.get("versionCode",0)),int(vcel.get("versionCode",0)))
-                if alvo>VERSION_CODE and int(vpc.get("versionCode",0))>=alvo:
+                if self.config.get("atualizacao_automatica",True):
                     self.checar_atualizacao(manual=False)
-                elif alvo>VERSION_CODE and self.config.get("sincronizar_celular_pc",True):
-                    self.responder(f"📱 Celular já está na v{alvo}; PC aguarda o pacote PC da mesma versão para sincronizar sem erro (sem baixar arquivo do celular).")
             except Exception:
                 pass
             time.sleep(1800)
 
-
     def sair(self):
-        self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
+        # Fechar o aplicativo fecha bordas/widget/icone junto.
+        _x,_y=getattr(self,"_icone_pos",(self.root.winfo_x(),self.root.winfo_y())) if self.chat_aberto else (self.root.winfo_x(),self.root.winfo_y())
+        self.config["pos_x"], self.config["pos_y"] = _x, _y
         salvar_json(ARQ_CONFIG, self.config)
         try:
             if self.proc_voz:
@@ -2578,28 +2730,29 @@ class KaiPC:
 
 
     def baixar_completo(self):
-        def _baixa():
+        """Arquivo completo visivel: zip local com programa +
+        espelho + instalador + icones do pacote, em Downloads.
+        Nao baixa nada solto da internet."""
+        def _faz():
             self.set_estado("executando")
             try:
-                destino = Path.home() / "Downloads" / "korvil-kai-computador-v18.zip"
-                destino.parent.mkdir(parents=True, exist_ok=True)
-                req = urllib.request.Request(URL_ZIP, headers={"User-Agent": "KORVIL-Kai-PC/18"})
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    destino.write_bytes(r.read())
-                self.responder(f"Arquivo completo baixado em: {destino}")
-            except Exception:
-                # Sem internet/repo ainda: copia o próprio programa completo.
-                try:
-                    destino = Path.home() / "Downloads" / "korvil-kai-pc.pyw"
-                    destino.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(Path(__file__).resolve(), destino)
-                    self.responder(f"Sem acesso ao repositório agora; copiei o programa "
-                                   f"completo para: {destino}")
-                except Exception as e:
-                    self.responder(f"Não consegui baixar agora ({e}). Link: {URL_ZIP}")
+                import zipfile
+                aqui=Path(__file__).resolve().parent
+                destino=Path.home()/"Downloads"/f"KORVIL-PC-v{VERSION_CODE}-completo.zip"
+                destino.parent.mkdir(parents=True,exist_ok=True)
+                nomes=["korvil-kai-pc.pyw","Espelhar-Celular-KORVIL.pyw",
+                       "Espelhar-Celular-REAL-KORVIL.pyw","Instalar-KORVIL.pyw",
+                       "korvil.ico","korvil.png","korvil-bola.png","LEIA-ME.txt"]
+                with zipfile.ZipFile(destino,"w",zipfile.ZIP_DEFLATED) as z:
+                    for nome in nomes:
+                        f=aqui/nome
+                        if f.exists(): z.write(f,nome)
+                self.responder(f"Arquivo completo guardado em: {destino}")
+            except Exception as e:
+                self.responder(f"Não consegui guardar o arquivo completo ({e}).")
             finally:
                 self.set_estado("aguardando")
-        threading.Thread(target=_baixa, daemon=True).start()
+        threading.Thread(target=_faz,daemon=True).start()
 
     def copiar_codigo(self):
         try:
@@ -2612,63 +2765,150 @@ class KaiPC:
         except Exception as e:
             self.responder(f"Não consegui copiar o código ({e}).")
 
-    # ---------- atualização interna por cima (sem apagar, preservando local) ----------
+    # ---------- auto-update pelo setup (atualizacao.json) ----------
+    @staticmethod
+    def _manifesto_pc(dados):
+        """Extrai (computador, versao_celular) de atualizacao.json /
+        setup.json / versao-computador.json, nos formatos ja usados.
+        Retorna (dict_ou_None, int). Nunca inventa URL."""
+        if not isinstance(dados,dict): return None,0
+        def _versao(d):
+            if not isinstance(d,dict): return 0
+            for k in ("versionCode","versao_codigo","versao","version","codigo"):
+                v=d.get(k)
+                if v is not None:
+                    m=re.search(r"\d+",str(v))
+                    if m: return int(m.group())
+            return 0
+        cel=0
+        for k in ("celular","apk","android","mobile"):
+            cel=max(cel,_versao(dados.get(k)))
+        for k in ("computador","pc","windows","computer"):
+            if isinstance(dados.get(k),dict) and _versao(dados[k]):
+                return dados[k],cel
+        for k in ("atualizacao","setup","versoes","versao_atual"):
+            if isinstance(dados.get(k),dict):
+                pc,c2=KaiPC._manifesto_pc(dados[k])
+                if pc: return pc,max(cel,c2)
+        if _versao(dados): return dados,cel
+        return None,cel
+    def _ler_manifesto_atualizacao(self):
+        for url in (URL_SINCRONIZACAO,URL_SETUP,URL_VERSAO):
+            try:
+                req=urllib.request.Request(url,headers={"User-Agent":f"KORVIL-PC-v{VERSION_CODE}"})
+                with urllib.request.urlopen(req,timeout=20) as r:
+                    dados=json.loads(r.read().decode("utf-8"))
+                pc,cel=self._manifesto_pc(dados)
+                if pc: return pc,cel
+            except Exception:
+                continue
+        return None,0
+    @staticmethod
+    def _url_manifesto(info):
+        for k in ("url_programa","programa","url","arquivo","download"):
+            v=info.get(k)
+            if isinstance(v,str) and v.startswith("https://"):
+                return v
+        return ""
     def checar_atualizacao(self, manual=False):
-        try:
-            req = urllib.request.Request(URL_VERSAO, headers={"User-Agent": "KORVIL-Kai-PC/18"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                info = json.loads(r.read().decode("utf-8"))
-            novo = int(info.get("versionCode", 0))
-            if novo > VERSION_CODE:
-                url = info.get("url_programa") or URL_PROGRAMA
-                self.root.after(0, lambda: self._oferecer_atualizacao(info, url))
-            elif manual:
-                self.responder(f"Você já está na versão mais nova (v{VERSION_CODE} / {VERSION_NAME}).")
-        except Exception:
+        info,versao_cel=self._ler_manifesto_atualizacao()
+        if not info:
             if manual:
                 self.responder("Não consegui conferir a atualização agora (sem internet "
-                               "ou página ainda não publicada). Nada foi alterado.")
+                               "ou manifesto do setup ainda não publicado). Nada foi alterado.")
+            return
+        novo=0
+        for k in ("versionCode","versao_codigo","versao","version","codigo"):
+            if info.get(k) is not None:
+                m=re.search(r"\d+",str(info[k]))
+                if m: novo=int(m.group()); break
+        alvo=max(novo,versao_cel)
+        if alvo>VERSION_CODE and novo<alvo:
+            if getattr(self,"_sync_avisou",None)!=alvo:
+                self._sync_avisou=alvo
+                self.responder(f"📱 Celular já está na v{alvo}; o PC aguarda o pacote "
+                               "do computador da mesma versão no setup para atualizar "
+                               "junto, sem baixar arquivo do celular nem solto.")
+            return
+        if novo>VERSION_CODE:
+            url=self._url_manifesto(info)
+            if not url:
+                if manual:
+                    self.responder(f"Tem v{novo} no manifesto, mas sem o pacote do "
+                                   "computador indicado nele; nada foi baixado solto.")
+                return
+            self.root.after(0,lambda:self._oferecer_atualizacao(info,url))
+        elif manual:
+            self.responder(f"Você já está na versão mais nova (v{VERSION_CODE} / {VERSION_NAME}).")
 
     def _oferecer_atualizacao(self, info, url):
-        self.abrir_chat()
-        nome = info.get("versionName", "")
-        self.responder(f"Tem atualização: v{info.get('versionCode')} {nome}. "
-                       "Atualiza por cima, sem desinstalar, preservando suas "
-                       "configurações, chaves e conversa deste PC.")
-        # v46 regra do dono: atualiza SOZINHO por cima, sem baixar de novo
-        # nem perguntar; versao antiga guardada ao lado, config/chaves ficam.
-        threading.Thread(target=self._aplicar_atualizacao, args=(url,), daemon=True).start()
+        # Regra do dono: atualiza sozinho por cima pelo setup, sem
+        # desinstalar, sem baixar solto e sem abrir chat sozinho;
+        # versao antiga guardada ao lado, config/cofre ficam.
+        nome=info.get("versionName") or info.get("nome") or ""
+        self.responder(f"Atualizando pelo setup para v{info.get('versionCode',info.get('versao',''))} {nome}, "
+                       "por cima, preservando configurações, cofre de chaves e conversa deste PC.")
+        threading.Thread(target=self._aplicar_atualizacao,args=(url,info),daemon=True).start()
 
-    def _aplicar_atualizacao(self, url):
+    def _aplicar_atualizacao(self, url, info=None):
         self.set_estado("executando")
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "KORVIL-Kai-PC/18"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                novo_codigo = r.read().decode("utf-8")
-            compile(novo_codigo, "korvil-kai-pc.pyw", "exec")  # só troca se for válido
-            if "VERSION_CODE" not in novo_codigo:
-                raise ValueError("arquivo baixado não é o programa do Kai")
-            atual = Path(__file__).resolve()
-            copia = atual.with_name(f"korvil-kai-pc-v{VERSION_CODE}.pyw")
+            host=urllib.parse.urlparse(url).hostname or ""
+            if host not in ("korvil-app.github.io","raw.githubusercontent.com","github.com"):
+                raise ValueError("URL fora do repositório KORVIL; atualização recusada")
+            req=urllib.request.Request(url,headers={"User-Agent":f"KORVIL-PC-v{VERSION_CODE}"})
+            with urllib.request.urlopen(req,timeout=60) as r:
+                novo_codigo=r.read().decode("utf-8")
+            compile(novo_codigo,"korvil-kai-pc.pyw","exec")  # so troca se for valido
+            m=re.search(r"^VERSION_CODE\s*=\s*(\d+)",novo_codigo,re.M)
+            if not m or int(m.group(1))<=VERSION_CODE:
+                raise ValueError("pacote do manifesto não é versão nova do programa do PC")
+            esperado=0
+            if isinstance(info,dict):
+                for k in ("versionCode","versao_codigo","versao","version","codigo"):
+                    if info.get(k) is not None:
+                        mm=re.search(r"\d+",str(info[k]))
+                        esperado=int(mm.group()) if mm else 0
+                        break
+            if esperado and int(m.group(1))!=esperado:
+                raise ValueError("versão do pacote difere da do manifesto; nada trocado")
+            atual=Path(__file__).resolve()
+            copia=atual.with_name(f"korvil-kai-pc-v{VERSION_CODE}.pyw")
             if copia.exists():
-                copia = atual.with_name(
+                copia=atual.with_name(
                     f"korvil-kai-pc-v{VERSION_CODE}-{datetime.now():%Y%m%d-%H%M%S}.pyw")
-            shutil.copyfile(atual, copia)          # versão antiga guardada, nunca apagada
-            tmp = atual.with_name("korvil-kai-pc-novo.pyw")
-            tmp.write_text(novo_codigo, encoding="utf-8")
-            try:
-                import base64 as _b64
-                for _n in ("korvil.ico","korvil-bola.png","korvil.png","Instalar-KORVIL.pyw"):
-                    _u=BASE_REPO+_n+(".b64" if not _n.endswith(".pyw") else "")
-                    with urllib.request.urlopen(urllib.request.Request(_u,headers={"User-Agent":"KORVIL-PC"}),timeout=30) as _r:
-                        _d=_r.read()
-                    (atual.parent/_n).write_bytes(_b64.b64decode(_d) if _n.endswith((".ico",".png")) else _d)
-            except Exception: pass
-            tmp.replace(atual)                     # troca só o programa; config fica local
-            self.responder(f"Atualizado. Versão antiga guardada em {copia.name}. Reiniciando…")
+            shutil.copyfile(atual,copia)  # versao antiga guardada, nunca apagada
+            # Companheiros (espelho/instalador/icones) SO se o
+            # manifesto listar; config/cofre/conversa nunca entram.
+            arquivos=(info or {}).get("arquivos") if isinstance(info,dict) else None
+            if isinstance(arquivos,dict):
+                permitidos={"Espelhar-Celular-KORVIL.pyw","Espelhar-Celular-REAL-KORVIL.pyw",
+                            "Instalar-KORVIL.pyw","korvil.ico","korvil.png","korvil-bola.png"}
+                for nome,u in arquivos.items():
+                    base=str(nome)[:-4] if str(nome).endswith(".b64") else str(nome)
+                    if base not in permitidos or not isinstance(u,str): continue
+                    if (urllib.parse.urlparse(u).hostname or "") not in \
+                            ("korvil-app.github.io","raw.githubusercontent.com","github.com"):
+                        continue
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(
+                                u,headers={"User-Agent":f"KORVIL-PC-v{VERSION_CODE}"}),timeout=30) as r:
+                            dados=r.read()
+                        if str(nome).endswith(".b64"): dados=base64.b64decode(dados)
+                        (atual.parent/base).write_bytes(dados)
+                    except Exception:
+                        pass  # companheiro falhou: o local atual fica
+            tmp=atual.with_name("korvil-kai-pc-novo.pyw")
+            tmp.write_text(novo_codigo,encoding="utf-8")
+            tmp.replace(atual)  # troca so o programa; config/cofre locais intactos
+            self.responder(f"Atualizado pelo setup. Versão antiga guardada em {copia.name}. "
+                           "Configurações e cofre preservados. Reiniciando…")
             time.sleep(1)
-            subprocess.Popen([sys.executable, str(atual)])
-            self.root.after(0, self.root.destroy)
+            exe=Path(sys.executable or "pythonw")
+            if exe.name.lower()=="python.exe" and (exe.parent/"pythonw.exe").exists():
+                exe=exe.parent/"pythonw.exe"
+            subprocess.Popen([str(exe),str(atual)]+sys.argv[1:]+["--pos-atualizacao"],cwd=str(atual.parent))
+            self.root.after(0,self.root.destroy)
         except Exception as e:
             self.responder(f"Atualização não aplicada ({e}). Nada foi alterado.")
             self.set_estado("aguardando")
@@ -2936,7 +3176,45 @@ class KaiPC:
                 "os comandos, ou cole OPENAI_API_KEY = sua-chave para ativar a IA.")
 
 
+_MUTEX_KORVIL=None
+def _instancia_unica():
+    """True se esta e a unica instancia. Segunda abertura nao
+    duplica bordas/widget/icone; com --app, abre o index."""
+    global _MUTEX_KORVIL
+    if not IS_WINDOWS: return True
+    try:
+        import ctypes
+        tentativas=25 if "--pos-atualizacao" in sys.argv else 1
+        for _ in range(tentativas):
+            _MUTEX_KORVIL=ctypes.windll.kernel32.CreateMutexW(
+                None,False,"KORVIL-PC-V92-INSTANCIA-UNICA")
+            if ctypes.windll.kernel32.GetLastError()!=183:  # ERROR_ALREADY_EXISTS
+                return True
+            if tentativas>1: time.sleep(0.2)  # espera a antiga fechar
+        return False
+    except Exception:
+        return True
+
 def main():
+    if not _instancia_unica():
+        if "--app" in sys.argv:
+            # App ja aberto: icone KORVIL abre o index original.
+            import shutil as _sh
+            navegadores=[r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                         r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
+            exe=next((n for n in navegadores if Path(n).exists()),None) or _sh.which("msedge") or _sh.which("chrome")
+            url="https://korvil-app.github.io/korvil-app/app/index.html"
+            if exe:
+                perfil=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"KORVIL"/"perfil-index"
+                try:
+                    subprocess.Popen([exe,"--app="+url,"--start-fullscreen",
+                        "--user-data-dir="+str(perfil),"--no-first-run"])
+                    return 0
+                except Exception: pass
+            webbrowser.open(url)
+        return 0
     try:
         app = KaiPC()
     except Exception as e:
@@ -2944,9 +3222,10 @@ def main():
         print(f"KORVIL/Kai PC v{VERSION_CODE} ({VERSION_NAME}): interface não abriu ({e}).")
         print("No Windows, abra com iniciar-korvil-kai.bat (Python 3 com tkinter).")
         return 1
-    app.responder(f"Modo computador travado/desativado por enquanto (V75): chat nao abre automaticamente. Botao direito na bolinha reativa. Kai no computador, v{VERSION_CODE} ({VERSION_NAME}) — igual ao celular, "
-                  "só muda a plataforma. Clique na bolinha para abrir/fechar o chat, "
-                  "arraste para mover, ou chame \"Kai\" por voz. Diga \"ajuda\" para os comandos.")
+    app.responder(f"Kai no computador, v{VERSION_CODE} ({VERSION_NAME}) — igual ao celular, "
+                  "só muda a plataforma. Clique no ícone circular do Kai (direito inferior) "
+                  "para abrir a caixa de chat, arraste o ícone para mover (até o X do meio "
+                  "inferior fecha só o ícone), ou chame \"Kai\" por voz. Diga \"ajuda\" para os comandos.")
     app.root.mainloop()
     return 0
 
