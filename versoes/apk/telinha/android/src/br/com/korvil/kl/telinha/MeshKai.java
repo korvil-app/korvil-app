@@ -17,8 +17,8 @@ final class MeshKai{
   if(p().getString("codigo","").isEmpty())p().edit().putString("codigo",String.format(Locale.US,"%06d",new Random().nextInt(1000000))).apply();
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
- private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",80).put("instalado",true);o.put("modelo",Build.MODEL);
-  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);}catch(Exception ignored){}return o;}
+ private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",82).put("instalado",true);o.put("modelo",Build.MODEL);
+  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);o.put("adb_wifi_ligado",adbWifiLigado(app));o.put("adb_ip",p().getString("adb_ip",""));o.put("adb_porta",p().getString("adb_porta",""));}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
   LinkedHashSet<String> s=new LinkedHashSet<>();String atual=a.getString("itens","");
@@ -42,6 +42,7 @@ final class MeshKai{
    boolean feito=ComandosKai.executar(app,norm(cmd),cmd,t->{if(fala.length()>0)fala.append(" ");fala.append(t);});
    resp.put("ok",feito).put("resposta",fala.length()>0?fala.toString():"Comando recebido no celular.");}
   else if(tipo.equals("espelho")||tipo.equals("status"))resp.put("ok",true).put("estado",estado());
+  else if(tipo.equals("espelho_real_info")){descobrirAdb(app);resp.put("ok",true).put("estado",estado());}
   else if(tipo.equals("atualizar")){Atualizador.verificarAutomatico(app);resp.put("ok",true).put("resposta","Celular conferindo atualizacao sozinho.");}
   else if(tipo.equals("tela")){resp.put("ok",TelaService.ultimoFrame!=null);if(TelaService.ultimoFrame!=null)resp.put("tela_jpeg_b64",TelaService.ultimoFrame);else resp.put("erro","ative a tela ao vivo no celular (olho do Kai) uma vez");}
   else if(tipo.equals("tela_png")){resp.put("ok",TelaService.ultimoFramePng!=null);if(TelaService.ultimoFramePng!=null)resp.put("tela_png_b64",TelaService.ultimoFramePng);else resp.put("erro","libera a captura de tela no celular (pedido de espelhamento)");}
@@ -56,7 +57,7 @@ final class MeshKai{
   OutputStream o=s.getOutputStream();o.write((resp.toString()+"\n").getBytes("UTF-8"));o.flush();s.close();
  }catch(Exception ignored){try{s.close();}catch(Exception ignored2){}}}
  private static void descoberta(){try{DatagramSocket ds=new DatagramSocket(UDP);ds.setBroadcast(true);
-  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|80|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
+  new Thread(()->{while(true){try{byte[] b=("KORVIL-MESH|celular|82|"+p().getString("codigo","").hashCode()).getBytes("UTF-8");
    ds.send(new DatagramPacket(b,b.length,InetAddress.getByName("255.255.255.255"),UDP));Thread.sleep(5000);}catch(Exception ignored){}}}).start();
   byte[] buf=new byte[512];while(true){DatagramPacket pk=new DatagramPacket(buf,buf.length);ds.receive(pk);
    String m=new String(pk.getData(),0,pk.getLength(),"UTF-8");
@@ -200,7 +201,7 @@ final class MeshKai{
    resp.put("ok",false).put("erro","pedido nao encontrado");return resp;}
   String st=p().getString("pedido_status","aguardando");
   resp.put("ok",true).put("status",st);
-  if(st.equals("aceito"))resp.put("token",p().getString("pedido_token","")).put("estado",estado());
+  if(st.equals("aceito")){descobrirAdb(app);resp.put("token",p().getString("pedido_token","")).put("estado",estado());}
   return resp;}
  static void aceitarPedido(Context c,String id){
   if(!id.equals(p().getString("pedido_id","")))return;
@@ -209,7 +210,7 @@ final class MeshKai{
   p().edit().putString("token_aceito",p().getString("pedido_token",""))
    .putString("espelho_hash_salvo",p().getString("pedido_hash",""))
    .putBoolean("espelho_conexao_salva",true)
-   .putString("pedido_status","aceito").apply();ligar(c);TelaService.manterAcordadoEscuro(c);}
+   .putString("pedido_status","aceito").apply();ligar(c);descobrirAdb(c);}
  static void recusarPedido(String id){
   if(id.equals(p().getString("pedido_id","")))
    p().edit().putString("pedido_status","recusado").apply();}
@@ -218,6 +219,41 @@ final class MeshKai{
   if(app!=null)TelaService.restaurarBrilho(app);
   // para a sessao, mas a conexao salva (hash) fica pra sempre: proxima vez so ATIVAR
   p().edit().putString("pedido_status","parado").apply();}
+
+ // V82 espelho REAL: descobre sozinho o endereco ADB Wi-Fi deste celular
+ // (mDNS _adb-tls-connect) e entrega pro PC depois do ATIVAR. O PC conecta
+ // e abre o visualizador real com a tela apagada. Pareamento salvo pra
+ // sempre no PC (chaves adb); aqui so o endereco, nenhum segredo.
+ static boolean adbWifiLigado(Context c){try{return android.provider.Settings.Global.getInt(c.getContentResolver(),"adb_wifi_enabled",0)==1;}catch(Exception e){return false;}}
+ private static boolean descobrindoAdb;
+ static synchronized void descobrirAdb(Context c){
+  if(c==null||descobrindoAdb)return;app=c.getApplicationContext();descobrindoAdb=true;
+  try{
+   final android.net.nsd.NsdManager nsd=(android.net.nsd.NsdManager)app.getSystemService(Context.NSD_SERVICE);
+   if(nsd==null){descobrindoAdb=false;return;}
+   final android.net.wifi.WifiManager.MulticastLock trava;
+   try{android.net.wifi.WifiManager wm=(android.net.wifi.WifiManager)app.getSystemService(Context.WIFI_SERVICE);
+    trava=wm==null?null:wm.createMulticastLock("korvil-espelho-real");
+    if(trava!=null){trava.setReferenceCounted(false);trava.acquire();}}catch(Exception e){descobrindoAdb=false;return;}
+   final android.net.nsd.NsdManager.DiscoveryListener[] ouvinte=new android.net.nsd.NsdManager.DiscoveryListener[1];
+   ouvinte[0]=new android.net.nsd.NsdManager.DiscoveryListener(){
+    public void onDiscoveryStarted(String s){}
+    public void onDiscoveryStopped(String s){descobrindoAdb=false;try{if(trava!=null&&trava.isHeld())trava.release();}catch(Exception ignored){}}
+    public void onStartDiscoveryFailed(String s,int e){descobrindoAdb=false;try{nsd.stopServiceDiscovery(ouvinte[0]);}catch(Exception ignored){}}
+    public void onStopDiscoveryFailed(String s,int e){descobrindoAdb=false;}
+    public void onServiceLost(android.net.nsd.NsdServiceInfo i){}
+    public void onServiceFound(android.net.nsd.NsdServiceInfo i){
+     try{nsd.resolveService(i,new android.net.nsd.NsdManager.ResolveListener(){
+      public void onResolveFailed(android.net.nsd.NsdServiceInfo i,int e){}
+      public void onServiceResolved(android.net.nsd.NsdServiceInfo i){
+       try{if(i.getHost()!=null&&i.getPort()>0)
+        p().edit().putString("adb_ip",i.getHost().getHostAddress())
+         .putString("adb_porta",String.valueOf(i.getPort())).apply();
+       }catch(Exception ignored){}}});}catch(Exception ignored){}}};
+   nsd.discoverServices("_adb-tls-connect._tcp",android.net.nsd.NsdManager.PROTOCOL_DNS_SD,ouvinte[0]);
+   new Thread(()->{try{Thread.sleep(20000);}catch(Exception ignored){}
+    try{nsd.stopServiceDiscovery(ouvinte[0]);}catch(Exception ignored){}descobrindoAdb=false;}).start();
+  }catch(Exception e){descobrindoAdb=false;}}
  static String responder(Context c,String f,String original){
   boolean pedeModo=(f.contains("modo computador")||f.contains("modo pc"));
   if(pedeModo&&(f.contains("ativ")||f.contains("liga")||f.contains("destrava")||f.contains("desbloqueia"))){Automacoes.prefs(c).edit().putBoolean("modo_computador_v75",true).apply();ligar(c);return "Modo computador reativado, Criador. Mesh, espelho e controle voltaram.";}

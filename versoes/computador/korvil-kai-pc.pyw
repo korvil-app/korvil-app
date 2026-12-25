@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 81
-VERSION_NAME = "9.0-korvil"
+VERSION_CODE = 82
+VERSION_NAME = "9.1-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1164,6 +1164,27 @@ class KaiPC:
         m.tk_popup(ev.x_root, ev.y_root)
 
     def abrir_mobile_espelhada(self, estado):
+        # V82: espelho REAL, nada falso. Abre o portatil de senha facil
+        # (senha no PC -> ATIVAR no celular -> visualizador real, celular
+        # apagado). Baixa o arquivo do repo se ainda nao tiver local.
+        def _abrir():
+            try:
+                base=Path(os.environ.get("APPDATA") or Path.home())/"KORVIL"
+                base.mkdir(parents=True,exist_ok=True)
+                arq=base/"Espelhar-Celular-KORVIL.pyw"
+                try:
+                    req=urllib.request.Request("https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Espelhar-Celular-KORVIL.pyw",headers={"User-Agent":"KORVIL-V82"})
+                    dados=urllib.request.urlopen(req,timeout=30).read()
+                    if b"VERSAO = 82" in dados: arq.write_bytes(dados)
+                except Exception: pass
+                if not arq.exists(): raise RuntimeError("sem o arquivo do espelho; abre o Setup e baixa Espelhar-Celular-KORVIL.pyw")
+                exe=sys.executable or "pythonw"
+                subprocess.Popen([exe,str(arq)],cwd=str(base))
+                self.responder("Espelho REAL aberto, Criador: senha no PC, ATIVAR no celular, ja conecta com o celular apagado.")
+            except Exception as e:
+                self.responder(f"Nao abriu o espelho real agora, Criador: {e}")
+        threading.Thread(target=_abrir,daemon=True).start()
+    def _abrir_mobile_espelhada_antiga(self, estado):
         # V77: tela do celular ao vivo aqui; clicar/arrastar toca no celular,
         # pastas do celular navegaveis. Online atualiza sozinho (poll 800ms).
         try:

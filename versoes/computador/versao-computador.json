@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL V81: ESPELHO REAL do celular no PC com tela do celular APAGADA de verdade (visualizador real, nao gravacao/visual falso): ADB Wi-Fi + scrcpy oficial --turn-screen-off, sem root, PC portatil sem instalar (Espelhar-Celular-REAL-KORVIL.pyw baixa scrcpy oficial 1a vez). Passo unico: ligar Depuracao Wi-Fi e parear com codigo 1 vez, fica salvo; depois ESPELHAR REAL. Mexer no PC faz real no celular sem mostrar nele; so mostra se desbloquear pelo PC (Alt+P+PIN) ou desbloqueio fisico. Celular ganhou guia Espelho REAL (korvil://espelho-real). Exemplo testavel lado a lado em versoes/setup/exemplo-espelho-real.html (exemplo, nao e o celular real). Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
+  "notas": "KORVIL V82: conectar facil igual antes + espelho REAL. PC portatil sem instalar, mesmo uso/visual: senha no PC, CONECTAR, pedido chega no celular ja com a senha certa e la SO clica ATIVAR, sem digitar de novo e sem pedir ligar captura/espelho de tela no celular; ao ativar ja conecta no visualizador nativo real (ADB Wi-Fi + scrcpy oficial --turn-screen-off, nada falso/nao e gravacao), celular normal/apagado, mexer no PC faz real nele, so mostra la se desbloquear pelo PC (Alt+P+PIN) ou fisico. Celular descobre sozinho o endereco ADB e entrega pro PC depois do ATIVAR. Conexao e pareamento salvos pra sempre; pareamento com codigo so aparece na primeirissima vez se o PC nunca pareou (limite Android). Programa PC tambem abre o espelho real. Mesma assinatura, atualiza por cima, preserva config/chaves/cofre, sem apagar antigas.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v81.zip.b64",
-  "versionCode": 81,
-  "versionName": "9.0-korvil",
-  "zip": "korvil-kai-computador-v81.zip",
-  "sha256_zip": "0dd04def037909fe5233a2fa0b39f472e7279e98e9ef03619400f7edfd32e2bf",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v82.zip.b64",
+  "versionCode": 82,
+  "versionName": "9.1-korvil",
+  "zip": "korvil-kai-computador-v82.zip",
+  "sha256_zip": "08d0420ee8d4bd1156dee3f0ce7154cdfe74fcb32f081d815f4cce7bb9f0750d",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 81
+    "versionCode_sincronizado": 82
   },
   "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
   "setup": "../setup/setup.json"
