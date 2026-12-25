@@ -228,8 +228,10 @@ public class OverlayService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String acao = intent != null ? intent.getAction() : ACAO_BOLHA;
+        // V137: ACAO_POPUP (tile do topo) nao precisa de janela:
+        // so liga/desliga, sem menu nenhum na tela.
         boolean precisaJanela = ACAO_BOLHA.equals(acao) || ACAO_PLAYER.equals(acao)
-                || ACAO_POPUP.equals(acao) || acao == null;
+                || acao == null;
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
@@ -268,9 +270,11 @@ public class OverlayService extends Service {
             return START_STICKY;
         }
         if (ACAO_POPUP.equals(acao)) {
-            // V123: botao do topo do menu do celular ALTERNA pelo
-            // estado guardado: ligado -> desativa (some da tela e
-            // desliga a voz); desligado -> ativa (abre e liga).
+            // V137 (ordem do Criador 25/12): botao do topo do menu
+            // nativo do celular SO liga ou desliga o funcionamento
+            // do KORVIL e do Kai juntos. Ao ativar NAO mostra
+            // nenhum menu na tela e NAO abre o menu de
+            // configuracoes do Kai. E so ligar/desligar.
             if (Automacoes.tileTopoLigado(this)) {
                 Automacoes.definirTileTopo(this, false);
                 popupAberto = false;
@@ -278,6 +282,7 @@ public class OverlayService extends Service {
                     try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
                     janelaAtual = null;
                 }
+                BordasNeon.esconder(this);
                 Automacoes.definirBotaoVoz(this, false);
                 if (voz != null) voz.stop();
                 falando = false; falaGuardada = null; falaPendente = null;
@@ -287,7 +292,15 @@ public class OverlayService extends Service {
             } else {
                 Automacoes.definirTileTopo(this, true);
                 Automacoes.definirBotaoVoz(this, true);
-                mostrarPopup("menu");
+                popupAberto = false;
+                BordasNeon.reabrirDoX(this);
+                if (Settings.canDrawOverlays(this)
+                        && !BordasNeon.dentroDoApp()) {
+                    BordasNeon.mostrar(this);
+                    mostrarBolha();
+                }
+                Toast.makeText(this, "KORVIL ligado, Criador.",
+                        Toast.LENGTH_SHORT).show();
             }
             return START_STICKY;
         }
@@ -2567,7 +2580,7 @@ public class OverlayService extends Service {
     private static final String[][] ITENS_POPUP = {
         {"evolucoes", "Evoluções", "Evoluções de 3 em 3 minutos e resumo de hora em hora.", "evolucao_3min", "1"},
         {"nativo", "Funcao nativa KORVIL", "Menu KORVIL no lugar do nativo. Padrao ligada; desligar devolve o nativo. Precisa: exibir sobre outros apps + acessibilidade.", "funcao_nativa", "1"},
-        {"barrinha", "Barrinha animada de cima", "DESATIVADA por padrao: so aparece se ativar aqui. Desativar some na hora.", "barra_topo_v73", "0"},
+        {"barrinha", "Barrinha animada de cima", "DESATIVADA por enquanto (V137): a funcao existe, so aparece se o Criador ativar aqui. Desativar some na hora.", "barra_topo_animada_v137", "0"},
         {"voz", "Chamar K-A.I por voz (K-ONVERSA)", "Fala Kai uma vez: bipe curto, tela desligada liga e pergunta o que quer fazer, escuta o comando sem interromper e executa após 3s de silêncio. Tem certeza só no destrutivo/enviar/postar/apagar. Memória dos repositórios offline com fonte; não inventa. Limite: tela apagada depende de permissão, serviço em primeiro plano e do aparelho; app morto pelo sistema não é 100%.", "escuta_kai", "1"},
         {"despertador", "Despertador falante", "Bipa e fala bom dia, a hora e os avisos.", "despertador_falante", "0"},
         {"mensagens", "Mensagens e avisos", "Ler, avisar e responder quando você mandar.", "ler_mensagens", "0"},
@@ -2796,7 +2809,7 @@ public class OverlayService extends Service {
             Automacoes.prefs(this).edit().putBoolean(item[3], ligado).apply();
             if (ligado) MeshKai.ligar(this);
             Toast.makeText(this, ligado ? "Modo computador ATIVADO" : "Modo computador TRAVADO/DESATIVADO", Toast.LENGTH_SHORT).show();
-        } else if ("barra_topo_v73".equals(item[3])) {
+        } else if ("barra_topo_animada_v137".equals(item[3])) {
             HologramaKorvil.definirBarra(this, ligado);
             Toast.makeText(this, ligado ? "Barrinha animada ATIVADA"
                     : "Barrinha animada DESATIVADA", Toast.LENGTH_SHORT).show();

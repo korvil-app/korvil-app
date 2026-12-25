@@ -266,7 +266,11 @@ final class BordasNeon {
         }
     }
 
-    /** Fecha menu/painel de qualquer lado. Nunca deixa nada preso. */
+    /** Fecha menu/painel de qualquer lado. Nunca deixa nada preso.
+     *  V137 (ordem do Criador 25/12): sair/fechar o menu das bordas
+     *  laterais azuis NAO fecha o aplicativo e NAO desativa o botao
+     *  do KORVIL no topo do menu nativo do celular (tile). So o
+     *  menu some; KORVIL e Kai continuam funcionando como estavam. */
     static synchronized void fecharTudo(Context ctx) {
         final Context c = ctx.getApplicationContext();
         if (menuAberto != null || ladoAberto != null

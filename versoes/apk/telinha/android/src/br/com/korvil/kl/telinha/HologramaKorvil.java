@@ -85,17 +85,20 @@ final class HologramaKorvil {
         AGENDA.post(() -> { if (painelAberto == null && barraLigada(c)) montarPainel(c); }); // V83: sem barrinha, menu nativo fica
     }
 
-    // V73: barrinha animada de cima DESATIVADA por padrao (chave nova:
-    // mesmo quem tinha a antiga ligada atualiza sem ela). So aparece
-    // se ele ativar na configuracao dentro do Kai / por voz.
+    // V137 (ordem do Criador 25/12): animacao da barra superior
+    // DESATIVADA por enquanto. A funcao continua existindo (chave
+    // nova, padrao desligada: mesmo quem tinha a antiga ligada
+    // atualiza sem ela); so volta se ele ativar depois, na
+    // configuracao dentro do Kai / por voz.
     static boolean barraLigada(Context c) {
         return NativoPermanente.ligada(c)
-                && Automacoes.ajuste(c, "barra_topo_v73", false);
+                && Automacoes.ajuste(c, "barra_topo_animada_v137", false);
     }
 
     static void definirBarra(Context ctx, boolean ligado) {
         final Context c = ctx.getApplicationContext();
-        Automacoes.prefs(c).edit().putBoolean("barra_topo_v73", ligado).apply();
+        Automacoes.prefs(c).edit()
+                .putBoolean("barra_topo_animada_v137", ligado).apply();
         if (ligado) mostrarBarra(c); else removerBarra(c);
     }
 
