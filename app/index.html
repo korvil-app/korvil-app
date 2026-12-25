@@ -1617,6 +1617,10 @@
         logo.setAttribute('aria-label', name + ' — voltar para a home de ' + name);
         logo.setAttribute('title', 'Voltar para a home de ' + name);
         logo.setAttribute('role', 'button');
+        logo.dataset.badge = badgeKey;
+        logo.style.display = 'grid';
+        logo.style.visibility = 'visible';
+        logo.style.opacity = '1';
         logo.innerHTML = PENCIL + DEL + (badgeKey === 'kai'
           ? KAI_AVATAR.replace('width:46px;height:46px','width:68px;height:68px')
           : BADGES[badgeKey](68))
@@ -1997,6 +2001,13 @@ function pedirChaves(){
 
       /* ---------- Mover e editar: arrastar troca de lugar e muda a ordem; toque rápido abre, lápis edita ---------- */
       var drag = null, zTop = 60, editing = null;
+      /* Clique real na lateral: o toque rápido abre no pointerup; o
+         click que vem logo depois não abre de novo. Se foi rolagem ou
+         segurar-para-mover, o click seguinte também não abre. E se o
+         aparelho/preview entregar só o click (sem pointerup), ele abre
+         igual — o ícone do topo sempre muda para o selecionado. */
+      var railOpened = {badge:'', at:0};
+      var railClickBlock = {badge:'', until:0};
 
       /* Desfazer / Refazer SEMPRE funcionando, para todas as edições:
          cada passo (adicionar, excluir um, excluir outro, mover, editar,
@@ -2593,6 +2604,9 @@ function pedirChaves(){
         if(pointerId !== undefined && pointerId !== drag.pointerId) return;
         var d = drag;
         drag = null;
+        if(d.el.classList.contains('rail-item') && (d.activated || d.scrolling || d.dead)){
+          railClickBlock = {badge:d.el.dataset.badge, until:Date.now() + 900};
+        }
         clearTimeout(d.timer);
         d.el.classList.remove('pressing');
         if(d.scrollRaf) cancelAnimationFrame(d.scrollRaf);
@@ -2602,6 +2616,7 @@ function pedirChaves(){
           if(d.dead || cancelled) return;
           if(d.mode === 'pencil') openEditor(d.el);
           else if(d.el.classList.contains('rail-item')){
+            railOpened = {badge:d.el.dataset.badge, at:Date.now()};
             openIa(d.el.dataset.name, d.el.dataset.badge, d.el.dataset.desc);
           }
           else if(d.el.id === 'headerLogo'){ homeDaArea(); }
@@ -2716,10 +2731,31 @@ function pedirChaves(){
         if(!cancelled && changed){
           pushHistory(d.before);
           showToast('Trocou de lugar. Nova ordem salva sozinha; Desfazer volta.');
+        } else if(!cancelled && d.el.classList.contains('rail-item')
+            && Math.abs((clientX || d.x) - d.x) + Math.abs((clientY || d.y) - d.y) <= 12){
+          /* Segurou um pouco mais, mas não moveu nada: é clique, abre e
+             o ícone dele muda no topo igual aos outros cliques. */
+          railClickBlock = {badge:'', until:0};
+          railOpened = {badge:d.el.dataset.badge, at:Date.now()};
+          openIa(d.el.dataset.name, d.el.dataset.badge, d.el.dataset.desc);
         }
       }
       document.addEventListener('pointerup', function(e){ endDrag(false, e.clientX, e.clientY, e.pointerId); });
       document.addEventListener('pointercancel', function(e){ endDrag(true, e.clientX, e.clientY, e.pointerId); });
+      /* Clique de verdade na lateral esquerda: mostra o conteúdo dele e
+         o ícone dele aparece/muda no topo superior, igual ao
+         selecionado — para todos. Só não vale quando o gesto foi
+         rolar a lista ou segurar para mover (aí não é clique). */
+      document.addEventListener('click', function(e){
+        if(e.target.closest('.del-btn') || e.target.closest('.edit-btn')) return;
+        var item = e.target.closest('.rail-item');
+        if(!item) return;
+        var badge = item.dataset.badge;
+        if(railClickBlock.badge === badge && Date.now() < railClickBlock.until) return;
+        if(railOpened.badge === badge && Date.now() - railOpened.at < 900) return;
+        railOpened = {badge:badge, at:Date.now()};
+        openIa(item.dataset.name, badge, item.dataset.desc);
+      });
       document.addEventListener('touchmove', function(e){
         if(drag && drag.active) e.preventDefault();
       }, { passive:false });
