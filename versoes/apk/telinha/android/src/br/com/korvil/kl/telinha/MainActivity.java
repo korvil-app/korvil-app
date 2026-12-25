@@ -576,15 +576,11 @@ public class MainActivity extends Activity {
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
                 .putBoolean("bolinha_auto", true)
                 .putBoolean("escuta_kai", true).apply();
-        // Widget de evolucoes na tela inicial: pede uma vez, o
-        // Android mostra a confirmacao e ele confirma.
-        if (!getSharedPreferences("korvil", MODE_PRIVATE)
-                .getBoolean("widget_pedido_v109", false)
-                && !KaiWidgetProvider.temWidget(this)) {
-            getSharedPreferences("korvil", MODE_PRIVATE).edit()
-                    .putBoolean("widget_pedido_v109", true).apply();
-            KaiWidgetProvider.pedirWidget(this);
-        }
+        // V124 widget Evolucoes na tela inicial nativa (fora do
+        // index): se nao estiver fixado, pede 1x nesta versao; o
+        // Android mostra a confirmacao e ele confirma. Se ja
+        // estiver na tela inicial, nao pede nada.
+        KaiWidgetProvider.pedirWidget(this);
         if (pediuPermissaoBolha && Settings.canDrawOverlays(this)) {
             pediuPermissaoBolha = false;
             ligarBolhaDoSistema();

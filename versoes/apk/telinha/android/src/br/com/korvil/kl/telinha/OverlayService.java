@@ -1864,14 +1864,16 @@ public class OverlayService extends Service {
                     getSystemService(POWER_SERVICE);
             if ((pmw == null || pmw.isInteractive())
                     && KaiWidgetProvider.temWidget(this)) {
-                String estado = falando ? "Falando com voce"
+                String estado = falando
+                        ? "Executando agora: falando com voce"
                         : (aguardandoComando || conversaLive)
-                                ? "Conversando em tempo real"
-                                : "Ouvindo: fala Kai · mic e camera ativos";
+                                ? "Executando agora: conversando em tempo real"
+                                : "Executando agora: todas as IAs trabalhando"
+                                  + " \u00b7 hora atual";
                 KaiWidgetProvider.atualizarAgora(this, estado);
             }
         } catch (Exception ignorado) { }
-        agenda.postDelayed(this::atualizarWidgetTempoReal, 20000);
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 3000); // V124 faixa das IAs rolando (so tela acesa + widget fixado)
     }
 
     /** Evolucao sempre de hora em hora em ponto, hora inteira

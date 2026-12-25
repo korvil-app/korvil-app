@@ -1,0 +1,144 @@
+package br.com.korvil.kl.telinha;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.RemoteViews;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * V94 widget: embaixo da tarefa, faixa horizontal com as logos REAIS
+ * de cada IA (as mesmas embutidas no index unico, copiadas para
+ * res/drawable-nodpi/ia_*.webp, sem inventar/redesenhar), com a
+ * porcentagem em ANEL em volta da logo (arco na cor da IA).
+ *
+ * Limite real do RemoteViews: nao ha animacao/rolagem automatica
+ * continua. O maximo real: a faixa avanca 1 IA a cada atualizacao do
+ * widget (o servico atualiza a cada 2s com o widget na tela), entao
+ * as 17 IAs vao passando na horizontal, 5 por vez.
+ */
+final class WidgetIas {
+    private WidgetIas() {}
+
+    private static final int VISIVEIS = 5;
+    // nome da IA (EvolucaoHorizontal.IAS) -> logo real do index
+    private static final Map<String, String> LOGO = new HashMap<>();
+    static {
+        LOGO.put("ALFA", "ia_alfa");
+        LOGO.put("K-A.I", "ia_kai");
+        LOGO.put("K-B.D", "ia_kbd");
+        LOGO.put("K-O.R", "ia_kor");
+        LOGO.put("K-ONVERSA", "ia_konversa");
+        LOGO.put("K-EDITOR", "ia_keditor");
+        LOGO.put("SISTEMA K", "ia_sistema_k");
+        LOGO.put("K-TP", "ia_ktp");
+        LOGO.put("K-AFORTUNADO", "ia_kafortunado");
+        LOGO.put("K-ALMA", "ia_kalma");
+        LOGO.put("S.O.K.", "ia_sok");
+        LOGO.put("OMEGA", "ia_omega");
+        LOGO.put("FORJA", "ia_forja");
+        LOGO.put("K.L", "ia_kl");
+        LOGO.put("K-OMFOME", "ia_komfome");
+        LOGO.put("K-LONE", "ia_klone");
+        LOGO.put("K-O.D", "ia_kod");
+    }
+
+    private static final Map<String, Bitmap> CACHE = new HashMap<>();
+
+    static void aplicar(Context c, RemoteViews views) {
+        try {
+            String[][] ias = EvolucaoHorizontal.IAS;
+            if (ias == null || ias.length == 0) return;
+            // avanca 1 IA a cada ~3s (ritmo de atualizacao do widget)
+            int inicio = (int) ((System.currentTimeMillis() / 3000L)
+                    % ias.length);
+            for (int slot = 0; slot < VISIVEIS; slot++) {
+                String[] ia = ias[(inicio + slot) % ias.length];
+                String nome = ia[0];
+                double pct = EvolucaoHorizontal.porcentagem(c, nome);
+                if (pct < 0) pct = 0;
+                if (pct > 100) pct = 100;
+                int cor;
+                try { cor = Color.parseColor(ia[2]); }
+                catch (Exception e) { cor = Color.parseColor("#00E5FF"); }
+                int idImg = c.getResources().getIdentifier(
+                        "widgetIa" + slot, "id", c.getPackageName());
+                int idNome = c.getResources().getIdentifier(
+                        "widgetIaNome" + slot, "id", c.getPackageName());
+                if (idImg != 0) {
+                    views.setImageViewBitmap(idImg,
+                            desenhar(c, nome, cor, pct));
+                }
+                if (idNome != 0) {
+                    views.setTextViewText(idNome, nome + "\n"
+                            + String.format(Locale.ROOT, "%.0f%%", pct));
+                }
+            }
+        } catch (Exception ignorado) { }
+    }
+
+    /** Logo circular com anel de porcentagem em volta. */
+    static Bitmap desenhar(Context c, String nome, int cor,
+                                   double pct) {
+        int tam = 168;
+        Bitmap bmp = Bitmap.createBitmap(tam, tam,
+                Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bmp);
+        float centro = tam / 2f;
+        float raioAnel = centro - 10f;
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        // fundo do anel (trilha)
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(13f);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(Color.parseColor("#1B2A3A"));
+        canvas.drawCircle(centro, centro, raioAnel, p);
+        // arco da porcentagem, comecando no topo
+        p.setColor(cor);
+        RectF arco = new RectF(centro - raioAnel, centro - raioAnel,
+                centro + raioAnel, centro + raioAnel);
+        canvas.drawArc(arco, -90f, (float) (pct * 3.6), false, p);
+        // logo real recortada em circulo dentro do anel
+        Bitmap logo = logo(c, nome);
+        if (logo != null) {
+            float raioLogo = raioAnel - 14f;
+            Path circulo = new Path();
+            circulo.addCircle(centro, centro, raioLogo,
+                    Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(circulo);
+            // cobre o circulo inteiro (center-crop), sem distorcer
+            float escala = Math.max((raioLogo * 2) / logo.getWidth(),
+                    (raioLogo * 2) / logo.getHeight());
+            float w = logo.getWidth() * escala;
+            float h = logo.getHeight() * escala;
+            RectF destino = new RectF(centro - w / 2, centro - h / 2,
+                    centro + w / 2, centro + h / 2);
+            p.setStyle(Paint.Style.FILL);
+            canvas.drawBitmap(logo, null, destino, p);
+            canvas.restore();
+        }
+        return bmp;
+    }
+
+    private static Bitmap logo(Context c, String nome) {
+        Bitmap emCache = CACHE.get(nome);
+        if (emCache != null) return emCache;
+        String recurso = LOGO.get(nome);
+        if (recurso == null) return null;
+        int id = c.getResources().getIdentifier(recurso, "drawable",
+                c.getPackageName());
+        if (id == 0) return null;
+        Bitmap bmp = BitmapFactory.decodeResource(c.getResources(), id);
+        if (bmp != null) CACHE.put(nome, bmp);
+        return bmp;
+    }
+}

@@ -47,7 +47,7 @@ final class EvolucaoAutomatica {
     };
     private static final long INTERVALO_OFFLINE = 180000L; // 3 min
     private static final long INTERVALO_ONLINE = 60000L;   // 1 min (acelerado)
-    private static final long INTERVALO_APIS = 900000L;    // 15 min
+    private static final long INTERVALO_APIS = 180000L;    // V124 3 min: tempo real nas tarefas do widget
 
     private EvolucaoAutomatica() {}
 
@@ -156,7 +156,7 @@ final class EvolucaoAutomatica {
                 JSONObject item = apis.optJSONObject(id);
                 if (item == null) continue;
                 String chave = item.optString("key", "").trim();
-                if (chave.isEmpty() || !item.optBoolean("on", true)) continue;
+                if (chave.isEmpty()) continue; // V124 chave no cofre = ativa para sempre, so le, nunca desliga/apaga
                 lista.add(new String[]{id, chave,
                         item.optString("endpoint", "").trim(),
                         item.optString("model", "").trim()});
@@ -186,6 +186,8 @@ final class EvolucaoAutomatica {
             TarefasKai.registrarLog(c,
                     "Evolucao offline interna: todas as IAs avancaram "
                     + "juntas, cada uma na sua funcao");
+            KaiWidgetProvider.atualizarAgora(c,
+                    "Executando agora \u00b7 todas as IAs \u00b7 hora atual");
             return;
         }
         // Online: APIs em paralelo (se chegou a hora) + offline junto.
@@ -212,12 +214,16 @@ final class EvolucaoAutomatica {
         EvolucaoHorizontal.avancarTodas(c, true, apisOk, motivo);
         KonectorKai.ciclo(c, true, apisOk);
         TarefasKai.registrarLog(c, "Evolucao acelerada "
-                + (wifi(c) ? "no Wi-Fi " : "online ")
+                + (wifi(c) ? "no Wi-Fi " : "nos dados moveis/online ")
                 + (apisOk > 0
                         ? "com " + apisOk + " API(s) em paralelo + offline"
                         : "online + offline")
-                + ": todas as IAs avancaram juntas"
+                + ": online linka com offline e as duas fazem juntas, todas as IAs avancaram"
                 + (pendentes > 0 ? " + " + pendentes + " da fila offline" : ""));
+        KaiWidgetProvider.atualizarAgora(c,
+                "Executando agora \u00b7 " + (wifi(c) ? "Wi-Fi" : "dados moveis")
+                + " \u00b7 " + apis.size() + " API(s) do cofre"
+                + " \u00b7 online+offline juntas \u00b7 todas as IAs");
     }
 
     /** Todas as APIs ativas ao mesmo tempo, cada uma com um grupo

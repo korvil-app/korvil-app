@@ -56,7 +56,7 @@ final class BotaoMestre {
           "bateria_reduzir_overlay","bateria_pausar_sync","escurecido"};
         for(String chave:padraoOff) if(!k.contains(chave)) e.putBoolean(chave,false);
         e.apply();
-        // V112 widget: pedir uma vez so no total, nunca ficar pedindo.
+        // V124 widget: se faltar na tela inicial, pede 1x por versao.
         try { KaiWidgetProvider.pedirWidget(a); }
         catch(Exception ignorado) {}
     }
