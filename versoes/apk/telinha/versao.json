@@ -1,6 +1,6 @@
 {
-  "versionCode": 132,
-  "versionName": "14.1-korvil",
+  "versionCode": 133,
+  "versionName": "14.2-korvil",
   "apk": "korvil-v132.apk",
   "pacote": "br.com.korvil.kl.telinha",
   "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
@@ -13,7 +13,7 @@
   "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
   "sha256_apk": "ca5097fe2fa0885fe79c7c3120f2e7ed62a272bf23a8f64863e8fc9b092dd793",
   "migracao_unica": "Assinatura diferente da instalada: troca unica guiada no setup V97. Assinatura universal movel clonavel, nenhuma fixa. Da V97 em diante atualiza por cima.",
-  "conteudo_versionCode": 132,
+  "conteudo_versionCode": 133,
   "nativo_versionCode": 132,
-  "exige_apk_novo": true
+  "exige_apk_novo": false
 }
