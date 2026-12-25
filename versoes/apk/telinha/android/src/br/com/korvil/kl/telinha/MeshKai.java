@@ -18,7 +18,7 @@ final class MeshKai{
   new Thread(MeshKai::servidor).start();new Thread(MeshKai::descoberta).start();new Thread(MeshKai::autoSync).start();}
  private static String norm(String s){return Normalizer.normalize(s.toLowerCase(Locale.ROOT),Normalizer.Form.NFD).replaceAll("\\p{M}","");}
  private static JSONObject estado(){JSONObject o=new JSONObject();try{o.put("nome","KORVIL celular");o.put("plataforma","celular");o.put("versao",82).put("instalado",true);o.put("modelo",Build.MODEL);
-  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);o.put("adb_wifi_ligado",adbWifiLigado(app));o.put("adb_ip",p().getString("adb_ip",""));o.put("adb_porta",p().getString("adb_porta",""));}catch(Exception ignored){}return o;}
+  o.put("agenda",app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE).getString("itens",""));o.put("ponte",PonteKai.linhas(app));o.put("creditos",CreditosContas.linhas(app));if(TelaService.ultimoFrame!=null)o.put("tela_jpeg_b64",TelaService.ultimoFrame);o.put("tela_ao_vivo",TelaService.aoVivo);o.put("acessibilidade_ligada",KaiAcessibilidadeService.instancia!=null);o.put("mexer_ok",KaiAcessibilidadeService.instancia!=null);o.put("espelho_ativo",TelaService.espelhoPc);o.put("adb_wifi_ligado",adbWifiLigado(app));o.put("adb_ip",p().getString("adb_ip",""));o.put("adb_porta",p().getString("adb_porta",""));o.put("fila_sync",FilaSync.pendentes(app));o.put("fila_pendentes",FilaSync.pendentes(app).length());}catch(Exception ignored){}return o;}
  private static void mesclarAgenda(String outra){if(outra==null||outra.isEmpty())return;
   SharedPreferences a=app.getSharedPreferences("agenda_rotinas_v67",Context.MODE_PRIVATE);
   LinkedHashSet<String> s=new LinkedHashSet<>();String atual=a.getString("itens","");
@@ -37,7 +37,7 @@ final class MeshKai{
    else resp.put("ok",false).put("erro","codigo diferente");}
   else if(!req.optString("token").equals(p().getString("token_aceito",""))||p().getString("token_aceito","").isEmpty())
    resp.put("ok",false).put("erro","nao pareado");
-  else if(tipo.equals("sync")){mesclarAgenda(req.optString("agenda"));PonteKai.mesclar(app,req.optString("ponte"));CreditosContas.mesclar(app,req.optString("creditos"));resp.put("ok",true).put("estado",estado());}
+  else if(tipo.equals("sync")){mesclarAgenda(req.optString("agenda"));PonteKai.mesclar(app,req.optString("ponte"));CreditosContas.mesclar(app,req.optString("creditos"));JSONArray conf=FilaSync.aplicarRecebidos(app,req.optJSONArray("fila_sync"));FilaSync.confirmar(app,req.optJSONArray("fila_confirmados"));resp.put("ok",true).put("fila_confirmados",conf).put("fila_sync",FilaSync.pendentes(app)).put("estado",estado());}
   else if(tipo.equals("comando")){String cmd=req.optString("comando");StringBuilder fala=new StringBuilder();
    boolean feito=ComandosKai.executar(app,norm(cmd),cmd,t->{if(fala.length()>0)fala.append(" ");fala.append(t);});
    resp.put("ok",feito).put("resposta",fala.length()>0?fala.toString():"Comando recebido no celular.");}
@@ -72,11 +72,29 @@ final class MeshKai{
    return linha==null?null:new JSONObject(linha);}catch(Exception e){return null;}}
 
 
- private static void autoSync(){while(true){try{Thread.sleep(30000);
+ // V84 fila offline: online manda/aplica na hora (10s); offline a fila
+ // fica salva nos dois lados e aplica sozinha ao reconectar, sem duplicar.
+ private static JSONArray confirmarPendente;
+ static void tentarSyncAgora(){new Thread(()->{try{sincronizarUmaVez();}catch(Exception ignored){}}).start();}
+ private static void sincronizarUmaVez()throws Exception{
+  if(p().getString("token_peer","").isEmpty()
+   &&p().getString("token_aceito","").isEmpty())return;
+  JSONObject req=new JSONObject().put("tipo","sync")
+   .put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte"))
+   .put("creditos",estado().optString("creditos"))
+   .put("fila_sync",FilaSync.pendentes(app));
+  if(confirmarPendente!=null)req.put("fila_confirmados",confirmarPendente);
+  JSONObject r=enviar(req);
+  if(r==null||!r.optBoolean("ok"))return; // offline: fila continua salva
+  confirmarPendente=null;
+  FilaSync.confirmar(app,r.optJSONArray("fila_confirmados"));
+  JSONArray conf=FilaSync.aplicarRecebidos(app,r.optJSONArray("fila_sync"));
+  if(conf.length()>0)confirmarPendente=conf; // confirma na proxima volta
+  JSONObject e=r.optJSONObject("estado");
+  if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}}
+ private static void autoSync(){while(true){try{Thread.sleep(10000);
   if(!modoComputadorAtivo(app))continue;
-  if(p().getString("token_peer","").isEmpty())continue; // so pareado, online atualiza sozinho
-  JSONObject r=enviar(new JSONObject().put("tipo","sync").put("agenda",estado().optString("agenda")).put("ponte",estado().optString("ponte")).put("creditos",estado().optString("creditos")));
-  if(r!=null&&r.optBoolean("ok")){JSONObject e=r.optJSONObject("estado");if(e!=null){mesclarAgenda(e.optString("agenda"));PonteKai.mesclar(app,e.optString("ponte"));CreditosContas.mesclar(app,e.optString("creditos"));}}
+  sincronizarUmaVez();
  }catch(Exception ignored){}}}
  static JSONObject enviarPublico(JSONObject req){ligar(app);return enviar(req);}
  // V77 espelho nativo real: toque/tecla/pastas mexem no celular de verdade
@@ -175,6 +193,16 @@ final class MeshKai{
   p().edit().putString("pedido_id",id).putString("pedido_hash",hash)
    .putString("pedido_token",token).putString("pedido_status","aguardando")
    .putString("pedido_quando",String.valueOf(System.currentTimeMillis())).apply();
+  // V84: conexao ja salva pra sempre (hash igual) reconecta SOZINHA:
+  // sem ATIVAR, sem senha, sem parear de novo. So pede de novo se a
+  // conexao salva for apagada/desativada ou trocar de aparelho.
+  if(hash.equals(p().getString("espelho_hash_salvo",""))
+      &&p().getBoolean("espelho_conexao_salva",false)){
+   aceitarPedido(app,id);
+   resp.put("ok",true).put("aguardando",false).put("pedido_id",id)
+       .put("status","aceito").put("token",p().getString("pedido_token",""))
+       .put("resposta","Conexao salva reconhecida: espelho reconectando sozinho, sem ATIVAR nem senha.");
+   return resp;}
   Intent i=new Intent(app,PedidoEspelhoActivity.class);
   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
   i.putExtra("pedido_id",id);i.putExtra("senha_hash",hash);
@@ -213,14 +241,18 @@ final class MeshKai{
    .putString("pedido_status","aceito").apply();ligar(c);
   // V83: mesmo tempo do ATIVAR ja liga Wi-Fi/depuracao e descobre o
   // endereco: o PC recebe e ja mostra a tela REAL do celular.
-  ativarWifiDepuracaoAutomatico(c);}
+  ativarWifiDepuracaoAutomatico(c);tentarSyncAgora();}
  static void recusarPedido(String id){
   if(id.equals(p().getString("pedido_id","")))
    p().edit().putString("pedido_status","recusado").apply();}
+ static void apagarConexaoSalva(){
+  // V84: so aqui a conexao salva acaba; depois pede senha/ATIVAR de novo.
+  p().edit().remove("espelho_hash_salvo").remove("token_aceito")
+   .putBoolean("espelho_conexao_salva",false).apply();}
  static void pararEspelho(){
   TelaService.espelhoPc=false;
   if(app!=null)TelaService.restaurarBrilho(app);
-  // para a sessao, mas a conexao salva (hash) fica pra sempre: proxima vez so ATIVAR
+  // para a sessao, mas a conexao salva (hash) fica pra sempre: proxima vez reconecta sozinha (V84)
   p().edit().putString("pedido_status","parado").apply();}
 
  // V82 espelho REAL: descobre sozinho o endereco ADB Wi-Fi deste celular

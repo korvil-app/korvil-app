@@ -69,9 +69,25 @@ final class BordasNeon {
         return Automacoes.ajuste(c, "bordas_neon", true);
     }
 
+    // V85: fechou no X (arrastar icone Kai pro xzinho ou X do chat) =
+    // Kai E bordas fecham juntos e NAO voltam sozinhos (vigia/boot/
+    // tela/sair do app respeitam). So volta chamando Kai/abrir de novo.
+    static boolean fechadaNoX(Context c) {
+        return Automacoes.ajuste(c, "kai_fechado_no_x", false);
+    }
+    static void fecharNoX(Context ctx) {
+        Automacoes.prefs(ctx).edit().putBoolean("kai_fechado_no_x", true)
+                .putBoolean("bolinha_auto", false).apply();
+        fecharIndexNaTela(ctx);
+        esconder(ctx);
+    }
+    static void reabrirDoX(Context ctx) {
+        Automacoes.prefs(ctx).edit().putBoolean("kai_fechado_no_x", false).apply();
+    }
+
     static synchronized void mostrar(Context ctx) {
         final Context c = ctx.getApplicationContext();
-        if (dentroDoApp || !ligada(c) || !Settings.canDrawOverlays(c)) return;
+        if (dentroDoApp || fechadaNoX(c) || !ligada(c) || !Settings.canDrawOverlays(c)) return;
         AGENDA.post(() -> { montar(c); aplicarVisibilidade(c, true); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); });
     }
 
@@ -90,7 +106,7 @@ final class BordasNeon {
         dentroDoApp = false;
         final Context c = ctx.getApplicationContext();
         if (trocaPendente != null) AGENDA.removeCallbacks(trocaPendente);
-        trocaPendente = () -> { if (!dentroDoApp) { mostrar(c); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); } };
+        trocaPendente = () -> { if (!dentroDoApp && !fechadaNoX(c)) { mostrar(c); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); } };
         AGENDA.postDelayed(trocaPendente, 250);
     }
 
@@ -397,29 +413,35 @@ final class BordasNeon {
      * fundo da tela do celular, navegavel (lateral das IAs igual ao
      * app), SEM faixa/lista de evolucoes do Kai nessa tela. */
     static void abrirIndexNaTela(Context c) {
-        fecharIndexNaTela(c);
+        // V73: tocar de novo na esquerda fecha; fundo nativo, nao pagina
+        if (indexNaTela != null) { fecharIndexNaTela(c); return; }
+        // V74: fecha o menu da borda e vai pra tela inicial NATIVA
+        // primeiro; o index entra como FUNDO dessa tela, nao pagina
+        // aberta por cima de outro app.
+        fecharTudo(c);
+        try {
+            Intent home = new Intent(Intent.ACTION_MAIN);
+            home.addCategory(Intent.CATEGORY_HOME);
+            home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(home);
+        } catch (Exception ignored) {}
+        AGENDA.postDelayed(() -> montarIndexFundo(c), 450);
+    }
+    private static void montarIndexFundo(Context c) {
+        if (indexNaTela != null) return;
         WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
-        LinearLayout raiz = new LinearLayout(c);
-        raiz.setOrientation(LinearLayout.VERTICAL);
-        raiz.setBackgroundColor(Color.parseColor("#050B14"));
-        LinearLayout topo = new LinearLayout(c);
-        topo.setOrientation(LinearLayout.HORIZONTAL);
-        topo.setGravity(Gravity.CENTER_VERTICAL);
-        topo.setPadding(Ui.dp(c,12), Ui.dp(c,6), Ui.dp(c,12), Ui.dp(c,6));
-        TextView t = new TextView(c);
-        t.setText("KORVIL \u00B7 index");
-        t.setTextColor(Color.parseColor("#00E5FF")); t.setTextSize(16);
-        t.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        topo.addView(t);
-        Button voltar = Ui.botao(c, "\u2190 Voltar");
-        Button fechar = Ui.botao(c, "\u2715 Fechar");
-        topo.addView(voltar); topo.addView(fechar);
-        raiz.addView(topo);
+        // V73: SEM cabecalho/titulo/botoes de pagina: o index original
+        // ocupa o fundo inteiro da tela nativa, navegavel direto.
+        android.widget.FrameLayout raiz = new android.widget.FrameLayout(c);
+        raiz.setBackgroundColor(Color.TRANSPARENT);
         WebView web = new WebView(c);
         WebSettings ws = web.getSettings();
         ws.setJavaScriptEnabled(true); ws.setDomStorageEnabled(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onReceivedError(WebView v, int code, String desc, String url) {
+                if (url != null && url.contains("korvil-app/app") && !url.equals(MainActivity.INTERNO_URL)) v.loadUrl(MainActivity.RESERVA_URL);
+            }
             @Override public void onPageFinished(WebView v, String url) {
                 v.evaluateJavascript("(function(){var s=document.createElement('style');"
                     + "s.textContent='[class*=cristal],[class*=octaedro],[id*=cristal]{display:none!important}';"
@@ -431,14 +453,33 @@ final class BordasNeon {
             }
         });
         web.loadUrl(MainActivity.INTERNO_URL);
-        raiz.addView(web, new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-        voltar.setOnClickListener(v -> { if (web.canGoBack()) web.goBack(); });
+        web.setBackgroundColor(Color.TRANSPARENT);
+        raiz.addView(web, new android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+        // so um xizinho flutuante discreto p/ sair (nao e pagina)
+        TextView fechar = new TextView(c);
+        fechar.setText("\u25C0"); fechar.setTextColor(Color.parseColor("#00E5FF"));
+        fechar.setTextSize(15); fechar.setGravity(Gravity.CENTER);
+        fechar.setPadding(Ui.dp(c,10), Ui.dp(c,6), Ui.dp(c,10), Ui.dp(c,6));
+        android.graphics.drawable.GradientDrawable fundo =
+            new android.graphics.drawable.GradientDrawable();
+        fundo.setColor(Color.parseColor("#66001A2E"));
+        fundo.setCornerRadius(Ui.dp(c,16));
+        fechar.setBackground(fundo);
+        android.widget.FrameLayout.LayoutParams pf =
+            new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT);
+        pf.gravity = Gravity.CENTER_VERTICAL | Gravity.START;
+        pf.setMargins(0,0,0,0);
+        raiz.addView(fechar, pf);
         fechar.setOnClickListener(v -> fecharIndexNaTela(c));
         WindowManager.LayoutParams p = params(WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
-        p.gravity = Gravity.TOP | Gravity.START;
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+            | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        p.gravity = Gravity.TOP | Gravity.START; p.x = 0; p.y = 0;
         indexNaTela = raiz;
         try { wm.addView(raiz, p); } catch (Exception e) {
             indexNaTela = null;

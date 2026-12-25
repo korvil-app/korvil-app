@@ -64,19 +64,24 @@ final class AtivacaoVoz{
   }
   if(f.contains("borda")||f.contains("monitor")){
    c.getSharedPreferences("korvil",Context.MODE_PRIVATE).edit().putBoolean("bordas_neon",on).apply();
-   if(on)BordasNeon.mostrar(c);else BordasNeon.esconder(c);
+   if(on){BordasNeon.reabrirDoX(c);BordasNeon.mostrar(c);}else BordasNeon.esconder(c);
    return "Bordas e monitores laterais "+(on?"ativados":"desativados")+", Criador.";
   }
-  if(f.contains("barra")||f.contains("nativo")){
-   if(on)HologramaKorvil.mostrarBarra(c);else HologramaKorvil.esconderBarra(c);
-   return "Barra do topo "+(on?"ativada":"desativada")+", Criador.";
+  if(f.contains("barrinha")||f.contains("barra")){
+   // V73: desativada por padrao; so aparece se ele ativar
+   HologramaKorvil.definirBarra(c,on);
+   return "Barrinha animada de cima "+(on?"ativada, agora aparece":"desativada, sumiu")+", Criador. Configuracao dentro do Kai, em Permissoes.";
+  }
+  if(f.contains("nativo")){
+   NativoPermanente.definir(c,on);
+   return "Funcao nativa "+(on?"ativada":"desativada")+", Criador. A barrinha continua como voce deixou na configuracao.";
   }
   if(f.contains("flash")||f.contains("lanterna")){
    boolean ok=ComandosKai.flash(c,on);
    return ok?"Flash "+(on?"ligado":"desligado")+", Criador.":"Não achei flash neste aparelho, Criador.";
   }
   if(f.contains("evolu")||f.contains("agenda")||f.contains("tarefa")||f.contains("rotina")||f.contains("tudo")){
-   if(on){CameraSempre.ligar(c);Automacoes.definirBotaoVoz(c,true);BordasNeon.mostrar(c);}
+   if(on){CameraSempre.ligar(c);Automacoes.definirBotaoVoz(c,true);BordasNeon.reabrirDoX(c);BordasNeon.mostrar(c);}
    return (on?"Tudo ativado direto":"Funções em espera")+", Criador: voz, câmera/gestos, bordas/monitores, evoluções e agenda se atualizam sozinhos.";
   }
   return null;

@@ -376,8 +376,7 @@ public class OverlayService extends Service {
         esconderAlvoX();
         // v59: arrastar Kai ate o X fecha as bordas neon tambem;
         // evolucao na tela inicial (widget) continua, nao mexe nela.
-        BordasNeon.fecharIndexNaTela(this);
-        BordasNeon.esconder(this);
+        BordasNeon.fecharNoX(this); // V85: Kai + bordas, nao fica fixa
         getSharedPreferences("korvil", MODE_PRIVATE).edit()
                 .putBoolean("bolinha_auto", false)
                 .putBoolean("escuta_kai", true).apply();
@@ -468,6 +467,7 @@ public class OverlayService extends Service {
 
     // ---------- bolha ----------
     private void mostrarBolha() {
+        BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) return;
         int tam = Ui.dp(this, 62);
         android.widget.FrameLayout caixa =
@@ -496,6 +496,10 @@ public class OverlayService extends Service {
         @JavascriptInterface
         public void minimizar() {
             new Handler(Looper.getMainLooper()).post(() -> mostrarBolha());
+        }
+        @JavascriptInterface
+        public void fecharTudoKai() { // V85: X do chat fecha Kai+bordas
+            new Handler(Looper.getMainLooper()).post(() -> fecharAplicativoTodo());
         }
         @JavascriptInterface public void falar() {
             new Handler(Looper.getMainLooper()).post(() -> {
@@ -559,6 +563,7 @@ public class OverlayService extends Service {
     }
 
     private void mostrarChatKai() {
+        BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) {
             Intent app = new Intent(this, MainActivity.class);
             app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -597,7 +602,7 @@ public class OverlayService extends Service {
             chatCaixa.addView(topo);
             btnVideo.setOnClickListener(v -> mostrarPlayer());
             btnMin.setOnClickListener(v -> mostrarBolha());
-            btnFechar.setOnClickListener(v -> fecharTudo());
+            btnFechar.setOnClickListener(v -> fecharAplicativoTodo());
             tornarArrastavel(topo, true, null);
             tornarArrastavel(titulo, true, null);
 
@@ -650,7 +655,7 @@ public class OverlayService extends Service {
                         + "var x=document.getElementById('kaiClose');"
                         + "if(x&&!x.dataset.telinha){x.dataset.telinha='1';"
                         + "x.addEventListener('click',function(e){e.stopImmediatePropagation();"
-                        + "if(window.KorvilTelinha)KorvilTelinha.minimizar();},true);}"
+                        + "if(window.KorvilTelinha)KorvilTelinha.fecharTudoKai();},true);}"
                         + "})()", null);
                     v.evaluateJavascript(Ui.JS_CHAT + Ui.JS_COFRE + Ui.JS_CAIXA_UNICA, null);
                 }
@@ -744,7 +749,7 @@ public class OverlayService extends Service {
         btnLink.setOnClickListener(v -> mostrarColarLink());
         btnPip.setOnClickListener(v -> abrirPipNativo());
         btnBolha.setOnClickListener(v -> mostrarBolha()); // minimiza; o vídeo continua tocando
-        btnFechar.setOnClickListener(v -> fecharTudo());
+        btnFechar.setOnClickListener(v -> fecharAplicativoTodo());
 
         WindowManager.LayoutParams p = novosParams(largura, WindowManager.LayoutParams.WRAP_CONTENT, false);
         p.x = t.x - largura - Ui.dp(this, 10);       // canto inferior direito, igual ao YouTube
@@ -860,6 +865,22 @@ public class OverlayService extends Service {
         i.putExtra(EXTRA_POSICAO, pos);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
+        fecharTudo();
+    }
+
+    /** V85: X do chat/popup = fecha o aplicativo todo de uma vez:
+     *  Kai + bordas neon juntos, sem voltar sozinho. So reabre
+     *  chamando "Kai" ou abrindo o app/botao de novo. */
+    private void fecharAplicativoTodo() {
+        BordasNeon.fecharNoX(this);
+        getSharedPreferences("korvil", MODE_PRIVATE).edit()
+                .putBoolean("bolinha_auto", false)
+                .putBoolean("escuta_kai", true).apply();
+        if (voz != null) voz.stop();
+        falando = false; conversaLive = false;
+        aguardandoComando = false; ouvindoNome = true;
+        Toast.makeText(this, "Kai e bordas fechados. Chama pelo nome: Kai.",
+                Toast.LENGTH_LONG).show();
         fecharTudo();
     }
 
@@ -1948,7 +1969,8 @@ public class OverlayService extends Service {
     // ele faz com Evoluções primeiro, cada item com sua engrenagem.
     private static final String[][] ITENS_POPUP = {
         {"evolucoes", "Evoluções", "Evoluções de 3 em 3 minutos e resumo de hora em hora.", "evolucao_3min", "1"},
-        {"nativo", "Funcao nativa KORVIL", "Barra/menu KORVIL no lugar do nativo. Padrao ligada; desligar devolve o nativo. Precisa: exibir sobre outros apps + acessibilidade.", "funcao_nativa", "1"},
+        {"nativo", "Funcao nativa KORVIL", "Menu KORVIL no lugar do nativo. Padrao ligada; desligar devolve o nativo. Precisa: exibir sobre outros apps + acessibilidade.", "funcao_nativa", "1"},
+        {"barrinha", "Barrinha animada de cima", "DESATIVADA por padrao: so aparece se ativar aqui. Desativar some na hora.", "barra_topo_v73", "0"},
         {"voz", "Chamar K-A.I por voz", "Escuta contínua do nome Kai, bip e resposta.", "escuta_kai", "1"},
         {"despertador", "Despertador falante", "Bipa e fala bom dia, a hora e os avisos.", "despertador_falante", "0"},
         {"mensagens", "Mensagens e avisos", "Ler, avisar e responder quando você mandar.", "ler_mensagens", "0"},
@@ -1958,7 +1980,7 @@ public class OverlayService extends Service {
         {"sos", "SOS e detector de queda", "Queda forte avisa e, sem resposta, manda SMS ao número salvo.", "sos_queda", "0"},
         {"tradutor", "Tradutor de tela ao vivo", "Fala: Kai, traduz a tela.", "tradutor_tela", "1"},
         {"resumo", "Resumo falado de tela", "Fala: Kai, resume a tela.", "resumo_tela", "1"},
-        {"continuidade", "Continuidade computador", "Celular e computador são a mesma coisa, sincronizados pelo repositório.", "continuidade_pc", "1"},
+        {"modo_computador", "Modo computador (travado)", "TRAVADO/DESATIVADO por enquanto (V75): nao aparece nem abre chat automaticamente. So volta se ativar aqui.", "modo_computador_v75", "0"},
         {"vigia", "Vigia do celular", "Bateria, espaço e travamentos da escuta.", "vigia_inteligente", "1"},
         {"automacoes", "Automações", "Gatilho vira ação: horário, carregador, Wi-Fi, Bluetooth, bateria, tela, app, notificação.", "", "1"},
         {"permissoes", "Permissões e acesso especial", "Cada permissão com estado real e botão para a tela do sistema.", "", "1"},
@@ -1974,6 +1996,7 @@ public class OverlayService extends Service {
     }
 
     private void mostrarPopup(String pagina) {
+        BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) {
             Intent permissoes = new Intent(this, PermissoesActivity.class);
             permissoes.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -2017,7 +2040,7 @@ public class OverlayService extends Service {
         engrenagemGeral.setOnClickListener(v -> mostrarPopup("geral"));
         topo.addView(engrenagemGeral);
         Button fechar = Ui.botao(this, "✕");
-        fechar.setOnClickListener(v -> mostrarBolha());
+        fechar.setOnClickListener(v -> fecharAplicativoTodo()); // V85: X fecha tudo
         topo.addView(fechar);
         lista.addView(topo);
 
@@ -2160,7 +2183,15 @@ public class OverlayService extends Service {
     }
 
     private void aplicarItemPopup(String[] item, boolean ligado) {
-        if ("funcao_nativa".equals(item[3])) {
+        if ("modo_computador_v75".equals(item[3])) {
+            Automacoes.prefs(this).edit().putBoolean(item[3], ligado).apply();
+            if (ligado) MeshKai.ligar(this);
+            Toast.makeText(this, ligado ? "Modo computador ATIVADO" : "Modo computador TRAVADO/DESATIVADO", Toast.LENGTH_SHORT).show();
+        } else if ("barra_topo_v73".equals(item[3])) {
+            HologramaKorvil.definirBarra(this, ligado);
+            Toast.makeText(this, ligado ? "Barrinha animada ATIVADA"
+                    : "Barrinha animada DESATIVADA", Toast.LENGTH_SHORT).show();
+        } else if ("funcao_nativa".equals(item[3])) {
             aplicarFuncaoNativa(ligado);
         } else {
             Automacoes.prefs(this).edit().putBoolean(item[3], ligado).apply();

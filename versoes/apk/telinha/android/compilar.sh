@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compila a atualização v52 do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
+# Compila a atualização V84 (index unico canonico, espelho no mesmo index) do KORVIL (escuta do nome "Kai" corrigida, botão do menu chamando o Kai, Kai assistente principal no lugar do atual, acesso especial completo, categoria produtividade sem resto de loja/K.L) sem Gradle, só com JDK + Android build-tools/platform.
 # Mesmo pacote br.com.korvil.kl.telinha. A partir da v18, a assinatura é a
 # NOVA chave permanente KORVIL (clone seguro em todas as contas dele;
 # impressão digital pública em versoes/atualizacao.json). Migração única:
@@ -22,7 +22,7 @@ if [ -z "$KS_PASS" ] && [ -f "$HOME/workspace/private/korvil-assinatura/senha.ke
   KS_PASS="$(cat "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt")"
 fi
 KS_PASS="${KS_PASS:-android}"
-SAIDA="${SAIDA:-../korvil-v82.apk}"
+SAIDA="${SAIDA:-../korvil-v85.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -65,7 +65,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 83 --version-name "9.2-korvil" \
+  --java build/gen --version-code 85 --version-name "9.4-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \

@@ -40,8 +40,8 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 83
-VERSION_NAME = "9.2-korvil"
+VERSION_CODE = 85
+VERSION_NAME = "9.4-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
@@ -1029,6 +1029,8 @@ class KaiPC:
         topo.pack(fill="x")
         tk.Label(topo, text="⚡ KORVIL  v64", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
+        tk.Button(topo, text="✕", command=self.fechar_tudo_kai, bg="#5c0a0a",
+                  fg="#ffffff", relief="flat").pack(side="right", padx=4, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
         self.texto = tk.Text(self.painel, width=46, height=16, bg="#07000f", fg="#f2ecff",
@@ -1126,16 +1128,7 @@ class KaiPC:
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         if self._arrastou and abs(ev.x_root-sw//2)<70 and abs(ev.y_root-(sh-126))<70:
             # v59: soltou no X = fecha bordas/menus; evolucao continua
-            self._fechar_menu()
-            for w in list(getattr(self,"_linhas",[])):
-                try:w.withdraw()
-                except Exception:pass
-            for win,b,seta in list(getattr(self,"_setas",{}).values()):
-                try:win.withdraw()
-                except Exception:pass
-            self.fechar_chat() if self.chat_aberto else None
-            self.root.withdraw()  # X desativa Kai e bordas; evolucao continua
-            self.responder("Kai e bordas desativados. Evolução continua.")
+            self.fechar_tudo_kai()  # V85: X fecha Kai+bordas, nao fica fixa
             return
         if self._arrastou:
             self.config["pos_x"], self.config["pos_y"] = self.root.winfo_x(), self.root.winfo_y()
@@ -1290,6 +1283,7 @@ class KaiPC:
                 try:win.withdraw()
                 except Exception:pass
     def abrir_chat(self):
+        self.config["kai_fechado_no_x"]=False; salvar_json(ARQ_CONFIG,self.config)
         if not self.config.get("modo_computador_v75",False):
             return  # V75 travado: chat nunca abre automaticamente
         if self.chat_aberto:
@@ -1304,6 +1298,22 @@ class KaiPC:
         self.root.geometry(f"{larg}x{alt}+{x}+{y}")
         self.entrada.focus_set()
 
+    def fechar_tudo_kai(self):
+        # V85: X do chat / arrastar icone pro xzinho = fecha Kai E
+        # bordas juntos, de uma vez, sem ficar fixa nem voltar sozinho.
+        self._fechar_menu()
+        for w in list(getattr(self,"_linhas",[])):
+            try:w.destroy()
+            except Exception:pass
+        self._linhas=[]
+        for win,b,seta in list(getattr(self,"_setas",{}).values()):
+            try:win.destroy()
+            except Exception:pass
+        self._setas={}
+        self.config["kai_fechado_no_x"]=True; salvar_json(ARQ_CONFIG,self.config)
+        try:self.fechar_chat()
+        except Exception:pass
+        self.root.withdraw()
     def fechar_chat(self):
         if not self.chat_aberto:
             return
@@ -1483,6 +1493,7 @@ class KaiPC:
     def _criar_barra_topo(self):
         return  # v50: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
     def _criar_bordas(self):
+        if self.config.get("kai_fechado_no_x",False): return  # V85
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
         # NENHUMA barra/setinha em cima: area das abas do navegador livre.

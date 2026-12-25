@@ -28,8 +28,8 @@ import android.widget.Toast;
  * que boia sobre qualquer app e abre o playerzinho flutuante arrastável.
  */
 public class MainActivity extends Activity {
-    static final String INTERNO_URL = "https://korvil-app.github.io/sok/fluxo/index.html";
-    static final String RESERVA_URL = "https://korvil-app.github.io/korvil-app/versoes/apk/interno/index.html";
+    static final String INTERNO_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
+    static final String RESERVA_URL = "https://korvil-app.github.io/korvil-app/app/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
@@ -92,10 +92,10 @@ public class MainActivity extends Activity {
                                         WebResourceError erro) {
                 if (!req.isForMainFrame()) return;
                 if (!tentouReserva) {
-                    // Reserva: o index original na pasta fluxo do S.O.K.
+                    // Reserva: o mesmo index unico KORVIL (V84)
                     tentouReserva = true;
                     if (status != null) status.setText(
-                            "Carregando o index do fluxo…");
+                            "Carregando o index KORVIL…");
                     v.loadUrl(RESERVA_URL);
                 } else {
                     // Sem internet: Kai interno offline, mesmas caixas de
@@ -116,7 +116,7 @@ public class MainActivity extends Activity {
             public void onProgressChanged(WebView v, int progresso) {
                 if (status != null && progresso < 100
                         && status.getVisibility() == View.VISIBLE) {
-                    status.setText("Carregando o index do fluxo… " + progresso + "%");
+                    status.setText("Carregando o index KORVIL… " + progresso + "%");
                 }
             }
             @Override
@@ -151,6 +151,18 @@ public class MainActivity extends Activity {
             }
             @android.webkit.JavascriptInterface public void sincronizarPonte(String texto) {
                 PonteKai.registrarAutomatico(MainActivity.this, texto);
+            }
+            // V84 fila offline do index unico: edicao/config feita sem
+            // internet fica enfileirada e sincroniza ao conectar.
+            // Senha/chave/token nunca entra (FilaSync recusa).
+            @android.webkit.JavascriptInterface public String enfileirarSync(String tipo, String chave, String valor) {
+                String id = FilaSync.enfileirar(MainActivity.this, tipo, chave, valor);
+                MeshKai.ligar(MainActivity.this);
+                MeshKai.tentarSyncAgora();
+                return id;
+            }
+            @android.webkit.JavascriptInterface public String resumoFilaSync() {
+                return FilaSync.resumo(MainActivity.this);
             }
             @android.webkit.JavascriptInterface public void flash(boolean ligar) {
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
@@ -204,7 +216,7 @@ public class MainActivity extends Activity {
 
         // Aviso de carregamento: nunca tela preta sem explicação.
         status = new TextView(this);
-        status.setText("Carregando o index do fluxo…");
+        status.setText("Carregando o index KORVIL…");
         status.setTextColor(0xFFFFFFFF);
         status.setTextSize(16);
         status.setGravity(Gravity.CENTER);
@@ -212,7 +224,7 @@ public class MainActivity extends Activity {
                 Ui.dp(this, 24), Ui.dp(this, 24));
         status.setOnClickListener(v -> {
             tentouReserva = false;
-            status.setText("Carregando o index do fluxo…");
+            status.setText("Carregando o index KORVIL…");
             web.loadUrl(INTERNO_URL);
         });
         raiz.addView(status, new FrameLayout.LayoutParams(
@@ -318,7 +330,9 @@ public class MainActivity extends Activity {
         if (intent != null && intent.getData() != null
                 && "korvil".equals(intent.getData().getScheme())) {
             String host = intent.getData().getHost();
-            if ("espelho".equals(host) || "computador-espelhado".equals(host)) {
+            if ("espelho-real".equals(host)) {
+                startActivity(new Intent(this, EspelhoRealActivity.class));
+            } else if ("espelho".equals(host) || "computador-espelhado".equals(host)) {
                 // V76 inverso: celular espelha computador JA instalado.
                 // Clicar = ativar; so espelha se PC instalado/pareado no Wi-Fi.
                 MeshKai.responder(this, "espelho do computador", "espelho do computador");
@@ -424,7 +438,7 @@ public class MainActivity extends Activity {
                 // aparece de novo dentro do aplicativo, sem tela preta.
                 if (status != null) {
                     status.setVisibility(View.VISIBLE);
-                    status.setText("Carregando o index do fluxo…");
+                    status.setText("Carregando o index KORVIL…");
                 }
                 tentouReserva = false;
                 web.loadUrl(INTERNO_URL);

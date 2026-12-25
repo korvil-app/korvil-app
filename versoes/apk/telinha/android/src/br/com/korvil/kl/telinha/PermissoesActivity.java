@@ -92,7 +92,7 @@ public class PermissoesActivity extends Activity {
                 + "do Kai (ou falar: Kai, ativar barrinha). Desativar "
                 + "some na hora. O menu/painel continua nas setinhas.");
         ajuste("Espelho real: ativar Wi-Fi/Depuracao automatico", "espelho_wifi_automatico_v83", true,
-                "Padrao LIGADA (V83). Assim que voce ativar a conexao do "
+                "Padrao LIGADA (V84). Assim que voce ativar a conexao do "
                 + "PC com o celular (ATIVAR no pedido), o Wi-Fi e a "
                 + "Depuracao Wi-Fi ligam no mesmo tempo e o PC ja mostra "
                 + "a tela REAL do celular, sem voce procurar configuracao. "
@@ -104,6 +104,15 @@ public class PermissoesActivity extends Activity {
             android.widget.Toast.makeText(this, ok
                 ? "Wi-Fi/Depuracao ligados: PC ja pode mostrar a tela real."
                 : "Abri a tela oficial: liga a Depuracao Wi-Fi uma vez.",
+                android.widget.Toast.LENGTH_LONG).show();
+            montar();
+        });
+        // V84: conexao do espelho salva pra sempre + reconecta sozinha;
+        // este botao e a unica forma de apagar e pedir senha/ATIVAR de novo.
+        botaoAcao("Apagar conexao salva do espelho (pedir senha de novo)", () -> {
+            MeshKai.apagarConexaoSalva();
+            android.widget.Toast.makeText(this,
+                "Conexao salva do espelho apagada. Proxima vez pede senha e ATIVAR de novo.",
                 android.widget.Toast.LENGTH_LONG).show();
             montar();
         });
