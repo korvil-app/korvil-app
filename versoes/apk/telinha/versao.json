@@ -1,11 +1,11 @@
 {
-  "versionCode": 50,
-  "versionName": "5.9-korvil",
-  "apk": "korvil-v50.apk.b64",
+  "versionCode": 51,
+  "versionName": "6.0-korvil",
+  "apk": "korvil-v51.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "81f1b78f6badf61aa7c3d97dd22e12c76df2988871e6b602dfdcccbe19411587",
+  "sha256_apk": "49e0f16ed44527b07f5073c1990ea85361bb86203b56f91477cb4aac7f3dbd8d",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v50 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
+  "notas": "KORVIL v51 PC+celular sincronizados: menu de cima sem bagunca/duplicar - barra KORVIL 100% opaca unica (status+evolucao na mesma barra, sem faixa separada, sem setinha/linha separadas) escondendo os icones nativos; tocar/arrastar na barra abre painel KORVIL opaco desde o topo substituindo o painel nativo (sem botao painel do Android); so animacoes do app. PC: sem barra de cima sobre abas, menu opaco unico. Inclui v50 cofre/chaves.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }

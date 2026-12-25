@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Instalador KORVIL v50 (Windows) - clique duplo neste arquivo.
+Instalador KORVIL v51 (Windows) - clique duplo neste arquivo.
 Janela GRANDE primeiro: botao Instalar, barra de progresso, confirmacao
 "INSTALADO" com atalho na Area de Trabalho e Menu Iniciar (icone corvo).
 Nada instala escondido e nada abre so as bordas: instalar e visivel,
@@ -151,7 +151,7 @@ def janela():
             img = None
     tk.Label(topo, text="Instalar KORVIL", bg="#0b0018", fg="#00f5d4",
              font=("Segoe UI", 34, "bold")).pack(side="left", padx=6, pady=18)
-    tk.Label(topo, text="v50", bg="#0b0018", fg="#b79cff",
+    tk.Label(topo, text="v51", bg="#0b0018", fg="#b79cff",
              font=("Segoe UI", 16, "bold")).pack(side="left", pady=26)
 
     corpo = tk.Frame(r, bg="#050b14")
