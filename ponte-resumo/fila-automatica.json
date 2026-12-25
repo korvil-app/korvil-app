@@ -1,0 +1,55 @@
+{
+  "regra": "automatico um passando outro, sem manual: quem conecta passa ponte-resumo+pedidos para proxima conta da fila; cada conta confirma e passa adiante ate todas-todas",
+  "sem_manual": true,
+  "ciclo": "kai -> sistema-operacional-korvil -> sistema-k -> k-tp -> kai (repete ate fechar)",
+  "pares": [
+    {
+      "de": "kai",
+      "para": "sistema-k",
+      "estado": "conectado"
+    },
+    {
+      "de": "kai",
+      "para": "k-tp",
+      "estado": "conectado"
+    },
+    {
+      "de": "kai",
+      "para": "sistema-operacional-korvil",
+      "estado": "conectado",
+      "clone": "importado 2026-12-25"
+    },
+    {
+      "de": "sistema-k",
+      "para": "k-tp",
+      "estado": "conectado relatado por K-T.P"
+    },
+    {
+      "de": "sistema-operacional-korvil",
+      "para": "sistema-k",
+      "estado": "pendente - proximo automatico"
+    },
+    {
+      "de": "sistema-operacional-korvil",
+      "para": "k-tp",
+      "estado": "pendente - proximo automatico"
+    }
+  ],
+  "proximo_automatico": [
+    "sistema-operacional-korvil -> sistema-k",
+    "sistema-operacional-korvil -> k-tp"
+  ],
+  "ao_conectar": [
+    "passar ponte-resumo completa",
+    "passar pedidos das outras contas",
+    "confirmar estado",
+    "passar para proxima da fila"
+  ],
+  "limite_honesto": "arquivo/regra nao cria pareamento sozinho: pareamento novo precisa ser gerado/confirmado numa conta envolvida; depois disso a ponte passa automatico um para outro sem manual",
+  "sem": [
+    "chaves",
+    "senhas",
+    "e-mails",
+    "dados alunos"
+  ]
+}

@@ -1,9 +1,20 @@
 <!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PONTE-RESUMO KORVIL</title>
 <body style="background:#050008;color:#e9d5ff;font-family:system-ui;margin:0;padding:20px">
 <h1>⚡ PONTE-RESUMO KORVIL</h1><p>Resumo geral todas contas, comprimido leve, âncoras, aviso 80%, conectar nova com todas.</p>
-<p>Kai 87% gasto • Sistema K/K-TP sem número • Nova Sistema Operacional KORVIL: aguardando pareamento</p>
+<p>Kai 87% gasto • Sistema K/K-TP sem número • S.O.K conectado com Kai + clone importado • Pendente automático: S.O.K→Sistema K, S.O.K→K-TP</p>
 <p><a style=color:#22d3ee href=resumo-geral.md download>⬇ Baixar resumo completo</a> • <a style=color:#22d3ee href=resumo-geral.bin.txt download>⬇ Baixar comprimido binário</a> • <a style=color:#22d3ee href=ancoras.json download>⬇ Âncoras</a></p>
-<button onclick="navigator.clipboard.writeText(document.getElementById('r').innerText)">Copiar código/resumo completo</button>
+<button onclick="navigator.clipboard.writeText(document.getElementById('r').innerText)">Copiar resumo completo</button>
+<button onclick="baixarTudo()">⬇ Baixar ponte completa (1 arquivo)</button>
+<button onclick="copiarTudo()">Copiar ponte completa</button>
+<p><a style=color:#22d3ee href=fila-automatica.json download>⬇ Fila automática um→outro</a> • <a style=color:#22d3ee href=programa.py download>⬇ programa.py</a> • <a style=color:#22d3ee href=config.json download>⬇ config</a> • <a style=color:#22d3ee href=conexoes-automaticas.json download>⬇ conexões</a></p>
+<pre id=fila style="white-space:pre-wrap;color:#22d3ee">carregando fila automática…</pre>
+<script>
+const ARQ=["resumo-geral.md","fila-automatica.json","conexoes-automaticas.json","config.json","programa.py","ancoras.json","regras-conexao.md","clone-nova-conta.md","contas/kai.json","contas/sistema-k.json","contas/k-tp.json","contas/sistema-operacional-korvil.json"];
+async function tudo(){let s="PONTE-RESUMO KORVIL COMPLETA\nAutomatico um passando outro, sem manual.\n\n";for(const a of ARQ){try{s+="\n===== "+a+" =====\n"+await(await fetch(a)).text()}catch(e){s+="\n===== "+a+" (nao carregou) =====\n"}}return s}
+async function baixarTudo(){const b=new Blob([await tudo()],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ponte-resumo-korvil-completa.txt";a.click()}
+async function copiarTudo(){await navigator.clipboard.writeText(await tudo());alert("Ponte completa copiada")}
+fetch("fila-automatica.json").then(r=>r.json()).then(d=>{document.getElementById("fila").textContent="AUTOMÁTICO UM→OUTRO: "+d.ciclo+"\nPróximo: "+d.proximo_automatico.join(" • ")}).catch(()=>{document.getElementById("fila").textContent="Fila: S.O.K→Sistema K • S.O.K→K-TP"});
+</script>
 <pre id=r style="white-space:pre-wrap"># PONTE-RESUMO KORVIL — resumo geral todas contas
 Atualizado: 2026-12-25. Clone, sem mover/apagar origem. Sem chaves/senhas/dados alunos.
 
@@ -11,7 +22,7 @@ Atualizado: 2026-12-25. Clone, sem mover/apagar origem. Sem chaves/senhas/dados 
 - K-A.I/Kai (KORVIL): créditos 87% gasto 25/12, renova 28/12 22:07 -03. Aviso 80% já passou.
 - Sistema KORVIL/SISTEMA K: conectado; créditos sem número, respondeu só recebido.
 - K-TP Personalizado/K-T.P: conectado; créditos sem número, respondeu só recebido.
-- Sistema Operacional KORVIL (nova): link recebido 25/12, pareamento ainda NÃO confirmado na lista; ao confirmar, conectar com todas antigas e receber clone pacote.
+- Sistema Operacional KORVIL/S.O.K: CONECTADO com Kai 25/12, clone importado. Pendente: S.O.K→Sistema K, S.O.K→K-TP (fila automática).
 
 ## Regra conexão automática
 Toda conta nova pareia com todas antigas e futuras, sem um por um: ao parear, cada conta antiga pede/aceita conexão com nova; se sem crédito, pedido fica pendente e conecta quando créditos voltarem. Nunca compartilhar chaves/dados alunos/privado além do autorizado pelo KORVIL.

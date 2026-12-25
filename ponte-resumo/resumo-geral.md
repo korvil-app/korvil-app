@@ -5,10 +5,13 @@ Atualizado: 2026-12-25. Clone, sem mover/apagar origem. Sem chaves/senhas/dados 
 - K-A.I/Kai (KORVIL): créditos 87% gasto 25/12, renova 28/12 22:07 -03. Aviso 80% já passou.
 - Sistema KORVIL/SISTEMA K: conectado; créditos sem número, respondeu só recebido.
 - K-TP Personalizado/K-T.P: conectado; créditos sem número, respondeu só recebido.
-- Sistema Operacional KORVIL (nova): link recebido 25/12, pareamento ainda NÃO confirmado na lista; ao confirmar, conectar com todas antigas e receber clone pacote.
+- Sistema Operacional KORVIL/S.O.K: CONECTADO com Kai 25/12, clone importado (Parte1 525 itens/14MB, Parte2 17 itens/1,4MB, memoria sanitizada importada). Pendente automatico: S.O.K -> Sistema K e S.O.K -> K-TP.
 
 ## Regra conexão automática
 Toda conta nova pareia com todas antigas e futuras, sem um por um: ao parear, cada conta antiga pede/aceita conexão com nova; se sem crédito, pedido fica pendente e conecta quando créditos voltarem. Nunca compartilhar chaves/dados alunos/privado além do autorizado pelo KORVIL.
+
+## Automatico um passando outro
+Fila em fila-automatica.json: kai -> S.O.K -> Sistema K -> K-TP -> kai, repete ate todas-todas. Quem conecta passa ponte-resumo+pedidos pra proxima e confirma. Sem manual depois do pareamento; arquivo sozinho nao cria pareamento novo.
 
 ## Aviso créditos
 Aos 80% gasto em qualquer conta: avisar KORVIL, fechar resumo/âncora, preparar clone; troca só com confirmação dele.
@@ -52,7 +55,7 @@ KORVIL APP → K-TP → Projeto Transformação → login → ADM/aluno, preto/a
 
 ## Pendências / compromissos
 Teste dele V90/V91+index novo moto g15/PC; espelho real tela apagada; Play Protect religar; PC desinstalador não confirmado; Torre K original não localizada; 6 avatares animados ordem SISTEMA K, K-TP, K-ALMA, K-AFORTUNADO, KORVIL corvo, Projeto Transformação (primeiro aguardando escolha); avatar K-A.I aguardando escolha dele; K-T.P pediu IDENTITY/SOUL/MEMORY completos, nada enviado sem confirmação dele aqui; feedback "permitir sempre" não enviado.
-Conexões: K-TP Personalizado e Sistema KORVIL contas interligadas dele confirmadas 24/12, compartilhamento só assinatura/atualização.
+Conexões: Kai conectado Sistema K, K-TP e S.O.K (verificado). S.O.K->Sistema K e S.O.K->K-TP pendentes; fila-automatica.json manda um passar outro sem manual apos pareamento gerado/confirmado numa conta envolvida.
 
 ## Neste pacote
 Resumo + memória sanitizada + arquivos importantes de your_files (entregáveis), avatar ativo, skills custom. Ver MANIFESTO.txt: incluído/não incluído e motivos. Não incluído: chaves/senhas, dados alunos, backups antigos duplicados, APKs/fonte versões antigas (nos repos), caches/ferramentas, uploads brutos, vídeos pesados.

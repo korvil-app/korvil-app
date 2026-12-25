@@ -1,6 +1,10 @@
 {
   "conta": "Sistema Operacional KORVIL (nova)",
   "creditos_pct_gasto": null,
-  "estado": "link recebido; pareamento nao confirmado",
-  "clone": "pendente pareamento; pacote pronto"
+  "estado": "conectado com Kai; clone importado 2026-12-25",
+  "clone": "importado; memoria sanitizada importada",
+  "pendente": [
+    "conectar Sistema K",
+    "conectar K-TP"
+  ]
 }

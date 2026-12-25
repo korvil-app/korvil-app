@@ -1,13 +1,23 @@
 [
   {
+    "arquivo": "README.md",
+    "bytes": 86,
+    "sha256": "a8be9cf9aafeec97631467d5791a1f5a3a73da66a85f0a94d5d3d521aed22e9a"
+  },
+  {
     "arquivo": "clone-nova-conta.md",
-    "bytes": 241,
-    "sha256": "04f40b1b54a83dd0a94c1c52e59ce58c6ec6bf8fb9792f35277598fc705bf22f"
+    "bytes": 360,
+    "sha256": "6cc7e2b193e32cde12039b7e2099ed352c3476d8fc2c6f37affcdaa9073b3786"
+  },
+  {
+    "arquivo": "conexoes-automaticas.json",
+    "bytes": 799,
+    "sha256": "a5ac0749e6de724bf9d102134a40035f203ba5f960fc8290ba4bd7630954e7ed"
   },
   {
     "arquivo": "config.json",
-    "bytes": 460,
-    "sha256": "eba234295cc94228241105198d3303447a62cda7be45d80a4327f0ad87e89b10"
+    "bytes": 720,
+    "sha256": "662703f122b255cbae29d3906222e9158bdcbe1fafdb99d5ce1b794098dd79eb"
   },
   {
     "arquivo": "contas/k-tp.json",
@@ -26,27 +36,37 @@
   },
   {
     "arquivo": "contas/sistema-operacional-korvil.json",
-    "bytes": 185,
-    "sha256": "f00122d2a40912ab5c401e82d4cd03459f48060fb3b8383063a97ea9a56465ad"
+    "bytes": 263,
+    "sha256": "5de5b2e8b0d0e1b7c5ad3440c8a2a6c2a8202063ddc73d3837817e155b11b0b3"
+  },
+  {
+    "arquivo": "fila-automatica.json",
+    "bytes": 1540,
+    "sha256": "85279f613f39e11923e908c7efcb0b2787971b189e09fcf8729397df1fdb11df"
+  },
+  {
+    "arquivo": "index.html",
+    "bytes": 11730,
+    "sha256": "e330b123a557e19a69c5a4f967b08aa268b87c5ad6483116b2262f2221495041"
   },
   {
     "arquivo": "programa.py",
-    "bytes": 448,
-    "sha256": "c57b2154ddd308a35dcb9637add0f94bfb30167dbff66937029805d3c0771226"
+    "bytes": 1757,
+    "sha256": "e313ad33bb2ea46db6964aca37b98cd99f33672c4ec778d73e107186d7d9ba52"
   },
   {
     "arquivo": "regras-conexao.md",
-    "bytes": 596,
-    "sha256": "3771e1e3fc81774ce992dc36da4bd676dcfa7bfcbcb586e34575d9cfec4a2ec9"
+    "bytes": 969,
+    "sha256": "176a067e74765684b22ab29942f217a7ef55bec808dd90090d862cbf6050ca54"
   },
   {
     "arquivo": "resumo-geral.bin.txt",
-    "bytes": 5844,
-    "sha256": "8519a53ff9caf3879ab9fd99cd6da0b9b7489e291db3e79ffd8d211245f1b601"
+    "bytes": 6080,
+    "sha256": "4498af07c1d7e4cb93ea4319a2f7b03a0679df6850f9f491190f52abd4dbee74"
   },
   {
     "arquivo": "resumo-geral.md",
-    "bytes": 9089,
-    "sha256": "3c3c1b3ed7d3472d3ddb2ff9d651d82b6ecbfad29fda2f9c9c5e8196d1e9161f"
+    "bytes": 9480,
+    "sha256": "5222df32a81f7709aae776be91b9269c369180f2edff3084a8ad0045e628ee8a"
   }
 ]

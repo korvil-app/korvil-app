@@ -1,3 +1,3 @@
 # Clone nova conta
-Destino: Sistema Operacional KORVIL. Estado: aguardando pareamento confirmar.
-Ao confirmar: enviar resumo-geral + pacote parte1+parte2, pedir Sistema K e K-TP conectarem nela, registrar âncoras. Origem fica intacta aqui.
+S.O.K conectado com Kai 2026-12-25, clone importado la (Parte1+Parte2+memoria sanitizada), origem intacta.
+Automatico um passando outro: fila-automatica.json. Proximo: S.O.K -> Sistema K, S.O.K -> K-TP. Quem conecta passa ponte+pedidos pra proxima, confirma, passa adiante. Sem manual apos pareamento gerado/confirmado numa conta envolvida.
