@@ -17,7 +17,7 @@
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
     "apk_b64": "korvil-v67.apk.b64",
-    "sha256_apk": "d26db9ae358697ccfc14f30d9887ff305fb5fe07b3e31482967d9a91c53623e7",
+    "sha256_apk": "60e317f84f0df36e77f5fab9c01ebb61412f3b29e6fddf88748f96a167b77dbc",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
