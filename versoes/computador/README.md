@@ -1,4 +1,4 @@
-# KORVIL / Kai — computador (Windows) v18 · 2.7-korvil
+# KORVIL / Kai — computador (Windows) v45 · 5.4-korvil
 
 Mesma coisa da versão do celular, só muda a plataforma. As duas vivem na mesma
 base do repositório: celular em `versoes/apk/telinha/`, computador em
@@ -9,7 +9,7 @@ novo; a antiga fica guardada ao lado, nada é apagado.
 
 ## Como abrir (Windows)
 
-1. Baixe e descompacte `korvil-kai-computador-v18.zip`.
+1. Baixe e descompacte `korvil-kai-computador-v45.zip`.
 2. Clique duas vezes em **`iniciar-korvil-kai.bat`**.
    - Se o Python já estiver no PC, a bolinha do Kai aparece na hora.
    - Se não estiver, o iniciador abre a página oficial do Python
@@ -53,7 +53,7 @@ Sem chave, ele responde localmente e executa os comandos do PC.
 ## Atualização interna
 
 Ao abrir, confere `versao-computador.json` no repositório. Se houver versão
-maior que a v18, oferece atualizar por cima: baixa o programa novo, guarda
+maior que a v45, oferece atualizar por cima: baixa o programa novo, guarda
 cópia da versão atual ao lado (sem apagar), troca só o programa e reinicia,
 preservando configurações/chaves/conversa locais.
 

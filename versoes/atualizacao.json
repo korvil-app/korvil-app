@@ -11,21 +11,23 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 19,
-    "versionName": "2.8-korvil",
+    "versionCode": 45,
+    "versionName": "5.4-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v19.apk.b64",
-    "sha256_apk": "bc314abcbd7c1bc911ff95cd81b75ff5970334cf4b5c84f63ae146d3fd477bf1",
-    "migracao_unica": "Quem tem v17 desinstala uma vez e instala a v19; quem tem v18 atualiza por cima sozinho; quem esta sem app instala a v19 e toca em Liberar em sequencia."
+    "apk_b64": "korvil-v45.apk.b64",
+    "sha256_apk": "38a6f304c9a02df9ebb46547f0369d9a20e9ff74957b8b7eb8fb92f8e37e095c",
+    "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 18,
-    "versionName": "2.7-korvil",
+    "versionCode": 45,
+    "versionName": "5.4-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
-    "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais."
+    "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
+    "zip": "korvil-kai-computador-v45.zip",
+    "sha256_zip": "26b5c06e7d1c47b9e13d82b0c482ae97020da9dae2a9cb60aabfcb9692fdedbd"
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",

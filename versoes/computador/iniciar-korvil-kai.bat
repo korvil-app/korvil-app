@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title KORVIL - Kai (computador) v18
+title KORVIL - Kai (computador) v45
 cd /d "%~dp0"
 
 rem Procura o Python ja instalado (py, pythonw ou python)

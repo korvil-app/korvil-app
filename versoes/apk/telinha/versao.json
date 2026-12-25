@@ -1,10 +1,11 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8-korvil",
-  "apk": "korvil-v19.apk.b64",
+  "versionCode": 45,
+  "versionName": "5.4-korvil",
+  "apk": "korvil-v45.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "bc314abcbd7c1bc911ff95cd81b75ff5970334cf4b5c84f63ae146d3fd477bf1",
+  "sha256_apk": "38a6f304c9a02df9ebb46547f0369d9a20e9ff74957b8b7eb8fb92f8e37e095c",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v19: mesma chave permanente da v18, atualiza por cima da v18 sem desinstalar. Permissoes sem uso real removidas para reduzir bloqueio do Play Protect fora da loja; categoria produtividade, nomes K-A.I certos, sem residuo visivel de K.L/telinha. Quem esta sem app: instalar a v19 e tocar em Liberar em sequencia. Se o Android bloquear fora da loja, rota definitiva e teste interno da Play Store.",
-  "atualizacao_automatica": true
+  "notas": "KORVIL v45 celular+PC: bordas abrem/fecham sem travar, barra holograma, Torre K, evoluções 3min/hora, caixa única de chaves. Mesma assinatura, atualiza por cima.",
+  "atualizacao_automatica": true,
+  "computador": "../../computador/versao-computador.json"
 }

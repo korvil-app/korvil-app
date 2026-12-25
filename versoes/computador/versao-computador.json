@@ -1,11 +1,12 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL/Kai v18 computador: reconhece versao nova sozinho por versao-computador.json ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais; ele so confirma. Download manual na pagina e so reserva. Ultimo lote: Evolucoes primeiro, hora exata, codigo proprio do KORVIL.",
+  "notas": "KORVIL/Kai v45 computador Windows: Kai bola/chat, 4 bordas neon abrem/fecham, barra holograma topo com bateria/evoluções 3min-hora, Torre K animada elevadores/setores, caixa única de chaves só neste PC, baixar/copiar completo. Atualiza por cima preservando config/chaves.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v18.zip.b64",
-  "versionCode": 18,
-  "versionName": "2.7-korvil",
-  "zip": "korvil-kai-computador-v18.zip"
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v45.zip.b64",
+  "versionCode": 45,
+  "versionName": "5.4-korvil",
+  "zip": "korvil-kai-computador-v45.zip",
+  "sha256_zip": "26b5c06e7d1c47b9e13d82b0c482ae97020da9dae2a9cb60aabfcb9692fdedbd"
 }
