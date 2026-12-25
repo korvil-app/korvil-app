@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v49 (5.8-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v50 (5.9-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,18 +40,75 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 49
-VERSION_NAME = "5.8-korvil"
+VERSION_CODE = 50
+VERSION_NAME = "5.9-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v49.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v50.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
 PADROES={"kai_bola":True,"chat":True,"bordas_neon":True,"barra_topo":False,"torre_k":False,"evolucoes":True,"voz_ligada":True,"atualizacao_automatica":True,"sincronizar_celular_pc":True,"iniciar_com_windows":True,"primeira_abertura_guiada":False}
+
+
+# ---------- v50: parser de chaves (varios formatos, testado) ----------
+NOMES_CHAVES={"GROQ":"GROQ_API_KEY","GROQAPIKEY":"GROQ_API_KEY",
+ "OPENAI":"OPENAI_API_KEY","OPENAIAPIKEY":"OPENAI_API_KEY","CHATGPT":"OPENAI_API_KEY",
+ "GEMINI":"GEMINI_API_KEY","GEMINIAPIKEY":"GEMINI_API_KEY","GOOGLE":"GEMINI_API_KEY",
+ "GOOGLEAI":"GEMINI_API_KEY","GOOGLEAPIKEY":"GEMINI_API_KEY",
+ "CLOUDFLARE":"CLOUDFLARE_API_KEY","CLOUDFLAREAPIKEY":"CLOUDFLARE_API_KEY",
+ "CUSTOM":"CUSTOM_API_KEY","PERSONALIZADA":"CUSTOM_API_KEY","WORKER":"CUSTOM_API_KEY",
+ "ANTHROPIC":"ANTHROPIC_API_KEY","CLAUDE":"ANTHROPIC_API_KEY",
+ "XAI":"XAI_API_KEY","GROK":"XAI_API_KEY","DEEPSEEK":"DEEPSEEK_API_KEY",
+ "MISTRAL":"MISTRAL_API_KEY","OPENROUTER":"OPENROUTER_API_KEY",
+ "TOGETHER":"TOGETHER_API_KEY","HUGGINGFACE":"HUGGINGFACE_API_KEY","HF":"HUGGINGFACE_API_KEY"}
+CONHECIDAS=["GROQ_API_KEY","OPENAI_API_KEY","GEMINI_API_KEY","CLOUDFLARE_API_KEY",
+ "ANTHROPIC_API_KEY","XAI_API_KEY","DEEPSEEK_API_KEY","MISTRAL_API_KEY","OPENROUTER_API_KEY"]
+def _limpar_valor(v):
+    return v.strip().strip("\"'`*,;()[]{}<>").rstrip(",;")
+def analisar_chaves(texto):
+    """Colar todas de uma vez em qualquer formato comum:
+    NOME = v | NOME: v | NOME - v | *NOME*: "v" | JSON | .env |
+    export NOME=v | - NOME v | chave solta gsk_/sk-/AIza/xai-."""
+    achadas={}
+    if not texto: return achadas
+    bruto=str(texto)
+    # JSON
+    try:
+        obj=json.loads(bruto)
+        if isinstance(obj,dict):
+            for k,v in obj.items():
+                if isinstance(v,str) and len(v)>=8:
+                    nome=re.sub(r"[^A-Z0-9]","",k.upper())
+                    achadas[NOMES_CHAVES.get(nome,k.upper())]=_limpar_valor(v)
+    except Exception: pass
+    for linha in bruto.splitlines():
+        l=linha.strip().strip(">*•-–— ").strip()
+        l=re.sub(r"^\d+[.)]\s*","",l)
+        l=re.sub(r"^export\s+","",l,flags=re.I)
+        l=l.replace(chr(34),"").replace(chr(39),"").replace("`","").replace("*","")
+        m=re.match(r"([A-Za-z][A-Za-z0-9_ ./-]{1,40}?)\s*(?:=|:|-|\||\t)\s*([^\s,;]+)",l)
+        if not m:
+            m=re.match(r"([A-Za-z][A-Za-z0-9_]{1,40})\s+([^\s,;]{8,})$",l)
+        if m:
+            nome=re.sub(r"[^A-Z0-9]","",m.group(1).upper())
+            valor=_limpar_valor(m.group(2))
+            if len(valor)>=8 and (nome in NOMES_CHAVES or nome.endswith("APIKEY") or nome.endswith("TOKEN")):
+                achadas[NOMES_CHAVES.get(nome,m.group(1).strip().upper().replace(" ","_").replace("-","_"))]=valor
+    for valor in re.findall(r"(gsk_[A-Za-z0-9_\-]{10,}|sk-ant-[A-Za-z0-9_\-]{10,}|sk-(?:proj-)?[A-Za-z0-9_\-]{10,}|AIza[A-Za-z0-9_\-]{10,}|xai-[A-Za-z0-9_\-]{10,})",bruto):
+        nome=("GROQ_API_KEY" if valor.startswith("gsk_") else
+              "GEMINI_API_KEY" if valor.startswith("AIza") else
+              "XAI_API_KEY" if valor.startswith("xai-") else "ANTHROPIC_API_KEY" if valor.startswith("sk-ant-") else "OPENAI_API_KEY")
+        achadas.setdefault(nome,_limpar_valor(valor))
+    return {k:v for k,v in achadas.items() if v and len(v)>=8}
+def status_chaves(chaves):
+    """(ativas, inativas) so NOMES, nunca valores."""
+    ativas=sorted(k for k,v in (chaves or {}).items() if v)
+    inativas=[k for k in CONHECIDAS if k not in ativas]
+    return ativas,inativas
 
 # ---------- pastas locais (config/chaves/conversa: só neste aparelho) ----------
 if IS_WINDOWS:
@@ -64,7 +121,7 @@ except Exception:
     PASTA_LOCAL = Path.home()
 ARQ_CONFIG = PASTA_LOCAL / "config.json"
 ARQ_CONVERSA = PASTA_LOCAL / "conversa.json"
-ARQ_COFRE = PASTA_LOCAL / "cofre-chaves.bin"  # v49: fora do programa, sobrevive atualizacao
+ARQ_COFRE = PASTA_LOCAL / "cofre-chaves.bin"  # v50: fora do programa, sobrevive atualizacao
 
 def _dpapi(dados, cifrar=True):
     """Windows DPAPI: cifra so p/ este usuario neste PC. None se falhar."""
@@ -269,7 +326,7 @@ class KaiPC:
         if not isinstance(self.config,dict): self.config={}
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
-        # v49: animacao/config SO do index igual celular; PC nao duplica
+        # v50: animacao/config SO do index igual celular; PC nao duplica
         self.config["barra_topo"]=False; self.config["torre_k"]=False; self.config["primeira_abertura_guiada"]=False; self._index_aberto=False
         self.config["configurado_v45"]=True
         _cofre=cofre_ler(); _antigas=self.config.pop("chaves",{}) or {}
@@ -328,7 +385,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v49", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v50", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -373,7 +430,7 @@ class KaiPC:
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
-        # v49: SEM animacao propria do PC (nada pulsando/girando duplicado).
+        # v50: SEM animacao propria do PC (nada pulsando/girando duplicado).
         # Bola = icone fixo do Kai; animacao so a do index igual ao celular.
         c = self.canvas; c.delete("all"); cx = cy = 48
         c.create_oval(cx-34, cy-34, cx+34, cy+34, fill="#0b0018", outline="#00f5d4", width=3)
@@ -517,7 +574,7 @@ class KaiPC:
         self.responder("🔊 Voz ligada. Chame: Kai." if self.config["voz_ligada"] else "🔇 Voz desligada. Só mensagens, sem falar.")
         if self.config["voz_ligada"]: threading.Thread(target=self._iniciar_escuta,daemon=True).start()
     def abrir_configuracoes(self):
-        # v49: configuracao SO a do index igual ao celular (sem tela duplicada PC)
+        # v50: configuracao SO a do index igual ao celular (sem tela duplicada PC)
         self.abrir_janela_app()
     def _v45_init(self):
         self._menus={}; self._setas={}; self._linhas=[]; self._menu_aberto=None; self._menu_timer=None
@@ -549,7 +606,7 @@ class KaiPC:
             except Exception: pass
         return (None,False)
     def _criar_barra_topo(self):
-        return  # v49: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
+        return  # v50: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
     def _criar_bordas(self):
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
@@ -577,7 +634,7 @@ class KaiPC:
         for rot,cmd in itens:
             self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#062A44",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
-        # v49: animacao real - menu desliza da borda (cima/baixo/lado)
+        # v50: animacao real - menu desliza da borda (cima/baixo/lado)
         dx0,dy0={"cima":(0,-h),"baixo":(0,h),"esquerda":(-w,0),"direita":(w,0)}[lado]
         passos=12
         def desliza(i=0):
@@ -586,7 +643,7 @@ class KaiPC:
             m.geometry(f"{w}x{h}+{int(x+dx0*(1-e))}+{int(y+dy0*(1-e))}")
             if i+1<passos: m.after(16,lambda:desliza(i+1))
         desliza()
-        # v49: arrastar o menu pelo topo p/ cima/baixo; soltou longe da
+        # v50: arrastar o menu pelo topo p/ cima/baixo; soltou longe da
         # posicao p/ a borda = fecha deslizando, senao volta deslizando
         arr={"x":0,"y":0,"mx":x,"my":y,"on":False}
         def _down(e): arr.update(x=e.x_root,y=e.y_root,mx=m.winfo_x(),my=m.winfo_y(),on=True)
@@ -647,29 +704,31 @@ class KaiPC:
     def abrir_evolucoes(self):
         self.abrir_chat(); linhas="\n".join(f"• {e.get('quando','')} — {e.get('texto','')}" for e in self._evolucoes[-30:]) or "Ainda sem registros nesta sessão; avanços a cada 3 min, conclusão na hora cheia."
         self.responder("📈 Evoluções em tempo real:\n"+linhas)
-    def _confirmar_chaves_grande(self,nomes,ok=True):
+    def _confirmar_chaves_grande(self,nomes,ok=True,inativas=None):
         # v46: confirmacao GRANDE na tela, so nomes (nunca valores)
         win=self.tk.Toplevel(self.root); win.title("KORVIL — chaves"); win.attributes("-topmost",True)
         win.configure(bg="#050b14"); win.geometry("560x340"); win.lift(); win.focus_force()
         cor="#00e5ff" if ok else "#ff5252"
         self.tk.Label(win,text="✅ Chaves salvas e ativas!" if ok else "⚠️ Não reconheci as chaves",
             bg="#050b14",fg=cor,font=("Segoe UI",20,"bold"),wraplength=500).pack(padx=18,pady=(24,10))
-        corpo=("Ativadas juntas neste PC:\n"+"\n".join("• "+n for n in nomes)+"\n\nValores não mostrados.") if ok else "Cola com nome, ex.: GROQ_API_KEY=valor\nou a chave solta (gsk_..., sk-..., AIza...).\nNada foi salvo."
+        corpo=("✅ Ativas juntas neste PC:\n"+"\n".join("• "+n for n in nomes)+(("\n\n○ Inativas:\n"+"\n".join("• "+n for n in inativas)) if inativas else "")+"\n\nValores não mostrados.") if ok else "Cola com nome, ex.: GROQ_API_KEY=valor\nou a chave solta (gsk_..., sk-..., AIza...).\nNada foi salvo."
         self.tk.Label(win,text=corpo,bg="#050b14",fg="white",font=("Segoe UI",14),wraplength=500,justify="center").pack(padx=18,pady=8)
         self.tk.Button(win,text="✅ Entendi",command=win.destroy,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=12).pack(fill="x",padx=24,pady=16)
         win.bind("<Escape>",lambda e:win.destroy())
     def abrir_caixa_chaves(self):
-        win=self.tk.Toplevel(self.root); win.title("KORVIL — todas as chaves de uma vez"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x420")
+        win=self.tk.Toplevel(self.root); win.title("KORVIL — todas as chaves de uma vez"); win.attributes("-topmost",True); win.configure(bg="#07001a"); win.geometry("560x520")
         self.tk.Label(win,text="Cole TODAS as chaves de uma vez (com nomes). Ficam só neste PC.",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold"),wraplength=520).pack(padx=10,pady=8)
-        txt=self.tk.Text(win,height=14,bg="#150330",fg="white",insertbackground="#00f5d4"); txt.pack(fill="both",expand=True,padx=10)
+        _at,_in=status_chaves(self.config.get("chaves",{}))
+        self.tk.Label(win,text="✅ Ativas: "+(", ".join(_at) or "nenhuma")+"\n○ Inativas: "+", ".join(_in),bg="#03263F",fg="#00f5ff",font=("Segoe UI",10,"bold"),wraplength=520,justify="left").pack(padx=10,pady=(0,6),anchor="w")
+        txt=self.tk.Text(win,height=12,bg="#150330",fg="white",insertbackground="#00f5d4"); txt.pack(fill="both",expand=True,padx=10)
         def salvar():
-            bruto=txt.get("1.0","end"); achadas={}
-            for nome,valor in re.findall(r"([A-Za-z0-9_]{2,40})\s*[:=]\s*([^\s\"']+)",bruto): achadas[nome.upper()]=valor
-            for valor in re.findall(r"(gsk_[A-Za-z0-9_\-]+|sk-[A-Za-z0-9_\-]+|AIza[A-Za-z0-9_\-]+)",bruto):
-                achadas.setdefault("GROQ_API_KEY" if valor.startswith("gsk_") else "GEMINI_API_KEY" if valor.startswith("AIza") else "OPENAI_API_KEY",valor)
+            achadas=analisar_chaves(txt.get("1.0","end"))
             if not achadas: self._confirmar_chaves_grande([],ok=False); return
-            ch=self.config.get("chaves",{}); ch.update(achadas); self.config["chaves"]=ch; salvar_json(ARQ_CONFIG,self.config)
-            txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(sorted(achadas)); self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(sorted(achadas))+". (valores não mostrados)")
+            ch=self.config.get("chaves",{}); ch.update(achadas); self.config["chaves"]=ch
+            cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config)  # automatico, cofre p/ sempre
+            _at,_in=status_chaves(ch)
+            txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(_at,inativas=_in)
+            self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(_at)+". Inativas: "+", ".join(_in)+". (valores não mostrados)")
         self.tk.Button(win,text="🔑 Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=14).pack(fill="x",padx=10,pady=8)
         linha2=self.tk.Frame(win,bg="#03263F"); linha2.pack(fill="x",padx=10,pady=(0,8))
         def exportar():
@@ -692,11 +751,11 @@ class KaiPC:
             if not novas: self._confirmar_chaves_grande([],ok=False); return
             ch=self.config.get("chaves",{}); ch.update(novas); self.config["chaves"]=ch
             cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config); win.destroy()
-            self._confirmar_chaves_grande(sorted(novas))
+            self._confirmar_chaves_grande(status_chaves(ch)[0],inativas=status_chaves(ch)[1])
         self.tk.Button(linha2,text="🔐 Exportar backup cifrado",command=exportar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True,padx=(0,4))
         self.tk.Button(linha2,text="🔓 Importar backup",command=importar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True)
     def abrir_torre_k(self):
-        # v49: Torre/animacao SO a do index igual ao celular, sem desenho duplicado PC
+        # v50: Torre/animacao SO a do index igual ao celular, sem desenho duplicado PC
         self.abrir_janela_app()
 
     def _sincronizar_automatico(self):
@@ -1208,6 +1267,19 @@ class KaiPC:
             historico.append({"role": papel, "content": msg.get("texto", "")})
         historico.append({"role": "user", "content": texto})
         try:
+            if chaves.get("GROQ_API_KEY"):
+                try:
+                    corpo = json.dumps({"model": self.config.get("modelo_groq", "llama-3.3-70b-versatile"),
+                                        "messages": historico}).encode()
+                    req = urllib.request.Request(
+                        "https://api.groq.com/openai/v1/chat/completions", data=corpo,
+                        headers={"Content-Type": "application/json",
+                                 "Authorization": "Bearer " + chaves["GROQ_API_KEY"]})
+                    with urllib.request.urlopen(req, timeout=60) as r:
+                        dados = json.loads(r.read().decode())
+                    return dados["choices"][0]["message"]["content"].strip()
+                except Exception:
+                    pass  # tenta a proxima chave ativa
             if chaves.get("OPENAI_API_KEY"):
                 corpo = json.dumps({"model": self.config.get("modelo_openai", "gpt-4o-mini"),
                                     "messages": historico}).encode()

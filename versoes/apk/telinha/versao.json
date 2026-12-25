@@ -1,11 +1,11 @@
 {
-  "versionCode": 49,
-  "versionName": "5.8-korvil",
-  "apk": "korvil-v49.apk.b64",
+  "versionCode": 50,
+  "versionName": "5.9-korvil",
+  "apk": "korvil-v50.apk.b64",
   "pacote": "br.com.korvil.kl.telinha",
-  "sha256_apk": "a93a2ac6462ef46a7abc8932b3aab49b0853bcfa140bcf8368f9f6f24718bf49",
+  "sha256_apk": "81f1b78f6badf61aa7c3d97dd22e12c76df2988871e6b602dfdcccbe19411587",
   "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
-  "notas": "KORVIL v49 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
+  "notas": "KORVIL v50 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
   "atualizacao_automatica": true,
   "computador": "../../computador/versao-computador.json"
 }
