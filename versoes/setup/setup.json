@@ -1,0 +1,30 @@
+{
+  "nome": "Setup Atualizador KORVIL",
+  "versionCode": 63,
+  "versionName": "7.2-korvil",
+  "regra": "Setup salvo no repositorio: ninguem baixa setup toda hora. Celular e PC ja instalados conferem este arquivo sozinhos, baixam SO o arquivo da propria plataforma, conferem SHA-256, atualizam por cima sem desinstalar e preservando chaves/config/cofre. Nunca downgrade, nunca arquivo da outra plataforma, sem segredos.",
+  "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
+  "link_celular_instalado": "korvil://atualizar",
+  "setup_pc_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/Setup-KORVIL.pyw",
+  "celular": {
+    "versionCode": 63,
+    "versionName": "7.2-korvil",
+    "pacote": "br.com.korvil.kl.telinha",
+    "apk": "korvil-v63.apk.b64",
+    "sha256_apk": "9bc301ff6257cc8e694012ab4cc7dca3e8ed1756fa43f6a59411f3bbe41bbb52",
+    "assinatura_sha256": "ED:30:87:7A:7E:55:6E:1E:C1:01:71:52:A8:71:50:6B:0F:41:A3:B9:54:2E:08:69:72:87:4F:49:3F:E2:F3:DA",
+    "como": "Confere ao abrir, ao ligar e com o servico do Kai (max 6h); baixa sozinho e abre o instalador por cima. Android pede confirmar instalar."
+  },
+  "computador": {
+    "versionCode": 63,
+    "versionName": "7.2-korvil",
+    "plataforma": "computador-windows",
+    "arquivo": "korvil-kai-pc.pyw",
+    "zip": "korvil-kai-computador-v63.zip",
+    "sha256_zip": "eef5e82f5c218d86cd39a186b5d8a16467964dad008513c9a43d694eb12b3f41",
+    "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
+    "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v63.zip.b64",
+    "como": "Setup-KORVIL.pyw instalado uma vez confere este arquivo e atualiza por cima; o programa tambem se atualiza sozinho."
+  },
+  "notas": "KORVIL v63 PC+celular sincronizados: Setup Atualizador central salvo no repositorio (versoes/setup/setup.json) — nao baixa setup/APK/zip toda hora; app instalado confere sozinho (abrir, ligar, servico), baixa so a plataforma dele, confere SHA-256 e atualiza por cima preservando chaves/config/cofre. Link no navegador versoes/setup/ abre o KORVIL ja instalado (korvil://atualizar) e atualiza por cima sem baixar setup. Android ainda pede o toque de confirmar instalar (regra do sistema). Index nao mexidos."
+}

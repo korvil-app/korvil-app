@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v62 (7.1-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v63 (7.2-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,14 +40,15 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 62
-VERSION_NAME = "7.1-korvil"
+VERSION_CODE = 63
+VERSION_NAME = "7.2-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
+URL_SETUP = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/setup/setup.json"  # v63 Setup central: salvo no repo, nao baixa setup toda hora
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v62.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v63.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -417,7 +418,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v62", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v63", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -1089,7 +1090,7 @@ class KaiPC:
                 def _get(u):
                     req=urllib.request.Request(u,headers={"User-Agent":"KORVIL-PC"})
                     with urllib.request.urlopen(req,timeout=20) as r: return json.loads(r.read().decode())
-                vpc=_get(URL_VERSAO); vcel=_get(URL_VERSAO_CELULAR)
+                setup=_get(URL_SETUP); vpc=setup.get('computador') or _get(URL_VERSAO); vcel=setup.get('celular') or _get(URL_VERSAO_CELULAR)
                 alvo=max(int(vpc.get("versionCode",0)),int(vcel.get("versionCode",0)))
                 if alvo>VERSION_CODE and int(vpc.get("versionCode",0))>=alvo:
                     self.checar_atualizacao(manual=False)

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup KORVIL — atualizar por cima</title>
+<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px}
+.card{max-width:480px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:26px 20px}
+a.btn{display:block;margin-top:14px;padding:16px;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;text-decoration:none}
+a.sec{background:#12203a}small{color:#9fb4d8;line-height:1.5}code{color:#00f5d4}</style></head>
+<body><div class="card"><h1>⚡ Setup KORVIL</h1>
+<p>Atualiza <b>por cima</b> do que já está instalado.<br>Sem baixar setup toda hora.</p>
+<p id="ver"><small>Conferindo a versão no repositório…</small></p>
+<a class="btn" href="korvil://atualizar">📱 Atualizar o KORVIL deste celular</a>
+<a class="btn sec" href="Setup-KORVIL.pyw" download>💻 Setup do computador (só 1ª vez)</a>
+<a class="btn sec" href="../">Ver todas as versões</a>
+<p><small>No celular, o botão abre o KORVIL já instalado e ele baixa e
+atualiza sozinho — o Android só pede confirmar <b>Instalar</b>.
+No PC, depois da primeira vez o Setup confere sozinho e atualiza por cima,
+preservando configurações e chaves. Baixar arquivo completo e copiar
+código completo continuam nas páginas de versões.</small></p>
+</div><script>
+fetch('setup.json').then(r=>r.json()).then(s=>{
+ document.getElementById('ver').innerHTML='<small>Versão atual no repositório: <code>v'+s.versionCode+' · '+s.versionName+'</code> (celular + PC sincronizados)</small>';
+}).catch(()=>{document.getElementById('ver').innerHTML='<small>Sem internet para conferir agora.</small>';});
+</script></body></html>

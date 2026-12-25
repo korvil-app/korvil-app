@@ -11,25 +11,25 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 62,
-    "versionName": "7.1-korvil",
+    "versionCode": 63,
+    "versionName": "7.2-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v62.apk.b64",
-    "sha256_apk": "6bf330d0f7accf52449c4fcfe8721798e3bb29b94d17601e9784480671896a27",
+    "apk_b64": "korvil-v63.apk.b64",
+    "sha256_apk": "9bc301ff6257cc8e694012ab4cc7dca3e8ed1756fa43f6a59411f3bbe41bbb52",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 62,
-    "versionName": "7.1-korvil",
+    "versionCode": 63,
+    "versionName": "7.2-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v62.zip",
-    "sha256_zip": "3d63d47d97b3a1a1f8e5781b6569a50b38ad40d5c8922a86e7bde1beb06b6684",
-    "configurado": "KORVIL v62 PC+celular sincronizados: treinador K-TP interno do cerebro do Alfa (logicas Kod dos pares do K-B.D, imagens por assinatura visual do K-O.R sem guardar foto, combinacoes de ferramentas das IAs, reconhecer existentes por hash reforcando sem duplicar) + v61 konector (Kai puxa ferramentas: voz K-ONVERSA, visao K-O.R, edicao K-EDITOR, Alfa cerebro/memoria/mentalidade, K-TP treina, K-B.D logicas, K-O.D Kod); evolucao 3min offline, online APIs junto. Index nao mexidos.",
-    "instalador": "Instalar-KORVIL.pyw janela grande v50"
+    "zip": "korvil-kai-computador-v63.zip",
+    "sha256_zip": "eef5e82f5c218d86cd39a186b5d8a16467964dad008513c9a43d694eb12b3f41",
+    "configurado": "KORVIL v63 PC+celular sincronizados: Setup Atualizador central salvo no repositorio (versoes/setup/setup.json) — nao baixa setup/APK/zip toda hora; app instalado confere sozinho (abrir, ligar, servico), baixa so a plataforma dele, confere SHA-256 e atualiza por cima preservando chaves/config/cofre. Link no navegador versoes/setup/ abre o KORVIL ja instalado (korvil://atualizar) e atualiza por cima sem baixar setup. Android ainda pede o toque de confirmar instalar (regra do sistema). Index nao mexidos.",
+    "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw"
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",
@@ -43,6 +43,12 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 62
+    "versionCode_sincronizado": 63
+  },
+  "setup": {
+    "pasta": "versoes/setup/",
+    "setup_json": "versoes/setup/setup.json",
+    "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
+    "regra": "Nao baixar setup toda hora: instalados conferem setup.json sozinhos e atualizam por cima."
   }
 }
