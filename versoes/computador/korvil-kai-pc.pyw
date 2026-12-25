@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v52 (6.1-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v53 (6.2-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -40,14 +40,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 52
-VERSION_NAME = "6.1-korvil"
+VERSION_CODE = 53
+VERSION_NAME = "6.2-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v52.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v53.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -385,7 +385,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v52", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v53", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -672,11 +672,28 @@ class KaiPC:
             highlightbackground="#00e5ff",highlightthickness=2)
         self._menus[lado]=m
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
-        self.tk.Label(topo,text=f"⚡ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
+        self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
         itens=[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        # v53: octaedros turquesa/ciano animados no painel
+        cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
+        def _oct(i=[0]):
+            if not cv.winfo_exists(): return
+            cv.delete("all"); import math; t=i[0]*0.18; i[0]+=1
+            for k in range(5):
+                cx=(k+0.5)*w/5; cy=19; r=15
+                pts=[]
+                for j in range(4):
+                    a=t+k+j*math.pi/2; pts.append((cx+math.cos(a)*r,cy+math.sin(a)*r*0.34))
+                for px,py in pts:
+                    cv.create_line(cx,cy-r,px,py,fill="#00e5ff",width=2)
+                    cv.create_line(cx,cy+r,px,py,fill="#00f5d4",width=2)
+                for j in range(4):
+                    x1,y1=pts[j]; x2,y2=pts[(j+1)%4]; cv.create_line(x1,y1,x2,y2,fill="#00e5ff",width=1)
+            m.after(140,_oct)
+        _oct()
         for rot,cmd in itens:
-            self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#062A44",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
+            self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#003B4D",fg="#e0fbff",relief="flat",anchor="w",highlightbackground="#00e5ff",highlightthickness=1,padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
         # v50: animacao real - menu desliza da borda (cima/baixo/lado)
         dx0,dy0={"cima":(0,-h),"baixo":(0,h),"esquerda":(-w,0),"direita":(w,0)}[lado]
