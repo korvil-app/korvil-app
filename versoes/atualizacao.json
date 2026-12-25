@@ -12,8 +12,8 @@
     "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
   },
   "celular": {
-    "versionCode": 103,
-    "versionName": "11.2-korvil",
+    "versionCode": 104,
+    "versionName": "11.3-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
@@ -21,13 +21,13 @@
     "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
     "sha256_apk": "43acf9658d4ce98b84b8c87c9cd5aaa55f868602b6f6d30a8bbc9423cd9864c3",
     "apk": "korvil-v102.apk",
-    "conteudo_versionCode": 103,
+    "conteudo_versionCode": 104,
     "nativo_versionCode": 102,
     "exige_apk_novo": false
   },
   "computador": {
-    "versionCode": 103,
-    "versionName": "11.2-korvil",
+    "versionCode": 104,
+    "versionName": "11.3-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
@@ -46,7 +46,7 @@
       "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
       "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
     },
-    "conteudo_versionCode": 103,
+    "conteudo_versionCode": 104,
     "exige_instalador_novo": false
   },
   "como_publicar_nova_versao": [
@@ -61,7 +61,7 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 103
+    "versionCode_sincronizado": 104
   },
   "setup": {
     "pasta": "versoes/setup/",
@@ -69,9 +69,9 @@
     "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
     "regra": "UM setup unico (versoes/setup/) e UM index unico (app/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado. Ja instalado reconhece automaticamente e so atualiza por cima direto no aplicativo, sem baixar e sem desinstalar."
   },
-  "versionCode": 103,
-  "versionName": "11.2-korvil",
-  "notas": "V103 (11.2-korvil): widget Evolucoes FORA do index (widget e na tela inicial do celular e no PC canto superior direito, fora do app/index); chamar o Kai pelo aplicativo restaurado (Fala comigo/Kai abre o chat). UM setup unico e UM index unico, mesmos arquivos, atualizacao direto no app instalado sem baixar APK, assinatura sempre movel. V102 (11.1-korvil): UM setup unico (versoes/setup/) e UM index unico (app/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado; setups velhos v99/v100/v101 redirecionam para o oficial; manifesto aponta so para o setup oficial. Reconhece automaticamente ja instalado (celular e PC): so atualiza a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar; nao instalado instala so o molde, nunca versoes soltas APK/Windows. Configuracoes > Verificar atualizacoes atualiza tudo. BOTAO MESTRE em cascata: um toque reativa tudo em sequencia (sobrepor outros apps, acessibilidade, notificacoes, microfone, camera, arquivos, bateria sem restricao e demais nativas/especiais); onde o Android/Windows exige confirmacao, leva direto a tela certa e a cascata continua sozinha ao voltar. Assinatura sempre movel, nenhuma fixa. V101 (11.0-korvil) revisao completa unica: setup/index/DNA/manifestos/assinatura movel alinhados, DNA visivel V101, abertura do instalado sem item nao encontrado, molde sem baixar APK, APK V101 instalavel primeira vez. V100 (10.9-korvil): corrige 'item nao encontrado' ao abrir o ja instalado: intent completo MAIN+LAUNCHER+componente MainActivity do pacote br.com.korvil.kl.telinha, com fallback automatico para o index unico atualizado se o navegador nao abrir o app, sem baixar APK. Assinatura universal movel, nenhuma antiga/fixa. exige_apk_novo=false. V99 (10.8-korvil) conteudo/setup: tocar Celular/Computador no setup NUNCA baixa APK/programa por padrao; abre direto o ja instalado atualizado pelo repo; baixar m",
+  "versionCode": 104,
+  "versionName": "11.3-korvil",
+  "notas": "V104 (11.3-korvil): widget Evolucoes FORA do index (widget e na tela inicial do celular e no PC canto superior direito, fora do app/index); chamar o Kai pelo aplicativo restaurado (Fala comigo/Kai abre o chat). UM setup unico e UM index unico, mesmos arquivos, atualizacao direto no app instalado sem baixar APK, assinatura sempre movel. V103 (11.2-korvil): widget Evolucoes FORA do index (widget e na tela inicial do celular e no PC canto superior direito, fora do app/index); chamar o Kai pelo aplicativo restaurado (Fala comigo/Kai abre o chat). UM setup unico e UM index unico, mesmos arquivos, atualizacao direto no app instalado sem baixar APK, assinatura sempre movel. V102 (11.1-korvil): UM setup unico (versoes/setup/) e UM index unico (app/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado; setups velhos v99/v100/v101 redirecionam para o oficial; manifesto aponta so para o setup oficial. Reconhece automaticamente ja instalado (celular e PC): so atualiza a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar; nao instalado instala so o molde, nunca versoes soltas APK/Windows. Configuracoes > Verificar atualizacoes atualiza tudo. BOTAO MESTRE em cascata: um toque reativa tudo em sequencia (sobrepor outros apps, acessibilidade, notificacoes, microfone, camera, arquivos, bateria sem restricao e demais nativas/especiais); onde o Android/Windows exige confirmacao, leva direto a tela certa e a cascata continua sozinha ao voltar. Assinatura sempre movel, nenhuma fixa. V101 (11.0-korvil) revisao completa unica: setup/index/DNA/manifestos/assinatura movel alinhados, DNA visivel V101, abertura do instalado sem item nao encontrado, molde sem baixar APK, APK V101 instalavel primeira vez. V100 (10.9-korvil): corrige 'item nao encontrado' ao abrir o ja instalado: intent completo MAIN+LAUNCHER+componente MainActivity do pacote br.com.korvil.kl.telinha, com fallback automatico para o index unico atualizado se o navegador nao abrir o app, sem baixar APK. Assinatura universal movel, nenhuma antiga/fixa. exige_apk_novo=false. V99 (10.8-korvil) conteudo/setup: tocar Celular/Computador no setup NUNCA baixa APK/programa por padrao; abre direto o ja instalado atualizado pelo repo; baixar m",
   "traducoes": {
     "pasta": "traducoes/",
     "indice": "traducoes/idiomas.json",
@@ -119,7 +119,7 @@
       "kai"
     ]
   },
-  "conteudo_versionCode": 103,
+  "conteudo_versionCode": 104,
   "nativo_versionCode": 102,
   "exige_apk_novo": false,
   "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows."
