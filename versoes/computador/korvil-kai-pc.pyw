@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KORVIL / Kai — versão de COMPUTADOR (Windows) v48 (5.7-korvil)
+KORVIL / Kai — versão de COMPUTADOR (Windows) v49 (5.8-korvil)
 Mesma coisa do celular, só muda a plataforma. Mesma base do repositório:
 versoes/computador/ ao lado de versoes/apk/telinha/ (celular).
 Bolinha flutuante sempre por cima, arrastável; clique abre o mini chat;
@@ -19,7 +19,9 @@ Só biblioteca padrão do Python (tkinter). Voz usa só o que o Windows já tem
 (System.Speech via PowerShell + SAPI). Sem microfone/reconhecedor, o chat
 por texto continua funcionando, sem travar.
 """
+import base64
 import hashlib
+import hmac as _hmac
 import json
 import secrets
 import math
@@ -38,14 +40,14 @@ import webbrowser
 from datetime import datetime
 from pathlib import Path
 
-VERSION_CODE = 48
-VERSION_NAME = "5.7-korvil"
+VERSION_CODE = 49
+VERSION_NAME = "5.8-korvil"
 BASE_REPO = "https://korvil-app.github.io/korvil-app/versoes/computador/"
 URL_VERSAO = BASE_REPO + "versao-computador.json"
 URL_VERSAO_CELULAR = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json"
 URL_SINCRONIZACAO = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"
 URL_PROGRAMA = BASE_REPO + "korvil-kai-pc.pyw"
-URL_ZIP = BASE_REPO + "korvil-kai-computador-v48.zip.b64"
+URL_ZIP = BASE_REPO + "korvil-kai-computador-v49.zip.b64"
 FRASE_OUVINDO = "Estou te ouvindo, Criador. Pode falar, Criador."
 IS_WINDOWS = sys.platform.startswith("win")
 # Padrões ligados (configurados): tudo nasce ligado; usuário pode desligar.
@@ -62,6 +64,91 @@ except Exception:
     PASTA_LOCAL = Path.home()
 ARQ_CONFIG = PASTA_LOCAL / "config.json"
 ARQ_CONVERSA = PASTA_LOCAL / "conversa.json"
+ARQ_COFRE = PASTA_LOCAL / "cofre-chaves.bin"  # v49: fora do programa, sobrevive atualizacao
+
+def _dpapi(dados, cifrar=True):
+    """Windows DPAPI: cifra so p/ este usuario neste PC. None se falhar."""
+    if not IS_WINDOWS: return None
+    try:
+        import ctypes
+        class BLOB(ctypes.Structure):
+            _fields_=[("cb",ctypes.c_ulong),("pb",ctypes.POINTER(ctypes.c_char))]
+        buf=ctypes.create_string_buffer(dados,len(dados))
+        entrada=BLOB(len(dados),ctypes.cast(buf,ctypes.POINTER(ctypes.c_char)))
+        saida=BLOB()
+        fn=(ctypes.windll.crypt32.CryptProtectData if cifrar
+            else ctypes.windll.crypt32.CryptUnprotectData)
+        if not fn(ctypes.byref(entrada),None,None,None,None,0,ctypes.byref(saida)):
+            return None
+        resultado=ctypes.string_at(saida.pb,saida.cb)
+        ctypes.windll.kernel32.LocalFree(saida.pb)
+        return resultado
+    except Exception:
+        return None
+
+def cofre_salvar(chaves):
+    """Todas as chaves juntas, cifradas, para sempre (nunca nuvem/GitHub)."""
+    try:
+        bruto=json.dumps(chaves,ensure_ascii=False).encode()
+        cifrado=_dpapi(bruto,True)
+        if cifrado is not None:
+            ARQ_COFRE.write_bytes(b"KORVIL-DPAPI1"+cifrado)
+        else:  # fora do Windows (teste): marcador claro, nao e o PC dele
+            ARQ_COFRE.write_bytes(b"KORVIL-LOCAL1"+base64.b64encode(bruto))
+        return True
+    except Exception:
+        return False
+
+def cofre_ler():
+    try:
+        dados=ARQ_COFRE.read_bytes()
+        if dados.startswith(b"KORVIL-DPAPI1"):
+            bruto=_dpapi(dados[13:],False)
+            return json.loads(bruto.decode()) if bruto else {}
+        if dados.startswith(b"KORVIL-LOCAL1"):
+            return json.loads(base64.b64decode(dados[13:]).decode())
+    except Exception:
+        pass
+    return {}
+
+def _fluxo_hmac(chave,iv,dados):
+    saida=bytearray(); pos=0; contador=0
+    while pos<len(dados):
+        ks=_hmac.new(chave,iv+contador.to_bytes(4,"big"),hashlib.sha256).digest()
+        n=min(len(ks),len(dados)-pos)
+        saida+=bytes(a^b for a,b in zip(dados[pos:pos+n],ks))
+        pos+=n; contador+=1
+    return bytes(saida)
+
+def cofre_exportar_backup(chaves,senha):
+    """Backup cifrado do dono, mesmo formato do celular. Nunca nuvem."""
+    if not chaves or not senha or len(senha)<4: return ""
+    salt=os.urandom(16); iv=os.urandom(16)
+    dk=hashlib.pbkdf2_hmac("sha256",senha.encode(),salt,200000,64)
+    dados=_fluxo_hmac(dk[:32],iv,json.dumps({"apis":{k.lower().replace("_api_key",""):{"key":v,"on":True} for k,v in chaves.items()},"active":True,"chaves_pc":chaves},ensure_ascii=False).encode())
+    mac=_hmac.new(dk[32:],salt+iv+dados,hashlib.sha256).digest()
+    return json.dumps({"korvil_cofre_backup":1,
+        "salt":base64.b64encode(salt).decode(),"iv":base64.b64encode(iv).decode(),
+        "dados":base64.b64encode(dados).decode(),"mac":base64.b64encode(mac).decode()})
+
+def cofre_importar_backup(texto,senha):
+    """Retorna dict de chaves PC ou None. Aceita backup do celular tambem."""
+    try:
+        o=json.loads(texto.strip())
+        if o.get("korvil_cofre_backup")!=1: return None
+        salt=base64.b64decode(o["salt"]); iv=base64.b64decode(o["iv"])
+        dados=base64.b64decode(o["dados"]); mac=base64.b64decode(o["mac"])
+        dk=hashlib.pbkdf2_hmac("sha256",senha.encode(),salt,200000,64)
+        if not _hmac.compare_digest(mac,_hmac.new(dk[32:],salt+iv+dados,hashlib.sha256).digest()):
+            return None
+        cfg=json.loads(_fluxo_hmac(dk[:32],iv,dados).decode())
+        if isinstance(cfg.get("chaves_pc"),dict) and cfg["chaves_pc"]:
+            return cfg["chaves_pc"]
+        nomes={"groq":"GROQ_API_KEY","openai":"OPENAI_API_KEY","gemini":"GEMINI_API_KEY","custom":"CLOUDFLARE_API_KEY"}
+        return {nomes.get(k,k.upper()):v.get("key") for k,v in cfg.get("apis",{}).items()
+                if isinstance(v,dict) and v.get("key")}
+    except Exception:
+        return None
 
 
 def ler_json(caminho, padrao):
@@ -72,8 +159,12 @@ def ler_json(caminho, padrao):
 
 
 def salvar_json(caminho, dados):
-    """Auto-save atômico (sem botão salvar)."""
+    """Auto-save atômico (sem botão salvar). Chaves NUNCA em texto puro:
+    vao so p/ o cofre cifrado (cofre_salvar)."""
     try:
+        if Path(caminho)==ARQ_CONFIG and isinstance(dados,dict) and dados.get("chaves"):
+            cofre_salvar(dados["chaves"])
+            dados={k:v for k,v in dados.items() if k!="chaves"}
         tmp = Path(str(caminho) + ".tmp")
         tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.replace(caminho)
@@ -178,9 +269,13 @@ class KaiPC:
         if not isinstance(self.config,dict): self.config={}
         self._primeira_vez=not self.config.get("configurado_v45")
         for k,v in PADROES.items(): self.config.setdefault(k,v)
-        # v48: animacao/config SO do index igual celular; PC nao duplica
+        # v49: animacao/config SO do index igual celular; PC nao duplica
         self.config["barra_topo"]=False; self.config["torre_k"]=False; self.config["primeira_abertura_guiada"]=False; self._index_aberto=False
-        self.config["configurado_v45"]=True; salvar_json(ARQ_CONFIG,self.config)
+        self.config["configurado_v45"]=True
+        _cofre=cofre_ler(); _antigas=self.config.pop("chaves",{}) or {}
+        self.config["chaves"]={**_cofre,**_antigas}  # todas juntas, p/ sempre
+        if self.config["chaves"]: cofre_salvar(self.config["chaves"])
+        salvar_json(ARQ_CONFIG,self.config)
         try:
             import base64 as _b64
             for _n in ("korvil.ico","korvil-bola.png","korvil.png"):
@@ -233,7 +328,7 @@ class KaiPC:
                                highlightthickness=1)
         topo = tk.Frame(self.painel, bg="#0b0018")
         topo.pack(fill="x")
-        tk.Label(topo, text="⚡ KORVIL  v48", bg="#0b0018", fg="#00f5d4",
+        tk.Label(topo, text="⚡ KORVIL  v49", bg="#0b0018", fg="#00f5d4",
                  font=("Segoe UI", 11, "bold")).pack(side="left", padx=8, pady=4)
         tk.Button(topo, text="— minimizar", command=self.fechar_chat, bg="#1a0533",
                   fg="#e8e0ff", relief="flat").pack(side="right", padx=4, pady=4)
@@ -278,7 +373,7 @@ class KaiPC:
 
     # ---------- bolinha / animação neon ----------
     def _animar(self):
-        # v48: SEM animacao propria do PC (nada pulsando/girando duplicado).
+        # v49: SEM animacao propria do PC (nada pulsando/girando duplicado).
         # Bola = icone fixo do Kai; animacao so a do index igual ao celular.
         c = self.canvas; c.delete("all"); cx = cy = 48
         c.create_oval(cx-34, cy-34, cx+34, cy+34, fill="#0b0018", outline="#00f5d4", width=3)
@@ -422,7 +517,7 @@ class KaiPC:
         self.responder("🔊 Voz ligada. Chame: Kai." if self.config["voz_ligada"] else "🔇 Voz desligada. Só mensagens, sem falar.")
         if self.config["voz_ligada"]: threading.Thread(target=self._iniciar_escuta,daemon=True).start()
     def abrir_configuracoes(self):
-        # v48: configuracao SO a do index igual ao celular (sem tela duplicada PC)
+        # v49: configuracao SO a do index igual ao celular (sem tela duplicada PC)
         self.abrir_janela_app()
     def _v45_init(self):
         self._menus={}; self._setas={}; self._linhas=[]; self._menu_aberto=None; self._menu_timer=None
@@ -454,7 +549,7 @@ class KaiPC:
             except Exception: pass
         return (None,False)
     def _criar_barra_topo(self):
-        return  # v48: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
+        return  # v49: barra/menu de cima REMOVIDO (nao cobre abas, nao duplica)
     def _criar_bordas(self):
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
@@ -482,7 +577,7 @@ class KaiPC:
         for rot,cmd in itens:
             self.tk.Button(m,text=rot,command=lambda c=cmd:(self._fechar_menu(),c()),bg="#062A44",fg="#f2ecff",relief="flat",anchor="w",padx=10,pady=6).pack(fill="x",padx=8,pady=2)
         m.bind("<Escape>",lambda e:self._fechar_menu()); m.focus_set()
-        # v48: animacao real - menu desliza da borda (cima/baixo/lado)
+        # v49: animacao real - menu desliza da borda (cima/baixo/lado)
         dx0,dy0={"cima":(0,-h),"baixo":(0,h),"esquerda":(-w,0),"direita":(w,0)}[lado]
         passos=12
         def desliza(i=0):
@@ -491,7 +586,7 @@ class KaiPC:
             m.geometry(f"{w}x{h}+{int(x+dx0*(1-e))}+{int(y+dy0*(1-e))}")
             if i+1<passos: m.after(16,lambda:desliza(i+1))
         desliza()
-        # v48: arrastar o menu pelo topo p/ cima/baixo; soltou longe da
+        # v49: arrastar o menu pelo topo p/ cima/baixo; soltou longe da
         # posicao p/ a borda = fecha deslizando, senao volta deslizando
         arr={"x":0,"y":0,"mx":x,"my":y,"on":False}
         def _down(e): arr.update(x=e.x_root,y=e.y_root,mx=m.winfo_x(),my=m.winfo_y(),on=True)
@@ -576,8 +671,32 @@ class KaiPC:
             ch=self.config.get("chaves",{}); ch.update(achadas); self.config["chaves"]=ch; salvar_json(ARQ_CONFIG,self.config)
             txt.delete("1.0","end"); win.destroy(); self._confirmar_chaves_grande(sorted(achadas)); self.responder("🔑 Chaves salvas e ativas juntas neste PC: "+", ".join(sorted(achadas))+". (valores não mostrados)")
         self.tk.Button(win,text="🔑 Salvar e ativar todas",command=salvar,bg="#762ed0",fg="white",relief="flat",font=("Segoe UI",14,"bold"),pady=14).pack(fill="x",padx=10,pady=8)
+        linha2=self.tk.Frame(win,bg="#03263F"); linha2.pack(fill="x",padx=10,pady=(0,8))
+        def exportar():
+            from tkinter import simpledialog,filedialog
+            senha=simpledialog.askstring("KORVIL","Senha do backup do cofre (só você sabe):",show="*",parent=win)
+            if not senha: return
+            texto=cofre_exportar_backup(self.config.get("chaves",{}),senha)
+            if not texto: self._confirmar_chaves_grande([],ok=False); return
+            caminho=filedialog.asksaveasfilename(parent=win,title="Guardar backup cifrado do cofre",defaultextension=".json",initialfile="korvil-cofre-backup.json")
+            if caminho:
+                Path(caminho).write_text(texto,encoding="utf-8")
+                self.responder("🔐 Backup cifrado do cofre guardado onde você escolheu. Nunca nuvem pública/GitHub.")
+        def importar():
+            from tkinter import simpledialog,filedialog
+            caminho=filedialog.askopenfilename(parent=win,title="Importar backup cifrado do cofre")
+            if not caminho: return
+            senha=simpledialog.askstring("KORVIL","Senha do backup do cofre:",show="*",parent=win)
+            if not senha: return
+            novas=cofre_importar_backup(Path(caminho).read_text(encoding="utf-8"),senha)
+            if not novas: self._confirmar_chaves_grande([],ok=False); return
+            ch=self.config.get("chaves",{}); ch.update(novas); self.config["chaves"]=ch
+            cofre_salvar(ch); salvar_json(ARQ_CONFIG,self.config); win.destroy()
+            self._confirmar_chaves_grande(sorted(novas))
+        self.tk.Button(linha2,text="🔐 Exportar backup cifrado",command=exportar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True,padx=(0,4))
+        self.tk.Button(linha2,text="🔓 Importar backup",command=importar,bg="#062A44",fg="white",relief="flat",pady=10).pack(side="left",fill="x",expand=True)
     def abrir_torre_k(self):
-        # v48: Torre/animacao SO a do index igual ao celular, sem desenho duplicado PC
+        # v49: Torre/animacao SO a do index igual ao celular, sem desenho duplicado PC
         self.abrir_janela_app()
 
     def _sincronizar_automatico(self):

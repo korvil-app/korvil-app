@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KORVIL v48 — celular</title>
+<title>KORVIL v49 — celular</title>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px}.card{max-width:460px;width:100%;text-align:center;background:#0b101c;border:1px solid #762ED0;border-radius:24px;padding:26px 20px;box-shadow:0 0 34px rgba(118,46,208,.35)}h1{font-size:1.4rem;margin:8px 0}p,small{color:#93a5c4;line-height:1.55}button,a.btn{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer}a.btn{background:#111a2c;border:1px solid #26365a}small{display:block;margin-top:14px;text-align:left}</style></head>
 <body><main class="card">
-<h1>🐦‍⬛ KORVIL v48</h1>
-<p>K-A.I assistente do KORVIL — versão 5.7-korvil (v48), assinada com a chave permanente KORVIL.</p>
-<button id="baixar">⬇ Baixar KORVIL v48</button>
-<a class="btn" href="korvil-v48-fonte.zip.b64" download>⬇ Baixar código-fonte completo v48</a>
+<h1>🐦‍⬛ KORVIL v49</h1>
+<p>K-A.I assistente do KORVIL — versão 5.8-korvil (v49), assinada com a chave permanente KORVIL.</p>
+<button id="baixar">⬇ Baixar KORVIL v49</button>
+<a class="btn" href="korvil-v49-fonte.zip.b64" download>⬇ Baixar código-fonte completo v49</a>
 <small><strong>Instalar:</strong> baixa, abre o arquivo e toca em Instalar. Quem tem a v18 atualiza por cima, sem desinstalar. Quem está sem o app instala direto. Depois abre o KORVIL e toca em “Liberar em sequência”.</small>
 <small><strong>Se aparecer “app bloqueado para proteger seu dispositivo”:</strong> toca em “Mais detalhes” e depois “Instalar assim mesmo”, se essa opção aparecer. Esse bloqueio é do Play Protect para app fora da loja; a rota definitiva sem bloqueio é o teste interno da Play Store.</small>
 <small>Configuração central de atualização: <a href="../../atualizacao.json" style="color:#00e5ff">versoes/atualizacao.json</a> · Computador: <a href="../../computador/" style="color:#00e5ff">versão computador</a></small>
 </main>
 <script>
 document.getElementById('baixar').onclick=async()=>{
- const r=await fetch('korvil-v48.apk.b64');const b64=(await r.text()).trim();
+ const r=await fetch('korvil-v49.apk.b64');const b64=(await r.text()).trim();
  const bin=atob(b64);const bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
- const a=document.createElement('a');a.href=url;a.download='korvil-v48.apk';a.click();
+ const a=document.createElement('a');a.href=url;a.download='korvil-v49.apk';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),4000);
 };
 </script></body></html>

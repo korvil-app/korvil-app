@@ -1,19 +1,19 @@
 {
   "arquivo": "korvil-kai-pc.pyw",
   "celular": "../apk/telinha/",
-  "notas": "KORVIL v48 PC+celular sincronizados: visao sem duplicar - removidas animacoes/barra/menu/config duplicados do PC, so animacao/config do index igual celular; abre index nao so chat; bordas externas sem cobrir abas/janelas; menu azul neon holografico tecnologico com animacao real deslizar da borda e arrastar cima/baixo/lado seguindo dedo/mouse nos dois; instalador KORVIL certo; autoatualiza GitHub.",
+  "notas": "KORVIL v49 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
   "plataforma": "computador-windows",
   "url_programa": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-pc.pyw",
-  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v48.zip.b64",
-  "versionCode": 48,
-  "versionName": "5.7-korvil",
-  "zip": "korvil-kai-computador-v48.zip",
-  "sha256_zip": "47be5c95f372f027eb49a71dd59611436a7d11ca10430633988357196033df6a",
+  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v49.zip.b64",
+  "versionCode": 49,
+  "versionName": "5.8-korvil",
+  "zip": "korvil-kai-computador-v49.zip",
+  "sha256_zip": "4274d888165b3b7d2eaefb5ed9acf4b1c3dfae50b5acb61bde14968bd83832ff",
   "sincronizacao_automatica": {
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 48
+    "versionCode_sincronizado": 49
   },
-  "instalador": "Instalar-KORVIL.pyw (janela grande v48)"
+  "instalador": "Instalar-KORVIL.pyw (janela grande v49)"
 }

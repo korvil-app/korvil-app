@@ -11,25 +11,25 @@
     "clone": "Pacote de clone criptografado guardado pelo dono para levar a mesma assinatura as outras contas dele."
   },
   "celular": {
-    "versionCode": 48,
-    "versionName": "5.7-korvil",
+    "versionCode": 49,
+    "versionName": "5.8-korvil",
     "pacote": "br.com.korvil.kl.telinha",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
     "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-    "apk_b64": "korvil-v48.apk.b64",
-    "sha256_apk": "ce945cc2aa188092d06c23a33a933c68f474fa0a6c290594d33308a81ded9d1a",
+    "apk_b64": "korvil-v49.apk.b64",
+    "sha256_apk": "a93a2ac6462ef46a7abc8932b3aab49b0853bcfa140bcf8368f9f6f24718bf49",
     "migracao_unica": "Quem tem v18+ atualiza por cima; v17 desinstala uma vez."
   },
   "computador": {
-    "versionCode": 48,
-    "versionName": "5.7-korvil",
+    "versionCode": 49,
+    "versionName": "5.8-korvil",
     "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
     "versao_json": "versao-computador.json",
     "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
-    "zip": "korvil-kai-computador-v48.zip",
-    "sha256_zip": "47be5c95f372f027eb49a71dd59611436a7d11ca10430633988357196033df6a",
-    "configurado": "KORVIL v48 PC+celular sincronizados: visao sem duplicar - removidas animacoes/barra/menu/config duplicados do PC, so animacao/config do index igual celular; abre index nao so chat; bordas externas sem cobrir abas/janelas; menu azul neon holografico tecnologico com animacao real deslizar da borda e arrastar cima/baixo/lado seguindo dedo/mouse nos dois; instalador KORVIL certo; autoatualiza GitHub.",
-    "instalador": "Instalar-KORVIL.pyw janela grande v48"
+    "zip": "korvil-kai-computador-v49.zip",
+    "sha256_zip": "4274d888165b3b7d2eaefb5ed9acf4b1c3dfae50b5acb61bde14968bd83832ff",
+    "configurado": "KORVIL v49 PC+celular sincronizados (inclui v48): sem duplicar animacao/menu/config PC, index igual celular, bordas externas, menu azul neon holografico arrastar cima/baixo nos dois. COFRE: chaves todas de uma vez, todas ativas juntas, salvas para sempre sem recolocar a cada APK/PC - celular Android KeyStore AES-GCM mesclando sem apagar antiga, PC DPAPI em %APPDATA%/KORVIL fora do programa/atualizacao, backup cifrado export/import com senha do dono mesmo formato nos dois, nunca nuvem publica/GitHub.",
+    "instalador": "Instalar-KORVIL.pyw janela grande v49"
   },
   "como_publicar_nova_versao": [
     "1. Editar o programa em qualquer conta/repositorio dele.",
@@ -43,6 +43,6 @@
     "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
     "celular_versao_json": "versoes/apk/telinha/versao.json",
     "computador_versao_json": "versoes/computador/versao-computador.json",
-    "versionCode_sincronizado": 48
+    "versionCode_sincronizado": 49
   }
 }
