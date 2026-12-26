@@ -2637,6 +2637,9 @@ class KaiPC:
         # dialogo de versao nao desliga a funcao nativa.
         self.config["funcao_nativa"]=True
         self.config["bordas_neon"]=True
+        self.config["widget_kai_ativado"]=True
+        self._widget_escondido=False
+        self._abriu_em=time.time()
         self.config["funcao_nativa_versao_vista"]=VERSION_CODE
         self._bordas_desligadas_pelo_dono=False
         # Abrir o aplicativo = forma certa ligada (bordas/widget/icone).
@@ -2696,10 +2699,19 @@ class KaiPC:
         # V93: sem posicao salva, icone circular do Kai nasce no
         # direito inferior (acima da barra de tarefas); posicao
         # salva (arrastada por ele) nunca muda sozinha.
-        _sw, _sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
-        x = max(0, min(int(self.config.get("pos_x", _sw - 116)), _sw - 100))
-        y = max(24, min(int(self.config.get("pos_y", _sh - 176)), _sh - 100))
+        _l,_t,_r,_b = self._area_util()
+        _x0,_y0 = _r-116, _b-116  # direito inferior, acima do Iniciar
+        try: x = int(self.config.get("pos_x", _x0))
+        except Exception: x = _x0
+        try: y = int(self.config.get("pos_y", _y0))
+        except Exception: y = _y0
+        if not (_l <= x <= _r-96 and _t <= y <= _b-96):
+            x,y = _x0,_y0  # posicao salva fora da tela: volta pra tela
         self.root.geometry(f"96x96+{x}+{y}")
+        try:
+            self.root.attributes("-alpha",1.0)
+            self.root.deiconify(); self.root.lift()
+        except Exception: pass
 
         self.canvas = tk.Canvas(self.root, width=96, height=96, bg="#010203",
                                 highlightthickness=0, cursor="hand2")
@@ -2845,7 +2857,7 @@ class KaiPC:
         try:
             self._v45_init()
         except Exception as e:
-            self._mostrar('Kai', f'Bordas do PC não abriram ({e}); chat continua.')
+            self._erro_visivel("bordas do PC",e)
         if self.config.get("voz_ligada",True):
             threading.Thread(target=self._iniciar_escuta, daemon=True).start()
         mesh_ligar(self)
@@ -2864,7 +2876,15 @@ class KaiPC:
         if "--widget" in sys.argv:
             self.config["widget_kai_ativado"]=True; salvar_json(ARQ_CONFIG,self.config)
         if self.config.get("widget_kai_ativado",True):
-            self.root.after(600,self.abrir_widget)
+            def _abrir_widget_seguro():
+                try: self.abrir_widget()
+                except Exception as e: self._erro_visivel("widget FLUXO",e)
+                self._garantir_visivel()
+            self.root.after(600,_abrir_widget_seguro)
+        # Ao abrir, reaplica visibilidade nos primeiros segundos
+        # (janela que nasce atras/transparente volta pra frente).
+        for _ms in (300,1000,2500,5000):
+            self.root.after(_ms,self._garantir_visivel)
         if "--configuracoes" in sys.argv or "--configurações" in sys.argv:
             self.root.after(500,self.abrir_configuracoes)
         if "--app" in sys.argv:
@@ -3480,12 +3500,14 @@ class KaiPC:
             highlightbackground="#00aaff", highlightthickness=2)
         win.overrideredirect(True)  # widget, nao janela comum
         win.attributes("-topmost",True)
-        try: win.attributes("-alpha",0.97)
+        try: win.attributes("-alpha",1.0)  # opaco, nunca invisivel
         except Exception: pass
-        sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
-        w,h,x,y=_widget_geometria(self.config,sw,sh)
-        x,y=max(8,sw-w-16),16  # sempre lado direito superior da tela nativa
+        _l,_t,_r,_b=self._area_util()
+        w,h,x,y=_widget_geometria(self.config,_r-_l,_b-_t)
+        w=min(w,max(260,_r-_l-24)); h=min(h,max(200,_b-_t-24))
+        x,y=max(_l+8,_r-w-16),_t+16  # direito superior da area util
         win.geometry(f"{w}x{h}+{x}+{y}"); win.minsize(260,200)
+        win.deiconify(); win.lift()
         topo=tk.Frame(win,bg="#0b0018",cursor="fleur"); topo.pack(fill="x")
         rot_titulo=tk.Label(topo,text="⚡ K-A.I — Evoluções",bg="#0b0018",
             fg="#00f5d4",font=("Segoe UI",11,"bold"),cursor="fleur")
@@ -3764,6 +3786,78 @@ class KaiPC:
             try: self.root.after(0,lambda:self.responder(msg))
             except Exception: pass
         threading.Thread(target=faz,daemon=True).start()
+    def _area_util(self):
+        """Area util da tela principal (sem a barra do Iniciar)."""
+        sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
+        if IS_WINDOWS:
+            try:
+                import ctypes
+                class _R(ctypes.Structure):
+                    _fields_=[("l",ctypes.c_long),("t",ctypes.c_long),
+                              ("r",ctypes.c_long),("b",ctypes.c_long)]
+                _r=_R()
+                if ctypes.windll.user32.SystemParametersInfoW(0x0030,0,ctypes.byref(_r),0) \
+                        and _r.r>_r.l and _r.b>_r.t:
+                    return (int(_r.l),int(_r.t),int(_r.r),int(_r.b))
+            except Exception: pass
+        return (0,0,sw,sh)
+    def _erro_visivel(self,onde,erro):
+        """Erro nunca some calado: grava korvil-erro.log ao lado do
+        programa e mostra janela na frente com o que falhou."""
+        texto=f"KORVIL: {onde} nao abriu.\n\n{erro}\n\nRegistro: korvil-erro.log (ao lado do programa)."
+        try:
+            log=Path(__file__).resolve().parent/"korvil-erro.log"
+            with open(log,"a",encoding="utf-8") as f:
+                f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {onde}: {erro}\n")
+        except Exception: pass
+        try:
+            win=self.tk.Toplevel(self.root); win.title("KORVIL — erro")
+            win.configure(bg="#1a0533",highlightbackground="#ff3355",highlightthickness=2)
+            win.attributes("-topmost",True)
+            _l,_t,_r,_b=self._area_util()
+            win.geometry(f"420x180+{max(_l,(_l+_r)//2-210)}+{max(_t,(_t+_b)//2-90)}")
+            self.tk.Label(win,text=texto,bg="#1a0533",fg="#ffffff",justify="left",
+                          wraplength=390,font=("Segoe UI",10)).pack(padx=14,pady=12,anchor="w")
+            self.tk.Button(win,text="Fechar",command=win.destroy,bg="#762ed0",
+                           fg="white",relief="flat",padx=14,pady=4).pack(pady=(0,12))
+            win.deiconify(); win.lift(); win.focus_set()
+        except Exception:
+            try: print(texto)
+            except Exception: pass
+    def _garantir_visivel(self):
+        """Ao abrir, borda/widget/Kai VISIVEIS na tela principal:
+        dentro da area util, opacos, na frente (topmost+lift)."""
+        if self.config.get("kai_fechado_no_x",False): return
+        _l,_t,_r,_b=self._area_util()
+        def _mostrar(win,w,h,x_padrao,y_padrao,forcar_pos=False):
+            try:
+                if win is None or not win.winfo_exists(): return
+                win.attributes("-topmost",True)
+                try: win.attributes("-alpha",1.0)
+                except Exception: pass
+                x,y=win.winfo_x(),win.winfo_y()
+                if forcar_pos or not (_l-4 <= x <= _r-40 and _t-4 <= y <= _b-40):
+                    win.geometry(f"{w}x{h}+{x_padrao}+{y_padrao}")
+                win.deiconify(); win.lift(); win.update_idletasks()
+            except Exception: pass
+        if not self.chat_aberto and not self.config.get("kai_icone_fechado",False):
+            _mostrar(self.root,96,96,_r-116,_b-116)
+        win=getattr(self,"_widget_win",None)
+        if win is not None and not getattr(self,"_widget_escondido",False):
+            try: _ww,_wh=win.winfo_width(),win.winfo_height()
+            except Exception: _ww,_wh=340,280
+            if _ww<200: _ww=340
+            if _wh<150: _wh=280
+            _mostrar(win,_ww,_wh,max(_l,_r-_ww-16),_t+16)
+        for strip in list(getattr(self,"_linhas",[])):
+            try:
+                strip.attributes("-topmost",True)
+                strip.attributes("-alpha",1.0)
+                strip.deiconify(); strip.lift()
+            except Exception: pass
+        for _wb in list(getattr(self,"_setas",{}).values()):
+            try: _wb[0].deiconify(); _wb[0].lift()
+            except Exception: pass
     def _v45_init(self):
         if getattr(self,"_v45_iniciado",False): return
         self._v45_iniciado=True
@@ -3776,7 +3870,10 @@ class KaiPC:
         self._tick_v45()
     def _janela(self,w,h,x,y):
         t=self.tk.Toplevel(self.root); t.overrideredirect(True); t.attributes("-topmost",True)
-        t.configure(bg="#020812"); t.geometry(f"{w}x{h}+{x}+{y}"); return t
+        try: t.attributes("-alpha",1.0)
+        except Exception: pass
+        t.configure(bg="#020812"); t.geometry(f"{w}x{h}+{x}+{y}")
+        t.deiconify(); t.lift(); return t
     def _clique_atravessa(self,win):
         # v46: borda/barra EXTERNAS - clique passa para a janela de baixo
         # (Windows: WS_EX_TRANSPARENT|LAYERED|NOACTIVATE). So a setinha clica.
@@ -3787,6 +3884,11 @@ class KaiPC:
             hwnd=ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
             GWL_EXSTYLE=-20; estilo=ctypes.windll.user32.GetWindowLongW(hwnd,GWL_EXSTYLE)
             ctypes.windll.user32.SetWindowLongW(hwnd,GWL_EXSTYLE,estilo|0x00000020|0x00080000|0x08000000)
+            # WS_EX_LAYERED sem opacidade definida = janela INVISIVEL
+            # no Windows (era a borda que nao aparecia). Opaco: 255.
+            ctypes.windll.user32.SetLayeredWindowAttributes(hwnd,0,255,0x00000002)
+            # SWP_NOSIZE|NOMOVE|NOACTIVATE|SHOWWINDOW: redesenha na frente
+            ctypes.windll.user32.SetWindowPos(hwnd,-1,0,0,0,0,0x0001|0x0002|0x0010|0x0040)
         except Exception: pass
     def _bateria(self):
         if IS_WINDOWS:
@@ -3809,7 +3911,7 @@ class KaiPC:
                 try: t.deiconify(); t.lift()
                 except Exception: pass
             return
-        sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
+        _l,_t,_r,_b=self._area_util(); sw,sh=_r-_l,_b-_t
         # v47: so linhas de 2px nas extremidades, clique atravessa.
         # NENHUMA barra/setinha em cima: area das abas do navegador livre.
         # V73: barrinha de cima DESATIVADA por padrao; so entra se ativar
@@ -3817,26 +3919,16 @@ class KaiPC:
         # sobre as abas). Seta de baixo ▲ acima da barra de tarefas
         # (area util do Windows), nunca embaixo dela.
         _esp=6  # espessura bem visivel da borda azul neon
-        specs={"baixo":(sw,_esp,0,sh-_esp,"▲"),"esquerda":(_esp,sh,0,0,"▶"),"direita":(_esp,sh,sw-_esp,0,"◀"),"cima":(sw,_esp,0,0,"▼")}
-        _fundo=sh
-        if IS_WINDOWS:
-            try:
-                import ctypes
-                class _R(ctypes.Structure): _fields_=[("l",ctypes.c_long),("t",ctypes.c_long),("r",ctypes.c_long),("b",ctypes.c_long)]
-                _r=_R()
-                if ctypes.windll.user32.SystemParametersInfoW(0x0030,0,ctypes.byref(_r),0) and _r.b>0:
-                    _fundo=min(sh,_r.b)
-            except Exception: pass
-        self._fundo_util=_fundo
+        specs={"baixo":(sw,_esp,_l,_b-_esp,"▲"),"esquerda":(_esp,sh,_l,_t,"▶"),"direita":(_esp,sh,_r-_esp,_t,"◀"),"cima":(sw,_esp,_l,_t,"▼")}
+        self._fundo_util=_b
         for lado,(w,h,x,y,seta) in specs.items():
-            if lado=="baixo": y=max(0,_fundo-_esp)  # acima da barra do Iniciar
             strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff")  # azul neon forte
             try: strip.attributes("-alpha",1.0); strip.deiconify(); strip.lift()
             except Exception: pass
             self._clique_atravessa(strip); self._linhas.append(strip)  # V94: registrar p/ fechar com o app e nao duplicar
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
-            if lado in ("baixo","cima"): aw,ah,bx,by=36,18,sw//2-18,(max(0,getattr(self,"_fundo_util",sh)-18) if lado=="baixo" else 0)
-            else: aw,ah,bx,by=18,36,(0 if lado=="esquerda" else sw-18),sh//2-18
+            if lado in ("baixo","cima"): aw,ah,bx,by=36,18,(_l+_r)//2-18,(_b-18 if lado=="baixo" else _t)
+            else: aw,ah,bx,by=18,36,(_l if lado=="esquerda" else _r-18),(_t+_b)//2-18
             win=self._janela(aw,ah,bx,by); b=self.tk.Button(win,text=seta,command=lambda l=lado:self._toggle_menu(l),bg="#021a2a",fg="#00f5ff",relief="flat",font=("Segoe UI",9,"bold"),bd=0,padx=0,pady=0)
             b.pack(fill="both",expand=True); self._setas[lado]=(win,b,seta)
     def _toggle_menu(self,lado):
@@ -5973,9 +6065,22 @@ def main():
     try:
         app = KaiPC()
     except Exception as e:
-        # Sem interface gráfica (ex.: teste fora do Windows): não trava, avisa.
-        print(f"KORVIL/Kai PC v{VERSION_CODE} ({VERSION_NAME}): interface não abriu ({e}).")
-        print("No Windows, abra com iniciar-korvil-kai.bat (Python 3 com tkinter).")
+        # Erro ao abrir NUNCA some calado: log ao lado do programa
+        # + caixa visivel na tela (mesmo sem interface do KORVIL).
+        texto=(f"KORVIL/Kai PC v{VERSION_CODE} ({VERSION_NAME}): "
+               f"interface nao abriu.\n\n{e}\n\n"
+               "Registro: korvil-erro.log (ao lado do programa).")
+        try:
+            log=Path(__file__).resolve().parent/"korvil-erro.log"
+            with open(log,"a",encoding="utf-8") as f:
+                f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] abertura: {e}\n")
+        except Exception: pass
+        print(texto)
+        if IS_WINDOWS:
+            try:
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(0,texto,"KORVIL — erro ao abrir",0x10)
+            except Exception: pass
         return 1
     app.responder(f"Kai no computador, v{VERSION_CODE} ({VERSION_NAME}) — igual ao celular, "
                   "só muda a plataforma. Clique no ícone circular do Kai (direito inferior) "
