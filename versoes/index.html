@@ -5,8 +5,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="data:," />
-    <title>Central Korvil Clone</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#050b14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="KORVIL" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="icon" href="./icon.svg" />
+    <title>KORVIL</title>
     <script>if(new URLSearchParams(location.search).get('telinha')==='1')document.documentElement.classList.add('korvil-telinha');</script>
     <style>
       /* V119: na telinha do Kai em segundo plano NUNCA aparece o index.
@@ -6051,5 +6057,39 @@ function iniciar(){mostrarAviso();
   setTimeout(function(){mostrarPermissoes(false);},800);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);
 else iniciar();
+})();
+</script>
+
+<!-- KORVIL PWA: instalar direto do navegador, estilo loja, sem baixar setup -->
+<script>
+(function(){
+ if(window.__korvilPwa)return; window.__korvilPwa=1;
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+ var promptNativo=null;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptNativo=e;});
+ window.addEventListener('appinstalled',function(){promptNativo=null;});
+ function instrucoes(){
+   var ua=navigator.userAgent||'';
+   var txt=/iphone|ipad|ipod/i.test(ua)
+     ? 'No iPhone/iPad: toque em Compartilhar e depois em "Adicionar à Tela de Início". O ícone do KORVIL aparece na tela, sem baixar setup.'
+     : (/android/i.test(ua)
+       ? 'No celular: toque nos três pontinhos do navegador e em "Instalar aplicativo" (ou "Adicionar à tela inicial"). Sem baixar setup.'
+       : 'No computador: clique no ícone de instalar na barra de endereço do navegador, ou nos três pontinhos e em "Instalar KORVIL". Sem baixar setup.');
+   var d=document.createElement('div');
+   d.setAttribute('style','position:fixed;inset:auto 12px 12px 12px;z-index:99999;background:#050b14;color:#fff;border:2px solid #00e5ff;border-radius:14px;padding:14px;font:600 14px system-ui;box-shadow:0 8px 30px rgba(0,229,255,.35)');
+   d.textContent=txt;
+   var b=document.createElement('button');b.textContent='Entendi';
+   b.setAttribute('style','display:block;margin-top:10px;padding:8px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,#19b8e6,#0e7fd6);color:#fff;font-weight:800;cursor:pointer');
+   b.onclick=function(){d.remove();};d.appendChild(b);document.body.appendChild(d);
+ }
+ document.addEventListener('click',function(e){
+   var btn=e.target.closest?e.target.closest('#korvilInstalarAtualizar'):null;
+   if(!btn)return;
+   if(window.KorvilApp&&KorvilApp.versaoInstalada)return; /* no app instalado: atualizar por cima, como ja era */
+   if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(promptNativo){var p=promptNativo;promptNativo=null;p.prompt();p.userChoice.then(function(r){if(r.outcome!=='accepted')instrucoes();});}
+   else instrucoes();
+ },true);
 })();
 </script>
