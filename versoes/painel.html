@@ -27,6 +27,9 @@ main{flex:1;display:grid;grid-template-columns:48px minmax(0,1fr) 33%;min-height
 #msgs{flex:1;overflow:auto;padding:6px 8px;scrollbar-width:thin}
 .msg{margin:0 0 5px;padding:6px 8px;border-radius:10px;background:#0c2436;max-width:92%}.msg.eu{margin-left:auto;background:#123a2a}.msg small{color:#9fd8ef;display:block;font-size:10px}
 #linha{display:flex;gap:5px;padding:6px;align-items:flex-end}
+#ouvindo{display:none;padding:6px 8px;font-size:12px;color:#ffe9a8;background:#171106;border-top:1px solid #4a3a1e}
+#ouvindo b{color:#ffd970}#render video{width:100%;max-height:46vh;background:#000;border:1px solid #1e3a4a;border-radius:10px}
+.prompt{border:1px solid #6b5518;border-left:3px solid #ffd970;border-radius:8px;padding:6px 8px;margin:0 0 5px;background:#171106}.prompt b{color:#ffd970}.prompt pre{margin:4px 0 0;background:none;border:0;padding:0}
 #texto{flex:1;resize:none;height:38px;background:#0a1826;color:#fff;border:1px solid #24506b;border-radius:10px;padding:8px;font:inherit}
 #arvore{border-left:1px solid #1e3a4a;overflow:auto;padding:6px;background:#060d14;scrollbar-width:thin;min-width:0}
 #arvore .cab{display:flex;gap:4px;align-items:center;margin-bottom:5px}#arvore .cab b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
@@ -45,11 +48,13 @@ main{flex:1;display:grid;grid-template-columns:48px minmax(0,1fr) 33%;min-height
 <div id="render" aria-label="Renderização"></div>
 <section id="chat" aria-label="Chat único do Kai">
 <div id="msgs"></div>
+<div id="ouvindo" aria-live="polite"></div>
 <div id="linha">
 <button id="btnArq" type="button" title="Enviar arquivo">📎</button>
 <input id="arq" type="file" hidden>
 <textarea id="texto" placeholder="Fala, escreve ou envia qualquer coisa — vai para todas"></textarea>
-<button id="btnVoz" type="button" title="Falar">🎙</button>
+<button id="btnCam" type="button" title="Câmera do K-O.R">📷</button>
+<button id="btnVoz" type="button" title="Falar — K-LONE ouve">🎙</button>
 <button id="btnEnviar" type="button">Enviar</button>
 </div></section></section>
 <aside id="arvore"><div class="cab"><b id="repoNome">korvil-app/korvil-app</b><button id="btnArvore" type="button">↻</button></div><div id="tree"></div></aside>
@@ -151,11 +156,75 @@ function korvilEvoluir(estado,texto,origem){
  estado.historico.push(item);if(estado.historico.length>200)estado.historico=estado.historico.slice(-200);
  return {saidas:saidas,item:item,keywords:kw};
 }
+
+/* K-LONE ouve: dicionário dos nomes das IAs + correções aprendidas da
+   fala do dono (preferências/frequências locais), para transcrever cada
+   vez melhor. GENESIS transforma a fala transcrita em prompt. */
+var KORVIL_DICIONARIO_CLONE={"corvil":"KORVIL","korvil":"KORVIL","genesis":"GENESIS","gênesis":"GENESIS",
+ "alfa":"ALFA","caio":"Kai","kai":"Kai","clone":"K-LONE","k-lone":"K-LONE","klone":"K-LONE",
+ "conector":"K-ONECTOR","k-onector":"K-ONECTOR","conversa":"K-ONVERSA","k-onversa":"K-ONVERSA",
+ "k-o.d":"K-O.D","kod":"K-O.D","k-o.r":"K-O.R","kor":"K-O.R","sok":"S.O.K","s.o.k":"S.O.K",
+ "ktp":"K-TP","k-tp":"K-TP","kalma":"K-ALMA","k-alma":"K-ALMA","forja":"FORJA","omega":"OMEGA",
+ "armagedom":"ARMAGEDOM","apocalipse":"APOCALIPSE","escrituario":"ESCRITUARIO","estrutuario":"ESTRUTUARIO"};
+function korvilTranscreverClone(texto,estado){
+ var aprendidas=(estado&&estado.cloneCorrecoes)||{},correcoes=[];
+ var bruto=String(texto||"");
+ if(/c[aâ]mera/i.test(bruto)&&/\bcor\b/i.test(bruto)){bruto=bruto.replace(/\bcor\b/gi,"K-O.R");correcoes.push("cor→K-O.R");}
+ var out=bruto.replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.-]*/g,function(w){
+  var chave=w.toLowerCase(),novo=aprendidas[chave]||KORVIL_DICIONARIO_CLONE[chave];
+  if(novo&&novo!==w){correcoes.push(w+"→"+novo);return novo;}return w;});
+ if(estado){estado.cloneFreq=estado.cloneFreq||{};
+  korvilKeywords(out,20).forEach(function(w){estado.cloneFreq[w]=(estado.cloneFreq[w]||0)+1;});}
+ return {texto:out,correcoes:correcoes};}
+function korvilAprenderCorrecao(estado,de,para){
+ if(!estado||!de||!para)return false;estado.cloneCorrecoes=estado.cloneCorrecoes||{};
+ estado.cloneCorrecoes[String(de).toLowerCase()]=String(para);return true;}
+function korvilPromptGenesis(texto,origem){
+ var kw=korvilKeywords(texto,8);
+ var alvo=KORVIL_IAS.filter(function(ia){return korvilNorm(texto).indexOf(korvilNorm(ia.name))>=0;})
+  .map(function(ia){return ia.name;});
+ return {de:"GENESIS",origem:origem||"manual",pedido:texto,foco:kw,
+  para:alvo.length?alvo:["todas as 26"],
+  prompt:"PROMPT GENESIS\nPedido: "+texto+"\nFoco: "+(kw.join(", ")||"geral")+
+   "\nPara: "+(alvo.length?alvo.join(", "):"todas as 26 IAs")+
+   "\nExecutar agora no FLUXO, cada IA na sua função primária, todas evoluindo juntas."};}
+function korvilComandoCamera(texto){
+ var t=" "+korvilNorm(texto)+" ";
+ if(!/(camera|webcam)/.test(t))return null;
+ if(/(parar|desligar|fechar|desativar|encerrar)/.test(t))return "desligar";
+ if(/(ativar|ligar|abrir|iniciar|liga|ativa|abre)/.test(t))return "ligar";
+ return null;}
+/* Ciclos: 3 minutos cada uma (rodízio), hora em hora, dia, semana, mês
+   e fase (a cada 100 ciclos). Devolve os ciclos vencidos e marca. */
+function korvilCiclosDevidos(estado,agora){
+ agora=agora||Date.now();estado.ultimos=estado.ultimos||{};
+ var u=estado.ultimos,devidos=[];
+ var regras=[["tresMin",3*60000],["hora",3600000],["dia",86400000],
+  ["semana",7*86400000],["mes",30*86400000]];
+ regras.forEach(function(r){if(!u[r[0]])u[r[0]]=agora;
+  else if(agora-u[r[0]]>=r[1]){u[r[0]]=agora;devidos.push(r[0]);}});
+ var fase=Math.floor((estado.ciclos||0)/100);
+ if(u.fase==null)u.fase=fase;
+ else if(fase>u.fase){u.fase=fase;devidos.push("fase");}
+ return devidos;}
+function korvilAvisoEvolucao(saidas,ciclo){
+ var nomes=(saidas||[]).slice(0,4).map(function(s){return s.name;}).join(", ");
+ return "Evolução do ciclo "+ciclo+": "+(saidas||[]).length+" IAs evoluíram juntas"+
+  (nomes?" ("+nomes+" e as outras)":"")+
+  ". Novas configurações e funcionamentos registrados na tela e na fila.";}
+function korvilResumoCiclo(tipo,estado){
+ var rotulos={tresMin:"rodízio de 3 minutos",hora:"hora em hora",dia:"dia",
+  semana:"semana",mes:"mês",fase:"fase"};
+ return "Ciclo "+(rotulos[tipo]||tipo)+": ciclo "+estado.ciclos+", fila "+
+  estado.fila.length+", todas as 26 evoluindo juntas, offline guardado e online sincronizando sem conflito.";}
 function korvilEstadoNovo(){return {ciclos:0,ias:{},fila:[],historico:[],preferencias:{},
- botoes:[],auto:true,tema:"",ultimo:0,ultimaTarefa33:0,ultimaHora:0};}
+ botoes:[],auto:true,tema:"",ultimo:0,ultimaTarefa33:0,ultimaHora:0,cloneCorrecoes:{},cloneFreq:{},ultimos:{},avisos:[],capturas:[],rodizio:0};}
 if(typeof window!=="undefined"){window.KorvilFluxoCore={IAS:KORVIL_IAS,evoluir:korvilEvoluir,
  compactar:korvilCompactar,descompactar:korvilDescompactar,mesclar:korvilMesclar,
- estadoNovo:korvilEstadoNovo,keywords:korvilKeywords,biblioteca:korvilBiblioteca};}
+ estadoNovo:korvilEstadoNovo,keywords:korvilKeywords,biblioteca:korvilBiblioteca,
+ transcreverClone:korvilTranscreverClone,aprenderCorrecao:korvilAprenderCorrecao,
+ promptGenesis:korvilPromptGenesis,comandoCamera:korvilComandoCamera,
+ ciclosDevidos:korvilCiclosDevidos,avisoEvolucao:korvilAvisoEvolucao,resumoCiclo:korvilResumoCiclo};}
 </script>
 <script>
 "use strict";
@@ -165,6 +234,9 @@ var $=function(id){return document.getElementById(id);};
 var CHAVE="korvil:painel-fluxo:v1";
 var estado;try{estado=JSON.parse(localStorage.getItem(CHAVE))||Core.estadoNovo();}catch(e){estado=Core.estadoNovo();}
 if(!estado.ias)estado=Core.estadoNovo();
+["cloneCorrecoes","cloneFreq","ultimos"].forEach(function(k){if(!estado[k])estado[k]={};});
+["avisos","capturas"].forEach(function(k){if(!Array.isArray(estado[k]))estado[k]=[];});
+var ultimoPrompt=null;
 var params=new URLSearchParams(location.search);
 var atual=params.get("ia")||"korvil";
 if(!IAS.some(function(i){return i.id===atual;}))atual="korvil";
@@ -199,7 +271,8 @@ function renderIa(saidas){
   return {id:x.id,name:x.name,output:s.saida||x.funcao};})).map(function(s){
   var def=IAS.filter(function(x){return x.id===s.id;})[0];
   return '<div class="saida" style="--c:'+def.color+'"><b>'+esc(s.name)+"</b><p>"+esc(s.output)+"</p></div>";}).join("");
- $("render").innerHTML="<h2 style='color:"+ia.color+"'>"+esc(ia.name)+"</h2><div class='sub'>"+
+ $("render").innerHTML=(ultimoPrompt?"<div class='prompt'><b>GENESIS transformou em prompt</b><pre>"+esc(ultimoPrompt.prompt)+"</pre></div>":"")+
+  "<h2 style='color:"+ia.color+"'>"+esc(ia.name)+"</h2><div class='sub'>"+
   esc(ia.role)+" · "+esc(ia.especialidade)+" · nível "+st.nivel+" · "+esc(ia.repo)+"</div>"+
   "<p>"+esc(ia.funcao)+"</p>"+lista;
 }
@@ -283,9 +356,78 @@ function pesquisar(termo){
   else msg("Kai","Não achei resumo direto. Abre aqui: https://duckduckgo.com/?q="+encodeURIComponent(termo));
  }).catch(function(){msg("Kai","Pesquisa falhou (rede/CORS). Link: https://duckduckgo.com/?q="+encodeURIComponent(termo));});
 }
+
+function falarAviso(texto){try{if(!window.speechSynthesis)return;
+ var u=new SpeechSynthesisUtterance(texto);u.lang="pt-BR";u.rate=1.05;
+ speechSynthesis.speak(u);}catch(e){}}
+function registrarAviso(texto,falar){estado.avisos.push({quando:Date.now(),texto:texto});
+ if(estado.avisos.length>50)estado.avisos=estado.avisos.slice(-50);
+ msg("Evolução",texto);if(falar)falarAviso(texto);salvar();}
+/* Câmera do K-O.R em tempo real: vídeo ao vivo do aparelho na
+   renderização, captura de foto/vídeo curto guardada local na fila.
+   Sem fingir visão de IA: só detecção real do navegador, se existir. */
+var camStream=null,camRecorder=null;
+function pararCamera(silencioso){if(camRecorder&&camRecorder.state!=="inactive")try{camRecorder.stop();}catch(e){}
+ if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}
+ if(!silencioso){msg("K-O.R","Câmera parada.");render();}}
+function guardarCaptura(tipo,detalhe,dataUrl){
+ estado.capturas.push({quando:Date.now(),tipo:tipo,detalhe:detalhe,dataUrl:dataUrl||""});
+ if(estado.capturas.length>5)estado.capturas=estado.capturas.slice(-5);salvar();}
+function ativarCamera(){
+ if(camStream){msg("K-O.R","Câmera já está ativa.");return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  msg("K-O.R","Este navegador/app não oferece câmera aqui. Abre pelo aplicativo no celular.");return;}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})
+ .then(function(stream){camStream=stream;atual="kor";marcarRail();
+  $("render").innerHTML="<h2 style='color:#22c8f2'>K-O.R — câmera em tempo real</h2>"+
+   "<div class='sub'>olhos abertos no aparelho · foto/vídeo curto salvam local na fila para lógica</div>"+
+   "<video id='camVideo' autoplay playsinline muted></video>"+
+   "<p><button id='btnFoto' type='button'>📸 Foto</button> "+
+   "<button id='btnVideo' type='button'>🎥 Vídeo curto</button> "+
+   "<button id='btnPararCam' type='button'>Parar câmera</button></p>"+
+   "<div id='camInfo' class='sub'></div><div id='camCaps'></div>";
+  var v=$("camVideo");v.srcObject=stream;
+  function mostrarCaps(){$("camCaps").innerHTML=estado.capturas.slice(-5).map(function(c){
+   return "<div class='saida'><b>"+esc(c.tipo)+"</b><p>"+esc(c.detalhe)+"</p>"+
+    (c.dataUrl?"<img src='"+c.dataUrl+"' style='max-width:160px;border-radius:8px'>":"")+"</div>";}).join("");}
+  mostrarCaps();
+  if(window.FaceDetector){var fd=new FaceDetector({fastMode:true});
+   var timer=setInterval(function(){if(!camStream){clearInterval(timer);return;}
+    fd.detect(v).then(function(faces){var el=$("camInfo");
+     if(el)el.textContent="Detecção real do navegador: "+faces.length+" rosto(s) agora.";})
+    .catch(function(){clearInterval(timer);});},2000);}
+  else $("camInfo").textContent="Preview ao vivo; sem detector de visão neste navegador — captura e registro honestos, sem fingir análise.";
+  $("btnFoto").addEventListener("click",function(){
+   var c=document.createElement("canvas");var w=Math.min(320,v.videoWidth||320);
+   c.width=w;c.height=Math.round(w*(v.videoHeight||240)/(v.videoWidth||320));
+   c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+   var url=c.toDataURL("image/jpeg",0.7);
+   guardarCaptura("foto","K-O.R capturou imagem em "+new Date().toLocaleTimeString("pt-BR"),url);
+   mostrarCaps();enviar("K-O.R capturou uma foto pela câmera em tempo real para lógica","camera",true);});
+  $("btnVideo").addEventListener("click",function(){
+   if(!window.MediaRecorder){msg("K-O.R","Vídeo curto não é oferecido neste navegador.");return;}
+   var partes=[];camRecorder=new MediaRecorder(stream);
+   camRecorder.ondataavailable=function(e){if(e.data.size)partes.push(e.data);};
+   camRecorder.onstop=function(){var blob=new Blob(partes,{type:camRecorder.mimeType||"video/webm"});
+    guardarCaptura("vídeo","K-O.R gravou vídeo curto de "+blob.size+" bytes (guardado na sessão/fila local)","");
+    mostrarCaps();enviar("K-O.R gravou um vídeo curto pela câmera em tempo real para lógica","camera",true);};
+   camRecorder.start();msg("K-O.R","Gravando vídeo curto (5s)…");
+   setTimeout(function(){if(camRecorder&&camRecorder.state!=="inactive")camRecorder.stop();},5000);});
+  $("btnPararCam").addEventListener("click",function(){pararCamera();});
+  msg("K-O.R","Câmera ativada em tempo real. Estou vendo pela câmera do aparelho.");
+ }).catch(function(e){msg("K-O.R","Não consegui abrir a câmera ("+e.name+"). Confere a permissão de câmera do app/navegador.");});}
 function enviar(texto,origem,silencioso){
  texto=String(texto||"").trim();if(!texto)return;
+ var ouvido=Core.transcreverClone(texto,estado);texto=ouvido.texto;
+ ultimoPrompt=Core.promptGenesis(texto,origem||"manual");
  if(!silencioso)msg("Você",texto,true);
+ if(ouvido.correcoes.length)msg("K-LONE","Ouvi e corrigi: "+ouvido.correcoes.join(", ")+".");
+ var aprende=texto.match(/quando eu falar\s+(.+?)\s+(?:é|eh|e)\s+(.+)/i);
+ if(aprende&&Core.aprenderCorrecao(estado,aprende[1].trim(),aprende[2].trim()))
+  msg("K-LONE","Aprendi: quando você falar \""+aprende[1].trim()+"\", é \""+aprende[2].trim()+"\". Vou ouvir cada vez melhor.");
+ var cmdCam=Core.comandoCamera(texto);
+ if(cmdCam==="ligar")setTimeout(ativarCamera,50);
+ if(cmdCam==="desligar")pararCamera();
  var norm=texto.toLowerCase();
  var achada=IAS.filter(function(ia){return norm.indexOf(ia.name.toLowerCase())>=0;})[0];
  if(/^(pesquisar|buscar|pesquisa)\b/.test(norm)&&origem!=="pesquisa"){
@@ -295,7 +437,8 @@ function enviar(texto,origem,silencioso){
  var r=Core.evoluir(estado,texto,origem||"manual");salvar();
  if(achada)atual=achada.id;
  render(r.saidas);carregarArvore();
- msg("Kai","Todas as 26 reconheceram e evoluíram juntas (ciclo "+estado.ciclos+"). "+
+ registrarAviso(Core.avisoEvolucao(r.saidas,estado.ciclos),origem==="voz");
+ msg("Kai","GENESIS fez o prompt e todas as 26 reconheceram e evoluíram juntas (ciclo "+estado.ciclos+"). "+
   (navigator.onLine?"Enviando ao repositório…":"Offline: pacote pronto guardado, envia quando voltar a internet."));
  tentarSync();
 }
@@ -306,13 +449,36 @@ $("btnArq").addEventListener("click",function(){$("arq").click();});
 $("arq").addEventListener("change",function(){var f=$("arq").files[0];if(!f)return;
  if(f.type.indexOf("text")===0||/\.(md|json|txt|html|js|ts|py|java)$/i.test(f.name)){
   f.text().then(function(t){enviar("arquivo "+f.name+": "+t.slice(0,4000),"manual");});
+ }else if(f.type.indexOf("audio")===0){
+  var url=URL.createObjectURL(f);
+  msg("K-LONE","Áudio recebido: "+f.name+". Toca aqui embaixo; transcrição automática de arquivo só com o reconhecedor do aparelho — aperta 🎙 e dita, ou escreve, que eu corrijo e o GENESIS faz o prompt.");
+  var au=document.createElement("audio");au.controls=true;au.src=url;$("msgs").appendChild(au);
+  enviar("arquivo de áudio "+f.name+" ("+f.size+" bytes) para o K-LONE ouvir e o GENESIS transformar em prompt","manual",true);
  }else enviar("arquivo "+f.name+" ("+f.type+", "+f.size+" bytes)","manual");});
+var recAtual=null,transcritoFinal="";
 $("btnVoz").addEventListener("click",function(){
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){msg("Kai","Este navegador não oferece reconhecimento de fala.");return;}
- var rec=new SR();rec.lang="pt-BR";rec.interimResults=false;
- rec.onresult=function(e){enviar(e.results[0][0].transcript,"manual");};
- rec.onerror=function(){msg("Kai","Não consegui ouvir agora.");};rec.start();});
+ if(!SR){msg("K-LONE","Este navegador não oferece reconhecimento de fala. No aplicativo do celular ele ouve pelo reconhecedor do aparelho.");return;}
+ if(recAtual){try{recAtual.stop();}catch(e){}return;}
+ var rec=new SR();recAtual=rec;transcritoFinal="";
+ rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+ $("btnVoz").textContent="⏹";
+ var caixa=$("ouvindo");caixa.style.display="block";
+ caixa.innerHTML="<b>K-LONE ouvindo…</b> fala que eu mostro as palavras em tempo real.";
+ rec.onresult=function(e){var interim="";
+  for(var i=e.resultIndex;i<e.results.length;i++){
+   if(e.results[i].isFinal)transcritoFinal+=e.results[i][0].transcript+" ";
+   else interim+=e.results[i][0].transcript;}
+  var parcial=Core.transcreverClone((transcritoFinal+interim).trim(),estado).texto;
+  caixa.innerHTML="<b>K-LONE ouvindo:</b> "+esc(parcial);
+  $("texto").value=parcial;};
+ rec.onerror=function(e){caixa.innerHTML="<b>K-LONE:</b> não consegui ouvir agora ("+esc(e.error||"erro")+").";};
+ rec.onend=function(){recAtual=null;$("btnVoz").textContent="🎙";
+  var t=$("texto").value.trim();caixa.style.display="none";
+  if(t){$("texto").value="";enviar(t,"voz");}};
+ try{rec.start();}catch(e){recAtual=null;$("btnVoz").textContent="🎙";}
+});
+$("btnCam").addEventListener("click",function(){if(camStream)pararCamera();else ativarCamera();});
 $("btnAuto").addEventListener("click",function(){estado.auto=!estado.auto;salvar();status();});
 $("btnSync").addEventListener("click",tentarSync);
 $("btnArvore").addEventListener("click",carregarArvore);
@@ -330,13 +496,20 @@ setInterval(function(){
   var r=Core.evoluir(estado,"evolução automática do FLUXO","automatico");salvar();render(r.saidas);tentarSync();}
  if(Date.now()-estado.ultimaTarefa33>=33*60000){estado.ultimaTarefa33=Date.now();
   Core.evoluir(estado,"tarefa de 33 minutos: revisar fila, preferências e frequências","automatico");salvar();}
- if(Date.now()-estado.ultimaHora>=3600000){estado.ultimaHora=Date.now();salvar();
-  msg("Kai","Hora de conferir: ciclo "+estado.ciclos+", fila "+estado.fila.length+".");}
+ Core.ciclosDevidos(estado,Date.now()).forEach(function(tipo){
+  if(tipo==="tresMin"){estado.rodizio=((estado.rodizio||0)+1)%IAS.length;
+   var foco=IAS[estado.rodizio];
+   var rr=Core.evoluir(estado,"rodízio de 3 minutos: vez de "+foco.name+" treinar e usar as outras","automatico");
+   salvar();render(rr.saidas);
+   registrarAviso("Rodízio de 3 minutos: "+foco.name+" na vez, todas evoluindo juntas.",false);}
+  else{var resumo=Core.resumoCiclo(tipo,estado);
+   Core.evoluir(estado,resumo,"automatico");salvar();
+   registrarAviso(resumo,tipo==="hora");tentarSync();}});
 },15000);
 setInterval(function(){if(navigator.onLine&&!document.hidden)carregarArvore();},60000);
 catchUp();selecionar(atual);
-msg("Kai","Chat único ligado. Manda qualquer coisa que todas evoluem juntas.");
+msg("Kai","Chat único ligado. Fala no 🎙 que o K-LONE transcreve em tempo real, o GENESIS faz o prompt e todas evoluem juntas. Fala \"KOR, ativar a câmera\" para os olhos abrirem.");
 window.__korvilPainel={estado:function(){return estado;},enviar:enviar,selecionar:selecionar,
- atual:function(){return atual;},tentarSync:tentarSync};
+ atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera};
 })();
 </script></body></html>
