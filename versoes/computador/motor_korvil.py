@@ -229,3 +229,11 @@ def entrada_livre(entrada, cerebro=None, postar=None):
          "linguagem K-O.D", "K-B.D logicas/algoritmos", "K-TP treina",
          "compactar binario no ALFA", "gerar/testar/postar tempo real"]}
     return r
+
+# V144 - um unico chat (Kai usa todas, todas acompanham)
+def chat_unico(entrada, cerebro=None, postar=None):
+    r = entrada_livre(entrada, cerebro=cerebro, postar=postar)
+    r["chat_unico"] = {"principal": "K-A.I", "kai_usa_todas": True,
+        "kod_so_linguagem": True, "todas_acompanham": IAS_26,
+        "lugar_certo": {"ia": r.get("ia")}}
+    return r

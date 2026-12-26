@@ -2096,7 +2096,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V143. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V144. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -4147,7 +4147,7 @@ if(octa){
 
 </script>
 
-<!-- V143 CONFIGURACOES NA MESMA TELA DO INDEX (ordem do Criador):
+<!-- V144 CONFIGURACOES NA MESMA TELA DO INDEX (ordem do Criador):
      engrenagem inferior esquerda abre aqui mesmo, sem pagina fora,
      sem animacoes, lateral esquerda mantida na ordem real; clicar
      numa IA mostra as configuracoes dela no mesmo lugar; botao do
@@ -4372,7 +4372,7 @@ if(octa&&!document.getElementById('v139X')){
 })();
 </script>
 <script>
-/* KORVIL V143 - DICIONARIO DE LINGUAGENS K-O.D (dentro de kod/linguagem/)
+/* KORVIL V144 - DICIONARIO DE LINGUAGENS K-O.D (dentro de kod/linguagem/)
    Todas as linguagens sem pesar: indice leve offline + fonte mestre
    online puxada SO quando precisa e guardada p/ offline (cache).
    Fonte mestre de todas: GitHub Linguist (MIT), languages.yml -
@@ -4478,7 +4478,7 @@ g.KorvilDicionario=api;
 if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
-/* KORVIL V143 - MOTOR MESTRE + DICIONARIO DE LINGUAGENS K-O.D (cada IA um motor, todas juntas um motor maior)
+/* KORVIL V144 - MOTOR MESTRE + DICIONARIO DE LINGUAGENS K-O.D (cada IA um motor, todas juntas um motor maior)
    Bibliotecas prontas usadas: as que ja vem no aparelho/PC, sem baixar
    nada de terceiros e sem pagar: JavaScript do navegador/WebView e do
    Node (fetch, crypto sutil, localStorage) e, no PC, Python padrao
@@ -4586,7 +4586,7 @@ if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
 
-/* V143 ponte: Motor Mestre posta editando o arquivo real do repo dono
+/* V144 ponte: Motor Mestre posta editando o arquivo real do repo dono
    pelo korvil-genesis (chave so no cofre, token nasce por dentro). */
 (function(){
  if(window.__v141motor)return; window.__v141motor=1;
@@ -4625,7 +4625,7 @@ if(typeof module!=="undefined")module.exports=api;
 
 </script>
 <script>
-/* KORVIL V143 - CASCATA MESTRE + CLONE (K-LONE) + CAMERA (K-O.R)
+/* KORVIL V144 - CASCATA MESTRE + CLONE (K-LONE) + CAMERA (K-O.R)
    Codigo mestre fica no lugar dele e lanca para os outros codigos;
    cada codigo lanca para os subcodigos, em cascata automatica.
    Cada IA com varias funcoes, todas usando tudo a favor, combinacoes
@@ -4758,7 +4758,7 @@ function gerarClone(dados,url){
  "seq.push(el.textContent.trim().slice(0,60));passo();},480);})();});};"+
  "<\/script><script>
 
-/* V143 - CODIGO MESTRE NO K-O.D: entrada livre + todas as combinacoes.
+/* V144 - CODIGO MESTRE NO K-O.D: entrada livre + todas as combinacoes.
    Sem motor dentro de cada repositorio: so ancoras/conectores nos
    codigos, nomes dos repositorios puxados, em cada arquivo so o nome
    do conector com as chaves K- ... K- do K-O.D ativando ligacoes e
@@ -4839,7 +4839,7 @@ if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
 
-/* V143 ponte: qualquer coisa no chat executa (sem comando especifico),
+/* V144 ponte: qualquer coisa no chat executa (sem comando especifico),
    em paralelo com a conversa, postando pelo korvil-genesis do cofre. */
 (function(){
  if(window.__v143livre)return; window.__v143livre=1;
@@ -4898,6 +4898,44 @@ if(typeof module!=="undefined")module.exports=M;
    executar({arquivo:{nome:f.name,tipo:f.type,tamanho:f.size}});});
  },true);
 })();
+
+</script>
+<script>
+
+/* V144 - UM UNICO CHAT em qualquer lugar, principalmente no Kai:
+   Kai usa todas as funcoes de todo mundo; K-O.D e so a parte da
+   linguagem, ninguem precisa falar direto com o K-O.D. Falando com
+   uma IA, todas acompanham ao mesmo tempo e colocam tudo nos
+   lugares certos (repositorio dono de cada parte). */
+(function(g){
+"use strict";
+var M=g.KorvilMotorMestre; if(!M||!M.entradaLivre) return;
+var entradaOriginal=M.entradaLivre;
+M.todasAcompanham=function(pedido){
+ return M.IAS.map(function(ia){return {ia:ia,repositorio:M.REPO[ia],
+  ancora:M.ancora(ia,pedido)};});};
+M.entradaLivre=function(entrada,opcoes){opcoes=opcoes||{};
+ var texto=typeof entrada==="string"?entrada:
+  ((entrada&&entrada.texto)||"arquivo/imagem do chat unico");
+ return entradaOriginal(entrada,opcoes).then(function(r){
+  r.chatUnico={principal:"K-A.I",kaiUsaTodas:true,
+   kodSoLinguagem:true,
+   todasAcompanham:M.todasAcompanham(texto),
+   lugarCerto:{ia:r.ia,repositorio:r.repo,caminho:r.caminho}};
+  /* Registro leve para todas verem ao mesmo tempo, no arquivo que
+     ja existe do app; o trabalho real fica no repositorio dono. */
+  if(opcoes.postar&&r.postado){
+   var registro=JSON.stringify({execucoes:[{quando:Date.now(),
+    pedido:String(texto).slice(0,300),ia:r.ia,repositorio:r.repo,
+    caminho:r.caminho,todasAcompanham:M.IAS}]},null,1);
+   return Promise.resolve(opcoes.postar("korvil-app",
+    "versoes/execucao-kai.json",registro,
+    "Chat unico Kai: todas acompanham, "+r.ia+" executou"))
+    .then(function(){r.chatUnico.registrado=true;return r;})
+    .catch(function(){r.chatUnico.registrado=false;return r;});}
+  return r;});};
+if(typeof module!=="undefined")module.exports=M;
+})(typeof window!=="undefined"?window:globalThis);
 
 </script>
 </body></html>\n";}
@@ -5078,7 +5116,7 @@ if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
 
-/* V143 ponte: cascata/clone/camera postando pelo korvil-genesis
+/* V144 ponte: cascata/clone/camera postando pelo korvil-genesis
    (chave so no cofre) e comandos no chat do Kai. */
 (function(){
  if(window.__v142cascata)return; window.__v142cascata=1;
