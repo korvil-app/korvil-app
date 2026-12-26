@@ -1,7 +1,7 @@
 {
  "name": "KORVIL Computador",
  "short_name": "KORVIL",
- "start_url": "./computador.html",
+ "start_url": "./app/computador.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
@@ -20,5 +20,6 @@
    "type": "image/svg+xml",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "./index.html"
 }

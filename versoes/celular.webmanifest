@@ -1,7 +1,7 @@
 {
  "name": "KORVIL Celular",
  "short_name": "KORVIL",
- "start_url": "./celular.html",
+ "start_url": "./app/celular.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
@@ -20,5 +20,6 @@
    "type": "image/svg+xml",
    "purpose": "maskable"
   }
- ]
+ ],
+ "id": "./index.html"
 }

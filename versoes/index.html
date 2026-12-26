@@ -13,6 +13,28 @@
     <link rel="apple-touch-icon" href="./icon.svg" />
     <link rel="icon" href="./icon.svg" />
     <title>KORVIL</title>
+<!-- KORVIL index unico: reconhece computador ou celular e adapta layout, bordas e icone do Kai. Versoes separadas em app/celular.html e app/computador.html, mesmas funcoes. -->
+<style>
+html.korvil-cel body::before{border:2px solid rgba(0,229,255,.85)!important;border-radius:18px}
+html.korvil-cel #kaiMini,html.korvil-cel #kaiTabIco,html.korvil-cel #kaiHeadIco{width:44px!important;height:44px!important;border-radius:50%!important}
+html.korvil-pc body::before{border:0!important;border-left:6px solid rgba(0,229,255,.85)!important;border-right:6px solid rgba(0,229,255,.85)!important;border-radius:0!important}
+html.korvil-pc .board{max-width:1600px!important;margin:0 auto!important}
+html.korvil-pc #kaiMini,html.korvil-pc #kaiTabIco,html.korvil-pc #kaiHeadIco{width:60px!important;height:60px!important;border-radius:16px!important}
+html.korvil-pc #kaiPanel{max-width:520px!important}
+</style>
+<script>
+(function(){
+ var ua=navigator.userAgent||'';
+ var celular=/android|iphone|ipad|ipod|mobile/i.test(ua)||(navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820);
+ document.documentElement.classList.add(celular?'korvil-cel':'korvil-pc');
+ window.__korvilDispositivo=celular?'celular':'computador';
+ var v=new URLSearchParams(location.search).get('versao');
+ if((v==='celular'||v==='computador')&&!(window.KorvilApp&&KorvilApp.versaoInstalada)){
+   location.replace('./app/'+v+'.html'+location.hash);
+ }
+})();
+</script>
+
     <script>if(new URLSearchParams(location.search).get('telinha')==='1')document.documentElement.classList.add('korvil-telinha');</script>
     <style>
       /* V119: na telinha do Kai em segundo plano NUNCA aparece o index.
