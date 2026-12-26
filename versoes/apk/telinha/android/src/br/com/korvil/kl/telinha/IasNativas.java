@@ -131,6 +131,7 @@ final class IasNativas {
         Intent i = new Intent(c, MainActivity.class);
         i.setAction("br.com.korvil.kl.telinha.ABRIR_IA");
         i.putExtra("ia", porNome(nome).nome);
+        i.putExtra("painel", CriacoesNativas.slug(nome));
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -218,7 +219,11 @@ final class IasNativas {
             t.setIcon(Icon.createWithResource(this, info.icone));
             boolean ligado = Automacoes.tileTopoLigado(this);
             t.setState(ligado ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-            if (Build.VERSION.SDK_INT >= 29) t.setSubtitle(info.funcao);
+            if (Build.VERSION.SDK_INT >= 29) {
+                int n = CriacoesNativas.contar(this, info.nome);
+                t.setSubtitle(n > 0 ? info.funcao + " · " + n + " criacao(oes) dentro"
+                        : info.funcao);
+            }
             t.updateTile();
         }
 

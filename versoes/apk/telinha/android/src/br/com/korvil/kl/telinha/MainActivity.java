@@ -211,6 +211,39 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public String estadoAlfa() {
                 return AlfaAprendizado.estado(MainActivity.this);
             }
+
+            // V159 criacoes dentro do botao nativo de cada IA.
+            @android.webkit.JavascriptInterface public String criacoesNativas(String ia) {
+                return CriacoesNativas.listar(MainActivity.this, ia);
+            }
+            @android.webkit.JavascriptInterface public boolean registrarCriacao(
+                    String ia, String criacao) {
+                return CriacoesNativas.registrar(MainActivity.this, ia, criacao);
+            }
+            // V159 K-EDITOR: papel de parede/cor do celular, so quando
+            // ele mandar aplicar (permissao SET_WALLPAPER no manifesto).
+            @android.webkit.JavascriptInterface public boolean aplicarPapelParedeCor(String hex) {
+                try {
+                    int cor = android.graphics.Color.parseColor(hex);
+                    android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
+                            1080, 1920, android.graphics.Bitmap.Config.ARGB_8888);
+                    bmp.eraseColor(cor);
+                    android.app.WallpaperManager.getInstance(MainActivity.this)
+                            .setBitmap(bmp);
+                    return true;
+                } catch (Exception e) { return false; }
+            }
+            // V159 K-ONECTOR: estado real de Wi-Fi/Bluetooth do aparelho.
+            @android.webkit.JavascriptInterface public String estadoRede() {
+                boolean wifi = RedeKorvil.wifiLigado(MainActivity.this);
+                boolean bt = false;
+                try {
+                    android.bluetooth.BluetoothAdapter ad =
+                        android.bluetooth.BluetoothAdapter.getDefaultAdapter();
+                    bt = ad != null && ad.isEnabled();
+                } catch (Exception ignorado) { }
+                return "{\"wifi\":" + wifi + ",\"bluetooth\":" + bt + "}";
+            }
             @android.webkit.JavascriptInterface public int versaoInstalada() {
                 try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
                 catch (Exception e) { return 0; }
@@ -499,7 +532,12 @@ public class MainActivity extends Activity {
             }
             if (ia != null) {
                 AlfaAprendizado.registrar(this, "abriu_ia", ia);
-                mostrarIaNoIndex(ia);
+                // V159: botao nativo da IA abre o painel dela direto
+                // (renderizacao + criacoes dentro dela), mesma tela.
+                String slug = intent.getStringExtra("painel");
+                if (slug == null) slug = CriacoesNativas.slug(ia);
+                if (web != null) web.loadUrl(
+                    "https://korvil-app.github.io/korvil-app/versoes/painel.html?ia=" + slug);
                 return;
             }
         }
