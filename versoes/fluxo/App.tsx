@@ -37,6 +37,11 @@ import {
 } from "./copia";
 import { AcessoDiretoSection } from "./AcessoDiretoSection";
 import { lerRegistroLocal, mapaParaConnect } from "./permissoes";
+import {
+  AgendaPrioridadeDono, FilaOffline, caminhoCascata, compactarCascata,
+  deveConfirmar, enviarFlash, faseDoMes, mensagemConfirmacaoHora,
+  prioridadeCascata, type RegistroCiclo,
+} from "./calendario-cascata";
 import "./index.css";
 
 const client = createClient(api);
@@ -192,6 +197,16 @@ type FluxoState = {
   /** Último arquivo da semente mostrado, para "isso tá certo/errado". */
   ultimaConsultaRef: string | null;
   log: LogEntry[];
+  /** Calendário/histórico em cascata: registros de cada ciclo de 3 minutos. */
+  cascataRegistros: RegistroCiclo[];
+  /** Fila offline comprimida aguardando postar (ordem/prioridade). */
+  cascataFila: RegistroCiclo[];
+  /** Pacotes compactados da cascata (minutos→…→anos), resumo sem perda. */
+  cascataPacotes: { nivel: string; pasta: string; registros: number; bytesOriginais: number; bytesCompactados: number; checksum: string }[];
+  /** Última confirmação em texto ao dono (só de hora em hora). */
+  ultimaConfirmacaoHoraMs: number | null;
+  ciclosDesdeConfirmacao: number;
+  enviadosDesdeConfirmacao: number;
   selectedKey: string | null;
   stageId: string;
 };
@@ -204,7 +219,10 @@ const emptyState = (): FluxoState => ({
   proofSeconds: null, lastHourlyAt: null, combosTotal: 0, transmissoesTotal: 0,
   evolucoesTotal: 0, kodLibrary: emptyKodLibrary(), konectorUltimo: null,
   anexosGuardados: [], aprendizadoPalavras: emptyOwnerKeywordLearning(),
-  vozLigada: true, vozAtivada: false, correcoesPesos: {}, ultimaConsultaRef: null, log: [], selectedKey: null, stageId: "alfa",
+  vozLigada: true, vozAtivada: false, correcoesPesos: {}, ultimaConsultaRef: null, log: [],
+  cascataRegistros: [], cascataFila: [], cascataPacotes: [],
+  ultimaConfirmacaoHoraMs: null, ciclosDesdeConfirmacao: 0, enviadosDesdeConfirmacao: 0,
+  selectedKey: null, stageId: "alfa",
 });
 
 /** ALFA já nasce povoado com a semente de conhecimento de todos os
@@ -273,6 +291,12 @@ function loadPersisted(): FluxoState {
       correcoesPesos: parsed.correcoesPesos ?? {},
       ultimaConsultaRef: parsed.ultimaConsultaRef ?? null,
       log: Array.isArray(parsed.log) ? parsed.log : [],
+      cascataRegistros: Array.isArray(parsed.cascataRegistros) ? parsed.cascataRegistros : [],
+      cascataFila: Array.isArray(parsed.cascataFila) ? parsed.cascataFila : [],
+      cascataPacotes: Array.isArray(parsed.cascataPacotes) ? parsed.cascataPacotes : [],
+      ultimaConfirmacaoHoraMs: typeof parsed.ultimaConfirmacaoHoraMs === "number" ? parsed.ultimaConfirmacaoHoraMs : null,
+      ciclosDesdeConfirmacao: typeof parsed.ciclosDesdeConfirmacao === "number" ? parsed.ciclosDesdeConfirmacao : 0,
+      enviadosDesdeConfirmacao: typeof parsed.enviadosDesdeConfirmacao === "number" ? parsed.enviadosDesdeConfirmacao : 0,
     });
   } catch {
     return comSemente(emptyState());
@@ -431,6 +455,91 @@ export default function App() {
   const stageDef = STAGES.find((s) => s.id === fluxo.stageId) ?? STAGES[STAGES.length - 2];
   const pendingCount = fluxo.queue.length + fluxo.brainQueue.length;
 
+  // Calendário em cascata ligado ao ciclo: fila offline comprimida
+  // (connect) restaurada do aparelho + agenda de prioridade do dono.
+  const filaCascataRef = useRef<FilaOffline | null>(null);
+  if (!filaCascataRef.current) {
+    const fila = new FilaOffline();
+    for (const r of boot.cascataFila) fila.enfileirar(r);
+    filaCascataRef.current = fila;
+  }
+  const agendaRef = useRef<AgendaPrioridadeDono | null>(null);
+  if (!agendaRef.current) agendaRef.current = new AgendaPrioridadeDono();
+  const postandoCascataRef = useRef(false);
+
+  /** Postagem flash da cascata: tenta a cada ciclo; offline fica na fila
+   *  comprimida, na ordem; ao voltar internet manda direto, tudo de uma
+   *  vez — APOCALIPSE (pernas) acelera, OMEGA (pés) conclui. Item só sai
+   *  da fila depois do envio confirmado: nada se perde. */
+  const tentarPostarCascata = useCallback(async () => {
+    const fila = filaCascataRef.current!;
+    if (postandoCascataRef.current || !onlineRef.current || fila.tamanho === 0) return;
+    postandoCascataRef.current = true;
+    try {
+      const { enviados, restantes } = await enviarFlash(fila, async (registro) => {
+        if (!onlineRef.current) return false;
+        const dados = (registro.dados ?? {}) as { raw?: string; generation?: number; origin?: string };
+        await client.syncFluxo({
+          items: [{
+            clientId: registro.id,
+            raw: (dados.raw ?? registro.resumo).slice(0, 2000) || registro.resumo,
+            generation: Math.max(1, dados.generation ?? 1),
+            origin: (["manual", "automatico", "catchup", "botao", "pedido"].includes(dados.origin ?? "")
+              ? dados.origin : "automatico") as FluxoOrigin,
+            createdAt: registro.at,
+          }],
+        });
+        return true;
+      });
+      if (enviados.length) {
+        const current = stateRef.current;
+        setFluxo({
+          ...current,
+          cascataFila: fila.pendentes(),
+          enviadosDesdeConfirmacao: current.enviadosDesdeConfirmacao + enviados.length,
+          log: addLog(current,
+            `Cascata flash: ${enviados.length} ciclo(s) postado(s) nos repositórios, ${restantes} na fila comprimida`),
+        });
+      }
+    } catch {
+      // Sem servidor/internet: segue na fila comprimida, sem perder nada.
+    } finally {
+      postandoCascataRef.current = false;
+    }
+  }, [setFluxo]);
+
+  /** Fecha a hora: compacta a cascata inteira (minutos→horas→dias→
+   *  semanas→meses→fases→anos, sem perder) e manda a confirmação em
+   *  texto ao dono — só de hora em hora, silêncio nos ciclos de 3 min. */
+  const fecharHoraCascata = useCallback(async () => {
+    const state = stateRef.current;
+    if (!deveConfirmar(state.ultimaConfirmacaoHoraMs, Date.now())) return;
+    try {
+      const pacotes = await compactarCascata(state.cascataRegistros);
+      const current = stateRef.current;
+      const confirmacao = mensagemConfirmacaoHora({
+        ciclos: current.ciclosDesdeConfirmacao,
+        enviados: current.enviadosDesdeConfirmacao,
+        naFila: filaCascataRef.current!.tamanho,
+        fase: faseDoMes(new Date().getMonth() + 1),
+      });
+      const bytesAntes = pacotes.reduce((sum, x) => sum + x.bytesOriginais, 0);
+      const bytesDepois = pacotes.reduce((sum, x) => sum + x.bytesCompactados, 0);
+      setFluxo({
+        ...current,
+        cascataPacotes: pacotes.map(({ bytes: _bytes, ...resumo }) => resumo),
+        ultimaConfirmacaoHoraMs: Date.now(),
+        ciclosDesdeConfirmacao: 0,
+        enviadosDesdeConfirmacao: 0,
+        log: addLog(current,
+          `${confirmacao} Cascata compactada: ${pacotes.length} pasta(s) minutos→anos, ${bytesAntes}→${bytesDepois} bytes, sem perder nada.`),
+      });
+      setNotice(confirmacao);
+    } catch {
+      // Compactação falhou: registros seguem guardados, tenta na próxima hora.
+    }
+  }, [setFluxo]);
+
   /**
    * Evolui localmente, na hora, sem internet: as 26 IAs rodam no cliente,
    * o ciclo/regiões/botões novos ficam salvos no aparelho e entram na fila
@@ -537,8 +646,28 @@ export default function App() {
       log = addLog({ ...state, log },
         `${origin === "catchup" ? "Recuperação do rodízio" : "Rodízio de 3 minutos"}: geração ${generation} executou as tarefas e se atualizou neles mesmos, offline/local${onlineRef.current ? " (sincronizando)" : ""}`);
     }
+    // Cascata: cada ciclo de 3 minutos vira registro do calendário
+    // (minuto→hora→dia→semana→mês→fase→ano) e entra na fila comprimida
+    // para tentar postar já neste ciclo, sem esperar a hora.
+    const rodizio = rodizioIa(generation);
+    const registroCascata: RegistroCiclo = {
+      id: clientId,
+      at: nowIso,
+      ia: rodizio.atual.name,
+      prioridade: prioridadeCascata(origin, rodizio.atual.id),
+      resumo: `geração ${generation} · ${evo.konector.totalCiclo} combinações · ${ORIGIN_LABEL[origin] ?? origin}`,
+      dados: {
+        raw: text.slice(0, 2000), generation, origin, keywords: evo.keywords,
+        combinacoes: evo.konector.totalCiclo,
+        pasta: caminhoCascata(now).minuto, fase: caminhoCascata(now).faseNome,
+      },
+    };
+    filaCascataRef.current!.enfileirar(registroCascata);
     const next: FluxoState = {
       ...state,
+      cascataRegistros: [...state.cascataRegistros, registroCascata].slice(-600),
+      cascataFila: filaCascataRef.current!.pendentes(),
+      ciclosDesdeConfirmacao: state.ciclosDesdeConfirmacao + 1,
       cycles: sortCycles([cycle, ...state.cycles]).slice(0, 80),
       brainItems: [...derivedBrain, ...state.brainItems].slice(0, 300),
       queue: enqueueSync(state.queue, {
@@ -567,6 +696,10 @@ export default function App() {
       stageId: follow ? focusStageId : state.stageId,
     };
     setFluxo(next);
+    // Já tenta postar neste ciclo (flash); offline fica na fila comprimida.
+    void tentarPostarCascata();
+    // De hora em hora: compacta a cascata e confirma em texto ao dono.
+    if (opts.cicloMaior) void fecharHoraCascata();
     // Fala sem atrapalhar: resumo de hora em hora e configurações novas
     // adicionadas (mostrar e falar o que foi adicionado).
     if (opts.cicloMaior) {
@@ -586,7 +719,7 @@ export default function App() {
       );
     }
     return cycle;
-  }, [falar, setFluxo]);
+  }, [falar, setFluxo, tentarPostarCascata, fecharHoraCascata]);
 
   /** Sincroniza a fila offline (idempotente) e combina com o servidor. */
   const syncNow = useCallback(async (forceFetch = false) => {
@@ -727,19 +860,29 @@ export default function App() {
       if (state.autoEnabled && state.lastHourlyAt != null && now - state.lastHourlyAt >= FLUXO_HOURLY_MS) {
         const latestKey = state.cycles[0] ? keyOfCycle(state.cycles[0]) : null;
         const follow = state.selectedKey == null || state.selectedKey === latestKey;
-        evolveLocal(hourlyPrompt(state.cycles[0] ?? null, state.objetivoFinal), "automatico", {
-          follow, quiet: true, cicloMaior: true,
+        agendaRef.current!.agendar({
+          id: `hora-${now}`,
+          executar: () => {
+            evolveLocal(hourlyPrompt(stateRef.current.cycles[0] ?? null, stateRef.current.objetivoFinal), "automatico", {
+              follow, quiet: true, cicloMaior: true,
+            });
+            void syncNow();
+          },
         });
-        void syncNow();
         return;
       }
       if (state.autoEnabled && state.nextAutoAt != null && now >= state.nextAutoAt) {
         const latestKey = state.cycles[0] ? keyOfCycle(state.cycles[0]) : null;
         const follow = state.selectedKey == null || state.selectedKey === latestKey;
-        evolveLocal(autoPrompt(state.cycles[0] ?? null, state.autoTick), "automatico", {
-          follow, quiet: true,
+        agendaRef.current!.agendar({
+          id: `rodizio-${now}`,
+          executar: () => {
+            evolveLocal(autoPrompt(stateRef.current.cycles[0] ?? null, stateRef.current.autoTick), "automatico", {
+              follow, quiet: true,
+            });
+            void syncNow();
+          },
         });
-        void syncNow();
         return;
       }
       if (state.autoEnabled && state.nextAutoAt == null) {
@@ -764,6 +907,7 @@ export default function App() {
         log: addLog(state, "Internet voltou: FLUXO acelerou e vai sincronizar a fila"),
       });
       runCatchUp();
+      void tentarPostarCascata();
       void syncNow(true);
     };
     const onOffline = () => {
@@ -789,13 +933,11 @@ export default function App() {
       window.removeEventListener("offline", onOffline);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [runCatchUp, setFluxo, syncNow]);
+  }, [runCatchUp, setFluxo, syncNow, tentarPostarCascata]);
 
   /** Chat único pelo GENESIS: qualquer combinação de palavra, foto, áudio,
    *  vídeo e arquivo misturada, com a explicação dele do que fazer. */
-  const submitRaw = useCallback(() => {
-    const palavra = raw.trim();
-    const anexos = pendingAnexos;
+  const executarPedidoDono = useCallback((palavra: string, anexos: FluxoAttachment[]) => {
     if (!palavra && anexos.length === 0) {
       setNotice("Mande qualquer coisa no chat único — palavra, foto, áudio, vídeo, arquivo, misturado, qualquer ideia serve.");
       return;
@@ -887,10 +1029,26 @@ export default function App() {
       (commands.length ? `${commands.map((c) => c.descricao).join(" · ")}. ` : "") +
       `E todas as 26 IAs evoluíram juntas — prova registrada abaixo.`,
     );
+    void syncNow();
+  }, [evolveLocal, falar, setFluxo, syncNow]);
+
+  /** Pedido do dono na frente de tudo: termina a tarefa atual das IAs e
+   *  executa exatamente o pedido dele em seguida, flash; acabando os
+   *  pedidos, elas voltam às tarefas delas. */
+  const submitRaw = useCallback(() => {
+    const palavra = raw.trim();
+    const anexos = pendingAnexos;
+    if (!palavra && anexos.length === 0) {
+      setNotice("Mande qualquer coisa no chat único — palavra, foto, áudio, vídeo, arquivo, misturado, qualquer ideia serve.");
+      return;
+    }
     setRaw("");
     setPendingAnexos([]);
-    void syncNow();
-  }, [evolveLocal, falar, pendingAnexos, raw, setFluxo, syncNow]);
+    agendaRef.current!.pedir({
+      id: `dono-${Date.now()}`,
+      executar: () => executarPedidoDono(palavra, anexos),
+    });
+  }, [executarPedidoDono, pendingAnexos, raw]);
 
   const runFluxoButton = useCallback((button: FluxoButton) => {
     const state = stateRef.current;

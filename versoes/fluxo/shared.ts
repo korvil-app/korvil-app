@@ -525,16 +525,16 @@ export const IA_REGISTRY: IaDef[] = [
   },
   {
     id: "apocalipse", name: "APOCALIPSE", role: "Pernas",
-    funcao: "Pernas: movimenta, acelera o lento/pesado e não deixa parado",
-    especialidade: "movimento e aceleração",
+    funcao: "Pernas: quem corre, acelera o funcionamento, faz o fluxo ir de um lado pro outro rapidão e não deixa parado",
+    especialidade: "movimento, corrida e aceleração do fluxo",
     repo: "korvil-app/apocalipse", color: "#f87171", icon: "Zap",
     entrada: "etapas com seus tamanhos", saida: "fila de movimento: o que acelerar e o ganho de velocidade",
     proxima: "omega",
   },
   {
     id: "omega", name: "OMEGA", role: "Pés",
-    funcao: "Pés e conclusão final: só nele a criação fica final — confere, conclui, gera e instala o arquivo final; caminha e viaja",
-    especialidade: "finalização, conclusão e entrega",
+    funcao: "Pés: o ir e o concluir — só nele a criação fica final: confere, conclui, gera e instala o arquivo final; caminha, viaja e entrega",
+    especialidade: "ir, finalização, conclusão e entrega",
     repo: "korvil-app/omega", color: "#a5b4fc", logoFile: "logo-omega.jpg", icon: "Footprints",
     entrada: "fila do APOCALIPSE", saida: "caminho de finalização com selo de fechamento do ciclo",
     proxima: "sistemak",
@@ -944,7 +944,7 @@ function stageApocalipse(ctx: StageCtx, sizes: [string, number][]): string {
   const heaviest = sorted[0];
   const gain = Math.max(5, Math.round(100 / Math.max(1, ctx.compression)));
   return [
-    `MOVIMENTO APOCALIPSE · pernas que não deixam parado (geração ${ctx.generation})`,
+    `MOVIMENTO APOCALIPSE · pernas que correm e fazem o fluxo ir de um lado pro outro rapidão (geração ${ctx.generation})`,
     ``,
     `Etapa mais pesada: ${heaviest ? `${heaviest[0]} (${heaviest[1]} caracteres)` : "nenhuma"}`,
     `Fila de aceleração: ${sorted.slice(0, 3).map(([n]) => n).join(" → ")}`,
@@ -964,7 +964,7 @@ function stageOmega(ctx: StageCtx): string {
     `entregar aprendizado de volta ao GENESIS`,
   ];
   return [
-    `FINALIZAÇÃO OMEGA · pés no chão, ciclo fechado (geração ${ctx.generation})`,
+    `FINALIZAÇÃO OMEGA · pés: o ir e o concluir, ciclo fechado e entregue (geração ${ctx.generation})`,
     ``,
     ...steps.map((s, i) => `  passo ${i + 1}: ${s} ✓`),
     ``,
@@ -2702,19 +2702,26 @@ export function learnOwnerKeywords(
 ): OwnerKeywordLearning {
   const keys = keywordsOf(palavraDono, 12);
   if (!keys.length) return prev;
+  // Repetição fortalece com coerência: quando ele repete as palavras, o
+  // peso sobe na mesma proporção e elas entendem melhor o que ele quer.
+  const repeticoes = new Map<string, number>();
+  for (const w of palavraDono.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/)) {
+    if (keys.includes(w)) repeticoes.set(w, (repeticoes.get(w) ?? 0) + 1);
+  }
   const palavras: Record<string, OwnerKeywordStat> = { ...prev.palavras };
   for (const key of keys) {
+    const peso = repeticoes.get(key) ?? 1;
     const atual = palavras[key] ?? { vezes: 0, intencoes: {}, ias: {}, ultimaGeracao: 0 };
     const intencoesStat = { ...atual.intencoes };
     const iasStat = { ...atual.ias };
     for (const intencao of intencoes) {
-      intencoesStat[intencao.area] = (intencoesStat[intencao.area] ?? 0) + 1;
+      intencoesStat[intencao.area] = (intencoesStat[intencao.area] ?? 0) + peso;
       if (intencao.especialista) {
-        iasStat[intencao.especialista] = (iasStat[intencao.especialista] ?? 0) + 1;
+        iasStat[intencao.especialista] = (iasStat[intencao.especialista] ?? 0) + peso;
       }
     }
     palavras[key] = {
-      vezes: atual.vezes + 1,
+      vezes: atual.vezes + peso,
       intencoes: intencoesStat,
       ias: iasStat,
       ultimaGeracao: generation,

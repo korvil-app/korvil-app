@@ -347,3 +347,21 @@ export async function enviarFlash(fila: FilaOffline, enviar: Enviador): Promise<
   if (enviados.length) await fila.tentarEnviar(async (item) => enviados.includes(item.id));
   return { enviados, restantes: fila.tamanho };
 }
+
+// --------------------------------- prioridades primárias de cada IA
+// Fundação no centro, cada IA com sua prioridade de evolução. Reforço do
+// dono: APOCALIPSE é as pernas — quem corre, acelera o funcionamento, faz
+// o fluxo ir de um lado pro outro rapidão; OMEGA é os pés — o ir e o
+// concluir. Na fila da cascata eles vêm logo depois do dono: APOCALIPSE
+// acelera a postagem/propagação e OMEGA fecha/conclui cada ciclo.
+export const PRIORIDADES_IA: Record<string, { prioridade: number; papel: string }> = {
+  apocalipse: { prioridade: 1, papel: "pernas: corre, acelera o funcionamento, faz o fluxo ir de um lado pro outro rapidão" },
+  omega: { prioridade: 1, papel: "pés: o ir e o concluir, fecha e entrega cada ciclo" },
+};
+
+/** Prioridade na fila: dono 0, pernas/pés 1, demais IAs 2. */
+export function prioridadeCascata(origem: string, iaId?: string): number {
+  if (origem === "manual" || origem === "pedido") return 0; // pedido do dono, na frente
+  if (origem === "botao") return 1;
+  return (iaId && PRIORIDADES_IA[iaId]?.prioridade) || 2;
+}
