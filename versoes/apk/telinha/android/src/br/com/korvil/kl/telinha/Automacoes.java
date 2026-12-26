@@ -16,7 +16,7 @@ import org.json.JSONObject;
  * editável nas configurações, auto-save no aparelho. Gatilhos reais:
  * horário, carregador, Wi-Fi, Bluetooth, bateria, tela ligada/
  * desligada, app aberto (acessibilidade) e notificação recebida.
- * Ações reais: falar, abrir app, flash, não perturbe, brilho,
+ * Ações reais: falar, abrir app, não perturbe, brilho,
  * volume, chamar bolinha/chat e rodar comando de texto.
  * Nada destrutivo/pagamento/envio sem ele mandar.
  */
@@ -115,14 +115,6 @@ final class Automacoes {
                             : "Não achei o aplicativo " + valor + ", Criador.");
                     break;
                 }
-                case "flash ligar":
-                    // V152: lanterna excluida do app. Automacao
-                    // antiga guardada nao liga nada; so apaga.
-                    ComandosKai.flash(c, false);
-                    break;
-                case "flash desligar":
-                    ComandosKai.flash(c, false);
-                    break;
                 case "nao perturbe ligar":
                 case "nao perturbe desligar": {
                     NotificationManager nm = (NotificationManager)
@@ -225,7 +217,7 @@ final class Automacoes {
     static boolean tileTopoLigado(Context c) {
         // V151 TRAVA (ordem do Criador): ao atualizar, nasce
         // TRAVADO/desligado ate ele ligar o botao do corvo.
-        // Nada de escuta/camera/flash/evolucao sozinho.
+        // Nada de escuta/camera/evolucao sozinho.
         if (!prefs(c).contains("trava_v152")) {
             // V152: ao atualizar nasce travada de novo, mesmo se
             // o corvo estava ligado na versao que piscava.
@@ -234,7 +226,6 @@ final class Automacoes {
                     .putBoolean("tile_topo_ligado", false)
                     .putBoolean("botao_korvil_voz", false)
                     .putBoolean("escuta_kai", false).apply();
-            ComandosKai.flash(c, false);
             return false;
         }
         // V151: sem preferencia guardada = desligado, nunca ligado

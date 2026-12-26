@@ -755,8 +755,8 @@ final class KonversaVoz {
                 || baixa.contains("quais comandos")) {
             return "Fala \"Kai\" uma vez, eu bipo e escuto o comando "
                     + "inteiro sem interromper; 3 segundos de silêncio e "
-                    + "eu executo. Exemplos: abre o WhatsApp, liga o "
-                    + "flash, que horas são, bateria, manda mensagem "
+                    + "eu executo. Exemplos: abre o WhatsApp, "
+                    + "que horas são, bateria, manda mensagem "
                     + "(confirmo antes), traduz a tela, resume a tela, "
                     + "sincroniza a memória, pesquisa na internet. "
                     + "O que eu não souber, eu pergunto; não invento.";

@@ -5,7 +5,7 @@ import android.media.MediaRecorder;
 import java.io.File;
 /** V67 sem lotar botões: falar dentro/fora do chat ativa tudo direto.
  * "Kai, ativar câmera" liga câmera+gestos na hora; idem microfone/voz,
- * bordas, barra, evoluções, agenda, flash. "Kai, gravar" grava áudio
+ * bordas, barra, evoluções, agenda. "Kai, gravar" grava áudio
  * (parar gravação encerra e salva), gravar vídeo/tela abrem direto.
  * "Abrir monitores laterais" abre monitor esquerdo/direito das bordas.
  * Funções se atualizam sozinhas (auto-update já existente v63+). */
@@ -77,8 +77,7 @@ final class AtivacaoVoz{
    return "Funcao nativa "+(on?"ativada":"desativada")+", Criador. A barrinha continua como voce deixou na configuracao.";
   }
   if(f.contains("flash")||f.contains("lanterna")){
-   // V152: lanterna excluida do app. So apaga e avisa.
-   ComandosKai.flash(c,false);
+   // V156: sem funcao de flash no app; so avisa.
    return "Lanterna excluída do KORVIL, Criador. Só pelo sistema do celular.";
   }
   if(f.contains("evolu")||f.contains("agenda")||f.contains("tarefa")||f.contains("rotina")||f.contains("tudo")){

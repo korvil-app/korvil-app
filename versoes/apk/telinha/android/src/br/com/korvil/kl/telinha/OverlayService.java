@@ -67,7 +67,6 @@ public class OverlayService extends Service {
     static final String ACAO_FALAR = "br.com.korvil.kl.telinha.FALAR";
     static final String ACAO_LIVE = "br.com.korvil.kl.telinha.LIVE";
     static final String ACAO_ASSISTENTE = "br.com.korvil.kl.telinha.ASSISTENTE";
-    static final String ACAO_FLASH = "br.com.korvil.kl.telinha.FLASH";
     static final String ACAO_DESLIGAR = "br.com.korvil.kl.telinha.DESLIGAR";
     static final String ACAO_POPUP = "br.com.korvil.kl.telinha.POPUP";
     static final String ACAO_BOTAO_VOZ = "br.com.korvil.kl.telinha.BOTAO_VOZ";
@@ -175,12 +174,11 @@ public class OverlayService extends Service {
         instancia = this;
         // V150 (regra do Criador): botao do corvo DESLIGADO =
         // aplicativo todo desligado, nada roda (sem escuta, sem
-        // camera, sem flash, sem bordas, sem evolucao). So o
+        // camera, sem bordas, sem evolucao). So o
         // botao do corvo religa, voltando tudo como configurado.
         if (!Automacoes.tileTopoLigado(this)) {
             // V151 TRAVA: corvo desligado = servico nem fica de pe.
             rodando = false;
-            ComandosKai.flash(this, false);
             CameraSempre.desligar();
             stopForeground(true);
             stopSelf();
@@ -291,7 +289,6 @@ public class OverlayService extends Service {
         // botao do corvo (ACAO_POPUP) e o desligar passam daqui.
         if (!ACAO_POPUP.equals(acao) && !ACAO_DESLIGAR.equals(acao)
                 && !Automacoes.tileTopoLigado(this)) {
-            ComandosKai.flash(this, false);
             CameraSempre.desligar();
             BordasNeon.esconder(this);
             if (voz != null) voz.stop();
@@ -446,14 +443,6 @@ public class OverlayService extends Service {
                     mostrarBolha();
                 }
             }
-            return START_STICKY;
-        }
-        if (ACAO_FLASH.equals(acao)) {
-            // V152: lanterna excluida. Ignora qualquer pedido de
-            // ligar (index antigo em cache incluido); so apaga.
-            ComandosKai.flash(this, false);
-            falarTextoKai("Lanterna excluída do KORVIL, Criador. "
-                    + "Só pelo sistema do celular.");
             return START_STICKY;
         }
         if (ACAO_TRADUTOR_OUVIR.equals(acao)) {
@@ -887,11 +876,6 @@ public class OverlayService extends Service {
             // V71: digitado no chat tambem sincroniza sozinho.
             br.com.korvil.kl.telinha.PonteKai.registrarAutomatico(
                     OverlayService.this, texto);
-        }
-        @JavascriptInterface public void flash(boolean ligar) {
-            // V152: ponte antiga so apaga; nunca liga.
-            new Handler(Looper.getMainLooper()).post(() ->
-                    ComandosKai.flash(OverlayService.this, false));
         }
     }
 
@@ -2426,7 +2410,7 @@ public class OverlayService extends Service {
         }
     }
 
-    /** Comando falado: nativo quando dá (flash, abrir app); o resto vai
+    /** Comando falado: nativo quando dá (abrir app); o resto vai
      *  para as APIs configuradas no chat, com resposta falada. */
     private void executarComando(String comando) {
         KonversaVoz.Chamado ch = KonversaVoz.detectarChamado(comando);
@@ -2630,8 +2614,7 @@ public class OverlayService extends Service {
             return;
         }
         if (ComandosKai.ehComandoFlash(baixa)) {
-            // V152: lanterna excluida do app; so apaga e avisa.
-            ComandosKai.flash(this, false);
+            // V156: sem funcao de flash no app; so avisa.
             falarTextoKai("Lanterna excluída do KORVIL, Criador. "
                     + "Só pelo sistema do celular.");
             escutar();

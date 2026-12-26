@@ -4,8 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.hardware.camera2.CameraCharacteristics;
-import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.net.Uri;
@@ -15,7 +13,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
-/** Comandos nativos do Kai no celular: abrir app, bip. Lanterna excluida (V152). */
+/** Comandos nativos do Kai no celular: abrir app, bip. Sem flash (V156). */
 final class ComandosKai {
     private ComandosKai() {}
 
@@ -35,41 +33,14 @@ final class ComandosKai {
         } catch (Exception ignorado) { }
     }
 
-    /** V152 SEM LANTERNA (ordem do Criador): a funcao de ligar a
-     *  lanterna foi EXCLUIDA do app. Nenhum caminho chama
-     *  setTorchMode para ligar: nem voz, nem botao, nem automacao,
-     *  nem conversa, nem ponte do index. Lanterna so pelo sistema
-     *  do celular, fora do app. Sobrou so APAGAR, para parar o que
-     *  a versao anterior deixou piscando ao atualizar. */
-    static boolean flash(Context contexto, boolean ligar) {
-        if (ligar) return false; // excluido: nunca liga
-        try {
-            CameraManager cm = (CameraManager)
-                    contexto.getSystemService(Context.CAMERA_SERVICE);
-            if (cm == null) return false;
-            for (String id : cm.getCameraIdList()) {
-                CameraCharacteristics c = cm.getCameraCharacteristics(id);
-                Boolean temFlash = c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
-                if (temFlash != null && temFlash) {
-                    cm.setTorchMode(id, false); // so apagar, nunca ligar
-                    return true;
-                }
-            }
-        } catch (Exception e) {
-            return false;
-        }
-        return false;
-    }
-
+    // V156: funcao de flash EXCLUIDA de vez do app (ordem do
+    // Criador). Nenhum codigo toca no flash do celular:
+    // sem metodo, sem ponte, sem automacao, sem permissao.
+    // Sobrou so a guarda abaixo, que reconhece o pedido
+    // para recusar sem executar nada.
     static boolean ehComandoFlash(String fraseNormalizada) {
         return fraseNormalizada.contains("flash")
                 || fraseNormalizada.contains("lanterna");
-    }
-
-    /** V152: nenhum pedido liga o flash. null sempre: quem chama
-     *  responde que a lanterna foi excluida do app. */
-    static Boolean acaoFlash(String f) {
-        return null;
     }
 
     /** "abre o WhatsApp", "abrir aplicativo Câmera" -> abre pelo nome visível. */
