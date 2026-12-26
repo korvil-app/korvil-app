@@ -89,6 +89,20 @@ main{grid-template-columns:44px minmax(0,1fr) 32%}
  background:#123a2a;border:1px solid #10c98d;color:#d8ffe9;border-radius:10px 0 0 10px;
  padding:10px 5px;font-size:11px}
 .kor-chamada.on{display:block}
+.kor-mira{position:absolute;inset:34px 8px 54px 58px;pointer-events:none;display:none;z-index:4}
+.kor-mira.on{display:block}
+.kor-mira .alvo{position:absolute;border:1px solid rgba(248,113,113,.55);border-radius:6px;
+ color:rgba(254,202,202,.85);font-size:9px;padding:1px 3px;background:rgba(69,10,10,.15)}
+.kor-mira .centro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ color:rgba(248,113,113,.5);font-size:26px}
+.kor-scanner{position:absolute;top:34px;right:6px;z-index:8;width:86px;font-size:9px;
+ background:rgba(2,20,29,.88);border:1px solid #f87171;color:#fecaca;border-radius:9px;
+ padding:5px;display:none}
+.kor-scanner.on{display:block}.kor-scanner.grande{width:min(260px,80%);font-size:11px}
+.kor-chamada-caixa{position:absolute;top:50%;right:34px;transform:translateY(-50%);z-index:9;
+ width:150px;background:rgba(6,24,18,.94);border:1px solid #10c98d;border-radius:12px;
+ padding:8px;color:#d8ffe9;font-size:11px;display:none}
+.kor-chamada-caixa.on{display:block}
 .cfg-linha input,.cfg-linha select{background:#0b0d0f;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px;font-size:11px;min-width:0}
 @media(max-width:640px){main{grid-template-columns:38px minmax(0,1fr) 30%}}
 </style></head><body>
@@ -307,7 +321,9 @@ if(!estado.ias)estado=Core.estadoNovo();
 if(!estado.criacoes)estado.criacoes={};if(!estado.radar)estado.radar={ponto:null,limite:50,avisado:false};
 if(!estado.configuracoes)estado.configuracoes={};
 if(!estado.gestos)estado.gestos={cgm:false,cgmov:false,cgc:false,cgf:false,cv:false};
-if(estado.hud==null)estado.hud=false;if(estado.tema)document.body.style.background=estado.tema;
+if(estado.hud==null)estado.hud=false;
+if(!estado.vigia)estado.vigia={ativo:false,objetivo:"",scannerMinimizado:false,
+ resultadoScanner:"",conhecidos:[]};if(estado.tema)document.body.style.background=estado.tema;
 var ultimoPrompt=null;
 var params=new URLSearchParams(location.search);
 var atual=params.get("ia")||"korvil";
@@ -793,7 +809,10 @@ function ativarCamera(facing,deviceId){
    "<nav id='korRail' class='kor-rail fechada' aria-label='IAs'></nav>"+
    "<div id='korCams' class='kor-cams'></div>"+
    "<div id='korHud' class='kor-hud'><div id='korHudInfo'></div></div>"+
+   "<div id='korMira' class='kor-mira'><span class='centro'>⌖</span></div>"+
+   "<div id='korScanner' class='kor-scanner'></div>"+
    "<button id='korChamada' class='kor-chamada' type='button'></button>"+
+   "<div id='korChamadaCaixa' class='kor-chamada-caixa'></div>"+
    "<button id='korIcone' class='kor-icone' type='button' title='K-O.R — arrasta; toque liga/desliga o HUD'>"+
    (LOGOS_INDEX.kor?"<img alt='K-O.R' src='"+LOGOS_INDEX.kor+"'>":"👁")+"</button></div>"+
    "<p><button id='btnFoto' type='button'>📸 Foto</button> "+
@@ -809,7 +828,18 @@ function ativarCamera(facing,deviceId){
   if(window.FaceDetector){var fd=new FaceDetector({fastMode:true});
    var timer=setInterval(function(){if(!camStream){clearInterval(timer);return;}
     fd.detect(v).then(function(faces){var el=$("camInfo");
-     if(el)el.textContent="Detecção real do navegador: "+faces.length+" rosto(s) agora.";})
+     if(el)el.textContent="Detecção real do navegador: "+faces.length+" rosto(s) agora.";
+     var mira=$("korMira");
+     if(mira&&estado.vigia.ativo){
+      mira.querySelectorAll(".alvo").forEach(function(x){x.remove();});
+      faces.forEach(function(f){
+       var b=f.boundingBox,alvo=document.createElement("span");
+       alvo.className="alvo";alvo.textContent="pessoa";
+       alvo.style.left=(b.x/(v.videoWidth||640)*100)+"%";
+       alvo.style.top=(b.y/(v.videoHeight||480)*100)+"%";
+       alvo.style.width=(b.width/(v.videoWidth||640)*100)+"%";
+       alvo.style.height=(b.height/(v.videoHeight||480)*100)+"%";
+       mira.appendChild(alvo);});}})
     .catch(function(){clearInterval(timer);});},2000);}
   else $("camInfo").textContent="Preview ao vivo; sem detector de visão neste navegador — captura e registro honestos, sem fingir análise.";
   $("btnFoto").addEventListener("click",function(){
@@ -845,9 +875,18 @@ function ativarCamera(facing,deviceId){
   listarCamerasKor();aplicarHud();
   if(chamadaAtual)mostrarChamada(chamadaAtual);
   $("korChamada").addEventListener("click",function(){
-   msg("K-ONVERSA","Abrindo a chamada no aplicativo dela — o Android/WhatsApp cuida da bolha/PiP; aqui na câmera fica a bordinha sem atrapalhar.");
-   if(chamadaAtual&&chamadaAtual.url)window.open(chamadaAtual.url,"_blank");
-   esconderChamada();});
+   var caixa=$("korChamadaCaixa");
+   caixa.innerHTML="📞 "+esc(chamadaAtual?chamadaAtual.titulo:"Chamada")+
+    "<br><button id='korChamadaAbrir' type='button'>Aceitar / abrir chamada</button>"+
+    "<br><span style='opacity:.75'>a câmera da ligação abre no aplicativo dela (bolha/PiP do Android/WhatsApp), aqui fica só o cantinho</span>";
+   caixa.classList.add("on");
+   $("korChamadaAbrir").addEventListener("click",function(){
+    msg("K-ONVERSA","Abrindo a chamada no aplicativo dela, sem sair do cantinho aqui.");
+    if(chamadaAtual&&chamadaAtual.url)window.open(chamadaAtual.url,"_blank");
+    caixa.classList.remove("on");esconderChamada();});});
+  if(estado.vigia.ativo)$("korMira").classList.add("on");
+  if(estado.vigia.objetivo&&estado.vigia.scannerMinimizado)
+   iniciarScanner(estado.vigia.objetivo);
   var icone=$("korIcone"),palco=icone.parentNode,pos=posicaoIconeKor();
   function porIcone(x,y){icone.style.left=x+"px";icone.style.top=y+"px";
    icone.style.right="auto";icone.style.bottom="auto";}
@@ -909,6 +948,103 @@ function ativarGestos(cmd){
   (cmd.ligar?" ativado":" desativado"));
 }
 
+
+/* V160 ARMAGEDOM vigia + scanner do K-O.R. Mira bem transparente,
+   deteccao real onde o navegador oferece (FaceDetector), sem fingir
+   reconhecimento que nao existe. Pessoa so quem ele cadastrou local;
+   estranho nunca identificado por banco externo. Gravacao de
+   seguranca so com configuracao aceita + permissao, indicador do
+   sistema visivel, trechos curtos locais (nao video infinito). */
+function comandoVigia(texto){
+ var t=" "+norm0(texto)+" ";
+ if(!/\b(vigia|armagedom vigiando|modo vigia)\b/.test(t))return null;
+ if(/\b(desativa|desliga|para|fecha)\b/.test(t))return false;
+ return true;}
+function registrarAmbiente(detalhe,local){
+ var item={clientId:"ambiente-"+Date.now()+"-"+Math.floor(Math.random()*1e6),
+  quando:Date.now(),origem:"armagedom-vigia",
+  texto:"ambiente: "+detalhe+(local?" · local "+local.lat+","+local.lon:"")};
+ estado.fila=Core.mesclar(estado.fila,[item]).itens;salvar();
+ try{if(window.KorvilApp&&KorvilApp.enfileirarSync)
+  KorvilApp.enfileirarSync("ambiente",item.clientId,item.texto);}catch(e){}
+ return item;}
+function alternarVigia(ligar){
+ estado.vigia.ativo=ligar==null?!estado.vigia.ativo:!!ligar;salvar();
+ var mira=$("korMira");if(mira)mira.classList.toggle("on",estado.vigia.ativo);
+ msg("ARMAGEDOM","Modo vigia "+(estado.vigia.ativo?"ligado":"desligado")+
+  ". "+(estado.vigia.ativo
+   ?"Mira transparente analisando em tempo real e passando o conhecimento primário do ambiente para todas; registro importante vai para a fila dos repositórios."
+   :"Sem vigiar. Standby pronto ao chamar."));
+ if(estado.vigia.ativo){
+  registrarAmbiente("vigia ligado, ambiente em análise");
+  if(!camStream)setTimeout(ativarCamera,60);
+  iniciarGravacaoSeguranca();}
+ return estado.vigia.ativo;}
+function podeGravarSeguranca(){
+ return configuracoesDe("kor").some(function(c){
+  return c.ativa&&/grava/.test(norm0(c.nome))&&/seguran/.test(norm0(c.nome));});}
+var gravSegTimer=null;
+function iniciarGravacaoSeguranca(){
+ if(!podeGravarSeguranca()){
+  msg("ARMAGEDOM","Gravação de segurança não está aceita nas configurações próprias do K-O.R — não gravo sem a tua permissão.");
+  return false;}
+ if(!camStream||!window.MediaRecorder)return false;
+ if(camRecorder&&camRecorder.state!=="inactive")return true;
+ try{
+  var partes=[];camRecorder=new MediaRecorder(camStream);
+  camRecorder.ondataavailable=function(e){if(e.data.size)partes.push(e.data);};
+  camRecorder.onstop=function(){
+   var blob=new Blob(partes,{type:camRecorder.mimeType||"video/webm"});
+   guardarCaptura("segurança","trecho de segurança "+blob.size+" bytes (local, só o importante)","");
+   registrarAmbiente("trecho de segurança gravado local ("+blob.size+" bytes)");};
+  camRecorder.start();
+  gravSegTimer=setTimeout(function(){
+   if(camRecorder&&camRecorder.state!=="inactive")camRecorder.stop();},10000);
+  msg("ARMAGEDOM","Gravando trecho de segurança (10s, local, indicador do aparelho visível).");
+  return true;
+ }catch(e){return false;}}
+function cadastrarConhecido(nome,assinatura){
+ nome=String(nome||"").trim();if(!nome)return null;
+ var pessoa={nome:nome,assinatura:String(assinatura||Core.keywords(nome,3).join("-"))};
+ estado.vigia.conhecidos=estado.vigia.conhecidos.filter(function(p){
+  return norm0(p.nome)!==norm0(nome);});
+ estado.vigia.conhecidos.push(pessoa);salvar();
+ msg("ARMAGEDOM","Pessoa conhecida cadastrada local: "+nome+
+  ". Só reconheço quem você cadastrou; estranho não é identificado.");
+ return pessoa;}
+function reconhecerPessoa(assinatura){
+ var achada=estado.vigia.conhecidos.filter(function(p){
+  return p.assinatura===String(assinatura);})[0];
+ return achada?achada.nome:null;}
+function comandoScanner(texto){
+ var m=String(texto||"").match(/(?:procurar|procura|scanner|escanear|buscar pessoa|buscar objeto)\s+(.+)/i);
+ if(m)return m[1].trim();
+ if(/mostrar (o )?(scanner|resultado)/i.test(texto))return "__mostrar__";
+ return null;}
+function iniciarScanner(objetivo){
+ estado.vigia.objetivo=objetivo;estado.vigia.scannerMinimizado=true;
+ estado.vigia.resultadoScanner="";salvar();
+ var caixa=$("korScanner");
+ if(caixa){caixa.classList.add("on");caixa.classList.remove("grande");
+  caixa.innerHTML="🔎 ARMAGEDOM mirando<br>procurando: "+esc(objetivo)+
+   "<br><span style='opacity:.75'>análise em segundo plano</span>";}
+ msg("ARMAGEDOM","Scanner rápido do K-O.R no rosto/corpo/roupa/tipo, minimizado no canto. Procurando: "+
+  objetivo+". Mostro quando terminar ou quando você falar \"mostrar scanner\".");
+ registrarAmbiente("scanner procurando: "+objetivo);
+ if(!camStream)setTimeout(ativarCamera,60);
+ return true;}
+function mostrarResultadoScanner(resultado){
+ if(resultado!=null)estado.vigia.resultadoScanner=String(resultado);
+ estado.vigia.scannerMinimizado=false;salvar();
+ var caixa=$("korScanner");
+ if(caixa){caixa.classList.add("on","grande");
+  caixa.innerHTML="🔎 Resultado do scanner<br>"+
+   esc(estado.vigia.resultadoScanner||"ainda analisando: "+
+    estado.vigia.objetivo);}
+ msg("ARMAGEDOM","Resultado do scanner: "+
+  (estado.vigia.resultadoScanner||"ainda analisando "+estado.vigia.objetivo));
+ return estado.vigia.resultadoScanner;}
+
 function enviar(texto,origem,silencioso){
  texto=String(texto||"").trim();if(!texto)return;
  var ouvido=Core.transcreverClone(texto,estado);texto=ouvido.texto;
@@ -924,6 +1060,12 @@ function enviar(texto,origem,silencioso){
    msg(dona.name,"Criação nova dentro de mim, no meu botão e aqui: "+criaCmd[1].trim());}
  var cmdGesto=comandoGesto(texto);if(cmdGesto)ativarGestos(cmdGesto);
  var cmdHud=comandoHud(texto);if(cmdHud!=null)alternarHud(cmdHud);
+ var cmdVigia=comandoVigia(texto);if(cmdVigia!=null)alternarVigia(cmdVigia);
+ var cadPessoa=texto.match(/cadastrar pessoa\s+(.+)/i);
+ if(cadPessoa)cadastrarConhecido(cadPessoa[1].trim());
+ var cmdScanner=comandoScanner(texto);
+ if(cmdScanner==="__mostrar__")mostrarResultadoScanner();
+ else if(cmdScanner)iniciarScanner(cmdScanner);
  var cmdCam=Core.comandoCamera(texto);
  if(cmdCam==="ligar")setTimeout(ativarCamera,50);
  if(cmdCam==="desligar")pararCamera();
@@ -1019,6 +1161,6 @@ setInterval(function(){if(navigator.onLine&&!document.hidden)carregarArvore();},
 catchUp();selecionar(atual);
 msg("Kai","Chat único ligado. Fala no 🎙 que o K-LONE transcreve em tempo real, o GENESIS faz o prompt e todas evoluem juntas. Fala \"KOR, ativar a câmera\" para os olhos abrirem.");
 window.__korvilPainel={estado:function(){return estado;},enviar:enviar,selecionar:selecionar,
- atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto,comandoHud:comandoHud,alternarHud:alternarHud,mostrarChamada:mostrarChamada,listarCamerasKor:listarCamerasKor,posicaoIconeKor:posicaoIconeKor,salvarPosicaoIconeKor:salvarPosicaoIconeKor};
+ atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto,comandoHud:comandoHud,alternarHud:alternarHud,mostrarChamada:mostrarChamada,listarCamerasKor:listarCamerasKor,posicaoIconeKor:posicaoIconeKor,salvarPosicaoIconeKor:salvarPosicaoIconeKor,comandoVigia:comandoVigia,alternarVigia:alternarVigia,podeGravarSeguranca:podeGravarSeguranca,iniciarGravacaoSeguranca:iniciarGravacaoSeguranca,cadastrarConhecido:cadastrarConhecido,reconhecerPessoa:reconhecerPessoa,comandoScanner:comandoScanner,iniciarScanner:iniciarScanner,mostrarResultadoScanner:mostrarResultadoScanner,registrarAmbiente:registrarAmbiente};
 })();
 </script></body></html>

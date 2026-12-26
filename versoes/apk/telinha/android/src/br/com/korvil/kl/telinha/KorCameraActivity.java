@@ -80,6 +80,8 @@ public class KorCameraActivity extends Activity {
     private LinearLayout camsCaixa;
     private Button bordinhaChamada;
     private String idForcado;
+    private TextView mira;
+    private TextView scannerCaixa;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
@@ -282,6 +284,48 @@ public class KorCameraActivity extends Activity {
             }
             return false;
         });
+        // V160 ARMAGEDOM vigia: mira bem transparente + scanner
+        // minimizado no canto superior direito.
+        mira = new TextView(this);
+        mira.setText("⌖");
+        mira.setTextColor(0x88F87171);
+        mira.setTextSize(34);
+        mira.setGravity(Gravity.CENTER);
+        mira.setVisibility(android.view.View.GONE);
+        FrameLayout.LayoutParams lpMira = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT);
+        raiz.addView(mira, lpMira);
+        scannerCaixa = new TextView(this);
+        scannerCaixa.setTextColor(0xFFFECACA);
+        scannerCaixa.setTextSize(10);
+        scannerCaixa.setBackgroundColor(0xCC02141D);
+        scannerCaixa.setPadding(Ui.dp(this, 6), Ui.dp(this, 6),
+                Ui.dp(this, 6), Ui.dp(this, 6));
+        scannerCaixa.setVisibility(android.view.View.GONE);
+        FrameLayout.LayoutParams lpScanner =
+                new FrameLayout.LayoutParams(Ui.dp(this, 110),
+                        FrameLayout.LayoutParams.WRAP_CONTENT);
+        lpScanner.gravity = Gravity.TOP | Gravity.END;
+        lpScanner.topMargin = Ui.dp(this, 44);
+        lpScanner.rightMargin = Ui.dp(this, 6);
+        raiz.addView(scannerCaixa, lpScanner);
+        scannerCaixa.setOnClickListener(v -> scannerCaixa.setText(
+                "Resultado do scanner: "
+                + getSharedPreferences("gestos_v67", MODE_PRIVATE)
+                        .getString("scanner_resultado",
+                                "ainda analisando")));
+        if (getIntent() != null
+                && getIntent().getBooleanExtra("vigia", false)) {
+            mira.setVisibility(android.view.View.VISIBLE);
+        }
+        String objetivoScanner = getIntent() != null
+                ? getIntent().getStringExtra("scanner") : null;
+        if (objetivoScanner != null && !objetivoScanner.isEmpty()) {
+            scannerCaixa.setText("🔎 procurando: " + objetivoScanner);
+            scannerCaixa.setVisibility(android.view.View.VISIBLE);
+            mira.setVisibility(android.view.View.VISIBLE);
+        }
         setContentView(raiz);
         previa.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override public void onSurfaceTextureAvailable(
@@ -447,6 +491,20 @@ public class KorCameraActivity extends Activity {
                 @Override public void onOpened(CameraDevice c) {
                     camera = c;
                     iniciarPrevia(null);
+                    // Gravacao de seguranca: so se ele aceitou a
+                    // configuracao propria; trecho curto local.
+                    if (getSharedPreferences("kor_camera", MODE_PRIVATE)
+                            .getBoolean("gravacao_seguranca", false)
+                            && !gravando) {
+                        agenda.postDelayed(() -> {
+                            if (!gravando) {
+                                alternarVideo();
+                                agenda.postDelayed(() -> {
+                                    if (gravando) alternarVideo();
+                                }, 10000);
+                            }
+                        }, 800);
+                    }
                 }
                 @Override public void onDisconnected(CameraDevice c) {
                     c.close(); camera = null;

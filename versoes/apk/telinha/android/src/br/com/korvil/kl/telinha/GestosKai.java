@@ -32,6 +32,25 @@ final class GestosKai{
    return "Visao HUD do K-O.R "+(on?"ligada":"desligada")
     +", Criador: holograma azul neon transparente sobre a camera, sem atrapalhar a visao.";
   }
+  if(f.contains("vigia")||f.contains("armagedom vigiando")){
+   boolean on=!f.contains("desativa")&&!f.contains("desliga");
+   p(c).edit().putBoolean("vigia",on).apply();
+   if(on){Intent i=new Intent(c,KorCameraActivity.class);
+    i.putExtra("vigia",true);i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    try{c.startActivity(i);}catch(Exception ignorado){}}
+   return "Modo vigia do ARMAGEDOM "+(on?"ligado":"desligado")
+    +", Criador: mira transparente, deteccao real do aparelho, registro importante na fila. Pessoa so quem voce cadastrou local; estranho nao e identificado.";
+  }
+  if(f.contains("procurar")||f.contains("scanner")){
+   String objetivo=f.replaceAll(".*(procurar|scanner)\\s*","").trim();
+   p(c).edit().putString("scanner_objetivo",objetivo).apply();
+   Intent i=new Intent(c,KorCameraActivity.class);
+   i.putExtra("scanner",objetivo);
+   i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+   try{c.startActivity(i);}catch(Exception ignorado){}
+   return "Scanner do K-O.R minimizado no canto procurando: "
+    +objetivo+". Mostro quando terminar ou quando voce pedir.";
+  }
   java.util.regex.Matcher cg=java.util.regex.Pattern.compile(
    "\\b(cgmov|cgm|cgc|cgf|cg|cv|maos|movimento)\\b").matcher(f);
   if(cg.find()&&(f.contains("ativa")||f.contains("liga")

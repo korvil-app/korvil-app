@@ -258,8 +258,19 @@ public class MainActivity extends Activity {
             // V160: configuracoes proprias do KORVIL por IA (slug).
             @android.webkit.JavascriptInterface public boolean registrarConfiguracao(
                     String ia, String nome, String valor) {
-                return ConfiguracoesProprias.registrar(
+                boolean ok = ConfiguracoesProprias.registrar(
                         MainActivity.this, ia, nome, valor);
+                // V160: gravacao de seguranca so apos ele aceitar a
+                // configuracao propria no painel.
+                String n = nome == null ? "" : nome.toLowerCase(
+                        java.util.Locale.ROOT);
+                if (ok && n.contains("grava")
+                        && n.contains("seguran")) {
+                    getSharedPreferences("kor_camera", MODE_PRIVATE)
+                            .edit().putBoolean("gravacao_seguranca", true)
+                            .apply();
+                }
+                return ok;
             }
             @android.webkit.JavascriptInterface public String configuracoesNativas(String ia) {
                 return ConfiguracoesProprias.listar(
