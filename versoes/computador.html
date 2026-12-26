@@ -6098,7 +6098,7 @@ body::before{border:0!important;border-left:6px solid rgba(0,229,255,.85)!import
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
      so Instalar/Atualizar + versao atual, como era antes; widget do
-     Kai mostrando: celular na esquerda, computador na direita.
+     Kai mostrando: celular e computador na direita, igual ao original.
      Uma versao so, muda so a visualizacao de cada aparelho. -->
 <style>
 #v162Barra,#v164Barra,#v165Barra,#v162Perm,#v165Perm,#v164Btn{display:none!important}
@@ -6131,7 +6131,7 @@ function aplicar(){
  var ver=document.querySelector('#cloneVerWrap .ver');
  if(ver)ver.textContent='V166';
  /* Widget do Kai fora da barra de baixo (nao fica em cima do botao
-    de permissao): celular na esquerda, computador na direita. */
+    de permissao): celular e computador na direita, igual ao original. */
  var kai=document.getElementById('kaiTab');
  if(kai){
   if(aparelho()==='computador'){
@@ -6140,8 +6140,8 @@ function aplicar(){
    kai.classList.remove('korvil-widget','korvil-widget-esq','korvil-widget-dir');
    kai.style.removeProperty('display'); /* sem mover: o bloco do PC poe o Kai no canto inferior direito, sem ciclo */
   }else{
-   kai.classList.add('korvil-widget','korvil-widget-esq');
-   kai.classList.remove('korvil-widget-dir');
+   kai.classList.add('korvil-widget','korvil-widget-dir');
+   kai.classList.remove('korvil-widget-esq');
    if(kai.parentNode!==document.body)document.body.appendChild(kai);
   }
  }
@@ -6377,5 +6377,83 @@ forcar();
 document.addEventListener('DOMContentLoaded',forcar);
 window.addEventListener('resize',forcar);
 [200,600,1200,2500,5000].forEach(function(t){setTimeout(forcar,t);});
+})();
+</script>
+
+<!-- KORVIL Kai so ele (dono): bolinha flutuante do Kai no canto inferior
+     DIREITO tambem no celular, igual ao original (bolha nativa: canto
+     inferior direito). Nenhuma outra IA aparece no icone/cabeca/nome do
+     Kai, nem por troca automatica nem por estado salvo; as outras so
+     ativam la embaixo quando ele chamar. -->
+<script>
+(function(){
+if(window.__korvilKaiSoEle)return;window.__korvilKaiSoEle=1;
+try{localStorage.removeItem('korvil-ia-chamada');}catch(e){}
+function ehCelular(){
+ var c=location.pathname||'';
+ if(/celular/.test(c))return true;
+ if(/computador/.test(c))return false;
+ var ua=navigator.userAgent||'';
+ if(/android|iphone|ipod/i.test(ua))return true;
+ return window.innerWidth<900;
+}
+var icoOriginal=null,headOriginal=null,aplicando=false;
+function guardarOriginal(){
+ var ico=document.getElementById('kaiTabIco');
+ if(ico&&ico.innerHTML&&!icoOriginal)icoOriginal=ico.innerHTML;
+ var head=document.getElementById('kaiHeadIco');
+ if(head&&head.innerHTML&&!headOriginal)headOriginal=head.innerHTML;
+}
+function soKai(){
+ if(aplicando)return;aplicando=true;
+ try{
+  try{localStorage.removeItem('korvil-ia-chamada');}catch(e){}
+  guardarOriginal();
+  var ico=document.getElementById('kaiTabIco');
+  if(ico&&icoOriginal&&ico.innerHTML!==icoOriginal)ico.innerHTML=icoOriginal;
+  var head=document.getElementById('kaiHeadIco');
+  if(head&&headOriginal&&head.innerHTML!==headOriginal)head.innerHTML=headOriginal;
+  var nome=document.querySelector('#kaiPanel .kai-head b');
+  if(nome&&nome.textContent!=='K-A.I')nome.textContent='K-A.I';
+  var st=document.getElementById('kaiStatus');
+  if(st&&st.textContent!=='IA geral do KORVIL')st.textContent='IA geral do KORVIL';
+  var kai=document.getElementById('kaiTab');
+  if(kai){
+   kai.setAttribute('aria-label','K-A.I');
+   if(ehCelular()){
+    kai.classList.remove('korvil-widget-esq','korvil-kai-pc');
+    kai.classList.add('korvil-widget','korvil-widget-dir');
+    if(kai.parentNode!==document.body)document.body.appendChild(kai);
+    kai.style.setProperty('position','fixed','important');
+    kai.style.setProperty('right','10px','important');
+    kai.style.setProperty('left','auto','important');
+    kai.style.setProperty('top','auto','important');
+    kai.style.setProperty('bottom','calc(var(--tabbar-h,62px) + 10px)','important');
+    kai.style.setProperty('transform','none','important');
+   }
+  }
+ }finally{aplicando=false;}
+}
+/* Chamar outra IA nao troca o Kai: ela so ativa la embaixo, quando ele
+   chamar; o icone/cabeca/nome seguem sendo so do Kai. */
+var chamadaAnterior=window.__korvilIaChamada;
+window.__korvilIaChamada=function(nome,chave,repo){
+ window.__korvilIaAtual={nome:nome,chave:chave,repo:repo};
+ try{localStorage.removeItem('korvil-ia-chamada');}catch(e){}
+ soKai();
+};
+soKai();
+document.addEventListener('DOMContentLoaded',soKai);
+window.addEventListener('resize',soKai);
+[200,600,1200,2500,5000].forEach(function(t){setTimeout(soKai,t);});
+if(window.MutationObserver){
+ var obs=new MutationObserver(function(){soKai();});
+ ['kaiTabIco','kaiHeadIco','kaiStatus'].forEach(function(id){
+  var e=document.getElementById(id);
+  if(e)obs.observe(e,{childList:true,characterData:true,subtree:true});
+ });
+ var nome=document.querySelector('#kaiPanel .kai-head b');
+ if(nome)obs.observe(nome,{childList:true,characterData:true,subtree:true});
+}
 })();
 </script>
