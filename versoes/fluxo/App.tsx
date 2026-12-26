@@ -40,7 +40,8 @@ import { lerRegistroLocal, mapaParaConnect, podePassarDireto } from "./permissoe
 import {
   AgendaPrioridadeDono, FilaOffline, caminhoCascata, compactarCascata,
   deveConfirmar, enviarFlash, faseDoMes, mensagemConfirmacaoHora,
-  conexoesComChave, omegaPodeEntrar, prioridadeCascata, type RegistroCiclo,
+  conexoesComChave, omegaPodeEntrar, prioridadeCascata, registroCriacao,
+  registroSentido, type RegistroCiclo,
 } from "./calendario-cascata";
 import "./index.css";
 
@@ -1018,11 +1019,42 @@ export default function App() {
       };
       void registrarDiario("correcao", `${state.ultimaConsultaRef} ${correcao}`);
     }
+    // Criações de tudo em cascata: a criação do palco (árvore, imagem,
+    // pé, função, tudo) e os sentidos — K-LONE ouvindo a voz/palavras
+    // dele, K-O.R vendo — viram registros compactados com código K,
+    // todos ao mesmo tempo, cada um com sua prioridade.
+    const agoraIso = new Date().toISOString();
+    const registrosCriacao: RegistroCiclo[] = [
+      registroCriacao({
+        id: execution.id, at: agoraIso, ia: execution.iaName,
+        titulo: execution.title, tipo: execution.kind,
+        pedido: palavra || text, sentidos: mista.sentidos,
+      }),
+      ...(palavra ? [registroSentido({
+        id: `${execution.id}-ouvido`, at: agoraIso, sentido: "ouvido" as const,
+        descricao: palavra,
+      })] : []),
+      ...anexos
+        .filter((a) => a.kind === "foto" || a.kind === "video")
+        .map((a) => registroSentido({
+          id: `${execution.id}-visao-${a.id}`, at: agoraIso, sentido: "visao" as const,
+          descricao: descreverAnexo(a),
+        })),
+      ...anexos
+        .filter((a) => a.kind === "audio")
+        .map((a) => registroSentido({
+          id: `${execution.id}-ouvido-${a.id}`, at: agoraIso, sentido: "ouvido" as const,
+          descricao: descreverAnexo(a),
+        })),
+    ];
+    for (const r of registrosCriacao) filaCascataRef.current!.enfileirar(r);
     state = {
       ...state,
       ultimaConsultaRef: consultaSemente?.primeiraRef ?? state.ultimaConsultaRef,
       executions: [execution, ...state.executions].slice(0, 20),
-      log: addLog(state, `Executado no palco por ${execution.iaName}: ${execution.title}`),
+      cascataRegistros: [...state.cascataRegistros, ...registrosCriacao].slice(-600),
+      cascataFila: filaCascataRef.current!.pendentes(),
+      log: addLog(state, `Executado no palco por ${execution.iaName}: ${execution.title} · criação em cascata compactada com código K`),
     };
     setFluxo(state);
     void registrarDiario("entrada", palavra || text.slice(0, 120));

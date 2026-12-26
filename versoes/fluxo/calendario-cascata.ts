@@ -395,3 +395,52 @@ export function conexoesComChave<T extends ConexaoChave>(entradas: T[]): T[] {
 export function omegaEntraEm(entradas: ConexaoChave[], id: string): boolean {
   return conexoesComChave(entradas).some((e) => e.id === id);
 }
+
+/** Criações de tudo em cascata: criar árvore, imagem, pé, função de
+ *  funcionar, tudo de tudo — cada criação vira registro do calendário e
+ *  compacta com código K junto dos ciclos, sem perder nada. Quem ouve é
+ *  o K-LONE (reconhecimento da voz/palavras do dono), quem vê é o K-O.R
+ *  (visão); todos funcionando ao mesmo tempo, cada um com suas
+ *  prioridades: dono 0, sentidos/pernas/pés 1, demais IAs 2. */
+export const PRIORIDADES_SENTIDOS: Record<string, { ia: string; prioridade: number; papel: string }> = {
+  ouvido: { ia: "K-LONE", prioridade: 1, papel: "ouve e reconhece a voz/palavras do dono" },
+  visao: { ia: "K-O.R", prioridade: 1, papel: "vê pela câmera e reconhece imagem/ambiente" },
+};
+
+export function registroCriacao(args: {
+  id: string; at: string; ia: string; titulo: string; tipo: string;
+  pedido?: string; sentidos?: string[];
+}): RegistroCiclo {
+  return {
+    id: args.id,
+    at: args.at,
+    ia: args.ia,
+    prioridade: 0, // criação pedida pelo dono: na frente
+    resumo: `criação em cascata: ${args.titulo}`,
+    dados: {
+      raw: (args.pedido ?? args.titulo).slice(0, 2000),
+      tipo: args.tipo, criacao: args.titulo,
+      sentidos: args.sentidos ?? [],
+      pasta: caminhoCascata(args.at).minuto,
+      fase: caminhoCascata(args.at).faseNome,
+    },
+  };
+}
+
+export function registroSentido(args: {
+  id: string; at: string; sentido: "ouvido" | "visao"; descricao: string;
+}): RegistroCiclo {
+  const dono = PRIORIDADES_SENTIDOS[args.sentido];
+  return {
+    id: args.id,
+    at: args.at,
+    ia: dono.ia,
+    prioridade: dono.prioridade,
+    resumo: `${dono.ia} ${dono.papel}: ${args.descricao}`.slice(0, 200),
+    dados: {
+      raw: args.descricao.slice(0, 2000), sentido: args.sentido,
+      pasta: caminhoCascata(args.at).minuto,
+      fase: caminhoCascata(args.at).faseNome,
+    },
+  };
+}
