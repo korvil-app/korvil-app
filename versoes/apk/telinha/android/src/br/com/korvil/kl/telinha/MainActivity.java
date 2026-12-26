@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setDatabaseEnabled(true);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT); // V109: index sempre novo do repo, sem cache velho prendendo na versao anterior
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE); // V165: sem cache velho prendendo na tela anterior (aviso/permissoes nao apareciam)
         s.setTextZoom(100);
         web.setBackgroundColor(Ui.PRETO);
         web.setWebViewClient(new WebViewClient() {
@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
                     tentouReserva = true;
                     if (status != null) status.setText(
                             "Carregando o index KORVIL…");
-                    v.loadUrl(INDEX_URL);
+                    v.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
                 } else {
                     // Sem internet: Kai offline, mesmas caixas de
                     // API e mesmo cofre de chaves do online.
@@ -407,7 +407,7 @@ public class MainActivity extends Activity {
         status.setOnClickListener(v -> {
             tentouReserva = false;
             status.setText("Carregando o index KORVIL…");
-            web.loadUrl(INDEX_URL);
+            web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
         });
         raiz.addView(status, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -475,7 +475,7 @@ public class MainActivity extends Activity {
         // V148 leve: sem no-cache a cada abertura (baixava o index
         // inteiro e travava). Cache do WebView + atualizacao pelo
         // Atualizador quando houver versao nova no Wi-Fi.
-        if (estado == null) { web.loadUrl(INDEX_URL); }
+        if (estado == null) { web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis()); }
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
@@ -731,7 +731,7 @@ public class MainActivity extends Activity {
                 // (travava o app/celular); so carrega se estiver vazio.
                 // Atualizacao nova entra pelo Atualizador, sem cache.
                 tentouReserva = false;
-                web.loadUrl(INDEX_URL);
+                web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
             }
             jaAbriu = true;
             web.invalidate();

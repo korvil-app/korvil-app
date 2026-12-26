@@ -13,7 +13,7 @@
  "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
  "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
  "migracao_unica": "Assinatura diferente da instalada: troca unica guiada no setup V97. Assinatura universal movel clonavel, nenhuma fixa. Da V97 em diante atualiza por cima.",
- "conteudo_versionCode": 156,
+ "conteudo_versionCode": 165,
  "nativo_versionCode": 154,
  "exige_apk_novo": true
 }

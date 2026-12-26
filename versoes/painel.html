@@ -2097,3 +2097,89 @@ else iniciar();
 })();
 </script>
 </body></html>
+<!-- V165: aviso + permissoes SEMPRE ao abrir, sem depender de ponte
+     da versao instalada nem de "ja visto". Corrige: V162 so pedia
+     permissoes se conteudo<=162 (nunca, conteudo so sobe) e V164 so
+     mostrava aviso se a ponte versaoInstalada existisse. -->
+<style>
+#v165Barra{position:fixed;left:8px;right:8px;top:8px;z-index:2147483000;background:rgba(3,20,29,.98);border:2px solid #22c8f2;border-radius:12px;color:#dffaff;padding:12px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.65)}
+#v165Barra b{color:#22c8f2}
+#v165Barra button,#v165Perm button{background:#07303f;color:#dffaff;border:1px solid #22c8f2;border-radius:8px;padding:9px 12px;margin:8px 8px 0 0;cursor:pointer;font:14px system-ui,sans-serif}
+#v165Barra .principal{background:#0b5a73;font-weight:800}
+#v165Perm{position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483001;background:rgba(3,20,29,.98);border:2px solid #ffd970;border-radius:12px;color:#fff7dd;padding:12px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.65)}
+#v165Perm b{color:#ffd970}
+</style>
+<script>
+(function(){
+"use strict";
+var VERSAO=165, CH="korvil:v165:permissoes";
+function ler(){try{return JSON.parse(localStorage.getItem(CH)||"{}");}catch(e){return{};}}
+function gravar(v){try{localStorage.setItem(CH,JSON.stringify(v));}catch(e){}}
+var PERMISSOES=[
+ {id:"camera",nome:"Câmera do K-O.R",explica:"Olhos dele: câmera em tela cheia, HUD, scanner e vigia. Só quando você abrir a câmera.",
+  pedir:function(){return navigator.mediaDevices.getUserMedia({video:true}).then(function(s){s.getTracks().forEach(function(t){t.stop();});});}},
+ {id:"microfone",nome:"Microfone (K-LONE/K-ONVERSA)",explica:"Ele ouve você falar, transcreve em tempo real e executa. Indicador do aparelho fica visível.",
+  pedir:function(){return navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop();});});}},
+ {id:"localizacao",nome:"Localização",explica:"Radar do ARMAGEDOM, foto com lugar e memória de onde você está.",
+  pedir:function(){return new Promise(function(res,rej){if(!navigator.geolocation)return rej(new Error("sem"));navigator.geolocation.getCurrentPosition(function(){res();},rej,{timeout:10000});});}},
+ {id:"notificacoes",nome:"Notificações",explica:"Avisos de evolução, radar e chamada, agrupados para não atrapalhar.",
+  pedir:function(){if(!("Notification" in window))return Promise.reject(new Error("sem"));return Notification.requestPermission().then(function(p){if(p!=="granted")throw new Error(p);});}},
+ {id:"sobreposicao",nome:"Aparecer sobre outros aplicativos",explica:"Ícone do Kai e borda neon fora do aplicativo. Permissão nativa: a tela do Android pede ao ativar no aplicativo instalado.",nativa:true},
+ {id:"papelParede",nome:"Papel de parede e cores (K-EDITOR)",explica:"Ele troca fundo e cores do celular do seu jeito, pelo aplicativo instalado.",nativa:true}
+];
+function pendentes(forcar){var f=ler();return PERMISSOES.filter(function(p){
+  if(f[p.id]==="aceita")return false; if(!forcar&&f[p.id])return false; return true;});}
+function mostrarPermissoes(forcar){
+  if(document.getElementById("v165Perm"))return;
+  var fila=pendentes(forcar);
+  if(!fila.length){if(forcar)alert("Permissões já decididas. Nada pendente.");return;}
+  var i=0,caixa=document.createElement("div");caixa.id="v165Perm";
+  document.body.appendChild(caixa);
+  function passo(){
+    if(i>=fila.length){caixa.remove();return;}
+    var p=fila[i];
+    caixa.innerHTML="<b>Permissão "+(i+1)+" de "+fila.length+" — "+p.nome+"</b><br>"+p.explica+"<br>";
+    var aceitar=document.createElement("button");aceitar.textContent="Aceitar";
+    var recusar=document.createElement("button");recusar.textContent="Recusar";
+    var pular=document.createElement("button");pular.textContent="Pular por agora";
+    function decidir(v){var f=ler();f[p.id]=v;gravar(f);i++;passo();}
+    aceitar.onclick=function(){
+      if(p.nativa){try{if(window.KorvilApp&&KorvilApp.pedirPermissao)KorvilApp.pedirPermissao(p.id);}catch(e){}
+        decidir("aceita");return;}
+      aceitar.disabled=true;aceitar.textContent="Pedindo ao aparelho…";
+      p.pedir().then(function(){decidir("aceita");}).catch(function(){decidir("recusada-aparelho");});};
+    recusar.onclick=function(){decidir("recusada");};
+    pular.onclick=function(){i++;passo();};
+    caixa.appendChild(aceitar);caixa.appendChild(recusar);caixa.appendChild(pular);
+  }
+  passo();
+}
+function mostrarAviso(){
+  if(document.getElementById("v165Barra"))return;
+  var aparelho=0;
+  try{if(window.KorvilApp&&KorvilApp.versaoInstalada)aparelho=parseInt(KorvilApp.versaoInstalada(),10)||0;}catch(e){}
+  var b=document.createElement("div");b.id="v165Barra";
+  b.innerHTML="<b>Atualização V"+VERSAO+" por cima do aplicativo instalado</b><br>"+
+   (aparelho?"Seu aplicativo instalado é a V"+aparelho+". ":"")+
+   "Sem desinstalar e sem perder nada: dados, configurações e cofre ficam. "+
+   "Você confirma a instalação na tela do Android — nada instala escondido.<br>";
+  var btn=document.createElement("button");btn.className="principal";
+  btn.textContent="Atualizar agora por cima";
+  btn.onclick=function(){
+    try{if(window.KorvilApp&&KorvilApp.atualizarApp)KorvilApp.atualizarApp();}catch(e){}
+    location.href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1";};
+  var perm=document.createElement("button");perm.textContent="Permissões novas";
+  perm.onclick=function(){mostrarPermissoes(true);};
+  var fechar=document.createElement("button");fechar.textContent="Fechar por agora";
+  fechar.onclick=function(){b.remove();};
+  b.appendChild(btn);b.appendChild(perm);b.appendChild(fechar);
+  document.body.appendChild(b);
+}
+window.__korvilV165={versao:VERSAO,mostrarAviso:mostrarAviso,
+  mostrarPermissoes:mostrarPermissoes,pendentes:function(){return pendentes(false).length;}};
+function iniciar(){mostrarAviso();
+  setTimeout(function(){mostrarPermissoes(false);},800);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);
+else iniciar();
+})();
+</script>

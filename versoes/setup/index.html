@@ -46,7 +46,25 @@ fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.j
 if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){
  if(apps&&apps.length)btn.textContent='📱 Celular original — Atualizar';}).catch(function(){});}
 var preparando=false;
-async function preparar(){mostrar('Abrindo o KORVIL ja instalado, atualizado por cima, sem baixar e sem desinstalar.');location.href='../index.html';}
+async function preparar(){
+ /* V165: instala por cima de verdade com o APK que ja existe no repo
+    (korvil-v154.apk.b64), mesmo vindo da versao antiga instalada.
+    Antes isto so abria o index e nada instalava. */
+ mostrar('Baixando o KORVIL para atualizar por cima do instalado, sem desinstalar e sem perder nada…');
+ try{
+  var r=await fetch('../apk/telinha/korvil-v154.apk.b64?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  var b64=(await r.text()).replace(/\s/g,'');
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+  var a=document.createElement('a');a.href=url;a.download='korvil-v154.apk';
+  document.body.appendChild(a);a.click();a.remove();
+  mostrar('Baixou o korvil-v154.apk. Toca no arquivo baixado e confirma ATUALIZAR por cima do KORVIL instalado — sem desinstalar, dados e cofre ficam. Depois abre o KORVIL: o aviso e as permissões novas aparecem na tela.');
+ }catch(e){
+  mostrar('Não consegui baixar agora ('+e.message+'). Confere a internet e toca de novo em Celular original — Instalar / Atualizar.');
+ }
+}
 if(new URLSearchParams(location.search).get('instalar')==='1')preparar();
 btn.addEventListener('click',function(){
  mostrar('Abrindo o KORVIL…');
