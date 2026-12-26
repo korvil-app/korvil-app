@@ -6207,3 +6207,55 @@ document.addEventListener('DOMContentLoaded',aplicar);
 setTimeout(aplicar,350);setTimeout(aplicar,1600);
 })();
 </script>
+
+<!-- KORVIL lado certo do dono (original v50/v60/v70: icone circular do
+     Kai no direito inferior, caixa de chat no lado direito). Nada
+     sobrescreve: deteccao por largura (PC com toque nao vira celular)
+     + posicao forcada no elemento. Sem mostrar o que ele nao pediu. -->
+<style>
+#kaiApiBar,#kaiCfg,#kaiCfgBtn{display:none!important}
+</style>
+<script>
+(function(){
+if(window.__korvilLadoDireito)return;window.__korvilLadoDireito=1;
+function ehPc(){
+ var c=location.pathname||'';
+ if(/computador/.test(c))return true;
+ if(/celular/.test(c))return false;
+ var ua=navigator.userAgent||'';
+ if(/android|iphone|ipod/i.test(ua))return false;
+ return window.innerWidth>=900;
+}
+function forcar(){
+ if(!ehPc())return;
+ document.documentElement.classList.add('korvil-pc');
+ document.documentElement.classList.remove('korvil-celular');
+ var kai=document.getElementById('kaiTab');
+ if(kai){
+  kai.classList.remove('korvil-widget','korvil-widget-esq','korvil-widget-dir');
+  kai.classList.add('korvil-kai-pc');
+  if(kai.parentNode!==document.body)document.body.appendChild(kai);
+  kai.style.setProperty('position','fixed','important');
+  kai.style.setProperty('right','12px','important');
+  kai.style.setProperty('left','auto','important');
+  kai.style.setProperty('top','auto','important');
+  kai.style.setProperty('bottom','calc(var(--tabbar-h,62px) + 10px)','important');
+  kai.style.setProperty('transform','none','important');
+ }
+ var panel=document.getElementById('kaiPanel');
+ if(panel){
+  panel.style.setProperty('right','12px','important');
+  panel.style.setProperty('left','auto','important');
+ }
+ var win=document.getElementById('korvilWinBtn');
+ if(win){
+  win.style.setProperty('right','12px','important');
+  win.style.setProperty('left','auto','important');
+ }
+}
+forcar();
+document.addEventListener('DOMContentLoaded',forcar);
+window.addEventListener('resize',forcar);
+[200,600,1200,2500,5000].forEach(function(t){setTimeout(forcar,t);});
+})();
+</script>

@@ -217,14 +217,14 @@
      tela certa do Android, ou chama a ponte do aplicativo instalado. */
   var NATIVAS = [
     { id: "sobreposicao", nome: "Aparecer sobre outros aplicativos (ícone do Kai e borda neon)",
-      intent: "intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end" },
-    { id: "acessibilidade", nome: "Acessibilidade (Kai enxergar e agir nas telas)",
-      intent: "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end" }
+      intent: "intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;end" }
   ];
 
   function estadoDe(p) {
     var guardado = ler()[p.id];
     if (guardado && guardado.estado === "aceita") return Promise.resolve("aceita");
+    /* Uma vez so: se ja foi pedido (aceito ou negado), nao volta a
+       pedir sozinho nem reabre o pop-up em loop. */
     var real = p.estadoReal ? p.estadoReal()
       : (navigator.permissions && navigator.permissions.query
         ? navigator.permissions.query({ name: p.consulta }).then(function (r) {
@@ -232,7 +232,8 @@
           }).catch(function () { return "falta"; })
         : Promise.resolve("falta"));
     return real.then(function (e) {
-      if (e === "aceita") registrar(p.id, "aceita");
+      if (e === "aceita") { registrar(p.id, "aceita"); return e; }
+      if (guardado) return guardado.estado === "negada" ? "negada" : "aceita";
       if (e === "negada") registrar(p.id, "negada");
       return e;
     });
@@ -332,7 +333,7 @@
         }).then(function () { return passo(i + 1); });
       }
       function fim() {
-        try { localStorage.removeItem(CH_ADIADO); } catch (e) {}
+        try { localStorage.setItem(CH_ADIADO, assinatura(PERMISSOES)); } catch (e) {}
         var html = "<b style='color:#22c8f2'>Ativação terminada</b><br>";
         if (feitos.length) html += "Ativado: " + feitos.join("; ") + ".<br>";
         if (falhos.length) html += "Não ativado: " + falhos.join("; ") +
@@ -362,6 +363,7 @@
               registrar(n.id, "aceita");
               b.textContent = "Registrado — nao pede de novo";
               b.disabled = true;
+              setTimeout(function () { d.remove(); }, 400);
               try {
                 if (window.KorvilApp && KorvilApp.pedirPermissao) { KorvilApp.pedirPermissao(n.id); return; }
               } catch (e) {}
