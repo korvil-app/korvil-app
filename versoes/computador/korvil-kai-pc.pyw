@@ -3258,6 +3258,11 @@ class KaiPC:
                                creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         except Exception: pass
     INDEX_URL="https://korvil-app.github.io/korvil-app/versoes/index.html"  # index unico original, igual APK/espelho
+    FLUXO_URL="https://korvil-app.github.io/korvil-app/versoes/fluxo/"  # index separado so do FLUXO
+    def abrir_fluxo(self):
+        """Clique no widget (tela nativa do Windows) abre a tela do FLUXO."""
+        try: webbrowser.open(self.FLUXO_URL)
+        except Exception: pass
     def abrir_janela_app(self):
         """Abre o index original unico (mesmo do celular), sem mudar
         nada e sem janela inventada. Dentro do index: sem bordas,
@@ -3468,11 +3473,13 @@ class KaiPC:
         except Exception: pass
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         w,h,x,y=_widget_geometria(self.config,sw,sh)
+        x,y=max(8,sw-w-16),16  # sempre lado direito superior da tela nativa
         win.geometry(f"{w}x{h}+{x}+{y}"); win.minsize(260,200)
         topo=tk.Frame(win,bg="#0b0018",cursor="fleur"); topo.pack(fill="x")
         rot_titulo=tk.Label(topo,text="⚡ K-A.I — Evoluções",bg="#0b0018",
             fg="#00f5d4",font=("Segoe UI",11,"bold"),cursor="fleur")
         rot_titulo.pack(side="left",padx=8,pady=5)
+        tk.Button(topo,text="◉ FLUXO",command=self.abrir_fluxo,bg="#02182E",fg="#00f5d4",relief="flat",padx=8,cursor="hand2",font=("Segoe UI",9,"bold")).pack(side="left",padx=4,pady=4)
         tk.Button(topo,text="✕",command=lambda:self.fechar_widget(desativar=True),
             bg="#5c0a0a",fg="#ffffff",relief="flat",padx=8).pack(side="right",padx=4,pady=4)
         tk.Button(topo,text="—",command=lambda:(setattr(self,"_widget_escondido",True),win.withdraw()),bg="#1a0533",
@@ -3515,7 +3522,7 @@ class KaiPC:
         self._widget_lista_chave=None
         rodape=tk.Frame(win,bg="#050b14"); rodape.pack(fill="x",padx=10,pady=(0,6))
         self._widget_rodape=rodape
-        tk.Label(rodape,text="Clique: Evoluções · arraste o topo p/ mover",
+        tk.Label(rodape,text="Clique: abre o FLUXO · arraste o topo p/ mover",
             bg="#050b14",fg="#8f86b8",font=("Segoe UI",8)).pack(side="left")
         grip=tk.Label(rodape,text="↘",bg="#050b14",fg="#00e5ff",
             font=("Segoe UI",11,"bold"),cursor="sizing")
@@ -3529,7 +3536,7 @@ class KaiPC:
         grip.bind("<ButtonPress-1>",_gdown); grip.bind("<B1-Motion>",_gmove)
         grip.bind("<ButtonRelease-1>",_gup)
         for alvo in (rot_modo,rot_tarefas,faixa):
-            alvo.bind("<ButtonRelease-1>",lambda e:self._alternar_widget_expandido())
+            alvo.bind("<ButtonRelease-1>",lambda e:self.abrir_fluxo())
             alvo.configure(cursor="hand2")
         geo={"timer":None}
         def salvar_geo(_e=None):
