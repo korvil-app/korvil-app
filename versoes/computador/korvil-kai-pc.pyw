@@ -5876,6 +5876,59 @@ class KaiPC:
 
 
 _MUTEX_KORVIL=None
+# ---------- Auto-atualizacao direta do repositorio ao abrir ----------
+# O dono nao quer ficar baixando toda vez: ao abrir, o programa baixa
+# a versao nova dele mesmo do repositorio, substitui a copia local e
+# reinicia se mudou. Sem internet ou com arquivo invalido, abre a
+# copia local normalmente (bordas/widget/Kai nao dependem disso).
+URL_PROGRAMA_PC = ("https://raw.githubusercontent.com/korvil-app/"
+                   "korvil-app/main/versoes/computador/korvil-kai-pc.pyw")
+
+def _auto_atualizar_do_repositorio():
+    """True se baixou versao nova, trocou a copia local e reiniciou."""
+    if "--pos-atualizacao" in sys.argv or "--sem-auto-atualizar" in sys.argv:
+        return False
+    if os.environ.get("KORVIL_SEM_AUTO_ATUALIZAR") == "1":
+        return False
+    try:
+        atual = Path(__file__).resolve()
+        if atual.suffix.lower() != ".pyw":
+            return False
+        url = URL_PROGRAMA_PC + "?t=" + str(int(time.time()))
+        req = urllib.request.Request(
+            url, headers={"User-Agent": f"KORVIL-PC-v{VERSION_CODE}",
+                          "Cache-Control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            novo = r.read()
+        if len(novo) < 100000:
+            return False
+        texto = novo.decode("utf-8")
+        # So troca por programa valido e completo do KORVIL PC.
+        compile(texto, "korvil-kai-pc.pyw", "exec")
+        for marcador in ("VERSION_CODE", "FLUXO_URL", "bordas_neon"):
+            if marcador not in texto:
+                return False
+        def _hash(dados):
+            return hashlib.sha256(dados.replace(b"\r\n", b"\n")).hexdigest()
+        if _hash(novo) == _hash(atual.read_bytes()):
+            return False  # ja e a versao do repositorio
+        copia = atual.with_name(
+            f"korvil-kai-pc-anterior-{datetime.now():%Y%m%d-%H%M%S}.pyw")
+        shutil.copyfile(atual, copia)  # antiga guardada ao lado
+        tmp = atual.with_name("korvil-kai-pc-novo.pyw")
+        tmp.write_bytes(novo)
+        tmp.replace(atual)  # troca so o programa; config/cofre ficam
+        exe = Path(sys.executable or "pythonw")
+        if exe.name.lower() == "python.exe" and (exe.parent / "pythonw.exe").exists():
+            exe = exe.parent / "pythonw.exe"
+        args = [a for a in sys.argv[1:] if a != "--pos-atualizacao"]
+        subprocess.Popen([str(exe), str(atual)] + args + ["--pos-atualizacao"],
+                         cwd=str(atual.parent))
+        return True
+    except Exception:
+        return False  # offline/erro: abre a copia local, sem travar
+
+
 def _instancia_unica():
     """True se esta e a unica instancia. Segunda abertura nao
     duplica bordas/widget/icone; com --app, abre o index."""
@@ -5895,7 +5948,10 @@ def _instancia_unica():
         return True
 
 def main():
-    if not _instancia_unica():
+    _ja_aberto = not _instancia_unica()
+    if not _ja_aberto and _auto_atualizar_do_repositorio():
+        return 0  # versao nova ja reiniciou; esta copia antiga fecha
+    if _ja_aberto:
         if "--app" in sys.argv:
             # App ja aberto: icone KORVIL abre o index original.
             import shutil as _sh
