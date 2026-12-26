@@ -776,3 +776,135 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ligar);
   else ligar();
 })();
+
+/* KORVIL — Configurações especiais: Ativar Box (TV Box / rede Cosmos).
+   Verdade sem inventar: esta página não enxerga a tela da TV Box
+   sozinha. O que ela faz de verdade: pede a permissão que o aparelho
+   oferece (notificação, uma vez só), procura a interface da Box pelo
+   endereço dela na rede local que o dono informar (ou poucos
+   endereços comuns, só depois que ele tocar em Ativar Box), mostra
+   achou/não achou com o resultado real da tentativa e abre a
+   interface dela quando ela responde. Sem varredura agressiva. */
+(function () {
+  "use strict";
+  if (window.__korvilBox) return;
+  window.__korvilBox = true;
+  var CH_BOX = "korvil:box:endereco";
+  function salvo() { try { return localStorage.getItem(CH_BOX) || ""; } catch (e) { return ""; } }
+  function guardar(v) { try { v ? localStorage.setItem(CH_BOX, v) : localStorage.removeItem(CH_BOX); } catch (e) {} }
+  function normalizar(v) {
+    v = String(v || "").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+    return /^[a-zA-Z0-9.\-]+(:\d{1,5})?$/.test(v) ? v : "";
+  }
+  function tentar(endereco, ms) {
+    /* Tentativa real e curta: se a Box responder qualquer coisa na
+       rede local, o pedido termina; se não houver nada, estoura o
+       tempo. Página segura (https) pode barrar endereço http local —
+       isso também é mostrado como não achou, sem fingir. */
+    return new Promise(function (res) {
+      var pronto = false;
+      var fim = function (ok) { if (!pronto) { pronto = true; res(ok); } };
+      try {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var t = setTimeout(function () { try { ctrl && ctrl.abort(); } catch (e) {} fim(false); }, ms || 2500);
+        fetch("http://" + endereco + "/", { mode: "no-cors", cache: "no-store",
+          signal: ctrl ? ctrl.signal : undefined })
+          .then(function () { clearTimeout(t); fim(true); })
+          .catch(function () { clearTimeout(t); fim(false); });
+      } catch (e) { fim(false); }
+    });
+  }
+  function montar(painel) {
+    if (!painel || document.getElementById("korvilBoxCard")) return;
+    var card = document.createElement("div");
+    card.className = "card"; card.id = "korvilBoxCard";
+    card.innerHTML =
+      "<h3>Configurações especiais — Ativar Box</h3>" +
+      "<div class=\"sub\">TV Box como ponto da rede Cosmos. O app não vê a tela " +
+      "da Box sozinho: aqui ele pede a permissão, procura a interface dela na " +
+      "sua rede e abre quando ela responder. Celular e Box precisam estar no " +
+      "mesmo Wi-Fi.</div>" +
+      "<label>Endereço da Box na rede (IP ou nome, se souber)</label>" +
+      "<input id=\"korvilBoxEndereco\" type=\"text\" inputmode=\"url\" " +
+      "placeholder=\"ex.: 192.168.0.10\" value=\"" + salvo().replace(/"/g, "") + "\" " +
+      "style=\"width:100%;padding:9px;border-radius:10px;border:1px solid #0e7fd6;" +
+      "background:rgba(5,11,20,.88);color:inherit;font:600 13px system-ui\">" +
+      "<div><button type=\"button\" id=\"korvilBoxAtivar\">Ativar Box</button>" +
+      "<button type=\"button\" id=\"korvilBoxAbrir\">Abrir interface da Box</button>" +
+      "<button type=\"button\" id=\"korvilBoxEsquecer\">Esquecer endereço</button></div>" +
+      "<div class=\"sub\" id=\"korvilBoxEstado\" role=\"status\">" +
+      (salvo() ? "Endereço guardado neste aparelho: " + salvo() +
+        ". Toque em Ativar Box para procurar de novo."
+        : "Toque em Ativar Box: ele pede a permissão e procura a Box.") +
+      "</div>";
+    painel.appendChild(card);
+    var estado = card.querySelector("#korvilBoxEstado");
+    var campo = card.querySelector("#korvilBoxEndereco");
+    function dizer(t) { estado.textContent = t; }
+    card.querySelector("#korvilBoxEsquecer").addEventListener("click", function () {
+      guardar(""); campo.value = ""; dizer("Endereço esquecido neste aparelho.");
+    });
+    card.querySelector("#korvilBoxAbrir").addEventListener("click", function () {
+      var e = normalizar(campo.value) || salvo();
+      if (!e) { dizer("Primeiro toque em Ativar Box ou escreva o endereço dela."); return; }
+      dizer("Abrindo a interface da Box em http://" + e + " …");
+      window.open("http://" + e + "/", "_blank");
+    });
+    card.querySelector("#korvilBoxAtivar").addEventListener("click", function () {
+      var informado = normalizar(campo.value);
+      if (campo.value.trim() && !informado) {
+        dizer("Esse endereço não parece válido. Use só o IP ou nome, ex.: 192.168.0.10");
+        return;
+      }
+      dizer("Pedindo permissão e procurando a Box na sua rede…");
+      var permissao = Promise.resolve();
+      try {
+        if (window.KorvilApp && KorvilApp.pedirPermissao) KorvilApp.pedirPermissao("box");
+      } catch (e) {}
+      if ("Notification" in window && Notification.permission === "default") {
+        permissao = Notification.requestPermission().catch(function () {});
+      }
+      permissao.then(function () {
+        var candidatos = informado ? [informado]
+          : ["192.168.0.10", "192.168.1.10", "192.168.0.100",
+             "192.168.1.100", "android.local", "tvbox.local"];
+        var i = 0;
+        (function proximo() {
+          if (i >= candidatos.length) {
+            dizer("Não achei a Box agora. Confira: Box ligada na tomada, celular " +
+              "no mesmo Wi-Fi dela, e escreva o IP dela aqui em cima se souber " +
+              "(aparece nas configurações de rede da Box). Depois toque em " +
+              "Ativar Box de novo.");
+            return;
+          }
+          var e = candidatos[i++];
+          dizer("Procurando a Box em " + e + " …");
+          tentar(e).then(function (ok) {
+            if (!ok) { proximo(); return; }
+            guardar(e); campo.value = e;
+            dizer("Achei a Box em " + e + " e guardei o endereço neste aparelho. " +
+              "Toque em Abrir interface da Box para entrar nela.");
+            try {
+              if ("Notification" in window && Notification.permission === "granted")
+                new Notification("KORVIL — Box encontrada", { body: e, tag: "korvil-box" });
+            } catch (err) {}
+          });
+        })();
+      });
+    });
+  }
+  function vigiar() {
+    var painel = document.getElementById("v139Cfg");
+    if (painel) montar(painel);
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", vigiar);
+  else vigiar();
+  /* As Configurações trocam o conteúdo por dentro; recoloca o card
+     sempre que ele sumir, sem mudar o resto do layout. */
+  try {
+    new MutationObserver(function () { vigiar(); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  window.KorvilBox = { montar: vigiar, endereco: salvo };
+})();
