@@ -506,3 +506,69 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
+
+/* KORVIL V166 sem travas de cache (correcao do dono): para todo mundo,
+   todo lugar. Service worker novo assume na hora, caches antigos
+   apagados, conteudo rede-primeiro com carimbo, versao exibida e a
+   atual. Nada de ficar preso na versao antiga e baguncada. */
+(function () {
+  "use strict";
+  if (window.__korvilSemTravaCache) return;
+  window.__korvilSemTravaCache = 1;
+  var VERSAO_ATUAL = "V166";
+
+  function rotuloVersao() {
+    try {
+      var ver = document.querySelector("#cloneVerWrap .ver");
+      if (ver && ver.textContent !== VERSAO_ATUAL) ver.textContent = VERSAO_ATUAL;
+    } catch (e) {}
+  }
+
+  function limparCachesAntigos() {
+    if (!window.caches || !caches.keys) return Promise.resolve();
+    return caches.keys().then(function (ks) {
+      return Promise.all(ks.filter(function (k) { return k !== "korvil-pwa-v166"; })
+        .map(function (k) { return caches.delete(k); }));
+    }).catch(function () {});
+  }
+
+  function assumirServiceWorkerNovo() {
+    if (!("serviceWorker" in navigator)) return;
+    /* Quando o SW novo assume, recarrega uma vez ja no conteudo novo. */
+    var recarregou = false;
+    try { recarregou = sessionStorage.getItem("korvil:sw-v166") === "1"; } catch (e) {}
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (recarregou) return;
+      try { sessionStorage.setItem("korvil:sw-v166", "1"); } catch (e) {}
+      var u = new URL(location.href);
+      u.searchParams.set("atualizado", String(Date.now()));
+      location.replace(u.toString());
+    });
+    var base = location.pathname.indexOf("/app/") >= 0 ? "../sw.js" : "./sw.js";
+    navigator.serviceWorker.register(base, { updateViaCache: "none" })
+      .then(function (reg) {
+        if (reg.waiting) reg.waiting.postMessage("korvil:assumir-agora");
+        reg.addEventListener("updatefound", function () {
+          var novo = reg.installing;
+          if (!novo) return;
+          novo.addEventListener("statechange", function () {
+            if (novo.state === "installed" && navigator.serviceWorker.controller)
+              novo.postMessage("korvil:assumir-agora");
+          });
+        });
+        return reg.update();
+      }).catch(function () {});
+  }
+
+  function iniciar() {
+    rotuloVersao();
+    try {
+      new MutationObserver(rotuloVersao).observe(document.body,
+        { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+    limparCachesAntigos();
+    assumirServiceWorkerNovo();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();

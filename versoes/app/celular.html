@@ -6100,7 +6100,7 @@ body::before{border:2px solid rgba(0,229,255,.85)!important;border-radius:18px}
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="../ativacao.js"></script>
+<script src="../ativacao.js?v=166"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
@@ -6134,7 +6134,7 @@ function aplicar(){
  var wrap=document.getElementById('cloneInstallWrap');
  if(bar&&wrap&&bar.firstChild!==wrap)bar.insertBefore(wrap,bar.firstChild);
  var ver=document.querySelector('#cloneVerWrap .ver');
- if(ver&&!/^V\d+$/.test((ver.textContent||'').trim()))ver.textContent='V165';
+ if(ver)ver.textContent='V166';
  /* Widget do Kai fora da barra de baixo (nao fica em cima do botao
     de permissao): celular na esquerda, computador na direita. */
  var kai=document.getElementById('kaiTab');
