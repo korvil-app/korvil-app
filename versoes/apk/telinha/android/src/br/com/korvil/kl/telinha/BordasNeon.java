@@ -58,7 +58,6 @@ final class BordasNeon {
         SETA_FECHADA.put("esquerda", "\u25B6");
         SETA_FECHADA.put("direita", "\u25C0");
     }
-    private static boolean flashLigado;
     // v40: dentro do index do app = SEM bordas; fora (tela inicial,
     // outro app, navegador) = bolinha + 4 bordas. Estado com debounce
     // para nao piscar na troca de janela.
@@ -641,12 +640,7 @@ final class BordasNeon {
                 }});
                 itens.add(new Object[]{"Print da tela", (Acao) () ->
                         acessivel(c, AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)});
-                itens.add(new Object[]{"Lanterna", (Acao) () -> {
-                    flashLigado = !flashLigado;
-                    if (!ComandosKai.flash(c, flashLigado)) {
-                        aviso(c, "N\u00E3o consegui mexer na lanterna agora.");
-                    }
-                }});
+                // V152: item Lanterna excluido do app.
                 itens.add(new Object[]{"Painel r\u00E1pido", (Acao) () ->
                         acessivel(c, AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS)});
                 itens.add(new Object[]{"Notifica\u00E7\u00F5es", (Acao) () ->

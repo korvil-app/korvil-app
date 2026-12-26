@@ -62,7 +62,6 @@ final class HologramaKorvil {
     private static View barra;
     private static int barraTipo, barraLargura, barraAltura; // v58
     private static View painelAberto;
-    private static boolean flashLigado;
     // amostras reais da % da bateria p/ grafico animado (barra+painel)
     static final java.util.ArrayDeque<Integer> HIST_BAT =
             new java.util.ArrayDeque<>();
@@ -807,13 +806,7 @@ final class HologramaKorvil {
             }
             abrirConfig(c, Settings.ACTION_BLUETOOTH_SETTINGS);
         });
-        adicionarBotao(c, grade, "Lanterna", () -> {
-            flashLigado = !flashLigado;
-            if (!ComandosKai.flash(c, flashLigado)) {
-                Toast.makeText(c, "N\u00E3o consegui mexer na lanterna agora.",
-                        Toast.LENGTH_SHORT).show();
-            }
-        });
+        // V152: botao Lanterna excluido do app.
         adicionarBotao(c, grade, "Kai", () -> {
             fecharPainel(c);
             Intent i = new Intent(c, OverlayService.class);

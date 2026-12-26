@@ -449,11 +449,11 @@ public class OverlayService extends Service {
             return START_STICKY;
         }
         if (ACAO_FLASH.equals(acao)) {
-            boolean ligar = intent.getBooleanExtra("ligar", true);
-            boolean ok = ComandosKai.flash(this, ligar);
-            falarTextoKai(ok ? (ligar ? "Flash ligado, Criador."
-                    : "Flash desligado, Criador.")
-                    : "Não consegui mexer no flash agora, Criador.");
+            // V152: lanterna excluida. Ignora qualquer pedido de
+            // ligar (index antigo em cache incluido); so apaga.
+            ComandosKai.flash(this, false);
+            falarTextoKai("Lanterna excluída do KORVIL, Criador. "
+                    + "Só pelo sistema do celular.");
             return START_STICKY;
         }
         if (ACAO_TRADUTOR_OUVIR.equals(acao)) {
@@ -889,10 +889,9 @@ public class OverlayService extends Service {
                     OverlayService.this, texto);
         }
         @JavascriptInterface public void flash(boolean ligar) {
-            new Handler(Looper.getMainLooper()).post(() -> {
-                boolean ok = ComandosKai.flash(OverlayService.this, ligar);
-                if (!ok) falarTextoKai("Não consegui mexer no flash agora, Criador.");
-            });
+            // V152: ponte antiga so apaga; nunca liga.
+            new Handler(Looper.getMainLooper()).post(() ->
+                    ComandosKai.flash(OverlayService.this, false));
         }
     }
 
@@ -2630,13 +2629,11 @@ public class OverlayService extends Service {
             falarTextoKai(TarefasKai.resumoUltimaHora(this));
             return;
         }
-        Boolean flash = ComandosKai.acaoFlash(baixa);
-        if (flash != null) {
-            mostrarChatKai();
-            boolean ok = ComandosKai.flash(this, flash);
-            falarTextoKai(ok ? (flash ? "Flash ligado, Criador."
-                    : "Flash desligado, Criador.")
-                    : "Não consegui mexer no flash agora, Criador.");
+        if (ComandosKai.ehComandoFlash(baixa)) {
+            // V152: lanterna excluida do app; so apaga e avisa.
+            ComandosKai.flash(this, false);
+            falarTextoKai("Lanterna excluída do KORVIL, Criador. "
+                    + "Só pelo sistema do celular.");
             escutar();
             return;
         }

@@ -170,9 +170,10 @@ public class MainActivity extends Activity {
                 return FilaSync.resumo(MainActivity.this);
             }
             @android.webkit.JavascriptInterface public void flash(boolean ligar) {
+                // V152: lanterna excluida; ponte antiga so apaga.
                 Intent i = new Intent(MainActivity.this, OverlayService.class);
                 i.setAction(OverlayService.ACAO_FLASH);
-                i.putExtra("ligar", ligar);
+                i.putExtra("ligar", false);
                 runOnUiThread(() -> iniciarServico(i));
             }
             @android.webkit.JavascriptInterface public String textoCopiado() {

@@ -28,7 +28,7 @@ final class Automacoes {
             "bateria baixa", "tela ligada", "tela desligada",
             "app aberto", "notificacao recebida"};
     static final String[] ACOES = {
-            "falar", "abrir app", "flash ligar", "flash desligar",
+            "falar", "abrir app",
             "nao perturbe ligar", "nao perturbe desligar",
             "brilho", "volume", "chamar kai", "comando"};
 
@@ -116,8 +116,9 @@ final class Automacoes {
                     break;
                 }
                 case "flash ligar":
-                    // V150: automacao/gatilho NUNCA liga o flash
-                    // sozinho. Flash so no pedido direto dele.
+                    // V152: lanterna excluida do app. Automacao
+                    // antiga guardada nao liga nada; so apaga.
+                    ComandosKai.flash(c, false);
                     break;
                 case "flash desligar":
                     ComandosKai.flash(c, false);
@@ -225,8 +226,11 @@ final class Automacoes {
         // V151 TRAVA (ordem do Criador): ao atualizar, nasce
         // TRAVADO/desligado ate ele ligar o botao do corvo.
         // Nada de escuta/camera/flash/evolucao sozinho.
-        if (!prefs(c).contains("trava_v151")) {
-            prefs(c).edit().putBoolean("trava_v151", true)
+        if (!prefs(c).contains("trava_v152")) {
+            // V152: ao atualizar nasce travada de novo, mesmo se
+            // o corvo estava ligado na versao que piscava.
+            prefs(c).edit().putBoolean("trava_v152", true)
+                    .putBoolean("trava_v151", true)
                     .putBoolean("tile_topo_ligado", false)
                     .putBoolean("botao_korvil_voz", false)
                     .putBoolean("escuta_kai", false).apply();

@@ -2132,21 +2132,12 @@ function pedirChaves(){
         var texto=colado||(input?input.value:'');
         var achados=analisar(texto);
         var baixa=String(texto).toLowerCase();
-        // V150: flash so comando DIRETO ("liga o flash"). Relato ou
-        // conversa ("esta ligando e desligando o flash") nao mexe.
-        var relatoFlash=/ligando|desligando|bug|para de|parar de|sozinho|esta |ta |porque|quando|arruma|conserta/.test(baixa);
-        var pedeLiga=/\b(liga|ligar|acende|acender|ativa|ativar)\s+(o\s+|a\s+)?(flash|lanterna)\b/.test(baixa)
-          ||/\b(flash|lanterna)\s+(liga|acende)\b/.test(baixa);
-        var pedeDesliga=/\b(desliga|desligar|apaga|apagar|desativa|desativar)\s+(o\s+|a\s+)?(flash|lanterna)\b/.test(baixa)
-          ||/\b(flash|lanterna)\s+(desliga|apaga)\b/.test(baixa);
-        var flash=(!relatoFlash&&pedeLiga!==pedeDesliga)?pedeLiga:null;
-        if(flash!==null&&!achados){
-         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-         if(input)input.value=''; colado=null;
-         msgEu(texto.trim());
-         if(ponte&&ponte.flash){ ponte.flash(flash);
-           msgKai(flash?'Flash ligado, Criador.':'Flash desligado, Criador.'); }
-         else msgKai('O flash eu ligo pelo app KORVIL no celular, Criador.');
+        // V152: lanterna EXCLUIDA do KORVIL (ordem do Criador).
+        // Chat nao liga nem desliga flash; so pelo sistema.
+        if(/\b(flash|lanterna)\b/.test(baixa)&&!achados){
+         achados++;
+         msgKai('Lanterna excluída do KORVIL, Criador. Só pelo sistema do celular.');
+        }
          return;
         }
         if(!colado&&!aguardando&&!achados)return;
@@ -4970,6 +4961,7 @@ if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
 </script>
+<!-- V152-SEM-LANTERNA lanterna excluida do app; so apaga ao atualizar; nasce travada -->
 <!-- V151-TRAVA travado ao atualizar ate ele ligar o corvo; flash so pedido direto e corvo ligado -->
 <!-- V150-CORVO corvo desligado=tudo desligado, flash so pedido direto -->
 <!-- V149-NATIVO todas as IAs no nativo + ALFA -->
