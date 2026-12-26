@@ -3585,7 +3585,7 @@ if(octa){
 }
 })();
 </script>
-<script src="telinha-kai.js?v=130"></script>
+<script src="../telinha-kai.js?v=130"></script>
 
 <!-- V134 botoes HISTORICO e CALENDARIO da linha do tempo (ordem do Criador) -->
 <style>
@@ -4122,7 +4122,7 @@ if(octa){
  /* ao abrir: aplica execucoes salvas + as que voltaram do repositorio */
  try{JSON.parse(localStorage.getItem('korvil-v136-execucoes')||'[]').forEach(function(p){
    var copia=Object.assign({},p);aplicar(copia);});}catch(e){}
- try{fetch('execucao-kai.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
+ try{fetch('../execucao-kai.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;})
   .then(function(d){if(d&&d.execucoes)d.execucoes.forEach(function(p){aplicar(p);});}).catch(function(){});}catch(e){}
  /* online/reconexao: todas na hora, sem esperar 3 min */
  window.addEventListener('online',function(){
@@ -4429,7 +4429,7 @@ function mostrarAtualizacao(nova,notas){
 }
 function conferirAtualizacao(){
   var vista=ler(CH.vista,0);
-  fetch("atualizacao.json?t="+Date.now(),{cache:"no-store"})
+  fetch("../atualizacao.json?t="+Date.now(),{cache:"no-store"})
    .then(function(r){return r.json();})
    .then(function(j){
      var nova=(j.celular&&j.celular.conteudo_versionCode)||j.conteudo_versionCode||0;
@@ -4920,7 +4920,7 @@ else iniciar();
 (function(){
 "use strict";
 var VERSAO=164;
-var URLS=["atualizacao.json",
+var URLS=["../atualizacao.json",
  "https://korvil-app.github.io/korvil-app/versoes/atualizacao.json",
  "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"];
 function versaoAparelho(){
@@ -5957,7 +5957,7 @@ document.addEventListener('click',function(e){
    var slug = SLUGS[atual] || 'korvil';
    
    frame.removeAttribute('srcdoc');
-   frame.src = 'painel.html?ia=' + encodeURIComponent(slug);
+   frame.src = '../painel.html?ia=' + encodeURIComponent(slug);
    secao.classList.add('open');
  });
  document.getElementById('korvilMenuConfig').addEventListener('click', function(){
