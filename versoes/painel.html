@@ -2185,3 +2185,53 @@ else iniciar();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
 <script src="ativacao.js"></script>
+
+<!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
+     amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
+     so Instalar/Atualizar + versao atual, como era antes; widget do
+     Kai mostrando: celular na esquerda, computador na direita.
+     Uma versao so, muda so a visualizacao de cada aparelho. -->
+<style>
+#v162Barra,#v164Barra,#v165Barra,#v162Perm,#v165Perm,#v164Btn{display:none!important}
+#kaiTab.korvil-widget{position:fixed!important;bottom:calc(var(--tabbar-h,62px) + 10px)!important;z-index:99960!important;width:56px!important;height:56px!important;min-height:56px!important;border-radius:50%!important;background:rgba(3,20,29,.92)!important;border:1px solid rgba(0,229,255,.55)!important;box-shadow:0 6px 22px rgba(0,0,0,.6),0 0 14px rgba(0,229,255,.25)!important;display:grid!important;place-items:center!important;cursor:pointer!important}
+#kaiTab.korvil-widget-esq{left:10px!important;right:auto!important}
+#kaiTab.korvil-widget-dir{right:10px!important;left:auto!important}
+</style>
+<script>
+(function(){
+if(window.__korvilCorrecaoVisual)return;window.__korvilCorrecaoVisual=1;
+function aparelho(){
+ var caminho=location.pathname||'';
+ if(/computador/.test(caminho))return'computador';
+ if(/celular/.test(caminho))return'celular';
+ if(window.__korvilDispositivo)return window.__korvilDispositivo;
+ var ua=navigator.userAgent||'';
+ return(/android|iphone|ipad|ipod|mobile/i.test(ua)||
+   (navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820))
+   ?'celular':'computador';
+}
+function aplicar(){
+ ['v162Barra','v164Barra','v165Barra','v162Perm','v165Perm','v164Btn']
+  .forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});
+ /* Canto esquerdo inferior: so Instalar/Atualizar + versao atual. */
+ var bar=document.querySelector('.tabbar');
+ var wrap=document.getElementById('cloneInstallWrap');
+ if(bar&&wrap&&bar.firstChild!==wrap)bar.insertBefore(wrap,bar.firstChild);
+ var ver=document.querySelector('#cloneVerWrap .ver');
+ if(ver&&!/^V\d+$/.test((ver.textContent||'').trim()))ver.textContent='V165';
+ /* Widget do Kai fora da barra de baixo (nao fica em cima do botao
+    de permissao): celular na esquerda, computador na direita. */
+ var kai=document.getElementById('kaiTab');
+ if(kai){
+  kai.classList.add('korvil-widget',
+    aparelho()==='computador'?'korvil-widget-dir':'korvil-widget-esq');
+  kai.classList.remove(aparelho()==='computador'
+    ?'korvil-widget-esq':'korvil-widget-dir');
+  if(kai.parentNode!==document.body)document.body.appendChild(kai);
+ }
+}
+aplicar();
+document.addEventListener('DOMContentLoaded',aplicar);
+setTimeout(aplicar,300);setTimeout(aplicar,1200);
+})();
+</script>

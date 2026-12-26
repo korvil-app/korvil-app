@@ -284,9 +284,12 @@
     if (antiga) antiga.remove();
     var d = document.createElement("div");
     d.id = "korvilAtivacao";
-    d.setAttribute("style", "position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483002;" +
-      "background:rgba(3,20,29,.98);border:2px solid #22c8f2;border-radius:12px;color:#dffaff;" +
-      "padding:14px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.65)");
+    /* Pop-up no meio da tela (pedido do dono), nunca barra embaixo. */
+    d.setAttribute("style", "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);" +
+      "width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow-y:auto;" +
+      "z-index:2147483002;background:rgba(3,20,29,.98);border:2px solid #22c8f2;" +
+      "border-radius:16px;color:#dffaff;padding:18px;font:15px/1.5 system-ui,sans-serif;" +
+      "box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 12px 40px rgba(0,0,0,.7)");
     document.body.appendChild(d);
     return d;
   }
@@ -375,10 +378,27 @@
   }
 
   function iniciar() {
-    /* O fluxo antigo V165 pedia uma por uma; o desenho novo é este. */
-    var velha = document.getElementById("v165Perm");
-    if (velha) velha.remove();
-    if (window.__korvilV165) window.__korvilV165.mostrarPermissoes = function () { ativarTudo(); };
+    /* Correção visual do dono: nada de barra amarela embaixo nem
+       autorização de cima (Atualizar agora/Permissões novas/Fechar).
+       Permissão só neste pop-up. As barras V162/V164/V165 e o botão
+       solto V164 são removidos sempre que tentarem aparecer. */
+    var VELHAS = ["v162Barra", "v164Barra", "v165Barra", "v162Perm", "v165Perm", "v164Btn"];
+    function limparVelhas() {
+      VELHAS.forEach(function (id) {
+        var e = document.getElementById(id);
+        if (e) e.remove();
+      });
+    }
+    limparVelhas();
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(limparVelhas).observe(document.body, { childList: true });
+    }
+    if (window.__korvilV165) {
+      window.__korvilV165.mostrarAviso = function () {};
+      window.__korvilV165.mostrarPermissoes = function () { ativarTudo(); };
+    }
+    if (window.__korvilV164) window.__korvilV164.mostrar = function () {};
+    if (window.__korvilV162) window.__korvilV162.mostrarPermissoes = function () { ativarTudo(); };
 
     var forcado = /[?&]ativar=1/.test(location.search);
     /* Mantém a impressão em dia com o conjunto já permitido. */
