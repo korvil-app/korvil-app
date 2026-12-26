@@ -525,7 +525,7 @@ export const IA_REGISTRY: IaDef[] = [
   },
   {
     id: "apocalipse", name: "APOCALIPSE", role: "Pernas",
-    funcao: "Pernas: quem corre, acelera o funcionamento, faz o fluxo ir de um lado pro outro rapidão e não deixa parado",
+    funcao: "Pernas: quem corre, acelera o funcionamento e leva o fluxo de um lado pro outro rapidão até a porta, sem deixar parado",
     especialidade: "movimento, corrida e aceleração do fluxo",
     repo: "korvil-app/apocalipse", color: "#f87171", icon: "Zap",
     entrada: "etapas com seus tamanhos", saida: "fila de movimento: o que acelerar e o ganho de velocidade",
@@ -533,7 +533,7 @@ export const IA_REGISTRY: IaDef[] = [
   },
   {
     id: "omega", name: "OMEGA", role: "Pés",
-    funcao: "Pés: o ir e o concluir — só nele a criação fica final: confere, conclui, gera e instala o arquivo final; caminha, viaja e entrega",
+    funcao: "Pés: o ir e o concluir — é quem entra nos lugares com o código-chave de acesso direto, em todos os lugares permitidos e todas as contas/conexões: sem a chave não entra, com ela entra direto tipo entrar numa casa, permissão uma vez só e depois automático; confere, conclui e entrega o arquivo final",
     especialidade: "ir, finalização, conclusão e entrega",
     repo: "korvil-app/omega", color: "#a5b4fc", logoFile: "logo-omega.jpg", icon: "Footprints",
     entrada: "fila do APOCALIPSE", saida: "caminho de finalização com selo de fechamento do ciclo",
@@ -962,6 +962,7 @@ function stageOmega(ctx: StageCtx): string {
     `conferir treino do K-TP`,
     `selar memória binária no ALFA`,
     `entregar aprendizado de volta ao GENESIS`,
+    `entrar com o código-chave de acesso direto em todos os lugares permitidos (permissão uma vez só, depois automático)`,
   ];
   return [
     `FINALIZAÇÃO OMEGA · pés: o ir e o concluir, ciclo fechado e entregue (geração ${ctx.generation})`,

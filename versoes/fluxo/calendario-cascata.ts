@@ -30,11 +30,25 @@ export const CICLO_MINUTOS_MS = 180_000; // 3 em 3 minutos, todas ao mesmo tempo
 export const CONFIRMACAO_HORA_MS = 3_600_000; // texto ao dono só de hora em hora
 
 export const PONTE_CHAVE = {
+  // Desenho do dono: a chave é o código-chave de acesso (acesso direto).
+  // APOCALIPSE (pernas) acelera e leva rapidão; OMEGA (pés) é quem entra
+  // nos lugares — sem a chave do código ele não entra, com ela entra
+  // direto, tipo entrar numa casa. Permissão uma vez só; depois funciona
+  // automaticamente, sem ficar ativando/pedindo de novo.
+  tipo: "codigo-chave de acesso direto",
   fonte: "chave do aplicativo GitHub do KORVIL já configurada no aplicativo",
   movel: true, // própria de cada pessoa, não fixa nem permanente
+  permissaoUmaVez: true, // concedida uma vez, depois entra direto sozinho
   extrairDoCofre: false,
   guardaSegredo: false,
 } as const;
+
+/** OMEGA só entra com o código-chave: sem chave não entra (fica na fila
+ *  comprimida, sem perder nada); com a chave já concedida uma vez, entra
+ *  direto e automático, sem pedir/ativar de novo. */
+export function omegaPodeEntrar(temCodigoChave: boolean): boolean {
+  return temCodigoChave;
+}
 
 // ---------------------------------------------------------------- fases
 export type FaseAno = {
@@ -355,8 +369,8 @@ export async function enviarFlash(fila: FilaOffline, enviar: Enviador): Promise<
 // concluir. Na fila da cascata eles vêm logo depois do dono: APOCALIPSE
 // acelera a postagem/propagação e OMEGA fecha/conclui cada ciclo.
 export const PRIORIDADES_IA: Record<string, { prioridade: number; papel: string }> = {
-  apocalipse: { prioridade: 1, papel: "pernas: corre, acelera o funcionamento, faz o fluxo ir de um lado pro outro rapidão" },
-  omega: { prioridade: 1, papel: "pés: o ir e o concluir, fecha e entrega cada ciclo" },
+  apocalipse: { prioridade: 1, papel: "pernas: corre, acelera o funcionamento e leva o fluxo de um lado pro outro rapidão até a porta" },
+  omega: { prioridade: 1, papel: "pés: o ir e o concluir — entra nos lugares com o código-chave de acesso direto (sem a chave não entra; com ela, entra direto, permissão uma vez só)" },
 };
 
 /** Prioridade na fila: dono 0, pernas/pés 1, demais IAs 2. */
@@ -364,4 +378,20 @@ export function prioridadeCascata(origem: string, iaId?: string): number {
   if (origem === "manual" || origem === "pedido") return 0; // pedido do dono, na frente
   if (origem === "botao") return 1;
   return (iaId && PRIORIDADES_IA[iaId]?.prioridade) || 2;
+}
+
+/** Não é só um lugar nem só uma conta: o código-chave de acesso direto
+ *  vale para todos os lugares possíveis que o dono permitiu — todas as
+ *  contas no mesmo site também, todas as conexões funcionando com a
+ *  chave passando o código. Cada conexão permitida uma vez entra direto
+ *  e automática dali em diante; a que não foi permitida, o OMEGA não
+ *  entra nela (fica na fila, sem perder nada). */
+export type ConexaoChave = { id: string; escopo: string; estado: string };
+
+export function conexoesComChave<T extends ConexaoChave>(entradas: T[]): T[] {
+  return entradas.filter((e) => e.estado === "para-sempre");
+}
+
+export function omegaEntraEm(entradas: ConexaoChave[], id: string): boolean {
+  return conexoesComChave(entradas).some((e) => e.id === id);
 }

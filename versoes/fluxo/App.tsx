@@ -36,11 +36,11 @@ import {
   salvarSnapshot, ultimoSnapshot,
 } from "./copia";
 import { AcessoDiretoSection } from "./AcessoDiretoSection";
-import { lerRegistroLocal, mapaParaConnect } from "./permissoes";
+import { lerRegistroLocal, mapaParaConnect, podePassarDireto } from "./permissoes";
 import {
   AgendaPrioridadeDono, FilaOffline, caminhoCascata, compactarCascata,
   deveConfirmar, enviarFlash, faseDoMes, mensagemConfirmacaoHora,
-  prioridadeCascata, type RegistroCiclo,
+  conexoesComChave, omegaPodeEntrar, prioridadeCascata, type RegistroCiclo,
 } from "./calendario-cascata";
 import "./index.css";
 
@@ -474,6 +474,16 @@ export default function App() {
   const tentarPostarCascata = useCallback(async () => {
     const fila = filaCascataRef.current!;
     if (postandoCascataRef.current || !onlineRef.current || fila.tamanho === 0) return;
+    // OMEGA entra com o código-chave de acesso direto em TODOS os
+    // lugares que o dono permitiu — todas as contas no mesmo site
+    // também, todas as conexões com a chave passando o código.
+    // Permissão uma vez só, guardada; depois entra direto, automático,
+    // sem pedir/ativar de novo. Sem nenhuma chave concedida, não entra:
+    // fica na fila comprimida, sem perder nada.
+    const registroChave = lerRegistroLocal();
+    const conexoes = conexoesComChave(registroChave.entradas)
+      .filter((e) => podePassarDireto(registroChave, e.id));
+    if (!omegaPodeEntrar(conexoes.length > 0)) return;
     postandoCascataRef.current = true;
     try {
       const { enviados, restantes } = await enviarFlash(fila, async (registro) => {
