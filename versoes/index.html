@@ -2137,7 +2137,6 @@ function pedirChaves(){
         if(/\b(flash|lanterna)\b/.test(baixa)&&!achados){
          achados++;
          msgKai('Lanterna excluída do KORVIL, Criador. Só pelo sistema do celular.');
-        }
          return;
         }
         if(!colado&&!aguardando&&!achados)return;
@@ -4779,7 +4778,7 @@ function gerarClone(dados,url){
  "f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';"+
  "setTimeout(function(){el.dispatchEvent(new MouseEvent('click',{bubbles:true}));"+
  "seq.push(el.textContent.trim().slice(0,60));passo();},480);})();});};"+
- "<\/script><script>
+ "<\/script></body></html>";}
 
 /* V144 - CODIGO MESTRE NO K-O.D: entrada livre + todas as combinacoes.
    Sem motor dentro de cada repositorio: so ancoras/conectores nos
@@ -4922,9 +4921,6 @@ if(typeof module!=="undefined")module.exports=M;
  },true);
 })();
 
-</script>
-<script>
-
 /* V144 - UM UNICO CHAT em qualquer lugar, principalmente no Kai:
    Kai usa todas as funcoes de todo mundo; K-O.D e so a parte da
    linguagem, ninguem precisa falar direto com o K-O.D. Falando com
@@ -4960,13 +4956,12 @@ M.entradaLivre=function(entrada,opcoes){opcoes=opcoes||{};
 if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
-</script>
+<!-- V153-ESPELHO sintaxe arrumada + espelhamento -->
 <!-- V152-SEM-LANTERNA lanterna excluida do app; so apaga ao atualizar; nasce travada -->
 <!-- V151-TRAVA travado ao atualizar ate ele ligar o corvo; flash so pedido direto e corvo ligado -->
 <!-- V150-CORVO corvo desligado=tudo desligado, flash so pedido direto -->
 <!-- V149-NATIVO todas as IAs no nativo + ALFA -->
 <!-- V148-KONVERSA-LEVE stand-by bip wifi -->
-</body></html>\n";}
 /* Clique fantasma em tempo real na copia (iframe isolado, sem
    script do site original): o cursor anda sozinho e clica. */
 function cliqueFantasmaNaCopia(cloneHtml,aoClicar){
@@ -5187,8 +5182,7 @@ if(typeof module!=="undefined")module.exports=api;
  window.KorvilAtivarConectores=function(chave){
   var repos=(window.KorvilMotorMestre?Object.values(window.KorvilMotorMestre.REPO):[]);
   repos=[...new Set(repos)];
-  var conteudo='K-K-ONECTOR '+(chave||'conectores ativos em todos os repositorios, cascata, clones do K-LONE sem limite, camera do K-O.R')+' K-
-';
+  var conteudo='K-K-ONECTOR '+(chave||'conectores ativos em todos os repositorios, cascata, clones do K-LONE sem limite, camera do K-O.R')+' K-\n';
   return Promise.allSettled(repos.map(function(repo){
    return postar(repo,'connector.kod',conteudo,'K-ONECTOR: conectores ativos (chave K- K-)');}))
   .then(function(rs){return {repositorios:repos.length,
@@ -5969,6 +5963,120 @@ if(install&&window.MutationObserver)new MutationObserver(rotulo).observe(install
 var octa=document.getElementById('karaTop');
 if(octa)octa.querySelectorAll('stop').forEach(function(st,i){
  st.setAttribute('stop-color',['#7dd7ff','#0e7fd6','#19b8e6','#063a63','#4fc3ff','#0a4d80','#2aa9e0','#052f4d'][i%8]);});
+})();
+</script>
+
+<!-- V153-ESPELHO index original arrumado (sintaxe), espelhamento computador/corvo/celularzinho, conexao salva, lanterna excluida -->
+<style>
+#v153Espelho{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 90% at 50% 0%,#0a2a44 0%,#04101d 55%,#000 100%);color:#dff6ff;font-family:inherit;display:none;flex-direction:column}
+#v153Espelho.aberto{display:flex}
+#v153Topo{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(0,229,255,.35);background:rgba(0,0,0,.55)}
+#v153Topo button{display:flex;flex-direction:column;align-items:center;gap:2px;width:76px;height:48px;justify-content:center;border-radius:8px;background:#07131d;border:1px solid rgba(0,229,255,.35);color:#cfeef8;font-weight:800;font-size:.62rem;cursor:pointer}
+#v153Topo button.on{background:#0d2f47;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,229,255,.8),0 0 12px rgba(0,229,255,.35)}
+#v153Topo button svg{width:18px;height:18px}
+#v153Fechar{margin-left:auto;width:44px!important;font-size:1rem!important}
+#v153Area{position:relative;flex:1;min-height:0;overflow:hidden}
+#v153Corvo{position:absolute;top:14px;left:14px;width:84px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;background:none;border:0;color:#fff;font-weight:800;font-size:.7rem;text-shadow:0 1px 6px #000}
+#v153Corvo img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px;box-shadow:0 0 14px rgba(0,229,255,.45)}
+#v153Estado{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.62);border:1px solid rgba(0,229,255,.35);border-radius:10px;padding:9px 12px;font-size:.78rem;line-height:1.35}
+#v153Mini{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:14px}
+#v153Mini.aberto{display:flex}
+#v153Mini .fone{width:min(370px,94vw);height:min(740px,92%);border:3px solid rgba(0,229,255,.75);border-radius:34px;overflow:hidden;background:#000;box-shadow:0 0 34px rgba(0,229,255,.35)}
+#v153Mini iframe{width:100%;height:100%;border:0;display:block;background:#000}
+</style>
+<script>
+(function(){
+if(window.__korvilV153)return;window.__korvilV153=1;
+var params=new URLSearchParams(location.search);
+var mini=params.get('mini')==='153';
+function ponte(){return window.KorvilApp||window.KorvilTelinha||window.Android||null;}
+function detectar(){var m=(params.get('modo')||'').toLowerCase();
+ if(m==='celular'||m==='cel')return'celular';if(m==='pc')return'pc';
+ if(ponte())return'celular';
+ if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||''))return'celular';
+ return'pc';}
+var original=detectar();
+function salvarConexao(alvo){try{
+ localStorage.setItem('korvil-espelho-conexao-salva',JSON.stringify({salva:true,alvo:alvo,quando:Date.now()}));
+ var e={};try{e=JSON.parse(localStorage.getItem('korvil-v87-modo')||'{}');}catch(x){}
+ e.original=original;e.mostrando=alvo;e.conectado={celular:true,pc:true};
+ localStorage.setItem('korvil-v87-modo',JSON.stringify(e));}catch(x){}}
+function pintar(alvo){document.querySelectorAll('[data-v87dev]').forEach(function(b){
+ var d=b.getAttribute('data-v87dev');b.classList.toggle('on',d===alvo);
+ b.setAttribute('aria-pressed',d===alvo?'true':'false');});}
+function pedirLive(alvo){var p=ponte();if(!p)return false;
+ var metodos=[alvo==='pc'?'espelhoPc':'espelhoCelular','espelho','abrirEspelho','espelhar'];
+ for(var i=0;i<metodos.length;i++)if(typeof p[metodos[i]]==='function'){
+  try{p[metodos[i]](alvo);return true;}catch(x){return false;}}
+ return false;}
+var stage=null,estadoEl=null,miniEl=null,mostrando=original;
+function montar(){
+ if(stage)return stage;
+ stage=document.createElement('div');stage.id='v153Espelho';
+ stage.setAttribute('role','dialog');stage.setAttribute('aria-label','Espelhamento KORVIL');
+ var logo=document.querySelector('#headerLogo img,.logo-wrap img');
+ var src=logo?logo.src:'';
+ stage.innerHTML='<div id="v153Topo">'
+  +'<button type="button" data-v153dev="celular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.8h3"/></svg>Celular</button>'
+  +'<button type="button" data-v153dev="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20h6M12 16v4"/></svg>Computador</button>'
+  +'<button type="button" id="v153Fechar" aria-label="Fechar espelhamento">✕</button></div>'
+  +'<div id="v153Area">'
+  +'<button type="button" id="v153Corvo" title="KORVIL — dois cliques abrem o celularzinho">'
+  +(src?'<img alt="KORVIL" src="'+src+'">':'')+'KORVIL</button>'
+  +'<div id="v153Mini"><div class="fone"><iframe title="Celular KORVIL" src="about:blank"></iframe></div></div>'
+  +'<div id="v153Estado"></div></div>';
+ document.body.appendChild(stage);
+ estadoEl=stage.querySelector('#v153Estado');
+ miniEl=stage.querySelector('#v153Mini');
+ stage.querySelector('#v153Fechar').addEventListener('click',fechar);
+ stage.querySelectorAll('[data-v153dev]').forEach(function(b){
+  b.addEventListener('click',function(){abrir(b.getAttribute('data-v153dev'));});});
+ var corvo=stage.querySelector('#v153Corvo'),ultimo=0;
+ function doisCliques(){abrirMini();}
+ corvo.addEventListener('dblclick',function(e){e.preventDefault();doisCliques();});
+ corvo.addEventListener('click',function(){var agora=Date.now();
+  if(agora-ultimo<450){ultimo=0;doisCliques();}else ultimo=agora;});
+ return stage;}
+function dizer(t){if(estadoEl)estadoEl.textContent=t;}
+function abrir(alvo){
+ montar();mostrando=alvo;salvarConexao(alvo);pintar(alvo);
+ stage.classList.add('aberto');
+ stage.querySelectorAll('[data-v153dev]').forEach(function(b){
+  var on=b.getAttribute('data-v153dev')===alvo;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ var live=pedirLive(alvo);
+ if(alvo==='pc'){miniEl.classList.remove('aberto');
+  dizer(live?'Computador sinalizado. Conexão salva para sempre, sem pedir confirmação de novo. Live pedida à ponte do app; dois cliques no corvo abrem o celularzinho no meio da tela.'
+            :'Computador sinalizado. Conexão salva para sempre, sem pedir confirmação de novo. A live real do computador abre quando a ponte do app confirmar — sem confirmação, nada de tela falsa. Dois cliques no corvo abrem o celularzinho no meio da tela.');}
+ else abrirMini(live);}
+function abrirMini(live){
+ montar();mostrando='celular';salvarConexao('celular');pintar('celular');
+ stage.classList.add('aberto');
+ stage.querySelectorAll('[data-v153dev]').forEach(function(b){
+  var on=b.getAttribute('data-v153dev')==='celular';
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ var fr=miniEl.querySelector('iframe');
+ var destino=location.pathname+'?modo=celular&mini=153';
+ if(fr.getAttribute('src')!==destino)fr.setAttribute('src',destino);
+ miniEl.classList.add('aberto');
+ dizer('Celularzinho no meio da tela, já no index em forma de celular, navegável. Conexão salva para sempre.'
+  +(live===false?' Live real só com a ponte do app confirmando.':''));}
+function fechar(){if(stage)stage.classList.remove('aberto');
+ mostrando=original;pintar(original);salvarConexao(original);
+ var p=ponte();if(p&&typeof p.voltarEspelho==='function'){try{p.voltarEspelho();}catch(x){}}}
+window.__korvilV153Espelho={abrir:abrir,abrirMini:abrirMini,fechar:fechar,original:original};
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('[data-v87dev]'):null;if(!b)return;
+ var alvo=b.getAttribute('data-v87dev');
+ if(mini){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(alvo==='celular'){pintar('celular');
+   if(window.parent&&window.parent.__korvilV153Espelho)window.parent.__korvilV153Espelho.abrirMini();}
+  else if(window.parent&&window.parent.__korvilV153Espelho)window.parent.__korvilV153Espelho.abrir('pc');
+  return;}
+ if(alvo!==original){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();abrir(alvo);}
+},true);
 })();
 </script>
 </body>
