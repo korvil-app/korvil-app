@@ -6128,6 +6128,8 @@ else iniciar();
 #kaiTab.korvil-widget{position:fixed!important;bottom:calc(var(--tabbar-h,62px) + 10px)!important;z-index:99960!important;width:56px!important;height:56px!important;min-height:56px!important;border-radius:50%!important;background:rgba(3,20,29,.92)!important;border:1px solid rgba(0,229,255,.55)!important;box-shadow:0 6px 22px rgba(0,0,0,.6),0 0 14px rgba(0,229,255,.25)!important;display:grid!important;place-items:center!important;cursor:pointer!important}
 #kaiTab.korvil-widget-esq{left:10px!important;right:auto!important}
 #kaiTab.korvil-widget-dir{right:10px!important;left:auto!important}
+#kaiTab{visibility:visible!important;opacity:1!important}
+.tabbar #kaiTab{display:grid!important;place-items:center!important;flex:none!important;width:58px!important;height:52px!important;overflow:visible!important}
 </style>
 <script>
 (function(){
@@ -6155,11 +6157,18 @@ function aplicar(){
     de permissao): celular na esquerda, computador na direita. */
  var kai=document.getElementById('kaiTab');
  if(kai){
-  kai.classList.add('korvil-widget',
-    aparelho()==='computador'?'korvil-widget-dir':'korvil-widget-esq');
-  kai.classList.remove(aparelho()==='computador'
-    ?'korvil-widget-esq':'korvil-widget-dir');
-  if(kai.parentNode!==document.body)document.body.appendChild(kai);
+  if(aparelho()==='computador'){
+   /* Kai de volta no canto direito da barra de baixo (correcao do dono:
+      nao era para tirar o Kai do canto no computador). */
+   kai.classList.remove('korvil-widget','korvil-widget-esq','korvil-widget-dir');
+   kai.style.removeProperty('display');
+   if(bar&&kai.parentNode!==bar)bar.appendChild(kai);
+   else if(bar&&bar.lastChild!==kai)bar.appendChild(kai);
+  }else{
+   kai.classList.add('korvil-widget','korvil-widget-esq');
+   kai.classList.remove('korvil-widget-dir');
+   if(kai.parentNode!==document.body)document.body.appendChild(kai);
+  }
  }
 }
 aplicar();
