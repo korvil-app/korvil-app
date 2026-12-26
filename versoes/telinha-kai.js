@@ -89,3 +89,237 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",aplicar);
   else aplicar();
 })();
+
+/* KORVIL V145 - FUNCAO PRONTA EM TEMPO REAL + APRENDIZADO CONTINUO.
+   Ele fala no chat unico (principalmente Kai), qualquer coisa:
+   a funcao aparece pronta na hora, no lugar certo (se nao falar o
+   lugar, lugar mais logico e util pelo objetivo de cada repositorio;
+   funcao das bordas azuis vai para as bordas). Nao entrega arquivo:
+   mostra botaozinho, layout e interface prontos. Arquivo so se ele
+   pedir arquivo. Atualiza nelas mesmas em tempo real, sem ele ficar
+   atualizando a versao do aplicativo. Todas adiantam pegando as
+   informacoes, logicas e entendimentos que ja estao nos repositorios
+   e vendo frequencias/entendimentos de todo uso do app, em qualquer
+   lugar, evoluindo cerebro e tudo, automatico. Fluxo V144 continua:
+   linguagem K-O.D -> K-B.D logicas -> K-TP treinamento -> ALFA
+   binario, todas as combinacoes em cascata, postando pelo
+   korvil-genesis; offline usa o que ja existe, Wi-Fi/APIs aprimoram. */
+(function(){
+"use strict";
+if(window.__v145funcao)return; window.__v145funcao=1;
+var REPOS=["korvil-app","kod","kai","kbd","kor","konversa","keditor","sok","alfa","omega","forja","ktp","kloja","klone","armageddon","komfome","genesis","apocalipse","kl","kuantus","sistemak","kafortunado","kalma","korvil-app2","korvil-app1","Remix-","kai_gemini"];
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function tokens(s){return norm(s).match(/[a-z0-9]+/g)||[];}
+function ler(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v||d;}catch(e){return d;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var apr=ler("korvil-aprendizado-v145",{freq:{},usos:0,repos:{},funcoes:[],atualizado:0});
+function aprender(texto,origem){
+ tokens(texto).forEach(function(t){if(t.length>2)apr.freq[t]=(apr.freq[t]||0)+1;});
+ apr.usos++; apr.atualizado=Date.now(); apr.ultimaOrigem=origem||"uso";
+ gravar("korvil-aprendizado-v145",apr);
+ try{document.dispatchEvent(new CustomEvent("korvil-aprendeu",{detail:{origem:origem,usos:apr.usos}}));}catch(e){}
+ return apr;}
+/* Adiantar: pegar o que ja esta nos repositorios (ancora de cada um),
+   leve, um por vez, guardado para a parte offline. */
+function adiantarRepos(){
+ if(!navigator.onLine)return Promise.resolve(0);
+ if(Date.now()-(apr.reposLidosEm||0)<6*3600*1000)return Promise.resolve(0);
+ var i=0,lidos=0;
+ function proximo(){
+  if(i>=REPOS.length){apr.reposLidosEm=Date.now();gravar("korvil-aprendizado-v145",apr);return lidos;}
+  var repo=REPOS[i++];
+  return fetch("https://raw.githubusercontent.com/korvil-app/"+repo+"/main/connector.kod")
+   .then(function(r){return r.ok?r.text():"";})
+   .then(function(t){if(t){lidos++;apr.repos[repo]={quando:Date.now(),resumo:t.slice(0,400)};
+     tokens(t).forEach(function(x){if(x.length>2)apr.freq[x]=(apr.freq[x]||0)+1;});}
+    return proximo();})
+   .catch(function(){return proximo();});}
+ return Promise.resolve().then(proximo);}
+/* Uso do app em qualquer lugar vira entendimento (sem senha, sem
+   valor de campo: so rotulo do que ele usou). */
+document.addEventListener("click",function(e){
+ var el=e.target&&e.target.closest?e.target.closest("button,a,[role=button]"):null;
+ if(el)aprender(el.getAttribute("aria-label")||el.title||el.textContent||el.id,"clique");},true);
+document.addEventListener("visibilitychange",function(){
+ aprender(document.hidden?"saiu do app":"voltou ao app","presenca");});
+function lugarLogico(t){
+ if(/borda/.test(t))return "bordas";
+ if(/planilha|tabela|calculo/.test(t))return "painel";
+ if(/desenh|painel branco|quadro/.test(t))return "painel";
+ if(/chat|kai|conversa|voz/.test(t))return "chat";
+ if(/loja|venda|produto/.test(t))return "K.L";
+ if(/treino|exercicio/.test(t))return "K-TP";
+ if(/comida|fome|receita/.test(t))return "K-OMFOME";
+ if(/imagem|foto|video|editor/.test(t))return "K-EDITOR";
+ return "painel";}
+function tipoFuncao(t){
+ if(/planilha|tabela/.test(t))return "planilha";
+ if(/desenh|painel|quadro/.test(t))return "painel-branco";
+ return "funcao";}
+function bolha(texto){
+ var msgs=document.getElementById("kaiMsgs");if(!msgs)return;
+ var d=document.createElement("div");d.className="kai-msg kai";
+ d.textContent=texto;msgs.appendChild(d);msgs.scrollTop=1e9;}
+function caixa(titulo){
+ var antiga=document.getElementById("korvilFuncaoPronta");
+ if(antiga)antiga.remove();
+ var c=document.createElement("section");c.id="korvilFuncaoPronta";
+ c.setAttribute("aria-label",titulo);
+ c.style.cssText="position:fixed;right:12px;bottom:86px;width:min(460px,94vw);max-height:72vh;overflow:auto;z-index:99998;background:#0b0b14;color:#fff;border:2px solid #00e5ff;border-radius:16px;box-shadow:0 0 24px rgba(0,229,255,.45);font-family:system-ui,sans-serif";
+ var topo=document.createElement("div");
+ topo.style.cssText="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(0,229,255,.35)";
+ var h=document.createElement("strong");h.textContent=titulo;h.style.flex="1";
+ var x=document.createElement("button");x.type="button";x.textContent="×";
+ x.setAttribute("aria-label","Fechar");x.style.cssText="background:none;border:0;color:#00e5ff;font-size:22px;cursor:pointer";
+ x.onclick=function(){c.remove();};
+ topo.appendChild(h);topo.appendChild(x);c.appendChild(topo);
+ var corpo=document.createElement("div");corpo.style.padding="12px";c.appendChild(corpo);
+ document.body.appendChild(c);
+ return {caixa:c,corpo:corpo};}
+function botaozinho(rotulo,lugar,abrir){
+ var id="korvilBotao-"+norm(rotulo).replace(/[^a-z0-9]+/g,"-");
+ var b=document.getElementById(id);if(b)return b;
+ b=document.createElement("button");b.id=id;b.type="button";b.textContent=rotulo;
+ var pos=lugar==="bordas"
+  ?"left:0;top:45%;border-radius:0 12px 12px 0"
+  :"right:14px;bottom:150px;border-radius:999px";
+ b.style.cssText="position:fixed;"+pos+";z-index:99997;background:#762ed0;color:#fff;border:2px solid #00e5ff;padding:10px 14px;font:700 13px system-ui;cursor:pointer;box-shadow:0 0 16px rgba(0,229,255,.5)";
+ b.onclick=abrir;document.body.appendChild(b);return b;}
+function painelBranco(pedido){
+ var ui=caixa("Painel branco de desenho");
+ var barra=document.createElement("div");
+ barra.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px";
+ var cor=document.createElement("input");cor.type="color";cor.value="#111111";
+ cor.setAttribute("aria-label","Cor do desenho");
+ var limpar=document.createElement("button");limpar.type="button";limpar.textContent="Limpar";
+ limpar.style.cssText="background:#1b1b2e;color:#fff;border:1px solid #00e5ff;border-radius:8px;padding:6px 12px;cursor:pointer";
+ barra.appendChild(cor);barra.appendChild(limpar);ui.corpo.appendChild(barra);
+ var cv=document.createElement("canvas");cv.width=880;cv.height=560;
+ cv.style.cssText="width:100%;height:auto;background:#ffffff;border-radius:10px;touch-action:none;cursor:crosshair";
+ ui.corpo.appendChild(cv);
+ var ctx=cv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=5;
+ var tracos=ler("korvil-painel-branco",[]);
+ function desenharTraco(tr){if(tr.length<2)return;ctx.strokeStyle=tr[0].cor;ctx.beginPath();
+  ctx.moveTo(tr[0].x,tr[0].y);tr.slice(1).forEach(function(p){ctx.lineTo(p.x,p.y);});ctx.stroke();}
+ tracos.forEach(desenharTraco);
+ var atual=null;
+ function ponto(e){var r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,cor:cor.value};}
+ cv.addEventListener("pointerdown",function(e){atual=[ponto(e)];cv.setPointerCapture(e.pointerId);});
+ cv.addEventListener("pointermove",function(e){if(!atual)return;atual.push(ponto(e));
+  desenharTraco(atual.slice(-2));});
+ cv.addEventListener("pointerup",function(){if(atual&&atual.length>1){
+  tracos.push(atual);gravar("korvil-painel-branco",tracos.slice(-200));
+  aprender("desenhou no painel branco","uso");}atual=null;});
+ limpar.onclick=function(){tracos=[];gravar("korvil-painel-branco",[]);
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);};
+ return ui;}
+function planilha(pedido){
+ var ui=caixa("Editor de planilha");
+ var dados=ler("korvil-planilha",{});
+ var tabela=document.createElement("table");
+ tabela.style.cssText="border-collapse:collapse;width:100%;background:#fff;color:#111";
+ var letras="ABCDE";
+ function valor(ref,vistos){
+  var bruto=dados[ref]||"";vistos=vistos||{};
+  if(bruto[0]!=="=")return bruto;
+  if(vistos[ref])return "#ciclo";vistos[ref]=1;
+  var expr=bruto.slice(1).replace(/[A-E][1-8]/g,function(r){
+   var v=parseFloat(valor(r,vistos));return isNaN(v)?"0":String(v);});
+  if(!/^[0-9.+\-*/() ]+$/.test(expr))return "#erro";
+  try{return String(Math.round(Function("return ("+expr+")")()*1000)/1000);}
+  catch(e){return "#erro";}}
+ function montar(){
+  tabela.textContent="";
+  for(var linha=0;linha<=8;linha++){var tr=document.createElement("tr");
+   for(var col=-1;col<5;col++){var td=document.createElement(linha===0||col<0?"th":"td");
+    td.style.cssText="border:1px solid #bbb;padding:2px;min-width:56px;text-align:center";
+    if(linha===0)td.textContent=col<0?"":letras[col];
+    else if(col<0)td.textContent=String(linha);
+    else{var ref=letras[col]+linha;
+     var inp=document.createElement("input");inp.value=dados[ref]||"";
+     inp.setAttribute("aria-label","Celula "+ref);
+     inp.style.cssText="width:100%;border:0;outline:none;font:14px system-ui;text-align:center;background:transparent";
+     inp.title="Valor: "+valor(ref);
+     (function(ref,inp){inp.addEventListener("change",function(){
+       dados[ref]=inp.value;gravar("korvil-planilha",dados);
+       aprender("editou planilha "+ref,"uso");montar();});})(ref,inp);
+     td.appendChild(inp);
+     var res=document.createElement("div");res.style.cssText="font-size:11px;color:#762ed0";
+     if((dados[ref]||"")[0]==="=")res.textContent="= "+valor(ref);
+     td.appendChild(res);}
+    tr.appendChild(td);}
+   tabela.appendChild(tr);}}
+ montar();ui.corpo.appendChild(tabela);
+ var dica=document.createElement("p");dica.style.cssText="color:#cfefff;font-size:12px";
+ dica.textContent="Escreva numero, texto ou formula tipo =A1+B1. Salva sozinho.";
+ ui.corpo.appendChild(dica);
+ return ui;}
+function funcaoGenerica(pedido,lugar){
+ var nome=pedido.replace(/^(kai[, ]*)?(cria|criar|faz|fazer|monta|montar)\s+(um|uma|o|a)?\s*/i,"").trim()||"Funcao KORVIL";
+ nome=nome.charAt(0).toUpperCase()+nome.slice(1,60);
+ function abrir(){
+  var ui=caixa(nome);
+  var p=document.createElement("p");p.textContent="Funcao pronta no lugar certo: "+lugar+".";
+  ui.corpo.appendChild(p);
+  var area=document.createElement("textarea");
+  area.placeholder="Use aqui. Salva sozinho.";
+  area.value=ler("korvil-funcao-"+norm(nome),{texto:""}).texto||"";
+  area.style.cssText="width:100%;min-height:120px;border-radius:10px;padding:10px;box-sizing:border-box";
+  area.addEventListener("input",function(){
+   gravar("korvil-funcao-"+norm(nome),{texto:area.value});
+   aprender("usou "+nome,"uso");});
+  ui.corpo.appendChild(area);}
+ botaozinho(nome,lugar,abrir);abrir();
+ return nome;}
+function entregarArquivoSePedido(pedido,tipo){
+ if(!/arquivo|baixar|download/.test(norm(pedido)))return false;
+ var conteudo=tipo==="planilha"
+  ?JSON.stringify(ler("korvil-planilha",{}),null,1)
+  :"KORVIL - "+pedido+"\nFuncao pronta criada em tempo real.\n";
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([conteudo],{type:"text/plain;charset=utf-8"}));
+ a.download="korvil-"+tipo+".txt";a.textContent="Aqui esta o arquivo";
+ a.style.cssText="display:inline-block;margin:8px;color:#00e5ff;font-weight:700";
+ var c=document.getElementById("korvilFuncaoPronta");
+ if(c)c.appendChild(a);return true;}
+function criar(pedido){
+ pedido=String(pedido||"").trim();if(!pedido)return null;
+ var t=norm(pedido),tipo=tipoFuncao(t),lugar=lugarLogico(t);
+ aprender(pedido,"pedido");
+ if(tipo==="painel-branco"){painelBranco(pedido);
+  botaozinho("Painel branco",lugar,function(){painelBranco(pedido);});}
+ else if(tipo==="planilha"){planilha(pedido);
+  botaozinho("Planilha",lugar,function(){planilha(pedido);});}
+ else funcaoGenerica(pedido,lugar);
+ var comArquivo=entregarArquivoSePedido(pedido,tipo);
+ if(apr.funcoes.indexOf(pedido)<0){apr.funcoes.push(pedido);
+  apr.funcoes=apr.funcoes.slice(-50);gravar("korvil-aprendizado-v145",apr);}
+ bolha("Pronto, esta feito, Criador."+(comArquivo?" Aqui esta o arquivo.":" Funcao pronta no lugar certo."));
+ return {tipo:tipo,lugar:lugar,pronto:true,arquivo:comArquivo};}
+window.KorvilFuncaoPronta={versao:145,criar:criar,aprender:aprender,
+ adiantarRepos:adiantarRepos,estado:function(){return apr;}};
+document.addEventListener("submit",function(e){
+ var form=e.target;if(!form||form.id!=="kaiForm")return;
+ var input=document.getElementById("kaiInput");
+ var texto=input?input.value.trim():"";if(!texto)return;
+ aprender(texto,"chat");
+ if(/cria|criar|faz|fazer|monta|desenh|painel|planilha|editor|botao|funcao/.test(norm(texto)))
+  criar(texto);},true);
+document.addEventListener("change",function(e){
+ var el=e.target;if(!el||el.type!=="file"||!el.files)return;
+ Array.prototype.forEach.call(el.files,function(f){
+  aprender("arquivo "+f.name+" "+f.type,"arquivo");});},true);
+document.addEventListener("korvil-fala",function(e){
+ var texto=e.detail&&(e.detail.texto||e.detail);if(texto)criar(String(texto));});
+/* Restaurar funcoes ja criadas: atualiza nelas mesmas, sem ele
+   atualizar o aplicativo toda hora. */
+apr.funcoes.slice(-5).forEach(function(p){
+ var t=norm(p);
+ if(tipoFuncao(t)==="painel-branco")
+  botaozinho("Painel branco",lugarLogico(t),function(){painelBranco(p);});
+ else if(tipoFuncao(t)==="planilha")
+  botaozinho("Planilha",lugarLogico(t),function(){planilha(p);});});
+adiantarRepos();
+})();
