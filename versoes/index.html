@@ -2093,7 +2093,11 @@
               localStorage.removeItem('korvil-genesis-lote'); return true;});});})
         .catch(function(){return false;}); };
        setTimeout(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},4000);
-       setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
+       setInterval(function(){try{var ponte=window.KorvilApp||window.KorvilTelinha;
+  var wifi=ponte&&ponte.wifiLigado?ponte.wifiLigado():
+   (navigator.connection&&navigator.connection.type==="wifi");
+  if(wifi&&window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();
+ }catch(e){}},180000); /* V148 Wi-Fi primeiro, nunca dados moveis */
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
         msgKai('V144. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
@@ -4938,6 +4942,7 @@ if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
 </script>
+<!-- V148-KONVERSA-LEVE stand-by bip wifi -->
 </body></html>\n";}
 /* Clique fantasma em tempo real na copia (iframe isolado, sem
    script do site original): o cursor anda sozinho e clica. */

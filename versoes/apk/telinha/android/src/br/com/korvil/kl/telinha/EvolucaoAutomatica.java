@@ -96,7 +96,7 @@ final class EvolucaoAutomatica {
         registrarRede(app);
         if (rodando) return;
         rodando = true;
-        estavaOnline = online(app);
+        estavaOnline = RedeKorvil.wifiLigado(app);
         new Thread(() -> {
             // primeiro avanco logo ao ligar (sem esperar 3 min)
             try { ciclo(app, "inicio"); } catch (Exception ignorado) { }
@@ -105,7 +105,7 @@ final class EvolucaoAutomatica {
                     return;
                 }
                 try {
-                    boolean agoraOnline = online(app);
+                    boolean agoraOnline = RedeKorvil.wifiLigado(app);
                     // V126 hora em hora: evolucao total na hora cheia
                     java.util.Calendar cal = java.util.Calendar.getInstance();
                     long horaAtual = cal.getTimeInMillis() / 3600000L;
@@ -153,7 +153,7 @@ final class EvolucaoAutomatica {
                 @Override public void onAvailable(Network rede) {
                     new Thread(() -> {
                         // V126: no mesmo segundo que a internet/API ativar
-                        if (online(app) && !estavaOnline) {
+                        if (RedeKorvil.wifiLigado(app) && !estavaOnline) {
                             estavaOnline = true;
                             try { ciclo(app, "wifi/internet reconhecido"); }
                             catch (Exception ignorado) { }
@@ -161,7 +161,7 @@ final class EvolucaoAutomatica {
                     }, "korvil-rede-reconhecida").start();
                 }
                 @Override public void onLost(Network rede) {
-                    estavaOnline = online(app);
+                    estavaOnline = RedeKorvil.wifiLigado(app);
                 }
             });
             redeRegistrada = true;
@@ -169,16 +169,8 @@ final class EvolucaoAutomatica {
     }
 
     static boolean online(Context c) {
-        try {
-            ConnectivityManager cm = (ConnectivityManager)
-                    c.getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkCapabilities nc = cm.getNetworkCapabilities(
-                    cm.getActiveNetwork());
-            return nc != null && nc.hasCapability(
-                    NetworkCapabilities.NET_CAPABILITY_INTERNET);
-        } catch (Exception e) {
-            return false;
-        }
+        // V148: online p/ segundo plano = Wi-Fi. Nunca dados moveis.
+        return RedeKorvil.wifiLigado(c);
     }
 
     static boolean wifi(Context c) {

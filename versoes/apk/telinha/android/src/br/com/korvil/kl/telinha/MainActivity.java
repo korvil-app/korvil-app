@@ -201,6 +201,11 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public boolean importarCofre(String texto, String senha) {
                 return CofreChaves.importarBackup(MainActivity.this, texto, senha);
             }
+            // V148: index/telinha consultam Wi-Fi real p/ nunca
+            // gastar dados moveis em segundo plano.
+            @android.webkit.JavascriptInterface public boolean wifiLigado() {
+                return RedeKorvil.wifiLigado(MainActivity.this);
+            }
             @android.webkit.JavascriptInterface public int versaoInstalada() {
                 try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
                 catch (Exception e) { return 0; }
@@ -379,7 +384,10 @@ public class MainActivity extends Activity {
         if (!oferecerAtivacaoGuiada()) oferecerAssistentePrimario();
 
         TelaService.webApp = web;
-        if (estado == null) { java.util.Map<String,String> cab=new java.util.HashMap<>(); cab.put("Cache-Control","no-cache"); web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis(), cab); }
+        // V148 leve: sem no-cache a cada abertura (baixava o index
+        // inteiro e travava). Cache do WebView + atualizacao pelo
+        // Atualizador quando houver versao nova no Wi-Fi.
+        if (estado == null) { web.loadUrl(INDEX_URL); }
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {

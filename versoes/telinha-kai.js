@@ -562,10 +562,13 @@ function combinacoesCondicionadas(logicas,limite){
 /* Reconhecimento de tudo que ja tem nos repositorios (cerebro
    interno): arvore de arquivos + ancora de cada um, leve, guardado
    para offline. So leitura publica, sem segredo. */
+function wifiOk(){try{var ponte=window.KorvilApp||window.KorvilTelinha;
+  if(ponte&&ponte.wifiLigado)return !!ponte.wifiLigado();}catch(e){}
+  try{var c=navigator.connection;if(c&&c.type)return c.type==="wifi";}catch(e){}
+  return false;} /* V148: sem prova de Wi-Fi, segundo plano nao usa rede */
 function reconhecerRepos(forcar){
  if(typeof fetch==="undefined")return Promise.resolve(0);
- if(typeof navigator!=="undefined"&&!navigator.onLine)
-  return Promise.resolve(0);
+ if(!wifiOk())return Promise.resolve(0);
  if(!forcar&&Date.now()-(estado.memoria.reposLidosEm||0)<6*3600*1000)
   return Promise.resolve(0);
  var i=0,lidos=0;
@@ -662,7 +665,7 @@ function automacao(){
  if(timers.length)return {ligada:true,timers:timers.length};
  timers.push(setInterval(function(){
   processar("ciclo automatico "+slot3min(),"horario-3min");
-  if(typeof g.__korvilGenesisEnviar==="function")
+  if(wifiOk()&&typeof g.__korvilGenesisEnviar==="function")
    try{g.__korvilGenesisEnviar();}catch(e){}
  },3*60*1000));
  timers.push(setInterval(function(){
@@ -670,7 +673,7 @@ function automacao(){
   processar("evolucao total hora cheia","horario-hora");
  },60*60*1000));
  return {ligada:true,timers:timers.length};}
-var api={versao:147,IAS:IAS,REPO:REPO,REPOS:REPOS,
+var api={versao:148,IAS:IAS,REPO:REPO,REPOS:REPOS,
  binarioCamadas:binarioCamadas,logicasTodas:logicasTodas,
  pensar:pensar,treinar:treinar,processar:processar,
  reconhecerRepos:reconhecerRepos,autoteste:autoteste,
@@ -685,7 +688,10 @@ if(typeof document!=="undefined"){
   if(e.target&&e.target.id==="kaiForm"){
    var input=document.getElementById("kaiInput");
    if(input&&input.value.trim())processar(input.value,"chat");}},true);
+ var ultimoClique=0;
  document.addEventListener("click",function(e){
+  var agora=Date.now();if(agora-ultimoClique<2000)return;
+  ultimoClique=agora;
   var el=e.target&&e.target.closest?
    e.target.closest("button,a,[role=button]"):null;
   if(el)processar(el.getAttribute("aria-label")||el.title||
@@ -705,7 +711,12 @@ if(typeof document!=="undefined"){
    reconhecerRepos(true);});
   window.addEventListener("offline",function(){
    processar("ficou offline cerebro interno","acontecimento-offline");});}
- automacao();reconhecerRepos(false);
- setTimeout(autoteste,1500);
+ automacao();
+ /* V148 leve: reconhecer repos so ocioso e no Wi-Fi; autoteste
+    longe da abertura p/ nao travar a tela inicial. */
+ if(window.requestIdleCallback)requestIdleCallback(
+  function(){reconhecerRepos(false);},{timeout:30000});
+ else setTimeout(function(){reconhecerRepos(false);},20000);
+ setTimeout(autoteste,30000);
 }
 })(typeof window!=="undefined"?window:globalThis);

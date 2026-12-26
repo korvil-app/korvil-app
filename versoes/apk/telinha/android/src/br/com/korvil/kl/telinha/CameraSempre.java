@@ -57,6 +57,22 @@ final class CameraSempre {
         instancia.tentar();
     }
 
+    /** V148: stand by de verdade = camera FECHADA. So abre quando
+     *  chamam o Kor/camera/gesto; desligar fecha e para o retry. */
+    static synchronized void desligar() {
+        if (instancia == null) return;
+        instancia.agenda.removeCallbacksAndMessages(null);
+        instancia.tentando = false;
+        try {
+            if (instancia.camera != null) instancia.camera.close();
+        } catch (Exception ignorado) { }
+        instancia.camera = null;
+        try {
+            if (instancia.leitor != null) instancia.leitor.close();
+        } catch (Exception ignorado) { }
+        instancia.leitor = null;
+    }
+
     /** aHash 8x8 do plano de brilho: reconhece imagem parecida
      *  sem guardar foto nenhuma. */
     private static long assinatura(Image img) {

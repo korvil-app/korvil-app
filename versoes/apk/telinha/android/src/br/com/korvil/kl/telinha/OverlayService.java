@@ -155,6 +155,7 @@ public class OverlayService extends Service {
     // V121: botao do corvo de cima alterna liga/desliga.
     static volatile boolean popupAberto;
     private int ciclosVigia;
+    private long ultimoAvisoSemWifi;
 
     private void definirEstadoAnel(int estado) {
         estadoAnel = estado;
@@ -182,21 +183,26 @@ public class OverlayService extends Service {
         // cache offline dos arquivos publicos do repo (online
         // sincroniza, offline usa o guardado + embutido).
         KonversaVoz.iniciar(this);
-        MemoriaRepo.iniciar(this);
-        agenda.postDelayed(this::ligarVozDoKai, 800);
-        // Camera tambem sempre ativa, sem atrapalhar nada.
-        agenda.postDelayed(() -> { CameraSempre.ligar(this); AcompanhamentoKai.ligar(this); EvolucaoAutomatica.ligar(this); }, 1500);
-        agenda.postDelayed(this::verificarPeriodico, 20000);
-        // v39: bordas neon + 10 automacoes + WhatsApp agendado
-        agenda.postDelayed(() -> { BordasNeon.mostrar(this); Automacoes10.ligarMotor(this); WhatsAgendado.rearmarTodas(this); }, 1200);
-        agenda.postDelayed(this::atualizarWidgetTempoReal, 2000);
+        // V148 STAND BY LEVE (ordem do Criador): mic ouvindo so o
+        // nome, camera FECHADA em stand by, nada pesado junto.
+        // Camera/mesh/acompanhamento so quando chamarem; memoria e
+        // evolucao so no Wi-Fi. Era isso que travava o celular.
+        agenda.postDelayed(this::ligarVozDoKai, 300);
+        agenda.postDelayed(() -> EvolucaoAutomatica.ligar(this), 4000);
+        agenda.postDelayed(this::verificarPeriodico, 60000);
+        agenda.postDelayed(() -> { BordasNeon.mostrar(this); WhatsAgendado.rearmarTodas(this); }, 1200);
+        agenda.postDelayed(this::atualizarWidgetTempoReal, 5000);
         // v44: nativo permanente - sem clicar no app, barra/bordas/
         // bolinha/faixa de evolucao ja voltam sozinhos (boot, tela
         // acendendo, desbloqueio, atualizacao por cima).
         NativoPermanente.registrarTela(this);
         agenda.postDelayed(() -> NativoPermanente.restaurar(this), 600);
         agenda.postDelayed(this::vigiaNativo, 30000);
-        agenda.postDelayed(() -> { Atualizador.verificarAutomatico(this); MeshKai.ligar(this); }, 15000); // v63 Setup central
+        // V148: atualizar so no Wi-Fi, sem mesh pesado no stand by.
+        agenda.postDelayed(() -> {
+            if (RedeKorvil.wifiLigado(this))
+                Atualizador.verificarAutomatico(this);
+        }, 20000);
         agendarHoraExata();
     }
 
@@ -212,8 +218,13 @@ public class OverlayService extends Service {
                         android.os.PowerManager.PARTIAL_WAKE_LOCK,
                         "KORVIL:K-ONVERSA-escuta-nomes");
             }
-            if (escutaWakeLock != null && !escutaWakeLock.isHeld()) {
-                escutaWakeLock.acquire(10 * 60 * 1000L);
+            // V148: stand by NAO segura wake lock (gastava bateria
+            // sem parar). So depois que chamam o nome, 90s.
+            boolean ativo = aguardandoComando || coletandoComando
+                    || conversaLive;
+            if (ativo && escutaWakeLock != null
+                    && !escutaWakeLock.isHeld()) {
+                escutaWakeLock.acquire(90 * 1000L);
             }
         } catch (Exception ignorado) { }
     }
@@ -314,8 +325,16 @@ public class OverlayService extends Service {
                 if (reconhecedor != null) {
                     try { reconhecedor.cancel(); } catch (Exception ignorado) { }
                 }
+                // V148: desligar no topo desativa TODO o app:
+                // camera fecha, reconhecedor morre, servico para.
+                CameraSempre.desligar();
+                destruirReconhecedor();
+                if (escutaWakeLock != null && escutaWakeLock.isHeld())
+                    escutaWakeLock.release();
                 Toast.makeText(this, "KORVIL desligado, Criador.",
                         Toast.LENGTH_SHORT).show();
+                stopForeground(true);
+                stopSelf();
             } else {
                 Automacoes.definirTileTopo(this, true);
                 Automacoes.definirBotaoVoz(this, true);
@@ -400,10 +419,13 @@ public class OverlayService extends Service {
                 falarTextoChat(falar);
             } else if (falar != null) falarTextoKai(falar);
             else {
-                ouvindoNome = true;
+                // V148: abriu o app = stand by ouvindo o nome.
+                Automacoes.definirTileTopo(this, true);
+                Automacoes.definirBotaoVoz(this, true);
+                ouvindoNome = true; aguardandoComando = false;
                 garantirForegroundMicrofone();
                 ligarVozDoKai();
-                agendarEscuta(250);
+                agendarEscuta(120);
             }
         } else if (ACAO_FALAR.equals(acao)) {
             aguardandoComando = true; ouvindoNome = false; ligarVozDoKai();
@@ -1546,6 +1568,17 @@ public class OverlayService extends Service {
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
         if (!SpeechRecognizer.isRecognitionAvailable(this)) return;
+        // V148 Wi-Fi primeiro: reconhecedor de rede NUNCA usa dados
+        // moveis. Sem Wi-Fi, so o reconhecedor no aparelho; se nao
+        // tiver, stand by quieto conferindo de 20 em 20s.
+        boolean noAparelho = Build.VERSION.SDK_INT >= 31
+                && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+        if (!noAparelho && !RedeKorvil.wifiLigado(this)
+                && !aguardandoComando && !coletandoComando
+                && !conversaLive) {
+            agendarEscuta(20000);
+            return;
+        }
         if (reconhecedor == null) {
             usandoNoAparelho = !semNoAparelho && Build.VERSION.SDK_INT >= 31
                     && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
@@ -1631,10 +1664,20 @@ public class OverlayService extends Service {
                         usandoNoAparelho = false; semNoAparelho = true;
                         falhasSeguidas = 0; agendarEscuta(500); return;
                     }
-                    long espera = (erro == SpeechRecognizer.ERROR_NETWORK
+                    // V148: nada de religa a cada 120ms (bateria/
+                    // travamento). Sem fala = espera leve.
+                    long espera;
+                    if (erro == SpeechRecognizer.ERROR_NETWORK
                             || erro == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
-                            || erro == SpeechRecognizer.ERROR_SERVER)
-                            ? 600 : 120;
+                            || erro == SpeechRecognizer.ERROR_SERVER) {
+                        espera = RedeKorvil.wifiLigado(
+                                OverlayService.this) ? 3000 : 20000;
+                    } else if (erro == SpeechRecognizer.ERROR_NO_MATCH
+                            || erro == SpeechRecognizer
+                                    .ERROR_SPEECH_TIMEOUT) {
+                        espera = (aguardandoComando || coletandoComando)
+                                ? 350 : 900;
+                    } else espera = 700;
                     agendarEscuta(espera);
                 }
                 @Override public void onReadyForSpeech(Bundle p) { }
@@ -1717,8 +1760,8 @@ public class OverlayService extends Service {
                     KonversaVoz.silencioMs());
         } else {
             i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 0L);
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 900L);
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 600L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 700L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 450L);
         }
         try {
             escutando = true;
@@ -1994,7 +2037,13 @@ public class OverlayService extends Service {
                 KaiWidgetProvider.atualizarAgora(this, estado);
             }
         } catch (Exception ignorado) { }
-        agenda.postDelayed(this::atualizarWidgetTempoReal, 1000); // V132 porcentagem de cada IA por segundo (so tela acesa + widget fixado, leve: 5 logos em cache)
+        // V148 leve: tela apagada/sem widget nem acorda; com widget
+        // e tela acesa, 5s (1s travava o aparelho dele).
+        android.os.PowerManager pm2 = (android.os.PowerManager)
+                getSystemService(POWER_SERVICE);
+        boolean telaAcesa = pm2 != null && pm2.isInteractive();
+        agenda.postDelayed(this::atualizarWidgetTempoReal,
+                telaAcesa ? 5000 : 60000);
     }
 
     /** Evolucao sempre de hora em hora em ponto, hora inteira
@@ -2050,7 +2099,7 @@ public class OverlayService extends Service {
                         "korvil:sem-standby-evolucao");
                 semStandBy.setReferenceCounted(false);
             }
-            semStandBy.acquire(5 * 60 * 1000L);
+            semStandBy.acquire(60 * 1000L); // V148 leve
         } catch (Exception ignorado) { }
     }
 
@@ -2090,7 +2139,7 @@ public class OverlayService extends Service {
                 NativoPermanente.restaurar(this);
             }
         } catch (Exception ignorado) { }
-        agenda.postDelayed(this::vigiaNativo, 30000);
+        agenda.postDelayed(this::vigiaNativo, 60000);
         // V121: antes cada vigia (30s) agendava outro atualizador de
         // 30min e acumulava milhares de callbacks travando o celular.
         // Agora confere 1 vez a cada 60 vigias = 30min, sem acumular.
@@ -2285,7 +2334,7 @@ public class OverlayService extends Service {
         definirEstadoAnel(AnelKai.PULSANDO);
         janelaRespostaKonversaAte = System.currentTimeMillis() + 120000L;
         bipar(); // bipe curto, um so, ao acordar
-        desativarStandBy(); // acende a tela p/ ele ver que ouviu
+        if (telaDesligada) desativarStandBy();
         aguardandoComando = true; ouvindoNome = false;
         if (telaDesligada) {
             // Tela desligada: liga a tela (turnScreenOn/
@@ -2304,14 +2353,18 @@ public class OverlayService extends Service {
             iniciarColeta(false);
             acumularTrechoFinal(resto);
         } else {
-            // Comando ativo: pergunta curta depois do bipe e escuta
-            // continua; a escuta volta quando a pergunta termina.
-            final String pergunta = "K-A.I".equals(iaChamadaAtual)
-                    ? (telaDesligada ? KonversaVoz.PERGUNTA_TELA_DESLIGADA
-                            : KonversaVoz.PERGUNTA_TELA_LIGADA)
-                    : KonversaVoz.nomeSimples(iaChamadaAtual) + " aqui, Criador. Pode falar.";
-            agenda.postDelayed(() -> falarTextoKai(pergunta), 120);
-            agenda.postDelayed(this::escutar, 1500);
+            // V148 igual Alexa: bipou, icone na tela, ja ouvindo o
+            // comando na hora. Nada de frase generica cortando a
+            // fala dele. Se ficar 4s sem falar, ai sim ela responde
+            // com personalidade (variada, nunca a mesma frase).
+            agenda.postDelayed(this::escutar, 60);
+            final String ia = iaChamadaAtual;
+            agenda.postDelayed(() -> {
+                if (aguardandoComando && !coletandoComando && !falando
+                        && ia.equals(iaChamadaAtual)) {
+                    falarTextoKai(KonversaVoz.saudacao(ia));
+                }
+            }, 4000);
         }
     }
 
@@ -2951,6 +3004,20 @@ public class OverlayService extends Service {
 
 
     private void enviarParaChat(String texto) {
+        // V148: API/chat online so no Wi-Fi; sem Wi-Fi responde
+        // local curto uma vez, sem gastar dados moveis.
+        if (!RedeKorvil.wifiLigado(this)) {
+            long agora = System.currentTimeMillis();
+            if (agora - ultimoAvisoSemWifi > 600000L) {
+                ultimoAvisoSemWifi = agora;
+                falarTextoKai("Sem Wi-Fi agora, Criador. Nao gasto "
+                        + "teus dados moveis: respondo o que der local "
+                        + "e o resto fica pra quando o Wi-Fi voltar.");
+            }
+            mostrarChatKai();
+            agendarEscuta(600);
+            return;
+        }
         if (!texto.startsWith("[IA chamada:")) {
             texto = "[IA chamada: " + KonversaVoz.nomeSimples(iaChamadaAtual)
                     + " | repo: " + KonversaVoz.repoDaIa(iaChamadaAtual)

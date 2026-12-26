@@ -15,6 +15,9 @@ import android.os.Build;
 public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context contexto, Intent intent) {
+        // V148: botao do topo desligado desativa todo o app; boot
+        // nao religa por cima da escolha dele.
+        if (!Automacoes.tileTopoLigado(contexto)) return;
         Intent servico = new Intent(contexto, OverlayService.class);
         servico.setAction(OverlayService.ACAO_VOZ);
         try {

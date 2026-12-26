@@ -61,7 +61,7 @@ final class KonversaVoz {
             + "internet nem API.";
 
     private static volatile boolean carregado;
-    private static volatile long silencioMs = 1200L;
+    private static volatile long silencioMs = 1400L;
     private static final Set<String> wakeForte = new HashSet<>();
     private static final Set<String> wakeFraca = new HashSet<>();
     private static final Map<String, List<String>> verbos = new HashMap<>();
@@ -136,6 +136,8 @@ final class KonversaVoz {
             if (temCache && System.currentTimeMillis() - ultima < 6 * 3600000L) {
                 return;
             }
+            // V148: dicionario/fluxo so baixa no Wi-Fi (nunca dados).
+            if (!RedeKorvil.wifiLigado(app)) return;
             boolean baixou = baixar(app, URL_DICIONARIO, "dicionario.json");
             baixou = baixar(app, URL_FLUXO, "fluxo.json") || baixou;
             p.edit().putLong("ultima_busca", System.currentTimeMillis())
@@ -271,8 +273,11 @@ final class KonversaVoz {
             }
             JSONObject fluxo = new JSONObject(lerCacheOuEmbutido(c,
                     "fluxo.json", KonversaDados.FLUXO_EMBUTIDO));
-            double seg = fluxo.optDouble("silencio_fim_de_fala_segundos", 3.0);
-            if (seg >= 1.0 && seg <= 10.0) silencioMs = (long) (seg * 1000.0);
+            // V148: rapido sem cortar pausa curta. O fluxo antigo
+            // mandava 3s e parecia travado; teto leve de 1,4s.
+            double seg = fluxo.optDouble("silencio_fim_de_fala_segundos", 1.4);
+            if (seg >= 1.0 && seg <= 10.0)
+                silencioMs = Math.min(1400L, (long) (seg * 1000.0));
         } catch (Exception ignorado) {
             // Fica nos padroes embutidos acima; nunca quebra a voz.
         }
@@ -371,6 +376,25 @@ final class KonversaVoz {
         return melhor;
     }
     static boolean chamouAlgumaIa(String f) { return detectarChamado(f) != null; }
+
+    /** V148: resposta com personalidade de cada IA, variada pelo
+     *  horario/frequencia, nunca a frase generica repetida. So e
+     *  falada se ele chamar e ficar em silencio; com comando na
+     *  mesma frase, quem responde e o comando, sem enrolacao. */
+    static String saudacao(String nome) {
+        String n = nomeSimples(nome);
+        long h = System.currentTimeMillis() / 60000L;
+        String[] kai = {"Fala comigo, Criador. To aqui.",
+            "Aqui, Criador. Manda.",
+            "Ouvindo, Criador. O que a gente faz agora?",
+            "Presente, Criador. Pode falar do teu jeito."};
+        String[] geral = {n + " aqui, Criador. Manda.",
+            "Sou eu, Criador: " + n + ". Pode falar.",
+            n + " ouvindo, Criador. O que voce quer?",
+            "Aqui e " + n + ", Criador. Fala comigo."};
+        String[] lista = "K-A.I".equals(nome) ? kai : geral;
+        return lista[(int) (h % lista.length)];
+    }
     // Nome simples falado/mostrado: sem acento, sem ponto, sem traco.
     static String nomeSimples(String nome) {
         if (nome == null) return "Kai";
