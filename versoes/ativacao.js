@@ -431,3 +431,78 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
+
+/* KORVIL atualizar por cima (correcao do dono): dentro do aplicativo
+   ja instalado o botao do canto esquerdo inferior e so "Atualizar":
+   atualiza o conteudo na hora no proprio aplicativo, puxando do
+   repositorio, sem abrir setup, sem baixar APK, sem instalar nada.
+   So quem ainda nao tem o aplicativo instalado ve "Instalar". */
+(function () {
+  "use strict";
+  if (window.__korvilAtualizarPorCima) return;
+  window.__korvilAtualizarPorCima = 1;
+
+  function instalado() {
+    try {
+      if (window.KorvilApp || window.KorvilTelinha || window.Android) return true;
+      if (window.matchMedia && matchMedia("(display-mode: standalone)").matches) return true;
+      if (window.matchMedia && matchMedia("(display-mode: fullscreen)").matches) return true;
+      if (window.matchMedia && matchMedia("(display-mode: minimal-ui)").matches) return true;
+      if (navigator.standalone) return true;
+      if (document.referrer && document.referrer.indexOf("android-app://") === 0) return true;
+    } catch (e) {}
+    return false;
+  }
+  if (!instalado()) return; /* nao instalado: botao segue "Instalar" */
+
+  function rotular() {
+    var b = document.getElementById("korvilInstalarAtualizar");
+    if (!b) return;
+    if (b.textContent !== "ATUALIZAR") b.textContent = "ATUALIZAR";
+    b.title = "Atualizar por cima, direto neste aplicativo";
+  }
+
+  function atualizarAgora(btn) {
+    if (btn) { btn.textContent = "ATUALIZANDO…"; btn.disabled = true; }
+    var passos = [];
+    try {
+      if ("serviceWorker" in navigator) {
+        passos.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+          return Promise.all(regs.map(function (r) { return r.update().catch(function () {}); }));
+        }).catch(function () {}));
+      }
+      if (window.caches && caches.keys) {
+        passos.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {}));
+      }
+    } catch (e) {}
+    Promise.all(passos).then(function () {
+      var u = new URL(location.href);
+      u.searchParams.set("atualizado", String(Date.now()));
+      location.replace(u.toString()); /* rede-primeiro: puxa do repositorio */
+    });
+  }
+
+  /* Captura antes de qualquer manipulador antigo: nenhum caminho do
+     botao, ja instalado, cai no setup nem no download do APK. */
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("#korvilInstalarAtualizar") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    atualizarAgora(btn);
+  }, true);
+
+  function iniciar() {
+    rotular();
+    /* Scripts antigos tentam renomear para "INSTALAR APP": desfaz. */
+    try {
+      new MutationObserver(rotular).observe(document.body,
+        { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
