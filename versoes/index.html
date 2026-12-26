@@ -5224,6 +5224,139 @@ document.addEventListener('click',function(e){
 },true);
 })();
 </script>
+
+<!-- V155: menu superior esquerdo por IA. O menuzinho atual (SALVAR)
+     e so do KORVIL. Nas outras IAs ele mostra so Painel e
+     Configuracoes, no mesmo padrao. Painel abre a pagina do painel
+     daquela IA (linkada); dentro do painel nao tem esse menu.
+     Clicar na IA na lateral troca a logo do topo pela logo dela
+     (setHeader ja fazia) e este bloco acompanha a IA atual. -->
+<style>
+#korvilMenuIa{display:none;position:absolute;top:calc(var(--header-h) + 8px);left:12px;z-index:96;
+ width:min(300px,calc(100% - 24px));background:#0e1113;border:1px solid var(--line);
+ border-radius:14px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+#korvilMenuIa.open{display:block}
+#korvilMenuIa .save-title{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--muted);padding:6px 10px 4px}
+#korvilMenuIa button{display:block;width:100%;text-align:left;padding:11px 10px;border-radius:10px;
+ font-size:.9rem;font-weight:700;color:var(--text);min-height:2.75rem;background:none;border:0;cursor:pointer}
+#korvilMenuIa button:hover{background:#151a1f;color:#7fd8f2}
+#korvilPainelIa{position:absolute;left:calc(var(--rail-w) + var(--names-w));right:0;
+ top:var(--header-h);bottom:var(--tabbar-h);z-index:46;display:none;background:#050208}
+#korvilPainelIa.open{display:block}
+#korvilPainelIa iframe{width:100%;height:100%;border:0;display:block}
+</style>
+<div id="korvilMenuIa" role="menu" aria-label="Painel e configurações da IA">
+  <div class="save-title" id="korvilMenuIaTitulo">GENESIS</div>
+  <button id="korvilMenuPainel" type="button" role="menuitem">Painel</button>
+  <button id="korvilMenuConfig" type="button" role="menuitem">Configurações</button>
+</div>
+<section id="korvilPainelIa" aria-label="Painel da IA"><iframe id="korvilPainelFrame" title="Painel da IA"></iframe></section>
+<script>
+(function(){
+ "use strict";
+ 
+ var SLUGS = {"KORVIL":"korvil","K-ALMA":"k-alma","K-AFORTUNADO":"k-afortunado","K-TP":"k-tp",
+  "SISTEMA K":"sistema-k","GENESIS":"genesis","K-O.D":"k-od","K-ONECTOR":"k-onector",
+  "ESTRUTUARIO":"estrutuario","K-UANTUS":"k-uantus","S.O.K":"sok","ALFA":"alfa","K-LONE":"k-lone",
+  "K-O.R":"k-or","K-B.D":"k-bd","K-ONVERSA":"k-onversa","ARMAGEDOM":"armagedom","FORJA":"forja",
+  "K-OMFOME":"k-omfome","K-A.I":"k-ai","K-EDITOR":"k-editor","ESCRITUARIO":"escrituario",
+  "APOCALIPSE":"apocalipse","OMEGA":"omega","K.L":"kl","K-ARA":"k-ara"};
+ var atual = 'KORVIL';
+ var menu = document.getElementById('korvilMenuIa');
+ var titulo = document.getElementById('korvilMenuIaTitulo');
+ var secao = document.getElementById('korvilPainelIa');
+ var frame = document.getElementById('korvilPainelFrame');
+ function fecharMenu(){ menu.classList.remove('open'); }
+ function fecharPainel(){ secao.classList.remove('open'); }
+ function definirAtual(nome, item){
+   if(!nome) return;
+   /* em modo Configuracoes o clique na lateral nao troca a logo do
+      topo sozinho: troca aqui usando a logo real do icone da IA */
+   if(item && logo && nomeDoTopo() !== nome){
+     var ico = item.querySelector('.logo-wrap') || item.querySelector('svg');
+     var atualIco = logo.querySelector('.logo-wrap') || logo.querySelector('svg');
+     if(ico && atualIco){
+       var clone = ico.cloneNode(true);
+       clone.style.width = '68px'; clone.style.height = '68px';
+       atualIco.replaceWith(clone);
+     }
+     var n = logo.querySelector('.name'); if(n) n.textContent = nome;
+     logo.setAttribute('aria-label', nome + ' — voltar para a home de ' + nome);
+     logo.setAttribute('title', 'Voltar para a home de ' + nome);
+   }
+   if(nome === atual) return;
+   atual = nome; fecharMenu(); fecharPainel();
+ }
+ /* acompanha a logo do topo (setHeader troca logo+nome ao clicar na IA) */
+ var logo = document.getElementById('headerLogo');
+ function nomeDoTopo(){
+   if(!logo) return '';
+   var n = logo.querySelector('.name');
+   if(n && n.textContent.trim()) return n.textContent.trim();
+   return (logo.getAttribute('aria-label')||'').split('—')[0].trim();
+ }
+ if(logo && window.MutationObserver){
+   new MutationObserver(function(){ definirAtual(nomeDoTopo()); })
+     .observe(logo, {childList:true, subtree:true, characterData:true});
+ }
+ /* em modo Configuracoes quem recebe o clique na lateral e o V139:
+    acompanha pelo titulo "Configuracoes — IA" para a IA atual e a
+    logo do topo acompanharem tambem ali */
+ var cfgSecao = document.getElementById('v139Cfg');
+ if(cfgSecao && window.MutationObserver){
+   new MutationObserver(function(){
+     if(!document.body.classList.contains('v139-cfg')) return;
+     var h = cfgSecao.querySelector('h2');
+     if(!h) return;
+     var nome = h.textContent.replace(/^Configura..es\s*—\s*/,'').trim();
+     var item = null;
+     document.querySelectorAll('.rail-item').forEach(function(el){
+       if(el.getAttribute('data-name') === nome) item = el; });
+     definirAtual(nome, item);
+   }).observe(cfgSecao, {childList:true});
+ }
+ document.addEventListener('click', function(e){
+   var item = e.target.closest ? e.target.closest('.rail-item') : null;
+   if(item && !document.body.classList.contains('torre-open')){
+     definirAtual(item.getAttribute('data-name'), item);
+   }
+   if(menu.classList.contains('open') && !e.target.closest('#korvilMenuIa') &&
+      !e.target.closest('#menuBtn')) fecharMenu();
+ });
+ /* botaozinho de menu superior esquerdo: KORVIL = menuzinho atual;
+    outra IA = so Painel + Configuracoes */
+ document.addEventListener('click', function(e){
+   var btn = e.target.closest ? e.target.closest('#menuBtn') : null;
+   if(!btn) return;
+   if(atual === 'KORVIL'){ fecharMenu(); return; }
+   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+   var save = document.getElementById('saveMenu');
+   if(save) save.classList.remove('open');
+   var funcoes = document.getElementById('v139MenuFuncoes');
+   if(funcoes) funcoes.classList.remove('open');
+   titulo.textContent = atual;
+   menu.classList.toggle('open');
+   btn.setAttribute('aria-expanded', menu.classList.contains('open') ? 'true' : 'false');
+ }, true);
+ document.getElementById('korvilMenuPainel').addEventListener('click', function(){
+   fecharMenu();
+   if(window.KorvilConfiguracoes) window.KorvilConfiguracoes.fechar();
+   var slug = SLUGS[atual] || 'genesis';
+   
+   frame.removeAttribute('srcdoc');
+   frame.src = 'painel-genesis.html?ia=' + encodeURIComponent(slug);
+   secao.classList.add('open');
+ });
+ document.getElementById('korvilMenuConfig').addEventListener('click', function(){
+   fecharMenu(); fecharPainel();
+   if(window.KorvilConfiguracoes){
+     document.body.classList.add('v139-cfg');
+     window.KorvilConfiguracoes.mostrar(atual);
+   }
+ });
+ window.__korvilMenuIa = {atual:function(){return atual;}};
+})();
+</script>
 </body>
 
 </html>
