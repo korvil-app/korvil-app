@@ -112,8 +112,7 @@ public class KorCameraActivity extends Activity {
         super.onCreate(estado);
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(0xFF02141D);
-        raiz.setPadding(Ui.dp(this, 6), Ui.dp(this, 6),
-                Ui.dp(this, 6), Ui.dp(this, 6));
+        raiz.setPadding(0, 0, 0, 0); // V162: so a visao da camera, tela cheia
         previa = new TextureView(this);
         raiz.addView(previa, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -419,6 +418,13 @@ public class KorCameraActivity extends Activity {
         });
         ligarSensor161();
         setContentView(raiz);
+        // V162: imersivo, somente a visao da camera com a interface
+        // do K-O.R por cima; barras do sistema escondidas.
+        getWindow().getDecorView().setSystemUiVisibility(
+                android.view.View.SYSTEM_UI_FLAG_FULLSCREEN
+                | android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        pedirPermissoesNovas162();
         previa.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override public void onSurfaceTextureAvailable(
                     SurfaceTexture s, int w, int h) { pedirEAbrir(); }
@@ -1082,5 +1088,73 @@ public class KorCameraActivity extends Activity {
                         == PackageManager.PERMISSION_GRANTED) {
             abrirCamera();
         }
+    }
+
+
+    // V162: ao abrir a versao nova, pedidos de permissao das novas
+    // configuracoes nativas do K-O.R, um por um, com explicacao curta
+    // e Aceitar/Recusar. Ja aceita nao pede de novo. Pedido real do
+    // Android apos o Aceitar; sobreposicao/papel de parede sao telas
+    // nativas do sistema.
+    private void pedirPermissoesNovas162() {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences("kor_v162", MODE_PRIVATE);
+        if (prefs.getInt("versao_vista", 0) >= 162) return;
+        String[][] fila = {
+            {Manifest.permission.CAMERA, "Câmera do K-O.R",
+             "Ativa os olhos dele: câmera em tela cheia, HUD, scanner e vigia."},
+            {Manifest.permission.RECORD_AUDIO, "Microfone (K-LONE/K-ONVERSA)",
+             "Ele ouve você falar, transcreve em tempo real e executa."},
+            {Manifest.permission.ACCESS_FINE_LOCATION, "Localização",
+             "Radar do ARMAGEDOM, foto com lugar e memória de onde você está."},
+        };
+        if (Build.VERSION.SDK_INT >= 33) {
+            String[][] comNotif = new String[fila.length + 1][];
+            System.arraycopy(fila, 0, comNotif, 0, fila.length);
+            comNotif[fila.length] = new String[]{
+                "android.permission.POST_NOTIFICATIONS", "Notificações",
+                "Avisos de evolução, radar e chamada, sem atrapalhar."};
+            fila = comNotif;
+        }
+        pedirProxima162(fila, 0);
+    }
+
+    private void pedirProxima162(String[][] fila, int i) {
+        if (i >= fila.length) {
+            getSharedPreferences("kor_v162", MODE_PRIVATE).edit()
+                    .putInt("versao_vista", 162).apply();
+            new AlertDialog.Builder(this)
+                .setTitle("Aparecer sobre outros aplicativos")
+                .setMessage("Ícone do Kai e borda neon fora do aplicativo. "
+                        + "É uma chave nativa do Android; você liga na tela "
+                        + "do sistema, se quiser.")
+                .setPositiveButton("Abrir tela do Android", (d, w) -> {
+                    try {
+                        startActivity(new Intent(
+                            android.provider.Settings
+                                .ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + getPackageName())));
+                    } catch (Exception e) { /* sem essa tela no aparelho */ }
+                })
+                .setNegativeButton("Agora não", null)
+                .show();
+            return;
+        }
+        String permissao = fila[i][0];
+        if (checkSelfPermission(permissao)
+                == PackageManager.PERMISSION_GRANTED) {
+            pedirProxima162(fila, i + 1);
+            return;
+        }
+        new AlertDialog.Builder(this)
+            .setTitle("Permissão nova — " + fila[i][1])
+            .setMessage(fila[i][2])
+            .setPositiveButton("Aceitar", (d, w) -> {
+                requestPermissions(new String[]{permissao}, 1620 + i);
+                pedirProxima162(fila, i + 1);
+            })
+            .setNegativeButton("Recusar",
+                    (d, w) -> pedirProxima162(fila, i + 1))
+            .show();
     }
 }

@@ -1487,4 +1487,265 @@ window.__korvilPainel={estado:function(){return estado;},enviar:enviar,seleciona
  zoomSeguindo161:zoomSeguindo161,compararCapturas161:compararCapturas161,
  hudItens161:hudItens161};
 })();
-</script></body></html>
+</script><!-- V162: atualizacao por cima visivel + permissoes novas na tela +
+     tela do K-O.R so com a visao da camera em tela cheia. -->
+<style>
+#v162Barra{position:fixed;left:8px;right:8px;top:8px;z-index:99990;background:rgba(3,20,29,.96);border:1px solid #22c8f2;border-radius:12px;color:#dffaff;padding:10px 12px;font:13px/1.45 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+#v162Barra b{color:#22c8f2}
+#v162Barra button,#v162Perm button,#korCheia button{background:#07303f;color:#dffaff;border:1px solid #22c8f2;border-radius:8px;padding:6px 10px;margin:6px 6px 0 0;cursor:pointer;font:13px system-ui,sans-serif}
+#v162Barra .principal{background:#0b5a73;font-weight:700}
+#v162Perm{position:fixed;left:8px;right:8px;bottom:8px;z-index:99991;background:rgba(3,20,29,.97);border:1px solid #ffd970;border-radius:12px;color:#fff7dd;padding:12px;font:13px/1.5 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.5)}
+#v162Perm b{color:#ffd970}
+#korCheia{position:fixed;inset:0;z-index:99980;background:#000;display:none;overflow:hidden}
+#korCheia.on{display:block}
+#korCheia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#korCheia .hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);color:#a5f3fc;background:rgba(8,47,73,.35);border:1px solid rgba(34,200,242,.5);border-radius:999px;padding:4px 12px;font:12px system-ui,sans-serif;pointer-events:none}
+#korCheia .cams{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px}
+#korCheia .cams button{margin:0;font-size:11px;background:rgba(3,20,29,.55)}
+#korCheia .rail{position:absolute;left:0;top:25%;display:flex;flex-direction:column;gap:4px;background:rgba(3,20,29,.45);border-radius:0 10px 10px 0;padding:6px 4px;transition:transform .25s}
+#korCheia .rail.fechada{transform:translateX(-78%)}
+#korCheia .rail button{margin:0;padding:4px 6px;font-size:11px;background:transparent;border-color:rgba(34,200,242,.4)}
+#korCheia .resumo{position:absolute;right:10px;top:18%;width:min(240px,62vw);color:#dffaff;background:rgba(34,200,242,.16);border:1px solid rgba(34,200,242,.55);border-radius:12px;padding:10px;font:12px/1.5 system-ui,sans-serif;display:none}
+#korCheia .resumo.on{display:block}
+#korCheia .icone{position:absolute;right:16px;bottom:84px;width:54px;height:54px;border-radius:50%;font-size:24px;background:rgba(3,20,29,.55);touch-action:none;margin:0}
+#korCheia .baixo{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+#korCheia .baixo button{margin:0;background:rgba(3,20,29,.6)}
+#v162BtnKor{position:fixed;right:12px;bottom:12px;z-index:99970;background:#07303f;color:#dffaff;border:1px solid #22c8f2;border-radius:999px;padding:8px 12px;font:13px system-ui,sans-serif;cursor:pointer;display:none}
+</style>
+<script>
+(function(){
+"use strict";
+var VERSAO=162;
+var CH={vista:"korvil:v162:versaoVista",perm:"korvil:v162:permissoes",
+        adiada:"korvil:v162:atualizacaoAdiada",icone:"korvil:v162:iconeKor"};
+function ler(k,p){try{var v=localStorage.getItem(k);return v?JSON.parse(v):p;}catch(e){return p;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;
+  if(html!=null)e.innerHTML=html;return e;}
+
+/* ---------- 1. Atualizacao por cima, sempre visivel ---------- */
+function mostrarAtualizacao(nova,notas){
+  if(document.getElementById("v162Barra"))return;
+  var b=el("div");b.id="v162Barra";
+  b.innerHTML="<b>Atualização V"+nova+" por cima do aplicativo instalado</b><br>"+
+    "Sem desinstalar e sem perder nada: dados, configurações e cofre ficam. "+
+    "Você confirma a instalação na tela do Android — nada instala escondido."+
+    (notas?"<br><span style='opacity:.85'>"+notas+"</span>":"")+"<br>";
+  var btn=el("button","principal","Atualizar agora por cima");
+  btn.onclick=function(){
+    try{if(window.KorvilApp&&KorvilApp.atualizarPorCima){KorvilApp.atualizarPorCima();return;}}catch(e){}
+    location.href="https://korvil-app.github.io/korvil-app/versoes/setup/";};
+  var depois=el("button",null,"Depois");
+  depois.onclick=function(){gravar(CH.adiada,{versao:nova,quando:Date.now()});b.remove();};
+  var perm=el("button",null,"Permissões novas");
+  perm.onclick=function(){b.remove();mostrarPermissoes(true);};
+  b.appendChild(btn);b.appendChild(perm);b.appendChild(depois);
+  document.body.appendChild(b);
+}
+function conferirAtualizacao(){
+  var vista=ler(CH.vista,0);
+  fetch("atualizacao.json?t="+Date.now(),{cache:"no-store"})
+   .then(function(r){return r.json();})
+   .then(function(j){
+     var nova=(j.celular&&j.celular.conteudo_versionCode)||j.conteudo_versionCode||0;
+     if(nova>Math.max(VERSAO,vista)){
+       var ad=ler(CH.adiada,null);
+       if(!ad||ad.versao!==nova||Date.now()-ad.quando>6*3600*1000)
+         mostrarAtualizacao(nova,"Conteúdo V"+nova+" já está no repositório; o aplicativo instalado se atualiza por cima ao confirmar.");
+     }else if(vista<VERSAO){
+       /* Primeira abertura da versao nova: avisa e pede as permissoes. */
+       mostrarAtualizacao(VERSAO,"Você já está na V"+VERSAO+". Agora as permissões novas das configurações nativas, começando pelo K-O.R.");
+       gravar(CH.vista,VERSAO);
+       setTimeout(function(){mostrarPermissoes(false);},600);
+     }
+   })
+   .catch(function(){ /* offline: sem fingir, tenta de novo ao abrir */
+     if(vista<VERSAO){gravar(CH.vista,VERSAO);
+       setTimeout(function(){mostrarPermissoes(false);},600);} });
+}
+
+/* ---------- 2. Permissoes novas, uma por uma, na tela ---------- */
+var PERMISSOES=[
+ {id:"camera",nome:"Câmera do K-O.R",explica:"Ativa os olhos dele: câmera em tela cheia, HUD, scanner e vigia. Só quando você abrir a câmera.",
+  pedir:function(){return navigator.mediaDevices.getUserMedia({video:true})
+    .then(function(s){s.getTracks().forEach(function(t){t.stop();});return true;});}},
+ {id:"microfone",nome:"Microfone (K-LONE/K-ONVERSA)",explica:"Ele ouve você falar, transcreve em tempo real e executa. Indicador do aparelho fica visível.",
+  pedir:function(){return navigator.mediaDevices.getUserMedia({audio:true})
+    .then(function(s){s.getTracks().forEach(function(t){t.stop();});return true;});}},
+ {id:"localizacao",nome:"Localização",explica:"Radar do ARMAGEDOM, foto com lugar e memória de onde você está.",
+  pedir:function(){return new Promise(function(res,rej){
+    if(!navigator.geolocation)return rej(new Error("sem geolocalização"));
+    navigator.geolocation.getCurrentPosition(function(){res(true);},rej,{timeout:10000});});}},
+ {id:"notificacoes",nome:"Notificações",explica:"Avisos de evolução, radar e chamada, agrupados para não atrapalhar.",
+  pedir:function(){if(!("Notification" in window))return Promise.reject(new Error("sem notificações"));
+    return Notification.requestPermission().then(function(p){
+      if(p!=="granted")throw new Error(p);return true;});}},
+ {id:"movimento",nome:"Movimento do aparelho",explica:"Detectar queda e movimento brusco para avisar o ARMAGEDOM.",
+  pedir:function(){if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)
+      return DeviceMotionEvent.requestPermission().then(function(p){
+        if(p!=="granted")throw new Error(p);return true;});
+    return Promise.resolve(true);}},
+ {id:"sobreposicao",nome:"Aparecer sobre outros aplicativos",explica:"Ícone do Kai e borda neon fora do aplicativo. Isso é permissão nativa: só pelo aplicativo instalado atualizado, na tela do Android.",
+  nativa:true},
+ {id:"papelParede",nome:"Papel de parede e cores (K-EDITOR)",explica:"Ele troca fundo e cores do celular do seu jeito. Permissão nativa do aplicativo instalado atualizado.",
+  nativa:true}
+];
+function pendentes(forcar){
+  var feitas=ler(CH.perm,{});
+  return PERMISSOES.filter(function(p){
+    if(feitas[p.id]==="aceita")return false;
+    if(!forcar&&feitas[p.id])return false;
+    return true;});
+}
+function mostrarPermissoes(forcar){
+  var fila=pendentes(forcar);
+  if(!fila.length){
+    if(forcar)alert("Permissões novas já decididas. Nada pendente.");
+    return;}
+  var i=0;
+  var caixa=el("div");caixa.id="v162Perm";document.body.appendChild(caixa);
+  function passo(){
+    if(i>=fila.length){caixa.remove();return;}
+    var p=fila[i];
+    caixa.innerHTML="<b>Permissão nova "+(i+1)+" de "+fila.length+" — "+p.nome+"</b><br>"+
+      p.explica+"<br>";
+    var aceitar=el("button",null,p.nativa?"Entendi, ativar no aplicativo":"Aceitar");
+    var recusar=el("button",null,"Recusar");
+    var pular=el("button",null,"Pular por agora");
+    function decidir(valor){var f=ler(CH.perm,{});f[p.id]=valor;gravar(CH.perm,f);i++;passo();}
+    aceitar.onclick=function(){
+      if(p.nativa){
+        try{if(window.KorvilApp&&KorvilApp.pedirPermissao)KorvilApp.pedirPermissao(p.id);}catch(e){}
+        decidir(window.KorvilApp?"aceita":"nativa-pendente");return;}
+      aceitar.disabled=true;aceitar.textContent="Pedindo ao aparelho…";
+      p.pedir().then(function(){decidir("aceita");})
+       .catch(function(){decidir("recusada-aparelho");});};
+    recusar.onclick=function(){decidir("recusada");};
+    pular.onclick=function(){i++;passo();};
+    caixa.appendChild(aceitar);caixa.appendChild(recusar);caixa.appendChild(pular);
+  }
+  passo();
+}
+
+/* ---------- 3. Tela do K-O.R: so a visao da camera ---------- */
+var streamCheia=null,facingCheia="environment";
+function abrirKorCheia(){
+  var tela=document.getElementById("korCheia");
+  if(!tela){
+    tela=el("div");tela.id="korCheia";
+    tela.innerHTML="<video autoplay playsinline muted></video>"+
+      "<div class='hud'>K-O.R · visão HUD</div>"+
+      "<div class='cams'></div>"+
+      "<nav class='rail fechada'></nav>"+
+      "<div class='resumo'><b>Resumo agora</b><br>Scanner, gravações e execuções aparecem aqui. Arrasta para a direita de novo e some.</div>"+
+      "<button class='icone' type='button' title='K-O.R — arrasta para onde quiser'>👁</button>"+
+      "<div class='baixo'><button data-a='voltar' type='button'>‹ Painel</button>"+
+      "<button data-a='foto' type='button'>📸 Foto</button>"+
+      "<button data-a='trocar' type='button'>🔄 Frente/trás</button>"+
+      "<button data-a='resumo' type='button'>▸ Resumo</button></div>";
+    document.body.appendChild(tela);
+    var rail=tela.querySelector(".rail");
+    var seta=el("button",null,"›");seta.type="button";
+    seta.onclick=function(){rail.classList.toggle("fechada");
+      seta.textContent=rail.classList.contains("fechada")?"›":"‹";};
+    rail.appendChild(seta);
+    ["KORVIL","GENESIS","ALFA","K-A.I","K-ONVERSA","ARMAGEDOM","K-EDITOR","K-LONE"]
+     .forEach(function(n){var b=el("button",null,n);b.type="button";
+       b.onclick=function(){fecharKorCheia();};rail.appendChild(b);});
+    tela.querySelector("[data-a=voltar]").onclick=fecharKorCheia;
+    tela.querySelector("[data-a=resumo]").onclick=function(){
+      tela.querySelector(".resumo").classList.toggle("on");};
+    tela.querySelector("[data-a=trocar]").onclick=function(){
+      facingCheia=facingCheia==="environment"?"user":"environment";
+      ligarStreamCheia(tela);};
+    tela.querySelector("[data-a=foto]").onclick=function(){
+      var v=tela.querySelector("video");if(!v.videoWidth)return;
+      var c=document.createElement("canvas");
+      c.width=v.videoWidth;c.height=v.videoHeight;
+      c.getContext("2d").drawImage(v,0,0);
+      var a=document.createElement("a");
+      a.href=c.toDataURL("image/jpeg",0.9);
+      a.download="kor-"+Date.now()+".jpg";a.click();};
+    /* arrastar para a direita mostra/esconde o resumo */
+    var x0=null;
+    tela.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+    tela.addEventListener("touchend",function(e){
+      if(x0==null)return;
+      var dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(dx>70)tela.querySelector(".resumo").classList.toggle("on");},{passive:true});
+    /* icone arrastavel, posicao salva */
+    var icone=tela.querySelector(".icone"),pos=ler(CH.icone,null);
+    if(pos){icone.style.left=pos.x+"px";icone.style.top=pos.y+"px";
+      icone.style.right="auto";icone.style.bottom="auto";}
+    var arrastando=null;
+    icone.addEventListener("pointerdown",function(e){
+      arrastando={dx:e.clientX-icone.offsetLeft,dy:e.clientY-icone.offsetTop};
+      icone.setPointerCapture(e.pointerId);});
+    icone.addEventListener("pointermove",function(e){
+      if(!arrastando)return;
+      icone.style.left=Math.max(0,e.clientX-arrastando.dx)+"px";
+      icone.style.top=Math.max(0,e.clientY-arrastando.dy)+"px";
+      icone.style.right="auto";icone.style.bottom="auto";});
+    icone.addEventListener("pointerup",function(){
+      if(arrastando)gravar(CH.icone,{x:icone.offsetLeft,y:icone.offsetTop});
+      arrastando=null;});
+    /* quadradinhos das cameras conectadas */
+    if(navigator.mediaDevices&&navigator.mediaDevices.enumerateDevices)
+      navigator.mediaDevices.enumerateDevices().then(function(devs){
+        var caixa=tela.querySelector(".cams");
+        devs.filter(function(d){return d.kind==="videoinput";})
+         .forEach(function(d,idx){
+           var b=el("button",null,"📷 "+(d.label||("Câmera "+(idx+1))));
+           b.type="button";
+           b.onclick=function(){ligarStreamCheia(tela,d.deviceId);};
+           caixa.appendChild(b);});
+      }).catch(function(){});
+  }
+  tela.classList.add("on");
+  if(tela.requestFullscreen)tela.requestFullscreen().catch(function(){});
+  ligarStreamCheia(tela);
+}
+function ligarStreamCheia(tela,deviceId){
+  var v=tela.querySelector("video");
+  var existente=document.getElementById("camVideo");
+  if(!deviceId&&existente&&existente.srcObject){
+    v.srcObject=existente.srcObject;return;}
+  if(streamCheia)streamCheia.getTracks().forEach(function(t){t.stop();});
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  navigator.mediaDevices.getUserMedia({video:deviceId?
+      {deviceId:{exact:deviceId}}:{facingMode:facingCheia},audio:false})
+   .then(function(s){streamCheia=s;v.srcObject=s;})
+   .catch(function(){});
+}
+function fecharKorCheia(){
+  var tela=document.getElementById("korCheia");
+  if(tela)tela.classList.remove("on");
+  if(streamCheia){streamCheia.getTracks().forEach(function(t){t.stop();});
+    streamCheia=null;}
+  if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+}
+/* Botao para entrar na tela do K-O.R quando a camera abre no painel,
+   ou direto quando o painel abre na IA K-O.R. */
+function vigiarBotaoKor(){
+  var btn=el("button",null,"👁 K-O.R tela cheia");btn.id="v162BtnKor";
+  btn.type="button";btn.onclick=abrirKorCheia;
+  document.body.appendChild(btn);
+  function checar(){
+    var naCamera=!!document.getElementById("camVideo");
+    var iaKor=/[?&]ia=kor\b/.test(location.search);
+    btn.style.display=(naCamera||iaKor)?"block":"none";}
+  new MutationObserver(checar).observe(document.body,
+    {childList:true,subtree:true});
+  checar();
+}
+window.__korvilV162={versao:VERSAO,conferirAtualizacao:conferirAtualizacao,
+  mostrarPermissoes:mostrarPermissoes,pendentes:function(){return pendentes(false).map(function(p){return p.id;});},
+  abrirKorCheia:abrirKorCheia,fecharKorCheia:fecharKorCheia,
+  permissoes:PERMISSOES.map(function(p){return p.id;})};
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",function(){
+    conferirAtualizacao();vigiarBotaoKor();});
+else{conferirAtualizacao();vigiarBotaoKor();}
+})();
+</script>
+</body></html>
