@@ -3919,13 +3919,19 @@ class KaiPC:
         # sobre as abas). Seta de baixo ▲ acima da barra de tarefas
         # (area util do Windows), nunca embaixo dela.
         _esp=6  # espessura bem visivel da borda azul neon
+        # Bordas NATIVAS nas extremidades da tela do Windows (area
+        # util, inferior acima do menu Iniciar), FORA da janela do
+        # aplicativo e por cima da area de trabalho/qualquer janela.
         specs={"baixo":(sw,_esp,_l,_b-_esp,"▲"),"esquerda":(_esp,sh,_l,_t,"▶"),"direita":(_esp,sh,_r-_esp,_t,"◀"),"cima":(sw,_esp,_l,_t,"▼")}
+        self._bordas_specs=specs
         self._fundo_util=_b
         for lado,(w,h,x,y,seta) in specs.items():
             strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff")  # azul neon forte
             try: strip.attributes("-alpha",1.0); strip.deiconify(); strip.lift()
             except Exception: pass
             self._clique_atravessa(strip); self._linhas.append(strip)  # V94: registrar p/ fechar com o app e nao duplicar
+            if not hasattr(self,"_bordas_lado"): self._bordas_lado={}
+            self._bordas_lado[str(strip)]=lado
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
             if lado in ("baixo","cima"): aw,ah,bx,by=36,18,(_l+_r)//2-18,(_b-18 if lado=="baixo" else _t)
             else: aw,ah,bx,by=18,36,(_l if lado=="esquerda" else _r-18),(_t+_b)//2-18
@@ -4017,23 +4023,83 @@ class KaiPC:
         if self._menu_aberto in self._setas:
             win,b,seta=self._setas[self._menu_aberto]; b.configure(text=seta,fg="#00f5ff",bg="#021a2a")
         self._menu_aberto=None
+    def _topo_windows(self,win,clique_atravessa=False):
+        """Forca a janela NATIVA por cima de tudo no Windows
+        (HWND_TOPMOST + mostrar, sem roubar o foco). lift() sozinho
+        nao vence janela maximizada do aplicativo/navegador."""
+        if not IS_WINDOWS: return
+        try:
+            import ctypes
+            win.update_idletasks()
+            hwnd=ctypes.windll.user32.GetParent(win.winfo_id()) or win.winfo_id()
+            if clique_atravessa:
+                estilo=ctypes.windll.user32.GetWindowLongW(hwnd,-20)
+                ctypes.windll.user32.SetWindowLongW(hwnd,-20,estilo|0x00000020|0x00080000|0x08000000)
+                ctypes.windll.user32.SetLayeredWindowAttributes(hwnd,0,255,0x00000002)
+            # SWP_NOSIZE|NOMOVE|NOACTIVATE|SHOWWINDOW, HWND_TOPMOST=-1
+            ctypes.windll.user32.SetWindowPos(hwnd,-1,0,0,0,0,0x0001|0x0002|0x0010|0x0040)
+        except Exception: pass
     def _tick_v45(self):
         try:
-            # Borda azul neon reaplicada: ligada por padrao, nao some.
-            # So nao volta se ele fechou tudo no X ou desligou na mao
-            # nesta sessao.
+            # Borda azul neon NATIVA reaplicada a cada segundo: nas
+            # extremidades da tela do Windows, fora da janela do
+            # aplicativo, visivel com o index aberto e em segundo
+            # plano. So nao volta se ele fechou tudo no X ou
+            # desligou na mao nesta sessao.
             if not self.config.get("kai_fechado_no_x",False) \
                     and not getattr(self,"_bordas_desligadas_pelo_dono",False):
                 self.config["funcao_nativa"]=True
                 self.config["bordas_neon"]=True
                 if not [t for t in getattr(self,"_linhas",[]) if t.winfo_exists()]:
-                    self._linhas=[]; self._setas={}
+                    self._linhas=[]; self._setas={}; self._bordas_lado={}
                     self._criar_bordas()
+                _l,_t,_r,_b=self._area_util(); _esp=6
+                _specs={"baixo":(_r-_l,_esp,_l,_b-_esp),"esquerda":(_esp,_b-_t,_l,_t),
+                        "direita":(_esp,_b-_t,_r-_esp,_t),"cima":(_r-_l,_esp,_l,_t)}
                 for t in list(getattr(self,"_linhas",[])):
-                    try: t.deiconify(); t.lift()
+                    try:
+                        _lado=(getattr(self,"_bordas_lado",{}) or {}).get(str(t))
+                        if _lado in _specs:
+                            _w,_h,_x,_y=_specs[_lado]
+                            t.geometry(f"{_w}x{_h}+{_x}+{_y}")
+                        t.configure(bg="#00e5ff")
+                        t.attributes("-topmost",True); t.attributes("-alpha",1.0)
+                        t.deiconify(); t.lift(); self._topo_windows(t,clique_atravessa=True)
                     except Exception: pass
                 for _win_b in list(getattr(self,"_setas",{}).values()):
-                    try: _win_b[0].deiconify(); _win_b[0].lift()
+                    try:
+                        _win_b[0].deiconify(); _win_b[0].lift()
+                        self._topo_windows(_win_b[0])
+                    except Exception: pass
+                # Kai flutuante INTEIRO no canto inferior direito e
+                # widget do FLUXO no direito superior: continuam na
+                # tela do Windows mesmo com o aplicativo aberto.
+                if not self.chat_aberto \
+                        and not self.config.get("kai_icone_fechado",False):
+                    try:
+                        _x,_y=self.root.winfo_x(),self.root.winfo_y()
+                        if not (_l <= _x <= _r-96 and _t <= _y <= _b-96):
+                            self.root.geometry(f"96x96+{_r-116}+{_b-116}")
+                        self.root.attributes("-topmost",True)
+                        self.root.attributes("-alpha",1.0)
+                        self.root.deiconify(); self.root.lift()
+                        self._topo_windows(self.root)
+                    except Exception: pass
+                _win=getattr(self,"_widget_win",None)
+                if _win is None and self.config.get("widget_kai_ativado",True) \
+                        and not getattr(self,"_widget_escondido",False):
+                    try: self.abrir_widget(); _win=self._widget_win
+                    except Exception: _win=None
+                if _win is not None and not getattr(self,"_widget_escondido",False):
+                    try:
+                        if _win.winfo_exists():
+                            _ww=max(260,_win.winfo_width()); _wh=max(200,_win.winfo_height())
+                            _x,_y=_win.winfo_x(),_win.winfo_y()
+                            if not (_l-4 <= _x <= _r-40 and _t-4 <= _y <= _b-40):
+                                _win.geometry(f"{_ww}x{_wh}+{max(_l,_r-_ww-16)}+{_t+16}")
+                            _win.attributes("-topmost",True)
+                            _win.attributes("-alpha",1.0)
+                            _win.deiconify(); _win.lift(); self._topo_windows(_win)
                     except Exception: pass
         except Exception: pass
         try:
@@ -6039,29 +6105,35 @@ def _instancia_unica():
     except Exception:
         return True
 
+def _fechar_instancia_antiga():
+    """Fecha copia antiga do programa que ficou rodando escondida
+    (sem borda/Kai na tela) e bloqueando a nova pelo mutex. So
+    processos Python rodando este mesmo arquivo; nunca o nosso."""
+    if not IS_WINDOWS: return
+    try:
+        _ps=("Get-CimInstance Win32_Process | Where-Object { "
+             "$_.Name -match '^pythonw?\\.exe$' -and "
+             "$_.CommandLine -like '*korvil-kai-pc.pyw*' -and "
+             f"$_.ProcessId -ne {os.getpid()} }} | "
+             "ForEach-Object { Stop-Process -Id $_.ProcessId -Force "
+             "-ErrorAction SilentlyContinue }")
+        subprocess.run(["powershell","-NoProfile","-ExecutionPolicy","Bypass",
+                        "-Command",_ps],timeout=15,
+                       creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    except Exception: pass
+    for _ in range(25):  # espera o mutex liberar e assume
+        time.sleep(0.2)
+        if _instancia_unica(): return
+
 def main():
     _ja_aberto = not _instancia_unica()
-    if not _ja_aberto and _auto_atualizar_do_repositorio():
-        return 0  # versao nova ja reiniciou; esta copia antiga fecha
     if _ja_aberto:
-        if "--app" in sys.argv:
-            # App ja aberto: icone KORVIL abre o index original.
-            import shutil as _sh
-            navegadores=[r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                         r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-                         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                         r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
-            exe=next((n for n in navegadores if Path(n).exists()),None) or _sh.which("msedge") or _sh.which("chrome")
-            url="https://korvil-app.github.io/korvil-app/versoes/index.html"
-            if exe:
-                perfil=Path(os.environ.get("LOCALAPPDATA",str(Path.home())))/"KORVIL"/"perfil-index"
-                try:
-                    subprocess.Popen([exe,"--app="+url,"--start-maximized",  # V94: nunca fullscreen
-                        "--user-data-dir="+str(perfil),"--no-first-run"])
-                    return 0
-                except Exception: pass
-            webbrowser.open(url)
-        return 0
+        # Copia antiga rodando (escondida, sem borda nativa/Kai fora
+        # da janela do aplicativo) NAO bloqueia mais: fecha ela e
+        # esta abertura assume, ja na versao nova do repositorio.
+        _fechar_instancia_antiga()
+    if _auto_atualizar_do_repositorio():
+        return 0  # versao nova ja reiniciou; esta copia antiga fecha
     try:
         app = KaiPC()
     except Exception as e:
