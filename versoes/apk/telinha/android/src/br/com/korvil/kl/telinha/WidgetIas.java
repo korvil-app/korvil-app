@@ -88,6 +88,21 @@ final class WidgetIas {
                     views.setImageViewBitmap(idImg,
                             desenhar(c, nome, cor, pct));
                 }
+                // V139: tocar no icone da IA troca ela para o lugar
+                // do Kai no chat (nao abre evolucao).
+                if (idImg != 0) {
+                    android.content.Intent trocaIa =
+                            new android.content.Intent(
+                                    c, OverlayService.class);
+                    trocaIa.setAction(OverlayService.ACAO_IA_WIDGET);
+                    trocaIa.putExtra("ia", nome);
+                    views.setOnClickPendingIntent(idImg,
+                            android.app.PendingIntent.getService(
+                                    c, 1000 + slot, trocaIa,
+                                    android.app.PendingIntent.FLAG_IMMUTABLE
+                                    | android.app.PendingIntent
+                                            .FLAG_UPDATE_CURRENT));
+                }
                 if (idNome != 0) {
                     views.setTextViewText(idNome, nome + " "
                             + String.format(Locale.ROOT, "%.1f%%", pct)

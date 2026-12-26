@@ -61,7 +61,7 @@ final class KonversaVoz {
             + "internet nem API.";
 
     private static volatile boolean carregado;
-    private static volatile long silencioMs = 3000L;
+    private static volatile long silencioMs = 1200L;
     private static final Set<String> wakeForte = new HashSet<>();
     private static final Set<String> wakeFraca = new HashSet<>();
     private static final Map<String, List<String>> verbos = new HashMap<>();

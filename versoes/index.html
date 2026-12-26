@@ -2096,7 +2096,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V138. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V139. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -4145,6 +4145,231 @@ if(octa){
  window.__v136={executar:executar,ehComando:ehComando,dono:dono,aplicar:aplicar,planoLocal:planoLocal,SISTEMA:SISTEMA};
 })();
 
+</script>
+
+<!-- V139 CONFIGURACOES NA MESMA TELA DO INDEX (ordem do Criador):
+     engrenagem inferior esquerda abre aqui mesmo, sem pagina fora,
+     sem animacoes, lateral esquerda mantida na ordem real; clicar
+     numa IA mostra as configuracoes dela no mesmo lugar; botao do
+     menu superior esquerdo muda por dentro conforme a IA; comeca
+     pelo KORVIL com o BOTAO MESTRE; X no lugar do atualizar/
+     publicar volta ao index normal. Cores/layout intactos. -->
+<style>
+#v139Cfg{position:absolute;left:calc(var(--rail-w) + var(--names-w));right:0;top:var(--header-h);bottom:var(--tabbar-h);z-index:47;display:none;overflow-y:auto;background:var(--bg);color:var(--text);padding:14px 16px 30px;font:13px system-ui}
+body.v139-cfg #v139Cfg{display:block}
+body.v139-cfg main,body.v139-cfg #torrePanel,body.v139-cfg #karaPanel{visibility:hidden}
+body.v139-cfg *{animation:none!important;transition:none!important}
+#v139Cfg h2{margin:0 0 2px;font-size:16px;letter-spacing:.06em}
+#v139Cfg .sub{color:var(--muted);margin-bottom:12px}
+#v139Cfg .card{border:1px solid var(--line-soft);border-radius:12px;padding:12px;margin:0 0 10px;background:rgba(255,255,255,.02)}
+#v139Cfg label{display:block;margin:8px 0 3px;font-weight:700;font-size:12px}
+#v139Cfg select,#v139Cfg input[type=range]{width:100%}
+#v139Cfg button{background:rgba(5,11,20,.88);color:#7dd7ff;border:1px solid #0e7fd6;border-radius:10px;padding:9px 12px;font:700 12px system-ui;cursor:pointer;margin:4px 4px 4px 0}
+#v139Cfg .mestre{width:100%;padding:14px;font-size:14px}
+#v139MenuFuncoes{position:absolute;left:6px;top:calc(var(--header-h) + 4px);z-index:60;display:none;flex-direction:column;min-width:210px;background:rgba(3,8,16,.97);border:1px solid #0e7fd6;border-radius:12px;padding:8px}
+#v139MenuFuncoes.open{display:flex}
+#v139MenuFuncoes button{background:none;border:0;color:var(--text);text-align:left;padding:9px 10px;font:600 13px system-ui;cursor:pointer;border-radius:8px}
+#v139X{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:700 22px system-ui;color:#7dd7ff;pointer-events:none}
+body.v139-cfg #v139X{display:flex}
+</style>
+<section id="v139Cfg" aria-label="Configurações"></section>
+<nav id="v139MenuFuncoes" aria-label="Funções da IA"></nav>
+<script>
+(function(){
+"use strict";
+var FUNCOES={
+"KORVIL":["Botão Mestre","Todas juntas","Personalizar"],
+"K-ALMA":["Saúde do aparelho","Bateria e repouso","Exercício com K-TP"],
+"K-AFORTUNADO":["Empresa e marca","Finanças","Logística e investimento"],
+"K-TP":["Treinamento de tudo","Treinar o cérebro ALFA","Performance total"],
+"SISTEMA K":["Serviços gerais","Tecnologia","Aplicativos e programas"],
+"GENESIS":["Criação","Prompts mestres","Juntar ideias"],
+"K-O.D":["Linguagem K","Codificar linguagens","Cérebro binário em camadas"],
+"K-ONECTOR":["Conexões","Todas com todas","Combinações"],
+"ESTRUTUARIO":["Ambiente e estrutura","Armazenamento"],
+"K-UANTUS":["Fluxo e sangue","Parte financeira"],
+"S.O.K":["Sistema operacional","Organizar sistemas","Quase tudo"],
+"ALFA":["Cabeça e cérebro","Memória e conhecimento","Evoluir"],
+"K-LONE":["Clonar tudo","Jogar para a dona"],
+"K-O.R":["Olhos e câmera","Visão e scanner"],
+"K-B.D":["Banco de dados","Lógicas e algoritmos"],
+"K-ONVERSA":["Voz e conversa","Modelo de voz de cada IA","Reconhecimento rápido"],
+"ARMAGEDOM":["Coração vigia","Alertas"],
+"FORJA":["Núcleo gerador","Ferramentas","K-ONVERTOR"],
+"K-OMFOME":["Comida e nutrição","Rendimento"],
+"K-A.I":["Área principal","Usar todas","Executar tudo"],
+"K-EDITOR":["Mãos","Edição visual e escrita"],
+"ESCRITUARIO":["Livro A-Z","Histórico e calendário"],
+"APOCALIPSE":["Movimentar e acelerar"],
+"OMEGA":["Finalizar","Caminhar e viajar"],
+"K.L":["Loja e vendas","Produtos e variedades"],
+"K-ARA":["Corpo com armadura"]};
+var DESC={};document.querySelectorAll('.rail-item').forEach(function(el){
+ DESC[el.getAttribute('data-name')]=el.getAttribute('data-desc')||'';});
+var atual='KORVIL';
+var painel=document.getElementById('v139Cfg');
+var menu=document.getElementById('v139MenuFuncoes');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function vozCfg(){try{return JSON.parse(localStorage.getItem(
+ 'korvil-voz-config')||'{}');}catch(e){return{};}}
+function salvarVoz(c){try{localStorage.setItem('korvil-voz-config',
+ JSON.stringify(c));}catch(e){}}
+function nomesIas(){var n=[];document.querySelectorAll('.rail-item')
+ .forEach(function(el){n.push(el.getAttribute('data-name'));});return n;}
+function secaoVoz(){
+ var cfg=vozCfg(),ias=nomesIas();
+ var vozes=(window.speechSynthesis?speechSynthesis.getVoices():[]);
+ var html='<div class="card"><h3>Modelo de voz de cada IA</h3>'
+ +'<div class="sub">Grátis, sem baixar nada. Salva sozinho neste aparelho.</div>';
+ ias.forEach(function(ia){
+  var c=cfg[ia]||{};
+  html+='<details><summary><b>'+esc(ia)+'</b></summary>'
+  +'<label>Voz</label><select data-voz="'+esc(ia)+'" data-campo="voz">'
+  +'<option value="">Automática</option>'
+  +vozes.map(function(v){return '<option value="'+esc(v.name)+'"'
+    +(c.voz===v.name?' selected':'')+'>'+esc(v.name)+' ('+esc(v.lang)+')</option>';}).join('')
+  +'</select>'
+  +'<label>Gênero</label><select data-voz="'+esc(ia)+'" data-campo="genero">'
+  +['automático','feminino','masculino'].map(function(o){
+    return '<option'+(c.genero===o?' selected':'')+'>'+o+'</option>';}).join('')
+  +'</select>'
+  +'<label>Nacionalidade / sotaque</label><select data-voz="'+esc(ia)+'" data-campo="sotaque">'
+  +['pt-BR','pt-PT','en-US','es-ES'].map(function(o){
+    return '<option'+(c.sotaque===o?' selected':'')+'>'+o+'</option>';}).join('')
+  +'</select>'
+  +'<label>Tom (grave ↔ agudo)</label><input type="range" min="0.5" max="2" step="0.05" value="'+(c.tom||1)+'" data-voz="'+esc(ia)+'" data-campo="tom">'
+  +'<label>Velocidade</label><input type="range" min="0.5" max="2" step="0.05" value="'+(c.velocidade||1)+'" data-voz="'+esc(ia)+'" data-campo="velocidade">'
+  +'<label>Pausa</label><input type="range" min="0" max="2" step="0.1" value="'+(c.pausa||0)+'" data-voz="'+esc(ia)+'" data-campo="pausa">'
+  +'<label>Personalidade</label><select data-voz="'+esc(ia)+'" data-campo="personalidade">'
+  +['normal','profissional','tímido','animado','calmo','firme'].map(function(o){
+    return '<option'+(c.personalidade===o?' selected':'')+'>'+o+'</option>';}).join('')
+  +'</select>'
+  +'<label>Som de fundo</label><select data-voz="'+esc(ia)+'" data-campo="som_fundo">'
+  +['nenhum','corvo','ambiente','carro','objeto','vento','chuva'].map(function(o){
+    return '<option'+(c.som_fundo===o?' selected':'')+'>'+o+'</option>';}).join('')
+  +'</select>'
+  +'<button type="button" data-testar="'+esc(ia)+'">Testar voz</button>'
+  +'<button type="button" data-gravar="'+esc(ia)+'">Gravar minha voz p/ ela</button>'
+  +(c.voz_gravada?'<span> voz gravada salva</span>':'')
+  +'</details>';});
+ return html+'</div>';
+}
+function somFundo(tipo){
+ if(!tipo||tipo==='nenhum')return;
+ try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ var ctx=new C(),o=ctx.createOscillator(),v=ctx.createGain();
+ var f={corvo:220,ambiente:110,carro:70,objeto:1320,vento:300,chuva:900}[tipo]||220;
+ o.frequency.value=f;o.type=tipo==='objeto'?'square':'sine';v.gain.value=.05;
+ o.connect(v);v.connect(ctx.destination);o.start();
+ o.stop(ctx.currentTime+(tipo==='corvo'?.35:.8));}catch(e){}
+}
+function falarIa(ia,texto){
+ var c=vozCfg()[ia]||{};somFundo(c.som_fundo);
+ if(c.voz_gravada){try{new Audio(c.voz_gravada).play();return;}catch(e){}}
+ if(!window.speechSynthesis)return;
+ var u=new SpeechSynthesisUtterance(texto);
+ u.lang=c.sotaque||'pt-BR';u.pitch=parseFloat(c.tom||1);
+ u.rate=parseFloat(c.velocidade||1);
+ var v=speechSynthesis.getVoices().filter(function(x){
+  return x.name===c.voz;})[0];if(v)u.voice=v;
+ speechSynthesis.speak(u);
+}
+function mostrar(ia){
+ atual=ia;
+ var funcoes=FUNCOES[ia]||['Configurações'];
+ var html='<h2>Configurações — '+esc(ia)+'</h2><div class="sub">'
+  +esc(DESC[ia]||'')+' · toque no botão do menu superior esquerdo '
+  +'para as funções dela</div>';
+ if(ia==='KORVIL'){
+  html+='<div class="card"><button type="button" class="mestre" '
+  +'id="v139Mestre">BOTÃO MESTRE — ativar todos em sequência</button>'
+  +'<div class="sub">Personalize do seu jeito clicando em cada IA '
+  +'na lateral esquerda, na mesma ordem do index.</div></div>';
+ }
+ funcoes.forEach(function(f,i){
+  html+='<div class="card" id="v139Func'+i+'"><h3>'+esc(f)+'</h3>'
+  +'<div class="sub">Configuração de '+esc(ia)+' — '+esc(f)
+  +'. Salva automaticamente, sem botão salvar.</div></div>';
+ });
+ if(ia==='K-ONVERSA')html+=secaoVoz();
+ painel.innerHTML=html;painel.scrollTop=0;
+ menu.innerHTML=funcoes.map(function(f,i){
+  return '<button type="button" data-func="'+i+'">'+esc(f)+'</button>';
+ }).join('');
+ var m=document.getElementById('v139Mestre');
+ if(m)m.addEventListener('click',function(){
+  // cascata: pede ao nativo/PC e marca todas em sequencia aqui
+  try{var p=window.KorvilApp||window.KorvilTelinha;
+   if(p&&p.botaoMestre)p.botaoMestre();}catch(e){}
+  try{window.parent.postMessage({tipo:'korvil-botao-mestre'},'*');}catch(e){}
+  m.textContent='BOTÃO MESTRE ativando todos em sequência…';
+  nomesIas().forEach(function(n,i){setTimeout(function(){
+   m.textContent='Ativando '+n+'…';},i*250);});
+  setTimeout(function(){m.textContent=
+   'BOTÃO MESTRE — todos ativados em sequência';},
+   nomesIas().length*250+400);
+ });
+ painel.querySelectorAll('[data-voz]').forEach(function(el){
+  el.addEventListener('change',function(){
+   var cfg=vozCfg(),ia2=el.getAttribute('data-voz');
+   cfg[ia2]=cfg[ia2]||{};
+   cfg[ia2][el.getAttribute('data-campo')]=el.value;salvarVoz(cfg);
+  });});
+ painel.querySelectorAll('[data-testar]').forEach(function(b){
+  b.addEventListener('click',function(){
+   falarIa(b.getAttribute('data-testar'),
+    b.getAttribute('data-testar')+' aqui, Criador.');});});
+ painel.querySelectorAll('[data-gravar]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var ia2=b.getAttribute('data-gravar');
+   if(!navigator.mediaDevices||!window.MediaRecorder){
+    b.textContent='Gravador não disponível aqui';return;}
+   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    var rec=new MediaRecorder(st),partes=[];
+    rec.ondataavailable=function(e){partes.push(e.data);};
+    rec.onstop=function(){st.getTracks().forEach(function(t){t.stop();});
+     var leitor=new FileReader();
+     leitor.onload=function(){var cfg=vozCfg();cfg[ia2]=cfg[ia2]||{};
+      cfg[ia2].voz_gravada=String(leitor.result).slice(0,900000);
+      salvarVoz(cfg);mostrar(atual);};
+     leitor.readAsDataURL(new Blob(partes,{type:rec.mimeType}));};
+    b.textContent='Gravando… toque de novo p/ parar';
+    b.onclick=function(){rec.stop();};rec.start();
+    setTimeout(function(){if(rec.state==='recording')rec.stop();},8000);
+   }).catch(function(){b.textContent='Microfone não permitido';});
+  });});
+}
+function abrir(){document.body.classList.add('v139-cfg');
+ menu.classList.remove('open');mostrar('KORVIL');}
+function fechar(){document.body.classList.remove('v139-cfg');
+ menu.classList.remove('open');}
+window.KorvilConfiguracoes={abrir:abrir,fechar:fechar,mostrar:mostrar,
+ falarIa:falarIa};
+if(location.hash==='#configuracoes')abrir();
+// lateral: em modo config, clicar na IA mostra as config dela aqui
+document.addEventListener('click',function(e){
+ if(!document.body.classList.contains('v139-cfg'))return;
+ var item=e.target.closest?e.target.closest('.rail-item'):null;
+ if(item){e.preventDefault();e.stopPropagation();
+  mostrar(item.getAttribute('data-name'));menu.classList.remove('open');
+  return;}
+ if(e.target.closest&&e.target.closest('#menuBtn')){
+  e.preventDefault();e.stopPropagation();
+  menu.classList.toggle('open');return;}
+ if(e.target.closest&&e.target.closest('#karaTop')){
+  e.preventDefault();e.stopPropagation();fechar();return;}
+ var fb=e.target.closest?e.target.closest('#v139MenuFuncoes button'):null;
+ if(fb){var alvo=document.getElementById('v139Func'
+   +fb.getAttribute('data-func'));
+  if(alvo)alvo.scrollIntoView();menu.classList.remove('open');}
+},true);
+// X no lugar do atualizar/publicar (octaedro)
+var octa=document.getElementById('karaTop');
+if(octa&&!document.getElementById('v139X')){
+ var x=document.createElement('span');x.id='v139X';x.textContent='✕';
+ octa.style.position='relative';octa.appendChild(x);}
+})();
 </script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)

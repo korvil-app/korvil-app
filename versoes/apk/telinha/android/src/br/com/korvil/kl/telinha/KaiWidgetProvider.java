@@ -49,6 +49,12 @@ public class KaiWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_IMMUTABLE
                         | PendingIntent.FLAG_UPDATE_CURRENT);
         views.setOnClickPendingIntent(R.id.widgetKaiRaiz, abrir);
+        // V139: evolucao SO no botao/topo de evolucao do widget.
+        PendingIntent evolucao = PendingIntent.getActivity(c, 900,
+                new Intent(c, EvolucoesActivity.class),
+                PendingIntent.FLAG_IMMUTABLE
+                        | PendingIntent.FLAG_UPDATE_CURRENT);
+        views.setOnClickPendingIntent(R.id.widgetKaiTopo, evolucao);
         views.setTextViewText(R.id.widgetKaiEstado,
                 (estado != null && !estado.isEmpty()) ? estado
                 : "Executando agora \u00b7 evolu\u00e7\u00e3o da hora atual");

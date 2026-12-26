@@ -73,6 +73,7 @@ public class OverlayService extends Service {
     static final String ACAO_BOTAO_VOZ = "br.com.korvil.kl.telinha.BOTAO_VOZ";
     static final String ACAO_NATIVO = "br.com.korvil.kl.telinha.NATIVO";
     static final String ACAO_TRADUTOR_OUVIR = "br.com.korvil.kl.telinha.TRADUTOR_OUVIR";
+    static final String ACAO_IA_WIDGET = "br.com.korvil.kl.telinha.IA_WIDGET";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -349,6 +350,23 @@ public class OverlayService extends Service {
             bipar();
             ligarVozDoKai();
             falarTextoKai("Estou te ouvindo, Criador. Pode falar, Criador.");
+            return START_STICKY;
+        }
+        if (ACAO_IA_WIDGET.equals(acao)) {
+            // V139: tocar numa IA do widget da tela inicial troca ela
+            // para o lugar do Kai no chat (bolinha+chat), para ele
+            // pedir e ela executar no repositorio dela. NAO abre a
+            // evolucao; evolucao so no botao de evolucao do topo do
+            // widget. Kai continua normal na parte da evolucao.
+            String nomeIa = intent.getStringExtra("ia");
+            if (nomeIa != null && !nomeIa.trim().isEmpty()) {
+                atualizarIaChamada(nomeIa.trim());
+            }
+            aguardandoComando = true; ouvindoNome = false;
+            mostrarChatKai();
+            definirEstadoAnel(AnelKai.PULSANDO);
+            bipar();
+            ligarVozDoKai();
             return START_STICKY;
         }
         if (ACAO_FLASH.equals(acao)) {
@@ -1586,7 +1604,7 @@ public class OverlayService extends Service {
                     if (erro == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
                         // Microfone barrado agora (outro app/tela apagada):
                         // espera e tenta de novo, sem loop apertado.
-                        agendarEscuta(1500);
+                        agendarEscuta(700);
                         return;
                     }
                     if (erro == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
@@ -1603,7 +1621,7 @@ public class OverlayService extends Service {
                             || falhasSeguidas >= 6) {
                         destruirReconhecedor();
                         falhasSeguidas = 0;
-                        agendarEscuta(1200);
+                        agendarEscuta(500);
                         return;
                     }
                     if (usandoNoAparelho && falhasSeguidas >= 3) {
@@ -1616,7 +1634,7 @@ public class OverlayService extends Service {
                     long espera = (erro == SpeechRecognizer.ERROR_NETWORK
                             || erro == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
                             || erro == SpeechRecognizer.ERROR_SERVER)
-                            ? 1200 : 250;
+                            ? 600 : 120;
                     agendarEscuta(espera);
                 }
                 @Override public void onReadyForSpeech(Bundle p) { }
@@ -1708,7 +1726,7 @@ public class OverlayService extends Service {
         } catch (Exception e) {
             escutando = false;
             destruirReconhecedor();
-            agendarEscuta(1500);
+            agendarEscuta(700);
         }
     }
 
@@ -2292,8 +2310,8 @@ public class OverlayService extends Service {
                     ? (telaDesligada ? KonversaVoz.PERGUNTA_TELA_DESLIGADA
                             : KonversaVoz.PERGUNTA_TELA_LIGADA)
                     : KonversaVoz.nomeSimples(iaChamadaAtual) + " aqui, Criador. Pode falar.";
-            agenda.postDelayed(() -> falarTextoKai(pergunta), 400);
-            agenda.postDelayed(this::escutar, 2600);
+            agenda.postDelayed(() -> falarTextoKai(pergunta), 120);
+            agenda.postDelayed(this::escutar, 1500);
         }
     }
 

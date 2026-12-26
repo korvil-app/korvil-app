@@ -335,8 +335,12 @@ public class MainActivity extends Activity {
         lpBtn.gravity = Gravity.BOTTOM | Gravity.START;
         lpBtn.leftMargin = Ui.dp(this, 8);
         lpBtn.bottomMargin = Ui.dp(this, 8);
-        btnPermissoes.setOnClickListener(v -> startActivity(
-                new Intent(this, PermissoesActivity.class)));
+        // V139 (ordem do Criador): engrenagem inferior esquerda abre
+        // as Configuracoes NA MESMA TELA do index, sem pagina fora.
+        btnPermissoes.setOnClickListener(v -> {
+            if (web != null) web.evaluateJavascript(
+                "window.KorvilConfiguracoes&&KorvilConfiguracoes.abrir()", null);
+        });
         raiz.addView(btnPermissoes, lpBtn);
 
         setContentView(raiz);
