@@ -161,3 +161,31 @@ export function orientacaoBoa(iaName: string, comando: string): string {
   return `${iaName} fazendo do melhor jeito: ${ideia}. Já coloquei no cérebro e todas estão fazendo juntas. ` +
     `Realizando essa forma, quer que eu vá pra outra mais completa ou ajuste alguma coisa do seu jeito?`;
 }
+
+/** Correção de sons/pronúncias do dono, para evitar erro de transcrição:
+ *  o que o reconhecedor costuma ouvir errado volta para o nome certo. */
+const CORRECOES_VOZ: [RegExp, string][] = [
+  [/\bcorvil\b/gi, "KORVIL"], [/\bcone versa\b/gi, "K-ONVERSA"],
+  [/\bconversa\b/gi, "K-ONVERSA"], [/\bcone\b/gi, "K-ONECTOR"],
+  [/\bclone\b/gi, "K-LONE"], [/\bcore\b/gi, "K-O.R"],
+  [/\bcode\b/gi, "K-O.D"], [/\bquantos\b/gi, "K-UANTUS"],
+  [/\bcom fome\b/gi, "K-OMFOME"], [/\bcalma\b/gi, "K-ALMA"],
+  [/\bcara\b/gi, "K-ARA"], [/\bcai\b/gi, "Kai"],
+  [/\barmagedon\b/gi, "ARMAGEDOM"], [/\bgêneses\b/gi, "GENESIS"],
+  [/\balpha\b/gi, "ALFA"], [/\bômega\b/gi, "OMEGA"],
+];
+export function corrigirTranscricao(frase: string): string {
+  let s = frase.replace(/\s+/g, " ").trim();
+  for (const [re, certo] of CORRECOES_VOZ) s = s.replace(re, certo);
+  return s;
+}
+
+/** Entre as alternativas do reconhecedor, a melhor: a que chama uma IA
+ *  pelo nome; senão a de maior confiança. Sons certos, menos erro. */
+export function escolherAlternativa(alts: { transcript: string; confidence?: number }[]): string {
+  if (!alts.length) return "";
+  const comNome = alts.find((a) => reconhecerChamadaNome(a.transcript));
+  if (comNome) return corrigirTranscricao(comNome.transcript);
+  const melhor = [...alts].sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0];
+  return corrigirTranscricao(melhor.transcript);
+}

@@ -647,6 +647,22 @@
     }
     return null;
   }
+  /* Aceleracao: falar e mexer respondendo na hora, sem animacao pesando. */
+  try {
+    var st = document.createElement("style");
+    st.textContent = "*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  function corrigir(frase) {
+    return String(frase).replace(/\s+/g, " ").trim()
+      .replace(/\bcorvil\b/gi, "KORVIL").replace(/\bcone versa\b/gi, "K-ONVERSA")
+      .replace(/\bconversa\b/gi, "K-ONVERSA").replace(/\bcone\b/gi, "K-ONECTOR")
+      .replace(/\bclone\b/gi, "K-LONE").replace(/\bcore\b/gi, "K-O.R")
+      .replace(/\bcode\b/gi, "K-O.D").replace(/\bquantos\b/gi, "K-UANTUS")
+      .replace(/\bcom fome\b/gi, "K-OMFOME").replace(/\bcalma\b/gi, "K-ALMA")
+      .replace(/\bcai\b/gi, "Kai").replace(/\barmagedon\b/gi, "ARMAGEDOM")
+      .replace(/\balpha\b/gi, "ALFA");
+  }
   function bipar() {
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
@@ -664,7 +680,7 @@
     try {
       if (!("speechSynthesis" in window)) return;
       var u = new SpeechSynthesisUtterance(texto);
-      u.lang = "pt-BR";
+      u.lang = "pt-BR"; u.rate = 1.15;
       var voz = speechSynthesis.getVoices().filter(function (v) {
         return v.lang.toLowerCase().indexOf("pt") === 0;
       })[0];
@@ -691,7 +707,13 @@
         new Notification(nome + " executando", { body: comando, tag: "korvil-voz-nome" });
     } catch (e) {}
   }
-  function ouvirFrase(frase, final) {
+  function ouvirFrase(fraseBruta, final) {
+    var frase = corrigir(fraseBruta);
+    var input0 = document.getElementById("kaiInput");
+    if (!final && input0 && frase.trim()) {
+      input0.value = frase.trim(); /* palavras aparecendo enquanto fala */
+      input0.dispatchEvent(new Event("input", { bubbles: true }));
+    }
     var c = chamada(frase);
     if (c && c.soNome) {
       var chave = c.nome + "|" + norm(frase);
@@ -707,25 +729,31 @@
     }
     if (!final) return;
     if (c) { executar(c.nome, c.comando); return; }
-    if (aguardando && Date.now() <= aguardando.ate && frase.trim())
-      executar(aguardando.nome, frase.trim());
+    if (aguardando && Date.now() <= aguardando.ate && frase.trim()) {
+      executar(aguardando.nome, frase.trim()); return;
+    }
+    /* Dialogo continuo: falou, retorna fazendo e falando com ele. */
+    if (frase.trim()) executar("Kai", frase.trim());
   }
   function escutar() {
     if (ouvindo) return;
     var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Rec) return;
     var rec = new Rec();
-    rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = true;
+    rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 3;
     rec.onresult = function (e) {
       for (var i = e.resultIndex; i < e.results.length; i++) {
-        var r = e.results[i];
-        if (r && r[0] && r[0].transcript) ouvirFrase(r[0].transcript, !!r.isFinal);
+        var r = e.results[i], melhor = null;
+        for (var k = 0; r && k < r.length; k++)
+          if (r[k] && r[k].transcript && (!melhor || chamada(r[k].transcript) ||
+              (r[k].confidence || 0) > (melhor.confidence || 0))) melhor = r[k];
+        if (melhor) ouvirFrase(melhor.transcript, !!r.isFinal);
       }
     };
-    rec.onerror = function () { ouvindo = false; };
+    rec.onerror = function () { ouvindo = false; setTimeout(escutar, 300); };
     rec.onend = function () {
       ouvindo = false;
-      setTimeout(escutar, 800); /* contínua, sem pedir de novo */
+      setTimeout(escutar, 150); /* contínua, sem pedir de novo */
     };
     try { rec.start(); ouvindo = true; } catch (e) { ouvindo = false; }
   }

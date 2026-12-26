@@ -66,3 +66,11 @@ button { min-height: 2.25rem; touch-action: manipulation; }
   textarea, input, select { font-size: 16px; } /* sem zoom forçado no celular */
   body { overflow-x: hidden; }
 }
+
+/* Aceleração pedida pelo dono (2026-12-26): falar e mexer respondendo na
+   hora. Sem animação/transição pesando; layout e cores iguais. */
+*, *::before, *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

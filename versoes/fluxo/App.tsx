@@ -45,7 +45,7 @@ import {
 } from "./calendario-cascata";
 import {
   ESPERA_COMANDO_MS, aprenderVozDono, orientacaoBoa, perfilVozVazio,
-  reconhecerChamadaNome, semelhancaVozDono, type PerfilVozDono,
+  reconhecerChamadaNome, corrigirTranscricao, escolherAlternativa, semelhancaVozDono, type PerfilVozDono,
 } from "./voz-nome";
 import "./index.css";
 
@@ -402,7 +402,7 @@ export default function App() {
     setFilaFala(queue);
     const utterance = new SpeechSynthesisUtterance(`${item.iaName}: ${item.texto}`);
     utterance.lang = "pt-BR";
-    utterance.rate = 1;
+    utterance.rate = 1.15;
     const vozPt = window.speechSynthesis.getVoices()
       .find((v) => v.lang.toLowerCase().startsWith("pt"));
     if (vozPt) utterance.voice = vozPt;
@@ -412,9 +412,10 @@ export default function App() {
     window.speechSynthesis.speak(utterance);
   }, [filaFala]);
 
-  // Persiste tudo no aparelho (offline-first de verdade).
+  // Persiste tudo no aparelho (offline-first), com respiro curto para
+  // nao travar a tela a cada mudanca: grava junto, sem perder nada.
   useEffect(() => {
-    try {
+    const t = window.setTimeout(() => { try {
       const persisted: FluxoState = {
         ...fluxo,
         cycles: fluxo.cycles.slice(0, MAX_PERSISTED_CYCLES),
@@ -423,7 +424,8 @@ export default function App() {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
     } catch {
       // Aparelho sem espaço: o FLUXO segue em memória sem travar.
-    }
+    } }, 600);
+    return () => window.clearTimeout(t);
   }, [fluxo]);
 
   const selected = useMemo(
@@ -867,9 +869,12 @@ export default function App() {
 
   // Automático 24h enquanto aberto + heartbeat + relógio da tela.
   useEffect(() => {
+    let ultimoTick = 0;
     const timer = window.setInterval(() => {
       const now = Date.now();
-      setNowTick(now);
+      const relogio = document.getElementById("fluxo-clock");
+      if (relogio) relogio.textContent = new Date(now).toLocaleTimeString("pt-BR");
+      if (now - ultimoTick >= 15_000) { ultimoTick = now; setNowTick(now); }
       const state = stateRef.current;
       if (!bootedRef.current || !state.cycles.length) return;
       if (state.autoEnabled && state.lastHourlyAt != null && now - state.lastHourlyAt >= FLUXO_HOURLY_MS) {
@@ -1090,10 +1095,7 @@ export default function App() {
     }
     setRaw("");
     setPendingAnexos([]);
-    agendaRef.current!.pedir({
-      id: `dono-${Date.now()}`,
-      executar: () => executarPedidoDono(palavra, anexos),
-    });
+    executarPedidoDono(palavra, anexos); // prioridade total: na hora
   }, [executarPedidoDono, pendingAnexos, raw]);
 
   const runFluxoButton = useCallback((button: FluxoButton) => {
@@ -1237,13 +1239,14 @@ export default function App() {
         new Notification(`${iaName} executando`, { body: comando, tag: `korvil-voz-${iaId}` });
       }
     } catch { /* notificação é extra; a tela e a voz já avisam */ }
-    agendaRef.current!.pedir({
-      id: `dono-voz-${Date.now()}`,
-      executar: () => executarPedidoDono(comando, []),
-    });
+    try { window.speechSynthesis?.cancel(); } catch { /* prioridade dele */ }
+    executarPedidoDono(comando, []); // na hora, na frente de tudo
   }, [executarPedidoDono, falar, setFluxo]);
 
-  const ouvirFrase = useCallback((frase: string, final: boolean) => {
+  const ouvirFrase = useCallback((fraseBruta: string, final: boolean) => {
+    const frase = corrigirTranscricao(fraseBruta);
+    // Transcricao instantanea: as palavras aparecem enquanto ele fala.
+    if (!final && frase.trim()) setRaw(frase.trim());
     const chamada = reconhecerChamadaNome(frase);
     const aguardando = aguardandoRef.current;
     if (chamada?.soNome) {
@@ -1271,13 +1274,19 @@ export default function App() {
       return;
     }
     aguardandoRef.current = null;
-    if (frase.trim()) setRaw((prev) => (prev ? `${prev} ${frase.trim()}` : frase.trim()));
-  }, [bipar, executarChamada, falar, setFluxo]);
+    // Dialogo continuo: falou, elas retornam fazendo e falando com ele.
+    if (frase.trim()) {
+      setRaw(frase.trim());
+      falar(`Entendi: ${frase.trim()}. Fazendo agora, junto com todas.`, `dialogo-${Date.now()}`);
+      executarPedidoDono(frase.trim(), []);
+      setRaw("");
+    }
+  }, [bipar, executarChamada, executarPedidoDono, falar, setFluxo]);
 
   const listenVoice = useCallback(() => {
     if (ouvindoRef.current) return;
     type Rec = {
-      lang: string; interimResults: boolean; continuous: boolean;
+      lang: string; interimResults: boolean; continuous: boolean; maxAlternatives: number;
       onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean } & ArrayLike<{ transcript: string }>> }) => void) | null;
       onerror: (() => void) | null; onend: (() => void) | null;
       start: () => void; stop: () => void;
@@ -1299,18 +1308,20 @@ export default function App() {
     recognition.lang = "pt-BR";
     recognition.interimResults = true;
     recognition.continuous = true;
+    recognition.maxAlternatives = 3;
     recognition.onresult = (e) => {
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const r = e.results[i];
-        const transcript = r?.[0]?.transcript ?? "";
+        const alts = Array.from({ length: r?.length ?? 0 }, (_, k) => r[k]) as { transcript: string; confidence?: number }[];
+        const transcript = escolherAlternativa(alts);
         if (transcript) ouvirFrase(transcript, Boolean(r?.isFinal));
       }
     };
-    recognition.onerror = () => { ouvindoRef.current = false; };
+    recognition.onerror = () => { ouvindoRef.current = false; if (stateRef.current.vozAtivada) window.setTimeout(() => listenVoice(), 300); };
     recognition.onend = () => {
       ouvindoRef.current = false;
       // Escuta contínua: se ele já ativou, volta a ouvir sozinho.
-      if (stateRef.current.vozAtivada) window.setTimeout(() => listenVoice(), 600);
+      if (stateRef.current.vozAtivada) window.setTimeout(() => listenVoice(), 150);
     };
     try {
       recognition.start();
@@ -1333,7 +1344,7 @@ export default function App() {
       if (stream && "AudioContext" in window) {
         const ctx = new AudioContext();
         const analyser = ctx.createAnalyser();
-        analyser.fftSize = 2048;
+        analyser.fftSize = 1024;
         ctx.createMediaStreamSource(stream).connect(analyser);
         const dados = new Float32Array(analyser.fftSize);
         window.setInterval(() => {
@@ -1343,20 +1354,20 @@ export default function App() {
           const volume = Math.sqrt(soma / dados.length);
           if (volume < 0.02) return;
           let melhor = 0, melhorCorr = 0;
-          for (let lag = 40; lag < 400; lag++) {
+          for (let lag = 40; lag < 400; lag += 2) {
             let corr = 0;
             for (let i = 0; i < dados.length - lag; i++) corr += dados[i] * dados[i + lag];
             if (corr > melhorCorr) { melhorCorr = corr; melhor = lag; }
           }
           if (melhor) tomAtualRef.current = { tom: ctx.sampleRate / melhor, volume };
-        }, 700);
+        }, 1500);
       }
     } catch {
       // Sem permissão de microfone: segue escrevendo/anexando, sem travar.
     }
     falar("FLUXO ativado. Fale o nome de qualquer uma de nós, direto, que a gente bipa, responde estou te ouvindo e faz na tela.",
       `ativar-${Date.now()}`);
-    if (micSuportado) window.setTimeout(() => listenVoice(), 1800);
+    if (micSuportado) listenVoice();
     else setNotice("Voz ativada. Este navegador não ouve fala aqui, mas pode escrever e anexar foto/áudio/arquivo que o FLUXO entende igual.");
   }, [falar, listenVoice, micSuportado, setFluxo]);
 
@@ -1754,7 +1765,7 @@ export default function App() {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-black tracking-[0.18em] text-[var(--phos)]">
             <span className="fluxo-status-dot inline-block h-2.5 w-2.5 rounded-full bg-current" />
             {pulsing ? "EVOLUINDO AGORA — as 26 juntas" : "PROVA AO VIVO"}
-            <span className="text-[var(--ink)]">{clock}</span>
+            <span id="fluxo-clock" className="text-[var(--ink)]">{clock}</span>
             <span className="text-[var(--dim)]">geração {maxGen || "—"} · {fluxo.cycles.length} ciclos · {totalBits.toLocaleString("pt-BR")} bits</span>
           </p>
           <p className="mt-2 text-sm leading-relaxed">
