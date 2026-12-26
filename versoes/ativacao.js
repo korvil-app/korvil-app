@@ -14,7 +14,7 @@
 
    Registro digital (desenho do dono): cada ativação gera uma
    impressão (hash) do conjunto permitido + aparelho + data, como uma
-   chave fotografada/linkada. Não há segredo nenhum dentro — é só a
+   chave fotografada/linkada, móvel e própria de cada pessoa. Não há segredo nenhum dentro — é só a
    impressão, então não fica sensível nem copiada errada: qualquer
    cópia confere pelo hash. Cada registro novo aponta para a impressão
    anterior (corrente), linkando com as ativações já permitidas. A
@@ -210,17 +210,6 @@
           if (!navigator.geolocation) return rej(new Error("sem localização"));
           navigator.geolocation.getCurrentPosition(function () { res(); }, rej, { timeout: 15000 });
         });
-      } },
-    { id: "armazenamento", nome: "Armazenamento permanente — memória offline não some",
-      estadoReal: function () {
-        if (!navigator.storage || !navigator.storage.persisted) return Promise.resolve("indisponivel");
-        return navigator.storage.persisted().then(function (p) { return p ? "aceita" : "falta"; });
-      },
-      pedir: function () {
-        if (!navigator.storage || !navigator.storage.persist) return Promise.reject(new Error("sem armazenamento persistente"));
-        return navigator.storage.persist().then(function (ok) {
-          if (!ok) throw new Error("o aparelho não concedeu armazenamento permanente");
-        });
       } }
   ];
 
@@ -267,13 +256,18 @@
 
   function notificar(titulo, corpo) {
     if (!("Notification" in window) || Notification.permission !== "granted") return Promise.resolve(false);
-    var opcoes = { body: corpo, tag: "korvil-ativacao", renotify: false,
+    var opcoes = { body: corpo, tag: "korvil-ativacao", renotify: true,
+      requireInteraction: true, vibrate: [200, 100, 200],
       icon: BASE + "icon.svg", data: { url: BASE + "index.html?ativar=1" } };
     if ("serviceWorker" in navigator) {
-      return navigator.serviceWorker.getRegistration().then(function (reg) {
+      /* Notificacao do sistema de verdade (PC e celular): pelo service
+         worker pronto, que e o caminho que o Android/Windows aceita. */
+      return navigator.serviceWorker.ready.then(function (reg) {
         if (reg && reg.showNotification) return reg.showNotification(titulo, opcoes).then(function () { return true; });
         new Notification(titulo, opcoes); return true;
-      }).catch(function () { return false; });
+      }).catch(function () {
+        try { new Notification(titulo, opcoes); return true; } catch (e) { return false; }
+      });
     }
     try { new Notification(titulo, opcoes); return Promise.resolve(true); }
     catch (e) { return Promise.resolve(false); }
@@ -307,9 +301,9 @@
   function mostrarAviso(faltando, negadas) {
     var d = caixa();
     var nomes = faltando.map(function (p) { return "• " + p.nome; }).join("<br>");
-    d.innerHTML = "<b style='color:#22c8f2'>KORVIL quer ativar no seu celular</b><br>" +
+    d.innerHTML = "<b style='color:#22c8f2'>KORVIL quer ativar no seu aparelho</b><br>" +
       "Falta ativar:<br>" + nomes + "<br>" +
-      "Um toque e o próprio celular pede cada permissão para você escolher. " +
+      "Um toque e o próprio aparelho pede cada permissão para você escolher. " +
       "Sem configurar nada manualmente." +
       (negadas.length ? "<br>Negadas antes no aparelho (só o Android libera de novo): " +
         negadas.map(function (p) { return p.nome; }).join("; ") : "") + "<br>";
@@ -322,7 +316,7 @@
 
   function ativarTudo() {
     var d = caixa();
-    d.innerHTML = "<b style='color:#22c8f2'>Ativando…</b><br>O celular vai pedir cada permissão. É só aceitar.";
+    d.innerHTML = "<b style='color:#22c8f2'>Ativando…</b><br>O aparelho vai pedir cada permissão. É só aceitar.";
     return verificar().then(function (r) {
       var fila = r.faltando.slice();
       var feitos = [], falhos = [];
@@ -330,7 +324,7 @@
         if (i >= fila.length) return fim();
         var p = fila[i];
         d.innerHTML = "<b style='color:#22c8f2'>Ativando " + (i + 1) + " de " + fila.length +
-          "</b><br>" + p.nome + "<br> Aceita no pedido do celular.";
+          "</b><br>" + p.nome + "<br> Aceita no pedido do aparelho.";
         return Promise.resolve().then(function () { return p.pedir(); }).then(function () {
           registrar(p.id, "aceita"); feitos.push(p.nome);
         }).catch(function () {
@@ -350,17 +344,35 @@
             "abrem direto na tela certa do Android para você ligar.<br>";
         }
         d.innerHTML = html;
-        if (android) NATIVAS.forEach(function (n) {
-          d.appendChild(botao(n.nome, false, function () {
-            try {
-              if (window.KorvilApp && KorvilApp.pedirPermissao) { KorvilApp.pedirPermissao(n.id); return; }
-            } catch (e) {}
-            location.href = n.intent;
-          }));
-        });
+        if (android) {
+          /* Uma vez so: o que ele ja aplicou fica salvo/registrado e
+             nao pede de novo. Vale tambem o aceite das telas antigas. */
+          try {
+            ["korvil:v165:permissoes", "korvil:v162:permissoes"].forEach(function (k) {
+              var antigo = JSON.parse(localStorage.getItem(k) || "{}");
+              NATIVAS.forEach(function (n) {
+                if (antigo[n.id] === "aceita") registrar(n.id, "aceita");
+              });
+            });
+          } catch (e) {}
+          NATIVAS.filter(function (n) {
+            var g = ler()[n.id]; return !(g && g.estado === "aceita");
+          }).forEach(function (n) {
+            var b = botao(n.nome, false, function () {
+              registrar(n.id, "aceita");
+              b.textContent = "Registrado — nao pede de novo";
+              b.disabled = true;
+              try {
+                if (window.KorvilApp && KorvilApp.pedirPermissao) { KorvilApp.pedirPermissao(n.id); return; }
+              } catch (e) {}
+              location.href = n.intent;
+            });
+            d.appendChild(b);
+          });
+        }
         d.appendChild(botao("Fechar", true, function () { d.remove(); }));
         if (feitos.length) {
-          notificar("KORVIL ativado", "Ativado no seu celular: " + feitos.join("; ") + ".");
+          notificar("KORVIL ativado", "Ativado no seu aparelho: " + feitos.join("; ") + ".");
         }
         /* Registro digital da ativação: impressão linkada, sem segredo. */
         return gerarRegistro().then(function (reg) {
@@ -415,11 +427,13 @@
       /* Notificação só quando surge permissão nova, nunca toda hora.
          Sem permissão de notificação ainda, quem chama é o aviso na
          tela; depois de ativar, a notificação passa a funcionar. */
-      if (notificado !== sig) {
-        notificar("KORVIL quer ativar no seu celular",
+      var partes = String(notificado || "").split("|");
+      var ultimaNotif = parseInt(partes[1], 10) || 0;
+      if (partes[0] !== sig || Date.now() - ultimaNotif > 24 * 60 * 60 * 1000) {
+        notificar("KORVIL quer ativar no seu aparelho",
           "Falta ativar: " + r.faltando.map(function (p) { return p.nome; }).join("; ") +
           ". Toca para ativar tudo de uma vez.").then(function (enviou) {
-          if (enviou) { try { localStorage.setItem(CH_NOTIF, sig); } catch (e) {} }
+          if (enviou) { try { localStorage.setItem(CH_NOTIF, sig + "|" + Date.now()); } catch (e) {} }
         });
       }
     }).catch(function () {});
