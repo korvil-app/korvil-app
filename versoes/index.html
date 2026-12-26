@@ -6176,3 +6176,114 @@ document.addEventListener('DOMContentLoaded',aplicar);
 setTimeout(aplicar,300);setTimeout(aplicar,1200);
 })();
 </script>
+
+<!-- KORVIL computador como antes (dono): logo dentro da tela, bordas
+     azul neon em volta (inferior acima da barra do iniciar), icone do
+     Kai no lado direito superior igual ao do celular, pop-up de
+     permissoes e funcoes nativas do Windows ligadas as IAs donas. -->
+<style>
+#korvilMolduraNeon{position:fixed;inset:0;z-index:99950;pointer-events:none;border:3px solid rgba(0,229,255,.9);box-shadow:inset 0 0 18px rgba(0,229,255,.45),0 0 18px rgba(0,229,255,.35);border-radius:6px}
+#kaiTab.korvil-kai-pc{position:fixed!important;top:10px!important;right:12px!important;left:auto!important;bottom:auto!important;z-index:99970!important;width:60px!important;height:60px!important;min-height:60px!important;border-radius:50%!important;background:rgba(3,20,29,.92)!important;border:1px solid rgba(0,229,255,.6)!important;box-shadow:0 6px 22px rgba(0,0,0,.6),0 0 16px rgba(0,229,255,.4)!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;cursor:pointer!important;overflow:hidden!important}
+#kaiTab.korvil-kai-pc .logo-img{background:#000!important}
+#headerLogo{visibility:visible!important;opacity:1!important}
+#korvilWinBtn{position:fixed;right:12px;top:80px;z-index:99965;background:rgba(3,20,29,.92);color:#bdf3ff;border:1px solid rgba(0,229,255,.6);border-radius:12px;padding:8px 12px;font:800 12px system-ui;cursor:pointer;box-shadow:0 0 14px rgba(0,229,255,.35)}
+#korvilWinPop{position:fixed;inset:0;z-index:99980;display:none;place-items:center;background:rgba(0,0,0,.72)}
+#korvilWinPop.open{display:grid}
+#korvilWinPop .cx{width:min(560px,94vw);max-height:88dvh;overflow:auto;background:#050b14;color:#e8f6fb;border:2px solid rgba(0,229,255,.7);border-radius:18px;padding:18px;font:14px system-ui;box-shadow:0 0 30px rgba(0,229,255,.35)}
+#korvilWinPop h2{margin:0 0 6px;font-size:18px}
+#korvilWinPop p{margin:0 0 12px;color:#a9c6d4;line-height:1.45}
+#korvilWinPop .fn{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(0,229,255,.18)}
+#korvilWinPop .fn b{flex:1}
+#korvilWinPop .fn small{display:block;color:#8fb4c4;font-weight:600}
+#korvilWinPop button.act{background:linear-gradient(135deg,#19b8e6,#0e7fd6);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;flex:none}
+#korvilWinPop button.fechar{width:100%;margin-top:14px;background:#13222e;color:#d9f4ff;border:1px solid rgba(0,229,255,.4);border-radius:10px;padding:11px;font-weight:800;cursor:pointer}
+</style>
+<script>
+(function(){
+if(window.__korvilPcComoAntes)return;window.__korvilPcComoAntes=1;
+function ehPc(){
+ var c=location.pathname||'';
+ if(/computador/.test(c))return true;
+ if(/celular/.test(c))return false;
+ if(window.__korvilDispositivo)return window.__korvilDispositivo==='computador';
+ return !(/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent||'')||
+   (navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<820));
+}
+if(!ehPc())return;
+function registrar(id){
+ try{
+  var k='korvil:windows-nativo:v1',a=JSON.parse(localStorage.getItem(k)||'[]');
+  if(a.indexOf(id)<0)a.push(id);
+  localStorage.setItem(k,JSON.stringify(a));
+ }catch(e){}
+ try{if(window.__korvilAtivacao&&__korvilAtivacao.registroDigital)__korvilAtivacao.registroDigital();}catch(e){}
+}
+var FUNCOES=[
+ ['notificacoes','ARMAGEDOM','Notificações do Windows','avisar na central de notificações',function(){return Notification.requestPermission();}],
+ ['microfone','K-LONE','Microfone','ouvir você no PC',function(){return navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop();});});}],
+ ['camera','K-O.R','Câmera','ver pela câmera do PC',function(){return navigator.mediaDevices.getUserMedia({video:true}).then(function(s){s.getTracks().forEach(function(t){t.stop();});});}],
+ ['localizacao','OMEGA','Localização','onde o PC está',function(){return new Promise(function(r,j){navigator.geolocation.getCurrentPosition(r,j);});}],
+ ['arquivos','ESTRUTUARIO','Arquivos e pastas','abrir/salvar arquivos do PC',function(){return window.showOpenFilePicker?showOpenFilePicker():Promise.reject(new Error('sem seletor')); }],
+ ['tela-cheia','K-EDITOR','Tela cheia','usar a tela inteira do PC',function(){return document.documentElement.requestFullscreen();}],
+ ['privacidade','SISTEMA K','Privacidade do Windows','abre direto na tela certa do Windows','ms-settings:privacy'],
+ ['som','K-ONVERSA','Som do Windows','abre direto na tela certa do Windows','ms-settings:sound'],
+ ['tela','K-EDITOR','Tela do Windows','abre direto na tela certa do Windows','ms-settings:display'],
+ ['energia','K-ALMA','Energia e bateria','abre direto na tela certa do Windows','ms-settings:powersleep'],
+ ['acessibilidade','Kai/K-A.I','Acessibilidade','abre direto na tela certa do Windows','ms-settings:easeofaccess'],
+ ['apps-padrao','SISTEMA K','Aplicativos padrão','abre direto na tela certa do Windows','ms-settings:defaultapps'],
+ ['inicializacao','ARMAGEDOM','Iniciar com o Windows','abre direto na tela certa do Windows','ms-settings:startupapps'],
+ ['notif-win','ARMAGEDOM','Notificações nas configurações','abre direto na tela certa do Windows','ms-settings:notifications']
+];
+function montar(){
+ if(!document.getElementById('korvilMolduraNeon')){
+  var m=document.createElement('div');m.id='korvilMolduraNeon';m.setAttribute('aria-hidden','true');
+  document.body.appendChild(m);
+ }
+ var kai=document.getElementById('kaiTab');
+ if(kai){
+  kai.classList.remove('korvil-widget','korvil-widget-esq','korvil-widget-dir');
+  kai.classList.add('korvil-kai-pc');
+  if(kai.parentNode!==document.body)document.body.appendChild(kai);
+ }
+ var logo=document.getElementById('headerLogo');
+ if(logo){logo.style.display='';logo.style.visibility='visible';logo.style.opacity='1';}
+ if(!document.getElementById('korvilWinBtn')){
+  var b=document.createElement('button');b.id='korvilWinBtn';b.type='button';
+  b.textContent='Funções do Windows';
+  b.onclick=function(){abrirPop();};
+  document.body.appendChild(b);
+ }
+}
+function abrirPop(){
+ var pop=document.getElementById('korvilWinPop');
+ if(!pop){
+  pop=document.createElement('div');pop.id='korvilWinPop';
+  var html='<div class="cx"><h2>Ativar funções do Windows</h2>'+
+   '<p>Permissões reais do computador, cada uma com a IA dona. O que a web não ativa sozinha abre direto na tela certa das configurações do Windows — nada fingido. Fica registrado no seu registro digital.</p>';
+  FUNCOES.forEach(function(f,i){
+   html+='<div class="fn"><b>'+f[2]+'<small>'+f[1]+' — '+f[3]+'</small></b>'+
+    '<button class="act" type="button" data-fn="'+i+'">Ativar</button></div>';
+  });
+  html+='<button class="fechar" type="button">Fechar</button></div>';
+  pop.innerHTML=html;
+  document.body.appendChild(pop);
+  pop.querySelector('.fechar').onclick=function(){pop.classList.remove('open');};
+  pop.addEventListener('click',function(e){if(e.target===pop)pop.classList.remove('open');});
+  pop.querySelectorAll('button.act').forEach(function(btn){
+   btn.onclick=function(){
+    var f=FUNCOES[+btn.getAttribute('data-fn')];
+    registrar(f[0]);
+    if(typeof f[4]==='string'){location.href=f[4];btn.textContent='Aberto';return;}
+    btn.textContent='Pedindo…';
+    Promise.resolve().then(f[4]).then(function(){btn.textContent='Ativado';})
+     .catch(function(){btn.textContent='Tentar de novo';});
+   };
+  });
+ }
+ pop.classList.add('open');
+}
+montar();
+document.addEventListener('DOMContentLoaded',montar);
+setTimeout(montar,400);setTimeout(montar,1500);
+})();
+</script>
