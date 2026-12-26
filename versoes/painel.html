@@ -36,6 +36,17 @@ main{flex:1;display:grid;grid-template-columns:48px minmax(0,1fr) 33%;min-height
 #tree{font-size:11px;line-height:1.5}#tree details{margin-left:8px}#tree summary{cursor:pointer;color:#9fd8ef;white-space:nowrap}
 #tree .arq{display:block;width:100%;text-align:left;background:none;border:0;padding:1px 2px 1px 14px;color:#cfe8f5;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tree .novo{color:#7dffb0}.aviso{color:#ffd970;font-size:11px}
+.kor-resumo{position:absolute;top:34px;right:6px;bottom:54px;width:min(210px,58%);z-index:8;
+ background:rgba(2,30,44,.32);border:1px solid rgba(34,200,242,.65);border-radius:12px;
+ color:#dffaff;padding:7px;font-size:10px;display:none;overflow:auto;backdrop-filter:blur(2px);
+ text-shadow:0 0 5px rgba(34,200,242,.8)}
+.kor-resumo.on{display:block}.kor-resumo b{color:#22c8f2}
+.kor-detalhe{position:absolute;right:8px;bottom:58px;z-index:9;width:92px;display:none;
+ background:rgba(2,20,29,.92);border:1px solid #22c8f2;border-radius:10px;padding:4px;
+ color:#dffaff;font-size:9px;transition:opacity .6s}
+.kor-detalhe.on{display:block}.kor-detalhe.fraco{opacity:.38}
+.kor-detalhe img{width:100%;border-radius:7px;display:block}
+#camVideo{transition:transform .35s}
 @media(max-width:640px){main{grid-template-columns:42px minmax(0,1fr) 31%}#status{display:none}.logo{font-size:14px}}
 
 /* V159: mesmo design do index (cores/lateral), menor p/ caber mais */
@@ -811,6 +822,8 @@ function ativarCamera(facing,deviceId){
    "<div id='korHud' class='kor-hud'><div id='korHudInfo'></div></div>"+
    "<div id='korMira' class='kor-mira'><span class='centro'>⌖</span></div>"+
    "<div id='korScanner' class='kor-scanner'></div>"+
+   "<div id='korResumo' class='kor-resumo'></div>"+
+   "<div id='korDetalhe' class='kor-detalhe'></div>"+
    "<button id='korChamada' class='kor-chamada' type='button'></button>"+
    "<div id='korChamadaCaixa' class='kor-chamada-caixa'></div>"+
    "<button id='korIcone' class='kor-icone' type='button' title='K-O.R — arrasta; toque liga/desliga o HUD'>"+
@@ -819,6 +832,11 @@ function ativarCamera(facing,deviceId){
    "<button id='btnVideo' type='button'>🎥 Vídeo curto</button> "+
    "<button id='btnTrocarCam' type='button'>🔄 Frente/trás</button> "+
    "<button id='btnPararCam' type='button'>Parar câmera</button></p>"+
+   "<p><button id='btnLer161' type='button'>🔤 Ler texto/código</button> "+
+   "<button id='btnDescrever161' type='button'>🗣 Descrever</button> "+
+   "<button id='btnMedir161' type='button'>📏 Medir</button> "+
+   "<button id='btnZoom161' type='button'>🔎 Zoom seguindo</button> "+
+   "<button id='btnResumo161' type='button'>▸ Resumo</button></p>"+
    "<div id='camInfo' class='sub'></div><div id='camCaps'></div></div>";
   var v=$("camVideo");v.srcObject=stream;
   function mostrarCaps(){$("camCaps").innerHTML=estado.capturas.slice(-5).map(function(c){
@@ -846,8 +864,10 @@ function ativarCamera(facing,deviceId){
    var c=document.createElement("canvas");var w=Math.min(320,v.videoWidth||320);
    c.width=w;c.height=Math.round(w*(v.videoHeight||240)/(v.videoWidth||320));
    c.getContext("2d").drawImage(v,0,0,c.width,c.height);
-   var url=c.toDataURL("image/jpeg",0.7);
-   guardarCaptura("foto","K-O.R capturou imagem em "+new Date().toLocaleTimeString("pt-BR"),url);
+   carimbar161(c);var url=c.toDataURL("image/jpeg",0.7);
+   guardarCaptura("foto","K-O.R capturou imagem em "+new Date().toLocaleString("pt-BR")+(estado.ultimoLocal161?" · "+estado.ultimoLocal161:""),url);
+   estado.capturas[estado.capturas.length-1].assinatura161=assinaturaQuadro161(v);salvar();
+   registrarExec161("foto com hora/lugar guardada por segurança");
    mostrarCaps();enviar("K-O.R capturou uma foto pela câmera em tempo real para lógica","camera",true);});
   $("btnVideo").addEventListener("click",function(){
    if(!window.MediaRecorder){msg("K-O.R","Vídeo curto não é oferecido neste navegador.");return;}
@@ -872,7 +892,7 @@ function ativarCamera(facing,deviceId){
   $("korSeta").addEventListener("click",function(){
    rail.classList.toggle("fechada");
    $("korSeta").textContent=rail.classList.contains("fechada")?"›":"‹";});
-  listarCamerasKor();aplicarHud();
+  listarCamerasKor();aplicarHud();ligarCamera161(v);
   if(chamadaAtual)mostrarChamada(chamadaAtual);
   $("korChamada").addEventListener("click",function(){
    var caixa=$("korChamadaCaixa");
@@ -1045,6 +1065,302 @@ function mostrarResultadoScanner(resultado){
   (estado.vigia.resultadoScanner||"ainda analisando "+estado.vigia.objetivo));
  return estado.vigia.resultadoScanner;}
 
+/* V161 camera do K-O.R: conhecidos do cadastro dele, leitura de
+   texto/codigo onde o aparelho oferece, descricao em voz, queda/
+   movimento/aproximacao, medida aproximada, zoom seguindo, foto com
+   hora/lugar, comparar imagens, HUD so o importante e caixinha
+   holografica de resumo arrastando para a direita. Pessoa so do
+   cadastro local dele; estranho nunca identificado. */
+function garantir161(){
+ if(!estado.vigia)estado.vigia={ativo:false,objetivo:"",conhecidos:[]};
+ if(!estado.vigia.conhecidos)estado.vigia.conhecidos=[];
+ if(!estado.hudItens)estado.hudItens={gestos:true,ciclo:true,fila:true,rede:true,scanner:true};
+ if(!estado.execucoes161)estado.execucoes161=[];
+ if(!estado.leituras161)estado.leituras161=[];
+ return estado;}
+function registrarExec161(texto){
+ garantir161();
+ estado.execucoes161.push({quando:Date.now(),texto:String(texto)});
+ if(estado.execucoes161.length>30)estado.execucoes161=estado.execucoes161.slice(-30);
+ salvar();atualizarResumo161();return texto;}
+/* assinatura perceptual simples de pixels (array RGBA ou cinza) */
+function assinatura161(pixels,largura,altura){
+ var grade=[],gx=8,gy=8;
+ for(var y=0;y<gy;y++)for(var x=0;x<gx;x++){
+  var soma=0,n=0;
+  var x0=Math.floor(x*largura/gx),x1=Math.max(x0+1,Math.floor((x+1)*largura/gx));
+  var y0=Math.floor(y*altura/gy),y1=Math.max(y0+1,Math.floor((y+1)*altura/gy));
+  for(var j=y0;j<y1;j++)for(var i=x0;i<x1;i++){
+   var idx=(j*largura+i)*4;
+   soma+=pixels.length>idx+2?(pixels[idx]+pixels[idx+1]+pixels[idx+2])/3:(pixels[j*largura+i]||0);n++;}
+  grade.push(n?soma/n:0);}
+ var media=grade.reduce(function(a,b){return a+b;},0)/grade.length;
+ return grade.map(function(v){return v>=media?1:0;}).join("");}
+function comparar161(a,b){
+ a=String(a||"");b=String(b||"");
+ if(!a||!b||a.length!==b.length)return 0;
+ var iguais=0;for(var i=0;i<a.length;i++)if(a[i]===b[i])iguais++;
+ return iguais/a.length;}
+function distancia161(larguraPx,larguraRealM,focalPx){
+ if(!larguraPx||!larguraRealM||!focalPx)return null;
+ return Math.round((larguraRealM*focalPx/larguraPx)*100)/100;}
+function tamanho161(larguraPx,distanciaM,focalPx){
+ if(!larguraPx||!distanciaM||!focalPx)return null;
+ return Math.round((larguraPx*distanciaM/focalPx)*100)/100;}
+function movimento161(anterior,atual){
+ if(!anterior||!atual)return{queda:false,brusco:false,aproximacao:false};
+ var dif=Math.abs((atual.magnitude||0)-(anterior.magnitude||0));
+ var queda=!!(atual.magnitude>25&&anterior.magnitude<12);
+ var brusco=dif>14;
+ var aproximacao=!!(anterior.area>0&&atual.area>anterior.area*1.45);
+ return{queda:queda,brusco:brusco,aproximacao:aproximacao};}
+function resumo161(){
+ garantir161();
+ var linhas=[];
+ linhas.push("Câmera: "+(camStream?"ativa":"parada")+" · HUD "+(estado.hud?"ligado":"desligado"));
+ linhas.push("Vigia ARMAGEDOM: "+(estado.vigia.ativo?"ligado":"standby"));
+ if(estado.vigia.objetivo)linhas.push("Scanner procurando: "+estado.vigia.objetivo);
+ linhas.push("Conhecidos cadastrados: "+estado.vigia.conhecidos.length);
+ linhas.push("Capturas guardadas: "+estado.capturas.length+" · fila: "+estado.fila.length);
+ linhas.push("Ciclo "+estado.ciclos+" · "+(navigator.onLine?"online":"offline"));
+ estado.execucoes161.slice(-6).forEach(function(e){
+  linhas.push(new Date(e.quando).toLocaleTimeString("pt-BR")+" — "+e.texto);});
+ return linhas;}
+function atualizarResumo161(){
+ var caixa=$("korResumo");if(!caixa)return;
+ caixa.innerHTML="<b>Resumo ao vivo</b><br>"+resumo161().map(esc).join("<br>")+
+  "<br><span style='opacity:.75'>arrasta para a direita de novo para sumir</span>";}
+function alternarResumo161(ligar){
+ garantir161();
+ estado.resumo161=ligar==null?!estado.resumo161:!!ligar;salvar();
+ var caixa=$("korResumo");
+ if(caixa){caixa.classList.toggle("on",!!estado.resumo161);atualizarResumo161();}
+ return estado.resumo161;}
+function gestoResumo161(dx){return dx>60?"alternar":null;}
+var detalheTimer161=null;
+function mostrarDetalhe161(titulo,dataUrl){
+ var caixa=$("korDetalhe");if(!caixa)return false;
+ caixa.innerHTML=(dataUrl?"<img alt='' src='"+dataUrl+"'>":"")+"<b>"+esc(titulo)+"</b>";
+ caixa.classList.add("on");caixa.classList.remove("fraco");
+ clearTimeout(detalheTimer161);
+ detalheTimer161=setTimeout(function(){
+  caixa.classList.add("fraco");
+  setTimeout(function(){caixa.classList.remove("on","fraco");},2500);},3000);
+ return true;}
+function quadro161(video,caixaRosto){
+ var c=document.createElement("canvas");c.width=64;c.height=64;
+ var ctx=c.getContext("2d");
+ if(caixaRosto&&video.videoWidth){
+  ctx.drawImage(video,caixaRosto.x,caixaRosto.y,caixaRosto.width,caixaRosto.height,0,0,64,64);}
+ else ctx.drawImage(video,0,0,64,64);
+ return c;}
+function assinaturaQuadro161(video,caixaRosto){
+ var c=quadro161(video,caixaRosto);
+ var dados=c.getContext("2d").getImageData(0,0,64,64).data;
+ return assinatura161(dados,64,64);}
+function cadastrarConhecido161(nome,assinatura,dataUrl){
+ garantir161();nome=String(nome||"").trim();
+ if(!nome||!assinatura)return null;
+ estado.vigia.conhecidos=estado.vigia.conhecidos.filter(function(p){
+  return norm0(p.nome)!==norm0(nome);});
+ var pessoa={nome:nome,assinatura:String(assinatura),foto:dataUrl||""};
+ estado.vigia.conhecidos.push(pessoa);salvar();
+ registrarExec161("conhecido cadastrado: "+nome);
+ msg("K-O.R","Conhecido cadastrado com a foto dele: "+nome+
+  ". Aviso quando aparecer na câmera. Só quem você cadastrou.");
+ return pessoa;}
+function procurarConhecido161(assinatura,limiar){
+ garantir161();limiar=limiar||0.82;
+ var melhor=null,nota=0;
+ estado.vigia.conhecidos.forEach(function(p){
+  var n=comparar161(assinatura,p.assinatura);
+  if(n>nota){nota=n;melhor=p;}});
+ return nota>=limiar?{nome:melhor.nome,nota:Math.round(nota*100)/100}:null;}
+function carimbar161(canvas){
+ var ctx=canvas.getContext("2d");
+ var texto=new Date().toLocaleString("pt-BR")+
+  (estado.ultimoLocal161?" · "+estado.ultimoLocal161:"");
+ ctx.fillStyle="rgba(2,20,29,.75)";
+ ctx.fillRect(0,canvas.height-18,canvas.width,18);
+ ctx.fillStyle="#bffcff";ctx.font="11px sans-serif";
+ ctx.fillText(texto,4,canvas.height-5);
+ return texto;}
+function guardarLocal161(){
+ if(!navigator.geolocation)return Promise.resolve("");
+ return new Promise(function(res){
+  navigator.geolocation.getCurrentPosition(function(pos){
+   estado.ultimoLocal161=pos.coords.latitude.toFixed(5)+","+
+    pos.coords.longitude.toFixed(5);salvar();res(estado.ultimoLocal161);},
+   function(){res("");},{timeout:4000});});}
+function lerTextoCodigo161(video){
+ video=video||$("camVideo");
+ if(!video||!camStream){msg("K-O.R","Abre a câmera primeiro para eu ler.");return Promise.resolve(null);}
+ var tarefas=[];
+ if(window.BarcodeDetector){
+  tarefas.push(new BarcodeDetector().detect(video).then(function(codigos){
+   return codigos.map(function(c){return "código: "+c.rawValue;});}).catch(function(){return[];}));}
+ if(window.TextDetector){
+  tarefas.push(new TextDetector().detect(video).then(function(textos){
+   return textos.map(function(t){return "texto: "+t.rawValue;});}).catch(function(){return[];}));}
+ if(!tarefas.length){
+  msg("K-O.R","Este navegador não oferece leitor de texto/código. No aplicativo, onde o aparelho oferecer, eu leio placa, letreiro, documento e código na hora.");
+  registrarExec161("leitura pedida, sem leitor neste navegador");
+  return Promise.resolve(null);}
+ return Promise.all(tarefas).then(function(partes){
+  var achados=[].concat.apply([],partes).filter(Boolean);
+  var texto=achados.length?achados.join(" · "):"nada legível agora";
+  garantir161();estado.leituras161.push({quando:Date.now(),texto:texto});
+  if(estado.leituras161.length>20)estado.leituras161=estado.leituras161.slice(-20);
+  salvar();registrarExec161("leitura: "+texto);
+  mostrarDetalhe161(texto,quadro161(video).toDataURL("image/jpeg",0.7));
+  msg("K-O.R","Li agora: "+texto+". Guardei na memória.");
+  return texto;});}
+function descreverAmbiente161(faces){
+ var texto="Ambiente agora: câmera "+(camStream?"ativa":"parada")+
+  ", "+(faces!=null?faces:(estado.ultimosRostos161||0))+" rosto(s) na frente"+
+  (estado.vigia.objetivo?", procurando "+estado.vigia.objetivo:"")+
+  (estado.ultimoLocal161?", lugar "+estado.ultimoLocal161:"")+
+  ". Vigia "+(estado.vigia.ativo?"ligado":"em standby")+".";
+ registrarExec161("descrição do ambiente falada");
+ msg("K-O.R",texto);
+ try{var u=new SpeechSynthesisUtterance(texto);u.lang="pt-BR";
+  speechSynthesis.speak(u);}catch(e){}
+ return texto;}
+function medir161(larguraPx,larguraRealM,video){
+ video=video||$("camVideo");
+ var focal=video&&video.videoWidth?video.videoWidth:640;
+ var d=distancia161(larguraPx||estado.ultimaLargura161,larguraRealM||0.16,focal);
+ var texto=d==null?"Não consegui medir agora: marca um rosto/objeto na câmera primeiro."
+  :"Distância aproximada: "+d+" m (rosto de referência 0,16 m). Tamanho aproximado do que está marcado: "+
+   tamanho161(larguraPx||estado.ultimaLargura161,d,focal)+" m.";
+ registrarExec161("medida: "+texto);msg("K-O.R",texto);return d;}
+var zoom161=false;
+function zoomSeguindo161(ligar,caixaRosto,video){
+ video=video||$("camVideo");
+ zoom161=ligar==null?!zoom161:!!ligar;
+ if(video){
+  if(zoom161&&caixaRosto&&video.videoWidth){
+   var cx=(caixaRosto.x+caixaRosto.width/2)/video.videoWidth*100;
+   var cy=(caixaRosto.y+caixaRosto.height/2)/video.videoHeight*100;
+   video.style.transformOrigin=cx+"% "+cy+"%";
+   video.style.transform="scale(1.8)";}
+  else if(zoom161){video.style.transformOrigin="50% 50%";
+   video.style.transform="scale(1.8)";}
+  else video.style.transform="";}
+ registrarExec161("zoom seguindo "+(zoom161?"ligado":"desligado"));
+ return zoom161;}
+function compararCapturas161(){
+ var caps=estado.capturas.filter(function(c){return c.dataUrl;});
+ if(caps.length<2){msg("K-O.R","Preciso de duas fotos guardadas para comparar.");return null;}
+ var a=caps[caps.length-2],b=caps[caps.length-1];
+ var nota=comparar161(a.assinatura161||"",b.assinatura161||"");
+ var texto=nota>=0.82?"Parece a mesma pessoa/objeto conhecido ("+Math.round(nota*100)+"%)."
+  :"Não parece a mesma pessoa/objeto ("+Math.round(nota*100)+"%).";
+ registrarExec161("comparação de imagens: "+texto);
+ msg("K-O.R",texto);return nota;}
+function hudItens161(itens){
+ garantir161();
+ if(itens){Object.keys(itens).forEach(function(k){estado.hudItens[k]=!!itens[k];});
+  salvar();aplicarHud();}
+ return estado.hudItens;}
+var analiseTimer161=null,ultimoMov161=null,ultimaArea161=0,avisado161={};
+function ligarCamera161(video){
+ garantir161();guardarLocal161();
+ var palco=video.parentNode,inicioX=null;
+ palco.addEventListener("pointerdown",function(e){inicioX=e.clientX;});
+ palco.addEventListener("pointerup",function(e){
+  if(inicioX==null)return;
+  if(gestoResumo161(e.clientX-inicioX)==="alternar")alternarResumo161();
+  inicioX=null;});
+ if(estado.resumo161)alternarResumo161(true);
+ var bl=$("btnLer161");if(bl)bl.addEventListener("click",function(){lerTextoCodigo161(video);});
+ var bd=$("btnDescrever161");if(bd)bd.addEventListener("click",function(){descreverAmbiente161();});
+ var bm=$("btnMedir161");if(bm)bm.addEventListener("click",function(){medir161(null,null,video);});
+ var bz=$("btnZoom161");if(bz)bz.addEventListener("click",function(){zoomSeguindo161(null,null,video);});
+ var br=$("btnResumo161");if(br)br.addEventListener("click",function(){alternarResumo161();});
+ /* sensores reais do aparelho: queda/movimento brusco */
+ if(window.DeviceMotionEvent){
+  var ligarSensor=function(){
+   window.addEventListener("devicemotion",function(e){
+    var a=e.accelerationIncludingGravity;if(!a)return;
+    var mag=Math.sqrt((a.x||0)*(a.x||0)+(a.y||0)*(a.y||0)+(a.z||0)*(a.z||0));
+    var atual={magnitude:mag,area:ultimaArea161};
+    var m=movimento161(ultimoMov161,atual);
+    if(m.queda&&!avisado161.queda){avisado161.queda=true;
+     registrarExec161("possível queda detectada");
+     msg("ARMAGEDOM","Possível queda detectada pelo sensor do aparelho. Está tudo bem?");
+     setTimeout(function(){avisado161.queda=false;},30000);}
+    else if(m.brusco&&estado.vigia.ativo)
+     registrarExec161("movimento brusco detectado");
+    ultimoMov161=atual;});};
+  if(typeof DeviceMotionEvent.requestPermission==="function")
+   DeviceMotionEvent.requestPermission().then(function(r){
+    if(r==="granted")ligarSensor();}).catch(function(){});
+  else ligarSensor();}
+ clearInterval(analiseTimer161);
+ analiseTimer161=setInterval(function(){
+  if(!camStream){clearInterval(analiseTimer161);return;}
+  if(!window.FaceDetector||!video.videoWidth)return;
+  new FaceDetector({fastMode:true}).detect(video).then(function(faces){
+   estado.ultimosRostos161=faces.length;
+   if(!faces.length){ultimaArea161=0;return;}
+   var f=faces[0].boundingBox;
+   estado.ultimaLargura161=f.width;
+   var area=f.width*f.height;
+   var mov=movimento161({magnitude:9.8,area:ultimaArea161},
+    {magnitude:9.8,area:area});
+   if(mov.aproximacao&&estado.vigia.ativo&&!avisado161.aprox){
+    avisado161.aprox=true;
+    registrarExec161("aproximação rápida na câmera");
+    msg("ARMAGEDOM","Alguém ou algo se aproximando rápido da câmera.");
+    setTimeout(function(){avisado161.aprox=false;},20000);}
+   ultimaArea161=area;
+   if(zoom161)zoomSeguindo161(true,f,video);
+   var assinatura=assinaturaQuadro161(video,f);
+   var achado=procurarConhecido161(assinatura);
+   if(achado&&!avisado161[achado.nome]){
+    avisado161[achado.nome]=true;
+    registrarExec161("conhecido na câmera: "+achado.nome);
+    mostrarDetalhe161(achado.nome+" na câmera",
+     quadro161(video,f).toDataURL("image/jpeg",0.7));
+    msg("K-O.R",achado.nome+" apareceu na câmera ("+
+     Math.round(achado.nota*100)+"% parecido com o cadastro).");
+    if(estado.vigia.objetivo&&
+     norm0(estado.vigia.objetivo).indexOf(norm0(achado.nome))>=0)
+     mostrarResultadoScanner("encontrei "+achado.nome+" na câmera agora");
+    setTimeout(function(){delete avisado161[achado.nome];},60000);}
+   else if(estado.vigia.objetivo&&faces.length&&!avisado161.detalhe){
+    avisado161.detalhe=true;
+    mostrarDetalhe161("scanner: "+faces.length+" pessoa(s) no ambiente",
+     quadro161(video,f).toDataURL("image/jpeg",0.7));
+    setTimeout(function(){delete avisado161.detalhe;},15000);}
+  }).catch(function(){});
+ },2500);
+ registrarExec161("câmera do K-O.R ativa com análise");
+ atualizarResumo161();}
+function comandoCamera161(texto){
+ var t=" "+norm0(texto)+" ";
+ var cad=String(texto||"").match(/cadastrar conhecido\s+(.+)/i);
+ if(cad){
+  var v=$("camVideo");
+  if(v&&camStream){
+   cadastrarConhecido161(cad[1].trim(),assinaturaQuadro161(v),
+    quadro161(v).toDataURL("image/jpeg",0.7));}
+  else msg("K-O.R","Abre a câmera com a pessoa na frente e fala de novo: cadastrar conhecido "+cad[1].trim());
+  return true;}
+ if(/\b(ler texto|ler placa|ler codigo|escanear codigo|ler documento)\b/.test(t)){
+  lerTextoCodigo161();return true;}
+ if(/\b(descrever ambiente|descreve o ambiente|o que voce esta vendo)\b/.test(t)){
+  descreverAmbiente161();return true;}
+ if(/\b(medir|distancia|tamanho)\b/.test(t)&&/\b(camera|kor|frente|objeto|pessoa)\b/.test(t)){
+  medir161();return true;}
+ if(/\bzoom seguindo\b/.test(t)){zoomSeguindo161();return true;}
+ if(/\bcomparar (imagens|fotos)\b/.test(t)){compararCapturas161();return true;}
+ if(/\b(resumo|caixinha)\b/.test(t)&&/\b(camera|kor|hud)\b/.test(t)){
+  alternarResumo161();return true;}
+ return false;}
+
+
 function enviar(texto,origem,silencioso){
  texto=String(texto||"").trim();if(!texto)return;
  var ouvido=Core.transcreverClone(texto,estado);texto=ouvido.texto;
@@ -1066,6 +1382,7 @@ function enviar(texto,origem,silencioso){
  var cmdScanner=comandoScanner(texto);
  if(cmdScanner==="__mostrar__")mostrarResultadoScanner();
  else if(cmdScanner)iniciarScanner(cmdScanner);
+ comandoCamera161(texto);
  var cmdCam=Core.comandoCamera(texto);
  if(cmdCam==="ligar")setTimeout(ativarCamera,50);
  if(cmdCam==="desligar")pararCamera();
@@ -1161,6 +1478,13 @@ setInterval(function(){if(navigator.onLine&&!document.hidden)carregarArvore();},
 catchUp();selecionar(atual);
 msg("Kai","Chat único ligado. Fala no 🎙 que o K-LONE transcreve em tempo real, o GENESIS faz o prompt e todas evoluem juntas. Fala \"KOR, ativar a câmera\" para os olhos abrirem.");
 window.__korvilPainel={estado:function(){return estado;},enviar:enviar,selecionar:selecionar,
- atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto,comandoHud:comandoHud,alternarHud:alternarHud,mostrarChamada:mostrarChamada,listarCamerasKor:listarCamerasKor,posicaoIconeKor:posicaoIconeKor,salvarPosicaoIconeKor:salvarPosicaoIconeKor,comandoVigia:comandoVigia,alternarVigia:alternarVigia,podeGravarSeguranca:podeGravarSeguranca,iniciarGravacaoSeguranca:iniciarGravacaoSeguranca,cadastrarConhecido:cadastrarConhecido,reconhecerPessoa:reconhecerPessoa,comandoScanner:comandoScanner,iniciarScanner:iniciarScanner,mostrarResultadoScanner:mostrarResultadoScanner,registrarAmbiente:registrarAmbiente};
+ atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto,comandoHud:comandoHud,alternarHud:alternarHud,mostrarChamada:mostrarChamada,listarCamerasKor:listarCamerasKor,posicaoIconeKor:posicaoIconeKor,salvarPosicaoIconeKor:salvarPosicaoIconeKor,comandoVigia:comandoVigia,alternarVigia:alternarVigia,podeGravarSeguranca:podeGravarSeguranca,iniciarGravacaoSeguranca:iniciarGravacaoSeguranca,cadastrarConhecido:cadastrarConhecido,reconhecerPessoa:reconhecerPessoa,comandoScanner:comandoScanner,iniciarScanner:iniciarScanner,mostrarResultadoScanner:mostrarResultadoScanner,registrarAmbiente:registrarAmbiente,assinatura161:assinatura161,
+ comparar161:comparar161,distancia161:distancia161,tamanho161:tamanho161,
+ movimento161:movimento161,resumo161:resumo161,alternarResumo161:alternarResumo161,
+ gestoResumo161:gestoResumo161,cadastrarConhecido161:cadastrarConhecido161,
+ procurarConhecido161:procurarConhecido161,lerTextoCodigo161:lerTextoCodigo161,
+ descreverAmbiente161:descreverAmbiente161,medir161:medir161,
+ zoomSeguindo161:zoomSeguindo161,compararCapturas161:compararCapturas161,
+ hudItens161:hudItens161};
 })();
 </script></body></html>
