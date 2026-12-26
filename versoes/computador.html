@@ -6471,3 +6471,56 @@ if(window.MutationObserver){
  },true);
 })();
 </script>
+
+<!-- KORVIL widget FLUXO (dono): no computador o widget aparece na tela
+     inicial no lado DIREITO SUPERIOR, mesma visao do widget do celular;
+     clicar nele (celular ou PC) abre direto a tela do FLUXO (index
+     separado em fluxo/). Sem botao de painel branco no celular; menu
+     superior esquerdo com Painel continua como esta. -->
+<style>
+html.korvil-pc #kaiTab.korvil-kai-pc{top:12px!important;bottom:auto!important;right:12px!important;left:auto!important;visibility:visible!important;opacity:1!important}
+#korvilMenuIa #korvilMenuPainel{background:#0e1113!important;color:var(--text,#e8f6ff)!important}
+html.korvil-celular #korvilMenuIa #korvilMenuPainel{display:block!important;background:#0e1113!important;color:var(--text,#e8f6ff)!important}
+</style>
+<script>
+(function(){
+if(window.__korvilWidgetFluxo)return;window.__korvilWidgetFluxo=1;
+function ehPc(){
+ var c=location.pathname||'';
+ if(/computador/.test(c))return true;
+ if(/celular/.test(c))return false;
+ var ua=navigator.userAgent||'';
+ if(/android|iphone|ipod/i.test(ua))return false;
+ return window.innerWidth>=900;
+}
+function aplicar(){
+ var kai=document.getElementById('kaiTab');
+ if(kai){
+  kai.setAttribute('aria-label','FLUXO');
+  kai.setAttribute('title','FLUXO');
+  if(ehPc()){
+   document.documentElement.classList.add('korvil-pc');
+   kai.classList.remove('korvil-widget','korvil-widget-esq','korvil-widget-dir');
+   kai.classList.add('korvil-kai-pc');
+   if(kai.parentNode!==document.body)document.body.appendChild(kai);
+   kai.style.setProperty('position','fixed','important');
+   kai.style.setProperty('top','12px','important');
+   kai.style.setProperty('bottom','auto','important');
+   kai.style.setProperty('right','12px','important');
+   kai.style.setProperty('left','auto','important');
+   kai.style.setProperty('transform','none','important');
+   kai.style.setProperty('visibility','visible','important');
+   kai.style.setProperty('opacity','1','important');
+   kai.style.setProperty('display','grid','important');
+  }
+ }
+ /* sem botao de painel branco no celular: o Painel do menu fica escuro */
+ var bp=document.getElementById('korvilMenuPainel');
+ if(bp){bp.style.setProperty('background','#0e1113','important');bp.style.setProperty('color','#e8f6ff','important');}
+}
+aplicar();
+document.addEventListener('DOMContentLoaded',aplicar);
+window.addEventListener('resize',aplicar);
+[300,700,1300,2600,5200].forEach(function(t){setTimeout(aplicar,t);});
+})();
+</script>
