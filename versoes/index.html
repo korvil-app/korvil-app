@@ -6471,3 +6471,17 @@ if(window.MutationObserver){
 }
 })();
 </script>
+
+<script>
+/* Clicar no widget do Kai (celular e PC) abre a tela do FLUXO renderizado. */
+(function(){
+ document.addEventListener('click',function(ev){
+  var kai=document.getElementById('kaiTab');
+  if(!kai||!kai.contains(ev.target))return;
+  if(!kai.classList.contains('korvil-widget')&&!kai.classList.contains('korvil-kai-pc'))return;
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  var base=location.pathname.indexOf('/app/')>=0?'../fluxo/':'fluxo/';
+  location.href=new URL(base,location.href).href;
+ },true);
+})();
+</script>
