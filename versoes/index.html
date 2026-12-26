@@ -5225,12 +5225,11 @@ document.addEventListener('click',function(e){
 })();
 </script>
 
-<!-- V155: menu superior esquerdo por IA. O menuzinho atual (SALVAR)
-     e so do KORVIL. Nas outras IAs ele mostra so Painel e
-     Configuracoes, no mesmo padrao. Painel abre a pagina do painel
-     daquela IA (linkada); dentro do painel nao tem esse menu.
-     Clicar na IA na lateral troca a logo do topo pela logo dela
-     (setHeader ja fazia) e este bloco acompanha a IA atual. -->
+<!-- V157: menu superior esquerdo direto. Ao abrir o index, clicar
+     no menu ja mostra Painel e Configuracoes, sem clicar numa IA
+     antes. Topo sempre com a logo do KORVIL. Painel abre a pagina
+     versoes/painel.html (renderizacao em cima, chat unico do Kai
+     embaixo, IAs a esquerda, estrutura real do repo a direita). -->
 <style>
 #korvilMenuIa{display:none;position:absolute;top:calc(var(--header-h) + 8px);left:12px;z-index:96;
  width:min(300px,calc(100% - 24px));background:#0e1113;border:1px solid var(--line);
@@ -5240,13 +5239,13 @@ document.addEventListener('click',function(e){
 #korvilMenuIa button{display:block;width:100%;text-align:left;padding:11px 10px;border-radius:10px;
  font-size:.9rem;font-weight:700;color:var(--text);min-height:2.75rem;background:none;border:0;cursor:pointer}
 #korvilMenuIa button:hover{background:#151a1f;color:#7fd8f2}
-#korvilPainelIa{position:absolute;left:calc(var(--rail-w) + var(--names-w));right:0;
+#korvilPainelIa{position:absolute;left:0;right:0;
  top:var(--header-h);bottom:var(--tabbar-h);z-index:46;display:none;background:#050208}
 #korvilPainelIa.open{display:block}
 #korvilPainelIa iframe{width:100%;height:100%;border:0;display:block}
 </style>
 <div id="korvilMenuIa" role="menu" aria-label="Painel e configurações da IA">
-  <div class="save-title" id="korvilMenuIaTitulo">GENESIS</div>
+  <div class="save-title" id="korvilMenuIaTitulo">KORVIL</div>
   <button id="korvilMenuPainel" type="button" role="menuitem">Painel</button>
   <button id="korvilMenuConfig" type="button" role="menuitem">Configurações</button>
 </div>
@@ -5255,12 +5254,12 @@ document.addEventListener('click',function(e){
 (function(){
  "use strict";
  
- var SLUGS = {"KORVIL":"korvil","K-ALMA":"k-alma","K-AFORTUNADO":"k-afortunado","K-TP":"k-tp",
-  "SISTEMA K":"sistema-k","GENESIS":"genesis","K-O.D":"k-od","K-ONECTOR":"k-onector",
-  "ESTRUTUARIO":"estrutuario","K-UANTUS":"k-uantus","S.O.K":"sok","ALFA":"alfa","K-LONE":"k-lone",
-  "K-O.R":"k-or","K-B.D":"k-bd","K-ONVERSA":"k-onversa","ARMAGEDOM":"armagedom","FORJA":"forja",
-  "K-OMFOME":"k-omfome","K-A.I":"k-ai","K-EDITOR":"k-editor","ESCRITUARIO":"escrituario",
-  "APOCALIPSE":"apocalipse","OMEGA":"omega","K.L":"kl","K-ARA":"k-ara"};
+ var SLUGS = {"KORVIL":"korvil","K-ALMA":"kalma","K-AFORTUNADO":"kafortunado","K-TP":"ktp",
+  "SISTEMA K":"sistemak","GENESIS":"genesis","K-O.D":"kod","K-ONECTOR":"konector",
+  "ESTRUTUARIO":"estrutuario","K-UANTUS":"kuantus","S.O.K":"sok","ALFA":"alfa","K-LONE":"klone",
+  "K-O.R":"kor","K-B.D":"kbd","K-ONVERSA":"konversa","ARMAGEDOM":"armagedom","FORJA":"forja",
+  "K-OMFOME":"komfome","K-A.I":"kai","K-EDITOR":"keditor","ESCRITUARIO":"escrituario",
+  "APOCALIPSE":"apocalipse","OMEGA":"omega","K.L":"kl","K-ARA":"kara"};
  var atual = 'KORVIL';
  var menu = document.getElementById('korvilMenuIa');
  var titulo = document.getElementById('korvilMenuIaTitulo');
@@ -5272,20 +5271,14 @@ document.addEventListener('click',function(e){
    if(!nome) return;
    /* em modo Configuracoes o clique na lateral nao troca a logo do
       topo sozinho: troca aqui usando a logo real do icone da IA */
-   if(item && logo && nomeDoTopo() !== nome){
-     var ico = item.querySelector('.logo-wrap') || item.querySelector('svg');
-     var atualIco = logo.querySelector('.logo-wrap') || logo.querySelector('svg');
-     if(ico && atualIco){
-       var clone = ico.cloneNode(true);
-       clone.style.width = '68px'; clone.style.height = '68px';
-       atualIco.replaceWith(clone);
-     }
-     var n = logo.querySelector('.name'); if(n) n.textContent = nome;
-     logo.setAttribute('aria-label', nome + ' — voltar para a home de ' + nome);
-     logo.setAttribute('title', 'Voltar para a home de ' + nome);
+   /* V157: topo sempre KORVIL; a IA clicada so muda o painel/estrutura */
+   if(logo && nomeDoTopo() !== 'KORVIL'){
+     var n2 = logo.querySelector('.name'); if(n2) n2.textContent = 'KORVIL';
+     logo.setAttribute('aria-label', 'KORVIL — voltar para a home de KORVIL');
+     logo.setAttribute('title', 'Voltar para a home de KORVIL');
    }
    if(nome === atual) return;
-   atual = nome; fecharMenu(); fecharPainel();
+   atual = nome; fecharMenu();
  }
  /* acompanha a logo do topo (setHeader troca logo+nome ao clicar na IA) */
  var logo = document.getElementById('headerLogo');
@@ -5323,12 +5316,11 @@ document.addEventListener('click',function(e){
    if(menu.classList.contains('open') && !e.target.closest('#korvilMenuIa') &&
       !e.target.closest('#menuBtn')) fecharMenu();
  });
- /* botaozinho de menu superior esquerdo: KORVIL = menuzinho atual;
-    outra IA = so Painel + Configuracoes */
+ /* V157: menu superior esquerdo direto, sem clicar numa IA antes:
+    sempre Painel + Configuracoes */
  document.addEventListener('click', function(e){
    var btn = e.target.closest ? e.target.closest('#menuBtn') : null;
    if(!btn) return;
-   if(atual === 'KORVIL'){ fecharMenu(); return; }
    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
    var save = document.getElementById('saveMenu');
    if(save) save.classList.remove('open');
@@ -5341,10 +5333,10 @@ document.addEventListener('click',function(e){
  document.getElementById('korvilMenuPainel').addEventListener('click', function(){
    fecharMenu();
    if(window.KorvilConfiguracoes) window.KorvilConfiguracoes.fechar();
-   var slug = SLUGS[atual] || 'genesis';
+   var slug = SLUGS[atual] || 'korvil';
    
    frame.removeAttribute('srcdoc');
-   frame.src = 'painel-genesis.html?ia=' + encodeURIComponent(slug);
+   frame.src = 'painel.html?ia=' + encodeURIComponent(slug);
    secao.classList.add('open');
  });
  document.getElementById('korvilMenuConfig').addEventListener('click', function(){
