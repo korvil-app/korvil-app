@@ -2282,8 +2282,9 @@ export function autoPrompt(
 // responsáveis e botão de aprofundar. Nunca resposta vazia, nunca só promessa.
 // ---------------------------------------------------------------------------
 
-/** Núcleo de identidade. O objetivo final NÃO é inventado: fica aguardando
- *  as palavras do dono, gravável no chat ("grava meu objetivo final: ..."). */
+/** Núcleo de identidade que todas consultam. Objetivo final ditado pelo
+ *  dono em 2026-12-26 (filosofia do KORVIL); ele pode regravar no chat
+ *  ("grava meu objetivo final: ...") e vale o que ele disser. */
 export type FluxoCore = {
   criador: string;
   papel: string;
@@ -2293,7 +2294,8 @@ export type FluxoCore = {
 export const FLUXO_CORE_PADRAO: FluxoCore = {
   criador: "KORVIL",
   papel: "criador e dono",
-  objetivoFinal: null,
+  objetivoFinal:
+    "Poder fazer de tudo, de todas as coisas, qualquer coisa que eu quiser, sempre coisas boas a favor de mim, pelas minhas ideias e criações. Sou autodidata e acelero processos usando todas as formas juntas e baratas: em vez de só escrever à mão, escrevo, digito, falo, entrego, jogo — todas as formas possíveis. Sem dinheiro pra ônibus vou de carro, bicicleta ou a pé: sempre um jeito de acelerar. Recriar tudo já acelerado, todo mundo usando as ferramentas de cada um.",
 };
 
 export type FluxoExecutionKind =
@@ -2458,9 +2460,7 @@ export function executeFluxoRequest(
 
   const iaId = IA_POR_KIND[kind];
   const ia = iaById(iaId) ?? IA_REGISTRY[IA_REGISTRY.length - 1];
-  const nucleo = ctx.objetivoFinal
-    ? `Núcleo consultado: criador/dono KORVIL · objetivo final gravado: "${ctx.objetivoFinal}"`
-    : `Núcleo consultado: criador/dono KORVIL · objetivo final ainda aguardando as palavras dele`;
+  const nucleo = `Núcleo consultado: criador/dono KORVIL · objetivo final: "${ctx.objetivoFinal ?? FLUXO_CORE_PADRAO.objetivoFinal}"`;
   let title = "";
   let body = "";
   let items: string[] = [];
@@ -2545,7 +2545,7 @@ export function executeFluxoRequest(
       `// K-O.D · linguagem K a partir do seu pedido (geração ${ctx.generation})`,
       `function ${fn}(entrada) {`,
       `  const conceitos = [${keys.map((k) => `"${k}"`).join(", ")}];`,
-      `  const estado = { dono: "KORVIL", objetivo: ${ctx.objetivoFinal ? JSON.stringify(ctx.objetivoFinal) : "null /* aguardando as palavras do dono */"} };`,
+      `  const estado = { dono: "KORVIL", objetivo: ${JSON.stringify(ctx.objetivoFinal ?? FLUXO_CORE_PADRAO.objetivoFinal)} };`,
       `  for (const conceito of conceitos) estado[conceito] = processar(conceito, entrada);`,
       `  if (!validar(estado)) return corrigir(estado);`,
       `  return entregar(estado); // → K-B.D monta a lógica, ALFA guarda`,
@@ -2566,7 +2566,7 @@ export function executeFluxoRequest(
       `ÁREAS: ${areas.join(", ") || "geral"}`,
       `ENTRADA: pedido do criador/dono KORVIL`,
       `SAÍDA ESPERADA: resultado executado na tela + aprendizado salvo no ALFA`,
-      ctx.objetivoFinal ? `OBJETIVO FINAL DO NÚCLEO: ${ctx.objetivoFinal}` : `OBJETIVO FINAL: aguardando as palavras do dono`,
+      `OBJETIVO FINAL DO NÚCLEO: ${ctx.objetivoFinal ?? FLUXO_CORE_PADRAO.objetivoFinal}`,
     ].join("\n");
     items = ["Pronto para mandar de novo no chat e evoluir todas"];
   } else if (kind === "memoria") {
@@ -2856,7 +2856,7 @@ export function hourlyPrompt(
   objetivoFinal?: string | null,
 ): string {
   const base = autoPrompt(last, 0);
-  return `Evolução maior de hora em hora do FLUXO: consolidar tudo que os rodízios de 3 minutos executaram e atualizaram neles mesmos, offline e online, acumulando para o dia, a semana e o mês. ${base}${objetivoFinal ? ` Objetivo final do dono consultado: "${objetivoFinal}".` : ""}`;
+  return `Evolução maior de hora em hora do FLUXO: consolidar tudo que os rodízios de 3 minutos executaram e atualizaram neles mesmos, offline e online, acumulando para o dia, a semana e o mês. ${base} Objetivo final do dono consultado: "${objetivoFinal ?? FLUXO_CORE_PADRAO.objetivoFinal}".`;
 }
 
 export type EvolutionProof = {

@@ -43,6 +43,10 @@ import {
   conexoesComChave, omegaPodeEntrar, prioridadeCascata, registroCriacao,
   registroSentido, type RegistroCiclo,
 } from "./calendario-cascata";
+import {
+  ESPERA_COMANDO_MS, aprenderVozDono, orientacaoBoa, perfilVozVazio,
+  reconhecerChamadaNome, semelhancaVozDono, type PerfilVozDono,
+} from "./voz-nome";
 import "./index.css";
 
 const client = createClient(api);
@@ -216,7 +220,7 @@ const emptyState = (): FluxoState => ({
   cycles: [], brainItems: [], queue: [], brainQueue: [], buttons: [],
   theme: "#2ee66b", themeName: "verde", focusArea: null,
   autoEnabled: true, lastSeenAt: null, lastSyncAt: null, nextAutoAt: null,
-  autoTick: 0, executions: [], proofs: [], objetivoFinal: null,
+  autoTick: 0, executions: [], proofs: [], objetivoFinal: FLUXO_CORE_PADRAO.objetivoFinal,
   proofSeconds: null, lastHourlyAt: null, combosTotal: 0, transmissoesTotal: 0,
   evolucoesTotal: 0, kodLibrary: emptyKodLibrary(), konectorUltimo: null,
   anexosGuardados: [], aprendizadoPalavras: emptyOwnerKeywordLearning(),
@@ -277,7 +281,7 @@ function loadPersisted(): FluxoState {
       buttons: Array.isArray(parsed.buttons) ? parsed.buttons : [],
       executions: Array.isArray(parsed.executions) ? parsed.executions : [],
       proofs: Array.isArray(parsed.proofs) ? parsed.proofs : [],
-      objetivoFinal: typeof parsed.objetivoFinal === "string" ? parsed.objetivoFinal : null,
+      objetivoFinal: typeof parsed.objetivoFinal === "string" && parsed.objetivoFinal ? parsed.objetivoFinal : FLUXO_CORE_PADRAO.objetivoFinal,
       proofSeconds: typeof parsed.proofSeconds === "number" ? parsed.proofSeconds : null,
       lastHourlyAt: typeof parsed.lastHourlyAt === "number" ? parsed.lastHourlyAt : null,
       combosTotal: typeof parsed.combosTotal === "number" ? parsed.combosTotal : 0,
@@ -1177,55 +1181,180 @@ export default function App() {
       : "Já está tudo separado nas 3 regiões.");
   }, [setFluxo]);
 
+  /** Voz por nome, igual Alexa: falar o nome de qualquer uma das 26,
+   *  direto sem sinal, bipa e sinaliza que ativou ("estou te ouvindo");
+   *  só o nome aguarda ~2s ele continuar o comando; nome + comando
+   *  executa na hora, ao mesmo tempo em que responde/fala e notifica,
+   *  todas em conjunto, sem fazer ele errar. Nome comum se reconhece
+   *  pelo assunto (voz-nome.ts). Escuta contínua depois de ativar uma
+   *  vez; perfil local aprende tom/volume da voz dele nas ativações. */
+  const aguardandoRef = useRef<{ iaId: string; iaName: string; ate: number } | null>(null);
+  const ouvindoRef = useRef(false);
+  const ultimoBipRef = useRef("");
+  const perfilVozRef = useRef<PerfilVozDono>(perfilVozVazio());
+  const tomAtualRef = useRef<{ tom: number; volume: number }>({ tom: 0, volume: 0 });
+
+  const bipar = useCallback(() => {
+    try {
+      const Ctx = window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+      osc.onended = () => void ctx.close().catch(() => undefined);
+    } catch { /* sem bip no aparelho: o aviso na tela sinaliza igual */ }
+    try { navigator.vibrate?.(60); } catch { /* idem */ }
+  }, []);
+
+  const executarChamada = useCallback((iaId: string, iaName: string, comando: string, frase: string) => {
+    aguardandoRef.current = null;
+    const { tom, volume } = tomAtualRef.current;
+    perfilVozRef.current = aprenderVozDono(perfilVozRef.current, tom, volume);
+    try {
+      window.localStorage.setItem("korvil:perfil-voz-dono", JSON.stringify(perfilVozRef.current));
+    } catch { /* segue sem guardar */ }
+    const semelhanca = semelhancaVozDono(perfilVozRef.current, tom, volume);
+    const state = stateRef.current;
+    setFluxo({
+      ...state, stageId: iaId,
+      log: addLog(state, `${iaName} chamada pelo nome e executando junto com todas: "${frase}"` +
+        (perfilVozRef.current.amostras >= 3
+          ? ` · voz parecida com a sua aprendida (${Math.round(semelhanca * 100)}%)` : "")),
+    });
+    // Executa ao mesmo tempo em que responde: orientação boa, sem trucar,
+    // perguntando o que ele quer exatamente e oferecendo a forma completa.
+    falar(orientacaoBoa(iaName, comando), `orientacao-${Date.now()}`, iaName);
+    setNotice(`${iaName} ativada pelo nome e executando: ${comando}`);
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(`${iaName} executando`, { body: comando, tag: `korvil-voz-${iaId}` });
+      }
+    } catch { /* notificação é extra; a tela e a voz já avisam */ }
+    agendaRef.current!.pedir({
+      id: `dono-voz-${Date.now()}`,
+      executar: () => executarPedidoDono(comando, []),
+    });
+  }, [executarPedidoDono, falar, setFluxo]);
+
+  const ouvirFrase = useCallback((frase: string, final: boolean) => {
+    const chamada = reconhecerChamadaNome(frase);
+    const aguardando = aguardandoRef.current;
+    if (chamada?.soNome) {
+      const chave = `${chamada.iaId}|${frase.trim().toLowerCase()}`;
+      if (ultimoBipRef.current !== chave) {
+        ultimoBipRef.current = chave;
+        bipar();
+        falar("Estou te ouvindo.", `ouvindo-${chamada.iaId}-${Date.now()}`, chamada.iaName);
+        setNotice(`${chamada.iaName} ativada — estou te ouvindo, pode continuar o comando.`);
+        const state = stateRef.current;
+        setFluxo({ ...state, stageId: chamada.iaId,
+          log: addLog(state, `${chamada.iaName} ativada pelo nome (bipou), aguardando ele continuar o comando`) });
+      }
+      // Aguarda ~2s e segue ouvindo o comando que vem em seguida.
+      aguardandoRef.current = {
+        iaId: chamada.iaId, iaName: chamada.iaName,
+        ate: Date.now() + ESPERA_COMANDO_MS + 13000,
+      };
+      return;
+    }
+    if (!final) return;
+    if (chamada) { executarChamada(chamada.iaId, chamada.iaName, chamada.comando, chamada.frase); return; }
+    if (aguardando && Date.now() <= aguardando.ate && frase.trim()) {
+      executarChamada(aguardando.iaId, aguardando.iaName, frase.trim(), frase.trim());
+      return;
+    }
+    aguardandoRef.current = null;
+    if (frase.trim()) setRaw((prev) => (prev ? `${prev} ${frase.trim()}` : frase.trim()));
+  }, [bipar, executarChamada, falar, setFluxo]);
+
   const listenVoice = useCallback(() => {
+    if (ouvindoRef.current) return;
+    type Rec = {
+      lang: string; interimResults: boolean; continuous: boolean;
+      onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean } & ArrayLike<{ transcript: string }>> }) => void) | null;
+      onerror: (() => void) | null; onend: (() => void) | null;
+      start: () => void; stop: () => void;
+    };
     const Recognition = (window as unknown as {
-      SpeechRecognition?: new () => {
-        lang: string; interimResults: boolean;
-        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-        onerror: (() => void) | null; start: () => void;
-      };
-      webkitSpeechRecognition?: new () => {
-        lang: string; interimResults: boolean;
-        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-        onerror: (() => void) | null; start: () => void;
-      };
+      SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec;
     }).SpeechRecognition ?? (window as unknown as {
-      webkitSpeechRecognition?: new () => {
-        lang: string; interimResults: boolean;
-        onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-        onerror: (() => void) | null; start: () => void;
-      };
+      webkitSpeechRecognition?: new () => Rec;
     }).webkitSpeechRecognition;
     if (!Recognition) {
       setNotice("Este navegador não tem reconhecimento de voz aqui; pode escrever ou anexar arquivo que o FLUXO evolui igual.");
       return;
     }
+    try {
+      const salvo = window.localStorage.getItem("korvil:perfil-voz-dono");
+      if (salvo) perfilVozRef.current = { ...perfilVozVazio(), ...JSON.parse(salvo) };
+    } catch { /* perfil começa do zero */ }
     const recognition = new Recognition();
     recognition.lang = "pt-BR";
-    recognition.interimResults = false;
+    recognition.interimResults = true;
+    recognition.continuous = true;
     recognition.onresult = (e) => {
-      const transcript = e.results[0]?.[0]?.transcript ?? "";
-      if (transcript) setRaw((prev) => (prev ? `${prev} ${transcript}` : transcript));
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        const transcript = r?.[0]?.transcript ?? "";
+        if (transcript) ouvirFrase(transcript, Boolean(r?.isFinal));
+      }
     };
-    recognition.onerror = () => setNotice("Não consegui ouvir agora; pode escrever que o FLUXO segue igual.");
-    recognition.start();
-    setNotice("Ouvindo… fale qualquer coisa que vai para todas as IAs.");
-  }, []);
+    recognition.onerror = () => { ouvindoRef.current = false; };
+    recognition.onend = () => {
+      ouvindoRef.current = false;
+      // Escuta contínua: se ele já ativou, volta a ouvir sozinho.
+      if (stateRef.current.vozAtivada) window.setTimeout(() => listenVoice(), 600);
+    };
+    try {
+      recognition.start();
+      ouvindoRef.current = true;
+      setNotice("Ouvindo… fale o nome de qualquer IA, direto, que ela bipa e ativa.");
+    } catch { ouvindoRef.current = false; }
+  }, [ouvirFrase]);
 
   /** Um clique só, em qualquer dispositivo (computador ou celular): o
    *  navegador exige esse clique para liberar voz e microfone. Nada de
-   *  instalação nem passo técnico para ele. */
+   *  instalação nem passo técnico para ele. Depois, escuta contínua por
+   *  nome, sem ficar pedindo de novo. */
   const ativarVozEMicrofone = useCallback(async () => {
     const state = stateRef.current;
     setFluxo({ ...state, vozAtivada: true, vozLigada: true,
-      log: addLog(state, "Voz e microfone ativados por você neste aparelho") });
+      log: addLog(state, "Voz e microfone ativados por você neste aparelho — chamar pelo nome bipa e ativa") });
     try {
       const stream = await navigator.mediaDevices?.getUserMedia({ audio: true });
-      stream?.getTracks().forEach((track) => track.stop());
+      // Tom/volume da voz dele, para o perfil local aprender quem chama.
+      if (stream && "AudioContext" in window) {
+        const ctx = new AudioContext();
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        ctx.createMediaStreamSource(stream).connect(analyser);
+        const dados = new Float32Array(analyser.fftSize);
+        window.setInterval(() => {
+          analyser.getFloatTimeDomainData(dados);
+          let soma = 0;
+          for (const v of dados) soma += v * v;
+          const volume = Math.sqrt(soma / dados.length);
+          if (volume < 0.02) return;
+          let melhor = 0, melhorCorr = 0;
+          for (let lag = 40; lag < 400; lag++) {
+            let corr = 0;
+            for (let i = 0; i < dados.length - lag; i++) corr += dados[i] * dados[i + lag];
+            if (corr > melhorCorr) { melhorCorr = corr; melhor = lag; }
+          }
+          if (melhor) tomAtualRef.current = { tom: ctx.sampleRate / melhor, volume };
+        }, 700);
+      }
     } catch {
       // Sem permissão de microfone: segue escrevendo/anexando, sem travar.
     }
-    falar("FLUXO ativado. Pode falar, escrever, mandar foto, áudio, tudo ao mesmo tempo, que eu entendo e faço na tela.",
+    falar("FLUXO ativado. Fale o nome de qualquer uma de nós, direto, que a gente bipa, responde estou te ouvindo e faz na tela.",
       `ativar-${Date.now()}`);
     if (micSuportado) window.setTimeout(() => listenVoice(), 1800);
     else setNotice("Voz ativada. Este navegador não ouve fala aqui, mas pode escrever e anexar foto/áudio/arquivo que o FLUXO entende igual.");
@@ -1643,9 +1772,7 @@ export default function App() {
           </p>
           <p className="mt-1 text-xs leading-snug text-[var(--dim)]">
             Núcleo: criador/dono <strong className="text-[var(--ink)]">{FLUXO_CORE_PADRAO.criador}</strong> · objetivo final:{" "}
-            {fluxo.objetivoFinal
-              ? <strong className="text-[var(--phos)]">"{fluxo.objetivoFinal}"</strong>
-              : <span>aguardando as suas palavras — fale no chat: "grava meu objetivo final: …"</span>}
+            <strong className="text-[var(--phos)]">"{fluxo.objetivoFinal ?? FLUXO_CORE_PADRAO.objetivoFinal}"</strong>
           </p>
           {fluxo.proofs.length > 0 && (
             <ul className="mt-3 space-y-1.5 text-xs leading-snug text-[var(--dim)]">

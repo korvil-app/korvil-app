@@ -588,3 +588,163 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
 })();
+
+/* KORVIL — voz por nome no chat do Kai, igual Alexa (2026-12-26):
+   falar o nome de qualquer uma das 26 IAs, direto sem sinal, bipa e
+   sinaliza que ativou ("estou te ouvindo"); só o nome aguarda ele
+   continuar o comando; nome + comando manda pro chat do Kai executar
+   ao mesmo tempo em que responde. Nome comum pelo assunto: "a conversa
+   de ontem" não chama ninguém. Sem mudar layout/tela: só escuta quando
+   o microfone já foi permitido por ele ou ele toca no Kai/mic. */
+(function () {
+  "use strict";
+  var NOMES = [
+    ["GENESIS", ["genesis"]], ["K-O.R", ["k o r", "kor", "core"]],
+    ["K-LONE", ["k lone", "klone", "clone"]],
+    ["K-ONVERSA", ["k onversa", "konversa", "conversa"]],
+    ["K-O.D", ["k o d", "kod", "code"]],
+    ["K-ONECTOR", ["k onector", "konector", "conector", "cone"]],
+    ["ESTRUTUARIO", ["estrutuario"]],
+    ["K-EDITOR", ["k editor", "keditor", "editor"]],
+    ["ESCRITUARIO", ["escrituario"]], ["K-B.D", ["k b d", "kbd"]],
+    ["FORJA", ["forja"]], ["K-UANTUS", ["k uantus", "kuantus", "quantos"]],
+    ["K-AFORTUNADO", ["k afortunado", "kafortunado", "afortunado"]],
+    ["K.L", ["k l", "kl"]], ["K-OMFOME", ["k omfome", "komfome", "com fome"]],
+    ["K-ALMA", ["k alma", "kalma", "calma"]],
+    ["ARMAGEDOM", ["armagedom", "armageddon"]],
+    ["APOCALIPSE", ["apocalipse"]], ["OMEGA", ["omega"]],
+    ["SISTEMA K", ["sistema k", "sistemak"]], ["S.O.K", ["s o k", "sok"]],
+    ["K-ARA", ["k ara", "kara", "cara"]], ["KORVIL", ["korvil", "corvil"]],
+    ["K-A.I", ["k a i", "kai", "cai"]], ["K-TP", ["k tp", "ktp"]],
+    ["ALFA", ["alfa", "alpha"]]
+  ];
+  var COMUNS = { "K-ONVERSA": 1, "K-ONECTOR": 1, "K-EDITOR": 1, "FORJA": 1,
+    "K-ALMA": 1, "APOCALIPSE": 1, "OMEGA": 1, "K-ARA": 1, "K-A.I": 1, "ALFA": 1 };
+  function norm(s) {
+    return String(s || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function chamada(frase) {
+    var palavras = norm(frase).split(" ");
+    var inicio = ["oi", "ei", "ola", "opa", "eai"].indexOf(palavras[0]) >= 0 ? 1 : 0;
+    var resto = palavras.slice(inicio).join(" ");
+    var candidatos = [];
+    NOMES.forEach(function (n) { n[1].forEach(function (f) { candidatos.push([n[0], f]); }); });
+    candidatos.sort(function (a, b) { return b[1].length - a[1].length; });
+    for (var i = 0; i < candidatos.length; i++) {
+      var nome = candidatos[i][0], fala = candidatos[i][1];
+      if (resto !== fala && resto.indexOf(fala + " ") !== 0) continue;
+      var depois = resto.slice(fala.length).trim();
+      if (!depois) return { nome: nome, soNome: true, comando: "" };
+      var primeira = depois.split(" ")[0];
+      if (COMUNS[nome] && ["de", "da", "do", "das", "dos", "que", "era", "foi", "sobre"].indexOf(primeira) >= 0)
+        return null; /* assunto, não chamado */
+      var partes = String(frase).trim().split(/\s+/);
+      if (inicio) partes = partes.slice(1);
+      return { nome: nome, soNome: false,
+        comando: partes.slice(fala.split(" ").length).join(" ").replace(/^[\s,;:!?.-]+/, "") };
+    }
+    return null;
+  }
+  function bipar() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.2);
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+  }
+  function falar(texto) {
+    try {
+      if (!("speechSynthesis" in window)) return;
+      var u = new SpeechSynthesisUtterance(texto);
+      u.lang = "pt-BR";
+      var voz = speechSynthesis.getVoices().filter(function (v) {
+        return v.lang.toLowerCase().indexOf("pt") === 0;
+      })[0];
+      if (voz) u.voice = voz;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  var aguardando = null, ouvindo = false, ultimoBip = "";
+  function executar(nome, comando) {
+    aguardando = null;
+    falar(nome + " fazendo do melhor jeito: " + comando +
+      ". Já coloquei no cérebro e todas estão fazendo juntas. " +
+      "Realizando essa forma, quer que eu vá pra outra mais completa?");
+    var input = document.getElementById("kaiInput");
+    var form = document.getElementById("kaiForm");
+    if (input && form) {
+      input.value = nome + ", " + comando;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      if (form.requestSubmit) form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    }
+    try {
+      if ("Notification" in window && Notification.permission === "granted")
+        new Notification(nome + " executando", { body: comando, tag: "korvil-voz-nome" });
+    } catch (e) {}
+  }
+  function ouvirFrase(frase, final) {
+    var c = chamada(frase);
+    if (c && c.soNome) {
+      var chave = c.nome + "|" + norm(frase);
+      if (ultimoBip !== chave) {
+        ultimoBip = chave;
+        bipar();
+        falar(c.nome + ": estou te ouvindo.");
+        var tab = document.getElementById("kaiTab");
+        if (tab) tab.click();
+      }
+      aguardando = { nome: c.nome, ate: Date.now() + 15000 };
+      return;
+    }
+    if (!final) return;
+    if (c) { executar(c.nome, c.comando); return; }
+    if (aguardando && Date.now() <= aguardando.ate && frase.trim())
+      executar(aguardando.nome, frase.trim());
+  }
+  function escutar() {
+    if (ouvindo) return;
+    var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Rec) return;
+    var rec = new Rec();
+    rec.lang = "pt-BR"; rec.interimResults = true; rec.continuous = true;
+    rec.onresult = function (e) {
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var r = e.results[i];
+        if (r && r[0] && r[0].transcript) ouvirFrase(r[0].transcript, !!r.isFinal);
+      }
+    };
+    rec.onerror = function () { ouvindo = false; };
+    rec.onend = function () {
+      ouvindo = false;
+      setTimeout(escutar, 800); /* contínua, sem pedir de novo */
+    };
+    try { rec.start(); ouvindo = true; } catch (e) { ouvindo = false; }
+  }
+  function ligar() {
+    /* Só escuta com microfone já permitido por ele, ou quando ele toca
+       no Kai/mic — permissão uma vez só, depois automático. */
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: "microphone" }).then(function (st) {
+          if (st.state === "granted") escutar();
+          st.onchange = function () { if (st.state === "granted") escutar(); };
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest("#kaiTab,#kaiMic")) escutar();
+    }, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ligar);
+  else ligar();
+})();
