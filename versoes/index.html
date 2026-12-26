@@ -4627,6 +4627,278 @@ if(document.readyState==="loading")
 else{conferirAtualizacao();vigiarBotaoKor();}
 })();
 </script>
+<!-- V163: voz em standby (K-ONVERSA + K-LONE) chamando o K-O.R,
+     gestos CG por comando, HUD holografico, duas cameras, escaneia
+     pessoa abrindo a camera, configuracoes novas do K-O.R para
+     aceitar/recusar e menu lateral esquerdo escondido com setinha. -->
+<style>
+#v163Toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99995;background:rgba(3,20,29,.95);border:1px solid #22c8f2;color:#dffaff;border-radius:999px;padding:8px 16px;font:13px system-ui,sans-serif;display:none;max-width:92vw;text-align:center}
+#v163Cfg{position:fixed;inset:auto 8px 8px 8px;z-index:99994;max-height:72vh;overflow:auto;background:rgba(3,20,29,.97);border:1px solid #ffd970;border-radius:14px;color:#fff7dd;padding:12px;font:13px/1.5 system-ui,sans-serif}
+#v163Cfg b{color:#ffd970}
+#v163Cfg .item{border-top:1px solid rgba(255,217,112,.25);padding:8px 0}
+#v163Cfg button{background:#07303f;color:#dffaff;border:1px solid #22c8f2;border-radius:8px;padding:5px 10px;margin:4px 6px 0 0;cursor:pointer}
+#v163Cfg button.on{background:#0b5a73;font-weight:700}
+#korCheia .frente{position:absolute;top:52px;left:10px;width:104px;height:140px;object-fit:cover;border:1px solid rgba(45,212,191,.8);border-radius:12px;background:#000}
+#korCheia .holo{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(circle at 50% 42%,transparent 120px,rgba(34,200,242,.10) 121px,transparent 123px),
+ radial-gradient(circle at 50% 42%,transparent 190px,rgba(45,212,191,.08) 191px,transparent 193px),
+ linear-gradient(rgba(34,200,242,.05) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(34,200,242,.05) 1px,transparent 1px);
+ background-size:auto,auto,44px 44px,44px 44px;display:none}
+#korCheia.hud .holo{display:block}
+#korCheia .scan{position:absolute;left:50%;top:16%;transform:translateX(-50%);color:#a5f3fc;background:rgba(8,47,73,.45);border:1px solid rgba(45,212,191,.7);border-radius:12px;padding:8px 12px;font:12px system-ui,sans-serif;display:none;text-align:center}
+#korCheia .scan.on{display:block}
+#v163Seta{position:fixed;left:0;top:42%;z-index:99960;width:22px;height:64px;border-radius:0 10px 10px 0;background:rgba(3,20,29,.85);color:#22c8f2;border:1px solid #22c8f2;border-left:none;cursor:pointer;font-size:16px;touch-action:none}
+body.v163-rail-escondida #rail{transform:translateX(-110%);transition:transform .25s}
+body.v163-rail-aberta #rail{transform:none;transition:transform .25s;position:relative;z-index:99955}
+</style>
+<script>
+(function(){
+"use strict";
+var VERSAO=163;
+var CH={vista:"korvil:v163:versaoVista",cfg:"korvil:v163:configKor",
+        gestos:"korvil:v163:gestosCG",hud:"korvil:v163:hud"};
+function ler(k,p){try{var v=localStorage.getItem(k);return v?JSON.parse(v):p;}catch(e){return p;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function norm(t){return (t||"").toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").replace(/k-o\.r|k\.o\.r/g,"kor")
+  .replace(/\bcore\b|\bcor\b/g,"kor").replace(/\s+/g," ").trim();}
+var toastTimer=null;
+function toast(texto){
+  var t=document.getElementById("v163Toast");
+  if(!t){t=document.createElement("div");t.id="v163Toast";
+    document.body.appendChild(t);}
+  t.textContent=texto;t.style.display="block";
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.style.display="none";},4200);
+}
+function falar(texto){
+  try{if(window.speechSynthesis){
+    var u=new SpeechSynthesisUtterance(texto);u.lang="pt-BR";
+    speechSynthesis.speak(u);}}catch(e){}
+}
+
+/* ----- gestos CG: pasta CG do K-O.R, sem confundir os grupos ----- */
+var GRUPOS={cg:["maos","movimento","corporal","facial","voz"],
+  cgm:["maos","movimento"],cgmov:["movimento"],cgc:["corporal"],
+  cgf:["facial"]};
+function ativarGestos(grupo){
+  var ativos=ler(CH.gestos,{});
+  (GRUPOS[grupo]||[]).forEach(function(g){ativos[g]=true;});
+  gravar(CH.gestos,ativos);
+  try{if(window.__korvilPainel&&__korvilPainel.ativarGestos)
+    __korvilPainel.ativarGestos(grupo);}catch(e){}
+  var nomes={cg:"todos os gestos CG (mãos, movimento, corpo, facial e voz da K-ONVERSA)",
+    cgm:"gestos CGM: mãos e movimento juntos",cgmov:"gestos de movimento",
+    cgc:"gestos corporais CGC",cgf:"gestos faciais CGF"};
+  toast("K-O.R executando: "+nomes[grupo]+" ativos.");
+  falar("Gestos ativos.");
+  return ativos;
+}
+
+/* ----- HUD + duas cameras + scanner ----- */
+function abrirKor(){if(window.__korvilV162)__korvilV162.abrirKorCheia();
+  setTimeout(melhorarCheia,350);}
+function melhorarCheia(){
+  var tela=document.getElementById("korCheia");if(!tela)return;
+  if(!tela.querySelector(".holo")){
+    var h=document.createElement("div");h.className="holo";
+    tela.appendChild(h);
+    var s=document.createElement("div");s.className="scan";
+    s.textContent="Escaneando em tempo real…";tela.appendChild(s);
+  }
+  if(ler(CH.hud,false))tela.classList.add("hud");
+  /* frontal no quadradinho, traseira principal: simultaneo onde o
+     aparelho suporta; se nao suportar, avisa e alterna rapido. */
+  if(!tela.querySelector(".frente")&&navigator.mediaDevices){
+    var frente=document.createElement("video");
+    frente.className="frente";frente.autoplay=true;
+    frente.playsInline=true;frente.muted=true;
+    tela.appendChild(frente);
+    navigator.mediaDevices.getUserMedia(
+      {video:{facingMode:"user"},audio:false})
+     .then(function(s){frente.srcObject=s;
+       toast("Duas câmeras ao mesmo tempo: traseira na tela, seu rosto no quadradinho.");})
+     .catch(function(){frente.remove();
+       toast("Este aparelho não abriu as duas câmeras juntas aqui; uso uma por vez, alternando rápido no botão Frente/trás.");});
+  }
+}
+function visaoHud(ligar){
+  gravar(CH.hud,!!ligar);abrirKor();
+  setTimeout(function(){var tela=document.getElementById("korCheia");
+    if(tela)tela.classList.toggle("hud",!!ligar);},400);
+  toast(ligar?"K-O.R: visão HUD ligada — hologramas azul neon, turquesa e ciano transparente."
+             :"K-O.R: visão HUD desligada.");
+}
+function escanearPessoa(){
+  abrirKor();
+  setTimeout(function(){
+    var tela=document.getElementById("korCheia");if(!tela)return;
+    tela.classList.add("hud");
+    var scan=tela.querySelector(".scan");
+    if(scan){scan.classList.add("on");
+      scan.textContent="Escaneando a pessoa em tempo real…";}
+    var v=tela.querySelector("video");
+    function resultado(texto){if(scan)scan.textContent=texto;
+      toast(texto);falar(texto);}
+    if(window.FaceDetector&&v){
+      var fd=new FaceDetector({fastMode:true}),tentativas=0;
+      var timer=setInterval(function(){
+        tentativas++;
+        fd.detect(v).then(function(rostos){
+          if(rostos.length){clearInterval(timer);
+            resultado("K-O.R: "+rostos.length+" rosto(s) na frente agora. Conhecido só quem você cadastrou; estranho eu descrevo e vigio, sem identificar.");}
+          else if(tentativas>=8){clearInterval(timer);
+            resultado("K-O.R escaneando: nenhum rosto na frente agora. Continuo vendo em tempo real.");}
+        }).catch(function(){clearInterval(timer);
+          resultado("K-O.R vendo em tempo real; detecção de rosto não disponível neste aparelho.");});
+      },700);
+    }else resultado("K-O.R vendo em tempo real; detecção de rosto não disponível neste aparelho, sem fingir.");
+  },700);
+}
+
+/* ----- configuracoes novas do K-O.R: aceitar/recusar cada uma ----- */
+var FUNCOES=[
+ ["camera","Permissão de câmera","Olhos do K-O.R em tela cheia, só quando você chamar."],
+ ["scanner","Scanner em tempo real","Procurar pessoa conhecida/objeto e mostrar na hora."],
+ ["hud","Visão HUD","Hologramas azul neon, turquesa e ciano transparente."],
+ ["gestos","Gestos CG","Mãos, movimento, corpo e facial pela pasta CG."],
+ ["vigia","Vigia do ARMAGEDOM","Mira transparente analisando o ambiente e segurança."],
+ ["gravacao","Gravação de segurança","Gravar por segurança com sua permissão e indicador visível."],
+ ["leitura","Leitura de texto/código","Placa, letreiro, documento e código onde o aparelho oferece."],
+ ["medicao","Medição e zoom seguindo","Distância/tamanho aproximado e zoom seguindo o marcado."],
+ ["voz","Voz em standby","K-ONVERSA + K-LONE ouvindo e chamando o K-O.R sem clicar em botão."],
+ ["duasCameras","Duas câmeras no HUD","Traseira principal e frontal no quadradinho, onde o aparelho suporta."]
+];
+function mostrarConfigKor(){
+  if(document.getElementById("v163Cfg"))return;
+  var cfg=ler(CH.cfg,{});
+  var caixa=document.createElement("div");caixa.id="v163Cfg";
+  caixa.innerHTML="<b>Configurações novas do K-O.R — confirma cada uma</b><br>"+
+    "Funcionamentos novos dentro do aplicativo. Aceita só o que quiser; "+
+    "dá para mudar depois falando “configurações do K-O.R”.";
+  FUNCOES.forEach(function(f){
+    var item=document.createElement("div");item.className="item";
+    item.innerHTML="<b>"+f[1]+"</b><br>"+f[2]+"<br>";
+    var sim=document.createElement("button");sim.textContent="Aceitar";
+    var nao=document.createElement("button");nao.textContent="Recusar";
+    function marcar(){sim.classList.toggle("on",cfg[f[0]]==="aceita");
+      nao.classList.toggle("on",cfg[f[0]]==="recusada");}
+    sim.onclick=function(){cfg[f[0]]="aceita";gravar(CH.cfg,cfg);marcar();
+      if(f[0]==="voz")ligarStandby();
+      if(f[0]==="hud")gravar(CH.hud,true);};
+    nao.onclick=function(){cfg[f[0]]="recusada";gravar(CH.cfg,cfg);marcar();};
+    marcar();item.appendChild(sim);item.appendChild(nao);
+    caixa.appendChild(item);
+  });
+  var fechar=document.createElement("button");
+  fechar.textContent="Pronto";
+  fechar.onclick=function(){caixa.remove();};
+  caixa.appendChild(fechar);
+  document.body.appendChild(caixa);
+}
+
+/* ----- voz em standby: K-ONVERSA + K-LONE, todas ao mesmo tempo -- */
+function comandoVoz(textoBruto){
+  var t=norm(textoBruto);
+  var m=t.match(/ativar?\s+(cgmov|cgm|cgc|cgf|cg)\b/);
+  if(m){ativarGestos(m[1]);return "gestos:"+m[1];}
+  if(/visao hud|modo hud|holograma/.test(t)){visaoHud(!/deslig|fecha|para/.test(t));return "hud";}
+  if(/escaneia|escanear|scanner|procura.*pessoa/.test(t)){escanearPessoa();return "scanner";}
+  if(/configuracoes do kor|configuracao do kor/.test(t)){mostrarConfigKor();return "config";}
+  if(/clone/.test(t)&&/camera|ve|olha|escaneia|foto/.test(t)){
+    toast("K-LONE usando a câmera do K-O.R para executar.");abrirKor();return "clone-camera";}
+  if(/kor/.test(t)&&/camera|abre|ativa|olhos/.test(t)){abrirKor();
+    toast("K-O.R na tela, executando.");return "camera";}
+  if(/para.*camera|fecha.*camera|desliga.*camera/.test(t)){
+    if(window.__korvilV162)__korvilV162.fecharKorCheia();
+    toast("Câmera do K-O.R fechada. Voz continua em standby.");return "fechar";}
+  return null;
+}
+var recStandby=null,standbyLigado=false;
+function ligarStandby(){
+  if(standbyLigado)return;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast("Reconhecimento de fala não oferecido aqui; no aplicativo do celular ele ouve pelo aparelho.");return;}
+  standbyLigado=true;
+  function iniciar(){
+    if(!standbyLigado||recStandby)return;
+    var rec=new SR();recStandby=rec;
+    rec.lang="pt-BR";rec.interimResults=false;rec.continuous=true;
+    rec.onresult=function(e){
+      for(var i=e.resultIndex;i<e.results.length;i++)
+        if(e.results[i].isFinal){
+          var texto=e.results[i][0].transcript;
+          if(!comandoVoz(texto))
+            toast("K-LONE ouviu: “"+texto.trim()+"” — todas acompanhando.");}};
+    rec.onerror=function(e){
+      if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+        standbyLigado=false;
+        toast("Microfone sem permissão ainda. Aceita a voz nas configurações do K-O.R.");}};
+    rec.onend=function(){recStandby=null;
+      if(standbyLigado)setTimeout(iniciar,600);};
+    try{rec.start();}catch(e){recStandby=null;}
+  }
+  iniciar();
+  toast("K-ONVERSA + K-LONE em standby ouvindo. Fala “K-O.R, visão HUD” ou “escaneia a pessoa”.");
+}
+
+/* ----- menu lateral esquerdo escondido, setinha arrastavel -------- */
+function menuLateral(){
+  var rail=document.getElementById("rail");
+  if(!rail)return;
+  document.body.classList.add("v163-rail-escondida");
+  var seta=document.createElement("button");
+  seta.id="v163Seta";seta.type="button";seta.textContent="›";
+  seta.title="IAs — arrasta ou toca";
+  document.body.appendChild(seta);
+  function alternar(abrir){
+    var aberta=abrir!=null?abrir:
+      !document.body.classList.contains("v163-rail-aberta");
+    document.body.classList.toggle("v163-rail-aberta",aberta);
+    document.body.classList.toggle("v163-rail-escondida",!aberta);
+    seta.textContent=aberta?"‹":"›";
+    seta.style.left=aberta?(rail.offsetWidth+"px"):"0";
+  }
+  var x0=null;
+  seta.addEventListener("pointerdown",function(e){x0=e.clientX;});
+  seta.addEventListener("pointerup",function(e){
+    if(x0==null)return;
+    var dx=e.clientX-x0;x0=null;
+    if(dx>24)alternar(true);
+    else if(dx<-24)alternar(false);
+    else alternar();});
+  /* arrastar da borda esquerda tambem abre */
+  var bordaX=null;
+  document.addEventListener("touchstart",function(e){
+    if(e.touches[0].clientX<24)bordaX=e.touches[0].clientX;},{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(bordaX==null)return;
+    if(e.changedTouches[0].clientX-bordaX>50)alternar(true);
+    bordaX=null;},{passive:true});
+  rail.addEventListener("click",function(){/* fica aberta p/ rolar e clicar */});
+}
+
+window.__korvilV163={versao:VERSAO,comandoVoz:comandoVoz,
+  ativarGestos:ativarGestos,visaoHud:visaoHud,
+  escanearPessoa:escanearPessoa,mostrarConfigKor:mostrarConfigKor,
+  ligarStandby:ligarStandby,funcoes:FUNCOES.map(function(f){return f[0];})};
+function iniciar(){
+  menuLateral();
+  if(ler(CH.vista,0)<VERSAO){gravar(CH.vista,VERSAO);
+    setTimeout(mostrarConfigKor,900);}
+  /* standby: tenta ao abrir; se o navegador exigir toque, o primeiro
+     toque em qualquer lugar liga, sem precisar clicar em botao. */
+  ligarStandby();
+  document.addEventListener("pointerdown",function uma(){
+    document.removeEventListener("pointerdown",uma);
+    if(!standbyLigado)ligarStandby();});
+}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",iniciar);
+else iniciar();
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

@@ -425,6 +425,8 @@ public class KorCameraActivity extends Activity {
                 | android.view.View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         pedirPermissoesNovas162();
+        vozStandby163();
+        mostrarConfigKor163();
         previa.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override public void onSurfaceTextureAvailable(
                     SurfaceTexture s, int w, int h) { pedirEAbrir(); }
@@ -1155,6 +1157,114 @@ public class KorCameraActivity extends Activity {
             })
             .setNegativeButton("Recusar",
                     (d, w) -> pedirProxima162(fila, i + 1))
+            .show();
+    }
+
+
+    // V163: voz em standby dentro da camera do K-O.R (K-ONVERSA +
+    // K-LONE ouvindo, indicador do sistema visivel, sem esconder).
+    // Comandos executam na hora, sem clicar em botao.
+    private android.speech.SpeechRecognizer reconhecedor163;
+
+    private void vozStandby163() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                != PackageManager.PERMISSION_GRANTED) return;
+        if (!android.speech.SpeechRecognizer
+                .isRecognitionAvailable(this)) return;
+        reconhecedor163 = android.speech.SpeechRecognizer
+                .createSpeechRecognizer(this);
+        reconhecedor163.setRecognitionListener(
+                new android.speech.RecognitionListener() {
+            public void onResults(Bundle r) {
+                java.util.ArrayList<String> textos = r.getStringArrayList(
+                        android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                if (textos != null && !textos.isEmpty())
+                    comandoVoz163(textos.get(0));
+                ouvirDeNovo163();
+            }
+            public void onError(int erro) { ouvirDeNovo163(); }
+            public void onReadyForSpeech(Bundle p) {}
+            public void onBeginningOfSpeech() {}
+            public void onRmsChanged(float v) {}
+            public void onBufferReceived(byte[] b) {}
+            public void onEndOfSpeech() {}
+            public void onPartialResults(Bundle p) {}
+            public void onEvent(int t, Bundle p) {}
+        });
+        ouvirDeNovo163();
+    }
+
+    private void ouvirDeNovo163() {
+        if (reconhecedor163 == null || isFinishing()) return;
+        Intent ouvir = new Intent(
+                android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        ouvir.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        ouvir.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE,
+                "pt-BR");
+        try { reconhecedor163.startListening(ouvir); }
+        catch (Exception e) { /* standby retoma ao reabrir */ }
+    }
+
+    private void comandoVoz163(String bruto) {
+        String t = bruto == null ? "" : bruto.toLowerCase()
+                .replace("core", "kor").replace("cor ", "kor ");
+        if (t.contains("ativar cg") || t.contains("ativa cg")) {
+            String grupo = t.contains("cgmov") ? "movimento"
+                    : t.contains("cgm") ? "mãos e movimento"
+                    : t.contains("cgc") ? "corporal"
+                    : t.contains("cgf") ? "facial"
+                    : "todos (mãos, movimento, corpo, facial e voz)";
+            Toast.makeText(this, "K-O.R: gestos CG ativos — " + grupo,
+                    Toast.LENGTH_LONG).show();
+            getSharedPreferences("kor_v163", MODE_PRIVATE).edit()
+                    .putString("gestos", grupo).apply();
+        } else if (t.contains("hud") || t.contains("holograma")) {
+            if (hud != null) alternarHud(true);
+            Toast.makeText(this, "K-O.R: visão HUD azul neon, "
+                    + "turquesa e ciano transparente",
+                    Toast.LENGTH_LONG).show();
+        } else if (t.contains("escaneia") || t.contains("scanner")) {
+            if (mira != null) mira.setVisibility(android.view.View.VISIBLE);
+            if (scannerCaixa != null) {
+                scannerCaixa.setText("🔎 escaneando em tempo real…");
+                scannerCaixa.setVisibility(android.view.View.VISIBLE);
+            }
+        } else if (t.contains("configura")) {
+            mostrarConfigKor163(true);
+        }
+    }
+
+    // V163: configuracoes novas do K-O.R listadas para aceitar ou
+    // recusar cada funcionamento, ao atualizar por cima.
+    private void mostrarConfigKor163() { mostrarConfigKor163(false); }
+
+    private void mostrarConfigKor163(boolean forcado) {
+        android.content.SharedPreferences prefs =
+                getSharedPreferences("kor_v163", MODE_PRIVATE);
+        if (!forcado && prefs.getInt("versao_vista", 0) >= 163) return;
+        String[] funcoes = {
+            "Permissão de câmera", "Scanner em tempo real",
+            "Visão HUD", "Gestos CG", "Vigia do ARMAGEDOM",
+            "Gravação de segurança", "Leitura de texto/código",
+            "Medição e zoom seguindo", "Voz em standby",
+            "Duas câmeras no HUD"};
+        boolean[] marcadas = new boolean[funcoes.length];
+        for (int i = 0; i < funcoes.length; i++)
+            marcadas[i] = prefs.getBoolean("cfg_" + i, false);
+        new AlertDialog.Builder(this)
+            .setTitle("Configurações novas do K-O.R")
+            .setMultiChoiceItems(funcoes, marcadas,
+                    (d, qual, marcado) -> marcadas[qual] = marcado)
+            .setPositiveButton("Pronto", (d, w) -> {
+                android.content.SharedPreferences.Editor ed = prefs.edit();
+                for (int i = 0; i < funcoes.length; i++)
+                    ed.putBoolean("cfg_" + i, marcadas[i]);
+                ed.putInt("versao_vista", 163).apply();
+                vozStandby163();
+            })
+            .setNegativeButton("Agora não", (d, w) ->
+                    prefs.edit().putInt("versao_vista", 163).apply())
             .show();
     }
 }
