@@ -223,8 +223,9 @@ final class IasNativas {
         }
 
         @Override public void onClick() {
-            // Clicou numa IA: KORVIL liga em stand by e ela abre.
-            Automacoes.definirTileTopo(this, true);
+            // V151 TRAVA: tocar numa IA so abre a pagina dela.
+            // Nao religa corvo/escuta/camera/flash sozinho;
+            // quem liga tudo e so o botao do corvo, por ele.
             Intent servico = new Intent(this, OverlayService.class);
             servico.setAction(OverlayService.ACAO_VOZ);
             try { startForegroundService(servico); }

@@ -178,9 +178,12 @@ public class OverlayService extends Service {
         // camera, sem flash, sem bordas, sem evolucao). So o
         // botao do corvo religa, voltando tudo como configurado.
         if (!Automacoes.tileTopoLigado(this)) {
+            // V151 TRAVA: corvo desligado = servico nem fica de pe.
             rodando = false;
             ComandosKai.flash(this, false);
             CameraSempre.desligar();
+            stopForeground(true);
+            stopSelf();
             return;
         }
         iniciarFuncionamento();

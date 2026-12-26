@@ -222,7 +222,19 @@ final class Automacoes {
      *  guardado de verdade: clicar uma vez desativa, de novo ativa.
      *  Antes era so memoria volatil e o alternar se perdia. */
     static boolean tileTopoLigado(Context c) {
-        if (!prefs(c).contains("tile_topo_ligado")) return botaoVozLigado(c);
+        // V151 TRAVA (ordem do Criador): ao atualizar, nasce
+        // TRAVADO/desligado ate ele ligar o botao do corvo.
+        // Nada de escuta/camera/flash/evolucao sozinho.
+        if (!prefs(c).contains("trava_v151")) {
+            prefs(c).edit().putBoolean("trava_v151", true)
+                    .putBoolean("tile_topo_ligado", false)
+                    .putBoolean("botao_korvil_voz", false)
+                    .putBoolean("escuta_kai", false).apply();
+            ComandosKai.flash(c, false);
+            return false;
+        }
+        // V151: sem preferencia guardada = desligado, nunca ligado
+        // por padrao (era botaoVozLigado, padrao ligado).
         return ajuste(c, "tile_topo_ligado", false);
     }
 
