@@ -92,3 +92,18 @@ def executar_ideia(ideia, cerebro=None, postar=None):
 if __name__ == "__main__":
     print(json.dumps(executar_ideia("criar ferramenta de voz para o Kai"),
                      ensure_ascii=False, indent=1))
+
+# V141 DICIONARIO DE LINGUAGENS K-O.D no PC: mesmo dicionario de
+# kod/linguagem/dicionario-linguagens.js (indice leve offline, fonte
+# mestre GitHub Linguist puxada online so quando precisa e guardada
+# p/ offline, bibliotecas pelo registro oficial de cada linguagem).
+DICIONARIO_FONTE_TODAS = "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml"
+DICIONARIO_REGISTROS = {"Python":"pypi.org","JavaScript":"npmjs.com","TypeScript":"npmjs.com",
+"Java":"central.sonatype.com","Kotlin":"central.sonatype.com","C#":"nuget.org","Go":"pkg.go.dev",
+"Rust":"crates.io","Swift":"swiftpackageindex.com","Dart":"pub.dev","PHP":"packagist.org",
+"Ruby":"rubygems.org","R":"cran.r-project.org","Julia":"juliahub.com","Haskell":"hackage.haskell.org",
+"Elixir":"hex.pm","Clojure":"clojars.org","PowerShell":"powershellgallery.com"}
+def dicionario_detectar(texto):
+    t = " " + norm(texto) + " "
+    return [{"nome":n,"bibliotecas":r,"fonteTodas":DICIONARIO_FONTE_TODAS}
+            for n,r in DICIONARIO_REGISTROS.items() if " "+norm(n)+" " in t]
