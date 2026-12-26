@@ -5,8 +5,8 @@
  "plataforma": "computador-windows",
  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v102.zip.b64",
- "versionCode": 148,
- "versionName": "15.7-korvil",
+ "versionCode": 149,
+ "versionName": "15.8-korvil",
  "zip": "korvil-kai-computador-v102.zip",
  "sha256_zip": "51d9fb0a05e82539cba66383a6a664759cd09821a9b34d5e4eefda04f99ca042",
  "sincronizacao_automatica": {
@@ -28,6 +28,6 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 148,
+ "conteudo_versionCode": 149,
  "exige_instalador_novo": false
 }

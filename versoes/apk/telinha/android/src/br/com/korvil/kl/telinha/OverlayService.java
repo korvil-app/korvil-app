@@ -74,6 +74,7 @@ public class OverlayService extends Service {
     static final String ACAO_NATIVO = "br.com.korvil.kl.telinha.NATIVO";
     static final String ACAO_TRADUTOR_OUVIR = "br.com.korvil.kl.telinha.TRADUTOR_OUVIR";
     static final String ACAO_IA_WIDGET = "br.com.korvil.kl.telinha.IA_WIDGET";
+    static final String ACAO_IA_CONTEXTO = "br.com.korvil.kl.telinha.IA_CONTEXTO";
     static final String EXTRA_URI = "uri";
     static final String EXTRA_POSICAO = "posicao";
     static volatile boolean rodando;
@@ -386,6 +387,22 @@ public class OverlayService extends Service {
             definirEstadoAnel(AnelKai.PULSANDO);
             bipar();
             ligarVozDoKai();
+            return START_STICKY;
+        }
+        if (ACAO_IA_CONTEXTO.equals(acao)) {
+            // V149: IA do contexto em tempo real (ex.: abriu a
+            // camera nativa, o iconezinho do K-O.R aparece na
+            // bolinha sobre a camera). Sem bip, sem falar sozinho,
+            // sem abrir chat: tocar no icone abre o chat dela e
+            // ele fala com ela mexendo na tela junto.
+            String nomeIa = intent.getStringExtra("ia");
+            if (nomeIa != null && !nomeIa.trim().isEmpty()
+                    && Automacoes.tileTopoLigado(this)) {
+                atualizarIaChamada(nomeIa.trim());
+                if (janelaAtual == null || janelaAtual != chatCaixa) {
+                    mostrarBolha();
+                }
+            }
             return START_STICKY;
         }
         if (ACAO_FLASH.equals(acao)) {

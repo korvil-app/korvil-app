@@ -206,6 +206,17 @@ public class MainActivity extends Activity {
             @android.webkit.JavascriptInterface public boolean wifiLigado() {
                 return RedeKorvil.wifiLigado(MainActivity.this);
             }
+            // V149: Kai libera os botoes de todas no menu de cima;
+            // cada IA abre a area nativa dela; ALFA estado.
+            @android.webkit.JavascriptInterface public void adicionarBotoesTopo() {
+                runOnUiThread(() -> IasNativas.pedirBotoesTopo(MainActivity.this));
+            }
+            @android.webkit.JavascriptInterface public void abrirAreaNativa(String ia) {
+                runOnUiThread(() -> IasNativas.abrirAreaNativa(MainActivity.this, ia));
+            }
+            @android.webkit.JavascriptInterface public String estadoAlfa() {
+                return AlfaAprendizado.estado(MainActivity.this);
+            }
             @android.webkit.JavascriptInterface public int versaoInstalada() {
                 try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
                 catch (Exception e) { return 0; }
@@ -393,7 +404,26 @@ public class MainActivity extends Activity {
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
             Atualizador.verificar(this);
         }
+        AlfaAprendizado.registrar(this, "abriu_app", "KORVIL");
+        AlfaAprendizado.sincronizarRepos(this);
+        MemoriaRepo.iniciar(this);
         tratarIntent(getIntent());
+    }
+
+    /** V149: botao do menu de cima / controle / atalho abre o
+     *  index ja nas configuracoes daquela IA, mesma tela. */
+    private void mostrarIaNoIndex(String ia) {
+        if (web == null || ia == null) return;
+        String nome = IasNativas.porNome(ia).nome;
+        for (long espera : new long[]{450, 1200, 2500, 4500}) {
+            web.postDelayed(() -> {
+                if (web != null) web.evaluateJavascript(
+                    "if(window.KorvilConfiguracoes){"
+                    + "KorvilConfiguracoes.abrir();"
+                    + "KorvilConfiguracoes.mostrar('" + nome + "');'ok'}"
+                    + "else{'aguarda'}", null);
+            }, espera);
+        }
     }
 
     @Override
@@ -464,6 +494,21 @@ public class MainActivity extends Activity {
     }
 
     private void tratarIntent(Intent intent) {
+        // V149: IA vinda do botao do topo/controle/atalho do icone.
+        if (intent != null) {
+            String ia = intent.getStringExtra("ia");
+            String acaoIa = intent.getAction();
+            if (ia == null && acaoIa != null) {
+                if (acaoIa.endsWith("ABRIR_KONVERSA")) ia = "K-ONVERSA";
+                else if (acaoIa.endsWith("ABRIR_KOR")) ia = "K-O.R";
+                else if (acaoIa.endsWith("ABRIR_KALMA")) ia = "K-ALMA";
+            }
+            if (ia != null) {
+                AlfaAprendizado.registrar(this, "abriu_ia", ia);
+                mostrarIaNoIndex(ia);
+                return;
+            }
+        }
         if (intent != null && intent.getData() != null
                 && "korvil".equals(intent.getData().getScheme())) {
             String host = intent.getData().getHost();

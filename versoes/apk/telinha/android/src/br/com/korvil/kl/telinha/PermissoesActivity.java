@@ -47,13 +47,14 @@ public class PermissoesActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        BotaoMestre.continuarSeAtiva(this);
         montar();
     }
 
     private void montar() {
         lista.removeAllViews();
         TextView titulo = new TextView(this);
-        titulo.setText("Configurações e permissões do Kai");
+        titulo.setText("Configurações especiais KORVIL/Kai");
         titulo.setTextColor(0xFFFFFFFF);
         titulo.setTextSize(24);
         lista.addView(titulo);
@@ -66,18 +67,30 @@ public class PermissoesActivity extends Activity {
         ajuda.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 18));
         lista.addView(ajuda);
 
-        // Restauração guiada (migração v17 -> v18 e primeiro uso):
+        // Ativação guiada (migração v17 -> v18 e primeiro uso):
         // um toque abre a próxima permissão que falta, na ordem;
         // ao voltar, toca de novo até acabar. O Android exige o
         // toque dele em cada tela especial — nenhum app libera sozinho.
         Button guiado = Ui.botao(this,
-                "▶ Liberar tudo em sequência (restauração automática)");
-        guiado.setOnClickListener(v -> abrirProximaFaltando());
+                "▶ Liberar tudo em sequência (ativação automática)");
+        guiado.setText("⚡ BOTÃO MESTRE — ativar tudo de uma vez");
+        guiado.setOnClickListener(v -> BotaoMestre.ativarTudo(this));
         LinearLayout.LayoutParams lpGuiado = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         lpGuiado.bottomMargin = Ui.dp(this, 18);
         lista.addView(guiado, lpGuiado);
+
+        // V95: tradutor, ponte de armazenamento, K-ONVERTOR e lixeira.
+        Button v95 = Ui.botao(this,
+                "🌐 V95: tradutor, ponte, K-ONVERTOR, lixeira e guardião de bateria");
+        v95.setOnClickListener(v -> startActivity(
+                new Intent(this, V95Activity.class)));
+        LinearLayout.LayoutParams lpV95 = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpV95.bottomMargin = Ui.dp(this, 18);
+        lista.addView(v95, lpV95);
 
         // v52: configuracao VISIVEL da funcao nativa, logo no topo
         secao("Funcao nativa KORVIL (menu de cima)");
@@ -86,7 +99,7 @@ public class PermissoesActivity extends Activity {
                 + "nao aparece, nao sincroniza e nao abre chat "
                 + "automaticamente. So volta se voce ativar aqui "
                 + "dentro do Kai (ou falar: Kai, ativar modo computador).");
-        ajuste("Barrinha animada de cima", "barra_topo_v73", false,
+        ajuste("Barrinha animada de cima", "barra_topo_animada_v137", false,
                 "DESATIVADA por padrao (V73): a barrinha animada do topo "
                 + "nao aparece. So aparece se voce ativar aqui dentro "
                 + "do Kai (ou falar: Kai, ativar barrinha). Desativar "
@@ -245,6 +258,7 @@ public class PermissoesActivity extends Activity {
                 + "para quem você falar, agenda e aparelhos pareados.",
                 this::pedirPermissoesDoAparelho);
 
+        montarIasNativas();
         montarAjustesEAutomacoes();
 
         Button especial = Ui.botao(this, "Abrir Acesso especial de apps");
@@ -296,6 +310,29 @@ public class PermissoesActivity extends Activity {
         lista.addView(botao, lp);
     }
 
+    /** V149: todas as 26 no nativo, Kai libera geral. */
+    private void montarIasNativas() {
+        secao("Todas as IAs no nativo do celular (V149)");
+        TextView ajuda = new TextView(this);
+        ajuda.setText("Um aplicativo so: o KORVIL. Cada IA tem o "
+                + "botaozinho dela no menu de cima e a area nativa "
+                + "dela nas configuracoes do celular. O Kai libera "
+                + "tudo de uma vez; voce nao configura uma por uma. "
+                + AlfaAprendizado.estado(this));
+        ajuda.setTextColor(Ui.PRATA);
+        ajuda.setTextSize(14);
+        lista.addView(ajuda);
+        botaoAcao("Kai: colocar botoes de TODAS no menu de cima",
+                () -> IasNativas.pedirBotoesTopo(this));
+        for (IasNativas.Ia ia : IasNativas.TODAS) {
+            final String nome = ia.nome;
+            botaoAcao(nome + " — " + ia.funcao + " · nativo: "
+                    + ia.area,
+                    () -> IasNativas.abrirAreaNativa(this, nome));
+        }
+        AlfaAprendizado.sincronizarRepos(this);
+    }
+
     // ---------- ajustes por área + automações + novidades ----------
     private void secao(String nome) {
         TextView t = new TextView(this);
@@ -344,7 +381,7 @@ public class PermissoesActivity extends Activity {
                         ? "Modo computador ATIVADO"
                         : "Modo computador TRAVADO/DESATIVADO",
                         android.widget.Toast.LENGTH_SHORT).show();
-            } else if ("barra_topo_v73".equals(chave)) {
+            } else if ("barra_topo_animada_v137".equals(chave)) {
                 // V73: aplica na hora; desativada = barrinha some
                 HologramaKorvil.definirBarra(this, ligado);
                 android.widget.Toast.makeText(this, ligado
@@ -454,11 +491,40 @@ public class PermissoesActivity extends Activity {
                 + "mensagem resumida sem repetir. Ligado aqui ou no "
                 + "botão KORVIL do menu superior, a voz liga sozinha.");
         ajuste("Escuta contínua do nome Kai", "escuta_kai", true,
-                "Ele fica esperando você falar o nome dele. Depende do "
-                + "microfone liberado e do Android não dormir o app "
-                + "(ignorar otimização de bateria ajuda).");
+                "Fluxo K-ONVERSA: você fala \"Kai\" uma única vez "
+                + "(kai, cai/caí, kái, kay e outras pronúncias do "
+                + "dicionário), ele bipa curto; se a tela estiver "
+                + "desligada, liga a tela e pergunta \"O que você quer "
+                + "fazer, Criador?\"; o comando fica ativo, ele escuta "
+                + "sem interromper e só executa depois de 3 segundos "
+                + "sem você falar. \"Tem certeza?\" só para apagar, "
+                + "enviar, postar ou ação irreversível; dicas e avisos "
+                + "curtos conforme o assunto. Depende do microfone "
+                + "liberado, do serviço em primeiro plano/assistente e "
+                + "do aparelho: se o Android matar o app, não é 100% "
+                + "até abrir de novo (ignorar otimização de bateria "
+                + "ajuda).");
         ajuste("Bip ao chamar", "bip_kai", true,
-                "Bipa e responde \"Estou te ouvindo, Criador.\"");
+                "Bipe curto, um só, ao reconhecer \"Kai\", sem falar "
+                + "por cima de você.");
+        TextView memoria = new TextView(this);
+        memoria.setText("Memória dos repositórios (offline): o Kai "
+                + "guarda no aparelho os arquivos públicos do repo "
+                + "(traduções, bateria, poderes, conexões, K-ONVERSA e "
+                + "memória), sincroniza quando online e responde "
+                + "offline dessa memória, citando o arquivo-fonte. "
+                + "Online, complementa com as APIs do chat (chave só "
+                + "no cofre) e abre o navegador quando você pedir. Se "
+                + "não souber ou não achar, ele pergunta/confirma: "
+                + "nunca inventa. Acesso permitido é só o que você "
+                + "autorizou: permissões e contas conectadas por você. "
+                + "Offline não acessa internet nem API. Fala: "
+                + "\"Kai, sincroniza a memória\" ou \"Kai, estado da "
+                + "memória\".");
+        memoria.setTextColor(Ui.PRATA);
+        memoria.setTextSize(13);
+        memoria.setPadding(0, Ui.dp(this, 10), 0, 0);
+        lista.addView(memoria);
         ajuste("Ler mensagens e avisos em voz alta", "ler_mensagens", false,
                 "2) Leitura de mensagens: com o acesso a notificações "
                 + "ligado, ele lê cada mensagem nova. Para responder: "
@@ -671,11 +737,7 @@ public class PermissoesActivity extends Activity {
                 new Intent(this, EvolucoesActivity.class)));
         lista.addView(evolucoes);
         TextView bloqueio = new TextView(this);
-        bloqueio.setText("Bloqueio por voz: fala \"Kai\" -> ele espera "
-                + "sem falar nada -> \"desbloquear\". Abre o KORVIL por "
-                + "cima da tela de bloqueio. Entrar no celular continua "
-                + "digital/senha normal ou Estender desbloqueio; o app "
-                + "nunca captura, guarda nem digita a senha do celular.");
+        bloqueio.setText("Fluxo falado: \"Kai, desbloquear tela\" -> ele pede a senha -> você fala a senha -> abre a evolução/app por cima do bloqueio. O app NÃO lê nem captura a senha nativa do sistema. Você mesmo pode digitar aqui a mesma senha que usa no celular: fica guardada só como hash neste aparelho, nunca em chat, código ou repositório. O Android não desbloqueia o aparelho por senha falada; o KORVIL abre por cima da tela bloqueada.");
         bloqueio.setTextColor(Ui.PRATA);
         bloqueio.setTextSize(13);
         lista.addView(bloqueio);
@@ -693,32 +755,26 @@ public class PermissoesActivity extends Activity {
         });
         lista.addView(estender);
 
-        secao("Código próprio do KORVIL");
+        secao("🔐 Desbloquear tela — configurar senha");
         TextView estado = new TextView(this);
         estado.setText(CodigoKorvil.temCodigo(this)
-                ? "Código próprio já criado neste aparelho (só hash local)."
-                : "Nenhum código próprio ainda. Cria um diferente da "
-                        + "senha do celular.");
+                ? "Senha já configurada neste aparelho (só hash local). Trocar: digita a nova nos campos abaixo."
+                : "Nenhuma senha configurada ainda. Coloca a senha nos campos abaixo.");
         estado.setTextColor(Ui.CIANO);
         estado.setTextSize(14);
         lista.addView(estado);
         TextView explica = new TextView(this);
-        explica.setText("Aceita qualquer chave que você criar: números, "
-                + "letras, sinais ou mistura, digitada ou falada depois "
-                + "de \"Kai, desbloquear\". Guardado só como hash neste "
-                + "aparelho; o computador tem o dele, sincroniza só a "
-                + "existência/configuração, nunca o código em texto. "
-                + "Sem pontinhos: so colocar, repetir e confirmar. " + "Pode ser a mesma senha do teu celular, falada ou digitada; fica so hash local.");
+        explica.setText("CAMPO DA SENHA (aqui embaixo): números, letras ou símbolos, digitados por você e repetidos para confirmar. Depois é só falar \"Kai, desbloquear tela\" e falar essa senha. O app NÃO lê nem captura a senha nativa do sistema. Você mesmo pode digitar aqui a mesma senha que usa no celular: fica guardada só como hash neste aparelho, nunca em chat, código ou repositório. O Android não desbloqueia o aparelho por senha falada; o KORVIL abre por cima da tela bloqueada.");
         explica.setTextColor(Ui.PRATA);
         explica.setTextSize(13);
         lista.addView(explica);
         // v54: senha com pontinhos funcionando, digitada 2x (nova +
         // confirmacao); so salva hash se as duas forem iguais.
-        android.widget.EditText campo = campoSenha54("Colocar senha KORVIL (numero/texto/simbolos)");
+        android.widget.EditText campo = campoSenha54("Colocar senha aqui (números, letras ou símbolos)");
         lista.addView(campo);
         android.widget.EditText campo2 = campoSenha54("Repetir a senha");
         lista.addView(campo2);
-        Button salvar = Ui.botao(this, "Confirmar senha (hash local)");
+        Button salvar = Ui.botao(this, "Salvar senha (só hash neste aparelho)");
         salvar.setOnClickListener(v -> {
             String codigo = campo.getText().toString();
             String confirma = campo2.getText().toString();
@@ -864,7 +920,7 @@ public class PermissoesActivity extends Activity {
     // puxar de cima e widget octaedro (tudo liga/desliga).
     private void montarV43() {
         secao("Holograma KORVIL (v43)");
-        ajuste("Barrinha animada de cima (desativada por padrao)", "barra_topo_v73", false,
+        ajuste("Barrinha animada de cima (desativada por padrao)", "barra_topo_animada_v137", false,
                 "So aparece se ativar aqui: cobre a barra de cima fora do app: hora, bateria como "
                 + "painel de energia animado, icones pulsando, neon "
                 + "correndo e corvo voando. Nao bloqueia toques. "
@@ -894,7 +950,7 @@ public class PermissoesActivity extends Activity {
                 + "Kai esta fazendo agora, proximo avanco de 3 minutos "
                 + "e conclusao da hora cheia, contando ao vivo. "
                 + "Nao bloqueia toque e nao fala nada.");
-        botaoAcao("Restaurar visual permanente agora", () -> {
+        botaoAcao("Ativar visual permanente agora", () -> {
             Intent i = new Intent(this, OverlayService.class);
             i.setAction(OverlayService.ACAO_NATIVO);
             try { startForegroundService(i); } catch (Exception e) { startService(i); }
@@ -1233,7 +1289,7 @@ public class PermissoesActivity extends Activity {
         montar();
     }
 
-    /** Restauração em sequência: abre a tela da primeira permissão
+    /** Ativação em sequência: abre a tela da primeira permissão
      *  que ainda falta; quando nenhuma falta, avisa que acabou. */
     private void abrirProximaFaltando() {
         String passo = null;
@@ -1291,7 +1347,7 @@ public class PermissoesActivity extends Activity {
         }
         if (acao == null) {
             new AlertDialog.Builder(this)
-                    .setTitle("Restauração completa ✅")
+                    .setTitle("Ativação completa ✅")
                     .setMessage("Tudo liberado, Criador. Configurações "
                             + "padrão já ligadas e atualização automática "
                             + "por cima ativa. Só falta, se quiser, colar "
@@ -1303,7 +1359,7 @@ public class PermissoesActivity extends Activity {
             return;
         }
         android.widget.Toast.makeText(this,
-                "Passo da restauração: " + passo
+                "Passo da ativação: " + passo
                         + ". Libera aí e volta; toca no botão de novo "
                         + "para o próximo.",
                 android.widget.Toast.LENGTH_LONG).show();

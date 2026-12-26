@@ -4296,6 +4296,18 @@ function mostrar(ia){
   +'<div class="sub">Configuração de '+esc(ia)+' — '+esc(f)
   +'. Salva automaticamente, sem botão salvar.</div></div>';
  });
+ // V149: cada IA no nativo do celular (botao menu de cima + area
+ // nativa dela). Kai/KORVIL libera todas de uma vez.
+ var NATIVO={'KORVIL':'Configurações do celular','K-ALMA':'Saúde / Health Connect','K-AFORTUNADO':'Pagamentos / carteira','K-TP':'Saúde / atividade','SISTEMA K':'Sistema / sobre o aparelho','GENESIS':'Aplicativos','K-O.D':'Teclado e idiomas','K-ONECTOR':'Rede e conexões','ESTRUTUARIO':'Armazenamento','K-UANTUS':'Rede móvel e dados','S.O.K':'Sistema','ALFA':'Privacidade e acesso de uso','K-LONE':'Wi-Fi e internet','K-O.R':'Tela e câmera','K-B.D':'Senhas e preenchimento','K-ONVERSA':'Som e vibração','ARMAGEDOM':'Notificações e alarmes','FORJA':'Opções de tecnologia','K-OMFOME':'Localização','K-A.I':'Assistente e entrada de voz','K-EDITOR':'Tela','ESCRITUARIO':'Data, hora e calendário','APOCALIPSE':'Bateria e desempenho','OMEGA':'Localização','K.L':'Pagamentos','K-ARA':'Segurança'};
+ html+='<div class="card"><h3>'+esc(ia)+' no nativo do celular</h3>'
+ +'<div class="sub">Botãozinho dela no menu de cima do celular e '
+ +'área nativa: '+esc(NATIVO[ia]||'Configurações')+'. Um aplicativo '
+ +'só, o KORVIL; o Kai libera tudo, sem você configurar uma por uma.</div>'
+ +'<button type="button" data-area-nativa="'+esc(ia)+'">Abrir área nativa do '+esc(ia)+'</button>'
+ +((ia==='KORVIL'||ia==='K-A.I')
+   ?'<button type="button" data-botoes-topo="1">Kai: colocar botões de TODAS no menu de cima</button>'
+   :'')
+ +'</div>';
  if(ia==='K-ONVERSA')html+=secaoVoz();
  painel.innerHTML=html;painel.scrollTop=0;
  menu.innerHTML=funcoes.map(function(f,i){
@@ -4314,6 +4326,16 @@ function mostrar(ia){
    'BOTÃO MESTRE — todos ativados em sequência';},
    nomesIas().length*250+400);
  });
+ painel.querySelectorAll('[data-area-nativa]').forEach(function(b){
+  b.addEventListener('click',function(){
+   try{var p=window.KorvilApp;if(p&&p.abrirAreaNativa)
+    p.abrirAreaNativa(b.getAttribute('data-area-nativa'));}catch(e){}
+  });});
+ painel.querySelectorAll('[data-botoes-topo]').forEach(function(b){
+  b.addEventListener('click',function(){
+   try{var p=window.KorvilApp;if(p&&p.adicionarBotoesTopo)
+    p.adicionarBotoesTopo();}catch(e){}
+  });});
  painel.querySelectorAll('[data-voz]').forEach(function(el){
   el.addEventListener('change',function(){
    var cfg=vozCfg(),ia2=el.getAttribute('data-voz');
@@ -4942,6 +4964,7 @@ if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
 </script>
+<!-- V149-NATIVO todas as IAs no nativo + ALFA -->
 <!-- V148-KONVERSA-LEVE stand-by bip wifi -->
 </body></html>\n";}
 /* Clique fantasma em tempo real na copia (iframe isolado, sem

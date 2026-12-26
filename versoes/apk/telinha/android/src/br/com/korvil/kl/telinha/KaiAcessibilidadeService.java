@@ -1,6 +1,7 @@
 package br.com.korvil.kl.telinha;
 
 import android.accessibilityservice.AccessibilityService;
+import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.accessibility.AccessibilityEvent;
@@ -83,6 +84,21 @@ public class KaiAcessibilidadeService extends AccessibilityService {
                 .putLong("tela_atual_quando", System.currentTimeMillis())
                 .apply();
         Automacoes.disparar(this, "app aberto", app);
+        // V149: tudo que ele faz no celular passa para o ALFA
+        // (so app+hora, nunca conteudo) e a IA dona do contexto
+        // aparece em tempo real na bolinha: camera nativa = K-O.R,
+        // som/musica = K-ONVERSA, saude = K-ALMA, configuracoes =
+        // SISTEMA K etc. So o iconezinho, sem falar sozinho;
+        // tocar nele abre o chat dela para falar/mexer junto.
+        AlfaAprendizado.registrarApp(this, app);
+        String iaContexto = IasNativas.iaDoApp(app);
+        if (iaContexto != null
+                && Automacoes.tileTopoLigado(this)) {
+            Intent ctx = new Intent(this, OverlayService.class);
+            ctx.setAction(OverlayService.ACAO_IA_CONTEXTO);
+            ctx.putExtra("ia", iaContexto);
+            try { startService(ctx); } catch (Exception ignorado) { }
+        }
         // Modo foco automático: app da lista dele -> não perturbe.
         if (Automacoes.ajuste(this, "modo_foco", false)) {
             String lista = Automacoes.prefs(this)
