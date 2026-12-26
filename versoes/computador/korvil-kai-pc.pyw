@@ -2632,6 +2632,13 @@ class KaiPC:
             self.config["widget_kai_ativado"]=True
             for _k in ("pos_x","pos_y","widget_kai_x","widget_kai_y"):
                 self.config.pop(_k,None)
+        # Borda azul neon: LIGADA por padrao ao abrir, sempre.
+        # Configuracao salva antiga desligada nao manda mais, e o
+        # dialogo de versao nao desliga a funcao nativa.
+        self.config["funcao_nativa"]=True
+        self.config["bordas_neon"]=True
+        self.config["funcao_nativa_versao_vista"]=VERSION_CODE
+        self._bordas_desligadas_pelo_dono=False
         # Abrir o aplicativo = forma certa ligada (bordas/widget/icone).
         self.config["kai_fechado_no_x"]=False
         self.config["kai_icone_fechado"]=False
@@ -3355,6 +3362,7 @@ class KaiPC:
         Desligada: some tudo das bordas; Windows volta ao normal."""
         if ligado is None: ligado=not self.config.get("funcao_nativa",True)
         self.config["funcao_nativa"]=bool(ligado); salvar_json(ARQ_CONFIG,self.config)
+        self._bordas_desligadas_pelo_dono=not bool(ligado)
         if hasattr(self,"_nativa_var"): self._nativa_var.set(bool(ligado))
         if ligado:
             if not getattr(self,"_linhas",None): self._criar_bordas()
@@ -3413,6 +3421,7 @@ class KaiPC:
                     +(f" · {fila} ajuste(s) na fila p/ sincronizar" if fila else ""))
             except Exception: pass
     def _aplicar_bordas_neon(self,ligado):
+        self._bordas_desligadas_pelo_dono=not bool(ligado)
         if ligado:
             if self.config.get("funcao_nativa",True) and not getattr(self,"_linhas",None):
                 try: self._criar_bordas()
@@ -3794,7 +3803,12 @@ class KaiPC:
         # Bordas neon azuis SO com o aplicativo aberto; fechar
         # tudo no X do chat destroi as bordas junto.
         if self.config.get("kai_fechado_no_x",False): return
-        if getattr(self,"_linhas",None): return  # nunca duplicar
+        self._linhas=[t for t in getattr(self,"_linhas",[]) if t.winfo_exists()]
+        if self._linhas:  # ja existem: mostrar e levantar, nunca duplicar
+            for t in self._linhas:
+                try: t.deiconify(); t.lift()
+                except Exception: pass
+            return
         sw,sh=self.root.winfo_screenwidth(),self.root.winfo_screenheight()
         # v47: so linhas de 2px nas extremidades, clique atravessa.
         # NENHUMA barra/setinha em cima: area das abas do navegador livre.
@@ -3802,7 +3816,8 @@ class KaiPC:
         # Bordas neon azuis TODOS os lados; cima so linha (sem setinha
         # sobre as abas). Seta de baixo ▲ acima da barra de tarefas
         # (area util do Windows), nunca embaixo dela.
-        specs={"baixo":(sw,3,0,sh-3,"▲"),"esquerda":(3,sh,0,0,"▶"),"direita":(3,sh,sw-3,0,"◀"),"cima":(sw,3,0,0,"▼")}
+        _esp=6  # espessura bem visivel da borda azul neon
+        specs={"baixo":(sw,_esp,0,sh-_esp,"▲"),"esquerda":(_esp,sh,0,0,"▶"),"direita":(_esp,sh,sw-_esp,0,"◀"),"cima":(sw,_esp,0,0,"▼")}
         _fundo=sh
         if IS_WINDOWS:
             try:
@@ -3814,8 +3829,10 @@ class KaiPC:
             except Exception: pass
         self._fundo_util=_fundo
         for lado,(w,h,x,y,seta) in specs.items():
-            if lado=="baixo": y=max(0,_fundo-3)  # V117: acima da barra do Iniciar
-            strip=self._janela(w,h,x,y); strip.configure(bg="#00aaff")  # azul neon
+            if lado=="baixo": y=max(0,_fundo-_esp)  # acima da barra do Iniciar
+            strip=self._janela(w,h,x,y); strip.configure(bg="#00e5ff")  # azul neon forte
+            try: strip.attributes("-alpha",1.0); strip.deiconify(); strip.lift()
+            except Exception: pass
             self._clique_atravessa(strip); self._linhas.append(strip)  # V94: registrar p/ fechar com o app e nao duplicar
             if seta is None: continue  # cima: so a linha, sem setinha sobre as abas
             if lado in ("baixo","cima"): aw,ah,bx,by=36,18,sw//2-18,(max(0,getattr(self,"_fundo_util",sh)-18) if lado=="baixo" else 0)
@@ -3909,6 +3926,24 @@ class KaiPC:
             win,b,seta=self._setas[self._menu_aberto]; b.configure(text=seta,fg="#00f5ff",bg="#021a2a")
         self._menu_aberto=None
     def _tick_v45(self):
+        try:
+            # Borda azul neon reaplicada: ligada por padrao, nao some.
+            # So nao volta se ele fechou tudo no X ou desligou na mao
+            # nesta sessao.
+            if not self.config.get("kai_fechado_no_x",False) \
+                    and not getattr(self,"_bordas_desligadas_pelo_dono",False):
+                self.config["funcao_nativa"]=True
+                self.config["bordas_neon"]=True
+                if not [t for t in getattr(self,"_linhas",[]) if t.winfo_exists()]:
+                    self._linhas=[]; self._setas={}
+                    self._criar_bordas()
+                for t in list(getattr(self,"_linhas",[])):
+                    try: t.deiconify(); t.lift()
+                    except Exception: pass
+                for _win_b in list(getattr(self,"_setas",{}).values()):
+                    try: _win_b[0].deiconify(); _win_b[0].lift()
+                    except Exception: pass
+        except Exception: pass
         try:
             # V94 anti-travar: tick NAO relanca/deiconify a janela a
             # cada segundo; minimizar/fechar do dono sempre vence.
