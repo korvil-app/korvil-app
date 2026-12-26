@@ -1,110 +1,72 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#050b14"><link rel="icon" href="../icon.svg"><title>Setup KORVIL V90</title>
-<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
-.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:24px 20px;box-sizing:border-box}
-.topo{display:flex;gap:12px}.topo button{flex:1;padding:16px;border-radius:16px;border:2px solid #274b73;background:#12203a;color:#fff;font-size:30px;cursor:pointer}
-.topo button.ativo{border-color:#00f5d4;background:#0b3550;box-shadow:0 0 18px #00e5ff66}
-.topo small{display:block;font-size:14px;font-weight:800;margin-top:4px}
-.btn{display:block;width:100%;margin-top:14px;padding:20px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:19px;text-decoration:none;cursor:pointer;box-sizing:border-box}
-.sec{background:#12203a}
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#050b14"><link rel="icon" href="../icon.svg">
+<title>KORVIL — Baixar</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#050b14;color:#eef4ff;font-family:system-ui,sans-serif;padding:20px;box-sizing:border-box}
+.card{max-width:440px;width:100%;text-align:center;background:#0b101c;border:1px solid #00e5ff;border-radius:24px;padding:32px 24px;box-sizing:border-box}
+h1{margin:0 0 8px;font-size:40px}
+p{color:#9fd8ff;line-height:1.5;margin:0 0 20px}
+#baixar{display:block;width:100%;padding:22px;border:0;border-radius:14px;background:linear-gradient(90deg,#762ED0,#00a8c8);color:#fff;font-weight:800;font-size:22px;cursor:pointer;box-sizing:border-box}
+#baixar:disabled{opacity:.6;cursor:wait}
 #status{margin-top:16px;padding:14px;border-radius:14px;background:#07182b;border:1px solid #00f5d4;color:#c8fff4;font-weight:700;line-height:1.5;display:none}
-#ver{color:#00f5d4;font-weight:800}</style></head>
-<body><div class="card"><h1>⚡ KORVIL</h1><p id="ver">V90</p>
-<button class="btn" id="instalarLoja" type="button">⬇️ Instalar KORVIL neste aparelho</button><p id="aparelho" style="font-weight:700;color:#c8fff4"></p><div class="topo">
-<button id="icoCelular" type="button">📱<small>Celular</small></button>
-<button id="icoComputador" type="button">💻<small>Computador</small></button>
-</div>
-<div id="painelCelular">
-<button class="btn" id="principal">📱 Celular original — Instalar / Atualizar</button>
-<a class="btn sec" id="pcEspelhado" href="intent://computador-espelhado#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;end">💻 Computador espelhado no celular</a>
-</div>
-<div id="painelComputador" style="display:none">
-<a class="btn" href="Setup-KORVIL.pyw" download>💻 Computador original — Instalar / Atualizar</a>
-<a class="btn" id="espelharSenha" href="Espelhar-Celular-KORVIL.pyw" download>📱 Espelhar celular SEM instalar (senha)</a>
-<a class="btn" id="espelharReal" href="Espelhar-Celular-REAL-KORVIL.pyw" download>📱💻 ESPELHO REAL — tela do celular apagada</a>
-<a class="btn" id="exemploReal" href="exemplo-espelho-real.html">👀 Exemplo do espelho real (testar)</a>
-<a class="btn sec" id="mobileEspelhada" href="Mobile-Espelhada-KORVIL.pyw" download>📱 Celular espelhado no computador</a>
-</div>
+</style></head>
+<body><div class="card">
+<h1>⚡ KORVIL</h1>
+<p>Um botão só. O KORVIL reconhece o seu aparelho e baixa a versão certa, por cima do que já estiver instalado, sem desinstalar.</p>
+<button id="baixar" type="button">Baixar</button>
 <div id="status"></div>
-<p style="color:#9fd8ff;line-height:1.5">V90: botões CEL/PC, senha uma vez pra sempre e conexão salva. No PC abre Espelhar-Celular-KORVIL.pyw SEM instalar, digita a senha, clica CONECTAR e no celular só clica ATIVAR (senha já certa, sem pedir captura de tela lá) — já conecta no espelho REAL, celular apagado/normal, PC mexendo de verdade. Conexão salva pra sempre. Mesmo Wi-Fi. Original instala normal; espelhado é o outro aparelho de verdade.</p>
-</div><script>
-var statusEl=document.getElementById('status'),btn=document.getElementById('principal');
-function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
-function trocar(qual){
- document.getElementById('painelCelular').style.display=qual==='celular'?'block':'none';
- document.getElementById('painelComputador').style.display=qual==='computador'?'block':'none';
- document.getElementById('icoCelular').className=qual==='celular'?'ativo':'';
- document.getElementById('icoComputador').className=qual==='computador'?'ativo':'';
-}
-document.getElementById('icoCelular').addEventListener('click',function(){trocar('celular');});
-document.getElementById('icoComputador').addEventListener('click',function(){trocar('computador');});
-trocar(/Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador');
-fetch('setup.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){
- document.getElementById('ver').textContent='V90';
-}).catch(function(){});
-if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(apps){
- if(apps&&apps.length)btn.textContent='📱 Celular original — Atualizar';}).catch(function(){});}
-var preparando=false;
-async function preparar(){
- /* V165: instala por cima de verdade com o APK que ja existe no repo
-    (korvil-v154.apk.b64), mesmo vindo da versao antiga instalada.
-    Antes isto so abria o index e nada instalava. */
- mostrar('Baixando o KORVIL para atualizar por cima do instalado, sem desinstalar e sem perder nada…');
- try{
-  var r=await fetch('../apk/telinha/korvil-v154.apk.b64?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error(r.status);
-  var b64=(await r.text()).replace(/\s/g,'');
-  var bin=atob(b64),bytes=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-  var a=document.createElement('a');a.href=url;a.download='korvil-v154.apk';
-  document.body.appendChild(a);a.click();a.remove();
-  mostrar('Baixou o korvil-v154.apk. Toca no arquivo baixado e confirma ATUALIZAR por cima do KORVIL instalado — sem desinstalar, dados e cofre ficam. Depois abre o KORVIL: o aviso e as permissões novas aparecem na tela.');
- }catch(e){
-  mostrar('Não consegui baixar agora ('+e.message+'). Confere a internet e toca de novo em Celular original — Instalar / Atualizar.');
- }
-}
-if(new URLSearchParams(location.search).get('instalar')==='1')preparar();
-btn.addEventListener('click',function(){
- mostrar('Abrindo o KORVIL…');
- var fallback=encodeURIComponent(location.origin+location.pathname+'?instalar=1');
- var abriu=false;
- document.addEventListener('visibilitychange',function(){if(document.hidden)abriu=true;});
- window.addEventListener('pagehide',function(){abriu=true;});
- location.href='intent://atualizar#Intent;scheme=korvil;package=br.com.korvil.kl.telinha;S.browser_fallback_url='+fallback+';end';
- setTimeout(function(){if(!abriu&&!document.hidden)preparar();},2500);
-});
-document.getElementById('mobileEspelhada').addEventListener('click',function(){
- mostrar('📱 Abre o arquivo baixado uma vez e ele já espelha o celular conectado, sem clique extra. Só espelha se o app já estiver instalado e aberto no celular, mesmo Wi-Fi e pareado uma vez.');
-});
-document.getElementById('pcEspelhado').addEventListener('click',function(){
- mostrar('💻 Abrindo o KORVIL instalado neste celular para espelhar o computador conectado, sem clique extra. Só espelha se o KORVIL já estiver instalado e aberto no computador, mesmo Wi-Fi e pareado uma vez.');
-});
-</script>
-<!-- korvil-controlinho -->
-<div id="korvil-controlinho" style="position:fixed;right:10px;bottom:10px;z-index:99999;display:flex;gap:6px;background:#0b101ccc;border:1px solid #00e5ff;border-radius:999px;padding:5px;backdrop-filter:blur(4px)">
-<a href="?v=88" title="Celular" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">📱</a>
-<a href="?v=88" title="Computador" style="width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#12203a;text-decoration:none;font-size:19px">💻</a>
 </div>
-<script>try{if(!localStorage.getItem('korvil_permissao_1x')){localStorage.setItem('korvil_permissao_1x','1');}}catch(e){}</script>
-</body></html>
-
 <script>
 (function(){
- if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
+ var statusEl=document.getElementById('status'),btn=document.getElementById('baixar');
+ function mostrar(t){statusEl.style.display='block';statusEl.textContent=t;}
  var ua=navigator.userAgent||'';
- var celular=/android|iphone|ipad|ipod|mobile/i.test(ua);
- document.getElementById('aparelho').textContent=celular?'Reconhecido: celular. Instala a versao do celular, por cima do que ja tiver, sem desinstalar.':'Reconhecido: computador. Instala a versao do computador, por cima do que ja tiver, sem desinstalar.';
- var ic=document.getElementById(celular?'icoCelular':'icoComputador'); if(ic)ic.classList.add('ativo');
+ var android=/android/i.test(ua);
+ var ios=/iphone|ipad|ipod/i.test(ua);
+ var celular=android||ios||/mobile/i.test(ua);
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});
  var promptNativo=null;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptNativo=e;});
- document.getElementById('instalarLoja').addEventListener('click',function(){
-   if(promptNativo){var p=promptNativo;promptNativo=null;p.prompt();return;}
-   var st=document.getElementById('status');st.style.display='block';
-   st.textContent=/iphone|ipad|ipod/i.test(ua)?'Toque em Compartilhar e em "Adicionar a Tela de Inicio". O setup nao e baixado, so o aplicativo instala.'
-     :(celular?'Toque nos tres pontinhos do navegador e em "Instalar aplicativo". O setup nao e baixado, so o aplicativo instala.'
-     :'Clique no icone de instalar na barra de endereco, ou nos tres pontinhos e em "Instalar KORVIL". O setup nao e baixado, so o aplicativo instala.');
+ window.addEventListener('appinstalled',function(){mostrar('KORVIL instalado neste aparelho. O ícone já está na área de trabalho e no menu iniciar.');});
+
+ /* Celular Android: baixa o APK que já existe no repositório e instala
+    por cima do KORVIL já instalado, sem desinstalar e sem perder nada. */
+ async function baixarApk(){
+  btn.disabled=true;
+  mostrar('Baixando o KORVIL para instalar por cima do que já está no celular, sem desinstalar…');
+  try{
+   var r=await fetch('../apk/telinha/korvil-v154.apk.b64?t='+Date.now(),{cache:'no-store'});
+   if(!r.ok)throw new Error(r.status);
+   var b64=(await r.text()).replace(/\s/g,'');
+   var bin=atob(b64),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
+   var a=document.createElement('a');a.href=url;a.download='korvil.apk';
+   document.body.appendChild(a);a.click();a.remove();
+   mostrar('Baixou o KORVIL. Toca no arquivo baixado e confirma ATUALIZAR por cima do instalado — sem desinstalar, seus dados ficam.');
+  }catch(e){
+   mostrar('Não consegui baixar agora ('+e.message+'). Confere a internet e toca em Baixar de novo.');
+  }
+  btn.disabled=false;
+ }
+
+ /* Computador/Windows: instala pelo navegador, estilo loja, com ícone
+    na área de trabalho e no menu iniciar. O setup não é baixado. */
+ function instalarComputador(){
+  if(promptNativo){var p=promptNativo;promptNativo=null;p.prompt();return;}
+  mostrar('Clique no ícone de instalar na barra de endereço do navegador, ou nos três pontinhos e em "Instalar KORVIL". Instala a versão do computador, com ícone na área de trabalho.');
+ }
+
+ btn.addEventListener('click',function(){
+  if(android){baixarApk();return;}
+  if(ios){mostrar('Toque em Compartilhar e em "Adicionar à Tela de Início". O KORVIL instala na tela do celular.');return;}
+  if(celular&&promptNativo){var p=promptNativo;promptNativo=null;p.prompt();return;}
+  instalarComputador();
  });
+
+ if(new URLSearchParams(location.search).get('instalar')==='1'&&android)baixarApk();
 })();
 </script>
+</body></html>
