@@ -2020,4 +2020,80 @@ if(document.readyState==="loading")
 else iniciar();
 })();
 </script>
+<!-- V164: aviso de atualizacao por cima SEMPRE que houver versao nova
+     em relacao ao aparelho. Corrige: botao antigo comparava so o
+     nativo (154=154 "Atualizado") e o aviso V162 sumia se a busca do
+     manifesto falhasse ou ja tivesse sido marcado como visto/adiado. -->
+<style>
+#v164Barra{position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:rgba(3,20,29,.97);border:2px solid #22c8f2;border-radius:12px;color:#dffaff;padding:12px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 4px 24px rgba(0,0,0,.6)}
+#v164Barra b{color:#22c8f2}
+#v164Barra button{background:#07303f;color:#dffaff;border:1px solid #22c8f2;border-radius:8px;padding:8px 12px;margin:8px 8px 0 0;cursor:pointer;font:14px system-ui,sans-serif}
+#v164Barra .principal{background:#0b5a73;font-weight:800}
+#v164Btn{position:fixed;left:10px;bottom:10px;z-index:99998;background:#0b5a73;color:#fff;border:1px solid #22c8f2;border-radius:999px;padding:9px 14px;font:700 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+</style>
+<script>
+(function(){
+"use strict";
+var VERSAO=164;
+var URLS=["atualizacao.json",
+ "https://korvil-app.github.io/korvil-app/versoes/atualizacao.json",
+ "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"];
+function versaoAparelho(){
+  try{if(window.KorvilApp&&KorvilApp.versaoInstalada)
+    return parseInt(KorvilApp.versaoInstalada(),10)||0;}catch(e){}
+  return 0;}
+/* Mostra se o conteudo do repo e mais novo que esta tela OU que o
+   aplicativo instalado. Sem depender de "ja visto" nem de adiamento. */
+function decidir(conteudo,aparelho,tela){
+  return conteudo>0&&(conteudo>tela||(aparelho>0&&conteudo>aparelho));}
+function abrirAtualizacao(){
+  try{if(window.KorvilApp&&KorvilApp.atualizarApp){KorvilApp.atualizarApp();return;}}catch(e){}
+  try{if(window.KorvilApp&&KorvilApp.atualizarPorCima){KorvilApp.atualizarPorCima();return;}}catch(e){}
+  location.href="https://korvil-app.github.io/korvil-app/versoes/setup/";}
+function mostrar(nova,aparelho,offline){
+  if(document.getElementById("v164Barra"))return;
+  var b=document.createElement("div");b.id="v164Barra";
+  b.innerHTML="<b>Atualização V"+nova+" por cima do aplicativo instalado</b><br>"+
+   (aparelho?"Seu aplicativo instalado é a V"+aparelho+" e já existe a V"+nova+". ":"")+
+   "Sem desinstalar e sem perder nada: dados, configurações e cofre ficam. "+
+   "Você confirma a instalação na tela do Android — nada instala escondido."+
+   (offline?"<br>Sem internet agora para conferir a versão: o botão abaixo abre o caminho de atualização.":"")+"<br>";
+  var btn=document.createElement("button");btn.className="principal";
+  btn.textContent="Atualizar agora por cima";btn.onclick=abrirAtualizacao;
+  var fechar=document.createElement("button");fechar.textContent="Fechar por agora";
+  fechar.onclick=function(){b.remove();}; /* so nesta abertura; volta ao abrir */
+  b.appendChild(btn);b.appendChild(fechar);document.body.appendChild(b);}
+function buscar(i){
+  if(i>=URLS.length)return Promise.reject(new Error("sem manifesto"));
+  return fetch(URLS[i]+"?t="+Date.now(),{cache:"no-store"})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+   .catch(function(){return buscar(i+1);});}
+function conferir(forcar){
+  return buscar(0).then(function(j){
+    var nova=(j.celular&&j.celular.conteudo_versionCode)||j.conteudo_versionCode||0;
+    var aparelho=versaoAparelho();
+    if(forcar||decidir(nova,aparelho,VERSAO))mostrar(nova||VERSAO,aparelho,false);
+    return {nova:nova,aparelho:aparelho,mostrou:!!document.getElementById("v164Barra")};
+  }).catch(function(){
+    /* Offline/falha: NAO marca como visto; mostra o caminho manual. */
+    mostrar(VERSAO,versaoAparelho(),true);
+    return {nova:0,aparelho:versaoAparelho(),mostrou:true,offline:true};});}
+function botaoManual(){
+  if(document.getElementById("v164Btn"))return;
+  var btn=document.createElement("button");btn.id="v164Btn";btn.type="button";
+  btn.textContent="⬆ Atualizar por cima";
+  btn.title="Atualizar o aplicativo instalado por cima, sem desinstalar";
+  btn.onclick=function(){conferir(true);};
+  document.body.appendChild(btn);}
+window.__korvilV164={versao:VERSAO,decidir:decidir,conferir:conferir,
+  mostrar:mostrar,versaoAparelho:versaoAparelho};
+function iniciar(){botaoManual();conferir(false);
+  /* confere de novo ao voltar para o aplicativo */
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)conferir(false);});}
+if(document.readyState==="loading")
+  document.addEventListener("DOMContentLoaded",iniciar);
+else iniciar();
+})();
+</script>
 </body></html>

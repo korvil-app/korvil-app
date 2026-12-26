@@ -21,7 +21,7 @@
   "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
   "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
   "apk": "korvil-v154.apk.b64",
-  "conteudo_versionCode": 163,
+  "conteudo_versionCode": 164,
   "nativo_versionCode": 154,
   "exige_apk_novo": true
  },
