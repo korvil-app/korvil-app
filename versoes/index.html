@@ -2096,7 +2096,7 @@
        setInterval(function(){if(window.__korvilGenesisEnviar)window.__korvilGenesisEnviar();},180000);
 function pedirChaves(){
         if(aguardando)return; aguardando=true;
-        msgKai('V142. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
+        msgKai('V143. Envie todas as chaves de uma vez aqui no chat, Criador, uma por linha assim:<br>'
          +'GROQ = sua chave<br>OPENROUTER = sua chave<br>OPENAI = sua chave<br>GEMINI = sua chave<br>'
          +'CLOUDFLARE = sua chave<br>'
          +'korvil-genesis: cola a chave privada .pem inteira (BEGIN PRIVATE KEY), com ou sem nome na frente. Token nasce por dentro.<br>'
@@ -4147,7 +4147,7 @@ if(octa){
 
 </script>
 
-<!-- V142 CONFIGURACOES NA MESMA TELA DO INDEX (ordem do Criador):
+<!-- V143 CONFIGURACOES NA MESMA TELA DO INDEX (ordem do Criador):
      engrenagem inferior esquerda abre aqui mesmo, sem pagina fora,
      sem animacoes, lateral esquerda mantida na ordem real; clicar
      numa IA mostra as configuracoes dela no mesmo lugar; botao do
@@ -4372,7 +4372,7 @@ if(octa&&!document.getElementById('v139X')){
 })();
 </script>
 <script>
-/* KORVIL V142 - DICIONARIO DE LINGUAGENS K-O.D (dentro de kod/linguagem/)
+/* KORVIL V143 - DICIONARIO DE LINGUAGENS K-O.D (dentro de kod/linguagem/)
    Todas as linguagens sem pesar: indice leve offline + fonte mestre
    online puxada SO quando precisa e guardada p/ offline (cache).
    Fonte mestre de todas: GitHub Linguist (MIT), languages.yml -
@@ -4478,7 +4478,7 @@ g.KorvilDicionario=api;
 if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
-/* KORVIL V142 - MOTOR MESTRE + DICIONARIO DE LINGUAGENS K-O.D (cada IA um motor, todas juntas um motor maior)
+/* KORVIL V143 - MOTOR MESTRE + DICIONARIO DE LINGUAGENS K-O.D (cada IA um motor, todas juntas um motor maior)
    Bibliotecas prontas usadas: as que ja vem no aparelho/PC, sem baixar
    nada de terceiros e sem pagar: JavaScript do navegador/WebView e do
    Node (fetch, crypto sutil, localStorage) e, no PC, Python padrao
@@ -4586,7 +4586,7 @@ if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
 
-/* V142 ponte: Motor Mestre posta editando o arquivo real do repo dono
+/* V143 ponte: Motor Mestre posta editando o arquivo real do repo dono
    pelo korvil-genesis (chave so no cofre, token nasce por dentro). */
 (function(){
  if(window.__v141motor)return; window.__v141motor=1;
@@ -4625,7 +4625,7 @@ if(typeof module!=="undefined")module.exports=api;
 
 </script>
 <script>
-/* KORVIL V142 - CASCATA MESTRE + CLONE (K-LONE) + CAMERA (K-O.R)
+/* KORVIL V143 - CASCATA MESTRE + CLONE (K-LONE) + CAMERA (K-O.R)
    Codigo mestre fica no lugar dele e lanca para os outros codigos;
    cada codigo lanca para os subcodigos, em cascata automatica.
    Cada IA com varias funcoes, todas usando tudo a favor, combinacoes
@@ -4756,7 +4756,151 @@ function gerarClone(dados,url){
  "f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';"+
  "setTimeout(function(){el.dispatchEvent(new MouseEvent('click',{bubbles:true}));"+
  "seq.push(el.textContent.trim().slice(0,60));passo();},480);})();});};"+
- "<\/script></body></html>\n";}
+ "<\/script><script>
+
+/* V143 - CODIGO MESTRE NO K-O.D: entrada livre + todas as combinacoes.
+   Sem motor dentro de cada repositorio: so ancoras/conectores nos
+   codigos, nomes dos repositorios puxados, em cada arquivo so o nome
+   do conector com as chaves K- ... K- do K-O.D ativando ligacoes e
+   execucoes. K-O.D usa todas as linguagens e qualquer comando,
+   combinacoes hibridas, conectado ao K-ONECTOR e ao korvil-genesis.
+   Qualquer coisa do chat (texto, imagem, qualquer arquivo) vira
+   linguagem K-O.D -> K-B.D logicas/algoritmos -> K-TP treinamento ->
+   compactando ate o cerebro ALFA binario -> gera, testa, posta no
+   repositorio dono e atualiza em tempo real. Offline usa o conteudo
+   que ja existe; online/Wi-Fi APIs do cofre so aprimoram. */
+(function(g){
+"use strict";
+var M=g.KorvilMotorMestre; if(!M) return;
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function tokens(s){return norm(s).match(/[a-z0-9]+/g)||[];}
+/* Combinacoes: 26x1, 26x2, ..., 26x26 e dentro de todas 26x cada
+   coisa que tiver dentro. Contagem exata sem pesar (formula), e
+   gerador preguicoso em cascata/camadas: nunca monta milhoes na
+   memoria, vai lancando camada por camada sob demanda. */
+function combinacao(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);var r=1;
+ for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function contagemCombinacoes(coisasPorIa){
+ var n=M.IAS.length,porCamada=[],total=0;
+ for(var k=1;k<=n;k++){var c=combinacao(n,k);porCamada.push({camada:k,rotulo:n+"x"+k,combinacoes:c});total+=c;}
+ var dentro=0;if(coisasPorIa)Object.keys(coisasPorIa).forEach(function(ia){dentro+=n*(coisasPorIa[ia]||0);});
+ return {ias:n,porCamada:porCamada,totalIas:total,dentroDeTodas:dentro,total:total+dentro};}
+function* gerarCombinacoes(limite){var n=M.IAS.length,feitas=0;
+ for(var k=1;k<=n;k++){var idx=[];for(var i=0;i<k;i++)idx.push(i);
+  while(true){yield idx.map(function(i){return M.IAS[i];});if(++feitas>=(limite||1000))return;
+   var p=k-1;while(p>=0&&idx[p]===n-k+p)p--;if(p<0)break;idx[p]++;
+   for(var j=p+1;j<k;j++)idx[j]=idx[j-1]+1;}}}
+/* Referencias e frequencias: reconhece IA, repositorio e arquivo
+   citados em qualquer entrada; frequencia = sinal binario do K-O.D. */
+function referencias(texto){var t=norm(texto),achadas=[];
+ M.IAS.forEach(function(ia){if(t.indexOf(norm(ia).replace(/[^a-z0-9]/g,""))>=0||
+  t.indexOf(norm(ia))>=0)achadas.push({tipo:"ia",nome:ia,repositorio:M.REPO[ia]});});
+ var arqs=String(texto).match(/[\w./-]+\.(js|py|html|json|md|kod|css|png|jpg|zip)\b/gi)||[];
+ arqs.forEach(function(a){achadas.push({tipo:"arquivo",nome:a});});
+ return achadas;}
+function frequencia(texto){var h=M.binarioCamadas(texto).raiz;
+ return {hz:Math.round((110+(h%880))*100)/100,sinal:h.toString(2)};}
+/* Ancora: so o nome do conector com as chaves do K-O.D. */
+function ancora(ia,pedido){return "K-K-ONECTOR "+ia+" repositorio="+M.REPO[ia]+
+ " executar: "+String(pedido||"").slice(0,200)+" K-\n";}
+/* Entrada livre: texto qualquer, imagem ou qualquer arquivo. */
+function descreverEntrada(entrada){
+ if(typeof entrada==="string")return {tipo:"texto",texto:entrada};
+ entrada=entrada||{};var partes=[];
+ if(entrada.texto)partes.push(entrada.texto);
+ var arq=entrada.arquivo||entrada.imagem||null;
+ if(arq){var ehImagem=/^image\//.test(arq.tipo||"")||/\.(png|jpe?g|gif|webp)$/i.test(arq.nome||"");
+  partes.push((ehImagem?"imagem":"arquivo")+" "+(arq.nome||"sem-nome")+
+   " tipo "+(arq.tipo||"desconhecido")+" tamanho "+(arq.tamanho||0)+" bytes");
+  if(arq.conteudoTexto)partes.push(String(arq.conteudoTexto).slice(0,4000));}
+ return {tipo:arq?(/image/.test(arq.tipo||"")?"imagem":"arquivo"):"texto",
+  texto:partes.join(" | ")||"entrada vazia",arquivo:arq};}
+function entradaLivre(entrada,opcoes){opcoes=opcoes||{};
+ var desc=descreverEntrada(entrada),texto=desc.texto;
+ var kod=M.binarioCamadas(texto);                 /* linguagem K-O.D */
+ var logica=M.logicaKBD(texto);                    /* K-B.D logicas */
+ var algoritmo=["reconhecer referencias e frequencias","transformar em linguagem K-O.D",
+  "K-B.D monta logicas/algoritmos","K-TP treina","compactar binario no ALFA",
+  "gerar em qualquer linguagem (dicionario K-O.D)","testar","postar no repositorio dono",
+  "todas acompanham pelo K-ONECTOR em todas as combinacoes"];
+ var cerebro=opcoes.cerebro||new M.CerebroAlfa();
+ var antes=cerebro.pensar(texto);
+ return M.executarIdeia(texto,{ia:opcoes.ia||logica.ia,cerebro:cerebro,postar:opcoes.postar})
+ .then(function(r){r.entradaLivre={tipo:desc.tipo,referencias:referencias(texto),
+   frequencia:frequencia(texto),algoritmoKBD:algoritmo,
+   alfaBinario:{raiz:kod.raiz.toString(2),camadas:kod.camadas.length,
+    confiancaAntes:Math.round(antes.confianca*1000)/1000},
+   ancora:ancora(r.ia,texto),combinacoes:contagemCombinacoes(opcoes.coisasPorIa)};
+  return r;});}
+M.combinacao=combinacao;M.contagemCombinacoes=contagemCombinacoes;
+M.gerarCombinacoes=gerarCombinacoes;M.referencias=referencias;
+M.frequencia=frequencia;M.ancora=ancora;M.entradaLivre=entradaLivre;
+if(typeof module!=="undefined")module.exports=M;
+})(typeof window!=="undefined"?window:globalThis);
+
+
+/* V143 ponte: qualquer coisa no chat executa (sem comando especifico),
+   em paralelo com a conversa, postando pelo korvil-genesis do cofre. */
+(function(){
+ if(window.__v143livre)return; window.__v143livre=1;
+ function cfg(){var c=null;try{c=JSON.parse(localStorage.getItem('korvil-kai-api')||'null');}catch(e){}
+  try{var p=window.KorvilApp||window.KorvilTelinha;if(p&&p.chavesSalvas){var sv=JSON.parse(p.chavesSalvas()||'null');if(sv&&(sv.genesis||sv.apis))c=sv;}}catch(e){}
+  return c||{};}
+ function b64u(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x);});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+ function headersGenesis(){var g=cfg().genesis;if(!g||!g.pem)return Promise.reject(new Error('korvil-genesis nao esta no cofre'));
+  var der=Uint8Array.from(atob(g.pem.replace(/-----[^-]+-----/g,'').replace(/\s/g,'')),function(c){return c.charCodeAt(0);});
+  var agora=Math.floor(Date.now()/1000);
+  var cab=b64u(new TextEncoder().encode(JSON.stringify({alg:'RS256',typ:'JWT'})));
+  var corpo=b64u(new TextEncoder().encode(JSON.stringify({iat:agora-60,exp:agora+540,iss:6335737})));
+  return crypto.subtle.importKey('pkcs8',der.buffer,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign'])
+   .then(function(k){return crypto.subtle.sign('RSASSA-PKCS1-v1_5',k,new TextEncoder().encode(cab+'.'+corpo));})
+   .then(function(sig){var hj={Authorization:'Bearer '+cab+'.'+corpo+'.'+b64u(sig),Accept:'application/vnd.github+json'};
+    return fetch('https://api.github.com/app/installations',{headers:hj}).then(function(r){return r.json();})
+    .then(function(l){var inst=(l||[]).filter(function(i){return i.account&&i.account.login==='korvil-app';})[0]||(l||[])[0];
+     if(!inst)throw new Error('sem instalacao korvil-genesis');
+     return fetch('https://api.github.com/app/installations/'+inst.id+'/access_tokens',{method:'POST',headers:hj});})
+    .then(function(r){return r.json();})
+    .then(function(t){if(!t.token)throw new Error('sem token korvil-genesis');
+     return {Authorization:'Bearer '+t.token,Accept:'application/vnd.github+json','Content-Type':'application/json'};});});}
+ function b64utf8(s){var bytes=new TextEncoder().encode(s),bin='';bytes.forEach(function(b){bin+=String.fromCharCode(b);});return btoa(bin);}
+ function postar(repo,caminho,conteudo,mensagem){
+  return headersGenesis().then(function(ht){
+   var url='https://api.github.com/repos/korvil-app/'+repo+'/contents/'+caminho;
+   return fetch(url,{headers:ht}).then(function(r){return r.ok?r.json():null;})
+   .then(function(atual){var corpo={message:mensagem,content:b64utf8(conteudo)};
+    if(atual&&atual.sha)corpo.sha=atual.sha;
+    return fetch(url,{method:'PUT',headers:ht,body:JSON.stringify(corpo)});})
+   .then(function(r){if(!r.ok)throw new Error('postar '+repo+' '+r.status);return r.json();});});}
+ window.KorvilEntradaLivre=function(entrada){
+  return window.KorvilMotorMestre.entradaLivre(entrada,{postar:postar});};
+ function bolha(texto){var msgs=document.getElementById('kaiMsgs');if(!msgs)return;
+  var d=document.createElement('div');d.className='kai-msg kai';
+  d.textContent=texto;msgs.appendChild(d);msgs.scrollTop=1e9;}
+ function executar(entrada){
+  window.KorvilEntradaLivre(entrada).then(function(r){
+   bolha('Executado, Criador: '+r.ia+' criou e postou em '+r.repo+'/'+r.caminho+
+    ' ('+r.entradaLivre.combinacoes.total.toLocaleString('pt-BR')+' combinacoes em cascata).');})
+  .catch(function(err){bolha('Entrada livre: '+(err&&err.message||err));});}
+ document.addEventListener('submit',function(e){
+  var form=e.target;if(!form||form.id!=='kaiForm')return;
+  var input=document.getElementById('kaiInput');
+  var texto=input?input.value.trim():'';if(!texto)return;
+  executar(texto); /* paralelo: conversa normal continua */
+ },true);
+ document.addEventListener('change',function(e){
+  var el=e.target;if(!el||el.type!=='file'||!el.files||!el.files.length)return;
+  Array.prototype.forEach.call(el.files,function(f){
+   executar({arquivo:{nome:f.name,tipo:f.type,tamanho:f.size}});});
+ },true);
+ document.addEventListener('drop',function(e){
+  if(!e.dataTransfer||!e.dataTransfer.files.length)return;
+  Array.prototype.forEach.call(e.dataTransfer.files,function(f){
+   executar({arquivo:{nome:f.name,tipo:f.type,tamanho:f.size}});});
+ },true);
+})();
+
+</script>
+</body></html>\n";}
 /* Clique fantasma em tempo real na copia (iframe isolado, sem
    script do site original): o cursor anda sozinho e clica. */
 function cliqueFantasmaNaCopia(cloneHtml,aoClicar){
@@ -4934,7 +5078,7 @@ if(typeof module!=="undefined")module.exports=api;
 })(typeof window!=="undefined"?window:globalThis);
 
 
-/* V142 ponte: cascata/clone/camera postando pelo korvil-genesis
+/* V143 ponte: cascata/clone/camera postando pelo korvil-genesis
    (chave so no cofre) e comandos no chat do Kai. */
 (function(){
  if(window.__v142cascata)return; window.__v142cascata=1;

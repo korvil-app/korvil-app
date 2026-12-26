@@ -183,3 +183,49 @@ def _clonar_seguro(endereco, buscar):
         return clonar_pagina(endereco, buscar=buscar)
     except Exception as e:
         return {"origem": endereco, "erro": str(e)}
+
+# V143 - codigo mestre no K-O.D: entrada livre + todas as combinacoes
+import math
+IAS_26 = ["KORVIL","K-ALMA","K-AFORTUNADO","K-TP","SISTEMA K","GENESIS",
+ "K-O.D","K-ONECTOR","ESTRUTUARIO","K-UANTUS","S.O.K","ALFA","K-LONE",
+ "K-O.R","K-B.D","K-ONVERSA","ARMAGEDOM","FORJA","K-OMFOME","K-A.I",
+ "K-EDITOR","ESCRITUARIO","APOCALIPSE","OMEGA","K.L","K-ARA"]
+
+def contagem_combinacoes(coisas_por_ia=None):
+    n = len(IAS_26)
+    por_camada = [{"camada": k, "rotulo": f"{n}x{k}",
+                   "combinacoes": math.comb(n, k)} for k in range(1, n + 1)]
+    total_ias = sum(c["combinacoes"] for c in por_camada)
+    dentro = sum(n * v for v in (coisas_por_ia or {}).values())
+    return {"ias": n, "por_camada": por_camada, "total_ias": total_ias,
+            "dentro_de_todas": dentro, "total": total_ias + dentro}
+
+def gerar_combinacoes(limite=1000):
+    from itertools import combinations
+    feitas = 0
+    for k in range(1, len(IAS_26) + 1):
+        for combo in combinations(IAS_26, k):
+            yield list(combo); feitas += 1
+            if feitas >= limite: return
+
+def entrada_livre(entrada, cerebro=None, postar=None):
+    """Qualquer coisa: texto, imagem ou qualquer arquivo -> K-O.D ->
+    K-B.D logicas -> K-TP treino -> ALFA binario -> gera/testa/posta."""
+    if isinstance(entrada, str):
+        texto, tipo = entrada, "texto"
+    else:
+        partes, arq = [], entrada.get("arquivo") or entrada.get("imagem")
+        if entrada.get("texto"): partes.append(entrada["texto"])
+        tipo = "texto"
+        if arq:
+            tipo = "imagem" if str(arq.get("tipo", "")).startswith("image/") else "arquivo"
+            partes.append(f"{tipo} {arq.get('nome','sem-nome')} tipo "
+                          f"{arq.get('tipo','desconhecido')} tamanho {arq.get('tamanho',0)} bytes")
+            if arq.get("conteudo_texto"): partes.append(str(arq["conteudo_texto"])[:4000])
+        texto = " | ".join(partes) or "entrada vazia"
+    r = executar_ideia(texto, cerebro=cerebro, postar=postar)
+    r["entrada_livre"] = {"tipo": tipo, "combinacoes": contagem_combinacoes(),
+        "algoritmo_kbd": ["reconhecer referencias e frequencias",
+         "linguagem K-O.D", "K-B.D logicas/algoritmos", "K-TP treina",
+         "compactar binario no ALFA", "gerar/testar/postar tempo real"]}
+    return r
