@@ -18,6 +18,20 @@ final class GestosKai{
  private static SharedPreferences p(Context c){return c.getSharedPreferences("gestos_v67",Context.MODE_PRIVATE);}
  static boolean ligado(Context c,String qual){return !Automacoes.soQuandoMandar(c)&&p(c).getBoolean(qual,true);} // V86: gesto nao age sozinho
  static String responder(Context c,String f){
+  if(f.contains("visao hud")||f.contains("holograma")
+   ||f.matches(".*\\bhud\\b.*")){
+   boolean on=!f.contains("desativa")&&!f.contains("desliga")
+    &&!f.contains("fecha");
+   p(c).edit().putBoolean("hud",on).apply();
+   if(on){
+    Intent i=new Intent(c,KorCameraActivity.class);
+    i.putExtra("hud",true);
+    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    try{c.startActivity(i);}catch(Exception ignorado){}
+   }
+   return "Visao HUD do K-O.R "+(on?"ligada":"desligada")
+    +", Criador: holograma azul neon transparente sobre a camera, sem atrapalhar a visao.";
+  }
   java.util.regex.Matcher cg=java.util.regex.Pattern.compile(
    "\\b(cgmov|cgm|cgc|cgf|cg|cv|maos|movimento)\\b").matcher(f);
   if(cg.find()&&(f.contains("ativa")||f.contains("liga")

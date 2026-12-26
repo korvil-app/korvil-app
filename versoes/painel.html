@@ -66,6 +66,29 @@ main{grid-template-columns:44px minmax(0,1fr) 32%}
 .kor-frame .kor-top{display:flex;align-items:center;gap:6px;margin-bottom:5px;color:#22c8f2;font-weight:900;font-size:12px}
 .kor-frame .kor-top img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .cfg-linha{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.kor-palco{position:relative}
+.kor-hud{position:absolute;inset:34px 8px 54px 58px;border:1px solid rgba(34,200,242,.75);
+ border-radius:14px;background:rgba(2,30,44,.28);color:#bffcff;padding:8px;font-size:11px;
+ pointer-events:none;text-shadow:0 0 6px rgba(34,200,242,.9);display:none;overflow:auto}
+.kor-hud.on{display:block}.kor-hud b{color:#22c8f2}
+.kor-icone{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #22c8f2;
+ background:#02141d;padding:0;cursor:grab;touch-action:none;z-index:6}
+.kor-icone img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
+.kor-cams{position:absolute;top:34px;left:52px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.kor-cams button{width:40px;height:40px;border-radius:8px;font-size:9px;padding:2px;
+ background:rgba(2,20,29,.85);border:1px solid #22c8f2;color:#bffcff}
+.kor-rail{position:absolute;top:34px;left:4px;bottom:54px;width:44px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:3px;z-index:5;scrollbar-width:none}
+.kor-rail.fechada{display:none}
+.kor-rail button{background:rgba(2,20,29,.8);border:1px solid var(--line);border-radius:9px;
+ padding:2px 0;font-size:6.5px;color:var(--muted)}
+.kor-rail img,.kor-rail svg{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+.kor-seta{position:absolute;top:34px;left:4px;z-index:7;width:22px;height:34px;padding:0;
+ background:rgba(2,20,29,.9);border:1px solid #22c8f2;color:#22c8f2;border-radius:8px}
+.kor-chamada{position:absolute;top:40%;right:0;z-index:7;display:none;writing-mode:vertical-rl;
+ background:#123a2a;border:1px solid #10c98d;color:#d8ffe9;border-radius:10px 0 0 10px;
+ padding:10px 5px;font-size:11px}
+.kor-chamada.on{display:block}
 .cfg-linha input,.cfg-linha select{background:#0b0d0f;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px;font-size:11px;min-width:0}
 @media(max-width:640px){main{grid-template-columns:38px minmax(0,1fr) 30%}}
 </style></head><body>
@@ -283,7 +306,8 @@ if(!estado.ias)estado=Core.estadoNovo();
 ["avisos","capturas"].forEach(function(k){if(!Array.isArray(estado[k]))estado[k]=[];});
 if(!estado.criacoes)estado.criacoes={};if(!estado.radar)estado.radar={ponto:null,limite:50,avisado:false};
 if(!estado.configuracoes)estado.configuracoes={};
-if(!estado.gestos)estado.gestos={cgm:false,cgmov:false,cgc:false,cgf:false,cv:false};if(estado.tema)document.body.style.background=estado.tema;
+if(!estado.gestos)estado.gestos={cgm:false,cgmov:false,cgc:false,cgf:false,cv:false};
+if(estado.hud==null)estado.hud=false;if(estado.tema)document.body.style.background=estado.tema;
 var ultimoPrompt=null;
 var params=new URLSearchParams(location.search);
 var atual=params.get("ia")||"korvil";
@@ -687,7 +711,69 @@ function pararCamera(silencioso){if(camRecorder&&camRecorder.state!=="inactive")
 function guardarCaptura(tipo,detalhe,dataUrl){
  estado.capturas.push({quando:Date.now(),tipo:tipo,detalhe:detalhe,dataUrl:dataUrl||""});
  if(estado.capturas.length>5)estado.capturas=estado.capturas.slice(-5);salvar();}
-function ativarCamera(facing){
+
+/* V160 camera do K-O.R: visao HUD (holograma azul neon transparente),
+   icone dele arrastavel com posicao salva, quadradinhos das cameras,
+   barra das IAs escondivel e bordinha de chamada. Honesto: camera de
+   outro aparelho so pareada/autorizada que o sistema expor; chamada
+   abre no aplicativo dela (bolha/PiP do proprio WhatsApp/Android). */
+function comandoHud(texto){
+ var t=" "+norm0(texto)+" ";
+ if(!/\b(hud|visao hud|holograma)\b/.test(t))return null;
+ if(/\b(desativa|desliga|fecha|esconde)\b/.test(t))return false;
+ if(/\b(ativa|liga|abre|mostra)\b/.test(t))return true;
+ return !estado.hud;}
+function aplicarHud(){
+ var hud=$("korHud");if(hud)hud.classList.toggle("on",!!estado.hud);
+ var info=$("korHudInfo");
+ if(info)info.innerHTML="<b>K-O.R · visão HUD</b><br>Gestos: "+
+  esc(estadoGestosTexto())+"<br>Ciclo "+estado.ciclos+" · fila "+
+  estado.fila.length+" · "+(navigator.onLine?"online":"offline")+
+  "<br>26 IAs juntas · K-ONVERSA voz · K-LONE ouvindo"+
+  "<br><span style='opacity:.75'>fala \"K-O.R, visão HUD\" para ligar/desligar</span>";}
+function alternarHud(ligar){
+ estado.hud=ligar==null?!estado.hud:!!ligar;salvar();aplicarHud();
+ msg("K-O.R","Visão HUD "+(estado.hud?"ligada":"desligada")+
+  " — holograma azul neon transparente sobre a câmera, sem atrapalhar a visão.");
+ return estado.hud;}
+function posicaoIconeKor(){
+ try{return JSON.parse(localStorage.getItem("korvil:kor-icone-pos"))||null;}
+ catch(e){return null;}}
+function salvarPosicaoIconeKor(x,y){
+ try{localStorage.setItem("korvil:kor-icone-pos",
+  JSON.stringify({x:x,y:y}));}catch(e){}}
+var chamadaAtual=null;
+function mostrarChamada(info){
+ chamadaAtual=info||{titulo:"Chamada",app:""};
+ var b=$("korChamada");if(!b)return false;
+ b.textContent="📞 "+(chamadaAtual.titulo||"Chamada")+" — tocar abre";
+ b.classList.add("on");return true;}
+function esconderChamada(){chamadaAtual=null;
+ var b=$("korChamada");if(b)b.classList.remove("on");}
+function listarCamerasKor(){
+ var caixa=$("korCams");if(!caixa)return Promise.resolve([]);
+ var contraria=camFacing==="environment"?"user":"environment";
+ var html="<button type='button' data-cam-facing='"+contraria+
+  "' title='câmera contrária'>🔄<br>"+(contraria==="user"?"frontal":"traseira")+"</button>";
+ caixa.innerHTML=html;
+ caixa.querySelectorAll("[data-cam-facing]").forEach(function(b){
+  b.addEventListener("click",function(){trocarCameraKor(b.dataset.camFacing);});});
+ if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)
+  return Promise.resolve([]);
+ return navigator.mediaDevices.enumerateDevices().then(function(devs){
+  var cams=devs.filter(function(d){return d.kind==="videoinput";});
+  cams.forEach(function(d,i){
+   var b=document.createElement("button");b.type="button";
+   b.title=d.label||("câmera "+(i+1));
+   b.innerHTML="📷<br>"+esc((d.label||("câmera "+(i+1))).slice(0,10));
+   b.addEventListener("click",function(){trocarCameraKor(null,d.deviceId);});
+   caixa.appendChild(b);});
+  return cams;}).catch(function(){return [];});}
+function trocarCameraKor(facing,deviceId){
+ if(camStream){camStream.getTracks().forEach(function(x){x.stop();});camStream=null;}
+ ativarCamera(facing||camFacing,deviceId);}
+
+function ativarCamera(facing,deviceId){
  if(facing)camFacing=facing;
  if(camStream){msg("K-O.R","Câmera já está ativa.");return;}
  if(window.KorvilApp&&KorvilApp.abrirCameraKor&&!facing){
@@ -695,14 +781,21 @@ function ativarCamera(facing){
    msg("K-O.R","Abrindo a câmera do K-O.R dentro do aplicativo, com a interface dele.");return;}catch(e){}}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
   msg("K-O.R","Este navegador/app não oferece câmera aqui. Abre pelo aplicativo no celular.");return;}
- navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false})
+ navigator.mediaDevices.getUserMedia({video:deviceId?{deviceId:{exact:deviceId}}:{facingMode:camFacing},audio:false})
  .then(function(stream){camStream=stream;atual="kor";marcarRail();
   $("render").innerHTML="<div class='kor-frame'><div class='kor-top'>"+
    (LOGOS_INDEX.kor?"<img alt='' src='"+LOGOS_INDEX.kor+"'>":"")+
    "K-O.R — câmera dele</div>"+
    "<div class='sub'>olhos abertos no aparelho · foto/vídeo curto salvam local na fila para lógica</div>"+
    "<div class='sub'>Gestos: "+esc(estadoGestosTexto())+" · fala \"K-O.R ativa CG\" ou \"ativa CGM/CGMov/CGC/CGF\" · standby = pronto ao chamar, indicador do aparelho visível</div>"+
-   "<video id='camVideo' autoplay playsinline muted></video>"+
+   "<div class='kor-palco'><video id='camVideo' autoplay playsinline muted></video>"+
+   "<button id='korSeta' class='kor-seta' type='button' title='IAs'>›</button>"+
+   "<nav id='korRail' class='kor-rail fechada' aria-label='IAs'></nav>"+
+   "<div id='korCams' class='kor-cams'></div>"+
+   "<div id='korHud' class='kor-hud'><div id='korHudInfo'></div></div>"+
+   "<button id='korChamada' class='kor-chamada' type='button'></button>"+
+   "<button id='korIcone' class='kor-icone' type='button' title='K-O.R — arrasta; toque liga/desliga o HUD'>"+
+   (LOGOS_INDEX.kor?"<img alt='K-O.R' src='"+LOGOS_INDEX.kor+"'>":"👁")+"</button></div>"+
    "<p><button id='btnFoto' type='button'>📸 Foto</button> "+
    "<button id='btnVideo' type='button'>🎥 Vídeo curto</button> "+
    "<button id='btnTrocarCam' type='button'>🔄 Frente/trás</button> "+
@@ -740,6 +833,41 @@ function ativarCamera(facing){
    var nova=camFacing==="environment"?"user":"environment";
    if(camStream){camStream.getTracks().forEach(function(x){x.stop();});camStream=null;}
    ativarCamera(nova);});
+  var rail=$("korRail");
+  iasNaOrdemDoIndex().forEach(function(ia){
+   var b=document.createElement("button");b.type="button";b.title=ia.name;
+   b.innerHTML=logoIa(ia)+esc(ia.name);
+   b.addEventListener("click",function(){pararCamera(true);selecionar(ia.id);});
+   rail.appendChild(b);});
+  $("korSeta").addEventListener("click",function(){
+   rail.classList.toggle("fechada");
+   $("korSeta").textContent=rail.classList.contains("fechada")?"›":"‹";});
+  listarCamerasKor();aplicarHud();
+  if(chamadaAtual)mostrarChamada(chamadaAtual);
+  $("korChamada").addEventListener("click",function(){
+   msg("K-ONVERSA","Abrindo a chamada no aplicativo dela — o Android/WhatsApp cuida da bolha/PiP; aqui na câmera fica a bordinha sem atrapalhar.");
+   if(chamadaAtual&&chamadaAtual.url)window.open(chamadaAtual.url,"_blank");
+   esconderChamada();});
+  var icone=$("korIcone"),palco=icone.parentNode,pos=posicaoIconeKor();
+  function porIcone(x,y){icone.style.left=x+"px";icone.style.top=y+"px";
+   icone.style.right="auto";icone.style.bottom="auto";}
+  if(pos)porIcone(pos.x,pos.y);
+  else{icone.style.right="8px";icone.style.bottom="8px";}
+  var arrastando=null;
+  icone.addEventListener("pointerdown",function(e){
+   arrastando={dx:e.clientX-icone.offsetLeft,dy:e.clientY-icone.offsetTop,mexeu:false};
+   icone.setPointerCapture(e.pointerId);});
+  icone.addEventListener("pointermove",function(e){
+   if(!arrastando)return;
+   var x=e.clientX-arrastando.dx,y=e.clientY-arrastando.dy;
+   if(Math.abs(x-icone.offsetLeft)+Math.abs(y-icone.offsetTop)>4)arrastando.mexeu=true;
+   porIcone(Math.max(0,Math.min(x,palco.clientWidth-46)),
+    Math.max(0,Math.min(y,palco.clientHeight-46)));});
+  icone.addEventListener("pointerup",function(){
+   if(!arrastando)return;
+   salvarPosicaoIconeKor(icone.offsetLeft,icone.offsetTop);
+   if(!arrastando.mexeu)alternarHud();
+   arrastando=null;});
   msg("K-O.R","Câmera ativada em tempo real. Estou vendo pela câmera do aparelho.");
  }).catch(function(e){msg("K-O.R","Não consegui abrir a câmera ("+e.name+"). Confere a permissão de câmera do app/navegador.");});}
 
@@ -795,6 +923,7 @@ function enviar(texto,origem,silencioso){
   if(registrarCriacao(dona.id,criaCmd[1].trim()))
    msg(dona.name,"Criação nova dentro de mim, no meu botão e aqui: "+criaCmd[1].trim());}
  var cmdGesto=comandoGesto(texto);if(cmdGesto)ativarGestos(cmdGesto);
+ var cmdHud=comandoHud(texto);if(cmdHud!=null)alternarHud(cmdHud);
  var cmdCam=Core.comandoCamera(texto);
  if(cmdCam==="ligar")setTimeout(ativarCamera,50);
  if(cmdCam==="desligar")pararCamera();
@@ -806,7 +935,9 @@ function enviar(texto,origem,silencioso){
  if(norm.indexOf("liga")>=0&&norm.indexOf("automat")>=0)estado.auto=true;
  var r=Core.evoluir(estado,texto,origem||"manual");salvar();
  if(achada)atual=achada.id;
- render(r.saidas);carregarArvore();
+ /* V160: comando HUD com a camera aberta nao derruba a camera */
+ if(!(camStream&&cmdHud!=null)){render(r.saidas);carregarArvore();}
+ else aplicarHud();
  registrarAviso(Core.avisoEvolucao(r.saidas,estado.ciclos),origem==="voz");
  msg("Kai","GENESIS fez o prompt e todas as 26 reconheceram e evoluíram juntas (ciclo "+estado.ciclos+"). "+
   (navigator.onLine?"Enviando ao repositório…":"Offline: pacote pronto guardado, envia quando voltar a internet."));
@@ -888,6 +1019,6 @@ setInterval(function(){if(navigator.onLine&&!document.hidden)carregarArvore();},
 catchUp();selecionar(atual);
 msg("Kai","Chat único ligado. Fala no 🎙 que o K-LONE transcreve em tempo real, o GENESIS faz o prompt e todas evoluem juntas. Fala \"KOR, ativar a câmera\" para os olhos abrirem.");
 window.__korvilPainel={estado:function(){return estado;},enviar:enviar,selecionar:selecionar,
- atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto};
+ atual:function(){return atual;},tentarSync:tentarSync,ativarCamera:ativarCamera,pararCamera:pararCamera,criacoesDe:criacoesDe,registrarCriacao:registrarCriacao,distanciaM:distanciaM,configuracoesDe:configuracoesDe,criarConfiguracao:criarConfiguracao,logoIa:logoIa,comandoGesto:comandoGesto,ativarGestos:ativarGestos,estadoGestosTexto:estadoGestosTexto,comandoHud:comandoHud,alternarHud:alternarHud,mostrarChamada:mostrarChamada,listarCamerasKor:listarCamerasKor,posicaoIconeKor:posicaoIconeKor,salvarPosicaoIconeKor:salvarPosicaoIconeKor};
 })();
 </script></body></html>

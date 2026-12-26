@@ -19,6 +19,14 @@ import java.util.List;
  */
 public class KaiNotificacoesService extends NotificationListenerService {
     static volatile KaiNotificacoesService instancia;
+    // V160: ultima chamada (ex.: videochamada WhatsApp) para a
+    // bordinha na camera do K-O.R. Tocar abre o aplicativo da
+    // chamada (bolha/PiP sao do Android/WhatsApp, nao fingimos
+    // atender dentro da camera).
+    static volatile String chamadaTitulo;
+    static volatile String chamadaPacote;
+    static volatile long chamadaQuando;
+    static volatile android.app.PendingIntent chamadaIntent;
 
     @Override
     public void onListenerConnected() {
@@ -38,6 +46,17 @@ public class KaiNotificacoesService extends NotificationListenerService {
             texto = ((titulo == null ? "" : titulo) + " "
                     + (corpo == null ? "" : corpo)).trim();
         } catch (Exception ignorado) { }
+        String baixa = texto.toLowerCase(java.util.Locale.ROOT);
+        if (Notification.CATEGORY_CALL.equals(
+                n.getNotification().category)
+                || baixa.contains("chamada")
+                || baixa.contains("ligando")
+                || baixa.contains("videochamada")) {
+            chamadaTitulo = texto.isEmpty() ? "Chamada" : texto;
+            chamadaPacote = n.getPackageName();
+            chamadaQuando = System.currentTimeMillis();
+            chamadaIntent = n.getNotification().contentIntent;
+        }
         Automacoes.disparar(this, "notificacao recebida", texto);
         if (Automacoes.ajuste(this, "ler_mensagens", false)
                 && !texto.isEmpty()) {

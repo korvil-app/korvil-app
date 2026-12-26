@@ -74,6 +74,12 @@ public class KorCameraActivity extends Activity {
     private HandlerThread fio;
     private Handler agenda;
     private boolean faceDetect;
+    private TextView hud;
+    private ImageView iconeKor;
+    private LinearLayout railIas;
+    private LinearLayout camsCaixa;
+    private Button bordinhaChamada;
+    private String idForcado;
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
@@ -123,6 +129,159 @@ public class KorCameraActivity extends Activity {
                 FrameLayout.LayoutParams.WRAP_CONTENT);
         lpB.gravity = Gravity.BOTTOM;
         raiz.addView(botoes, lpB);
+        // V160: barra das IAs a esquerda, escondível pela setinha.
+        railIas = new LinearLayout(this);
+        railIas.setOrientation(LinearLayout.VERTICAL);
+        railIas.setVisibility(android.view.View.GONE);
+        android.widget.ScrollView rolagemRail =
+                new android.widget.ScrollView(this);
+        rolagemRail.addView(railIas);
+        FrameLayout.LayoutParams lpRail = new FrameLayout.LayoutParams(
+                Ui.dp(this, 64), FrameLayout.LayoutParams.MATCH_PARENT);
+        lpRail.gravity = Gravity.START;
+        lpRail.topMargin = Ui.dp(this, 44);
+        lpRail.bottomMargin = Ui.dp(this, 64);
+        raiz.addView(rolagemRail, lpRail);
+        for (IasNativas.Ia ia : IasNativas.TODAS) {
+            Button b = new Button(this);
+            b.setText(ia.nome);
+            b.setTextSize(8);
+            b.setTextColor(0xFFBFEFFF);
+            b.setBackgroundColor(0xCC02141D);
+            try {
+                android.graphics.drawable.Drawable d =
+                        getDrawable(ia.icone);
+                if (d != null) {
+                    d.setBounds(0, 0, Ui.dp(this, 24), Ui.dp(this, 24));
+                    b.setCompoundDrawables(null, d, null, null);
+                }
+            } catch (Exception ignorado) { }
+            final String nomeIa = ia.nome;
+            b.setOnClickListener(v -> startActivity(
+                    IasNativas.intentAbrir(this, nomeIa)));
+            railIas.addView(b);
+        }
+        Button seta = botao("›", v -> {
+            boolean mostrar = railIas.getVisibility()
+                    != android.view.View.VISIBLE;
+            railIas.setVisibility(mostrar
+                    ? android.view.View.VISIBLE
+                    : android.view.View.GONE);
+            ((Button) v).setText(mostrar ? "‹" : "›");
+        });
+        FrameLayout.LayoutParams lpSeta = new FrameLayout.LayoutParams(
+                Ui.dp(this, 28), Ui.dp(this, 44));
+        lpSeta.gravity = Gravity.TOP | Gravity.START;
+        lpSeta.topMargin = Ui.dp(this, 44);
+        raiz.addView(seta, lpSeta);
+        // Quadradinhos das cameras do aparelho (contraria + lista).
+        camsCaixa = new LinearLayout(this);
+        camsCaixa.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout.LayoutParams lpCams = new FrameLayout.LayoutParams(
+                Ui.dp(this, 56), FrameLayout.LayoutParams.WRAP_CONTENT);
+        lpCams.gravity = Gravity.TOP | Gravity.START;
+        lpCams.leftMargin = Ui.dp(this, 70);
+        lpCams.topMargin = Ui.dp(this, 44);
+        raiz.addView(camsCaixa, lpCams);
+        montarQuadradinhosCameras();
+        // Visao HUD: holograma azul neon transparente.
+        hud = new TextView(this);
+        hud.setTextColor(0xFFBFFCFF);
+        hud.setTextSize(12);
+        hud.setBackgroundColor(0x3322C8F2);
+        hud.setPadding(Ui.dp(this, 10), Ui.dp(this, 10),
+                Ui.dp(this, 10), Ui.dp(this, 10));
+        hud.setVisibility(android.view.View.GONE);
+        FrameLayout.LayoutParams lpHud = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT);
+        lpHud.gravity = Gravity.TOP;
+        lpHud.leftMargin = Ui.dp(this, 134);
+        lpHud.rightMargin = Ui.dp(this, 12);
+        lpHud.topMargin = Ui.dp(this, 44);
+        raiz.addView(hud, lpHud);
+        if (getIntent() != null
+                && getIntent().getBooleanExtra("hud", false)) {
+            alternarHud(true);
+        }
+        // Bordinha de chamada a direita (abre o app da chamada).
+        bordinhaChamada = botao("📞 chamada", v -> {
+            try {
+                if (KaiNotificacoesService.chamadaIntent != null) {
+                    KaiNotificacoesService.chamadaIntent.send();
+                }
+            } catch (Exception ignorado) { }
+            bordinhaChamada.setVisibility(android.view.View.GONE);
+        });
+        bordinhaChamada.setVisibility(android.view.View.GONE);
+        FrameLayout.LayoutParams lpChamada =
+                new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT);
+        lpChamada.gravity = Gravity.END | Gravity.CENTER_VERTICAL;
+        raiz.addView(bordinhaChamada, lpChamada);
+        // Icone do K-O.R arrastavel, padrao canto inferior direito,
+        // posicao salva; toque liga/desliga o HUD.
+        iconeKor = new ImageView(this);
+        iconeKor.setImageResource(R.drawable.ia_kor);
+        iconeKor.setBackgroundColor(0xCC02141D);
+        FrameLayout.LayoutParams lpIcone = new FrameLayout.LayoutParams(
+                Ui.dp(this, 52), Ui.dp(this, 52));
+        android.content.SharedPreferences prefsIcone =
+                getSharedPreferences("kor_camera", MODE_PRIVATE);
+        int posX = prefsIcone.getInt("icone_x", -1);
+        int posY = prefsIcone.getInt("icone_y", -1);
+        if (posX >= 0 && posY >= 0) {
+            lpIcone.gravity = Gravity.TOP | Gravity.START;
+            lpIcone.leftMargin = posX;
+            lpIcone.topMargin = posY;
+        } else {
+            lpIcone.gravity = Gravity.BOTTOM | Gravity.END;
+            lpIcone.rightMargin = Ui.dp(this, 10);
+            lpIcone.bottomMargin = Ui.dp(this, 70);
+        }
+        raiz.addView(iconeKor, lpIcone);
+        final float[] toque = new float[4];
+        iconeKor.setOnTouchListener((v, e) -> {
+            FrameLayout.LayoutParams lp =
+                    (FrameLayout.LayoutParams) v.getLayoutParams();
+            if (e.getAction() == android.view.MotionEvent.ACTION_DOWN) {
+                toque[0] = e.getRawX() - lp.leftMargin;
+                toque[1] = e.getRawY() - lp.topMargin;
+                toque[2] = e.getRawX();
+                toque[3] = e.getRawY();
+                lp.gravity = Gravity.TOP | Gravity.START;
+                if (lp.leftMargin == 0 && lp.topMargin == 0) {
+                    lp.leftMargin = v.getLeft();
+                    lp.topMargin = v.getTop();
+                    toque[0] = e.getRawX() - lp.leftMargin;
+                    toque[1] = e.getRawY() - lp.topMargin;
+                }
+                return true;
+            }
+            if (e.getAction() == android.view.MotionEvent.ACTION_MOVE) {
+                lp.leftMargin = Math.max(0,
+                        (int) (e.getRawX() - toque[0]));
+                lp.topMargin = Math.max(0,
+                        (int) (e.getRawY() - toque[1]));
+                v.setLayoutParams(lp);
+                return true;
+            }
+            if (e.getAction() == android.view.MotionEvent.ACTION_UP) {
+                getSharedPreferences("kor_camera", MODE_PRIVATE)
+                        .edit()
+                        .putInt("icone_x", lp.leftMargin)
+                        .putInt("icone_y", lp.topMargin)
+                        .apply();
+                if (Math.abs(e.getRawX() - toque[2])
+                        + Math.abs(e.getRawY() - toque[3]) < 12) {
+                    alternarHud(hud.getVisibility()
+                            != android.view.View.VISIBLE);
+                }
+                return true;
+            }
+            return false;
+        });
         setContentView(raiz);
         previa.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             @Override public void onSurfaceTextureAvailable(
@@ -133,6 +292,68 @@ public class KorCameraActivity extends Activity {
                     SurfaceTexture s) { fecharCamera(); return true; }
             @Override public void onSurfaceTextureUpdated(SurfaceTexture s) { }
         });
+    }
+
+    private void alternarHud(boolean ligar) {
+        if (hud == null) return;
+        hud.setVisibility(ligar ? android.view.View.VISIBLE
+                : android.view.View.GONE);
+        if (ligar) {
+            hud.setText("K-O.R · visão HUD\n"
+                    + GestosKai.estadoGrupos(this)
+                    + "\n26 IAs juntas · K-ONVERSA voz · K-LONE ouvindo"
+                    + "\nfala \"K-O.R, visão HUD\" para ligar/desligar");
+        }
+        getSharedPreferences("gestos_v67", MODE_PRIVATE).edit()
+                .putBoolean("hud", ligar).apply();
+    }
+
+    /** Quadradinhos: camera contraria + cameras que o aparelho expoe.
+     *  Camera de outro aparelho so pareada/autorizada que o sistema
+     *  expor (Bluetooth/Wi-Fi com permissao dele); nada de invadir. */
+    private void montarQuadradinhosCameras() {
+        if (camsCaixa == null) return;
+        camsCaixa.removeAllViews();
+        Button contraria = botao(frente ? "traseira" : "frontal", v -> {
+            idForcado = null;
+            trocarLente();
+            montarQuadradinhosCameras();
+        });
+        contraria.setTextSize(9);
+        camsCaixa.addView(contraria);
+        try {
+            CameraManager cm = (CameraManager)
+                    getSystemService(CAMERA_SERVICE);
+            for (String id : cm.getCameraIdList()) {
+                Integer lente = cm.getCameraCharacteristics(id)
+                        .get(CameraCharacteristics.LENS_FACING);
+                String rotulo = "cam " + id
+                        + (lente != null && lente
+                                == CameraCharacteristics.LENS_FACING_FRONT
+                                ? " frontal" : " traseira");
+                final String idCam = id;
+                Button b = botao(rotulo, v -> {
+                    idForcado = idCam;
+                    fecharCamera();
+                    abrirCamera();
+                });
+                b.setTextSize(9);
+                camsCaixa.addView(b);
+            }
+        } catch (Exception ignorado) { }
+    }
+
+    private void verificarChamada() {
+        if (bordinhaChamada == null) return;
+        long quando = KaiNotificacoesService.chamadaQuando;
+        if (quando > 0
+                && System.currentTimeMillis() - quando < 120000) {
+            bordinhaChamada.setText("📞 "
+                    + (KaiNotificacoesService.chamadaTitulo == null
+                            ? "chamada"
+                            : KaiNotificacoesService.chamadaTitulo));
+            bordinhaChamada.setVisibility(android.view.View.VISIBLE);
+        }
     }
 
     private Button botao(String texto, android.view.View.OnClickListener acao) {
@@ -194,6 +415,7 @@ public class KorCameraActivity extends Activity {
                 if (lente != null && lente == quer) { escolhida = id; break; }
                 if (escolhida == null) escolhida = id;
             }
+            if (idForcado != null) escolhida = idForcado;
             if (escolhida == null) {
                 Toast.makeText(this, "Nenhuma câmera neste aparelho.",
                         Toast.LENGTH_LONG).show();
@@ -447,6 +669,7 @@ public class KorCameraActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        verificarChamada();
         if (previa != null && previa.isAvailable() && camera == null
                 && checkSelfPermission(Manifest.permission.CAMERA)
                         == PackageManager.PERMISSION_GRANTED) {
