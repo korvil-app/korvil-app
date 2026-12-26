@@ -24,4 +24,15 @@
             android:targetClass="br.com.korvil.kl.telinha.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
+    <shortcut
+        android:shortcutId="camera_kor"
+        android:enabled="true"
+        android:icon="@drawable/ia_kor"
+        android:shortcutShortLabel="@string/atalho_camera_kor"
+        android:shortcutLongLabel="@string/atalho_camera_kor_longo">
+        <intent
+            android:action="android.media.action.STILL_IMAGE_CAMERA"
+            android:targetPackage="br.com.korvil.kl.telinha"
+            android:targetClass="br.com.korvil.kl.telinha.KorCameraActivity" />
+    </shortcut>
 </shortcuts>

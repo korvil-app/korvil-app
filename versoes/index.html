@@ -5261,6 +5261,7 @@ document.addEventListener('click',function(e){
   "K-OMFOME":"komfome","K-A.I":"kai","K-EDITOR":"keditor","ESCRITUARIO":"escrituario",
   "APOCALIPSE":"apocalipse","OMEGA":"omega","K.L":"kl","K-ARA":"kara"};
  var atual = 'KORVIL';
+ var reescrevendoTopo = false; /* V160: trava do observer */
  var menu = document.getElementById('korvilMenuIa');
  var titulo = document.getElementById('korvilMenuIaTitulo');
  var secao = document.getElementById('korvilPainelIa');
@@ -5273,9 +5274,14 @@ document.addEventListener('click',function(e){
       topo sozinho: troca aqui usando a logo real do icone da IA */
    /* V157: topo sempre KORVIL; a IA clicada so muda o painel/estrutura */
    if(logo && nomeDoTopo() !== 'KORVIL'){
+     /* V160: sem a trava, o MutationObserver lia a propria reescrita
+        do topo (KORVIL) e desfazia a IA clicada fora de Configuracoes,
+        abrindo Painel/Configuracoes sempre no KORVIL. */
+     reescrevendoTopo = true;
      var n2 = logo.querySelector('.name'); if(n2) n2.textContent = 'KORVIL';
      logo.setAttribute('aria-label', 'KORVIL — voltar para a home de KORVIL');
      logo.setAttribute('title', 'Voltar para a home de KORVIL');
+     setTimeout(function(){ reescrevendoTopo = false; }, 0);
    }
    if(nome === atual) return;
    atual = nome; fecharMenu();
@@ -5289,7 +5295,7 @@ document.addEventListener('click',function(e){
    return (logo.getAttribute('aria-label')||'').split('—')[0].trim();
  }
  if(logo && window.MutationObserver){
-   new MutationObserver(function(){ definirAtual(nomeDoTopo()); })
+   new MutationObserver(function(){ if(reescrevendoTopo) return; definirAtual(nomeDoTopo()); })
      .observe(logo, {childList:true, subtree:true, characterData:true});
  }
  /* em modo Configuracoes quem recebe o clique na lateral e o V139:

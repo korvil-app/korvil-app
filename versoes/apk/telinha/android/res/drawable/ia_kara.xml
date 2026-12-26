@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V160: icone do botao (tile) da IA com forma propria distinta na cor
+     oficial dela (mesma do painel/index). O Android tinge o icone do
+     tile de uma cor so, entao a forma e o que diferencia cada IA.
+     Simbolo o mais fiel possivel ao do index/logo; sem inventar logo
+     onde nao ha logo real. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#22C8F2"
+        android:strokeWidth="1.9" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M12,3l7,2.8V12c0,4.4 -3,7.4 -7,9c-4,-1.6 -7,-4.6 -7,-9V5.8z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#22C8F2"
+        android:strokeWidth="1.9" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M12,7v9M8.5,10h7"/>
+</vector>

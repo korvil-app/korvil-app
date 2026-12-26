@@ -59,27 +59,27 @@ final class IasNativas {
         new Ia("K-AFORTUNADO","Empreendedorismo e finanças","Pagamentos / carteira",new String[]{"android.settings.NFC_PAYMENT_SETTINGS","android.settings.NFC_SETTINGS"},R.drawable.ia_kafortunado,TileKafortunado.class),
         new Ia("K-TP","Fitness e performance total","Saúde / atividade",new String[]{"android.settings.HEALTH_CONNECT_SETTINGS","android.settings.LOCATION_SOURCE_SETTINGS"},R.drawable.ia_ktp,TileKtp.class),
         new Ia("SISTEMA K","Serviços, sistema e tecnologia","Sistema / sobre o aparelho",new String[]{"android.settings.DEVICE_INFO_SETTINGS","android.settings.SETTINGS"},R.drawable.ia_sistema_k,TileSistemaK.class),
-        new Ia("GENESIS","Criação e prompts","Aplicativos",new String[]{"android.settings.MANAGE_APPLICATIONS_SETTINGS"},R.drawable.ic_korvil_simbolo,TileGenesis.class),
+        new Ia("GENESIS","Criação e prompts","Aplicativos",new String[]{"android.settings.MANAGE_APPLICATIONS_SETTINGS"},R.drawable.ia_genesis,TileGenesis.class),
         new Ia("K-O.D","Linguagem K","Teclado e idiomas",new String[]{"android.settings.INPUT_METHOD_SETTINGS"},R.drawable.ia_kod,TileKod.class),
-        new Ia("K-ONECTOR","Conexões","Rede e conexões",new String[]{"android.settings.WIRELESS_SETTINGS"},R.drawable.ic_korvil_simbolo,TileKonector.class),
+        new Ia("K-ONECTOR","Conexões","Rede e conexões",new String[]{"android.settings.WIRELESS_SETTINGS"},R.drawable.ia_konector,TileKonector.class),
         new Ia("ESTRUTUARIO","Esqueleto e armazenamento","Armazenamento",new String[]{"android.settings.INTERNAL_STORAGE_SETTINGS"},R.drawable.ia_estrutuario,TileEstrutuario.class),
-        new Ia("K-UANTUS","Fluxo e parte financeira","Rede móvel e dados",new String[]{"android.settings.DATA_ROAMING_SETTINGS","android.settings.WIRELESS_SETTINGS"},R.drawable.ic_korvil_simbolo,TileKuantus.class),
+        new Ia("K-UANTUS","Fluxo e parte financeira","Rede móvel e dados",new String[]{"android.settings.DATA_ROAMING_SETTINGS","android.settings.WIRELESS_SETTINGS"},R.drawable.ia_kuantus,TileKuantus.class),
         new Ia("S.O.K","Sistema operacional KORVIL","Sistema",new String[]{"android.settings.DEVICE_INFO_SETTINGS"},R.drawable.ia_sok,TileSok.class),
         new Ia("ALFA","Cabeça, cérebro, memória e conhecimento","Privacidade e acesso de uso",new String[]{"android.settings.USAGE_ACCESS_SETTINGS","android.settings.PRIVACY_SETTINGS"},R.drawable.ia_alfa,TileAlfa.class),
         new Ia("K-LONE","Clone e ouvidos","Wi-Fi e internet",new String[]{"android.settings.WIFI_SETTINGS"},R.drawable.ia_klone,TileKlone.class),
         new Ia("K-O.R","Olhos, câmera e scanner","Tela e câmera",new String[]{"android.settings.DISPLAY_SETTINGS","android.settings.PRIVACY_SETTINGS"},R.drawable.ia_kor,TileKor.class),
         new Ia("K-B.D","Banco de dados e lógicas","Senhas e preenchimento",new String[]{"android.settings.AUTOFILL_SETTINGS","android.settings.PRIVACY_SETTINGS"},R.drawable.ia_kbd,TileKbd.class),
         new Ia("K-ONVERSA","Boca, voz, som e áudio","Som e vibração",new String[]{"android.settings.SOUND_SETTINGS"},R.drawable.ia_konversa,TileKonversa.class),
-        new Ia("ARMAGEDOM","Coração vigia, alarmes e avisos","Notificações e alarmes",new String[]{"android.settings.NOTIFICATION_SETTINGS"},R.drawable.ic_korvil_simbolo,TileArmagedom.class),
+        new Ia("ARMAGEDOM","Coração vigia, alarmes e avisos","Notificações e alarmes",new String[]{"android.settings.NOTIFICATION_SETTINGS"},R.drawable.ia_armagedom,TileArmagedom.class),
         new Ia("FORJA","Núcleo gerador e ferramentas","Opções de tecnologia",new String[]{"android.settings.APPLICATION_DEVELOPMENT_SETTINGS","android.settings.MANAGE_APPLICATIONS_SETTINGS"},R.drawable.ia_forja,TileForja.class),
         new Ia("K-OMFOME","Comida e nutrição","Localização (perto de você)",new String[]{"android.settings.LOCATION_SOURCE_SETTINGS"},R.drawable.ia_komfome,TileKomfome.class),
-        new Ia("K-A.I","Arquiteto, usa todas","Assistente e entrada de voz",new String[]{"android.settings.VOICE_INPUT_SETTINGS","android.settings.SETTINGS"},R.drawable.ia_kai,TileKai.class),
+        new Ia("K-A.I","Arquiteto, usa todas","Assistente e entrada de voz",new String[]{"android.settings.VOICE_INPUT_SETTINGS","android.settings.SETTINGS"},R.drawable.kai,TileKai.class),
         new Ia("K-EDITOR","Mãos, edição visual e escrita","Tela",new String[]{"android.settings.DISPLAY_SETTINGS"},R.drawable.ia_keditor,TileKeditor.class),
         new Ia("ESCRITUARIO","Livro A-Z, histórico e calendário","Data, hora e calendário",new String[]{"android.settings.DATE_SETTINGS"},R.drawable.ia_escrituario,TileEscrituario.class),
-        new Ia("APOCALIPSE","Movimentar e acelerar","Bateria e desempenho",new String[]{"android.settings.BATTERY_SAVER_SETTINGS","android.settings.SETTINGS"},R.drawable.ic_korvil_simbolo,TileApocalipse.class),
+        new Ia("APOCALIPSE","Movimentar e acelerar","Bateria e desempenho",new String[]{"android.settings.BATTERY_SAVER_SETTINGS","android.settings.SETTINGS"},R.drawable.ia_apocalipse,TileApocalipse.class),
         new Ia("OMEGA","Finalizar, caminhar e viajar","Localização",new String[]{"android.settings.LOCATION_SOURCE_SETTINGS"},R.drawable.ia_omega,TileOmega.class),
         new Ia("K.L","Loja e vendas","Pagamentos",new String[]{"android.settings.NFC_PAYMENT_SETTINGS","android.settings.NFC_SETTINGS"},R.drawable.ia_kl,TileKl.class),
-        new Ia("K-ARA","Corpo com armadura","Segurança",new String[]{"android.settings.SECURITY_SETTINGS"},R.drawable.ic_frente,TileKara.class),
+        new Ia("K-ARA","Corpo com armadura","Segurança",new String[]{"android.settings.SECURITY_SETTINGS"},R.drawable.ia_kara,TileKara.class),
     };
 
     static Ia porNome(String nome) {
@@ -293,6 +293,21 @@ final class IasNativas {
     }
     public static class TileKor extends IaTile {
         @Override String ia() { return "K-O.R"; }
+        // V160: botao do K-O.R abre direto a camera dele.
+        @Override public void onClick() {
+            AlfaAprendizado.registrar(this, "botao_topo_camera_kor",
+                    "K-O.R");
+            Intent abrir = new Intent(this, KorCameraActivity.class);
+            abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (Build.VERSION.SDK_INT >= 34) {
+                PendingIntent pi = PendingIntent.getActivity(this,
+                        1601, abrir, PendingIntent.FLAG_UPDATE_CURRENT
+                                | PendingIntent.FLAG_IMMUTABLE);
+                startActivityAndCollapse(pi);
+            } else {
+                startActivityAndCollapse(abrir);
+            }
+        }
     }
     public static class TileKbd extends IaTile {
         @Override String ia() { return "K-B.D"; }

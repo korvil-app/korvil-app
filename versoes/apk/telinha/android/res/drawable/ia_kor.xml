@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- V159: simbolo do botao nativo na cor oficial da IA (mesma cor do
-     painel/index). Onde ha logo em imagem no repo (KORVIL/Kai/corvo),
-     ela continua sendo usada; aqui e o substituto assumido. -->
+<!-- V160: icone do botao (tile) da IA com forma propria distinta na cor
+     oficial dela (mesma do painel/index). O Android tinge o icone do
+     tile de uma cor so, entao a forma e o que diferencia cada IA.
+     Simbolo o mais fiel possivel ao do index/logo; sem inventar logo
+     onde nao ha logo real. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#22C8F2"
-        android:pathData="M12,2 L21,7 L21,17 L12,22 L3,17 L3,7 Z M12,6.5 L17.5,9.5 L17.5,14.5 L12,17.5 L6.5,14.5 L6.5,9.5 Z"/>
-    <path android:fillColor="#22C8F2"
-        android:pathData="M12,9.2 a2.8,2.8 0 1,0 0.01,0 Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#22C8F2"
+        android:strokeWidth="1.9" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M2.5,12S6,6 12,6s9.5,6 9.5,6s-3.5,6 -9.5,6S2.5,12 2.5,12z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#22C8F2"
+        android:strokeWidth="1.9" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:pathData="M12,12m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0"/>
 </vector>

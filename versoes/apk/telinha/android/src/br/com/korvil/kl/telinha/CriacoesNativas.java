@@ -20,6 +20,20 @@ final class CriacoesNativas {
 
     static String slug(String nome) {
         if (nome == null) return "kai";
+        // V160: registrar por slug funciona (slug entra, slug fica).
+        String direto = nome.trim().toLowerCase(java.util.Locale.ROOT);
+        switch (direto) {
+            case "korvil": case "kalma": case "kafortunado":
+            case "ktp": case "sistemak": case "genesis": case "kod":
+            case "konector": case "estrutuario": case "kuantus":
+            case "sok": case "alfa": case "klone": case "kor":
+            case "kbd": case "konversa": case "armagedom":
+            case "forja": case "komfome": case "kai":
+            case "keditor": case "escrituario": case "apocalipse":
+            case "omega": case "kl": case "kara":
+                return direto;
+            default: break;
+        }
         switch (nome.trim().toUpperCase(java.util.Locale.ROOT)) {
             case "KORVIL": return "korvil";
             case "K-ALMA": return "kalma";
@@ -53,9 +67,9 @@ final class CriacoesNativas {
 
     private static String padrao(String slug) {
         switch (slug) {
-            case "kor": return "Reconhecimento facial (camera do K-O.R, deteccao real do aparelho quando houver)";
+            case "kor": return "Camera do K-O.R (interface dele, frente/tras, foto/video, reconhecimento facial quando o aparelho oferece)\nComandos de gesto CG (CGM maos, CGMov movimento, CGC corporal, CGF facial) com voz do K-ONVERSA e K-LONE ouvindo";
             case "armagedom": return "Radar de distancia (avisa ao chegar perto, com permissao de localizacao/Bluetooth)";
-            case "keditor": return "Papel de parede e cor do celular (permissao na hora de aplicar)";
+            case "keditor": return "Papel de parede cor/imagem e cores do painel persistindo (permissao na hora de aplicar)";
             case "konector": return "Wi-Fi e Bluetooth em tela propria do K-ONECTOR (estado real, permissao na hora)";
             case "kai": return "Botoes de todas as IAs no menu de cima";
             default: return "";

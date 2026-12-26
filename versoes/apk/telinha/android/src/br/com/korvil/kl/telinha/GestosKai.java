@@ -18,6 +18,15 @@ final class GestosKai{
  private static SharedPreferences p(Context c){return c.getSharedPreferences("gestos_v67",Context.MODE_PRIVATE);}
  static boolean ligado(Context c,String qual){return !Automacoes.soQuandoMandar(c)&&p(c).getBoolean(qual,true);} // V86: gesto nao age sozinho
  static String responder(Context c,String f){
+  java.util.regex.Matcher cg=java.util.regex.Pattern.compile(
+   "\\b(cgmov|cgm|cgc|cgf|cg|cv|maos|movimento)\\b").matcher(f);
+  if(cg.find()&&(f.contains("ativa")||f.contains("liga")
+   ||f.contains("desativa")||f.contains("desliga"))){
+   String grupo=cg.group(1);
+   if(f.contains("desativa")||f.contains("desliga"))
+    grupo="desativa "+grupo;
+   return ativarGrupo(c,grupo);
+  }
   if(!f.contains("gesto")&&!f.contains("acenar")&&!f.contains("mao")&&!f.contains("rosto")&&!f.contains("facial")&&!f.contains("corporal"))return null;
   boolean cam=c.checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED;
   boolean mic=c.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED;
@@ -40,6 +49,47 @@ final class GestosKai{
    +"; câmera "+(cam?"liberada":"SEM permissão")+", microfone "+(mic?"liberado":"SEM permissão")
    +"; rosto "+(rostoPresente?"presente":"não visto")+", último gesto: "+ultimo
    +". Acena a mão pra me chamar, mão direita/esquerda rola a tela, cabeça sim confirma, não cancela.";
+ }
+
+ // V160: grupos CG do K-O.R. CG = todos + voz do K-ONVERSA (CV) com
+ // K-LONE ouvindo; CGM = maos; CGMov = movimento (nome separado para
+ // nao colidir com CGM); CGC = corporal; CGF = facial. Standby
+ // honesto: pronto para ativar ao chamar; camera/microfone so ligam
+ // ao ativar, com os indicadores do Android visiveis.
+ static String ativarGrupo(Context c,String grupo){
+  String g=grupo==null?"cg":grupo.trim().toLowerCase(java.util.Locale.ROOT);
+  boolean desligar=g.startsWith("desliga")||g.startsWith("desativa");
+  if(desligar)g=g.replaceFirst("^(desliga|desativa)\\s*","");
+  boolean on=!desligar;
+  SharedPreferences.Editor e=p(c).edit();
+  String rotulo;
+  if(g.equals("cg")||g.equals("todos")||g.isEmpty()){
+   e.putBoolean("mao",on);e.putBoolean("rosto",on);
+   e.putBoolean("corpo",on);e.putBoolean("movimento",on);
+   e.putBoolean("voz",on);rotulo="CG (todos os gestos + voz do K-ONVERSA, K-LONE ouvindo)";
+  }else if(g.equals("cgm")||g.equals("maos")||g.equals("mao")){
+   e.putBoolean("mao",on);rotulo="CGM (gestos de maos)";
+  }else if(g.equals("cgmov")||g.equals("movimento")){
+   e.putBoolean("movimento",on);rotulo="CGMov (gestos de movimento)";
+  }else if(g.equals("cgc")||g.equals("corporal")||g.equals("corpo")){
+   e.putBoolean("corpo",on);rotulo="CGC (gestos corporais)";
+  }else if(g.equals("cgf")||g.equals("facial")||g.equals("rosto")){
+   e.putBoolean("rosto",on);rotulo="CGF (gestos faciais)";
+  }else if(g.equals("cv")||g.equals("voz")){
+   e.putBoolean("voz",on);rotulo="CV (voz do K-ONVERSA)";
+  }else return "Grupo nao reconhecido: "+grupo+". Usa CG, CGM, CGMov, CGC, CGF ou maos.";
+  e.apply();
+  if(on)CameraSempre.ligar(c);
+  return rotulo+" "+(on?"ativado":"desativado")+", Criador. "
+   +(on?"K-O.R vendo, K-ONVERSA na voz e K-LONE ouvindo ao mesmo tempo, cada um no seu lugar. Permissao de camera/microfone so ao ativar, com o indicador do Android visivel.":"Standby: pronto para ativar ao chamar, sem camera/microfone ligados escondidos.");
+ }
+ static String estadoGrupos(Context c){
+  return "CGM maos="+(ligado(c,"mao")?"on":"off")
+   +" CGMov movimento="+(ligado(c,"movimento")?"on":"off")
+   +" CGC corporal="+(ligado(c,"corpo")?"on":"off")
+   +" CGF facial="+(ligado(c,"rosto")?"on":"off")
+   +" CV voz="+(p(c).getBoolean("voz",true)?"on":"off")
+   +" ultimo="+ultimo;
  }
  static void analisar(Context c,Image img){
   long agora=System.currentTimeMillis();

@@ -7,4 +7,8 @@
     <string name="atalho_permissoes_longo">Configurações e permissões do K-A.I</string>
     <string name="atalho_chamar">Chamar o K-A.I</string>
     <string name="atalho_chamar_longo">Chamar o K-A.I do KORVIL</string>
+    <string name="widget_octaedro_descricao">Octaedro do KORVIL na tela inicial: tocar abre o KORVIL.</string>
+    <string name="torre_corvo_descricao">Papel de parede vivo Torre Corvo do KORVIL.</string>
+    <string name="atalho_camera_kor">Câmera do K-O.R</string>
+    <string name="atalho_camera_kor_longo">Abrir a câmera do K-O.R</string>
 </resources>

@@ -304,7 +304,7 @@
         <service
             android:name=".IasNativas$TileGenesis"
             android:label="GENESIS"
-            android:icon="@drawable/ic_korvil_simbolo"
+            android:icon="@drawable/ia_genesis"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -330,7 +330,7 @@
         <service
             android:name=".IasNativas$TileKonector"
             android:label="K-ONECTOR"
-            android:icon="@drawable/ic_korvil_simbolo"
+            android:icon="@drawable/ia_konector"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -356,7 +356,7 @@
         <service
             android:name=".IasNativas$TileKuantus"
             android:label="K-UANTUS"
-            android:icon="@drawable/ic_korvil_simbolo"
+            android:icon="@drawable/ia_kuantus"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -447,7 +447,7 @@
         <service
             android:name=".IasNativas$TileArmagedom"
             android:label="ARMAGEDOM"
-            android:icon="@drawable/ic_korvil_simbolo"
+            android:icon="@drawable/ia_armagedom"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -486,7 +486,7 @@
         <service
             android:name=".IasNativas$TileKai"
             android:label="K-A.I"
-            android:icon="@drawable/ia_kai"
+            android:icon="@drawable/kai"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -525,7 +525,7 @@
         <service
             android:name=".IasNativas$TileApocalipse"
             android:label="APOCALIPSE"
-            android:icon="@drawable/ic_korvil_simbolo"
+            android:icon="@drawable/ia_apocalipse"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -564,7 +564,7 @@
         <service
             android:name=".IasNativas$TileKara"
             android:label="K-ARA"
-            android:icon="@drawable/ic_frente"
+            android:icon="@drawable/ia_kara"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -670,5 +670,49 @@
         <receiver
             android:name=".WhatsAgendado$Receiver"
             android:exported="false" />
+
+        <!-- V160: camera do K-O.R dentro do KORVIL. Aparece como
+             opcao de camera padrao onde o Android permite; quem
+             escolhe o padrao e o dono nas configuracoes. -->
+        <activity
+            android:name=".KorCameraActivity"
+            android:label="K-O.R"
+            android:icon="@drawable/ia_kor"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.media.action.IMAGE_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.IMAGE_CAPTURE_SECURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.VIDEO_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".V95Activity"
+            android:label="V95 KORVIL"
+            android:icon="@drawable/kai"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity
+            android:name=".KonversaAcordarActivity"
+            android:label="K-ONVERSA"
+            android:icon="@drawable/ia_konversa"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
     </application>
 </manifest>

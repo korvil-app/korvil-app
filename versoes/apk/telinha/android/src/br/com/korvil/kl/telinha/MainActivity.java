@@ -233,6 +233,45 @@ public class MainActivity extends Activity {
                     return true;
                 } catch (Exception e) { return false; }
             }
+            // V160 K-EDITOR: papel de parede com imagem do dono.
+            @android.webkit.JavascriptInterface public boolean aplicarPapelParedeImagem(String dataUrl) {
+                try {
+                    String base64 = dataUrl;
+                    int virgula = base64.indexOf(',');
+                    if (virgula >= 0) base64 = base64.substring(virgula + 1);
+                    byte[] bytes = android.util.Base64.decode(base64,
+                            android.util.Base64.DEFAULT);
+                    android.graphics.Bitmap bmp = android.graphics
+                            .BitmapFactory.decodeByteArray(bytes, 0,
+                                    bytes.length);
+                    if (bmp == null) return false;
+                    android.app.WallpaperManager.getInstance(
+                            MainActivity.this).setBitmap(bmp);
+                    return true;
+                } catch (Exception e) { return false; }
+            }
+            // V160: painel abre a camera do K-O.R na interface dele.
+            @android.webkit.JavascriptInterface public void abrirCameraKor() {
+                runOnUiThread(() -> startActivity(new Intent(
+                        MainActivity.this, KorCameraActivity.class)));
+            }
+            // V160: configuracoes proprias do KORVIL por IA (slug).
+            @android.webkit.JavascriptInterface public boolean registrarConfiguracao(
+                    String ia, String nome, String valor) {
+                return ConfiguracoesProprias.registrar(
+                        MainActivity.this, ia, nome, valor);
+            }
+            @android.webkit.JavascriptInterface public String configuracoesNativas(String ia) {
+                return ConfiguracoesProprias.listar(
+                        MainActivity.this, ia);
+            }
+            // V160: comandos de gesto CG por grupo, do painel/chat.
+            @android.webkit.JavascriptInterface public String ativarGestos(String grupo) {
+                return GestosKai.ativarGrupo(MainActivity.this, grupo);
+            }
+            @android.webkit.JavascriptInterface public String estadoGestos() {
+                return GestosKai.estadoGrupos(MainActivity.this);
+            }
             // V159 K-ONECTOR: estado real de Wi-Fi/Bluetooth do aparelho.
             @android.webkit.JavascriptInterface public String estadoRede() {
                 boolean wifi = RedeKorvil.wifiLigado(MainActivity.this);

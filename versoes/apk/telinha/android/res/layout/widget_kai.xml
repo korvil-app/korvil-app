@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- V160: ids que o KaiWidgetProvider/WidgetIas ja usavam e nao
+     existiam no layout (aapt2 link quebrava). Mesmo visual. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widgetKaiRaiz"
     android:layout_width="match_parent"
@@ -7,22 +9,89 @@
     android:gravity="center"
     android:background="#050b14"
     android:padding="8dp">
-    <ImageView
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:src="@drawable/kai"
-        android:contentDescription="K-A.I" />
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/widgetKaiTopo"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="K-A.I"
-        android:textColor="#00E5FF"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/kai"
+            android:contentDescription="K-A.I" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="K-A.I"
+            android:textColor="#00E5FF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/widgetKaiHora"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:textColor="#C0C8D4"
+            android:textSize="11sp" />
+    </LinearLayout>
     <TextView
+        android:id="@+id/widgetKaiEstado"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Fala comigo"
         android:textColor="#C0C8D4"
         android:textSize="11sp" />
+    <TextView
+        android:id="@+id/widgetKaiLista"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#8A94A6"
+        android:textSize="10sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:id="@+id/widgetIa0" android:layout_width="40dp"
+                android:layout_height="40dp" android:contentDescription="IA" />
+            <TextView android:id="@+id/widgetIaNome0" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#C0C8D4"
+                android:textSize="8sp" android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:id="@+id/widgetIa1" android:layout_width="40dp"
+                android:layout_height="40dp" android:contentDescription="IA" />
+            <TextView android:id="@+id/widgetIaNome1" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#C0C8D4"
+                android:textSize="8sp" android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:id="@+id/widgetIa2" android:layout_width="40dp"
+                android:layout_height="40dp" android:contentDescription="IA" />
+            <TextView android:id="@+id/widgetIaNome2" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#C0C8D4"
+                android:textSize="8sp" android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:id="@+id/widgetIa3" android:layout_width="40dp"
+                android:layout_height="40dp" android:contentDescription="IA" />
+            <TextView android:id="@+id/widgetIaNome3" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#C0C8D4"
+                android:textSize="8sp" android:gravity="center" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:id="@+id/widgetIa4" android:layout_width="40dp"
+                android:layout_height="40dp" android:contentDescription="IA" />
+            <TextView android:id="@+id/widgetIaNome4" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textColor="#C0C8D4"
+                android:textSize="8sp" android:gravity="center" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>
