@@ -35,6 +35,8 @@ import {
   lerCopiaKorvil, lerDiario, registrarCacheOffline, registrarDiario,
   salvarSnapshot, ultimoSnapshot,
 } from "./copia";
+import { AcessoDiretoSection } from "./AcessoDiretoSection";
+import { lerRegistroLocal, mapaParaConnect } from "./permissoes";
 import "./index.css";
 
 const client = createClient(api);
@@ -1217,6 +1219,8 @@ export default function App() {
       semente: semente ? { resumo: semente.resumo, stats: semente.stats } : null,
       memoria: memoriaTresPartes(),
       grafo: grafoConhecimento().resumo,
+      // Acesso direto: mapa de permissões (sem segredo) na cópia criptografada.
+      acessoDireto: mapaParaConnect(lerRegistroLocal()),
       estado: state as unknown as Record<string, unknown>,
     };
   }, [semente]);
@@ -1343,6 +1347,8 @@ export default function App() {
             </span>
           </div>
         </section>
+
+        <AcessoDiretoSection onAviso={setNotice} />
 
         {/* Estado do FLUXO: offline/online, automático, fila, sincronização */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold">
