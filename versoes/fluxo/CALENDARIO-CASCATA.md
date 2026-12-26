@@ -51,3 +51,10 @@ Limites honestos: página fechada não executa (roda com o aplicativo/FLUXO
 aberto + recuperação ao reabrir, como o ritmo atual); o envio usa a chave já
 configurada no aplicativo — sem ela configurada num aparelho, a fila fica
 guardada comprimida até haver conexão/chave, sem perder nada.
+
+Prioridade do dono + velocidade flash (`AgendaPrioridadeDono`/`enviarFlash`):
+ele falou/pediu → as IAs terminam a tarefa atual e executam os pedidos dele
+na frente de tudo, pouco ou muito; acabando e ele não pedindo mais nada,
+voltam às tarefas delas. Tudo o mais rápido possível, instantâneo,
+rapidíssimo, flash — execução, postagem (paralela, confirmando na ordem),
+propagação entre cópias e atendimento dos pedidos dele.

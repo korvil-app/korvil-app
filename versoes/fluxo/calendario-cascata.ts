@@ -274,3 +274,76 @@ export function propagarCopias(copias: CopiaConnect[]): {
 export function checksumCopia(registros: RegistroCiclo[]): string {
   return checksum(new TextEncoder().encode(registros.map((r) => r.id).sort().join("|")));
 }
+
+// ------------------------------------- prioridade do dono + velocidade flash
+// Regra do dono: quando ele falar/pedir alguma coisa, principalmente na
+// hora, as IAs terminam a tarefa atual e em seguida executam exatamente os
+// pedidos dele na frente de tudo, independente de ser pouco ou muito.
+// Acabando os pedidos dele e ele não pedindo mais nada, voltam a continuar
+// as tarefas delas. Sempre acelerar o que estão fazendo — o mais rápido
+// possível, instantâneo, rapidíssimo, flash: execução, postagem,
+// propagação entre cópias e atendimento dos pedidos dele.
+
+export type Tarefa = { id: string; origem: "dono" | "ias"; executar: () => Promise<void> | void };
+
+export class AgendaPrioridadeDono {
+  private atual: Tarefa | null = null;
+  private filaDono: Tarefa[] = [];
+  private filaIas: Tarefa[] = [];
+  private rodando = false;
+
+  /** Pedido do dono: entra na frente de tudo das IAs, logo após a atual. */
+  pedir(tarefa: Omit<Tarefa, "origem">): void {
+    this.filaDono.push({ ...tarefa, origem: "dono" });
+    void this.girar();
+  }
+
+  /** Tarefa própria das IAs: continua quando não houver pedido do dono. */
+  agendar(tarefa: Omit<Tarefa, "origem">): void {
+    this.filaIas.push({ ...tarefa, origem: "ias" });
+    void this.girar();
+  }
+
+  get pendentesDono(): number { return this.filaDono.length; }
+  get pendentesIas(): number { return this.filaIas.length; }
+
+  private async girar(): Promise<void> {
+    if (this.rodando) return; // a atual termina; a próxima já é do dono
+    this.rodando = true;
+    try {
+      for (;;) {
+        // Flash: sem espera entre tarefas; dono sempre primeiro.
+        this.atual = this.filaDono.shift() ?? this.filaIas.shift() ?? null;
+        if (!this.atual) break;
+        await this.atual.executar();
+      }
+    } finally {
+      this.atual = null;
+      this.rodando = false;
+      if (this.filaDono.length || this.filaIas.length) void this.girar();
+    }
+  }
+
+  /** Espera a agenda esvaziar (para prova/teste), sem travar quem chama. */
+  async aguardarVazia(): Promise<void> {
+    while (this.rodando || this.filaDono.length || this.filaIas.length) {
+      await new Promise((r) => setTimeout(r, 1));
+    }
+  }
+}
+
+/**
+ * Postagem flash: envia a fila em paralelo (tudo de uma vez), mas só tira
+ * da fila o que confirmou, na ordem — rápido sem perder nada nem bagunçar.
+ */
+export async function enviarFlash(fila: FilaOffline, enviar: Enviador): Promise<{ enviados: string[]; restantes: number }> {
+  const itens = fila.pendentes();
+  const resultados = await Promise.all(itens.map(async (item) => {
+    try { return await enviar(item); } catch { return false; }
+  }));
+  // Confirma em ordem: para no primeiro que não confirmou.
+  const enviados: string[] = [];
+  for (let i = 0; i < itens.length && resultados[i]; i++) enviados.push(itens[i].id);
+  if (enviados.length) await fila.tentarEnviar(async (item) => enviados.includes(item.id));
+  return { enviados, restantes: fila.tamanho };
+}
