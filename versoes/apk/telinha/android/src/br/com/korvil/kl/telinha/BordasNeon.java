@@ -92,6 +92,7 @@ final class BordasNeon {
 
     static synchronized void mostrar(Context ctx) {
         final Context c = ctx.getApplicationContext();
+        if (!Automacoes.tileTopoLigado(c)) return; // V150 corvo desligado
         if (dentroDoApp || fechadaNoX(c) || !ligada(c) || !Settings.canDrawOverlays(c)) return;
         AGENDA.post(() -> { if (dentroDoApp) { aplicarVisibilidade(c, false); return; } montar(c); aplicarVisibilidade(c, true); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); });
     }
@@ -111,7 +112,7 @@ final class BordasNeon {
         dentroDoApp = false;
         final Context c = ctx.getApplicationContext();
         if (trocaPendente != null) AGENDA.removeCallbacks(trocaPendente);
-        trocaPendente = () -> { if (!dentroDoApp && !fechadaNoX(c)) { mostrar(c); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); } };
+        trocaPendente = () -> { if (Automacoes.tileTopoLigado(c) && !dentroDoApp && !fechadaNoX(c)) { mostrar(c); HologramaKorvil.mostrarBarra(c); NativoPermanente.mostrarFaixa(c); } };
         // V94: espera o gesto home/recents assentar antes de mostrar
         // as bordas; aos 250ms elas pipocavam por cima da animacao
         // do segundo plano e parecia preso/travado no app.

@@ -127,6 +127,7 @@ final class HologramaKorvil {
     // ---------- 1) barra superior animada ----------
     static synchronized void mostrarBarra(Context ctx) {
         final Context c = ctx.getApplicationContext();
+        if (!Automacoes.tileTopoLigado(c)) return; // V150 corvo desligado
         if (BordasNeon.dentroDoApp() || !barraLigada(c) || !Settings.canDrawOverlays(c)) return;
         AGENDA.post(() -> {
             WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);

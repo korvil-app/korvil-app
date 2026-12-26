@@ -2132,8 +2132,14 @@ function pedirChaves(){
         var texto=colado||(input?input.value:'');
         var achados=analisar(texto);
         var baixa=String(texto).toLowerCase();
-        var flash=/(liga|acende|ativar?)\b[^.]*\b(flash|lanterna)\b/.test(baixa)?true
-          :/(desliga|apaga|desativar?)\b[^.]*\b(flash|lanterna)\b/.test(baixa)?false:null;
+        // V150: flash so comando DIRETO ("liga o flash"). Relato ou
+        // conversa ("esta ligando e desligando o flash") nao mexe.
+        var relatoFlash=/ligando|desligando|bug|para de|parar de|sozinho|esta |ta |porque|quando|arruma|conserta/.test(baixa);
+        var pedeLiga=/\b(liga|ligar|acende|acender|ativa|ativar)\s+(o\s+|a\s+)?(flash|lanterna)\b/.test(baixa)
+          ||/\b(flash|lanterna)\s+(liga|acende)\b/.test(baixa);
+        var pedeDesliga=/\b(desliga|desligar|apaga|apagar|desativa|desativar)\s+(o\s+|a\s+)?(flash|lanterna)\b/.test(baixa)
+          ||/\b(flash|lanterna)\s+(desliga|apaga)\b/.test(baixa);
+        var flash=(!relatoFlash&&pedeLiga!==pedeDesliga)?pedeLiga:null;
         if(flash!==null&&!achados){
          e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
          if(input)input.value=''; colado=null;
@@ -4964,6 +4970,7 @@ if(typeof module!=="undefined")module.exports=M;
 })(typeof window!=="undefined"?window:globalThis);
 
 </script>
+<!-- V150-CORVO corvo desligado=tudo desligado, flash so pedido direto -->
 <!-- V149-NATIVO todas as IAs no nativo + ALFA -->
 <!-- V148-KONVERSA-LEVE stand-by bip wifi -->
 </body></html>\n";}

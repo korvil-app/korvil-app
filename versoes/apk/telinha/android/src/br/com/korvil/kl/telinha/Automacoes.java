@@ -84,6 +84,7 @@ final class Automacoes {
     /** Dispara as automações ligadas daquele gatilho. detalhe: texto
      *  para casar com valorGatilho (app, notificação, hora, bateria). */
     static void disparar(Context c, String gatilho, String detalhe) {
+        if (!tileTopoLigado(c)) return; // V150: corvo desligado, nada roda
         if (soQuandoMandar(c)) return; // V86: gatilho sozinho nao age
         JSONArray lista = listar(c);
         for (int i = 0; i < lista.length(); i++) {
@@ -115,7 +116,8 @@ final class Automacoes {
                     break;
                 }
                 case "flash ligar":
-                    ComandosKai.flash(c, true);
+                    // V150: automacao/gatilho NUNCA liga o flash
+                    // sozinho. Flash so no pedido direto dele.
                     break;
                 case "flash desligar":
                     ComandosKai.flash(c, false);
@@ -185,6 +187,7 @@ final class Automacoes {
     }
 
     static void falar(Context c, String texto) {
+        if (!tileTopoLigado(c)) return; // V150: corvo desligado, sem voz
         Intent i = new Intent(c, OverlayService.class);
         i.setAction(OverlayService.ACAO_VOZ);
         i.putExtra("falar", texto);

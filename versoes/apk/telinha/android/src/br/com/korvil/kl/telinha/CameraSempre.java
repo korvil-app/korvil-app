@@ -53,6 +53,8 @@ final class CameraSempre {
     }
 
     static synchronized void ligar(Context c) {
+        // V150: corvo desligado = camera nunca abre, em lugar nenhum.
+        if (!Automacoes.tileTopoLigado(c)) return;
         if (instancia == null) instancia = new CameraSempre(c);
         instancia.tentar();
     }
@@ -61,6 +63,8 @@ final class CameraSempre {
      *  chamam o Kor/camera/gesto; desligar fecha e para o retry. */
     static synchronized void desligar() {
         if (instancia == null) return;
+        // V150: ao fechar a camera, garante o flash apagado.
+        ComandosKai.flash(instancia.contexto, false);
         instancia.agenda.removeCallbacksAndMessages(null);
         instancia.tentando = false;
         try {

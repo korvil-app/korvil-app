@@ -92,6 +92,7 @@ final class EvolucaoAutomatica {
     private EvolucaoAutomatica() {}
 
     static synchronized void ligar(Context c) {
+        if (!Automacoes.tileTopoLigado(c)) return; // V150 corvo desligado
         Context app = c.getApplicationContext();
         registrarRede(app);
         if (rodando) return;
@@ -242,6 +243,7 @@ final class EvolucaoAutomatica {
     }
 
     private static synchronized void ciclo(Context c, String motivo) {
+        if (!Automacoes.tileTopoLigado(c)) return; // V150 corvo desligado
         boolean online = online(c);
         JSONArray fila;
         try {

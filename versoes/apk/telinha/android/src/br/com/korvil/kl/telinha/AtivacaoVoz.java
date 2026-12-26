@@ -77,8 +77,11 @@ final class AtivacaoVoz{
    return "Funcao nativa "+(on?"ativada":"desativada")+", Criador. A barrinha continua como voce deixou na configuracao.";
   }
   if(f.contains("flash")||f.contains("lanterna")){
-   boolean ok=ComandosKai.flash(c,on);
-   return ok?"Flash "+(on?"ligado":"desligado")+", Criador.":"Não achei flash neste aparelho, Criador.";
+   // V150: so comando direto ("liga o flash"); conversa nao mexe.
+   Boolean acao=ComandosKai.acaoFlash(f);
+   if(acao==null)return null;
+   boolean ok=ComandosKai.flash(c,acao);
+   return ok?"Flash "+(acao?"ligado":"desligado")+", Criador.":"Não achei flash neste aparelho, Criador.";
   }
   if(f.contains("evolu")||f.contains("agenda")||f.contains("tarefa")||f.contains("rotina")||f.contains("tudo")){
    if(on){CameraSempre.ligar(c);Automacoes.definirBotaoVoz(c,true);BordasNeon.reabrirDoX(c);BordasNeon.mostrar(c);}

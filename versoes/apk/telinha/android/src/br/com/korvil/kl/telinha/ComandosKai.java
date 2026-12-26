@@ -35,8 +35,12 @@ final class ComandosKai {
         } catch (Exception ignorado) { }
     }
 
-    /** Liga/desliga a lanterna. Não precisa de permissão de câmera para o torch. */
+    /** V150: flash NUNCA liga sozinho. Ligar so com o botao do
+     *  corvo LIGADO e pedido direto dele (voz explicita ou toque
+     *  no botao Lanterna). Desligar e sempre permitido: e o
+     *  caminho de parar. Corvo desligado = nada liga o flash. */
     static boolean flash(Context contexto, boolean ligar) {
+        if (ligar && !Automacoes.tileTopoLigado(contexto)) return false;
         try {
             CameraManager cm = (CameraManager)
                     contexto.getSystemService(Context.CAMERA_SERVICE);
@@ -60,14 +64,30 @@ final class ComandosKai {
                 || fraseNormalizada.contains("lanterna");
     }
 
-    /** true = ligar, false = desligar, null = não é comando de flash. */
-    static Boolean acaoFlash(String fraseNormalizada) {
-        if (!ehComandoFlash(fraseNormalizada)) return null;
-        if (fraseNormalizada.contains("desliga") || fraseNormalizada.contains("apaga")
-                || fraseNormalizada.contains("desativ")) return Boolean.FALSE;
-        if (fraseNormalizada.contains("liga") || fraseNormalizada.contains("acende")
-                || fraseNormalizada.contains("ativ")) return Boolean.TRUE;
-        return null;
+    /** V150: so comando DIRETO e explicito mexe no flash.
+     *  Relato/conversa ("esta ligando e desligando o flash",
+     *  "bug no flash", "para de mexer no flash") NAO e comando:
+     *  era isso que fazia o flash piscar sozinho ouvindo a
+     *  conversa. true = ligar, false = desligar, null = nao mexe. */
+    static Boolean acaoFlash(String f) {
+        if (!ehComandoFlash(f)) return null;
+        // relato, reclamacao ou os dois lados na mesma frase: nao mexe
+        if (f.contains("ligando") || f.contains("desligando")
+                || f.contains("bug") || f.contains("para de")
+                || f.contains("parar de") || f.contains("sozinho")
+                || f.contains("esta ") || f.contains("ta ")
+                || f.contains("porque") || f.contains("quando")
+                || f.contains("arruma") || f.contains("conserta")) {
+            return null;
+        }
+        boolean pedeLigar = f.matches(".*\\b(liga|ligar|acende|acender|ativa|ativar)\\b.*");
+        boolean pedeDesligar = f.matches(".*\\b(desliga|desligar|apaga|apagar|desativa|desativar)\\b.*");
+        if (pedeLigar == pedeDesligar) return null; // nenhum ou os dois
+        // imperativo direto: verbo colado no flash/lanterna
+        boolean direto = f.matches(".*\\b(liga|ligar|acende|acender|ativa|ativar|desliga|desligar|apaga|apagar|desativa|desativar)\\s+(o\\s+|a\\s+)?(flash|lanterna)\\b.*")
+                || f.matches(".*\\b(flash|lanterna)\\s+(liga|desliga|acende|apaga)\\b.*");
+        if (!direto) return null;
+        return pedeDesligar ? Boolean.FALSE : Boolean.TRUE;
     }
 
     /** "abre o WhatsApp", "abrir aplicativo Câmera" -> abre pelo nome visível. */

@@ -172,8 +172,26 @@ public class OverlayService extends Service {
         super.onCreate();
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         virarForeground();
-        rodando = true;
         instancia = this;
+        // V150 (regra do Criador): botao do corvo DESLIGADO =
+        // aplicativo todo desligado, nada roda (sem escuta, sem
+        // camera, sem flash, sem bordas, sem evolucao). So o
+        // botao do corvo religa, voltando tudo como configurado.
+        if (!Automacoes.tileTopoLigado(this)) {
+            rodando = false;
+            ComandosKai.flash(this, false);
+            CameraSempre.desligar();
+            return;
+        }
+        iniciarFuncionamento();
+    }
+
+    private boolean funcionamentoIniciado;
+
+    private synchronized void iniciarFuncionamento() {
+        if (funcionamentoIniciado) return;
+        funcionamentoIniciado = true;
+        rodando = true;
         registrarGatilhos();
         // Microfone do Kai ja ativo, sempre: escuta do nome "Kai"
         // ligada desde que o servico sobe, em qualquer lugar.
@@ -266,6 +284,27 @@ public class OverlayService extends Service {
         // so liga/desliga, sem menu nenhum na tela.
         boolean precisaJanela = ACAO_BOLHA.equals(acao) || ACAO_PLAYER.equals(acao)
                 || acao == null;
+        // V150: corvo desligado, nenhuma acao roda. So o proprio
+        // botao do corvo (ACAO_POPUP) e o desligar passam daqui.
+        if (!ACAO_POPUP.equals(acao) && !ACAO_DESLIGAR.equals(acao)
+                && !Automacoes.tileTopoLigado(this)) {
+            ComandosKai.flash(this, false);
+            CameraSempre.desligar();
+            BordasNeon.esconder(this);
+            if (voz != null) voz.stop();
+            falando = false; escutando = false;
+            if (reconhecedor != null) {
+                try { reconhecedor.cancel(); } catch (Exception ignorado) { }
+            }
+            destruirReconhecedor();
+            if (janelaAtual != null) {
+                try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
+                janelaAtual = null;
+            }
+            stopForeground(true);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         if (precisaJanela && !Settings.canDrawOverlays(this)) {
             Toast.makeText(this, "Permita \"exibir sobre outros apps\" para a bolha flutuar.",
                     Toast.LENGTH_LONG).show();
@@ -339,6 +378,7 @@ public class OverlayService extends Service {
             } else {
                 Automacoes.definirTileTopo(this, true);
                 Automacoes.definirBotaoVoz(this, true);
+                iniciarFuncionamento();
                 popupAberto = false;
                 BordasNeon.reabrirDoX(this);
                 if (Settings.canDrawOverlays(this)
@@ -436,9 +476,8 @@ public class OverlayService extends Service {
                 falarTextoChat(falar);
             } else if (falar != null) falarTextoKai(falar);
             else {
-                // V148: abriu o app = stand by ouvindo o nome.
-                Automacoes.definirTileTopo(this, true);
-                Automacoes.definirBotaoVoz(this, true);
+                // V150: abrir o app NAO religa o corvo. Stand by
+                // ouvindo o nome so com o corvo ja ligado.
                 ouvindoNome = true; aguardandoComando = false;
                 garantirForegroundMicrofone();
                 ligarVozDoKai();
@@ -2800,7 +2839,6 @@ public class OverlayService extends Service {
 
     private void mostrarPopup(String pagina) {
         popupAberto = true;
-        Automacoes.definirTileTopo(this, true); // V123
         BordasNeon.reabrirDoX(this);
         if (!Settings.canDrawOverlays(this)) {
             Intent permissoes = new Intent(this, PermissoesActivity.class);
