@@ -1,6 +1,6 @@
 {
  "nome": "KORVIL - configuracao central de atualizacao e assinatura",
- "atualizado_em": "2026-12-25",
+ "atualizado_em": "2026-12-26",
  "regra_do_dono": "Atualizar tudo em qualquer lugar onde o KORVIL estiver editando estes programas: acesso de atualizar em todas as contas dele, em todos os lugares e repositorios interligados, sem uma conta unica assinando. Todos os aplicativos e todas as versoes ja instaladas, em todos os dispositivos e nos celulares de qualquer pessoa, se atualizam sozinhos por cima, sem desinstalar/instalar a cada versao.",
  "limite_do_dono": "So para atualizar, nao para mostrar as coisas que nao e para mostrar para eles: o canal publico de atualizacao leva somente a versao liberada para clientes, sem conteudo do dono, privado ou interno, sem chaves de API, sem senha/chave de assinatura e sem dados de alunos/clientes.",
  "assinatura": {
@@ -20,8 +20,8 @@
   "apk_b64": "korvil-v154.apk.b64",
   "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
   "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
-  "apk": "korvil-v154.apk",
-  "conteudo_versionCode": 154,
+  "apk": "korvil-v154.apk.b64",
+  "conteudo_versionCode": 156,
   "nativo_versionCode": 154,
   "exige_apk_novo": true
  },
@@ -46,7 +46,7 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 154,
+  "conteudo_versionCode": 156,
   "exige_instalador_novo": false
  },
  "como_publicar_nova_versao": [
@@ -119,7 +119,7 @@
    "kai"
   ]
  },
- "conteudo_versionCode": 154,
+ "conteudo_versionCode": 156,
  "nativo_versionCode": 154,
  "exige_apk_novo": true,
  "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows."
