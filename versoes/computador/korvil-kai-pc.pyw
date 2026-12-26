@@ -3295,10 +3295,12 @@ class KaiPC:
         """Dentro do index: sem bordas/setas/widget/icone. Fora:
         forma certa de volta (se o app nao foi fechado no X)."""
         self._index_aberto=bool(esconder)
-        if not esconder and self.config.get("kai_fechado_no_x",False):
-            esconder=True  # fechou tudo no X: nada volta sozinho
-        elif not esconder and not self.config.get("funcao_nativa",True):
-            esconder=True  # bordas desligadas por ele; icone volta abaixo
+        # Nativo igual ao celular: borda azul neon + widget + Kai
+        # continuam na tela do Windows mesmo com o index aberto /
+        # em segundo plano. So somem se ele fechou tudo no X ou
+        # desligou a funcao nativa.
+        esconder=bool(self.config.get("kai_fechado_no_x",False)
+                      or not self.config.get("funcao_nativa",True))
         for strip in list(getattr(self,"_linhas",[])):
             try: strip.withdraw() if esconder else strip.deiconify()
             except Exception: pass
@@ -3317,7 +3319,7 @@ class KaiPC:
                     win.deiconify(); win.lift()
             except Exception: pass
         try:
-            if self._index_aberto or self.config.get("kai_fechado_no_x",False) \
+            if self.config.get("kai_fechado_no_x",False) \
                     or self.config.get("kai_icone_fechado",False):
                 if not self.chat_aberto: self.root.withdraw()
             elif not self.chat_aberto:
@@ -3832,7 +3834,7 @@ class KaiPC:
         topo=self.tk.Frame(m,bg="#03263F",cursor="fleur"); topo.pack(fill="x")
         self.tk.Label(topo,text=f"⬢ KORVIL · {lado.upper()}",bg="#03263F",fg="#00f5ff",font=("Segoe UI",11,"bold")).pack(side="left",padx=8,pady=6)
         self.tk.Button(topo,text="✕ Fechar",command=self._fechar_menu,bg="#762ed0",fg="white",relief="flat").pack(side="right",padx=6)
-        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 K-A.I — Evoluções",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("🌐 Tradução — todos os idiomas",self.abrir_traducao),("☁ Ponte de armazenamento",self.abrir_ponte_armazenamento),("🗜 K-ONVERTOR leve",self.abrir_konvertor),("♻ Lixeira KORVIL",self.abrir_lixeira_korvil),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
+        itens=([("▶ Index KORVIL na tela",self.abrir_janela_app)] if lado=="esquerda" else [])+[(("✅ Função nativa: LIGADA (tocar desliga)" if self.config.get("funcao_nativa",True) else "○ Função nativa: DESLIGADA (tocar liga)"),lambda:self.alternar_funcao_nativa()),("⚙ Configuração da função nativa",self.abrir_config_funcao_nativa),(("✅ Barrinha animada de cima: ATIVADA (tocar desativa)" if self.config.get("barra_topo",False) else "○ Barrinha animada de cima: DESATIVADA (tocar ativa)"),lambda:self.alternar_barrinha_topo()),("💬 Chat KORVIL",self.abrir_chat),("⚡ Abrir index KORVIL",self.abrir_janela_app),("◉ Abrir FLUXO",self.abrir_fluxo),("💻 PC — original",self.voltar_pc_original),("📱 CEL — celular espelhado",self.abrir_cel_espelhado),("🔑 Chaves — caixa única",self.abrir_caixa_chaves),("📈 Evoluções (3min/hora)",self.abrir_evolucoes),("🧩 K-A.I — Evoluções",lambda:self.definir_widget(not self.config.get("widget_kai_ativado",False))),("⚙ Configurações KORVIL/Kai",self.abrir_configuracoes),("🌐 Tradução — todos os idiomas",self.abrir_traducao),("☁ Ponte de armazenamento",self.abrir_ponte_armazenamento),("🗜 K-ONVERTOR leve",self.abrir_konvertor),("♻ Lixeira KORVIL",self.abrir_lixeira_korvil),("⬇ Baixar arquivo completo",self.baixar_completo),("⧉ Copiar código completo",self.copiar_codigo),("⟳ Atualizar",lambda:self.checar_atualizacao(manual=True))]
         # v53: octaedros turquesa/ciano animados no painel
         cv=self.tk.Canvas(m,height=38,bg="#02182E",highlightthickness=0); cv.pack(fill="x",padx=8)
         def _oct(i=[0]):
