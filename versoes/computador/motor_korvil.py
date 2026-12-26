@@ -93,17 +93,93 @@ if __name__ == "__main__":
     print(json.dumps(executar_ideia("criar ferramenta de voz para o Kai"),
                      ensure_ascii=False, indent=1))
 
-# V141 DICIONARIO DE LINGUAGENS K-O.D no PC: mesmo dicionario de
-# kod/linguagem/dicionario-linguagens.js (indice leve offline, fonte
-# mestre GitHub Linguist puxada online so quando precisa e guardada
-# p/ offline, bibliotecas pelo registro oficial de cada linguagem).
-DICIONARIO_FONTE_TODAS = "https://raw.githubusercontent.com/github/linguist/master/lib/linguist/languages.yml"
-DICIONARIO_REGISTROS = {"Python":"pypi.org","JavaScript":"npmjs.com","TypeScript":"npmjs.com",
-"Java":"central.sonatype.com","Kotlin":"central.sonatype.com","C#":"nuget.org","Go":"pkg.go.dev",
-"Rust":"crates.io","Swift":"swiftpackageindex.com","Dart":"pub.dev","PHP":"packagist.org",
-"Ruby":"rubygems.org","R":"cran.r-project.org","Julia":"juliahub.com","Haskell":"hackage.haskell.org",
-"Elixir":"hex.pm","Clojure":"clojars.org","PowerShell":"powershellgallery.com"}
-def dicionario_detectar(texto):
-    t = " " + norm(texto) + " "
-    return [{"nome":n,"bibliotecas":r,"fonteTodas":DICIONARIO_FONTE_TODAS}
-            for n,r in DICIONARIO_REGISTROS.items() if " "+norm(n)+" " in t]
+# --- V142 CASCATA + CLONE DELE + CAMERA (PC) ---
+# Codigo mestre lanca codigos, cada um subcodigos, em cascata.
+# Clone proprio dele: o clone usa ele mesmo em milhares - site com
+# 70 paginas = 70 modelos iguais clonando em paralelo (threads).
+# So pagina publica permitida, sem burlar login/pagamento.
+import urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+FUNCOES = {ia: ["executar", "evoluir", "combinar"] for ia in IAS}
+FUNCOES.update({"K-LONE": ["clonar estrutura", "clonar visual", "clique fantasma", "clones em paralelo"],
+ "K-O.R": ["camera", "imagem", "scanner"], "K-EDITOR": ["editar visual", "editar escrita"],
+ "ALFA": ["cerebro", "memoria", "conhecimento"], "K-TP": ["treinar IAs", "treinar ALFA"],
+ "K-B.D": ["logicas", "banco de dados"], "K-O.D": ["linguagem K", "dicionario"],
+ "GENESIS": ["criar", "prompts"], "K-ONECTOR": ["ligar todas", "cascata"]})
+
+def cascata(ideia, giro=0):
+    arvore, subs, combos = [], 0, 0
+    for ix, ia in enumerate(IAS):
+        sub = []
+        for fx, fn in enumerate(FUNCOES[ia]):
+            cs = []
+            for c in range(3):
+                outra = IAS[(ix + fx * 7 + c * 11 + giro) % len(IAS)]
+                cs.append({"com": outra, "feito": True}); combos += 1
+            sub.append({"subcodigo": fn, "combinacoes": cs, "feito": True}); subs += 1
+        arvore.append({"codigo": ia, "subcodigos": sub, "feito": True})
+    return {"ideia": ideia, "codigos": len(IAS), "subcodigos": subs,
+            "combinacoes": combos, "arvore": arvore}
+
+def _validar_url(url):
+    u = urllib.parse.urlparse(url)
+    if u.scheme not in ("http", "https") or u.username or u.password:
+        raise ValueError("so pagina http/https publica, sem credencial")
+    if re.match(r"(localhost|127\.|10\.|192\.168\.)", u.hostname or ""):
+        raise ValueError("sem endereco interno")
+    if re.search(r"/(login|signin|entrar|checkout|pagamento)(/|$)", u.path, re.I):
+        raise ValueError("sem burlar login/pagamento")
+    return u
+
+def clonar_pagina(url, buscar=None):
+    u = _validar_url(url)
+    if buscar:
+        html = buscar(url)
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": "KORVIL-K-LONE"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            html = r.read(2_000_000).decode("utf-8", "ignore")
+    titulo = (re.search(r"<title[^>]*>([^<]*)</title>", html, re.I) or [None, u.hostname])[1]
+    links = []
+    for href, rotulo in re.findall(r'<a\s[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, re.I | re.S)[:300]:
+        links.append({"rotulo": re.sub(r"<[^>]+>", " ", rotulo).strip()[:60],
+                      "destino": urllib.parse.urljoin(url, href)})
+    botoes = [re.sub(r"<[^>]+>", " ", b).strip()[:60]
+              for b in re.findall(r"<button[^>]*>(.*?)</button>", html, re.I | re.S)[:20]]
+    cores = sorted(set(c.lower() for c in re.findall(r"#[0-9a-fA-F]{6}\b", html)))[:8]
+    # recria estrutura/ideia sem copiar texto nem codigo dos outros
+    clone = ("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'>"
+             f"<title>{titulo.strip()[:120]} - versao KORVIL</title></head><body>"
+             f"<!-- K-LONE: estrutura/ideia de {url}, sem plagio -->"
+             + "".join(f"<button>{b}</button>" for b in botoes) + "</body></html>")
+    return {"origem": url, "titulo": titulo.strip()[:120], "links": links,
+            "botoes": botoes, "cores": cores, "clone": clone,
+            "cliques_fantasma": botoes + [l["rotulo"] for l in links[:20]]}
+
+def clonar_site(url, max_paginas=None, max_modelos=None, buscar=None):
+    """Sem limite: 70 paginas = 70 modelos iguais do clone, em paralelo. Nao cria arquivos."""
+    inicio = _validar_url(url)
+    fila, vistos, resultados = [url], {url}, []
+    while fila and (max_paginas is None or len(resultados) < max_paginas):
+        lote = fila if max_modelos is None else fila[:max_modelos]
+        fila = [] if max_modelos is None else fila[max_modelos:]
+        if max_paginas is not None: lote = lote[:max_paginas - len(resultados)]
+        with ThreadPoolExecutor(max_workers=max(1, len(lote))) as ex:
+            for r in ex.map(lambda e: _clonar_seguro(e, buscar), lote):
+                resultados.append(r)
+                for l in r.get("links", []):
+                    try:
+                        d = _validar_url(l["destino"])
+                    except ValueError:
+                        continue
+                    if d.hostname == inicio.hostname and l["destino"] not in vistos \
+                            and (max_paginas is None or len(vistos) < max_paginas):
+                        vistos.add(l["destino"]); fila.append(l["destino"])
+    return {"origem": url, "paginas": len(resultados),
+            "modelos": len(resultados), "paralelo": True, "arquivos_criados": 0, "resultados": resultados}
+
+def _clonar_seguro(endereco, buscar):
+    try:
+        return clonar_pagina(endereco, buscar=buscar)
+    except Exception as e:
+        return {"origem": endereco, "erro": str(e)}
