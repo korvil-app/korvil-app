@@ -99,6 +99,7 @@ public class OverlayService extends Service {
     private LinearLayout chatCaixa;
     private WebView chatWeb;
     private SpeechRecognizer reconhecedor;
+    private boolean mutouPartidaReconhecedor = false;
     private TextToSpeech voz;
     private boolean ouvindoNome = true;
     private boolean conversaLive;
@@ -1657,6 +1658,7 @@ public class OverlayService extends Service {
             }
             reconhecedor.setRecognitionListener(new RecognitionListener() {
                 @Override public void onResults(Bundle r) {
+                    devolverVolumeReconhecedor();
                     escutando = false;
                     falhasSeguidas = 0;
                     ArrayList<String> lista =
@@ -1684,6 +1686,7 @@ public class OverlayService extends Service {
                     } else agendarEscuta(350);
                 }
                 @Override public void onError(int erro) {
+                    devolverVolumeReconhecedor();
                     escutando = false;
                     falhasSeguidas++;
                     if (erro == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
@@ -1732,7 +1735,10 @@ public class OverlayService extends Service {
                     } else espera = 700;
                     agendarEscuta(espera);
                 }
-                @Override public void onReadyForSpeech(Bundle p) { }
+                @Override public void onReadyForSpeech(Bundle p) {
+                    agenda.postDelayed(
+                            OverlayService.this::devolverVolumeReconhecedor, 400);
+                }
                 @Override public void onBeginningOfSpeech() {
                     if (aguardandoComando || conversaLive) {
                         definirEstadoAnel(AnelKai.FIXO);
@@ -1817,7 +1823,9 @@ public class OverlayService extends Service {
         }
         try {
             escutando = true;
+            silenciarPartidaReconhecedor();
             reconhecedor.startListening(i);
+            agenda.postDelayed(this::devolverVolumeReconhecedor, 700);
         } catch (Exception e) {
             escutando = false;
             destruirReconhecedor();
@@ -1957,6 +1965,49 @@ public class OverlayService extends Service {
         // Dono: nunca barulho de bug/loucura. Silencio total;
         // so som quando ele mandar explicitamente.
         return;
+    }
+
+    /** Dono v190: o toquezinho era o bip do sistema a cada
+     *  startListening do standby (religando a cada poucos
+     *  segundos). Silencia so a partida do reconhecedor e
+     *  devolve o volume logo depois; standby camera/microfone
+     *  continua ativo, sem bipar sozinho nem ao abrir. */
+    private void silenciarPartidaReconhecedor() {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (am == null) return;
+            if (!am.isStreamMute(android.media.AudioManager.STREAM_MUSIC)) {
+                am.adjustStreamVolume(
+                        android.media.AudioManager.STREAM_MUSIC,
+                        android.media.AudioManager.ADJUST_MUTE, 0);
+                mutouPartidaReconhecedor = true;
+            }
+        } catch (Exception ignorado) { }
+    }
+
+    private void devolverVolumeReconhecedor() {
+        if (!mutouPartidaReconhecedor) return;
+        mutouPartidaReconhecedor = false;
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (am != null) am.adjustStreamVolume(
+                    android.media.AudioManager.STREAM_MUSIC,
+                    android.media.AudioManager.ADJUST_UNMUTE, 0);
+        } catch (Exception ignorado) { }
+    }
+
+    /** Bip curto, um so, SO quando ele chama o nome de uma IA. */
+    private void biparChamada() {
+        devolverVolumeReconhecedor();
+        try {
+            android.media.ToneGenerator tg = new android.media.ToneGenerator(
+                    android.media.AudioManager.STREAM_MUSIC, 40);
+            tg.startTone(android.media.ToneGenerator.TONE_PROP_BEEP, 120);
+            agenda.postDelayed(() -> { try { tg.release(); }
+                    catch (Exception ignorado) { } }, 250);
+        } catch (Exception ignorado) { }
     }
 
     void executarComandoPublico(String comando) {
@@ -2387,7 +2438,7 @@ public class OverlayService extends Service {
         mostrarChatKai();
         definirEstadoAnel(AnelKai.PULSANDO);
         janelaRespostaKonversaAte = System.currentTimeMillis() + 120000L;
-        bipar(); // bipe curto, um so, ao acordar
+        biparChamada(); // dono: bip curto, um so, SO ao chamar o nome
         if (telaDesligada) desativarStandBy();
         aguardandoComando = true; ouvindoNome = false;
         if (telaDesligada) {

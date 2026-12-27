@@ -740,6 +740,10 @@
   }
   function escutar() {
     if (ouvindo) return;
+    /* Dono v190: no app quem ouve em standby e o nativo silencioso;
+       nao duplicar reconhecedor web (toquezinho ao abrir/religar).
+       Bip so ao chamar o nome de uma IA. */
+    if (window.KorvilApp || window.KorvilTelinha) return;
     var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Rec) return;
     var rec = new Rec();
@@ -753,10 +757,10 @@
         if (melhor) ouvirFrase(melhor.transcript, !!r.isFinal);
       }
     };
-    rec.onerror = function () { ouvindo = false; setTimeout(escutar, 300); };
+    rec.onerror = function () { ouvindo = false; setTimeout(escutar, 2500); };
     rec.onend = function () {
       ouvindo = false;
-      setTimeout(escutar, 150); /* contínua, sem pedir de novo */
+      setTimeout(escutar, 2500); /* continua sem bipar igual louco */
     };
     try { rec.start(); ouvindo = true; } catch (e) { ouvindo = false; }
   }

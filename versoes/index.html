@@ -4838,6 +4838,11 @@ function comandoVoz(textoBruto){
 var recStandby=null,standbyLigado=false;
 function ligarStandby(){
   if(standbyLigado)return;
+  /* Dono v190: no app, microfone/camera standby quem cuida e o
+     nativo, silencioso. A web NAO liga outro reconhecedor por
+     cima (era o toquezinho bipando igual louco ao abrir/religar).
+     Standby continua ativo; bip so ao chamar o nome. */
+  if(window.KorvilApp||window.KorvilTelinha){standbyLigado=true;return;}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast("Reconhecimento de fala não oferecido aqui; no aplicativo do celular ele ouve pelo aparelho.");return;}
   standbyLigado=true;
@@ -4856,7 +4861,7 @@ function ligarStandby(){
         standbyLigado=false;
         toast("Microfone sem permissão ainda. Aceita a voz nas configurações do K-O.R.");}};
     rec.onend=function(){recStandby=null;
-      if(standbyLigado)setTimeout(iniciar,600);};
+      if(standbyLigado)setTimeout(iniciar,2500);};
     try{rec.start();}catch(e){recStandby=null;}
   }
   iniciar();
@@ -5030,7 +5035,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=189,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=190,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -6218,7 +6223,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="ativacao.js?v=189"></script>
+<script src="ativacao.js?v=190"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior

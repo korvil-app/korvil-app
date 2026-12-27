@@ -1939,6 +1939,11 @@ function comandoVoz(textoBruto){
 var recStandby=null,standbyLigado=false;
 function ligarStandby(){
   if(standbyLigado)return;
+  /* Dono v190: no app, microfone/camera standby quem cuida e o
+     nativo, silencioso. A web NAO liga outro reconhecedor por
+     cima (era o toquezinho bipando igual louco ao abrir/religar).
+     Standby continua ativo; bip so ao chamar o nome. */
+  if(window.KorvilApp||window.KorvilTelinha){standbyLigado=true;return;}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast("Reconhecimento de fala não oferecido aqui; no aplicativo do celular ele ouve pelo aparelho.");return;}
   standbyLigado=true;
@@ -1957,7 +1962,7 @@ function ligarStandby(){
         standbyLigado=false;
         toast("Microfone sem permissão ainda. Aceita a voz nas configurações do K-O.R.");}};
     rec.onend=function(){recStandby=null;
-      if(standbyLigado)setTimeout(iniciar,600);};
+      if(standbyLigado)setTimeout(iniciar,2500);};
     try{rec.start();}catch(e){recStandby=null;}
   }
   iniciar();
