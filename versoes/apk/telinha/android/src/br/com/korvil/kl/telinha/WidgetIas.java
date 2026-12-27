@@ -59,9 +59,10 @@ final class WidgetIas {
      *  segundo da hora). Atualiza por segundo, leve. */
     static double porcentagemUnica() {
         java.util.Calendar cal = java.util.Calendar.getInstance();
-        int seg = cal.get(java.util.Calendar.MINUTE) * 60
-                + cal.get(java.util.Calendar.SECOND);
-        return Math.min(100.0, (seg + 1) * 100.0 / 3600.0);
+        double seg = cal.get(java.util.Calendar.MINUTE) * 60
+                + cal.get(java.util.Calendar.SECOND)
+                + cal.get(java.util.Calendar.MILLISECOND) / 1000.0;
+        return Math.min(100.0, seg * 100.0 / 3600.0);
     }
 
     static void aplicar(Context c, RemoteViews views) {

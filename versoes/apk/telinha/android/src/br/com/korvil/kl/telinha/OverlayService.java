@@ -2085,7 +2085,7 @@ public class OverlayService extends Service {
                 getSystemService(POWER_SERVICE);
         boolean telaAcesa = pm2 != null && pm2.isInteractive();
         agenda.postDelayed(this::atualizarWidgetTempoReal,
-                telaAcesa ? 5000 : 60000);
+                telaAcesa ? 1000 : 60000);
     }
 
     /** Evolucao sempre de hora em hora em ponto, hora inteira
