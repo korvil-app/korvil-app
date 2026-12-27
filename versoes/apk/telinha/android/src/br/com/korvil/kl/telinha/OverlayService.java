@@ -438,13 +438,9 @@ public class OverlayService extends Service {
             // sem abrir chat: tocar no icone abre o chat dela e
             // ele fala com ela mexendo na tela junto.
             String nomeIa = intent.getStringExtra("ia");
-            if (nomeIa != null && !nomeIa.trim().isEmpty()
-                    && Automacoes.tileTopoLigado(this)) {
-                atualizarIaChamada(nomeIa.trim());
-                if (janelaAtual == null || janelaAtual != chatCaixa) {
-                    mostrarBolha();
-                }
-            }
+            // V191 dono: nenhuma automacao mexe em botao/bolha sozinha.
+            // Contexto nao troca IA nem mostra bolha; so o dono ativa.
+            if (false && nomeIa != null) { atualizarIaChamada(nomeIa); }
             return START_STICKY;
         }
         if (ACAO_TRADUTOR_OUVIR.equals(acao)) {
@@ -523,6 +519,15 @@ public class OverlayService extends Service {
         return p;
     }
 
+    // V191 dono: overlay NUNCA sobre antena/bateria (barra de status).
+    private int minimoY() {
+        int id = getResources().getIdentifier(
+                "status_bar_height", "dimen", "android");
+        int barra = id > 0 ? getResources().getDimensionPixelSize(id)
+                : Ui.dp(this, 24);
+        return barra + Ui.dp(this, 8);
+    }
+
     private Point tela() {
         Point pt = new Point();
         wm.getDefaultDisplay().getRealSize(pt);
@@ -534,6 +539,7 @@ public class OverlayService extends Service {
         if (janelaAtual != null) {
             try { wm.removeView(janelaAtual); } catch (Exception ignorado) { }
         }
+        if (p.y < minimoY()) p.y = minimoY(); // V191 fora da antena/bateria
         janelaAtual = v;
         params = p;
         wm.addView(v, p);
@@ -639,7 +645,7 @@ public class OverlayService extends Service {
                             Point t = tela();
                             params.x = clamp(px0 + dx, 0, t.x - v.getWidth());
                             // V94: nunca estaciona na faixa do gesto inferior
-                            params.y = clamp(py0 + dy, 0,
+                            params.y = clamp(py0 + dy, minimoY(),
                                     t.y - v.getHeight() - Ui.dp(OverlayService.this, 48));
                             wm.updateViewLayout(janelaAtual, params);
                             if (podeDesligarNoX) {
@@ -667,7 +673,7 @@ public class OverlayService extends Service {
                             params.x = esquerda ? margem : t.x - v.getWidth() - margem;
                             if (grudarNoCanto) {
                                 boolean cima = params.y + v.getHeight() / 2 < t.y / 2;
-                                params.y = cima ? margem : t.y - v.getHeight() - Ui.dp(OverlayService.this, 64); // V121 gesto nativo livre
+                                params.y = cima ? minimoY() + margem : t.y - v.getHeight() - Ui.dp(OverlayService.this, 64); // V121 gesto nativo livre
                             }
                             wm.updateViewLayout(janelaAtual, params);
                         }

@@ -5027,7 +5027,7 @@ document.addEventListener('keydown',function(e){
   var el=document.activeElement;
   if(el&&el!==document.body){e.preventDefault();el.click();}}},true);
 function focoInicial(){var els=alvos();if(els.length&&(!document.activeElement||document.activeElement===document.body))els[0].focus();}
-window.addEventListener('load',function(){setTimeout(focoInicial,600);});
+/* V191: sem foco automatico nos botoes */
 window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 })();
 </script>
@@ -5035,7 +5035,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=190,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=191,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5051,13 +5051,22 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v188')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v191')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
 })();
 </script>
 <script id="korvil-sem-painel-branco-roxo">(function(){function tirar(){try{document.querySelectorAll('button,a,div').forEach(function(e){if((e.textContent||'').trim()==='Painel branco')e.remove();});}catch(_){}}tirar();try{new MutationObserver(tirar).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}})();</script>
+<script id="korvil-v191-dono-botoes">(function(){if(window.__korvilV191)return;window.__korvilV191=1;
+/* V191 dono: nenhuma IA/automacao mexe nos botoes sozinha. So o dono
+   ativa botao (toque/tecla real, isTrusted). Clique sintetico em
+   botao/menu/interruptor e bloqueado. Korvil ligado pelo dono =
+   todas ativas, nenhuma desativa/bloqueia/mexe sozinha. */
+function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="button"],[role="switch"],input[type="checkbox"],#menuBtn,#korvilMenuIa');}
+document.addEventListener('click',function(e){if(!e.isTrusted&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+})();</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -6093,7 +6102,7 @@ document.addEventListener('click',function(e){
   caixa.insertBefore(tudo,caixa.firstChild);
   caixa.dataset.proximo=prox||'';
  }
- pintar();if(caixa.dataset.proximo)document.body.appendChild(caixa); /* ativacao uma unica vez: terminou, nao aparece mais */function focarCascata(){var t=document.getElementById('korvilAtivarTudo176');if(t&&caixa.dataset.proximo)try{t.focus({preventScroll:true});}catch(e){t.focus();}}focarCascata();setTimeout(focarCascata,300);setTimeout(focarCascata,900);setTimeout(focarCascata,1800);
+ pintar();if(caixa.dataset.proximo)document.body.appendChild(caixa); /* ativacao uma unica vez: terminou, nao aparece mais */function focarCascata(){var t=document.getElementById('korvilAtivarTudo176');if(t&&caixa.dataset.proximo)try{t.focus({preventScroll:true});}catch(e){t.focus();}}/* V191 sem foco automatico */
  /* Voltou da tela nativa: ja foca o proximo da cascata, sem pedir de novo o que foi aberto. */
  document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
 })();
@@ -6223,7 +6232,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="ativacao.js?v=190"></script>
+<script src="ativacao.js?v=191"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
@@ -6724,8 +6733,7 @@ function focoInicial(){
  var btn=document.getElementById('menuBtn')||document.querySelector('button:not([disabled])');
  if(btn)btn.focus();
 }
-window.addEventListener('load',function(){setTimeout(focoInicial,400);});
-setTimeout(focoInicial,900);
+/* V191: sem foco automatico nos botoes */
 window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abrirConfig,ehOk:ehOk};
 })();
 </script>

@@ -4977,6 +4977,15 @@ if(document.readyState==="loading")
 else iniciar();
 })();
 </script>
+<script id="korvil-v191-dono-botoes">(function(){if(window.__korvilV191)return;window.__korvilV191=1;
+/* V191 dono: nenhuma IA/automacao mexe nos botoes sozinha. So o dono
+   ativa botao (toque/tecla real, isTrusted). Clique sintetico em
+   botao/menu/interruptor e bloqueado. Korvil ligado pelo dono =
+   todas ativas, nenhuma desativa/bloqueia/mexe sozinha. */
+function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="button"],[role="switch"],input[type="checkbox"],#menuBtn,#korvilMenuIa');}
+document.addEventListener('click',function(e){if(!e.isTrusted&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+})();</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

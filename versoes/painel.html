@@ -2128,10 +2128,19 @@ document.addEventListener('keydown',function(e){
   var el=document.activeElement;
   if(el&&el!==document.body){e.preventDefault();el.click();}}},true);
 function focoInicial(){var els=alvos();if(els.length&&(!document.activeElement||document.activeElement===document.body))els[0].focus();}
-window.addEventListener('load',function(){setTimeout(focoInicial,600);});
+/* V191: sem foco automatico nos botoes */
 window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 })();
 </script>
+<script id="korvil-v191-dono-botoes">(function(){if(window.__korvilV191)return;window.__korvilV191=1;
+/* V191 dono: nenhuma IA/automacao mexe nos botoes sozinha. So o dono
+   ativa botao (toque/tecla real, isTrusted). Clique sintetico em
+   botao/menu/interruptor e bloqueado. Korvil ligado pelo dono =
+   todas ativas, nenhuma desativa/bloqueia/mexe sozinha. */
+function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="button"],[role="switch"],input[type="checkbox"],#menuBtn,#korvilMenuIa');}
+document.addEventListener('click',function(e){if(!e.isTrusted&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+})();</script>
 </body></html>
 <!-- V165: aviso + permissoes SEMPRE ao abrir, sem depender de ponte
      da versao instalada nem de "ja visto". Corrige: V162 so pedia
@@ -2341,8 +2350,7 @@ function focoInicial(){
  var btn=document.getElementById('menuBtn')||document.querySelector('button:not([disabled])');
  if(btn)btn.focus();
 }
-window.addEventListener('load',function(){setTimeout(focoInicial,400);});
-setTimeout(focoInicial,900);
+/* V191: sem foco automatico nos botoes */
 window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abrirConfig,ehOk:ehOk};
 })();
 </script>
