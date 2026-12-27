@@ -45,7 +45,7 @@ public class KaiWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(
                 c.getPackageName(), R.layout.widget_kai);
         PendingIntent abrir = PendingIntent.getActivity(c, 0,
-                new Intent(c, MainActivity.class),
+                new Intent(c, EvolucoesActivity.class) /* dono: clicar nas Evolucoes abre direto o painelzinho de evolucao, nao o index */,
                 PendingIntent.FLAG_IMMUTABLE
                         | PendingIntent.FLAG_UPDATE_CURRENT);
         views.setOnClickPendingIntent(R.id.widgetKaiRaiz, abrir);
