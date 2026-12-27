@@ -4994,6 +4994,37 @@ if(document.readyState==="loading")
 else iniciar();
 })();
 </script>
+<!-- V167: TV box/controle remoto - D-pad navega, OK/Enter ativa, foco visivel -->
+<style id="korvil-v167-tv">:focus{outline:3px solid #22d3ee!important;outline-offset:2px!important}</style>
+<script>
+(function(){
+function visivel(el){var r=el.getBoundingClientRect(),s=getComputedStyle(el);
+ return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&s.visibility!=='hidden'&&s.display!=='none'&&!el.disabled;}
+function alvos(){var els=[].slice.call(document.querySelectorAll('button,a[href],input,select,textarea,[role="button"],[onclick],[tabindex]'));
+ els.forEach(function(el){if(!el.hasAttribute('tabindex')&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(el.tagName))el.setAttribute('tabindex','0');});
+ return els.filter(visivel);}
+function centro(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
+function mover(dir){var els=alvos();if(!els.length)return;
+ var atual=document.activeElement;
+ if(!atual||els.indexOf(atual)<0){els[0].focus();return;}
+ var c=centro(atual),melhor=null,nota=1e18;
+ els.forEach(function(el){if(el===atual)return;var d=centro(el),dx=d.x-c.x,dy=d.y-c.y;
+  var principal=dir==='left'?-dx:dir==='right'?dx:dir==='up'?-dy:dy;
+  var lateral=(dir==='left'||dir==='right')?Math.abs(dy):Math.abs(dx);
+  if(principal>4){var n=principal+lateral*2;if(n<nota){nota=n;melhor=el;}}});
+ if(melhor){melhor.focus();melhor.scrollIntoView({block:'nearest'});}}
+document.addEventListener('keydown',function(e){
+ var editavel=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+ var mapa={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+ if(mapa[e.key]&&!editavel){e.preventDefault();mover(mapa[e.key]);}
+ else if((e.key==='Enter'||e.key===' ')&&!editavel){
+  var el=document.activeElement;
+  if(el&&el!==document.body){e.preventDefault();el.click();}}},true);
+function focoInicial(){var els=alvos();if(els.length&&(!document.activeElement||document.activeElement===document.body))els[0].focus();}
+window.addEventListener('load',function(){setTimeout(focoInicial,600);});
+window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em

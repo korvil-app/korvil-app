@@ -71,6 +71,9 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_NO_CACHE); // V165: sem cache velho prendendo na tela anterior (aviso/permissoes nao apareciam)
         s.setTextZoom(100);
         web.setBackgroundColor(Ui.PRETO);
+        // V167 TV box: WebView com foco para o controle remoto (D-pad/OK) chegar nos botoes.
+        web.setFocusable(true);
+        web.setFocusableInTouchMode(true);
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView v, String url) {
@@ -437,20 +440,53 @@ public class MainActivity extends Activity {
         raiz.addView(btnPermissoes, lpBtn);
 
         setContentView(raiz);
+        web.requestFocus(); // V167: foco inicial (TV box/controle)
 
-        java.util.ArrayList<String> faltando = new java.util.ArrayList<>();
-        if (checkSelfPermission("android.permission.RECORD_AUDIO")
-                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            faltando.add("android.permission.RECORD_AUDIO");
-        }
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
-                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            faltando.add("android.permission.POST_NOTIFICATIONS");
-        }
-        if (!faltando.isEmpty()) {
-            requestPermissions(faltando.toArray(new String[0]),
-                    REQ_NOTIFICACAO);
+        // V167: permissoes necessarias agrupadas de uma vez (cascata),
+        // uma unica vez por versao, sem pedir uma por uma nem loop.
+        // O Android ainda mostra o aceite dele; depois disso ativa tudo.
+        android.content.SharedPreferences prefsPerm =
+                getSharedPreferences("korvil", MODE_PRIVATE);
+        if (prefsPerm.getInt("permissoes_agrupadas_versao", 0) < 167) {
+            prefsPerm.edit().putInt("permissoes_agrupadas_versao", 167).apply();
+            String[] necessarias = {
+                "android.permission.RECORD_AUDIO",
+                "android.permission.CAMERA",
+                "android.permission.ACCESS_FINE_LOCATION",
+                "android.permission.ACCESS_COARSE_LOCATION",
+                "android.permission.READ_CONTACTS",
+                "android.permission.READ_CALENDAR",
+                "android.permission.WRITE_CALENDAR",
+                "android.permission.CALL_PHONE",
+                "android.permission.SEND_SMS",
+                "android.permission.BODY_SENSORS"
+            };
+            java.util.ArrayList<String> faltando = new java.util.ArrayList<>();
+            for (String p : necessarias) {
+                if (checkSelfPermission(p)
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    faltando.add(p);
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29
+                    && checkSelfPermission("android.permission.ACTIVITY_RECOGNITION")
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                faltando.add("android.permission.ACTIVITY_RECOGNITION");
+            }
+            if (Build.VERSION.SDK_INT >= 31
+                    && checkSelfPermission("android.permission.BLUETOOTH_CONNECT")
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                faltando.add("android.permission.BLUETOOTH_CONNECT");
+            }
+            if (Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                faltando.add("android.permission.POST_NOTIFICATIONS");
+            }
+            if (!faltando.isEmpty()) {
+                requestPermissions(faltando.toArray(new String[0]),
+                        REQ_NOTIFICACAO);
+            }
         }
         // V93: funcao nativa nova pede aceitar/nao ao reabrir (1x por
         // versao); depois fica manual em Configuracoes especiais.
@@ -726,6 +762,7 @@ public class MainActivity extends Activity {
         }
         if (web != null) {
             web.onResume();
+            web.requestFocus(); // V167: foco volta para o controle remoto
             if (jaAbriu && web.getUrl() == null) {
                 // V121: nao recarrega o index inteiro a cada volta
                 // (travava o app/celular); so carrega se estiver vazio.

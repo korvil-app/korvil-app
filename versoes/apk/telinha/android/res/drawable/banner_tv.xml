@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V167: banner da TV box (Leanback), logo KORVIL sobre fundo escuro -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#050b14"/></shape></item>
+    <item android:gravity="center" android:width="180dp" android:height="180dp"
+        android:drawable="@drawable/ic_frente"/>
+</layer-list>

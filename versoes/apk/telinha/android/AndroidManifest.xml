@@ -57,12 +57,19 @@
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- V167 TV box: abre pelo botao principal da TV (Leanback) e sem tela de toque -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <!-- Para o comando "Kai, abre o ..." achar os aplicativos pelo nome. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         </intent>
         <package android:name="com.whatsapp" />
         <package android:name="com.android.vending" />
@@ -73,6 +80,7 @@
         android:appCategory="productivity"
         android:description="@string/descricao_korvil"
         android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/banner_tv"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false"
@@ -87,6 +95,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.ASSIST" />

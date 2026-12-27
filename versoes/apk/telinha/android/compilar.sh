@@ -22,12 +22,12 @@ if [ -z "$KS_PASS" ] && [ -f "$HOME/workspace/private/korvil-assinatura/senha.ke
   KS_PASS="$(cat "$HOME/workspace/private/korvil-assinatura/senha.keystore.txt")"
 fi
 KS_PASS="${KS_PASS:-android}"
-SAIDA="${SAIDA:-../korvil-v160.apk}"
+SAIDA="${SAIDA:-../korvil-v167.apk}"
 export JAVA_HOME ANDROID_HOME
 export PATH="$JAVA_HOME/bin:$PATH"
 
 # Ícone do Kai: no repositório fica em texto (icon-kai.webp.b64); gera os WEBPs se faltarem.
-mkdir -p res/drawable-nodpi res/mipmap-xxxhdpi res/mipmap-anydpi-v39 res/values
+mkdir -p res/drawable res/drawable-nodpi res/mipmap-xxxhdpi res/mipmap-anydpi-v39 res/values
 cat > res/values/styles.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
@@ -46,6 +46,15 @@ if true; then
   cp res/mipmap-xxxhdpi/ic_launcher.webp res/mipmap-xxxhdpi/ic_launcher_round.webp
 fi
 
+cat > res/drawable/banner_tv.xml <<'XML'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V167: banner da TV box (Leanback), logo KORVIL sobre fundo escuro -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#050b14"/></shape></item>
+    <item android:gravity="center" android:width="180dp" android:height="180dp"
+        android:drawable="@drawable/ic_frente"/>
+</layer-list>
+XML
 base64 -d icon-frente.webp.b64 > res/drawable-nodpi/ic_frente.webp
 base64 -d icon-corvo.webp.b64 > res/drawable-nodpi/kai_corvo.webp
 cat > res/values/cores.xml <<'XML'
@@ -65,7 +74,7 @@ rm -rf build && mkdir -p build/res build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/sem-dex.apk -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml build/res.zip \
-  --java build/gen --version-code 160 --version-name "16.7-korvil" \
+  --java build/gen --version-code 167 --version-name "16.8-korvil" \
   --min-sdk-version 26 --target-sdk-version 34
 find src build/gen -name '*.java' > build/fontes.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" \
