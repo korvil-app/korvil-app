@@ -743,7 +743,8 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
 .kai-api-status.on .dot{background:#10c98d;box-shadow:0 0 8px #10c98d}
 .kai-api-status small{color:var(--muted);font-weight:600}
 </style>
-  </head>
+  <style id="korvil-rail-rolagem-dono">.rail-list{overflow-y:scroll!important;overflow-x:hidden!important;height:100%!important;max-height:100%!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}.rail-list::-webkit-scrollbar{width:8px!important;display:block!important}.rail-list::-webkit-scrollbar-thumb{background:#22c8f2!important;border-radius:4px}.rail-item{touch-action:pan-y!important}</style>
+</head>
   <body>
     <div class="board">
     <div class="app" id="app">
@@ -5029,7 +5030,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=184,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=185,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5045,7 +5046,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v184')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v185')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
