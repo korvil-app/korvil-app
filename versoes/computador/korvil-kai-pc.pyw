@@ -3002,6 +3002,7 @@ class KaiPC:
         m.add_command(label="⧉ Copiar código completo", command=self.copiar_codigo)
         m.add_command(label="🔐 Configurar senha — desbloquear tela", command=self.abrir_codigo_korvil)
         m.add_command(label="⟳ Verificar atualizações", command=lambda: self.checar_atualizacao(manual=True))
+        m.add_command(label="👻 Clique fantasma remoto: DESATIVADO (ainda não apto p/ ativar)", command=lambda: self.responder("Clique fantasma remoto desativado pelo dono, Criador: a ideia fica visível e guardada, mas ainda não está apta para ativar. Nem botão mestre, nem outro aparelho, nem config antiga ligam isso. Só o dono manda reativar no código, depois do alerta do ARMAGEDON."))
         m.add_command(label="⚡ BOTÃO MESTRE — ativar tudo de uma vez", command=self.botao_mestre_ativar_tudo)
         m.add_separator()
         m.add_command(label="Sair", command=self.sair)
