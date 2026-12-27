@@ -6060,7 +6060,7 @@ document.addEventListener('click',function(e){
 </script>
 <!-- Box v171: no navegador da TV Box, baixar/instalar por cima prontinho, mesma versao sem conflito. -->
 <style id="korvil-box171-css">#baixarKorvilBox171{position:fixed;right:18px;bottom:96px;z-index:2147483646;background:#762ed0;color:#fff;font:700 22px system-ui;padding:18px 28px;border-radius:16px;text-decoration:none;box-shadow:0 0 22px #762ed0}#baixarKorvilBox171:focus{outline:4px solid #fff}</style>
-<script id="korvil-box171-js">(function(){try{if(!new URLSearchParams(location.search).has('box'))return;if(document.getElementById('baixarKorvilBox171'))return;var a=document.createElement('a');a.id='baixarKorvilBox171';a.href='https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&box=173';a.textContent='⬇ Baixar / instalar por cima';document.body.appendChild(a);}catch(e){}})();</script>
+<script id="korvil-box171-js">(function(){try{if(!new URLSearchParams(location.search).has('box'))return;if(document.getElementById('baixarKorvilBox171'))return;var a=document.createElement('a');a.id='baixarKorvilBox171';a.href='https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&box=174';a.textContent='⬇ Baixar / instalar por cima';document.body.appendChild(a);}catch(e){}})();</script>
 
 <script>
 /* v173: permissoes nativas da Box em cascata + tirar Play/YouTube/Pluto/Spotify da pagina inicial + KORVIL como tela inicial. A pagina abre a tela nativa de cada app; Desativar/Desinstalar quem confirma e ele, uma vez so (app de sistema so desativa). Um OK abre direto a tela nativa; o que ja foi aberto fica salvo e nao pede de novo. */
@@ -6107,6 +6107,50 @@ document.addEventListener('click',function(e){
  pintar();document.body.appendChild(caixa);
  /* Voltou da tela nativa: ja foca o proximo da cascata, sem pedir de novo o que foi aberto. */
  document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
+})();
+</script>
+<!-- KORVIL v174 MOUSE PRIMEIRO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
+<button id="korvilMousePrimeiro174" type="button" autofocus style="position:fixed;left:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
+<div id="korvilMascara174" style="position:fixed;left:12px;top:86px;z-index:2147483646;display:flex;gap:8px;flex-wrap:wrap">
+<a href="https://korvil-app.github.io/korvil-app/versoes/index.html?box=174" style="font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px;text-decoration:none">▶ Abrir no navegador da Box</a>
+<a href="https://korvil-app.github.io/korvil-app/versoes/setup/?instalar=1&box=174" style="font:800 18px system-ui,sans-serif;color:#001018;background:#22d3ee;border:2px solid #fff;border-radius:14px;padding:13px 16px;text-decoration:none">⬇ Baixar prontinho (três pontinhos)</a>
+</div>
+<script id="korvil-mouse-v174-js">
+(function(){
+ if(window.__korvilMouse174)return;window.__korvilMouse174=1;
+ var btn=document.getElementById('korvilMousePrimeiro174');
+ var c=document.getElementById('korvilCursor');
+ if(!c){c=document.createElement('div');c.id='korvilCursor174';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
+ var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4);
+ function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';}
+ function clicavel(el){while(el&&el!==document.body){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
+ function sob(){return clicavel(document.elementFromPoint(x,y));}
+ function foca(el){if(el&&el.focus)try{el.focus({preventScroll:true});}catch(e){el.focus();}}
+ if(btn){btn.onclick=function(){btn.textContent='🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica';desenha();foca(btn);};}
+ function focarPrimeiro(){if(btn&&document.activeElement!==btn)foca(btn);desenha();}
+ focarPrimeiro();setTimeout(focarPrimeiro,300);setTimeout(focarPrimeiro,900);
+ addEventListener('keydown',function(e){
+  var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
+  var k=e.key||'',kc=e.keyCode||0;
+  var dir=(k==='ArrowLeft'||kc===37||kc===21)?'L':(k==='ArrowRight'||kc===39||kc===22)?'R':(k==='ArrowUp'||kc===38||kc===19)?'U':(k==='ArrowDown'||kc===40||kc===20)?'D':null;
+  if(dir){e.preventDefault();e.stopImmediatePropagation();var p=e.repeat?96:48;
+   if(dir==='L')x-=p;if(dir==='R')x+=p;if(dir==='U')y-=p;if(dir==='D')y+=p;
+   x=Math.max(0,Math.min(innerWidth-8,x));y=Math.max(0,Math.min(innerHeight-8,y));
+   desenha();var el=sob();if(el&&el!==btn)foca(el);return;}
+  if(k==='Enter'||k===' '||k==='Spacebar'||kc===13||kc===32||kc===23||kc===66){
+   var alvo=sob()||clicavel(document.activeElement)||btn;
+   if(alvo){e.preventDefault();e.stopImmediatePropagation();foca(alvo);alvo.click();}}
+ },true);
+ /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v174. */
+ try{
+  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v174')<0)caches.delete(k);});});
+  if('serviceWorker' in navigator){
+   navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});
+   var recarregou=false;
+   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=174/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=174');});
+  }
+ }catch(e){}
+ desenha();
 })();
 </script>
 </body>
