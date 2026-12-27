@@ -5029,7 +5029,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=178,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
+ var V=179,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5045,7 +5045,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v178')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v179')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
@@ -6720,18 +6720,5 @@ function focoInicial(){
 window.addEventListener('load',function(){setTimeout(focoInicial,400);});
 setTimeout(focoInicial,900);
 window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abrirConfig,ehOk:ehOk};
-})();
-</script>
-<script id="korvil-progresso-tempo-real">
-(function(){if(window.__korvilProgresso)return;window.__korvilProgresso=1;
-var caixa=document.createElement('div');caixa.id='korvilProgressoEvolucoes';
-caixa.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99990;max-width:min(92vw,360px);background:rgba(3,20,29,.95);border:1px solid #22c8f2;border-radius:12px;color:#dffaff;padding:10px 12px;font:12px/1.5 system-ui,sans-serif;display:none';
-document.body.appendChild(caixa);
-function pintar(j){if(!j||!j.tarefas)return;caixa.style.display='block';
- caixa.innerHTML='<b style="color:#22c8f2">Evoluções — executando agora</b><br>'+j.tarefas.map(function(x){
-  var p=Math.max(0,Math.min(100,+x.porcentagem||0));
-  return x.ia+': '+x.tarefa+' — <b>'+p+'%</b><div style="height:6px;background:#123;border-radius:99px;margin:2px 0 6px"><div style="height:6px;width:'+p+'%;background:#22c8f2;border-radius:99px;transition:width .6s"></div></div>';}).join('');}
-function buscar(){fetch('evolucao-progresso.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(pintar).catch(function(){fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/evolucao-progresso.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(pintar).catch(function(){});});}
-buscar();setInterval(buscar,3000); /* tempo real: porcentagem mudando na hora */
 })();
 </script>
