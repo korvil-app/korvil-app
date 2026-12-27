@@ -69,8 +69,8 @@ final class WidgetIas {
         try {
             String[][] ias = EvolucaoHorizontal.IAS;
             if (ias == null || ias.length == 0) return;
-            // avanca 1 IA a cada ~3s (ritmo de atualizacao do widget)
-            int inicio = (int) ((System.currentTimeMillis() / 3000L)
+            // dono: rolando na horizontal sem parar, 1 IA por segundo, executando de verdade
+            int inicio = (int) ((System.currentTimeMillis() / 1000L)
                     % ias.length);
             for (int slot = 0; slot < VISIVEIS; slot++) {
                 String[] ia = ias[(inicio + slot) % ias.length];
