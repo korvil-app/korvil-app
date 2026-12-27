@@ -1593,6 +1593,10 @@ public class OverlayService extends Service {
      */
     private void escutar() {
         if (falando || escutando) return;
+        // Dono: desativou o Korvil, desativa de verdade (sem voz/bug);
+        // evolucao interna continua, responsivo so quando ligar.
+        if (!Automacoes.tileTopoLigado(this)
+                && !aguardandoComando && !conversaLive) return;
         garantirForegroundMicrofone();
         try {
             android.media.AudioManager am = (android.media.AudioManager)
