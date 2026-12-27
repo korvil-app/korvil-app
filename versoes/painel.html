@@ -589,7 +589,7 @@ function bindCriacoes(ia){
    if(d<=lim&&!estado.radar.avisado){estado.radar.avisado=true;salvar();
     msg("ARMAGEDOM","⚠ Chegando perto: "+d+" m do ponto marcado.");
     falarAviso("ARMAGEDOM avisa: chegando perto, "+d+" metros.");
-    try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
+    /* dono: sem vibracao/toque automatico */}
    if(d>lim&&estado.radar.avisado){estado.radar.avisado=false;salvar();}},
    function(e){msg("ARMAGEDOM","Radar sem localização ("+e.message+").");},
    {enableHighAccuracy:true});});

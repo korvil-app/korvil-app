@@ -2641,7 +2641,7 @@ function pedirChaves(){
         var el = drag.el;
         drag.activated = true;
         drag.moved = true;
-        if(navigator.vibrate) navigator.vibrate(15);
+        /* dono: sem vibracao/toque automatico */
         if(!drag.container){
           /* logo do topo e títulos soltos: movem livres, como antes */
           el.classList.add('dragging');
@@ -4248,7 +4248,7 @@ function secaoVoz(){
  return html+'</div>';
 }
 function somFundo(tipo){
- if(!tipo||tipo==='nenhum')return;
+ return; /* dono 2026-12-27 silencio total */
  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
  var ctx=new C(),o=ctx.createOscillator(),v=ctx.createGain();
  var f={corvo:220,ambiente:110,carro:70,objeto:1320,vento:300,chuva:900}[tipo]||220;
