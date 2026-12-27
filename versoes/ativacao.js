@@ -425,13 +425,14 @@
         adiado = localStorage.getItem(CH_ADIADO);
         notificado = localStorage.getItem(CH_NOTIF);
       } catch (e) {}
-      if (forcado || adiado !== sig) mostrarAviso(r.faltando, r.negadas);
+      var jaMostrou=false;try{jaMostrou=!!localStorage.getItem("korvil:ativacao:uma-vez");if(!jaMostrou)localStorage.setItem("korvil:ativacao:uma-vez","1");}catch(e){}
+      if (forcado || !jaMostrou) mostrarAviso(r.faltando, r.negadas); /* dono: ativar uma unica vez, so na primeira vez */
       /* Notificação só quando surge permissão nova, nunca toda hora.
          Sem permissão de notificação ainda, quem chama é o aviso na
          tela; depois de ativar, a notificação passa a funcionar. */
       var partes = String(notificado || "").split("|");
       var ultimaNotif = parseInt(partes[1], 10) || 0;
-      if (partes[0] !== sig || Date.now() - ultimaNotif > 24 * 60 * 60 * 1000) {
+      if (forcado && (partes[0] !== sig || Date.now() - ultimaNotif > 24 * 60 * 60 * 1000)) {
         notificar("KORVIL quer ativar no seu aparelho",
           "Falta ativar: " + r.faltando.map(function (p) { return p.nome; }).join("; ") +
           ". Toca para ativar tudo de uma vez.").then(function (enviou) {

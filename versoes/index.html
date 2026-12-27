@@ -227,7 +227,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
       .rail-div{width:70%;height:1px;flex:none;margin:7px 0 3px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.55),transparent)}
       .rail-item{
         position:relative;width:100%;flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;
-        padding:7px 2px;border-radius:14px;color:var(--muted);touch-action:none;
+        padding:7px 2px;border-radius:14px;color:var(--muted);touch-action:pan-y;
       }
       .rail-item:hover{background:#101214}
       .rail-item.active{color:var(--text)}
@@ -5025,51 +5025,7 @@ window.addEventListener('load',function(){setTimeout(focoInicial,600);});
 window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 })();
 </script>
-<!-- Mouse KORVIL v170: visivel/ativo ao abrir; setas do controle/teclado movem; OK/Enter clica. -->
-<style id="korvil-mouse-v170-css">
-#korvilCursor{display:block;position:fixed;left:50%;top:40%;width:42px;height:42px;margin:-4px 0 0 -4px;z-index:2147483647;pointer-events:none;filter:drop-shadow(0 0 8px #00e5ff)}
-#korvilCursor:before{content:"";position:absolute;inset:0;background:#00e5ff;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
-#korvilCursor:after{content:"";position:absolute;left:3px;top:3px;width:30px;height:30px;background:#062a3a;clip-path:polygon(0 0,0 78%,24% 58%,38% 96%,54% 88%,40% 52%,72% 52%)}
-#korvilCursorDica{position:fixed;left:10px;bottom:10px;z-index:2147483646;background:rgba(4,20,32,.92);color:#bffcff;border:1px solid #00e5ff;border-radius:999px;padding:7px 12px;font:700 13px system-ui,sans-serif;pointer-events:none}
-a:focus,button:focus,input:focus,select:focus,textarea:focus,[tabindex]:focus{outline:4px solid #00e5ff!important;outline-offset:3px!important;box-shadow:0 0 18px #00e5ff!important}
-</style>
-<div id="korvilCursor" aria-hidden="true"></div>
-<div id="korvilCursorDica">Mouse KORVIL: setas movem · OK clica</div>
-<script id="korvil-mouse-v170-js">
-(function(){
- if(window.__korvilMouse170)return; window.__korvilMouse170=1;
- var c=document.getElementById('korvilCursor'),dica=document.getElementById('korvilCursorDica'); if(!c)return;
- var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4),moveu=false;
- function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';if(dica)dica.style.display='block';}
- function clicavel(el){while(el&&el!==document.body&&el!==document.documentElement){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
- function sobCursor(){return clicavel(document.elementFromPoint(x,y));}
- function foca(el){if(el&&el.focus){try{el.focus({preventScroll:true});}catch(e){try{el.focus();}catch(_){}}}}
- addEventListener('pointerdown',function(e){x=e.clientX;y=e.clientY;moveu=true;desenha();},true);
- addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;desenha();},true);
- function digitando(e){var t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
- addEventListener('keydown',function(e){
-  if(digitando(e))return;
-  var k=e.key||'',kc=e.keyCode||e.which||0;
-  var dir=(k==='ArrowLeft'||kc===37||kc===21)?'L':(k==='ArrowRight'||kc===39||kc===22)?'R':(k==='ArrowUp'||kc===38||kc===19)?'U':(k==='ArrowDown'||kc===40||kc===20)?'D':null;
-  if(dir){
-   e.preventDefault();e.stopPropagation();
-   var passo=e.repeat?96:(e.shiftKey?90:48);
-   if(dir==='L')x-=passo;if(dir==='R')x+=passo;if(dir==='U')y-=passo;if(dir==='D')y+=passo;
-   x=Math.max(0,Math.min(innerWidth-8,x));y=Math.max(0,Math.min(innerHeight-8,y));moveu=true;
-   if(y<70)scrollBy(0,-140);if(y>innerHeight-80)scrollBy(0,140);
-   desenha();foca(sobCursor());return;
-  }
-  if(k==='Enter'||k==='NumpadEnter'||kc===13||kc===23||kc===66){
-   var focado=clicavel(document.activeElement);
-   var alvo=moveu?(sobCursor()||focado):(focado||sobCursor());
-   if(alvo){e.preventDefault();e.stopPropagation();foca(alvo);alvo.click();}
-  }
- },true);
- addEventListener('resize',function(){x=Math.min(x,innerWidth-8);y=Math.min(y,innerHeight-8);desenha();});
- desenha();
-})();
-</script>
-
+<!-- Mouse removido do celular por ordem do dono (2026-12-27): funcao de mouse so na TV Box, quieta por enquanto. So o index do aplicativo na tela. -->
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
@@ -5975,7 +5931,7 @@ document.addEventListener('click',function(e){
 </style>
 <div id="korvilMenuIa" role="menu" aria-label="Painel e configurações da IA">
   <div class="save-title" id="korvilMenuIaTitulo">KORVIL</div>
-  <button id="korvilMenuPainel" type="button" role="menuitem">Painel</button>
+  <button id="korvilMenuPainel" type="button" role="menuitem" style="display:none!important">Painel</button>
   <button id="korvilMenuConfig" type="button" role="menuitem">Configurações</button>
 </div>
 <section id="korvilPainelIa" aria-label="Painel da IA"><iframe id="korvilPainelFrame" title="Painel da IA"></iframe></section>
@@ -6130,52 +6086,12 @@ document.addEventListener('click',function(e){
   caixa.insertBefore(tudo,caixa.firstChild);
   caixa.dataset.proximo=prox||'';
  }
- pintar();document.body.appendChild(caixa);function focarCascata(){var t=document.getElementById('korvilAtivarTudo176');if(t&&caixa.dataset.proximo)try{t.focus({preventScroll:true});}catch(e){t.focus();}}focarCascata();setTimeout(focarCascata,300);setTimeout(focarCascata,900);setTimeout(focarCascata,1800);
+ pintar();if(caixa.dataset.proximo)document.body.appendChild(caixa); /* ativacao uma unica vez: terminou, nao aparece mais */function focarCascata(){var t=document.getElementById('korvilAtivarTudo176');if(t&&caixa.dataset.proximo)try{t.focus({preventScroll:true});}catch(e){t.focus();}}focarCascata();setTimeout(focarCascata,300);setTimeout(focarCascata,900);setTimeout(focarCascata,1800);
  /* Voltou da tela nativa: ja foca o proximo da cascata, sem pedir de novo o que foi aberto. */
  document.addEventListener('visibilitychange',function(){if(document.hidden)return;pintar();var p=caixa.dataset.proximo;if(p){var bs=caixa.querySelectorAll('button');if(bs[0])bs[0].focus();}});
 })();
 </script>
-<!-- KORVIL v176 CASCATA PRIMEIRO + MOUSE JUNTO: botao grande ja focado ao abrir, cursor visivel na hora, setas do teclado movem, Enter/Espaco clica. Sem ativar nada antes, sem app novo, sem conflito com Play Store. -->
-<button id="korvilMousePrimeiro176" type="button" style="position:fixed;right:12px;top:12px;z-index:2147483647;font:800 22px system-ui,sans-serif;color:#001018;background:#00e5ff;border:4px solid #fff;border-radius:16px;padding:16px 22px;cursor:pointer;box-shadow:0 0 24px #00e5ff">🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica</button>
-<div id="korvilMascara176" style="position:fixed;right:12px;top:86px;z-index:2147483646;font:800 18px system-ui,sans-serif;color:#fff;background:#063a5c;border:2px solid #00e5ff;border-radius:14px;padding:13px 16px">KORVIL v176 · máscara interna · <span id="korvilMascaraStatus176">v176 · interno</span></div>
-<script id="korvil-mouse-v176-js">
-(function(){
- if(window.__korvilMouse176)return;window.__korvilMouse176=1;
- var btn=document.getElementById('korvilMousePrimeiro176');
- var c=document.getElementById('korvilCursor');
- if(!c){c=document.createElement('div');c.id='korvilCursor176';c.textContent='➤';c.style.cssText='position:fixed;left:50%;top:40%;z-index:2147483647;font-size:44px;color:#00e5ff;text-shadow:0 0 12px #00e5ff;pointer-events:none;transform:rotate(90deg)';document.body.appendChild(c);}
- var x=Math.round(innerWidth/2),y=Math.round(innerHeight*0.4);
- function desenha(){c.style.left=x+'px';c.style.top=y+'px';c.style.display='block';}
- function clicavel(el){while(el&&el!==document.body){if(el.matches&&el.matches('a,button,input,select,textarea,[tabindex],[onclick],[role="button"]'))return el;el=el.parentElement;}return null;}
- function sob(){return clicavel(document.elementFromPoint(x,y));}
- function foca(el){if(el&&el.focus)try{el.focus({preventScroll:true});}catch(e){el.focus();}}
- if(btn){btn.onclick=function(){btn.textContent='🖱 MOUSE ATIVO — setas movem · Enter/Espaço clica';desenha();foca(btn);};}
- function focarPrimeiro(){desenha();}
- focarPrimeiro();setTimeout(focarPrimeiro,300);setTimeout(focarPrimeiro,900);
- addEventListener('keydown',function(e){
-  var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
-  var k=e.key||'',kc=e.keyCode||0;
-  var dir=(k==='ArrowLeft'||kc===37||kc===21)?'L':(k==='ArrowRight'||kc===39||kc===22)?'R':(k==='ArrowUp'||kc===38||kc===19)?'U':(k==='ArrowDown'||kc===40||kc===20)?'D':null;
-  if(dir){e.preventDefault();e.stopImmediatePropagation();var p=e.repeat?96:48;
-   if(dir==='L')x-=p;if(dir==='R')x+=p;if(dir==='U')y-=p;if(dir==='D')y+=p;
-   x=Math.max(0,Math.min(innerWidth-8,x));y=Math.max(0,Math.min(innerHeight-8,y));
-   desenha();var el=sob();if(el&&el!==btn)foca(el);return;}
-  if(k==='Enter'||k===' '||k==='Spacebar'||kc===13||kc===32||kc===23||kc===66){
-   var alvo=sob()||clicavel(document.activeElement)||btn;
-   if(alvo){e.preventDefault();e.stopImmediatePropagation();foca(alvo);alvo.click();}}
- },true);
- /* Forca pagina nova: limpa caches/SW velhos e recarrega uma vez com v176. */
- try{
-  if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v176')<0)caches.delete(k);});});
-  if('serviceWorker' in navigator){
-   navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});
-   var recarregou=false;
-   navigator.serviceWorker.addEventListener('controllerchange',function(){if(recarregou)return;recarregou=true;if(!/[?&]v=176/.test(location.search))location.replace(location.pathname+location.search+(location.search?'&':'?')+'v=176');});
-  }
- }catch(e){}
- desenha();
-})();
-</script>
+<!-- Mouse/mascara v176 removidos da tela por ordem do dono: so o index. -->
 </body>
 
 </html>
@@ -6259,7 +6175,7 @@ function mostrarAviso(){
 }
 window.__korvilV165={versao:VERSAO,mostrarAviso:mostrarAviso,
   mostrarPermissoes:mostrarPermissoes,pendentes:function(){return pendentes(false).length;}};
-function iniciar(){mostrarAviso();
+function iniciar(){try{if(localStorage.getItem("korvil:ativacao:uma-vez"))return;localStorage.setItem("korvil:ativacao:uma-vez","1");}catch(e){}mostrarAviso();
   setTimeout(function(){mostrarPermissoes(false);},800);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);
 else iniciar();
