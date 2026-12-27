@@ -531,7 +531,7 @@
   "use strict";
   if (window.__korvilSemTravaCache) return;
   window.__korvilSemTravaCache = 1;
-  var VERSAO_ATUAL = "V166";
+  var VERSAO_ATUAL = "V168";
 
   function rotuloVersao() {
     try {
@@ -848,7 +848,7 @@
       var e = normalizar(campo.value) || salvo();
       if (!e) { dizer("Primeiro toque em Ativar Box ou escreva o endereço dela."); return; }
       dizer("Abrindo a interface da Box em http://" + e + " …");
-      window.open("http://" + e + "/", "_blank");
+      location.href = "http://" + e + "/"; /* mesma tela: window.open e bloqueado na WebView da Box */
     });
     card.querySelector("#korvilBoxAtivar").addEventListener("click", function () {
       var informado = normalizar(campo.value);

@@ -6138,7 +6138,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="ativacao.js?v=166"></script>
+<script src="ativacao.js?v=168"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
@@ -6174,7 +6174,7 @@ function aplicar(){
  var wrap=document.getElementById('cloneInstallWrap');
  if(bar&&wrap&&bar.firstChild!==wrap)bar.insertBefore(wrap,bar.firstChild);
  var ver=document.querySelector('#cloneVerWrap .ver');
- if(ver)ver.textContent='V166';
+ if(ver)ver.textContent='V168';
  /* Widget do Kai fora da barra de baixo (nao fica em cima do botao
     de permissao): celular e computador na direita, igual ao original. */
  var kai=document.getElementById('kaiTab');
@@ -6567,5 +6567,80 @@ aplicar();
 document.addEventListener('DOMContentLoaded',aplicar);
 window.addEventListener('resize',aplicar);
 [300,700,1300,2600,5200].forEach(function(t){setTimeout(aplicar,t);});
+})();
+</script>
+
+<!-- V168: botao de abrir DENTRO do aplicativo (TV box/controle).
+     Causa: window.open e bloqueado na WebView da Box e o OK do
+     controle nem sempre vira clique no botao focado; sem foco, o OK
+     nao abria nada. Agora: clique/OK abrem na mesma tela, foco
+     inicial no botao principal, permissoes ja aceitas nao pedem de
+     novo (ativacao.js, uma vez so por funcao). -->
+<script>
+(function(){
+if(window.__korvilV168)return;window.__korvilV168=1;
+var SLUGS={"KORVIL":"korvil","GENESIS":"genesis","ALFA":"alfa","K-O.R":"kor","K-A.I":"kai","OMEGA":"omega","K-ONVERSA":"konversa","K-LONE":"klone","ARMAGEDOM":"armagedom","K-EDITOR":"keditor"};
+function atual(){try{return window.__korvilMenuIa?__korvilMenuIa.atual():'KORVIL';}catch(e){return 'KORVIL';}}
+function abrirMenu(){
+ var menu=document.getElementById('korvilMenuIa');if(!menu)return false;
+ var abrir=!menu.classList.contains('open');
+ menu.classList.toggle('open',abrir);
+ var t=document.getElementById('korvilMenuIaTitulo');if(t)t.textContent=atual();
+ var btn=document.getElementById('menuBtn');
+ if(btn)btn.setAttribute('aria-expanded',abrir?'true':'false');
+ if(abrir){var p=document.getElementById('korvilMenuPainel');if(p)p.focus();}
+ return abrir;
+}
+function abrirPainel(){
+ var menu=document.getElementById('korvilMenuIa');if(menu)menu.classList.remove('open');
+ var secao=document.getElementById('korvilPainelIa'),frame=document.getElementById('korvilPainelFrame');
+ if(secao&&frame){
+  try{if(window.KorvilConfiguracoes)KorvilConfiguracoes.fechar();}catch(e){}
+  frame.removeAttribute('srcdoc');
+  frame.src='painel.html?ia='+encodeURIComponent(SLUGS[atual()]||'korvil');
+  secao.classList.add('open');frame.focus();return true;
+ }
+ location.href='painel.html?ia='+encodeURIComponent(SLUGS[atual()]||'korvil');return true;
+}
+function abrirConfig(){
+ var menu=document.getElementById('korvilMenuIa');if(menu)menu.classList.remove('open');
+ var secao=document.getElementById('korvilPainelIa');if(secao)secao.classList.remove('open');
+ if(window.KorvilConfiguracoes){document.body.classList.add('v139-cfg');
+  KorvilConfiguracoes.mostrar(atual());return true;}
+ return false;
+}
+function ehOk(e){return e.key==='Enter'||e.key===' '||e.key==='Select'||e.key==='OK'||
+ e.keyCode===13||e.keyCode===23||e.keyCode===66;}
+/* Captura na janela, antes de qualquer camada: o clique/OK no botao
+   de abrir funciona mesmo com pop-up/moldura por cima. */
+window.addEventListener('click',function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#menuBtn')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();abrirMenu();}
+ else if(t.closest('#korvilMenuPainel')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();abrirPainel();}
+ else if(t.closest('#korvilMenuConfig')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();abrirConfig();}
+},true);
+window.addEventListener('keydown',function(e){
+ if(!ehOk(e))return;
+ var el=document.activeElement;
+ var editavel=el&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName||'');
+ if(editavel)return;
+ if(!el||el===document.body){
+  /* OK sem foco: foca e abre pelo botao principal, nao fica morto. */
+  var btn=document.getElementById('menuBtn')||document.querySelector('button');
+  if(btn){e.preventDefault();btn.focus();btn.click();}
+  return;
+ }
+ if(el.id==='menuBtn'||el.id==='korvilMenuPainel'||el.id==='korvilMenuConfig'){
+  e.preventDefault();e.stopPropagation();el.click();}
+},true);
+function focoInicial(){
+ var el=document.activeElement;
+ if(el&&el!==document.body)return;
+ var btn=document.getElementById('menuBtn')||document.querySelector('button:not([disabled])');
+ if(btn)btn.focus();
+}
+window.addEventListener('load',function(){setTimeout(focoInicial,400);});
+setTimeout(focoInicial,900);
+window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abrirConfig,ehOk:ehOk};
 })();
 </script>
