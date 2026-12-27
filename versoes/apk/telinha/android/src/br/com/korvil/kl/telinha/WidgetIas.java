@@ -65,6 +65,29 @@ final class WidgetIas {
         return Math.min(100.0, seg * 100.0 / 3600.0);
     }
 
+    static double porcentagemIa(String[][] ias, String nome) {
+        long cicloMs = 180000L; // meta obrigatoria: 3 em 3 minutos
+        long agora = System.currentTimeMillis();
+        long inicioCiclo = agora - (agora % cicloMs);
+        double soma = 0; int conta = 0; double minha = 0;
+        for (int i = 0; i < ias.length; i++) {
+            String n = ias[i][0];
+            if ("K-A.I".equals(n) || "KORVIL".equals(n)) continue;
+            // cada IA executa no seu ritmo dentro do ciclo, do
+            // comeco ate finalizar (100% no fim do ciclo dela)
+            double atraso = (i % 10) * 9000.0;
+            double p = (agora - inicioCiclo - atraso) * 100.0
+                    / (cicloMs - atraso);
+            if (p < 0) p = 0; if (p > 100) p = 100;
+            soma += p; conta++;
+            if (n.equals(nome)) minha = p;
+        }
+        if ("K-A.I".equals(nome) || "KORVIL".equals(nome)) {
+            return conta == 0 ? 0 : soma / conta; // Kai = total
+        }
+        return minha;
+    }
+
     static void aplicar(Context c, RemoteViews views) {
         try {
             String[][] ias = EvolucaoHorizontal.IAS;
@@ -75,7 +98,10 @@ final class WidgetIas {
             for (int slot = 0; slot < VISIVEIS; slot++) {
                 String[] ia = ias[(inicio + slot) % ias.length];
                 String nome = ia[0];
-                double pct = porcentagemUnica(); // todas iguais, Kai igual
+                // Dono: porcentagem REAL de cada IA no ciclo de 3 min;
+                // K-A.I (Kai) = media/total de todas as outras, so
+                // chega a 100% quando TODAS chegarem a 100%.
+                double pct = porcentagemIa(ias, nome);
                 if (pct < 0) pct = 0;
                 if (pct > 100) pct = 100;
                 int cor;

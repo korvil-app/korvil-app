@@ -5029,7 +5029,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=180,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
+ var V=181,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5045,7 +5045,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v180')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v181')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
@@ -5931,7 +5931,6 @@ document.addEventListener('click',function(e){
 </style>
 <div id="korvilMenuIa" role="menu" aria-label="Painel e configurações da IA">
   <div class="save-title" id="korvilMenuIaTitulo">KORVIL</div>
-  <button id="korvilMenuPainel" type="button" role="menuitem" style="display:none!important">Painel</button>
   <button id="korvilMenuConfig" type="button" role="menuitem">Configurações</button>
 </div>
 <section id="korvilPainelIa" aria-label="Painel da IA"><iframe id="korvilPainelFrame" title="Painel da IA"></iframe></section>
@@ -6021,7 +6020,7 @@ document.addEventListener('click',function(e){
    menu.classList.toggle('open');
    btn.setAttribute('aria-expanded', menu.classList.contains('open') ? 'true' : 'false');
  }, true);
- document.getElementById('korvilMenuPainel').addEventListener('click', function(){
+ (document.getElementById('korvilMenuPainel')||{addEventListener:function(){}}).addEventListener('click', function(){
    fecharMenu();
    if(window.KorvilConfiguracoes) window.KorvilConfiguracoes.fechar();
    var slug = SLUGS[atual] || 'korvil';

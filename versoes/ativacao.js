@@ -426,7 +426,7 @@
         notificado = localStorage.getItem(CH_NOTIF);
       } catch (e) {}
       var jaMostrou=false;try{jaMostrou=!!localStorage.getItem("korvil:ativacao:uma-vez");if(!jaMostrou)localStorage.setItem("korvil:ativacao:uma-vez","1");}catch(e){}
-      if (forcado || !jaMostrou) mostrarAviso(r.faltando, r.negadas); /* dono: ativar uma unica vez, so na primeira vez */
+      /* dono: caixa de ativacao NUNCA aparece sozinha; fica ativo normal, sem mostrar toda hora */
       /* Notificação só quando surge permissão nova, nunca toda hora.
          Sem permissão de notificação ainda, quem chama é o aviso na
          tela; depois de ativar, a notificação passa a funcionar. */
