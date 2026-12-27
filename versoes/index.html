@@ -5035,7 +5035,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=191,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=192,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5051,14 +5051,14 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v191')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v192')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
 })();
 </script>
 <script id="korvil-sem-painel-branco-roxo">(function(){function tirar(){try{document.querySelectorAll('button,a,div').forEach(function(e){if((e.textContent||'').trim()==='Painel branco')e.remove();});}catch(_){}}tirar();try{new MutationObserver(tirar).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}})();</script>
-<script id="korvil-v191-dono-botoes">(function(){if(window.__korvilV191)return;window.__korvilV191=1;
+<script id="korvil-v192-dono-botoes">(function(){if(window.__korvilV191)return;window.__korvilV191=1;
 /* V191 dono: nenhuma IA/automacao mexe nos botoes sozinha. So o dono
    ativa botao (toque/tecla real, isTrusted). Clique sintetico em
    botao/menu/interruptor e bloqueado. Korvil ligado pelo dono =
@@ -6232,7 +6232,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="ativacao.js?v=191"></script>
+<script src="ativacao.js?v=192"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
