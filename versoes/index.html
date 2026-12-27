@@ -2664,7 +2664,7 @@ function pedirChaves(){
         var el = drag.el;
         drag.activated = true;
         drag.moved = true;
-        if(navigator.vibrate) navigator.vibrate(15);
+        /* dono: sem vibracao/toque automatico */
         if(!drag.container){
           /* logo do topo e títulos soltos: movem livres, como antes */
           el.classList.add('dragging');
@@ -5030,7 +5030,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=188,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=189,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -6218,7 +6218,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="ativacao.js?v=168"></script>
+<script src="ativacao.js?v=189"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior

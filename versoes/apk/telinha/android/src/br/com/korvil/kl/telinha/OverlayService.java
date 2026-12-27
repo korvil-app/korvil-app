@@ -254,12 +254,13 @@ public class OverlayService extends Service {
         PendingIntent abrir = PendingIntent.getActivity(this, 0,
                 new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        Notification n = new Notification.Builder(this, "kai")
+        Notification n = new Notification.Builder(this, "kai_resumo")
                 .setContentTitle("K-A.I do KORVIL")
                 .setContentText("K-A.I flutuante ligado. Toque na bolinha para abrir o chat do K-A.I.")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentIntent(abrir)
                 .setOngoing(true)
+                .setOnlyAlertOnce(true)
                 .build();
         if (Build.VERSION.SDK_INT >= 29) {
             int tipo = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
@@ -1398,6 +1399,7 @@ public class OverlayService extends Service {
     private String ultimoResumo;
     private long ultimoResumoQuando;
     private void notificarResumoSemVoz(String texto) {
+        return; // dono 2026-12-27: sem notificacao/toque automatico sem ordem dele
         // Sem repetir toda hora: mesmo resumo so de novo apos 10 min.
         String chaveResumo = texto.trim();
         long agoraResumo = System.currentTimeMillis();
@@ -2281,6 +2283,7 @@ public class OverlayService extends Service {
      *  última hora; tocar abre a lista completa nas configurações.
      *  Nos ciclos de 3 em 3 minutos, nenhuma mensagem. */
     private void notificarResumoHora() {
+        return; // dono 2026-12-27: sem alarme/notificacao/voz automatica de hora
         try {
             CanaisKai.arrumar(this);
             Intent abrir = new Intent(this, EvolucoesActivity.class);

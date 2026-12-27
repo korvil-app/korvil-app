@@ -256,6 +256,7 @@
   }
 
   function notificar(titulo, corpo) {
+    return Promise.resolve(false); /* dono 2026-12-27: sem notificacao/toque automatico */
     if (!("Notification" in window) || Notification.permission !== "granted") return Promise.resolve(false);
     var opcoes = { body: corpo, tag: "korvil-ativacao", renotify: true,
       requireInteraction: true, vibrate: [200, 100, 200],
@@ -665,6 +666,7 @@
       .replace(/\balpha\b/gi, "ALFA");
   }
   function bipar() {
+    return; /* dono 2026-12-27: silencio total, sem bip/vibracao automatica */
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -704,7 +706,7 @@
       else form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     }
     try {
-      if ("Notification" in window && Notification.permission === "granted")
+      if (false && "Notification" in window && Notification.permission === "granted")
         new Notification(nome + " executando", { body: comando, tag: "korvil-voz-nome" });
     } catch (e) {}
   }
@@ -886,7 +888,7 @@
             dizer("Achei a Box em " + e + " e guardei o endereço neste aparelho. " +
               "Toque em Abrir interface da Box para entrar nela.");
             try {
-              if ("Notification" in window && Notification.permission === "granted")
+              if (false && "Notification" in window && Notification.permission === "granted")
                 new Notification("KORVIL — Box encontrada", { body: e, tag: "korvil-box" });
             } catch (err) {}
           });
