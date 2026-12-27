@@ -213,12 +213,12 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
       .rail-list{
         flex:1;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;
         display:flex;flex-direction:column;align-items:center;gap:4px;
-        scrollbar-width:none;overscroll-behavior:contain;
+        scrollbar-width:thin;scrollbar-color:#22c8f2 #070809;overscroll-behavior:contain;
         -webkit-overflow-scrolling:touch;touch-action:pan-y;
         /* respiro grande entre as logos e os ícones do corpo da direita */
         padding-right:32px;padding-bottom:58px;
       }
-      .rail-list::-webkit-scrollbar{width:0;height:0;display:none}
+      .rail-list::-webkit-scrollbar{width:6px;display:block}.rail-list::-webkit-scrollbar-thumb{background:#22c8f2;border-radius:3px}.rail-list::-webkit-scrollbar-track{background:#070809}
       .rail-sec{
         font-size:.52rem;font-weight:800;letter-spacing:.14em;color:var(--muted-2);
         text-align:center;margin:8px 0 2px;width:100%;
@@ -5029,7 +5029,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=181,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
+ var V=182,MAN='https://korvil-app.github.io/korvil-app/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5045,7 +5045,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    }else diz('v'+V+' · atualizado');
   }).catch(function(){diz('v'+V+' · interno');});
  }
- try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v181')<0)caches.delete(k);});});
+ try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('v182')<0)caches.delete(k);});});
  if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(e){}
  conferir();setInterval(conferir,60000);
  document.addEventListener('visibilitychange',function(){if(!document.hidden)conferir();});
@@ -5930,6 +5930,7 @@ document.addEventListener('click',function(e){
 #korvilPainelIa iframe{width:100%;height:100%;border:0;display:block}
 </style>
 <div id="korvilMenuIa" role="menu" aria-label="Painel e configurações da IA">
+  <button id="korvilMenuPainel" type="button" role="menuitem">Painel</button>
   <div class="save-title" id="korvilMenuIaTitulo">KORVIL</div>
   <button id="korvilMenuConfig" type="button" role="menuitem">Configurações</button>
 </div>
@@ -6402,7 +6403,7 @@ html.korvil-celular #kaiPanel{left:8px!important;right:8px!important;width:auto!
 #kaiMsgs{min-height:0!important}
 .kai-form{flex:none!important}
 html.korvil-celular #kaiInput{font-size:16px!important}
-html.korvil-celular #kaiApiBar,html.korvil-celular #kaiCfg,html.korvil-celular #kaiCfgBtn,html.korvil-celular #korvilMenuPainel{display:none!important}
+html.korvil-celular #kaiApiBar,html.korvil-celular #kaiCfg,html.korvil-celular #kaiCfgBtn{display:none!important}
 #korvilMenuIa button{background:#151a1f!important;color:#e8f6fb!important;margin-top:6px!important}
 </style>
 <script>
@@ -6602,7 +6603,7 @@ if(window.MutationObserver){
 <style>
 html.korvil-pc #kaiTab.korvil-kai-pc{top:12px!important;bottom:auto!important;right:12px!important;left:auto!important;visibility:visible!important;opacity:1!important}
 #korvilMenuIa #korvilMenuPainel{background:#0e1113!important;color:var(--text,#e8f6ff)!important}
-html.korvil-celular #korvilMenuIa #korvilMenuPainel{display:none!important}
+html.korvil-celular #korvilMenuIa #korvilMenuPainel{display:block!important;background:#0e1113!important;color:var(--text,#e8f6ff)!important}
 </style>
 <script>
 (function(){
