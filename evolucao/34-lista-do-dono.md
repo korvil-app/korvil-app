@@ -1,4 +1,4 @@
-# Lista do dono (2026-12-27) - 14 itens
+# Lista do dono (2026-12-27) - 15 itens
 
 1. clique fantasma do PC desativado, visivel mas nao apto; perigo no ARMAGEDON
 2. celular so index limpo: sem mouse/banner/mascara, ativacao uma vez
@@ -14,3 +14,4 @@
 12. nada sem o dono mandar: sem flash, sem barulho, sem loucura
 13. clicar nas Evolucoes abre direto o painelzinho de evolucao, nao o index
 14. menu lateral rolando com barra visivel para ver todas as IAs
+15. clicar no widget de evolucao da pagina inicial abre a telinha de evolucoes que ja existe, mostrando eles evoluindo em tempo real exatamente como no widget, de forma mais ampla e completa
