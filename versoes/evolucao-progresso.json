@@ -1,0 +1,48 @@
+{
+ "atualizado": 1798343985993,
+ "regra": "todos evoluem e executam ao mesmo tempo, varias combinacoes, aprendendo com as ideias e se aprimorando sem repetir erro; pedido emergente do dono primeiro, depois continuam as tarefas de 3 em 3 minutos e de hora em hora",
+ "tarefas": [
+  {
+   "ia": "ARMAGEDON",
+   "tarefa": "Alerta clique fantasma PC desativado",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "KORVIL PC",
+   "tarefa": "Clique fantasma visivel mas nao apto para ativar",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "KORVIL celular",
+   "tarefa": "Sem mouse/mascara/painel branco na tela, so o index",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "KORVIL celular",
+   "tarefa": "Rolagem do menu lateral normal",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "KORVIL celular",
+   "tarefa": "Ativacao/permissoes uma unica vez",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "TODAS",
+   "tarefa": "Mostrar porcentagem em tempo real nas Evolucoes",
+   "porcentagem": 100,
+   "estado": "concluida"
+  },
+  {
+   "ia": "TODAS",
+   "tarefa": "Continuar tarefas de 3 em 3 minutos e de hora em hora",
+   "porcentagem": 0,
+   "estado": "continuando"
+  }
+ ]
+}
