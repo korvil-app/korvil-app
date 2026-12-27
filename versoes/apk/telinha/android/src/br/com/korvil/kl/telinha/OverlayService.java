@@ -1603,8 +1603,12 @@ public class OverlayService extends Service {
                     getSystemService(AUDIO_SERVICE);
             if (am != null && am.getMode()
                     != android.media.AudioManager.MODE_NORMAL) {
-                // Outra ligacao/voz usando o microfone: nao escuta
-                // por cima; volta sozinho quando liberar.
+                // Outra ligacao/voz (K-ALMA): solta o microfone na
+                // hora, sem caixinha/conflito; volta quando liberar.
+                escutando = false;
+                if (reconhecedor != null) {
+                    try { reconhecedor.cancel(); } catch (Exception e) { }
+                }
                 agenda.postDelayed(retomarEscuta, 3000);
                 return;
             }
