@@ -92,7 +92,10 @@ final class EvolucaoAutomatica {
     private EvolucaoAutomatica() {}
 
     static synchronized void ligar(Context c) {
-        if (!Automacoes.tileTopoLigado(c)) return; // V150 corvo desligado
+        // Dono: botao Korvil desligado = IAs nao responsivas, mas
+        // CONTINUAM evoluindo em tempo real. Ligado = todas em
+        // prontidao, sem bagunca e sem falar junto com outra ligacao:
+        // quem esta falando fala, o outro manda mensagem.
         Context app = c.getApplicationContext();
         registrarRede(app);
         if (rodando) return;
