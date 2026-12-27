@@ -6731,7 +6731,7 @@ function pintar(j){if(!j||!j.tarefas)return;caixa.style.display='block';
  caixa.innerHTML='<b style="color:#22c8f2">Evoluções — executando agora</b><br>'+j.tarefas.map(function(x){
   var p=Math.max(0,Math.min(100,+x.porcentagem||0));
   return x.ia+': '+x.tarefa+' — <b>'+p+'%</b><div style="height:6px;background:#123;border-radius:99px;margin:2px 0 6px"><div style="height:6px;width:'+p+'%;background:#22c8f2;border-radius:99px;transition:width .6s"></div></div>';}).join('');}
-function buscar(){fetch('evolucao-progresso.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(pintar).catch(function(){});}
+function buscar(){fetch('evolucao-progresso.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(pintar).catch(function(){fetch('https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/evolucao-progresso.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(pintar).catch(function(){});});}
 buscar();setInterval(buscar,3000); /* tempo real: porcentagem mudando na hora */
 })();
 </script>
