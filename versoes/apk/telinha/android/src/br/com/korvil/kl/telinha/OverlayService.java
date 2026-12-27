@@ -1943,9 +1943,23 @@ public class OverlayService extends Service {
         executarComando(pendente);
     }
 
+    private long ultimoBip = 0;
     private void bipar() {
+        // Dono: sem barulho de bug ligando/desligando. Bip no maximo
+        // um a cada 5s e nunca durante outra ligacao/voz.
+        long agora = System.currentTimeMillis();
+        if (agora - ultimoBip < 5000) return;
+        try {
+            android.media.AudioManager am = (android.media.AudioManager)
+                    getSystemService(AUDIO_SERVICE);
+            if (am != null && am.getMode()
+                    != android.media.AudioManager.MODE_NORMAL) return;
+        } catch (Exception ignorado) { }
         if (Automacoes.botaoVozLigado(this)
-                && Automacoes.ajuste(this, "bip_kai", true)) ComandosKai.bip();
+                && Automacoes.ajuste(this, "bip_kai", true)) {
+            ultimoBip = agora;
+            ComandosKai.bip();
+        }
     }
 
     void executarComandoPublico(String comando) {
