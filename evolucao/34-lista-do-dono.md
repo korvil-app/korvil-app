@@ -16,3 +16,4 @@
 14. menu lateral rolando com barra visivel para ver todas as IAs
 15. clicar no widget de evolucao da pagina inicial abre a telinha de evolucoes que ja existe, mostrando eles evoluindo em tempo real exatamente como no widget, de forma mais ampla e completa
    Correcao: nao abrir tela de fluxo nem pagina diferente; abrir a mesma pagina de evolucoes ja criada, completa/aberta, so mostrar.
+   Mesma tela do widget: so a evolucao atual de cada atualizacao, de cada hora e de 3 em 3 minutos; nao mostrar todas as outras antigas.
