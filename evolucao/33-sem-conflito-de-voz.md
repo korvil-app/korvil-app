@@ -4,3 +4,5 @@
 - Ninguem fala todo mundo ao mesmo tempo: enquanto um esta falando, o outro manda mensagem; e vice-versa.
 - Botao Korvil desligado: nenhuma IA fica ativa/responsiva, mas todas continuam evoluindo em tempo real.
 - Botao Korvil ligado: liga todos os botoes das IAs, responsivas em prontidao, sem bagunca.
+
+- Dono (2026-12-27): qualquer um pode usar o microfone ao mesmo tempo, sem problema; a unica regra e nao dar conflito. Nao precisa desativar o Kai/Korvil para falar com a K-ALMA. Isso ja funcionava antes; manter funcionando.
