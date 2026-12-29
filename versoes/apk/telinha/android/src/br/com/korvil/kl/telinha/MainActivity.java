@@ -861,10 +861,8 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    /** Uma vez nesta atualização: oferece deixar o Kai como assistente
-     *  primário do celular (ele confirma na tela oficial do Android).
-     *  Com isso, segurar a tecla Home abre o KORVIL, igual ao arrastar
-     *  diagonal. Toque normal no Home não muda. */
+    /** Uma vez por versão: oferece deixar o Kai como assistente primário
+     *  do celular (ele confirma na tela oficial do Android). */
     private void oferecerAssistentePrimario() {
         if (Build.VERSION.SDK_INT < 29) return;
         try {
@@ -874,15 +872,14 @@ public class MainActivity extends Activity {
                     || rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT)) return;
             android.content.SharedPreferences prefs =
                     getSharedPreferences("korvil", MODE_PRIVATE);
-            if (prefs.getBoolean("assistentePedidoHomeV168", false)) return;
-            prefs.edit().putBoolean("assistentePedidoHomeV168", true).apply();
+            if (prefs.getBoolean("assistentePedidoV20", false)) return;
+            prefs.edit().putBoolean("assistentePedidoV20", true).apply();
             new AlertDialog.Builder(this)
                     .setTitle("K-A.I assistente principal")
                     .setMessage("Quer deixar o Kai como o assistente principal do celular, "
-                            + "no lugar do assistente de hoje? Aí segurar a tecla Home "
-                            + "(a de baixo, no meio) abre o KORVIL, e arrastar na diagonal "
-                            + "da ponta para o meio continua igual. Toque normal no Home "
-                            + "não muda. Você confirma uma vez na tela do Android.")
+                            + "no lugar do assistente de hoje? Aí arrastar na diagonal da "
+                            + "ponta para o meio e falar \"Kai\" faz ele aparecer. "
+                            + "Você confirma uma vez na tela do Android.")
                     .setPositiveButton("Escolher o K-A.I", (d, w) -> {
                         try {
                             startActivity(rm.createRequestRoleIntent(
