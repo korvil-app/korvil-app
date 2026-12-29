@@ -5035,7 +5035,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=192,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=193,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -5064,7 +5064,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
    botao/menu/interruptor e bloqueado. Korvil ligado pelo dono =
    todas ativas, nenhuma desativa/bloqueia/mexe sozinha. */
 function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="button"],[role="switch"],input[type="checkbox"],#menuBtn,#korvilMenuIa');}
-document.addEventListener('click',function(e){if(!e.isTrusted&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+document.addEventListener('click',function(e){if(!e.isTrusted&&!window.__korvilComandoVozAtivo&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 })();</script>
 </body> no index
@@ -6735,5 +6735,150 @@ function focoInicial(){
 }
 /* V191: sem foco automatico nos botoes */
 window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abrirConfig,ehOk:ehOk};
+})();
+</script>
+<script id="korvil-comando-controle-v193">
+/* V193 comando de controle pela camada de conteudo: entra por cima
+   no casco ja instalado, sem APK novo e sem desinstalar. K-LONE ouve
+   (SpeechRecognition quando o app/navegador oferece), Kai decide,
+   K-ONVERSA responde. Chamar a IA pelo nome: bip + "Estou ouvindo,
+   Criador". Comandos: abrir/fechar menu lateral, mostrar evolucoes,
+   abrir APIs, abrir IA pelo nome, rolar, voltar, fechar, clicar
+   falando o nome do item. */
+(function(){
+ if(window.__korvilComandoControle)return;
+ var NOMES={kai:'K-A.I',kor:'K-O.R',konversa:'K-ONVERSA',conversa:'K-ONVERSA',
+  klone:'K-LONE',clone:'K-LONE',genesis:'GENESIS',alfa:'ALFA',omega:'OMEGA',
+  sok:'S.O.K',kod:'K-O.D',kbd:'K-B.D',editor:'K-EDITOR',forja:'FORJA',
+  armagedom:'ARMAGEDOM',apocalipse:'APOCALIPSE',estrutuario:'ESTRUTUARIO',
+  escrituario:'ESCRITUARIO',kuantus:'K-UANTUS',komfome:'K-OMFOME',
+  konector:'K-ONECTOR',korvil:'KORVIL'};
+ function norm(s){return (s||'').toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')
+  .replace(/\s+/g,' ').trim();}
+ function bip(){try{var C=window.AudioContext||window.webkitAudioContext;
+  if(!C)return;var c=bip.c||(bip.c=new C()),o=c.createOscillator(),
+  g=c.createGain();o.frequency.value=1180;g.gain.value=.08;
+  o.connect(g);g.connect(c.destination);o.start();
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.18);
+  o.stop(c.currentTime+.2);}catch(e){}}
+ function falar(t){try{if(window.speechSynthesis){
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=1.05;
+  speechSynthesis.speak(u);}}catch(e){}}
+ function visivel(el){if(!el)return false;var r=el.getBoundingClientRect(),
+  s=getComputedStyle(el);return r.width>0&&r.height>0&&
+  s.display!=='none'&&s.visibility!=='hidden';}
+ function clicar(el){if(!el)return false;
+  window.__korvilComandoVozAtivo=true;
+  try{el.click();}finally{
+   setTimeout(function(){window.__korvilComandoVozAtivo=false;},50);}
+  return true;}
+ function porTexto(termos,seletor){
+  var els=[].slice.call(document.querySelectorAll(
+   seletor||'button,a,[role="button"],.rail-item,.svc-card,.row-card'));
+  for(var i=0;i<els.length;i++){var t=norm(els[i].textContent);
+   for(var j=0;j<termos.length;j++)
+    if(t.indexOf(termos[j])>=0&&visivel(els[i]))return els[i];}
+  return null;}
+ function menu(abrir){
+  var seta=document.getElementById('v163Seta');
+  var aberta=document.body.classList.contains('v163-rail-aberta');
+  if(abrir===aberta)return true;
+  if(seta)return clicar(seta);
+  document.body.classList.toggle('v163-rail-aberta',abrir);
+  document.body.classList.toggle('v163-rail-escondida',!abrir);
+  return true;}
+ function rolar(dir){
+  var alvos=[document.querySelector('main'),
+   document.querySelector('.rail-list'),document.scrollingElement];
+  for(var i=0;i<alvos.length;i++){var a=alvos[i];
+   if(a&&a.scrollHeight>a.clientHeight+10){
+    a.scrollBy({top:dir*Math.round(a.clientHeight*.8),
+     behavior:'smooth'});return true;}}
+  window.scrollBy({top:dir*Math.round(innerHeight*.8),
+   behavior:'smooth'});return true;}
+ function abrirIA(nome){
+  var alvo=NOMES[nome]||nome.toUpperCase();
+  var itens=[].slice.call(document.querySelectorAll('.rail-item'));
+  for(var i=0;i<itens.length;i++){
+   var lbl=itens[i].querySelector('.lbl');
+   var t=norm(lbl?lbl.textContent:itens[i].textContent);
+   if(t===norm(alvo)||t.indexOf(norm(alvo))>=0){
+    menu(true);itens[i].scrollIntoView({block:'center'});
+    return clicar(itens[i]);}}
+  return false;}
+ var aguardando=false;
+ function executar(bruto){
+  var t=norm(bruto);if(!t)return null;
+  var palavras=t.split(' ');
+  for(var i=0;i<palavras.length;i++){
+   if(NOMES[palavras[i]]){
+    bip();falar('Estou ouvindo, Criador');
+    var resto=palavras.slice(i+1).join(' ')
+     .replace(/^(abre|abrir|mostra|mostrar|vai para|vai pra)\s+/,'');
+    if(!resto||resto===palavras[i]){aguardando=true;
+     if(palavras[i]!=='kai'&&palavras[i]!=='korvil')
+      abrirIA(palavras[i]);
+     return 'chamou:'+palavras[i];}
+    t=resto;break;}}
+  aguardando=false;
+  if(/menu lateral|menu das ias|menu esquerdo/.test(t)){
+   var abrir=!/fecha|fechar|esconde/.test(t);menu(abrir);
+   falar(abrir?'Menu aberto':'Menu fechado');return 'menu';}
+  if(/evoluc/.test(t)){
+   var ev=porTexto(['evoluc']);if(ev&&clicar(ev)){falar('Evoluções');
+    return 'evolucoes';}falar('Não achei evoluções aqui');
+   return 'evolucoes-nao';}
+  if(/\bapis?\b|engrenagem|chaves/.test(t)){
+   var ap=porTexto(['api','configurac','engrenagem'])||
+    document.getElementById('korvilMenuConfig');
+   if(ap&&clicar(ap)){falar('APIs');return 'apis';}
+   return 'apis-nao';}
+  if(/rola|rolar|desce|descer|abaixo/.test(t)){rolar(1);
+   return 'rolar-baixo';}
+  if(/sobe|subir|acima/.test(t)){rolar(-1);return 'rolar-cima';}
+  if(/volta|voltar/.test(t)){history.back();return 'voltar';}
+  if(/fecha|fechar|encerra/.test(t)){
+   var f=porTexto(['fechar','voltar']);
+   if(f&&clicar(f))return 'fechar';
+   document.dispatchEvent(new KeyboardEvent('keydown',
+    {key:'Escape',bubbles:true}));return 'fechar-esc';}
+  var m=t.match(/(?:abre|abrir|mostra|mostrar|clica|clicar em|vai para|vai pra)\s+(.+)/);
+  var alvoTxt=m?m[1]:t;
+  var chave=alvoTxt.replace(/ /g,'');
+  if(NOMES[chave]&&abrirIA(chave)){falar(NOMES[chave]);
+   return 'ia:'+chave;}
+  var el=porTexto([alvoTxt]);
+  if(el&&clicar(el)){falar('Pronto');return 'clicou:'+alvoTxt;}
+  return null;}
+ var rec=null,ligado=false;
+ function ligar(){
+  if(ligado)return true;
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return false;
+  ligado=true;
+  function iniciar(){
+   if(!ligado||rec)return;
+   rec=new SR();rec.lang='pt-BR';rec.continuous=true;
+   rec.interimResults=false;
+   rec.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++)
+     if(e.results[i].isFinal)executar(e.results[i][0].transcript);};
+   rec.onerror=function(e){
+    if(e.error==='not-allowed'||e.error==='service-not-allowed')
+     ligado=false;};
+   rec.onend=function(){rec=null;
+    if(ligado)setTimeout(iniciar,1200);};
+   try{rec.start();}catch(e){rec=null;}}
+  iniciar();return true;}
+ window.__korvilComandoControle={versao:193,executar:executar,
+  ligar:ligar,aguardando:function(){return aguardando;}};
+ /* tenta ligar ao abrir; se o aparelho exigir toque, o primeiro
+    toque liga, sem botao novo na tela. */
+ ligar();
+ document.addEventListener('pointerdown',function uma(){
+  document.removeEventListener('pointerdown',uma);
+  if(!ligado)ligar();});
 })();
 </script>
