@@ -1,0 +1,45 @@
+// Trocar SOMENTE o método oferecerAssistentePrimario() do MainActivity.java
+// (versoes/apk/telinha/android/src/br/com/korvil/kl/telinha/MainActivity.java)
+// por este. Mudanças: chave nova (pede de novo uma vez nesta atualização,
+// mesmo se ele já disse "Agora não" na V20) e texto citando segurar Home.
+// Manifest e serviços de assistente já existem — não mexer.
+
+    /** Uma vez nesta atualização: oferece deixar o Kai como assistente
+     *  primário do celular (ele confirma na tela oficial do Android).
+     *  Com isso, segurar a tecla Home abre o KORVIL, igual ao arrastar
+     *  diagonal. Toque normal no Home não muda. */
+    private void oferecerAssistentePrimario() {
+        if (Build.VERSION.SDK_INT < 29) return;
+        try {
+            android.app.role.RoleManager rm =
+                    (android.app.role.RoleManager) getSystemService(ROLE_SERVICE);
+            if (rm == null || !rm.isRoleAvailable(android.app.role.RoleManager.ROLE_ASSISTANT)
+                    || rm.isRoleHeld(android.app.role.RoleManager.ROLE_ASSISTANT)) return;
+            android.content.SharedPreferences prefs =
+                    getSharedPreferences("korvil", MODE_PRIVATE);
+            if (prefs.getBoolean("assistentePedidoHomeV168", false)) return;
+            prefs.edit().putBoolean("assistentePedidoHomeV168", true).apply();
+            new AlertDialog.Builder(this)
+                    .setTitle("K-A.I assistente principal")
+                    .setMessage("Quer deixar o Kai como o assistente principal do celular, "
+                            + "no lugar do assistente de hoje? Aí segurar a tecla Home "
+                            + "(a de baixo, no meio) abre o KORVIL, e arrastar na diagonal "
+                            + "da ponta para o meio continua igual. Toque normal no Home "
+                            + "não muda. Você confirma uma vez na tela do Android.")
+                    .setPositiveButton("Escolher o K-A.I", (d, w) -> {
+                        try {
+                            startActivity(rm.createRequestRoleIntent(
+                                    android.app.role.RoleManager.ROLE_ASSISTANT));
+                        } catch (Exception e) {
+                            Toast.makeText(this, "Abre Configurações > Aplicativos > "
+                                    + "Aplicativos padrão > Assistente digital e escolhe o Kai.",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    })
+                    .setNegativeButton("Agora não", null)
+                    .setNeutralButton("Permissões do K-A.I", (d, w) ->
+                            startActivity(new Intent(this,
+                                    PermissoesActivity.class)))
+                    .show();
+        } catch (Exception ignorado) { }
+    }

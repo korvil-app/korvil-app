@@ -1,0 +1,50 @@
+KORVIL — segurar a tecla Home abre o KORVIL APP (2026-12-29)
+==============================================================
+Pedido do dono: atualização POR CIMA da última versão, sem instalar outro
+aplicativo. Segurar a tecla Home (a de baixo, no meio) abre o KORVIL APP
+já instalado. Arrastar diagonal e toque normal no Home intactos.
+
+O QUE JÁ EXISTE (conferido em 2026-12-29)
+- O APK do canal (versoes/apk/telinha/korvil-v154.apk.b64, versionCode 154,
+  16.3-korvil, pacote br.com.korvil.kl.telinha) JÁ traz o serviço de
+  assistente dentro dele: KaiAssistenteService (VoiceInteractionService),
+  KaiSessaoService e KaiReconhecimentoService, declarados no
+  AndroidManifest.xml de versoes/apk/telinha/android/.
+- A sessão (KaiSessaoService) já abre o aplicativo (MainActivity com
+  ACAO_ASSISTENTE, abrir_aplicativo + abrir_chat_kai). É o mesmo caminho
+  do arrastar diagonal — e segurar Home chama o MESMO assistente padrão
+  do Android. Ou seja: não falta serviço novo; falta o KORVIL estar como
+  assistente padrão no aparelho.
+- O MainActivity já pede isso via RoleManager (ROLE_ASSISTANT), mas só
+  UMA vez na vida do app (chave "assistentePedidoV20" nas preferências).
+  Se ele tocou "Agora não" uma vez, nunca mais pede — e segurar Home
+  continua no assistente antigo.
+
+A CORREÇÃO PARA A PRÓXIMA VERSÃO (arquivo nesta pasta)
+- MainActivity-assistente-home.java.txt: troca só o método
+  oferecerAssistentePrimario() — chave nova "assistentePedidoHomeV168"
+  (pede de novo uma vez nesta atualização) e texto citando segurar a
+  tecla Home. Nada mais muda: manifest, gestos diagonais e toque normal
+  no Home ficam como estão.
+- compilar.sh: versionCode 167 -> 168, versionName "16.9-korvil",
+  SAIDA korvil-v168.apk. (A fonte no repo já está em 167/16.8, mas o
+  canal versao.json ainda aponta 154/16.3 — quem compilar confere as
+  camadas antes de publicar.)
+- Publicar no mesmo canal: versoes/apk/telinha/korvil-v168.apk.b64 +
+  versao.json (versionCode/versionName/apk/sha256 novos, mesmo pacote
+  br.com.korvil.kl.telinha e mesma assinatura), e setup/atualizacao.json
+  se for o fluxo da conta que publicar.
+
+POR QUE ESTA PASTA E NÃO O APK PRONTO
+- Atualizar por cima exige a MESMA chave permanente KORVIL. Ela fica fora
+  do repositório, no local privado de cada conta (compilar.sh aponta
+  ~/workspace/private/korvil-assinatura/). Nesta conta (K-TP) esse clone
+  NÃO existe — conferido em 2026-12-29. APK assinado com outra chave o
+  Android recusa por cima, então nenhum APK foi publicado daqui.
+- A conta que tem o clone da chave aplica a troca acima, compila, confere
+  a impressão digital pública (versoes/atualizacao.json) e publica no
+  canal. Depois de atualizar por cima, o app pede uma vez para virar
+  assistente padrão; confirmando, segurar Home abre o KORVIL.
+- Reversível: Configurações > Apps > Apps padrão > App assistente
+  digital > escolher o outro de novo.
+- Não testado no aparelho ainda.
