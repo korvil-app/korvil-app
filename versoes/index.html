@@ -6883,17 +6883,43 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
 })();
 </script>
 
-<script id="korvil-versao-exibida-173">
-/* Base instalada 172 arrumada por dentro: ao abrir ja esta
-   atualizado e o numero mostrado dentro do app e 173. */
-(function(){function pintar(){
- document.querySelectorAll('.rail-foot .ver,.ver').forEach(function(e){
-  if(/v-2026|v19[0-9]|V19[0-9]/.test(e.textContent))e.textContent='v173';});
- var st=document.getElementById('korvilMascaraStatus176');
- if(st&&/v19[0-9]/.test(st.textContent))
-  st.textContent=st.textContent.replace(/v19[0-9]/g,'v173');
- document.title='KORVIL v173';}
- pintar();setInterval(pintar,1500);
+<script id="korvil-versao-exibida">
+/* Cantinho da versao (embaixo): mostra sempre a versao atual de
+   conteudo do canal (conteudo_versionCode), acompanhando cada
+   atualizacao. Base casco 172, conteudo atual 173. */
+(function(){
+ var atual=173;
+ function pintar(){
+  var rotulo='v'+atual;
+  document.querySelectorAll('.rail-foot .ver,#cloneVerWrap .ver,.ver').forEach(function(e){
+   if(e.textContent.trim()!==rotulo)e.textContent=rotulo;});
+  document.querySelectorAll('.drawer-foot').forEach(function(e){
+   var novo=e.textContent.replace(/v-2026|v\d{2,4}/i,rotulo);
+   if(novo!==e.textContent)e.textContent=novo;});
+  var btn=document.getElementById('korvilInstalarAtualizar');
+  if(btn&&/V\d{2,4}/.test(btn.textContent)){
+   var nb=btn.textContent.replace(/V\d{2,4}/,'V'+atual);
+   if(nb!==btn.textContent)btn.textContent=nb;}
+  var st=document.getElementById('korvilMascaraStatus176');
+  if(st&&/v\d{2,4}/i.test(st.textContent)){
+   var ns=st.textContent.replace(/v\d{2,4}/gi,rotulo);
+   if(ns!==st.textContent)st.textContent=ns;}
+  if(document.title!=='KORVIL '+rotulo)document.title='KORVIL '+rotulo;
+ }
+ function conferir(){
+  var urls=['apk/telinha/versao.json?t='+Date.now(),
+   'https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json?t='+Date.now()];
+  (function tentar(i){
+   if(i>=urls.length)return;
+   fetch(urls[i],{cache:'no-store'}).then(function(r){return r.json();})
+   .then(function(j){
+     var n=parseInt(j.conteudo_versionCode||j.versionCode,10)||0;
+     if(n>0){atual=n;pintar();}
+   }).catch(function(){tentar(i+1);});
+  })(0);
+ }
+ pintar();conferir();
+ setInterval(pintar,1500);setInterval(conferir,60000);
  try{new MutationObserver(pintar).observe(document.documentElement,
   {childList:true,subtree:true,characterData:true});}catch(e){}
 })();
