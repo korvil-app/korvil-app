@@ -6882,3 +6882,19 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
   if(!ligado)ligar();});
 })();
 </script>
+
+<script id="korvil-versao-exibida-173">
+/* Base instalada 172 arrumada por dentro: ao abrir ja esta
+   atualizado e o numero mostrado dentro do app e 173. */
+(function(){function pintar(){
+ document.querySelectorAll('.rail-foot .ver,.ver').forEach(function(e){
+  if(/v-2026|v19[0-9]|V19[0-9]/.test(e.textContent))e.textContent='v173';});
+ var st=document.getElementById('korvilMascaraStatus176');
+ if(st&&/v19[0-9]/.test(st.textContent))
+  st.textContent=st.textContent.replace(/v19[0-9]/g,'v173');
+ document.title='KORVIL v173';}
+ pintar();setInterval(pintar,1500);
+ try{new MutationObserver(pintar).observe(document.documentElement,
+  {childList:true,subtree:true,characterData:true});}catch(e){}
+})();
+</script>
