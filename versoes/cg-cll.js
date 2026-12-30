@@ -274,3 +274,67 @@
  if(estado.korvil)ouvir();
  registrar('Aplicativo aberto: KORVIL '+(estado.korvil?'ligado, todas ativas':'desligado'));
 })();
+
+/* Kor camera + seta esquerda das IAs + chat flutuante de cada IA */
+(function(){
+ if(window.__korvilKorExtra)return;window.__korvilKorExtra=1;
+ var IAS=[['Kai','kai'],['Kor','kor'],['K-ONVERSA','konversa'],['K-LONE','klone'],['K-EDITOR','keditor'],['Forja','forja'],['ALFA','alfa'],['Ômega','omega'],['K-B.D','kbd'],['KOD','kod'],['S.O.K','sok'],['K.L','kloja'],['K-OMFOME','komfome'],['K-ALMA','kalma'],['K-TP','ktp'],['K-AFORTUNADO','kafortunado'],['Sistema K','sistemak'],['K-UANTUS','kuantus']];
+ var css=document.createElement('style');
+ css.textContent='#kSeta{position:fixed;left:0;top:42%;z-index:99991;width:30px;height:74px;border:2px solid #00d5ff;border-left:0;border-radius:0 14px 14px 0;background:#041824;color:#00d5ff;font-size:20px;cursor:pointer}'
+ +'#kLateral{position:fixed;left:0;top:0;bottom:0;z-index:99992;width:min(300px,84vw);background:#041824f5;border-right:2px solid #00d5ff;transform:translateX(-105%);transition:transform .25s;overflow:auto;font-family:system-ui;color:#e8fbff;padding:14px}'
+ +'#kLateral.aberto{transform:none}'
+ +'#kLateral h3{color:#00d5ff;margin:4px 0 12px}'
+ +'#kLateral button{display:flex;align-items:center;gap:12px;width:100%;margin:7px 0;padding:10px;border:1px solid #00d5ff55;border-radius:14px;background:#0a2a3d;color:#e8fbff;font-size:16px;cursor:pointer;text-align:left}'
+ +'#kLateral img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#02131c}'
+ +'#kCamBtn{position:fixed;right:14px;bottom:14px;z-index:99991;width:58px;height:58px;border-radius:50%;border:2px solid #00d5ff;background:#041824;color:#00d5ff;font-size:24px;cursor:pointer;box-shadow:0 0 18px #00d5ff66}'
+ +'#kChatFlut{position:fixed;right:12px;bottom:82px;z-index:99993;width:min(340px,90vw);height:min(460px,70vh);display:none;flex-direction:column;background:#041824f8;border:2px solid #00d5ff;border-radius:20px;overflow:hidden;font-family:system-ui;color:#e8fbff}'
+ +'#kChatFlut .topo{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#0a2a3d}'
+ +'#kChatFlut .msgs{flex:1;overflow:auto;padding:12px}'
+ +'#kChatFlut .linha{display:flex;gap:8px;padding:10px}'
+ +'#kChatFlut input{flex:1;border-radius:999px;border:1px solid #00d5ff88;background:#02131c;color:#e8fbff;padding:11px}'
+ +'#kChatFlut button{border:0;border-radius:999px;background:#00d5ff;color:#02131c;font-weight:800;padding:10px 14px;cursor:pointer}';
+ document.head.appendChild(css);
+ var seta=document.createElement('button');seta.id='kSeta';seta.textContent='›';seta.title='IAs';
+ var lateral=document.createElement('div');lateral.id='kLateral';
+ lateral.innerHTML='<h3>IAs KORVIL</h3>'+IAS.map(function(x){
+  return '<button data-repo="'+x[1]+'" data-nome="'+x[0]+'"><img src="https://korvil-app.github.io/'+x[1]+'/icon.svg" alt="" onerror="this.style.display=\'none\'"><span>'+x[0]+'</span></button>';
+ }).join('');
+ var cam=document.createElement('button');cam.id='kCamBtn';cam.textContent='◉';cam.title='Câmera do Kor';
+ var chat=document.createElement('div');chat.id='kChatFlut';
+ chat.innerHTML='<div class="topo"><b id="kChatNome">IA</b><span><button id="kChatMenu">☰</button> <button id="kChatFechar">✕</button></span></div><div class="msgs" id="kChatMsgs"></div><div class="linha"><input id="kChatInput" placeholder="Mensagem"><button id="kChatEnviar">Enviar</button></div>';
+ document.body.appendChild(seta);document.body.appendChild(lateral);
+ document.body.appendChild(cam);document.body.appendChild(chat);
+ seta.onclick=function(){lateral.classList.toggle('aberto');};
+ Array.prototype.forEach.call(lateral.querySelectorAll('button'),function(b){
+  b.onclick=function(){
+   lateral.classList.remove('aberto');
+   if(window.KorvilCG&&KorvilCG.abrirIa)KorvilCG.abrirIa(b.getAttribute('data-nome'));
+  };
+  var t=null;
+  b.addEventListener('pointerdown',function(){t=setTimeout(function(){abrirChat(b.getAttribute('data-nome'))},600);});
+  ['pointerup','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(t)});});
+ });
+ cam.onclick=function(){
+  if(window.KorvilCG&&KorvilCG.abrirIa)KorvilCG.abrirIa('Kor');
+ };
+ var iaAtual='Kai';
+ function abrirChat(nome){
+  iaAtual=nome;chat.style.display='flex';
+  chat.querySelector('#kChatNome').textContent=nome;
+  var m=chat.querySelector('#kChatMsgs');
+  if(!m.innerHTML)m.innerHTML='<p>Olá, sou '+nome+'. Fala comigo aqui.</p>';
+ }
+ chat.querySelector('#kChatFechar').onclick=function(){chat.style.display='none';};
+ chat.querySelector('#kChatMenu').onclick=function(){lateral.classList.add('aberto');};
+ function enviar(){
+  var inp=chat.querySelector('#kChatInput'),v=inp.value.trim();if(!v)return;
+  var m=chat.querySelector('#kChatMsgs');
+  m.innerHTML+='<p style="text-align:right"><b>Você:</b> '+v.replace(/</g,'&lt;')+'</p>';
+  inp.value='';
+  setTimeout(function(){m.innerHTML+='<p><b>'+iaAtual+':</b> Entendi. Estou funcionando aqui no chat flutuante.</p>';m.scrollTop=m.scrollHeight;},400);
+  m.scrollTop=m.scrollHeight;
+ }
+ chat.querySelector('#kChatEnviar').onclick=enviar;
+ chat.querySelector('#kChatInput').addEventListener('keydown',function(e){if(e.key==='Enter')enviar();});
+ window.KorvilChatFlutuante=abrirChat;
+})();
