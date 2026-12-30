@@ -986,7 +986,7 @@
   "use strict";
   if (window.__korvilEscrituario) return;
   window.__korvilEscrituario = true;
-  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=196";
+  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=197";
 
   function abrirTelinha() {
     var antiga = document.getElementById("korvilEscrituarioTela");
@@ -1017,9 +1017,33 @@
       "<div class=\"sub\">Recebe o pacote, valida e refina, compacta em camadas " +
       "com SHA-256 e posta direto nos repositórios originais com a sua permissão " +
       "total, sem aceite repetido. Abre aqui dentro, sem baixar nem instalar nada.</div>" +
-      "<div><button type=\"button\" id=\"korvilEscrituarioAbrir\">Escrituário — fila e postagem</button></div>";
+      "<div><button type=\"button\" id=\"korvilEscrituarioAbrir\">Escrituário — fila e postagem</button></div>" +
+      "<div class=\"sub\" id=\"korvilLigadoEstado\"></div>" +
+      "<div><button type=\"button\" id=\"korvilLigadoBotao\"></button></div>";
     painel.appendChild(card);
     card.querySelector("#korvilEscrituarioAbrir").addEventListener("click", abrirTelinha);
+    /* Botao KORVIL por aparelho (197): estado so neste aparelho;
+       desligar aqui nao desliga nos outros nem apaga cofre/chaves. */
+    var CH_LIGADO = "korvil:aparelho:korvil-ligado:v1";
+    function ligadoAqui() {
+      try { return localStorage.getItem(CH_LIGADO) !== "0"; } catch (e) { return true; }
+    }
+    function pintarBotao() {
+      var on = ligadoAqui();
+      card.querySelector("#korvilLigadoEstado").textContent = on
+        ? "KORVIL ligado neste aparelho. Desligar aqui desliga só aqui — celular, TV Box e computador são separados."
+        : "KORVIL desligado neste aparelho (só aqui). Fila pausada, cofre e chaves intactos; os outros aparelhos seguem normais.";
+      card.querySelector("#korvilLigadoBotao").textContent = on
+        ? "Desligar o KORVIL só neste aparelho" : "Religar o KORVIL neste aparelho";
+    }
+    card.querySelector("#korvilLigadoBotao").addEventListener("click", function () {
+      var novo = !ligadoAqui();
+      try { localStorage.setItem(CH_LIGADO, novo ? "1" : "0"); } catch (e) {}
+      pintarBotao();
+      var R = window.KorvilEscrituarioRemoto;
+      if (novo && R && R.processarTudo) R.processarTudo().catch(function () {});
+    });
+    pintarBotao();
   }
 
   function vigiar() {
@@ -1033,7 +1057,12 @@
   window.KorvilEscrituarioEntrada = { abrir: abrirTelinha, montar: vigiar };
 })();
 
-/* KORVIL — Escrituario remoto + estado da TV Box no widget (196).
+/* KORVIL — Escrituario remoto + estado da TV Box no widget (197).
+   Sem Wi-Fi/online ou sem batimento recente: chavinha
+   "funcionando offline" + fila aguardando; voltou a internet,
+   envia tudo junto. Rota valendo (TV Box posta x direto daqui)
+   vem do batimento real. Execucao atual da TV Box aparece a
+   partir do registro real dela, sem inventar.
    Nas tres versoes juntas, pelo conteudo, sem baixar/instalar:
    em cima do widget Evolucoes (celular e computador) aparece se a
    TV Box esta ligada/online/Wi-Fi, so a partir do batimento real
@@ -1085,24 +1114,40 @@
     R.lerEstadoTvBox().then(function (e) {
       var el = faixa();
       var extra = e.pedidos_aguardando ? " • " + e.pedidos_aguardando + " pedido(s) na fila" : "";
+      if (e.pedidos_prioridade) extra += " • " + e.pedidos_prioridade + " faz agora";
       var ultima = e.execucoes && e.execucoes[0];
-      if (ultima) extra += " • última execução: " + ultima.estado;
+      if (ultima && !e.executando) extra += " • última execução: " + ultima.estado;
       el.textContent = e.texto + extra;
-      el.style.borderColor = e.ligada ? "rgba(93,255,157,.7)" : "rgba(255,215,93,.7)";
+      el.title = "Escrituário — TV Box. " + (e.motivo_rota || "");
+      el.style.borderColor = (e.ligada && e.online) ? "rgba(93,255,157,.7)" : "rgba(255,215,93,.7)";
     }).catch(function () {
-      faixa().textContent = "TV Box: sem sinal (fila remota não respondeu agora)";
+      var saida = 0;
+      try { saida = R.lerSaida().length; } catch (err) {}
+      faixa().textContent = "🔑 funcionando offline" +
+        (saida ? " • " + saida + " na fila aguardando internet" : "") +
+        " • envia tudo junto quando a internet voltar";
     });
   }
   function iniciar() {
-    carregar(BASE + "escrituario.js?v=196")
-      .then(function () { return carregar(BASE + "remoto.js?v=196"); })
+    carregar(BASE + "escrituario.js?v=197")
+      .then(function () { return carregar(BASE + "remoto.js?v=197"); })
       .then(function () {
         atualizarFaixa();
         setInterval(atualizarFaixa, 60000);
         var R = window.KorvilEscrituarioRemoto;
-        if (R && R.pareceTvBox()) {
+        if (!R) return;
+        /* Voltou a internet: junta offline + online e envia tudo
+           de uma vez (lote), sem esperar o ciclo normal. */
+        window.addEventListener("online", function () {
+          R.processarTudo().then(atualizarFaixa).catch(function () { atualizarFaixa(); });
+        });
+        window.addEventListener("offline", atualizarFaixa);
+        if (R.pareceTvBox()) {
           R.agenteTvBox().then(atualizarFaixa).catch(function () {});
           setInterval(function () { R.agenteTvBox().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
+        } else {
+          R.processarTudo().then(atualizarFaixa).catch(function () {});
+          setInterval(function () { R.processarSaida().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
         }
       });
   }

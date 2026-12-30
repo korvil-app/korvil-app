@@ -47,7 +47,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   mesmo número, destinos com repo, caminho, acao novo/atualizar e conteudo). Ao receber,
   ele já entra permitido: valida, compacta em camadas com SHA-256, guarda a cópia neste
   aparelho e, havendo token e internet, posta direto.</div>
-  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":196,"tvbox":196,"computador":196},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
+  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":197,"tvbox":197,"computador":197},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
   <div>
     <button type="button" id="receber">Enviar para o Escrituário</button>
     <button type="button" id="importarBtn">Importar pacote compactado</button>
@@ -56,6 +56,15 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <div class="sub" id="estadoReceber" role="status"></div>
 </div>
 
+
+<div class="card">
+  <h2>Botão KORVIL neste aparelho</h2>
+  <div class="sub" id="estadoLigado"></div>
+  <div><button type="button" id="botaoLigado"></button></div>
+  <div class="sub">Desligar aqui desliga só este aparelho: no celular só o celular, no
+  computador só o computador, na TV Box só a TV Box. Não apaga cofre, chaves nem token.
+  Desligado, a fila deste aparelho pausa; religando, retoma e processa o acumulado.</div>
+</div>
 
 <div class="card">
   <h2>TV Box — estado e execuções</h2>
@@ -74,7 +83,14 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   com a sua permissão total, sem você abrir a tela dela. Ler a fila não exige credencial;
   enviar exige o token guardado só neste aparelho (celular/PC). Sem token aqui, o pedido
   não sai — e a tela diz isso.</div>
-  <div><button type="button" id="enviarRemoto">Enviar pacote acima para a fila da TV Box</button></div>
+  <div>
+    <button type="button" id="enviarRemoto">Enviar pacote acima</button>
+    <button type="button" id="enviarFazAgora">⚡ Faz agora (prioridade máxima)</button>
+  </div>
+  <div class="sub">Com a TV Box ligada e online, ela tem prioridade: o pedido só
+  enfileira para ela postar. Sem batimento recente dela, este aparelho posta direto.
+  Offline, acumula aqui e envia tudo junto quando a internet voltar. "Faz agora"
+  entra primeiro na fila, sem parar o resto.</div>
   <div class="sub" id="estadoRemoto" role="status"></div>
 </div>
 
@@ -101,8 +117,8 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <div id="fila"></div>
 </div>
 
-<script src="./escrituario.js?v=196"></script>
-<script src="./remoto.js?v=196"></script>
+<script src="./escrituario.js?v=197"></script>
+<script src="./remoto.js?v=197"></script>
 <script>
 (function () {
   "use strict";
@@ -197,7 +213,9 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
     if (!R) { $("estadoTvBox").textContent = "Motor remoto não carregou neste aparelho."; return; }
     R.lerEstadoTvBox().then(function (e) {
       $("estadoTvBox").textContent = e.texto +
+        " • " + e.motivo_rota +
         " • Pedidos aguardando a TV Box: " + e.pedidos_aguardando +
+        (e.pedidos_prioridade ? " (" + e.pedidos_prioridade + " faz agora)" : "") +
         " • Chave pública dela registrada: " + (e.chave_publica_registrada ? "sim" : "não (pareamento inicial pendente)") +
         (e.envelope_aguardando ? " • Envelope cifrado aguardando ela puxar" : "");
       $("execucoesTvBox").innerHTML = e.execucoes.length
@@ -208,7 +226,10 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
           }).join("")
         : '<div class="item">Nenhuma execução da TV Box registrada ainda.</div>';
     }).catch(function (e) {
-      $("estadoTvBox").textContent = "Não deu para ler a fila remota agora: " + e.message;
+      var saida = R ? R.lerSaida().length : 0;
+      $("estadoTvBox").textContent = "🔑 funcionando offline" +
+        (saida ? " • " + saida + " na fila deste aparelho aguardando internet" : "") +
+        " • envia tudo junto quando a internet voltar. (" + e.message + ")";
     });
   }
   function mostrarPapel() {
@@ -218,16 +239,45 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
       : "Este aparelho está como celular/PC: envia pedidos e ativa a chave; quem puxa é a TV Box.";
   }
   $("conferirTvBox").addEventListener("click", mostrarTvBox);
-  $("enviarRemoto").addEventListener("click", function () {
+  function pintarLigado() {
+    if (!R) return;
+    var on = R.ligado();
+    $("estadoLigado").textContent = on
+      ? "KORVIL ligado neste aparelho."
+      : "KORVIL desligado neste aparelho (só aqui). Fila pausada, cofre e chaves intactos.";
+    $("botaoLigado").textContent = on
+      ? "Desligar o KORVIL só neste aparelho" : "Religar o KORVIL neste aparelho";
+  }
+  $("botaoLigado").addEventListener("click", function () {
+    if (!R) return;
+    var novo = !R.ligado();
+    R.definirLigado(novo); pintarLigado(); mostrarTvBox();
+    if (novo) R.processarTudo().then(function () { mostrarTvBox(); mostrarFila(); });
+  });
+  function enviar(prioridade) {
     var pacote;
     try { pacote = JSON.parse($("pacote").value); }
     catch (e) { $("estadoRemoto").textContent = "JSON do pacote quebrado: " + e.message; return; }
-    $("estadoRemoto").textContent = "Validando e enviando para a fila da TV Box…";
-    R.enviarPedido(pacote).then(function (r) {
-      $("estadoRemoto").textContent = "Pedido na fila (" + r.id + "). A TV Box puxa sozinha, valida e posta com a sua permissão total.";
-      mostrarTvBox();
+    $("estadoRemoto").textContent = prioridade === "faz-agora"
+      ? "Validando e enviando como FAZ AGORA (primeiro da fila)…"
+      : "Validando e enviando…";
+    R.enviarPedido(pacote, { prioridade: prioridade }).then(function (r) {
+      $("estadoRemoto").textContent = r.postadoDireto
+        ? "Postado direto deste aparelho (" + r.id + "). " + r.motivo
+        : r.enfileiradoLocal
+          ? "Guardado na fila deste aparelho (" + r.id + "). " + r.motivo
+          : "Pedido na fila da TV Box (" + r.id + ")" +
+            (r.prioridade === "faz-agora" ? ", faz agora: entra primeiro" : "") + ". " + r.motivo;
+      mostrarTvBox(); mostrarFila();
     }).catch(function (e) { $("estadoRemoto").textContent = e.message; });
+  }
+  $("enviarRemoto").addEventListener("click", function () { enviar("normal"); });
+  $("enviarFazAgora").addEventListener("click", function () { enviar("faz-agora"); });
+  window.addEventListener("online", function () {
+    if (R) R.processarTudo().then(function () { mostrarTvBox(); mostrarFila(); });
   });
+  window.addEventListener("offline", mostrarTvBox);
+  pintarLigado();
   $("ativarChave").addEventListener("click", function () {
     var token = R.lerToken();
     if (!token) {

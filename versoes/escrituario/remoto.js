@@ -1,4 +1,15 @@
-/* KORVIL — Escrituário remoto (conteúdo 196).
+/* KORVIL — Escrituário remoto (conteúdo 197).
+   197, regras do dono: sem Wi-Fi/online ou sem batimento recente
+   mostra a chavinha "funcionando offline" (funciona normal, so
+   nao posta direto; a fila acumula e, voltando a internet, envia
+   tudo junto de uma vez). Botao KORVIL desliga so o aparelho onde
+   foi desligado. TV Box ligada/online tem prioridade de postar:
+   celular/PC so enfileiram para ela; sem batimento recente dela,
+   celular/PC posta direto juntando as edicoes sem conflito
+   (rele e reaplica). Pedido "faz agora" do dono entra primeiro,
+   sem parar o resto. Refinamento real de hoje: validacao offline
+   existente + conferencia online; nao existe IA offline evoluida
+   alem disso e nada aqui simula que exista.
    Celular/PC enviam o pedido para a fila remota; a TV Box puxa
    sozinha ao abrir e de tempos em tempos, valida/refina com o
    motor que já existe (escrituario.js) e posta com a permissão
@@ -32,6 +43,41 @@
   var CH_VISTOS = "korvil:escrituario:remoto:vistos:v1";
   var CH_ULTIMO_BATIMENTO = "korvil:escrituario:remoto:ultimo-batimento:v1";
   var JANELA_LIGADA_MS = 20 * 60 * 1000; /* batimento a cada ~15 min */
+  /* 197: chaves NOVAS, so somam. Nenhuma chave existente muda de
+     nome nem e apagada; cofre/chaves/tokens ficam intactos. */
+  var CH_LIGADO = "korvil:aparelho:korvil-ligado:v1";
+  var CH_SAIDA = "korvil:escrituario:saida:v1"; /* fila deste aparelho aguardando internet/rota */
+  function ligado() { return lerLocal(CH_LIGADO) !== "0"; }
+  function definirLigado(v) { gravarLocal(CH_LIGADO, v ? "1" : "0"); return ligado(); }
+  function online() {
+    try { return !raiz.navigator || navigator.onLine !== false; } catch (e) { return true; }
+  }
+  function lerSaida() {
+    try { var s = JSON.parse(lerLocal(CH_SAIDA) || "[]"); return Array.isArray(s) ? s : []; }
+    catch (e) { return []; }
+  }
+  function gravarSaida(s) { gravarLocal(CH_SAIDA, JSON.stringify(s)); }
+  function ordenarPrioridade(lista) {
+    return lista.slice().sort(function (a, b) {
+      var pa = a.prioridade === "faz-agora" ? 0 : 1, pb = b.prioridade === "faz-agora" ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      return String(a.criado_em || a.enviado_em || "") < String(b.criado_em || b.enviado_em || "") ? -1 : 1;
+    });
+  }
+  /* Rota de postagem valendo agora, com o porque (batimento real). */
+  function decidirRota(estado, opcoes) {
+    opcoes = opcoes || {};
+    var ligadoAqui = opcoes.ligado !== undefined ? opcoes.ligado : ligado();
+    var onlineAqui = opcoes.online !== undefined ? opcoes.online : online();
+    if (!ligadoAqui) return { rota: "pausado", motivo: "KORVIL desligado neste aparelho (só aqui); os outros aparelhos seguem normais." };
+    if (!onlineAqui) return { rota: "aguardando-internet", motivo: "Funcionando offline neste aparelho: a fila acumula e envia tudo junto quando a internet voltar." };
+    if (estado && estado.ligada && estado.online)
+      return { rota: "tvbox", batimento_em: estado.ultimo,
+        motivo: "TV Box ligada e online (batimento de " + estado.ultimo + "): ela tem prioridade e posta; este aparelho só enfileira para ela." };
+    return { rota: "direto", batimento_em: estado ? estado.ultimo : null,
+      motivo: "Sem batimento recente da TV Box" + (estado && estado.ultimo ? " (último: " + estado.ultimo + ")" : "") +
+        ": ela não está como prioridade agora, então este aparelho pode postar direto." };
+  }
 
   function ls() { try { return raiz.localStorage || null; } catch (e) { return null; } }
   function lerLocal(ch) { var s = ls(); try { return s ? s.getItem(ch) || "" : ""; } catch (e) { return ""; } }
@@ -243,19 +289,105 @@
   }
 
   /* ---- Pedidos do Kai (celular/PC) para a TV Box puxar ---- */
-  function enviarPedido(pacote, token) {
+  /* Enviar pedido do celular/PC (197): com a TV Box ligada/online
+     so enfileira para ela postar (prioridade dela); sem batimento
+     recente dela, posta direto daqui pelo motor existente; offline
+     ou desligado aqui, acumula na saida deste aparelho e sai tudo
+     junto quando voltar. "faz agora" marca prioridade maxima. */
+  function enviarPedido(pacote, tokenOuOpcoes) {
+    var opcoes = (tokenOuOpcoes && typeof tokenOuOpcoes === "object") ? tokenOuOpcoes : {};
+    var token = opcoes.token || (typeof tokenOuOpcoes === "string" ? tokenOuOpcoes : "") || lerToken();
     var E = raiz.KorvilEscrituario;
     if (E && E.validarOffline) {
       var v = E.validarOffline(pacote);
       if (!v.ok) return Promise.reject(new Error("Pacote segurado antes de enviar: " + v.erros.join(" ")));
     }
-    var id = "ped-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36);
-    return atualizarFilaRemota(token || lerToken(),
-      "Escrituário: pedido do Kai para a TV Box (" + (pacote.nome || id) + ")", function (fila) {
-        fila.pedidos.push({ id: id, enviado_em: new Date().toISOString(),
-          estado: "aguardando-tvbox", pacote: pacote });
-        return { enviado: true, id: id };
+    var item = { id: "ped-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36),
+      criado_em: new Date().toISOString(),
+      prioridade: opcoes.prioridade || pacote.prioridade || "normal", pacote: pacote };
+    if (!ligado() || !online() || !token) {
+      var saida = lerSaida(); saida.push(item); gravarSaida(saida);
+      var rota = decidirRota(null, {});
+      return Promise.resolve({ enviado: false, enfileiradoLocal: true, id: item.id,
+        prioridade: item.prioridade, rota: token ? rota.rota : "aguardando-token",
+        motivo: !token && ligado() && online()
+          ? "Sem token neste aparelho: pedido guardado na fila daqui, sai quando o token estiver guardado."
+          : rota.motivo, aguardando: saida.length });
+    }
+    return lerEstadoTvBox().then(function (estado) {
+      var rota = decidirRota(estado, {});
+      if (rota.rota === "tvbox") {
+        return atualizarFilaRemota(token,
+          "Escrituário: pedido do Kai para a TV Box (" + (pacote.nome || item.id) + ")", function (fila) {
+            fila.pedidos.push({ id: item.id, enviado_em: item.criado_em,
+              prioridade: item.prioridade, estado: "aguardando-tvbox", pacote: pacote });
+            return { enviado: true, id: item.id, prioridade: item.prioridade,
+              rota: "tvbox", motivo: rota.motivo };
+          });
+      }
+      if (!E || !E.postar) throw new Error("Motor do Escrituário (escrituario.js) não carregado neste aparelho.");
+      return E.postar(pacote, token).then(function (r) {
+        if (r.postado) return { enviado: true, postadoDireto: true, id: item.id,
+          prioridade: item.prioridade, rota: "direto", motivo: rota.motivo, arquivos: r.arquivos };
+        var s2 = lerSaida(); s2.push(item); gravarSaida(s2);
+        return { enviado: false, enfileiradoLocal: true, id: item.id, prioridade: item.prioridade,
+          rota: "direto", motivo: rota.motivo + " Postagem direta não saiu (" +
+            (r.erros || []).join(" ") + "); ficou na fila deste aparelho.", aguardando: s2.length };
       });
+    });
+  }
+  /* Voltou a internet / religou: envia tudo que acumulou de uma
+     vez. Rota TV Box = uma escrita so com todos os pedidos (lote);
+     rota direta = posta um a um na ordem, "faz agora" primeiro,
+     reaplicando em conflito. Falha fica na saida, sem sumir. */
+  function processarSaida(token) {
+    token = token || lerToken();
+    var itens = ordenarPrioridade(lerSaida());
+    if (!itens.length) return Promise.resolve({ processados: 0, aguardando: 0 });
+    if (!ligado()) return Promise.resolve({ processados: 0, aguardando: itens.length, rota: "pausado",
+      motivo: "KORVIL desligado neste aparelho (só aqui): fila pausada, nada apagado." });
+    if (!online()) return Promise.resolve({ processados: 0, aguardando: itens.length,
+      rota: "aguardando-internet", motivo: "Funcionando offline: fila aguardando internet." });
+    if (!token) return Promise.resolve({ processados: 0, aguardando: itens.length,
+      rota: "aguardando-token", motivo: "Sem token neste aparelho: fila guardada, nada postado." });
+    return lerEstadoTvBox().then(function (estado) {
+      var rota = decidirRota(estado, {});
+      if (rota.rota === "tvbox") {
+        return atualizarFilaRemota(token,
+          "Escrituário: lote de " + itens.length + " pedido(s) para a TV Box", function (fila) {
+            itens.forEach(function (item) {
+              if (!fila.pedidos.some(function (p) { return p.id === item.id; }))
+                fila.pedidos.push({ id: item.id, enviado_em: item.criado_em,
+                  prioridade: item.prioridade, estado: "aguardando-tvbox", pacote: item.pacote });
+            });
+            return { processados: itens.length, rota: "tvbox", motivo: rota.motivo };
+          }).then(function (r) {
+            gravarSaida([]); r.aguardando = 0; return r;
+          });
+      }
+      var E = raiz.KorvilEscrituario;
+      if (!E || !E.postar) throw new Error("Motor do Escrituário (escrituario.js) não carregado neste aparelho.");
+      var restantes = [], feitos = 0, cadeia = Promise.resolve();
+      itens.forEach(function (item) {
+        cadeia = cadeia.then(function () {
+          return E.postar(item.pacote, token).then(function (r) {
+            if (r.postado) feitos++;
+            else { item.ultimo_erro = (r.erros || []).join(" "); restantes.push(item); }
+          }).catch(function (e) { item.ultimo_erro = e.message; restantes.push(item); });
+        });
+      });
+      return cadeia.then(function () {
+        gravarSaida(restantes);
+        return { processados: feitos, aguardando: restantes.length, rota: "direto", motivo: rota.motivo };
+      });
+    });
+  }
+  function processarTudo() {
+    var E = raiz.KorvilEscrituario;
+    return processarSaida().then(function (saida) {
+      var filaLocal = (E && E.processarFila) ? E.processarFila() : Promise.resolve([]);
+      return filaLocal.then(function () { return { saida: saida }; });
+    });
   }
   function lerVistos() {
     try { var v = JSON.parse(lerLocal(CH_VISTOS) || "[]"); return Array.isArray(v) ? v : []; }
@@ -270,23 +402,43 @@
     if (!E) return Promise.reject(new Error("Motor do Escrituário (escrituario.js) não carregado neste aparelho."));
     return lerFilaRemota().then(function (atual) {
       var vistos = lerVistos();
-      var pendentes = atual.fila.pedidos.filter(function (p) {
+      var pendentes = ordenarPrioridade(atual.fila.pedidos.filter(function (p) {
         return p.estado === "aguardando-tvbox" && vistos.indexOf(p.id) < 0;
-      });
+      }));
       if (!pendentes.length) return { processados: 0 };
       var resultados = [];
-      var cadeia = Promise.resolve();
-      pendentes.forEach(function (p) {
-        cadeia = cadeia.then(function () {
-          return E.receber(p.pacote).then(function (item) {
-            resultados.push({ id: p.id, nome: p.pacote.nome || p.id,
-              estado: item.estado, relatorio: item.relatorio || [],
-              em: new Date().toISOString() });
-            vistos.push(p.id); gravarLocal(CH_VISTOS, JSON.stringify(vistos.slice(-200)));
-          });
+      /* "Faz agora" do dono comeca primeiro e o resto continua ao
+         mesmo tempo, sem parar nem travar: duas cadeias juntas,
+         a de prioridade na frente. O batimento mostra o pedido
+         atual real enquanto executa. */
+      var atualExecutando = pendentes[0];
+      var avisoExecucao = publicarBatimento(true, { executando: {
+        id: atualExecutando.id, nome: atualExecutando.pacote.nome || atualExecutando.id,
+        prioridade: atualExecutando.prioridade || "normal",
+        aguardando: pendentes.length - 1, desde: new Date().toISOString() } })
+        .catch(function () { return {}; });
+      function executar(p) {
+        return E.receber(p.pacote, { prioridade: p.prioridade || "normal" }).then(function (item) {
+          resultados.push({ id: p.id, nome: p.pacote.nome || p.id,
+            prioridade: p.prioridade || "normal",
+            estado: item.estado, relatorio: item.relatorio || [],
+            em: new Date().toISOString() });
+          vistos.push(p.id); gravarLocal(CH_VISTOS, JSON.stringify(vistos.slice(-200)));
         });
-      });
-      return cadeia.then(function () {
+      }
+      function cadeiaDe(lista) {
+        var c = Promise.resolve();
+        lista.forEach(function (p) { c = c.then(function () { return executar(p); }); });
+        return c;
+      }
+      var prioritarios = pendentes.filter(function (p) { return p.prioridade === "faz-agora"; });
+      var normais = pendentes.filter(function (p) { return p.prioridade !== "faz-agora"; });
+      return avisoExecucao.then(function () {
+        return Promise.all([cadeiaDe(prioritarios), cadeiaDe(normais)]);
+      }).then(function () {
+        resultados.sort(function (a, b) {
+          return (b.prioridade === "faz-agora") - (a.prioridade === "faz-agora");
+        });
         var token = lerToken();
         if (!token) return { processados: resultados.length, resultados: resultados,
           aviso: "Processado e segurado local na TV Box: sem token nela, nada foi postado nem devolvido à fila." };
@@ -322,16 +474,18 @@
       fila_local: filaLocal.length,
       na_fila: filaLocal.filter(function (x) { return x.estado === "na-fila"; }).length,
       segurados: filaLocal.filter(function (x) { return x.estado === "segurado-erro"; }).length,
-      conteudo_versionCode: 196 };
+      ligado: ligado(),
+      executando: extras.executando || null,
+      conteudo_versionCode: 197 };
   }
-  function publicarBatimento(forcar) {
+  function publicarBatimento(forcar, extras) {
     var token = lerToken();
     if (!token) return Promise.resolve({ publicado: false, motivo: "sem-token-na-tvbox",
       aviso: "Batimento fica só local: publicar exige token guardado na TV Box." });
     var ultimo = Number(lerLocal(CH_ULTIMO_BATIMENTO) || 0);
     if (!forcar && Date.now() - ultimo < 15 * 60 * 1000)
       return Promise.resolve({ publicado: false, motivo: "recente" });
-    var batimento = montarBatimento();
+    var batimento = montarBatimento(extras);
     return atualizarFilaRemota(token, "Escrituário: batimento da TV Box", function (fila) {
       fila.batimento_tvbox = batimento;
       return { publicado: true, batimento: batimento };
@@ -340,19 +494,54 @@
       return r;
     });
   }
-  /* Estado para o widget: só diz ligada com batimento recente. */
-  function estadoTvBox(fila, agoraMs) {
+  /* Estado para o widget: so diz ligada com batimento recente.
+     Sem Wi-Fi/online ou sem batimento recente mostra a chavinha
+     "funcionando offline" — funciona normal, so nao posta direto;
+     nao e erro e nunca inventa ligada. */
+  function estadoTvBox(fila, agoraMs, opcoes) {
+    opcoes = opcoes || {};
+    var onlineAqui = opcoes.online !== undefined ? opcoes.online : online();
+    var ligadoAqui = opcoes.ligado !== undefined ? opcoes.ligado : ligado();
+    var saidaAqui = opcoes.saida !== undefined ? opcoes.saida : lerSaida().length;
     var b = fila && fila.batimento_tvbox;
-    if (!b || !b.em) return { ligada: false, conhecida: false, ultimo: null,
-      texto: "TV Box: sem sinal (nenhum batimento publicado ainda)" };
-    var idade = (agoraMs || Date.now()) - Date.parse(b.em);
-    if (!(idade >= 0) || idade > JANELA_LIGADA_MS)
-      return { ligada: false, conhecida: true, ultimo: b.em,
-        texto: "TV Box: sem sinal — último batimento " + b.em };
-    var partes = ["TV Box ligada", b.online ? "online" : "offline"];
-    if (b.conexao) partes.push(b.conexao === "wifi" ? "Wi-Fi" : b.conexao);
-    return { ligada: true, conhecida: true, ultimo: b.em, online: !!b.online,
-      conexao: b.conexao || null, texto: partes.join(" • ") };
+    var estado;
+    if (!b || !b.em) estado = { ligada: false, conhecida: false, ultimo: null, online: false };
+    else {
+      var idade = (agoraMs || Date.now()) - Date.parse(b.em);
+      if (!(idade >= 0) || idade > JANELA_LIGADA_MS)
+        estado = { ligada: false, conhecida: true, ultimo: b.em, online: false };
+      else estado = { ligada: true, conhecida: true, ultimo: b.em, online: !!b.online,
+        conexao: b.conexao || null, executando: b.executando || null,
+        fila_tvbox: b.fila_local || 0 };
+    }
+    var rota = decidirRota(estado, { ligado: ligadoAqui, online: onlineAqui });
+    estado.rota = rota.rota; estado.motivo_rota = rota.motivo;
+    estado.batimento_em = estado.ultimo;
+    estado.ligado_neste_aparelho = ligadoAqui;
+    estado.online_neste_aparelho = onlineAqui;
+    estado.fila_saida_neste_aparelho = saidaAqui;
+    var filaTxt = saidaAqui ? " • " + saidaAqui + " na fila aguardando" : "";
+    if (!ligadoAqui)
+      estado.texto = "KORVIL desligado neste aparelho (só aqui)" + filaTxt;
+    else if (!onlineAqui)
+      estado.texto = "🔑 funcionando offline neste aparelho" + filaTxt +
+        " • envia tudo junto quando a internet voltar";
+    else if (estado.ligada && estado.online) {
+      var partes = ["TV Box ligada", "online"];
+      if (estado.conexao) partes.push(estado.conexao === "wifi" ? "Wi-Fi" : estado.conexao);
+      estado.texto = partes.join(" • ") + " • rota: TV Box posta" + filaTxt;
+    } else if (estado.ligada)
+      estado.texto = "🔑 TV Box funcionando offline (batimento de " + estado.ultimo +
+        ") • rota: este aparelho pode postar direto" + filaTxt;
+    else
+      estado.texto = "🔑 funcionando offline — TV Box sem batimento recente" +
+        (estado.ultimo ? " (último: " + estado.ultimo + ")" : "") +
+        " • rota: este aparelho pode postar direto" + filaTxt;
+    if (estado.executando)
+      estado.texto += " • executando agora: " + (estado.executando.nome || estado.executando.id) +
+        (estado.executando.prioridade === "faz-agora" ? " (faz agora)" : "") +
+        (estado.executando.aguardando ? " • +" + estado.executando.aguardando + " na fila dela" : "");
+    return estado;
   }
   function lerEstadoTvBox() {
     return lerFilaRemota().then(function (atual) {
@@ -360,6 +549,9 @@
       estado.execucoes = (atual.fila.execucoes || []).slice(-5).reverse();
       estado.pedidos_aguardando = atual.fila.pedidos.filter(function (p) {
         return p.estado === "aguardando-tvbox";
+      }).length;
+      estado.pedidos_prioridade = atual.fila.pedidos.filter(function (p) {
+        return p.estado === "aguardando-tvbox" && p.prioridade === "faz-agora";
       }).length;
       estado.chave_publica_registrada = !!atual.fila.tvbox_chave_publica;
       estado.envelope_aguardando = !!atual.fila.envelope_chave;
@@ -373,6 +565,10 @@
      status. Nada disso pede aceite nem abre tela nova. */
   function agenteTvBox() {
     if (!pareceTvBox()) return Promise.resolve({ agente: false, motivo: "este aparelho não é a TV Box" });
+    if (!ligado()) return Promise.resolve({ agente: false, rota: "pausado",
+      motivo: "KORVIL desligado na TV Box (só nela): agente pausado, cofre e chaves intactos; religar retoma o acumulado." });
+    if (!online()) return Promise.resolve({ agente: false, rota: "aguardando-internet",
+      motivo: "🔑 TV Box funcionando offline: valida e guarda na fila; voltando a internet, junta offline + online + APIs e envia tudo de uma vez." });
     return garantirParTvBox()
       .then(function () { return puxarEnvelope().catch(function () { return {}; }); })
       .then(function () { return registrarChavePublica().catch(function (e) { return { erro: e.message }; }); })
@@ -397,6 +593,9 @@
     publicarBatimento: publicarBatimento, montarBatimento: montarBatimento,
     estadoTvBox: estadoTvBox, lerEstadoTvBox: lerEstadoTvBox,
     agenteTvBox: agenteTvBox, pareceTvBox: pareceTvBox,
+    ligado: ligado, definirLigado: definirLigado, online: online,
+    lerSaida: lerSaida, processarSaida: processarSaida, processarTudo: processarTudo,
+    decidirRota: decidirRota, ordenarPrioridade: ordenarPrioridade,
     papel: papel, definirPapel: definirPapel, lerToken: lerToken,
     filaVazia: filaVazia, normalizarFila: normalizarFila
   };

@@ -23,6 +23,20 @@
   var CH_FILA = "korvil:escrituario:fila:v1";
   var CH_TOKEN = "korvil:escrituario:token";
   var DONOS = { "korvil-app": true, "sistemak": true };
+  /* 197: botao KORVIL por aparelho. Chave NOVA, so soma: desligar
+     aqui pausa so este aparelho e nao apaga cofre/chaves/token. */
+  var CH_LIGADO = "korvil:aparelho:korvil-ligado:v1";
+  function ligado() {
+    try { return localStorage.getItem(CH_LIGADO) !== "0"; } catch (e) { return true; }
+  }
+  function definirLigado(v) {
+    try { localStorage.setItem(CH_LIGADO, v ? "1" : "0"); } catch (e) {}
+    return ligado();
+  }
+  function online() {
+    try { return typeof navigator === "undefined" || navigator.onLine !== false; }
+    catch (e) { return true; }
+  }
 
   function lerFila() {
     try { var f = JSON.parse(localStorage.getItem(CH_FILA) || "[]"); return Array.isArray(f) ? f : []; }
@@ -179,6 +193,8 @@
   /* Postar direto, sem aceite repetido: pacote enviado a ela já
      está permitido. Só posta validado, conferido e com token. */
   function postar(pacote, token) {
+    if (!ligado()) return Promise.resolve({ postado: false, motivo: "desligado-neste-aparelho", erros: ["KORVIL desligado neste aparelho (só aqui): fila pausada, cofre e chaves intactos."] });
+    if (!online()) return Promise.resolve({ postado: false, motivo: "offline", erros: ["Funcionando offline: validado e guardado na fila, aguardando internet para enviar tudo junto."] });
     if (!token) return Promise.resolve({ postado: false, motivo: "sem-token", erros: ["Sem token neste aparelho: validado e guardado na fila, não postado."] });
     var v = validarOffline(pacote);
     if (!v.ok) return Promise.resolve({ postado: false, motivo: "invalido", erros: v.erros });
@@ -186,24 +202,36 @@
       if (!conf.ok) return { postado: false, motivo: "destino", erros: conf.erros };
       var feitos = [];
       var fila = Promise.resolve();
-      conf.conferidos.forEach(function (c) {
-        fila = fila.then(function () {
-          var corpo = {
-            message: pacote.mensagem || ("Escrituário: " + pacote.nome),
-            content: paraBase64(new TextEncoder().encode(c.destino.conteudo)),
-            branch: c.destino.branch || "main"
-          };
-          if (c.existe) corpo.sha = c.sha;
-          return fetch("https://api.github.com/repos/" + c.destino.repo + "/contents/" +
-              c.destino.caminho.split("/").map(encodeURIComponent).join("/"),
-            { method: "PUT", headers: cabecalhos(token), body: JSON.stringify(corpo) })
-            .then(function (r) {
-              if (!r.ok) return r.text().then(function (t) {
-                throw new Error("GitHub recusou " + c.destino.caminho + " (" + r.status + "): " + t.slice(0, 200));
-              });
-              feitos.push(c.destino.repo + "/" + c.destino.caminho);
+      /* Conflito de escrita (celular e computador ao mesmo tempo):
+         rele o sha atual do arquivo e reaplica esta edicao por
+         cima, sem perder a do outro aparelho. */
+      function postarArquivo(c, sha, restam) {
+        var corpo = {
+          message: pacote.mensagem || ("Escrituário: " + pacote.nome),
+          content: paraBase64(new TextEncoder().encode(c.destino.conteudo)),
+          branch: c.destino.branch || "main"
+        };
+        if (sha) corpo.sha = sha;
+        return fetch("https://api.github.com/repos/" + c.destino.repo + "/contents/" +
+            c.destino.caminho.split("/").map(encodeURIComponent).join("/"),
+          { method: "PUT", headers: cabecalhos(token), body: JSON.stringify(corpo) })
+          .then(function (r) {
+            if (r.ok) { feitos.push(c.destino.repo + "/" + c.destino.caminho); return; }
+            if ((r.status === 409 || r.status === 422) && restam > 0)
+              return fetch(urlConteudo(c.destino), { headers: cabecalhos(token), cache: "no-store" })
+                .then(function (r2) {
+                  if (r2.status === 200) return r2.json().then(function (j) {
+                    return postarArquivo(c, j.sha, restam - 1); });
+                  if (r2.status === 404) return postarArquivo(c, null, restam - 1);
+                  throw new Error("GitHub respondeu " + r2.status + " ao reler " + c.destino.caminho);
+                });
+            return r.text().then(function (t) {
+              throw new Error("GitHub recusou " + c.destino.caminho + " (" + r.status + "): " + t.slice(0, 200));
             });
-        });
+          });
+      }
+      conf.conferidos.forEach(function (c) {
+        fila = fila.then(function () { return postarArquivo(c, c.existe ? c.sha : null, 2); });
       });
       return fila.then(function () { return { postado: true, arquivos: feitos, erros: [] }; })
         .catch(function (e) { return { postado: false, motivo: "github", erros: [e.message], arquivos: feitos }; });
@@ -212,14 +240,15 @@
 
   /* Fila: entra, valida, compacta, guarda a cópia neste aparelho e,
      havendo token e internet, posta direto. Erro segura na fila. */
-  function receber(pacote) {
+  function receber(pacote, opcoes) {
     var v = validarOffline(pacote);
     return compactarPacote(pacote).then(function (guardado) {
       var item = {
-        id: "esc-" + Date.now().toString(36),
+        id: "esc-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e9).toString(36),
         nome: pacote.nome || "(sem nome)",
         recebido_em: new Date().toISOString(),
         estado: v.ok ? "na-fila" : "segurado-erro",
+        prioridade: (opcoes && opcoes.prioridade) || pacote.prioridade || "normal",
         relatorio: v.erros.slice(),
         compactado: guardado,
         pacote: pacote
@@ -240,16 +269,22 @@
       f2.forEach(function (x) {
         if (x.id !== id) return;
         if (r.postado) { x.estado = "postado"; x.relatorio = ["Postado: " + r.arquivos.join(", ")]; x.postado_em = new Date().toISOString(); }
-        else if (r.motivo === "sem-token") { x.estado = "na-fila"; x.relatorio = r.erros; }
+        else if (r.motivo === "sem-token" || r.motivo === "offline" ||
+                 r.motivo === "desligado-neste-aparelho") { x.estado = "na-fila"; x.relatorio = r.erros; }
         else { x.estado = "segurado-erro"; x.relatorio = r.erros; }
       });
       gravarFila(f2);
       return f2.filter(function (x) { return x.id === id; })[0];
     });
   }
+  /* Lote: voltou a internet (ou religou), processa tudo que
+     acumulou de uma vez; "faz agora" do dono vai primeiro. */
   function processarFila() {
+    if (!ligado() || !online()) return Promise.resolve(lerFila());
     var ids = lerFila().filter(function (x) { return x.estado === "na-fila"; })
-      .map(function (x) { return x.id; });
+      .sort(function (a, b) {
+        return (b.prioridade === "faz-agora") - (a.prioridade === "faz-agora");
+      }).map(function (x) { return x.id; });
     var p = Promise.resolve();
     ids.forEach(function (id) { p = p.then(function () { return processarItem(id); }); });
     return p.then(lerFila);
@@ -260,6 +295,7 @@
     descompactarPacote: descompactarPacote, conferirDestinos: conferirDestinos,
     postar: postar, receber: receber, processarFila: processarFila,
     lerFila: lerFila, gravarFila: gravarFila,
+    ligado: ligado, definirLigado: definirLigado, online: online,
     temToken: function () { return !!lerToken(); },
     gravarToken: gravarToken, apagarToken: function () { gravarToken(""); }
   };

@@ -68,3 +68,33 @@ por cima ao abrir, sem baixar/instalar/desinstalar).
 - Limite: o agente roda com o KORVIL aberto na TV Box (o conteúdo
   196 chega por cima sozinho ao abrir). App fechado nela = nada
   puxa nem bate até abrir de novo.
+
+
+## Conteúdo 197 — offline com chavinha, botão por aparelho, prioridade da TV Box e faz agora
+
+- Sem Wi-Fi/online ou sem batimento recente, o widget Evoluções
+  (celular e computador) mostra a chavinha "🔑 funcionando
+  offline" com a fila aguardando — funciona normal, só não posta
+  direto; não é erro. Voltando qualquer internet, junta offline +
+  online + APIs e envia tudo de uma vez (lote), sem esperar o
+  ciclo normal de 3 minutos.
+- Botão KORVIL por aparelho: desligar no celular desliga só o
+  celular, no computador só o computador, na TV Box só a TV Box.
+  Estado guardado só no aparelho (chave nova, somando); desligado
+  pausa agente/fila daquele aparelho sem apagar cofre, chaves ou
+  token; religar retoma e processa o acumulado.
+- Prioridade de postagem: TV Box ligada/online (batimento
+  recente) é quem posta — celular/PC só enfileiram para ela. Sem
+  batimento recente dela, celular/PC posta direto pelo motor
+  existente, juntando as edições dos dois sem conflito (relê o
+  arquivo e reaplica em conflito de escrita). A tela mostra a
+  rota valendo e o porquê, com o horário do batimento.
+- Pedido "faz agora" do dono entra primeiro na fila, sem parar
+  nem travar o resto (o que estava executando continua junto);
+  depois segue a fila normal. Botão "⚡ Faz agora" ao enviar do
+  celular/PC marca prioridade máxima. O widget mostra a execução
+  atual da TV Box (pedido, prioridade, fila) a partir do registro
+  real dela no batimento/fila, sem inventar execução.
+- Limite honesto: o refinamento real de hoje é a validação
+  offline existente + conferência online. Não existe IA offline
+  evoluída além disso, e nada aqui simula que exista.
