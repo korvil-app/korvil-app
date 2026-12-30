@@ -5244,6 +5244,22 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  window.KorvilExecOrdem={pintar:pintar,ordem:'atuais em cima, primeiros embaixo',titulo:'PEDIDO DO K-RIADOR'};
 })();
 </script>
+<script>
+/* Agrupamento: botao visivel abre aplicativos agrupados */
+(function(){
+ if(document.getElementById('korvil-agrupar-btn'))return;
+ var b=document.createElement('button');
+ b.id='korvil-agrupar-btn';b.textContent='✂ Agrupar';
+ b.style.cssText='position:fixed;right:14px;bottom:92px;z-index:99995;border:2px solid #00d5ff;background:#041824;color:#00d5ff;border-radius:999px;padding:12px 16px;font-weight:900;box-shadow:0 0 18px #00d5ff66;cursor:pointer';
+ b.onclick=function(){
+  function abrir(){location.href='https://korvil-app.github.io/korvil-app/funcoes/agrupamento/index.html'}
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});abrir()}).catch(abrir);
+  }else abrir();
+ };
+ document.body.appendChild(b);
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
