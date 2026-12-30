@@ -8,7 +8,7 @@
   "versionCode": 154,
   "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
   "versionName": "16.3-korvil",
-  "exige_apk_novo": true,
+  "exige_apk_novo": false,
   "conteudo_versionCode": 195
  },
  "computador": {
@@ -34,6 +34,6 @@
  "versionCode": 154,
  "versionName": "16.3-korvil",
  "conteudo_versionCode": 195,
- "exige_apk_novo": true,
+ "exige_apk_novo": false,
  "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde."
 }
