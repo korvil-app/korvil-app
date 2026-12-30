@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configurações especiais KORVIL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#041824;color:#e8fbff;font-family:system-ui;height:100vh;overflow:hidden}
+.topo{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #00d5ff55}
+.topo b{color:#00d5ff;font-size:20px}.topo span{opacity:.8}
+#mestre{margin-left:auto;border:0;border-radius:999px;background:#00d5ff;color:#02131c;font-weight:900;padding:12px 18px;cursor:pointer}
+.tela{display:grid;grid-template-columns:92px 1fr;height:calc(100vh - 65px)}
+.ias{border-right:1px solid #00d5ff44;padding:10px 8px;display:grid;grid-template-rows:repeat(9,1fr);gap:8px}
+.ias button{border:1px solid #00d5ff44;background:#0a2a3d;color:#e8fbff;border-radius:14px;font-weight:700;cursor:pointer;padding:4px}
+.ias button.ativo{border-color:#00d5ff;box-shadow:0 0 12px #00d5ff66;color:#00d5ff}
+.painel{padding:16px;display:grid;grid-template-rows:auto 1fr;gap:14px;overflow:hidden}
+.painel h2{margin:0;color:#00d5ff}
+.funcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-content:start}
+.funcao{border:1px solid #00d5ff44;background:#0a2a3d;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chave{width:52px;height:30px;border-radius:999px;border:1px solid #00d5ff;background:#02131c;position:relative;cursor:pointer;flex:none}
+.chave:after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#888;transition:.2s}
+.chave.on:after{left:25px;background:#5cff9d}
+@media(max-width:560px){.tela{grid-template-columns:74px 1fr}.funcoes{grid-template-columns:1fr 1fr}.topo span{display:none}}
+</style></head><body>
+<div class="topo"><b>KORVIL</b><span>Configurações especiais</span><button id="mestre">Mestre: ativar tudo</button></div>
+<div class="tela"><nav class="ias" id="ias"></nav>
+<main class="painel"><h2 id="titulo">KORVIL</h2><div class="funcoes" id="funcoes"></div></main></div>
+<script>
+var IAS=['KORVIL','Kai','Kor','K-ONVERSA','K-LONE','K-EDITOR','Forja','ALFA','Ômega'];
+var FUNCOES={
+ KORVIL:['Todas as IAs','Câmera','Microfone','Voz','Gestos','Agrupamento','Escrituário','APIs','Cofre'],
+ Kor:['Câmera','Scanner','CLL','CGF','CGM','Anti-espião','Reconhecimento facial','QR Code'],
+ 'K-ONVERSA':['Voz','Microfone','Modelos de voz','Chat ao vivo','Leitura labial'],
+ 'K-LONE':['Ouvir','Nome direto','Comando de voz','Reconhecimento da voz']
+};
+var atual='KORVIL',estado={};
+try{estado=JSON.parse(localStorage.getItem('korvil-config-especiais')||'{}')}catch(e){}
+function salvar(){try{localStorage.setItem('korvil-config-especiais',JSON.stringify(estado))}catch(e){}}
+function pintar(){
+ document.getElementById('ias').innerHTML=IAS.map(function(n){
+  return '<button class="'+(n===atual?'ativo':'')+'" onclick="abrir(\''+n+'\')">'+n+'</button>';
+ }).join('');
+ document.getElementById('titulo').textContent=atual;
+ var lista=FUNCOES[atual]||['Ligada','Voz','Funções','Configurações'];
+ document.getElementById('funcoes').innerHTML=lista.map(function(f){
+  var on=estado[atual+':'+f]!==false;
+  return '<div class="funcao"><span>'+f+'</span><button class="chave '+(on?'on':'')+'" onclick="alternar(\''+f+'\')"></button></div>';
+ }).join('');
+}
+function abrir(n){atual=n;pintar()}
+function alternar(f){
+ estado[atual+':'+f]=estado[atual+':'+f]===false?true:false;
+ salvar();pintar();
+}
+document.getElementById('mestre').onclick=async function(){
+ IAS.forEach(function(ia){(FUNCOES[ia]||['Ligada','Voz','Funções','Configurações']).forEach(function(f){estado[ia+':'+f]=true})});
+ salvar();pintar();
+ try{await navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop()})})}catch(e){}
+};
+pintar();
+</script></body></html>
