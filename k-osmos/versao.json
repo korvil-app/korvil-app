@@ -1,1 +1,15 @@
-{"atualizaAoAbrir":true,"index":"https://korvil-app.github.io/korvil-app/k-osmos/index.html","mesmaBase":["apk","pc","web"],"pesquisa":"propria-k-osmos","preservaConfiguracoesECofre":true,"semBaixarDeNovo":true,"semBuscadorExterno":true,"versao":"2026-12-30-3"}
+{
+  "versao": "2026-12-30-4",
+  "index": "https://korvil-app.github.io/korvil-app/k-osmos/index.html",
+  "atualizaAoAbrir": true,
+  "semBaixarDeNovo": true,
+  "preservaConfiguracoesECofre": true,
+  "pesquisa": "propria-k-osmos",
+  "semBuscadorExterno": true,
+  "puterPopupAutomatico": false,
+  "mesmaBase": [
+    "apk",
+    "pc",
+    "web"
+  ]
+}
