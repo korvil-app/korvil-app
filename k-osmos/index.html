@@ -1,42 +1,361 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>K-OSMOS</title><style>body{margin:0;background:#020617;color:#e0f2fe;font-family:system-ui}
-button{background:#164e63;color:#fff;border:0;padding:12px 18px;border-radius:999px;margin:8px;cursor:pointer}
-input{width:calc(100% - 16px);box-sizing:border-box;background:#0f172a;color:#a5f3fc;border:1px solid #164e63;border-radius:999px;padding:12px 16px;margin:8px;font-family:system-ui}
-iframe{width:100%;height:72vh;border:0;background:#fff}#status{margin:0 8px 8px;color:#a5f3fc;font-size:14px;min-height:18px}</style></head><body>
-<input id="endereco" type="url" inputmode="url" placeholder="Cole o link aqui">
-<button onclick="ir()">Ir</button><button onclick="baixar()">Baixar por link</button><button onclick="abrirFora()">Abrir fora</button>
-<div id="status"></div>
-<iframe id="tela"></iframe>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-OSMOS — Navegador KORVIL</title>
+<meta name="theme-color" content="#03110f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#03110f;color:#e6fff6;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer}
+#topo{background:#06231f;border-bottom:1px solid #0d4f45;padding:6px 8px 8px}
+#guias-linha{display:flex;align-items:center;gap:6px}
+#logo{display:flex;align-items:center;gap:6px;font-weight:900;letter-spacing:.18em;color:#5ff5d2;font-size:13px;white-space:nowrap}
+#logo img{width:26px;height:26px}
+#guias{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+#guias::-webkit-scrollbar{display:none}
+.guia{display:flex;align-items:center;gap:6px;background:#0a332c;color:#b9f4e2;border:1px solid #0d4f45;border-radius:10px 10px 0 0;padding:7px 8px 7px 12px;font-size:13px;max-width:190px;white-space:nowrap}
+.guia.ativa{background:#0f4a3f;color:#fff;border-bottom-color:#0f4a3f}
+.guia .nome{overflow:hidden;text-overflow:ellipsis}
+.guia .fechar{background:none;border:0;color:#8fd8c6;font-size:14px;padding:0 2px}
+.icone-btn{background:#0a332c;color:#d8fff2;border:1px solid #0d4f45;border-radius:999px;width:38px;height:38px;font-size:17px;flex:none}
+.icone-btn:disabled{opacity:.35;cursor:default}
+#barra{display:flex;align-items:center;gap:6px;margin-top:6px}
+#endereco-caixa{flex:1;display:flex;align-items:center;gap:4px;background:#02120f;border:2px solid #0d6b5c;border-radius:999px;padding:0 6px 0 14px;min-width:0}
+#endereco{flex:1;min-width:0;background:none;border:0;outline:0;color:#eafff8;font-size:15px;padding:11px 0}
+.mini-btn{background:none;border:0;color:#5ff5d2;font-size:17px;padding:6px}
+#status{font-size:12.5px;color:#8fd8c6;min-height:16px;margin:5px 4px 0}
+#palco{flex:1;position:relative;min-height:0}
+#quadros,#casa{position:absolute;inset:0}
+#quadros iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#casa{overflow-y:auto;background:radial-gradient(900px 500px at 50% -10%,#0b4a3e,#03110f 65%);text-align:center;padding:34px 16px 50px}
+#casa img{width:110px;height:110px}
+#casa h1{margin:4px 0 2px;font-size:clamp(2.4rem,9vw,4rem);letter-spacing:.14em;background:linear-gradient(90deg,#00e676,#00bfa5,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#saudacao{color:#8fd8c6;margin:0 0 22px}
+#casa-busca{display:flex;gap:6px;max-width:620px;margin:0 auto;background:#fff;border-radius:999px;padding:5px 5px 5px 18px;align-items:center}
+#casa-campo{flex:1;min-width:0;border:0;outline:0;font-size:16px;color:#06302a;background:none}
+#casa-busca button{background:#00897b;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700}
+#atalhos{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:680px;margin:30px auto 0}
+.atalho{background:none;border:0;color:#d8fff2;width:76px;font-size:12.5px}
+.atalho .bolha{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#0a332c;border:1px solid #14665a;font-size:24px}
+#casa-favoritos{max-width:680px;margin:26px auto 0;text-align:left}
+#casa-favoritos h2{font-size:14px;color:#5ff5d2;letter-spacing:.1em}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#07271f;color:#e6fff6;border:1px solid #0d4f45;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
+.item small{display:block;color:#8fd8c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
+.item .tirar{margin-left:auto;background:none;border:0;color:#8fd8c6;font-size:16px}
+#painel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:#052019;border-left:1px solid #14665a;z-index:40;padding:14px;overflow-y:auto}
+#painel h2{margin:4px 0 12px;font-size:16px;color:#5ff5d2}
+#menu{position:fixed;top:96px;right:10px;background:#07271f;border:1px solid #14665a;border-radius:14px;z-index:50;padding:6px;min-width:230px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#e6fff6;padding:11px 12px;border-radius:9px;font-size:14.5px}
+#menu button:hover{background:#0a332c}
+#menu hr{border:0;border-top:1px solid #0d4f45;margin:5px 4px}
+@media(max-width:560px){#logo span{display:none}.icone-btn{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<header id="topo">
+  <div id="guias-linha">
+    <div id="logo"><img src="icone.svg" alt=""><span>K-OSMOS</span></div>
+    <nav id="guias" aria-label="Guias abertas"></nav>
+    <button id="nova-guia" class="icone-btn" title="Nova guia" aria-label="Nova guia">+</button>
+  </div>
+  <div id="barra">
+    <button id="voltar" class="icone-btn" title="Voltar" aria-label="Voltar">←</button>
+    <button id="avancar" class="icone-btn" title="Avançar" aria-label="Avançar">→</button>
+    <button id="recarregar" class="icone-btn" title="Recarregar" aria-label="Recarregar">↻</button>
+    <button id="inicio" class="icone-btn" title="Página inicial" aria-label="Página inicial">⌂</button>
+    <div id="endereco-caixa">
+      <span id="cadeado">🔒</span>
+      <input id="endereco" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Pesquise ou digite um endereço — ex.: youtube.com" aria-label="Barra de endereço e pesquisa">
+      <button id="estrela" class="mini-btn" title="Salvar nos favoritos" aria-label="Salvar nos favoritos">☆</button>
+    </div>
+    <button id="baixar" class="icone-btn" title="Baixar o arquivo desta página" aria-label="Baixar esta página">⬇</button>
+    <button id="externo" class="icone-btn" title="Abrir fora do K-OSMOS" aria-label="Abrir fora">↗</button>
+    <button id="menu-btn" class="icone-btn" title="Menu" aria-label="Menu">⋮</button>
+  </div>
+  <div id="status" role="status"></div>
+</header>
+
+<main id="palco">
+  <section id="casa">
+    <img src="icone.svg" alt="">
+    <h1>K-OSMOS</h1>
+    <p id="saudacao"></p>
+    <form id="casa-busca">
+      <input id="casa-campo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Pesquise na internet ou digite um site" aria-label="Pesquisar">
+      <button type="submit">Ir</button>
+    </form>
+    <div id="atalhos"></div>
+    <div id="casa-favoritos"></div>
+  </section>
+  <section id="quadros" aria-label="Páginas abertas"></section>
+</main>
+
+<aside id="painel" hidden>
+  <h2 id="painel-titulo"></h2>
+  <div id="painel-corpo"></div>
+  <button class="item" id="painel-fechar">✕ Fechar</button>
+</aside>
+
+<div id="menu" hidden>
+  <button data-acao="nova">＋ Nova guia</button>
+  <button data-acao="privada">🕶 Nova guia privada</button>
+  <button data-acao="favoritos">⭐ Favoritos</button>
+  <button data-acao="historico">🕘 Histórico</button>
+  <hr>
+  <button data-acao="baixar">⬇ Baixar arquivo desta página</button>
+  <button data-acao="copiar">🔗 Copiar endereço</button>
+  <button data-acao="externo">↗ Abrir fora do K-OSMOS</button>
+  <hr>
+  <button data-acao="sobre">ℹ️ Sobre o K-OSMOS</button>
+</div>
+
+<script src="atalhos.js"></script>
 <script src="funcionamento/conector.js"></script>
 <script>
-function status(t){document.getElementById('status').textContent=t}
-function urlAtual(){return document.getElementById('endereco').value.trim()}
-async function ir(){
-  var url=urlAtual(); if(!url){status('Cole um link primeiro.');return}
-  status('Navegando e renderizando o original...');
+(function(){
+"use strict";
+var INICIO="k-osmos://inicio";
+var $=function(id){return document.getElementById(id)};
+function ler(chave,padrao){try{var v=localStorage.getItem("k-osmos:"+chave);return v?JSON.parse(v):padrao}catch(e){return padrao}}
+function gravar(chave,v){try{localStorage.setItem("k-osmos:"+chave,JSON.stringify(v))}catch(e){}}
+var favoritos=ler("favoritos",[]);
+var historico=ler("historico",[]);
+var buscador=ler("buscador","bing");
+var guias=[],ativa=null,seq=0;
+
+function status(t){$("status").textContent=t||""}
+function tituloDe(url){
+  if(url===INICIO)return "Nova guia";
+  try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return url}
+}
+function ehEndereco(t){
+  t=t.trim();
+  if(!t||/\s/.test(t))return false;
+  if(/^https?:\/\//i.test(t))return true;
+  return /^[^\s]+\.[a-z]{2,}([/?#].*)?$/i.test(t)||/^localhost(:\d+)?([/?#].*)?$/.test(t);
+}
+function destino(texto){
+  var t=String(texto||"").trim();
+  if(!t)return INICIO;
+  if(t===INICIO||t==="inicio"||t==="k-osmos://sobre")return INICIO;
+  if(ehEndereco(t))return /^https?:\/\//i.test(t)?t:"https://"+t;
+  var b=(window.KOSMOS_BUSCADORES||{})[buscador]||{url:"https://www.bing.com/search?q="};
+  return b.url+encodeURIComponent(t);
+}
+function guiaAtual(){return guias.find(function(g){return g.id===ativa})}
+function quadroDe(g){
+  var f=document.querySelector('iframe[data-guia="'+g.id+'"]');
+  if(!f){f=document.createElement("iframe");f.dataset.guia=g.id;f.setAttribute("allow","camera; microphone; fullscreen; clipboard-write");$("quadros").appendChild(f)}
+  return f;
+}
+async function mostrar(g){
+  var url=g.historico[g.indice];
+  $("endereco").value=url===INICIO?"":url;
+  $("cadeado").textContent=url===INICIO?"🪐":(/^https:/i.test(url)?"🔒":"⚠️");
+  $("voltar").disabled=g.indice<=0;
+  $("avancar").disabled=g.indice>=g.historico.length-1;
+  atualizarEstrela();desenharGuias();desenharCasa();
+  if(url===INICIO){
+    $("casa").style.display="block";$("quadros").style.display="none";status("");return;
+  }
+  $("casa").style.display="none";$("quadros").style.display="block";
+  document.querySelectorAll("#quadros iframe").forEach(function(f){f.style.display=f.dataset.guia===String(g.id)?"block":"none"});
+  var f=quadroDe(g);
+  status("Abrindo "+tituloDe(url)+"...");
+  f.removeAttribute("srcdoc");f.src=url;
   try{
     var motor=await window.KOSMOS_PRONTO;
-    var arq=await motor.renderizar(url,document.getElementById('tela'),null);
-    status('Renderizado real funcionando. Clicar num link da página baixa o arquivo dele.');
-  }catch(e){status('Esse site bloqueou. Use Abrir fora.')}
+    var arq=await Promise.race([
+      motor.buscar(url),
+      new Promise(function(_,rejeitar){setTimeout(function(){rejeitar(new Error("demorou"))},12000)})
+    ]);
+    if(guiaAtual()!==g||g.historico[g.indice]!==url)return;
+    if(arq&&arq.texto&&/html/i.test(arq.tipo||"text/html")){
+      f.removeAttribute("src");
+      f.srcdoc=motor.htmlRenderizavel(arq.texto,url);
+    }
+    status("");
+  }catch(e){
+    if(guiaAtual()===g&&g.historico[g.indice]===url)
+      status("Mostrando pelo link. Se ficar em branco, esse site bloqueia abrir dentro — toque no ↗ para abrir fora.");
+  }
 }
-async function baixar(){
-  var url=urlAtual(); if(!url){status('Cole um link primeiro.');return}
-  status('Baixando o original do link...');
-  try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(url);status('Baixando o arquivo original: '+arq.nome)}
-  catch(e){status('Esse site bloqueou baixar direto, abri o original pelo link.')}
+function navegar(texto,empurrar){
+  var g=guiaAtual();if(!g)return;
+  var url=destino(texto);
+  if(empurrar!==false){
+    g.historico=g.historico.slice(0,g.indice+1);
+    if(g.historico[g.indice]!==url){g.historico.push(url);g.indice++}
+  }
+  if(!g.privada&&url!==INICIO){
+    historico=historico.filter(function(h){return h.url!==url});
+    historico.unshift({url:url,titulo:tituloDe(url),quando:Date.now()});
+    historico=historico.slice(0,200);gravar("historico",historico);
+  }
+  mostrar(g);
 }
-function abrirFora(){var url=urlAtual();if(url)window.open(/^https?:\/\//i.test(url)?url:'https://'+url,'_blank','noopener')}
-var tempoEndereco=null;
-document.getElementById('endereco').addEventListener('paste',function(){setTimeout(ir,50)});
-document.getElementById('endereco').addEventListener('input',function(){clearTimeout(tempoEndereco);tempoEndereco=setTimeout(ir,700)});
-document.getElementById('endereco').addEventListener('keydown',function(e){if(e.key==='Enter')ir()});
-window.addEventListener('message',async function(ev){
-  var msg=ev.data||{};
-  if(msg.origem!=='k-osmos'||msg.tipo!=='link-clicado'||!msg.url)return;
-  document.getElementById('endereco').value=msg.url;
-  status('Baixando o arquivo do link clicado...');
-  try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(msg.url);status('Baixando o arquivo original: '+arq.nome)}
-  catch(e){status('Esse link bloqueou baixar direto, abri o original.')}
+function novaGuia(url,privada){
+  var g={id:++seq,privada:!!privada,historico:[url||INICIO],indice:0};
+  guias.push(g);ativa=g.id;mostrar(g);return g;
+}
+function fecharGuia(id){
+  var i=guias.findIndex(function(g){return g.id===id});if(i<0)return;
+  guias.splice(i,1);
+  var f=document.querySelector('iframe[data-guia="'+id+'"]');if(f)f.remove();
+  if(!guias.length){novaGuia();return}
+  if(ativa===id)ativa=guias[Math.min(i,guias.length-1)].id;
+  mostrar(guiaAtual());
+}
+function desenharGuias(){
+  var nav=$("guias");nav.innerHTML="";
+  guias.forEach(function(g){
+    var url=g.historico[g.indice];
+    var d=document.createElement("div");d.className="guia"+(g.id===ativa?" ativa":"");
+    var nome=document.createElement("span");nome.className="nome";
+    nome.textContent=(g.privada?"🕶 ":"")+tituloDe(url);
+    nome.onclick=function(){ativa=g.id;mostrar(g)};
+    var x=document.createElement("button");x.className="fechar";x.textContent="✕";x.title="Fechar guia";
+    x.onclick=function(){fecharGuia(g.id)};
+    d.appendChild(nome);d.appendChild(x);nav.appendChild(d);
+  });
+}
+function ehFavorito(url){return favoritos.some(function(f){return f.url===url})}
+function atualizarEstrela(){
+  var g=guiaAtual(),url=g?g.historico[g.indice]:INICIO;
+  $("estrela").textContent=url!==INICIO&&ehFavorito(url)?"★":"☆";
+}
+function desenharCasa(){
+  var h=new Date().getHours();
+  $("saudacao").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+" — o navegador do KORVIL";
+  var caixa=$("atalhos");caixa.innerHTML="";
+  (window.KOSMOS_ATALHOS||[]).forEach(function(a){
+    var b=document.createElement("button");b.className="atalho";
+    b.innerHTML='<span class="bolha"></span>';
+    b.querySelector(".bolha").textContent=a.emoji||"🌐";
+    b.appendChild(document.createTextNode(a.nome));
+    b.onclick=function(){navegar(a.endereco)};
+    caixa.appendChild(b);
+  });
+  var fav=$("casa-favoritos");fav.innerHTML="";
+  if(favoritos.length){
+    var t=document.createElement("h2");t.textContent="⭐ FAVORITOS";fav.appendChild(t);
+    favoritos.slice(0,8).forEach(function(f){fav.appendChild(itemLista(f,function(){navegar(f.url)}))});
+  }
+}
+function itemLista(f,abrir,tirar){
+  var b=document.createElement("button");b.className="item";
+  var s=document.createElement("span");
+  s.textContent=f.titulo||tituloDe(f.url);
+  var sm=document.createElement("small");sm.textContent=f.url;s.appendChild(sm);
+  b.appendChild(s);b.onclick=abrir;
+  if(tirar){
+    var x=document.createElement("span");x.className="tirar";x.textContent="✕";
+    x.onclick=function(e){e.stopPropagation();tirar()};
+    b.appendChild(x);
+  }
+  return b;
+}
+function abrirPainel(titulo,montar){
+  $("painel-titulo").textContent=titulo;
+  var corpo=$("painel-corpo");corpo.innerHTML="";montar(corpo);
+  $("painel").hidden=false;$("menu").hidden=true;
+}
+function painelFavoritos(){
+  abrirPainel("⭐ Favoritos",function(corpo){
+    if(!favoritos.length){corpo.textContent="Nenhum favorito ainda. Toque na ☆ na barra de endereço.";return}
+    favoritos.forEach(function(f){
+      corpo.appendChild(itemLista(f,function(){$("painel").hidden=true;navegar(f.url)},function(){
+        favoritos=favoritos.filter(function(x){return x.url!==f.url});gravar("favoritos",favoritos);painelFavoritos();atualizarEstrela();
+      }));
+    });
+  });
+}
+function painelHistorico(){
+  abrirPainel("🕘 Histórico",function(corpo){
+    if(!historico.length){corpo.textContent="Nada por aqui ainda.";return}
+    historico.slice(0,60).forEach(function(h){
+      corpo.appendChild(itemLista(h,function(){$("painel").hidden=true;navegar(h.url)}));
+    });
+    var limpar=document.createElement("button");limpar.className="item";limpar.textContent="🧹 Limpar histórico";
+    limpar.onclick=function(){historico=[];gravar("historico",historico);painelHistorico()};
+    corpo.appendChild(limpar);
+  });
+}
+async function baixarAtual(){
+  var g=guiaAtual(),url=g?g.historico[g.indice]:INICIO;
+  if(url===INICIO){status("Abra um site primeiro para baixar o arquivo dele.");return}
+  status("Baixando o arquivo original de "+tituloDe(url)+"...");
+  try{var motor=await window.KOSMOS_PRONTO;var arq=await motor.baixar(url);status("Baixando: "+arq.nome)}
+  catch(e){status("Esse site bloqueou baixar direto, abri o original pelo link.")}
+}
+function abrirFora(){
+  var g=guiaAtual(),url=g?g.historico[g.indice]:INICIO;
+  if(url!==INICIO)window.open(url,"_blank","noopener");
+}
+
+$("endereco").addEventListener("keydown",function(e){if(e.key==="Enter"){navegar(e.target.value);e.target.blur()}});
+$("casa-busca").addEventListener("submit",function(e){e.preventDefault();navegar($("casa-campo").value)});
+$("nova-guia").onclick=function(){novaGuia()};
+$("voltar").onclick=function(){var g=guiaAtual();if(g&&g.indice>0){g.indice--;mostrar(g)}};
+$("avancar").onclick=function(){var g=guiaAtual();if(g&&g.indice<g.historico.length-1){g.indice++;mostrar(g)}};
+$("recarregar").onclick=function(){var g=guiaAtual();if(g)mostrar(g)};
+$("inicio").onclick=function(){navegar(INICIO)};
+$("baixar").onclick=baixarAtual;
+$("externo").onclick=abrirFora;
+$("estrela").onclick=function(){
+  var g=guiaAtual(),url=g?g.historico[g.indice]:INICIO;
+  if(url===INICIO)return;
+  if(ehFavorito(url))favoritos=favoritos.filter(function(f){return f.url!==url});
+  else favoritos.unshift({url:url,titulo:tituloDe(url)});
+  gravar("favoritos",favoritos);atualizarEstrela();desenharCasa();
+};
+$("menu-btn").onclick=function(e){e.stopPropagation();$("menu").hidden=!$("menu").hidden};
+document.addEventListener("click",function(e){if(!$("menu").contains(e.target))$("menu").hidden=true});
+$("painel-fechar").onclick=function(){$("painel").hidden=true};
+$("menu").addEventListener("click",function(e){
+  var acao=e.target.dataset&&e.target.dataset.acao;if(!acao)return;
+  $("menu").hidden=true;
+  if(acao==="nova")novaGuia();
+  else if(acao==="privada")novaGuia(INICIO,true);
+  else if(acao==="favoritos")painelFavoritos();
+  else if(acao==="historico")painelHistorico();
+  else if(acao==="baixar")baixarAtual();
+  else if(acao==="externo")abrirFora();
+  else if(acao==="copiar"){
+    var g=guiaAtual(),url=g?g.historico[g.indice]:"";
+    if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){status("Endereço copiado.")});
+  }
+  else if(acao==="sobre"){
+    abrirPainel("ℹ️ Sobre o K-OSMOS",function(corpo){
+      corpo.innerHTML="<p>O <strong>K-OSMOS</strong> é o navegador do KORVIL. Ele abre site de verdade aqui dentro usando o motor dele, na pasta <code>funcionamento/</code>.</p>"+
+      "<p>Site que bloqueia ler por dentro abre pelo link, e o botão ↗ abre fora. O botão ⬇ baixa o arquivo original da página.</p>"+
+      "<p>Favoritos e histórico ficam salvos neste aparelho.</p>";
+    });
+  }
 });
-</script></body></html>
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="t"){e.preventDefault();novaGuia()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="w"){e.preventDefault();fecharGuia(ativa)}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="l"){e.preventDefault();$("endereco").focus();$("endereco").select()}
+  else if(e.altKey&&e.key==="ArrowLeft")$("voltar").click();
+  else if(e.altKey&&e.key==="ArrowRight")$("avancar").click();
+});
+window.addEventListener("message",function(ev){
+  var msg=ev.data||{};
+  if(msg.origem!=="k-osmos"||msg.tipo!=="link-clicado"||!msg.url)return;
+  navegar(msg.url);
+});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+novaGuia();
+})();
+</script>
+</body>
+</html>
