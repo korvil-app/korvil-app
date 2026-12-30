@@ -12,17 +12,17 @@
   "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
  },
  "celular": {
-  "versionCode": 218,
-  "versionName": "21.8-korvil",
+  "versionCode": 219,
+  "versionName": "21.9-korvil",
   "pacote": "br.com.korvil.kl.telinha",
   "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
   "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-  "apk_b64": "korvil-v218.apk.b64",
+  "apk_b64": "korvil-v219.apk.b64",
   "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
-  "sha256_apk": "df6aa5c2c6066cf611fd1788fd3077743dd2f8406e12428babeb9d098bd93f48",
-  "apk": "korvil-v218.apk.b64",
-  "conteudo_versionCode": 218,
-  "nativo_versionCode": 218,
+  "sha256_apk": "9275a9ac3096c349dfaf610fbe08a48169f1904e76ec1bfdd5dfdfa82ad59bbb",
+  "apk": "korvil-v219.apk.b64",
+  "conteudo_versionCode": 219,
+  "nativo_versionCode": 219,
   "exige_apk_novo": true
  },
  "computador": {
@@ -46,7 +46,7 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 218,
+  "conteudo_versionCode": 219,
   "exige_instalador_novo": false
  },
  "como_publicar_nova_versao": [
@@ -61,7 +61,7 @@
   "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
   "celular_versao_json": "versoes/apk/telinha/versao.json",
   "computador_versao_json": "versoes/computador/versao-computador.json",
-  "versionCode_sincronizado": 218
+  "versionCode_sincronizado": 219
  },
  "setup": {
   "pasta": "versoes/setup/",
@@ -69,9 +69,9 @@
   "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
   "regra": "UM setup unico (versoes/setup/) e UM index unico (versoes/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado. Ja instalado reconhece automaticamente e so atualiza por cima direto no aplicativo, sem baixar e sem desinstalar."
  },
- "versionCode": 218,
- "versionName": "21.8-korvil",
- "notas": "Conteudo/nativo 217 nas tres juntas, por cima do instalado, mesma assinatura, sem perder cofre/chaves: Agrupar ao lado da tesourinha na tela de recentes/segundo plano (sobreposicao nativa detectando recentes pela acessibilidade; tela de recentes e do sistema, botao aparece por cima ao lado da tesourinha), agrupamento real sem telinha falsa (so aplicativo instalado/pagina/arquivo escolhido por ele), botao Agrupar errado tirado do index. Permissao sobrepor+acessibilidade entra na cascata do Botao Mestre; se faltar, a tela de permissao aparece para ele tocar uma vez.",
+ "versionCode": 219,
+ "versionName": "21.9-korvil",
+ "notas": "v219 volta ao menu lateral esquerdo das IAs em segundo plano pela seta da borda azul (v171/v172, 26 IAs, logos originais, rolagem, setinha a direita do menu aberto), tira o botao/funcao Agrupar ao lado da tesourinha nas recentes da v217, mantem correcoes v218 (Kai liga, nao fecha sozinho). Atualiza por cima do instalado, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "traducoes": {
   "pasta": "traducoes/",
   "indice": "traducoes/idiomas.json",
@@ -119,15 +119,15 @@
    "kai"
   ]
  },
- "conteudo_versionCode": 218,
- "nativo_versionCode": 218,
+ "conteudo_versionCode": 219,
+ "nativo_versionCode": 219,
  "exige_apk_novo": true,
  "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows.",
  "tvbox": {
   "nome": "Escrituário",
   "aparelho": "TV Box Android 10",
-  "conteudo_versionCode": 218,
-  "nativo_versionCode": 218,
+  "conteudo_versionCode": 219,
+  "nativo_versionCode": 219,
   "exige_apk_novo": true,
   "atualizacao": "Mesmo conteudo do index unico (versoes/index.html): ao abrir o app ja instalado na TV Box com internet, pega o conteudo 212 sozinho, por cima, sem pendrive, sem baixar/instalar versao separada e sem desinstalar. Com o app aberto nela, o agente do Escrituario puxa pedidos da fila remota, ativa envelope cifrado da chave e publica batimento de status, sem abrir tela nem pedir aceite. Se estava aberto/travado na copia velha, fechar e abrir de novo uma vez.",
   "pagina": "https://korvil-app.github.io/korvil-app/versoes/",

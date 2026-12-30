@@ -25,6 +25,7 @@ import android.widget.Toast;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.JavascriptInterface;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -246,10 +247,36 @@ final class BordasNeon {
     private static void atualizarSetas() {
         for (Map.Entry<String, TextView> e : SETAS.entrySet()) {
             boolean aberto = e.getKey().equals(ladoAberto);
-            e.getValue().setText(aberto ? "\u2715" : SETA_FECHADA.get(e.getKey()));
+            // v171/v172 restaurado: menu esquerdo aberto, a setinha
+            // fica a DIREITA do menu apontando p/ fechar (\u25C0).
+            if ("esquerda".equals(e.getKey())) {
+                e.getValue().setText(aberto ? "\u25C0" : SETA_FECHADA.get(e.getKey()));
+            } else {
+                e.getValue().setText(aberto ? "\u2715" : SETA_FECHADA.get(e.getKey()));
+            }
             e.getValue().setTextColor(Color.parseColor(
                     aberto ? "#FFFFFF" : "#00E5FF"));
         }
+        reposicionarSetaEsquerda();
+    }
+
+    /** v171/v172: seta esquerda na borda azul quando fechado;
+     *  a direita do menu das IAs quando aberto. */
+    private static void reposicionarSetaEsquerda() {
+        TextView seta = SETAS.get("esquerda");
+        if (seta == null) return;
+        try {
+            WindowManager.LayoutParams p =
+                    (WindowManager.LayoutParams) seta.getLayoutParams();
+            int novoX = "esquerda".equals(ladoAberto)
+                    ? Ui.dp(seta.getContext(), 138) : 0;
+            if (p.x != novoX) {
+                p.x = novoX;
+                WindowManager wm = (WindowManager) seta.getContext()
+                        .getSystemService(Context.WINDOW_SERVICE);
+                wm.updateViewLayout(seta, p);
+            }
+        } catch (Exception ignorado) { }
     }
 
     /** Painel holograma (borda de cima) fechou por qualquer caminho:
@@ -304,7 +331,13 @@ final class BordasNeon {
             WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
             if (v instanceof JanelaMenu) {
                 // v48: desliza de volta p/ a borda antes de remover
-                ((JanelaMenu) v).animate()
+                if ("esquerda".equals(ladoAberto)) {
+                    ((JanelaMenu) v).animate()
+                            .translationX(-v.getWidth()).alpha(0f).setDuration(220)
+                            .withEndAction(() -> {
+                                try { wm.removeView(v); } catch (Exception ignorado) { }
+                            }).start();
+                } else ((JanelaMenu) v).animate()
                         .translationY(v.getHeight()).alpha(0f).setDuration(220)
                         .withEndAction(() -> {
                             try { wm.removeView(v); } catch (Exception ignorado) { }
@@ -335,6 +368,11 @@ final class BordasNeon {
         atualizarSetas();
         // v43: borda de cima / puxar de cima abre o painel holograma
         if ("cima".equals(lado)) { HologramaKorvil.abrirPainel(c); return; }
+        // v171/v172 restaurado (ordem dele 30/12): seta esquerda da
+        // borda azul em segundo plano abre o menu lateral esquerdo
+        // das IAs igual ao index (assets/menu-ias.html, 26 IAs,
+        // logos originais, rolagem), setinha a direita p/ fechar.
+        if ("esquerda".equals(lado)) { abrirMenuIas(c); return; }
         WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
         Point tela = new Point();
         wm.getDefaultDisplay().getRealSize(tela);
@@ -432,6 +470,65 @@ final class BordasNeon {
         }
     }
 
+
+    /** Ponte do menu-ias.html: tocar numa IA abre ela dentro do
+     *  aplicativo KORVIL (mesmo caminho do botao nativo da IA). */
+    public static final class PonteMenuIas {
+        private final Context c;
+        PonteMenuIas(Context c) { this.c = c; }
+        @JavascriptInterface
+        public void abrirIa(final String nome) {
+            AGENDA.post(() -> {
+                fecharTudo(c);
+                Intent i = new Intent(c, MainActivity.class);
+                i.putExtra("ia", nome);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                try { c.startActivity(i); } catch (Exception ignorado) { }
+            });
+        }
+    }
+
+    private static void abrirMenuIas(Context c) {
+        WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
+        Point tela = new Point();
+        wm.getDefaultDisplay().getRealSize(tela);
+        WebView web = new WebView(c);
+        WebSettings ws = web.getSettings();
+        ws.setJavaScriptEnabled(true);
+        ws.setDomStorageEnabled(true);
+        web.setVerticalScrollBarEnabled(true);
+        web.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
+        web.addJavascriptInterface(new PonteMenuIas(c), "KorvilMenu");
+        web.setWebViewClient(new WebViewClient());
+        web.loadUrl("file:///android_asset/menu-ias.html");
+        JanelaMenu raiz = new JanelaMenu(c);
+        raiz.setBackgroundColor(Color.parseColor("#03060A"));
+        raiz.addView(web, new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+        raiz.configurar(() -> fecharTudo(c), -1, 0, 0);
+        int largura = Ui.dp(c, 138);
+        int altura = tela.y - Ui.dp(c, 56); // faixa do gesto livre
+        WindowManager.LayoutParams p = params(largura, altura,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
+                | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
+        p.gravity = Gravity.TOP | Gravity.START;
+        p.x = 0; p.y = 0;
+        menuAberto = raiz;
+        try {
+            wm.addView(raiz, p);
+            raiz.setTranslationX(-largura);
+            raiz.animate().translationX(0).setDuration(220).start();
+            atualizarSetas();
+        } catch (Exception e) {
+            menuAberto = null;
+            ladoAberto = null;
+            atualizarSetas();
+            Toast.makeText(c, "Permita exibir sobre outros apps para as bordas neon.",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
 
     private static View indexNaTela;
     /** v59: botao da seta esquerda abre o index ORIGINAL direto no

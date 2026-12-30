@@ -636,15 +636,6 @@ public class MainActivity extends Activity {
     }
 
     private void tratarIntent(Intent intent) {
-        // Agrupar dos recentes: abre a pagina pedida dentro do app.
-        if (intent != null) {
-            String abrirUrl = intent.getStringExtra("abrir_url");
-            if (abrirUrl != null && abrirUrl.startsWith(
-                    "https://korvil-app.github.io/") && web != null) {
-                web.loadUrl(abrirUrl);
-                return;
-            }
-        }
         // V149: IA vinda do botao do topo/controle/atalho do icone.
         if (intent != null) {
             String ia = intent.getStringExtra("ia");

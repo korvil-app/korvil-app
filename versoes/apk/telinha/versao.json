@@ -1,16 +1,16 @@
 {
- "versionCode": 218,
- "versionName": "21.8-korvil",
- "apk": "korvil-v218.apk.b64",
+ "versionCode": 219,
+ "versionName": "21.9-korvil",
+ "apk": "korvil-v219.apk.b64",
  "pacote": "br.com.korvil.kl.telinha",
  "assinatura_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
- "notas": "Conteudo/nativo 217 nas tres juntas, por cima do instalado, mesma assinatura, sem perder cofre/chaves: Agrupar ao lado da tesourinha na tela de recentes/segundo plano (sobreposicao nativa detectando recentes pela acessibilidade; tela de recentes e do sistema, botao aparece por cima ao lado da tesourinha), agrupamento real sem telinha falsa (so aplicativo instalado/pagina/arquivo escolhido por ele), botao Agrupar errado tirado do index. Permissao sobrepor+acessibilidade entra na cascata do Botao Mestre; se faltar, a tela de permissao aparece para ele tocar uma vez.",
+ "notas": "v219 volta ao menu lateral esquerdo das IAs em segundo plano pela seta da borda azul (v171/v172, 26 IAs, logos originais, rolagem, setinha a direita do menu aberto), tira o botao/funcao Agrupar ao lado da tesourinha nas recentes da v217, mantem correcoes v218 (Kai liga, nao fecha sozinho). Atualiza por cima do instalado, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "atualizacao_automatica": true,
- "apk_b64": "korvil-v218.apk.b64",
- "conteudo_versionCode": 218,
- "nativo_versionCode": 218,
+ "apk_b64": "korvil-v219.apk.b64",
+ "conteudo_versionCode": 219,
+ "nativo_versionCode": 219,
  "exige_apk_novo": true,
  "setup": "../../setup/setup.json",
  "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
- "sha256_apk": "df6aa5c2c6066cf611fd1788fd3077743dd2f8406e12428babeb9d098bd93f48"
+ "sha256_apk": "9275a9ac3096c349dfaf610fbe08a48169f1904e76ec1bfdd5dfdfa82ad59bbb"
 }

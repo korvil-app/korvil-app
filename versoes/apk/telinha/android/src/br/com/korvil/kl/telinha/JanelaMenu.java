@@ -33,7 +33,9 @@ final class JanelaMenu extends FrameLayout {
         dirY = dy;
         limiar = Math.max(limiarPx, 80);
         agenda.removeCallbacks(porTempo);
-        agenda.postDelayed(porTempo, 30000);
+        // v219: menu esquerdo das IAs nao some sozinho (so fecha
+        // na setinha/toque fora/Voltar/arrastar p/ a borda).
+        if (!(dx == -1 && dy == 0)) agenda.postDelayed(porTempo, 30000);
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent evento) {
@@ -48,7 +50,7 @@ final class JanelaMenu extends FrameLayout {
 
     @Override public boolean onInterceptTouchEvent(MotionEvent e) {
         agenda.removeCallbacks(porTempo);
-        agenda.postDelayed(porTempo, 30000);
+        if (!(dirX == -1 && dirY == 0)) agenda.postDelayed(porTempo, 30000);
         if (e.getAction() == MotionEvent.ACTION_DOWN) {
             inicioX = e.getRawX();
             inicioY = e.getRawY();
