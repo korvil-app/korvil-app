@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 204).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 205).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes204) return;
-  window.__korvilWidgetEvolucoes204 = true;
+  if (window.__korvilWidgetEvolucoes205) return;
+  window.__korvilWidgetEvolucoes205 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
