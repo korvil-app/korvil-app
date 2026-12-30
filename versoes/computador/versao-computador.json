@@ -1,7 +1,7 @@
 {
  "arquivo": "korvil-kai-pc.pyw",
  "celular": "../apk/telinha/",
- "notas": "Conteudo 208 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem perder chaves/cofre/token: Vozes das IAs 24 configuracoes sem bip, motor KORVIL de voz, Chat Ao Vivo e CG do Kor ligados dentro do app, menu lateral rolando, widget Evolucoes e comando de controle sem bip. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
+ "notas": "Conteudo 209 abertura rapida nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem perder chaves/cofre/token: Vozes das IAs 24 configuracoes sem bip, motor KORVIL de voz, Chat Ao Vivo e CG do Kor ligados dentro do app, menu lateral rolando, widget Evolucoes e comando de controle sem bip. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
  "plataforma": "computador-windows",
  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v102.zip.b64",
@@ -28,7 +28,7 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 208,
+ "conteudo_versionCode": 209,
  "exige_instalador_novo": false,
  "atualizacao_automatica": true,
  "exige_apk_novo": false
