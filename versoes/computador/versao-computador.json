@@ -1,7 +1,7 @@
 {
  "arquivo": "korvil-kai-pc.pyw",
  "celular": "../apk/telinha/",
- "notas": "v219 volta ao menu lateral esquerdo das IAs em segundo plano pela seta da borda azul (v171/v172, 26 IAs, logos originais, rolagem, setinha a direita do menu aberto), tira o botao/funcao Agrupar ao lado da tesourinha nas recentes da v217, mantem correcoes v218 (Kai liga, nao fecha sozinho). Atualiza por cima do instalado, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
+ "notas": "v221 abre direto no menu 3D ao abrir o aplicativo (logo KORVIL fixa centro/topo abre o index do KORVIL; IA na parede abre index original dela dentro do app; lateral esquerda abre configuracoes internas; bordas azul neon; sem caixa de texto embaixo; camera so ao tocar). Mantem v219 menu lateral em segundo plano pela seta da borda azul e correcoes v218 Kai/fechar. Atualiza por cima, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "plataforma": "computador-windows",
  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v102.zip.b64",
@@ -13,7 +13,7 @@
   "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
   "celular_versao_json": "versoes/apk/telinha/versao.json",
   "computador_versao_json": "versoes/computador/versao-computador.json",
-  "versionCode_sincronizado": 219
+  "versionCode_sincronizado": 221
  },
  "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
  "setup": "../setup/setup.json",
@@ -28,7 +28,7 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 219,
+ "conteudo_versionCode": 221,
  "exige_instalador_novo": false,
  "atualizacao_automatica": true,
  "exige_apk_novo": false

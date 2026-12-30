@@ -30,6 +30,9 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
     // V87: um index so, o canonico. Nenhum outro index e aberto pelo app.
     static final String INDEX_URL = "https://korvil-app.github.io/korvil-app/versoes/index.html";
+    // v221: ao abrir o aplicativo, a primeira tela e o menu 3D.
+    // O index do KORVIL so abre ao tocar no logo do KORVIL no menu.
+    static final String MENU3D_URL = "https://korvil-app.github.io/korvil-app/funcoes/menu-3d/index.html";
     static final String ACAO_ESCOLHER_VIDEO = "br.com.korvil.kl.telinha.ESCOLHER_VIDEO";
     static final String ACAO_VER_TELA = "br.com.korvil.kl.telinha.VER_TELA";
     private static final int REQ_TELA = 44;
@@ -104,7 +107,9 @@ public class MainActivity extends Activity {
                     tentouReserva = true;
                     if (status != null) status.setText(
                             "Carregando o index KORVIL…");
-                    v.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
+                    String atual = req.getUrl() == null ? "" : req.getUrl().toString();
+                    v.loadUrl((atual.contains("menu-3d") ? MENU3D_URL : INDEX_URL)
+                            + "?t=" + System.currentTimeMillis());
                 } else {
                     // Sem internet: Kai offline, mesmas caixas de
                     // API e mesmo cofre de chaves do online.
@@ -438,8 +443,8 @@ public class MainActivity extends Activity {
                 Ui.dp(this, 24), Ui.dp(this, 24));
         status.setOnClickListener(v -> {
             tentouReserva = false;
-            status.setText("Carregando o index KORVIL…");
-            web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
+            status.setText("Carregando o menu 3D KORVIL…");
+            web.loadUrl(MENU3D_URL + "?t=" + System.currentTimeMillis());
         });
         raiz.addView(status, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -540,7 +545,7 @@ public class MainActivity extends Activity {
         // V148 leve: sem no-cache a cada abertura (baixava o index
         // inteiro e travava). Cache do WebView + atualizacao pelo
         // Atualizador quando houver versao nova no Wi-Fi.
-        if (estado == null) { web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis()); }
+        if (estado == null) { web.loadUrl(MENU3D_URL + "?t=" + System.currentTimeMillis()); }
         // Kai ouvindo o nome desde que o aplicativo abre.
         servicoVoz(OverlayService.ACAO_VOZ);
         if (Automacoes.ajuste(this, "atualizacao_auto", true)) {
@@ -690,6 +695,10 @@ public class MainActivity extends Activity {
             // fica na frente (sem moveTaskToBack), com o chat do Kai
             // aberto dentro do index. Voz do Kai escutando o comando.
             abrirChatPendente = true;
+            if (web != null && (web.getUrl() == null
+                    || !web.getUrl().contains("versoes/index.html"))) {
+                web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
+            }
             servicoVoz(OverlayService.ACAO_FALAR);
             chamarKaiNoIndex();
         } else if (intent != null && ACAO_ANEXAR.equals(intent.getAction())) {
@@ -797,7 +806,7 @@ public class MainActivity extends Activity {
                 // (travava o app/celular); so carrega se estiver vazio.
                 // Atualizacao nova entra pelo Atualizador, sem cache.
                 tentouReserva = false;
-                web.loadUrl(INDEX_URL + "?t=" + System.currentTimeMillis());
+                web.loadUrl(MENU3D_URL + "?t=" + System.currentTimeMillis());
             }
             jaAbriu = true;
             web.invalidate();

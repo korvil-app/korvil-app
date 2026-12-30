@@ -1,6 +1,6 @@
 {
  "nome": "KORVIL leve — manifesto K-ONVERTOR (compactando sempre, sem perda)",
- "versao": 219,
+ "versao": 221,
  "metodo": "K-ONVERTOR da Forja: manifesto com sha256 por arquivo, delta so do que mudou, original intacto",
  "abertura_antes_bytes": 866894,
  "arquivos": [
@@ -54,9 +54,9 @@
   },
   {
    "caminho": "atualizacao.json",
-   "tamanho": 9340,
-   "sha256": "700c7fcee2e57ed8079caab829fba1856796dbbfdaf9dfdb9fc9a8e3d6881f3b",
-   "gzip": 3211
+   "tamanho": 9229,
+   "sha256": "bb5efee2a2a54c6309305a00fda48a24dd8bd1884853f33da16076e65ae8b333",
+   "gzip": 3170
   }
  ]
 }
