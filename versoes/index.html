@@ -7141,4 +7141,88 @@ window.addEventListener('load',function(){tudo();setTimeout(gif,800);});
 setTimeout(gif,4000);setInterval(tudo,5000);
 try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('korvil-pwa-')!==0&&k.indexOf('214')<0)caches.delete(k);});});}catch(_){}
 })();</script>
+<!-- V222 ESCRITUARIO segundo plano: ao abrir o app NAO mostra.
+     So bordas azuis neon + setinhas quando vai pra segundo plano/
+     tela inicial (visibility hidden/pagehide/blur) ou quando a
+     casca nativa chama com #segundo-plano. Dentro do app aberto,
+     setinhas e menu esquerdo continuam como ja funcionam. -->
+<style>
+html.korvil-celular #kaiTab.korvil-widget{display:none!important}
+#escFundo{position:fixed;inset:0;z-index:2147483000;display:none;font-family:system-ui,Arial,sans-serif;font-weight:700;color:#fff}
+#escFundo.on{display:block}
+#escFundo .b{position:absolute;background:#00e5ff;box-shadow:0 0 14px #00e5ff}
+#escFundo .bt{top:0;left:0;right:0;height:3px}#escFundo .be{left:0;top:0;bottom:0;width:3px}#escFundo .bd{right:0;top:0;bottom:0;width:3px}
+#escFundo .seta{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #00e5ff;background:rgba(0,16,24,.92);color:#fff;font-size:24px;font-weight:700;cursor:pointer;z-index:5}
+#escSCima{top:8px;left:50%;transform:translateX(-50%)}#escSEsq{left:8px;top:50%}#escSDir{right:8px;top:50%}
+#escWidget{position:absolute;top:-75vh;left:14px;right:14px;background:#050b16;border:2px solid #00e5ff;border-radius:22px;padding:16px;transition:top .35s;max-height:70vh;overflow:auto}
+#escWidget.aberto{top:60px}
+#escWidget .cab{display:flex;align-items:center;gap:14px}
+#escWidget .logo{position:relative;width:60px;height:60px;flex:0 0 60px;border-radius:50%;border:3px solid #00e5ff;display:grid;place-items:center;font-size:26px}
+#escWidget .logo b{position:absolute;bottom:-9px;right:-12px;background:#0077ff;color:#fff;border-radius:12px;padding:2px 8px;font-size:13px}
+#escWidget .nome{color:#00e5ff;font-size:25px}
+#escWidget .exec{margin:20px 0;line-height:1.5;cursor:pointer}
+#escWidget .kriador{color:#2196ff}
+#escLogos{display:flex;gap:16px;overflow-x:auto;padding:12px 2px}
+#escLogos .ia{text-align:center;min-width:60px;cursor:pointer}
+#escLogos .ia i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid #00e5ff;font-style:normal;margin:0 auto 4px}
+#escRender{position:absolute;inset:0;background:#000;display:none;place-items:center;text-align:center;z-index:4}
+#escRender.aberto{display:grid}
+#escRender .k{font-size:36vw;line-height:1;color:#fff;text-shadow:0 0 38px #00e5ff}
+#escRender p{font-size:20px;padding:0 24px}
+</style>
+<div id="escFundo" aria-hidden="true">
+<div class="b bt"></div><div class="b be"></div><div class="b bd"></div>
+<button type="button" class="seta" id="escSCima" aria-label="Widget Escrituário">⌄</button>
+<button type="button" class="seta" id="escSEsq" aria-label="Menu estrutura">‹</button>
+<button type="button" class="seta" id="escSDir" aria-label="Renderização tempo real">›</button>
+<section id="escWidget">
+<div class="cab"><div class="logo">🏢<b id="escPct">92%</b></div><div class="nome">ESCRITUARIO</div></div>
+<p>Executando agora · evolução da hora atual</p>
+<p>24 avanços na última hora, <span class="kriador">K-RIADOR</span>:</p>
+<div id="escLista"></div>
+<div id="escLogos"></div>
+</section>
+<main id="escRender"><div><div class="k">K</div><p id="escRenderTxt"></p></div></main>
+</div>
+<script>
+(function(){
+if(window.__korvilEscFundo222)return;window.__korvilEscFundo222=1;
+window.__korvilConteudo=222;
+var sel='ESCRITUARIO';
+var execs=[['18:24','Evolução com API: melhorias no sistema KORVIL'],['18:23','Evolução acelerada online + offline, todas avançaram'],['18:22','Evolução acelerada online + offline, todas avançaram'],['18:21','korvil-genesis: enviado para 27/27 repositórios']];
+var ias=[['K-ALMA',98],['SISTEMA K',96],['K-ONECTOR',94],['S.O.K',92],['K-O.R',90],['ARMAGEDOM',88],['ESCRITUARIO',92],['APOCALIPSE',85],['K-A.I',91]];
+var fundo=document.getElementById('escFundo'),widget=document.getElementById('escWidget'),render=document.getElementById('escRender');
+document.getElementById('escLista').innerHTML=execs.map(function(e){return '<div class="exec" data-ia="ESCRITUARIO">'+e[0]+' — '+e[1]+'</div>';}).join('');
+document.getElementById('escLogos').innerHTML=ias.map(function(x){return '<div class="ia" data-ia="'+x[0]+'"><i>K</i>'+x[1]+'%</div>';}).join('');
+fundo.addEventListener('click',function(ev){var t=ev.target.closest('[data-ia]');if(t)sel=t.getAttribute('data-ia');});
+function ligar(){fundo.classList.add('on');fundo.setAttribute('aria-hidden','false');}
+function desligar(){fundo.classList.remove('on');fundo.setAttribute('aria-hidden','true');widget.classList.remove('aberto');render.classList.remove('aberto');}
+document.getElementById('escSCima').onclick=function(){widget.classList.toggle('aberto');};
+document.getElementById('escSEsq').onclick=function(){
+ if(render.classList.contains('aberto')){render.classList.remove('aberto');return;}
+ var menu=document.getElementById('korvilMenuIa');
+ if(menu){menu.classList.toggle('open');}
+};
+document.getElementById('escSDir').onclick=function(){
+ document.getElementById('escRenderTxt').textContent=sel+' criando e executando em tempo real';
+ render.classList.add('aberto');
+};
+/* So segundo plano/tela inicial: nunca ao abrir o app. */
+document.addEventListener('visibilitychange',function(){if(document.hidden)ligar();});
+window.addEventListener('pagehide',ligar);
+window.addEventListener('blur',function(){if(document.hidden)ligar();});
+function pelaCasca(){
+ var h=(location.hash||'')+(location.search||'');
+ if(/segundo-plano|bordas/.test(h))ligar();
+ var m=h.match(/render=([^&#]+)/);
+ if(m){sel=decodeURIComponent(m[1]);ligar();document.getElementById('escSDir').click();}
+ if(/widget/.test(h)){ligar();widget.classList.add('aberto');}
+}
+window.addEventListener('hashchange',pelaCasca);pelaCasca();
+window.KORVIL_ESCRITUARIO_FUNDO={versao:222,ligar:ligar,desligar:desligar,
+ regra:'abrir app nao mostra; segundo plano/tela inicial so bordas azuis e setinhas; cima widget, esquerda menu estrutura existente, direita render tempo real sem botao dentro, esquerda fecha'};
+function canto(){var e=document.getElementById('korvilVersao217');if(e)e.textContent='v222';}
+setInterval(canto,1000);canto();
+})();
+</script>
 </body></html>
