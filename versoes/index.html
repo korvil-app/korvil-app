@@ -6934,7 +6934,7 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
  function norm(s){return (s||'').toLowerCase().normalize('NFD')
   .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')
   .replace(/\s+/g,' ').trim();}
- function bip(){try{var C=window.AudioContext||window.webkitAudioContext;
+ function bip(){return;try{var C=window.AudioContext||window.webkitAudioContext;
   if(!C)return;var c=bip.c||(bip.c=new C()),o=c.createOscillator(),
   g=c.createGain();o.frequency.value=1180;g.gain.value=.08;
   o.connect(g);g.connect(c.destination);o.start();
@@ -6992,7 +6992,7 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
   var palavras=t.split(' ');
   for(var i=0;i<palavras.length;i++){
    if(NOMES[palavras[i]]){
-    bip();falar('Estou ouvindo, Criador');
+    falar('Estou ouvindo, Criador');
     var resto=palavras.slice(i+1).join(' ')
      .replace(/^(abre|abrir|mostra|mostrar|vai para|vai pra)\s+/,'');
     if(!resto||resto===palavras[i]){aguardando=true;
@@ -7102,3 +7102,16 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
   {childList:true,subtree:true,characterData:true});}catch(e){}
 })();
 </script>
+<script>/* Conteudo 207: tudo que faltava, nas tres juntas, por cima do casco, sem bip. */
+(function(){window.__korvilConteudo=207;
+var LINKS=[["Vozes das IAs","https://korvil-app.github.io/konversa/vozes/vozes-das-ias/"],["Motor KORVIL de voz","https://korvil-app.github.io/konversa/vozes/motor-korvil/"],["Chat Ao Vivo","https://korvil-app.github.io/konversa/chat/"],["CG do Kor (olhos, CLL, maos, corpo)","https://korvil-app.github.io/kor/CG/"]];
+function por(){var c=document.getElementById('v139Cfg');if(!c||document.getElementById('korvil207Links'))return;
+var d=document.createElement('div');d.className='card';d.id='korvil207Links';
+d.innerHTML='<h3>Conteudo 207 — Vozes, motor, chat e CG</h3><div class="sub">Sem bip. Salva automatico. Mesmo nas tres: celular, computador e Escrituario.</div>'+LINKS.map(function(l){return '<p><a href="'+l[1]+'" style="color:inherit;font-weight:800">'+l[0]+'</a></p>';}).join('');
+c.appendChild(d);}
+por();try{new MutationObserver(por).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+var cc=window.__korvilComandoControle;
+if(cc&&cc.executar&&!cc.__207){var old=cc.executar;cc.executar=function(txt){var s=String(txt||'').toLowerCase();
+for(var i=0;i<LINKS.length;i++){var k=LINKS[i][0].toLowerCase().split(' ')[0];if(s.indexOf(k)>-1&&(s.indexOf('abr')>-1||s.indexOf('mostr')>-1)){location.href=LINKS[i][1];return LINKS[i][0];}}
+return old(txt);};cc.__207=true;cc.versao=207;}
+})();</script>
