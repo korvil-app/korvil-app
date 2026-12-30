@@ -1,0 +1,1408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Aplicativos Agrupados KORVIL</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#070b12;color:#eef4fb;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    min-height:100dvh;
+  }
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button,input:not([type=checkbox]){min-height:36px}
+
+  /* ===== Barra de cima ===== */
+  .topo{
+    position:sticky;top:0;z-index:40;
+    background:rgba(7,11,18,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid #1b2a3d;
+    padding:10px 12px 8px;
+  }
+  .topo-linha{display:flex;align-items:center;gap:8px;max-width:1400px;margin:0 auto}
+  .contador{
+    background:#0e2233;border:1px solid #164e63;color:#a5f3fc;
+    border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;
+  }
+  .espaco{flex:1}
+  .btn-agrupar{
+    background:#0891b2;color:#fff;border:0;border-radius:12px;
+    padding:9px 14px;font-weight:800;font-size:14.5px;min-height:40px;
+    box-shadow:0 4px 18px rgba(8,145,178,.45);
+    display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .btn-agrupar:active{background:#0e7490}
+  .btn-limpar{
+    background:transparent;color:#fca5a5;border:1px solid #7f1d1d;border-radius:12px;
+    padding:9px 12px;font-weight:700;font-size:14px;min-height:40px;
+  }
+  .btn-desfazer{
+    background:#182a40;color:#a5f3fc;border:1px solid #164e63;border-radius:12px;
+    padding:9px 12px;font-weight:800;font-size:14px;min-height:40px;
+    display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  }
+  .btn-desfazer:active{border-color:#22d3ee;background:#17304d}
+  .btn-desfazer:disabled{opacity:.35;cursor:default}
+  .btn-tesoura{
+    width:42px;min-height:40px;flex:none;border-radius:50%;border:1px solid #24405c;
+    background:#182a40;color:#eef4fb;font-size:18px;line-height:1;padding:0;
+    display:grid;place-items:center;
+  }
+  .btn-tesoura:active{border-color:#22d3ee;background:#17304d}
+  .badge-num{
+    display:none;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+    background:#fff;color:#0369a1;font-size:12.5px;font-weight:900;line-height:22px;
+    text-align:center;font-variant-numeric:tabular-nums;
+  }
+  .badge-num.visivel{display:inline-block}
+  .btn-novo{
+    background:#182a40;color:#eef4fb;border:1px solid #24405c;border-radius:12px;
+    width:42px;min-height:40px;font-weight:900;font-size:20px;line-height:1;padding:0;flex:none;
+  }
+  .btn-novo:active{border-color:#22d3ee;background:#17304d}
+  .agrupamentos{
+    display:none;gap:8px;max-width:1400px;margin:9px auto 0;flex-wrap:wrap;
+  }
+  .agrupamentos.visivel{display:flex}
+  .num-btn{
+    min-width:40px;min-height:36px;padding:6px 12px;border-radius:999px;
+    background:#132236;color:#cbd5e1;border:1px solid #24405c;
+    font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;
+  }
+  .num-btn.ativo{background:#0891b2;color:#fff;border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+  .grade.oculta{display:none}
+
+  /* ===== Grade dos agrupados ===== */
+  .grade{
+    display:grid;gap:10px;padding:12px;max-width:1400px;margin:0 auto;
+    grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));
+    grid-auto-rows:var(--rowh,300px);
+    align-content:start;
+  }
+  .vazio{
+    grid-column:1/-1;text-align:center;color:#8aa2ba;padding:56px 20px;
+    border:1.5px dashed #24405c;border-radius:18px;font-size:15px;line-height:1.6;
+  }
+  .vazio button{margin-top:0}
+
+  /* ===== Telha / painel ===== */
+  .telha{
+    position:relative;
+    display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+    background:#0d1622;border:1.5px solid #1e344d;border-radius:16px;
+    transition:border-color .15s,box-shadow .15s;
+    -webkit-touch-callout:none;
+  }
+  .telha.focada{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.35),0 8px 28px rgba(0,0,0,.5)}
+  .telha.cheia{
+    position:fixed;inset:0;z-index:80;border-radius:0;border:0;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* segurar rápido (600ms, igual celular): barra curta, depois seletor neon e arrastar */
+  .telha.segurando{user-select:none;-webkit-user-select:none}
+  .telha.segurando::after{
+    content:"";position:absolute;top:0;left:0;height:4px;z-index:6;pointer-events:none;
+    background:#22d3ee;border-radius:4px;animation:segurando .6s linear forwards;
+  }
+  @keyframes segurando{from{width:0}to{width:100%}}
+  .telha.arrastando{
+    position:fixed;z-index:70;margin:0;transform:scale(1.03);
+    border-color:#22d3ee;cursor:grabbing;touch-action:none;user-select:none;-webkit-user-select:none;
+    box-shadow:0 0 0 3px rgba(34,211,238,.55),0 24px 50px rgba(0,0,0,.65);
+  }
+  .espaco-arrasto{
+    border:2px dashed #22d3ee;border-radius:16px;background:rgba(34,211,238,.08);min-height:0;
+  }
+  body.arrastando-geral{cursor:grabbing;overscroll-behavior:none}
+  @media(prefers-reduced-motion:reduce){.telha.arrastando{transform:none}}
+  .cabeca{
+    display:flex;align-items:center;gap:7px;padding:6px 6px 6px 10px;flex:none;
+    background:linear-gradient(180deg,#132236,#0f1c2e);border-bottom:1px solid #1e344d;
+    user-select:none;touch-action:manipulation;
+  }
+  .logo{
+    width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;
+    font-weight:900;font-size:13px;color:#fff;
+  }
+  .nome{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vivo{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#4ade80;
+    white-space:nowrap;
+  }
+  .vivo i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulsa 1.2s infinite}
+  @keyframes pulsa{0%,100%{opacity:1}50%{opacity:.25}}
+  .tempo{font-size:10.5px;color:#7d93ad;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cabeca .espaco{flex:1;min-width:2px}
+  .iconbtn{
+    width:36px;height:36px;min-height:36px;flex:none;border-radius:10px;border:0;
+    background:#182a40;color:#cbd5e1;font-size:15px;display:grid;place-items:center;padding:0;
+  }
+  .iconbtn:active{background:#22395a}
+  .iconbtn.fechar{color:#fca5a5}
+  .btn-voltar{
+    display:none;background:#0891b2;color:#fff;border:0;border-radius:10px;
+    padding:8px 12px;font-weight:800;font-size:13.5px;min-height:36px;white-space:nowrap;
+  }
+  .telha.cheia .btn-voltar{display:block}
+  .telha.cheia .iconbtn.abrir{display:none}
+  .corpo{flex:1;min-height:0;display:flex;flex-direction:column}
+
+  /* conversa */
+  .msgs{flex:1;min-height:0;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px;scrollbar-width:thin}
+  .balao{
+    max-width:88%;padding:7px 10px;border-radius:13px;font-size:13px;line-height:1.4;
+    word-break:break-word;white-space:pre-wrap;
+  }
+  .balao.eu{align-self:flex-end;background:#0369a1;color:#fff;border-bottom-right-radius:4px}
+  .balao.ele{align-self:flex-start;background:#1a2c42;color:#e2e8f0;border-bottom-left-radius:4px}
+  .balao.digitando{color:#8aa2ba;font-style:italic}
+  .digitar{display:flex;gap:6px;padding:7px;border-top:1px solid #1e344d;flex:none;background:#0b141f}
+  .digitar input{
+    flex:1;min-width:0;background:#132236;border:1px solid #24405c;color:#eef4fb;
+    border-radius:999px;padding:8px 12px;font-size:13.5px;outline:none;
+  }
+  .digitar input:focus{border-color:#22d3ee}
+  .enviar{
+    width:40px;height:40px;min-height:40px;flex:none;border:0;border-radius:50%;
+    background:#0891b2;color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center;padding:0;
+  }
+
+  /* site / iframe */
+  .barra-site{display:flex;gap:6px;padding:7px;border-bottom:1px solid #1e344d;flex:none;background:#0b141f}
+  .barra-site input{
+    flex:1;min-width:0;background:#132236;border:1px solid #24405c;color:#eef4fb;
+    border-radius:10px;padding:7px 10px;font-size:12.5px;outline:none;
+  }
+  .barra-site button{background:#0891b2;color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:800;font-size:13px}
+  .quadro{flex:1;min-height:0;width:100%;border:0;background:#fff}
+
+  /* notas */
+  .notas{flex:1;min-height:0;width:100%;resize:none;border:0;outline:none;
+    background:#111c0e;color:#fef9c3;padding:11px;font-size:14px;line-height:1.55}
+  .rodape-painel{flex:none;font-size:11px;color:#7d93ad;padding:6px 10px;border-top:1px solid #1e344d;background:#0b141f}
+
+  /* relógio */
+  .relogio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center}
+  .hora{font-size:clamp(26px,6vw,52px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+  .data{color:#8aa2ba;font-size:13px;text-transform:capitalize}
+  .cronometro{margin-top:5px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:#a5f3fc}
+  .linha-btns{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+  .linha-btns button{background:#182a40;color:#e2e8f0;border:1px solid #24405c;border-radius:10px;padding:6px 12px;font-weight:700}
+
+  /* calculadora */
+  .calc-visor{flex:none;text-align:right;padding:12px 14px 6px;font-size:clamp(22px,5vw,34px);font-weight:800;
+    font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .calc-conta{flex:none;text-align:right;padding:0 14px 8px;color:#7d93ad;font-size:12.5px;min-height:18px}
+  .calc-teclas{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:5px;padding:0 8px 8px}
+  .calc-teclas button{background:#182a40;color:#eef4fb;border:0;border-radius:10px;font-size:15px;font-weight:700;min-height:0;padding:2px}
+  .calc-teclas button:active{background:#22395a}
+  .calc-teclas button.op{background:#164e63;color:#a5f3fc}
+  .calc-teclas button.igual{background:#0891b2;color:#fff;grid-column:span 4}
+
+  /* arquivo do aparelho */
+  .arquivo-area{flex:1;min-height:0;display:flex;background:#000;overflow:hidden}
+  .arquivo-area img,.arquivo-area video{width:100%;height:100%;object-fit:contain}
+  .arquivo-area.audio{align-items:center;justify-content:center;background:#0d1622;padding:16px}
+  .arquivo-area audio{width:100%}
+  .arquivo-texto{
+    flex:1;min-height:0;overflow:auto;margin:0;padding:11px;background:#0b141f;color:#e2e8f0;
+    font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    white-space:pre-wrap;word-break:break-word;scrollbar-width:thin;
+  }
+  .arquivo-vazio{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding:16px;text-align:center;color:#aebfd2;font-size:13.5px;word-break:break-word;background:#0d1622;
+  }
+  .arquivo-vazio button,.arquivo-vazio a{
+    background:#0891b2;color:#fff;border:0;border-radius:11px;padding:10px 16px;font-weight:800;
+    text-decoration:none;display:inline-block;
+  }
+
+  /* câmera */
+  .camera-area{flex:1;min-height:0;position:relative;background:#000;display:grid;place-items:center}
+  .camera-area video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .camera-msg{position:relative;z-index:1;text-align:center;color:#aebfd2;font-size:13px;padding:16px;line-height:1.55}
+  .camera-msg button{margin-top:10px;background:#0891b2;color:#fff;border:0;border-radius:11px;padding:10px 16px;font-weight:800}
+
+  /* ===== Seletor de aplicativos ===== */
+  .fundo{
+    position:fixed;inset:0;z-index:90;background:rgba(2,6,12,.72);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .fundo.aberto{display:flex}
+  .folha{
+    background:#0d1622;border:1px solid #24405c;border-bottom:0;border-radius:20px 20px 0 0;
+    width:100%;max-width:640px;max-height:88dvh;overflow-y:auto;padding:16px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media(min-width:700px){.fundo{align-items:center}.folha{border-radius:20px;border-bottom:1px solid #24405c}}
+  .folha h2{margin:0 0 14px;font-size:18px}
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .app-btn{
+    background:#132236;border:1px solid #24405c;border-radius:15px;color:#eef4fb;
+    padding:14px 6px 11px;display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-weight:700;font-size:13px;min-height:88px;
+  }
+  .app-btn:active{border-color:#22d3ee;background:#17304d}
+  .app-btn .logo{width:40px;height:40px;border-radius:12px;font-size:19px}
+  .site-livre{margin-top:16px;border-top:1px solid #1e344d;padding-top:14px}
+  .site-livre label{display:block;font-weight:800;font-size:13.5px;margin-bottom:8px}
+  .site-livre .linha{display:flex;gap:8px}
+  .site-livre input{
+    flex:1;min-width:0;background:#132236;border:1px solid #24405c;color:#eef4fb;
+    border-radius:11px;padding:10px 12px;font-size:14px;outline:none;
+  }
+  .site-livre button{background:#0891b2;color:#fff;border:0;border-radius:11px;padding:10px 14px;font-weight:800}
+  .fechar-folha{width:100%;margin-top:14px;background:#182a40;color:#e2e8f0;border:1px solid #24405c;
+    border-radius:12px;padding:12px;font-weight:800}
+
+  @media(max-width:560px){
+    .topo-linha{flex-wrap:wrap}
+    .topo-linha .espaco{display:block}
+    .contador{margin-left:0}
+    .btn-limpar{padding:9px 11px}
+    .btn-agrupar{flex:1 1 auto;padding:9px}
+    .grade{gap:8px;padding:9px}
+    .cabeca{gap:4px;padding:5px 5px 5px 7px}
+    .cabeca .espaco{display:none}
+    .cabeca .logo{width:22px;height:22px;font-size:11px;border-radius:7px}
+    .cabeca .iconbtn{width:32px;height:36px}
+    .nome{font-size:11.5px;flex:1;min-width:0}
+    .vivo{display:none}
+    .tempo{display:inline;font-size:10px;color:#4ade80;font-weight:700}
+    .tempo::before{content:"● ";font-size:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-linha">
+    <button class="btn-tesoura" id="btnTesoura" type="button" aria-label="Agrupar aplicativo" title="Agrupar aplicativo">✂</button>
+    <button class="btn-agrupar" id="btnAgrupar" type="button">＋ Agrupar<span class="badge-num" id="badgeAgrupamentos" aria-label="Quantidade de agrupamentos"></span></button>
+    <button class="btn-novo" id="btnNovo" type="button" aria-label="Novo agrupamento" title="Novo agrupamento">+</button>
+    <span class="contador" id="contador">0 agrupados</span>
+    <span class="espaco"></span>
+    <button class="btn-desfazer" id="btnDesfazer" type="button" title="Desfazer" aria-label="Desfazer última ação" disabled>↩ Desfazer<span class="badge-num" id="badgeDesfazer"></span></button>
+    <button class="btn-limpar" id="btnLimpar" type="button">Limpar</button>
+  </div>
+  <nav class="agrupamentos" id="agrupamentos" aria-label="Agrupamentos"></nav>
+</header>
+
+<main class="grade" id="grade" aria-live="off"></main>
+
+<div class="fundo" id="fundo" role="dialog" aria-modal="true" aria-labelledby="tituloFolha">
+  <div class="folha">
+    <h2 id="tituloFolha">Agrupar aplicativo</h2>
+    <div class="apps" id="listaApps"></div>
+    <input id="seletorArquivo" type="file" multiple hidden>
+    <div class="site-livre">
+      <label for="enderecoSite">Adicionar site pelo endereço</label>
+      <div class="linha">
+        <input id="enderecoSite" type="url" inputmode="url" placeholder="ex.: wikipedia.org" autocomplete="off">
+        <button id="btnSite" type="button">Adicionar</button>
+      </div>
+    </div>
+    <button class="fechar-folha" id="btnFecharFolha" type="button">Fechar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var grade = document.getElementById("grade");
+  var contador = document.getElementById("contador");
+  var fundo = document.getElementById("fundo");
+  var seq = 0;
+  var agrupamentos = [{ gradeEl: grade, salvo: false, ordem: [] }];
+  var agrupamentoAtual = 0;
+  var CHAVE = "aplicativos-agrupados-korvil-v1";
+  var restaurando = false;
+  var timerPersistir = null;
+  /* desfazer: pilha só do dia de hoje, renova a cada dia */
+  var pilhaDesfazer = [];
+  var diaDesfazer = hojeStr();
+  var pronto = false;
+
+  function hojeStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  var CATALOGO = [
+    {id:"muse",    nome:"Muse",       letra:"M", cor:"#2563eb", tipo:"chat",
+     oi:"Oi, Criador. Sou o Muse neste painel. Digita aqui e eu respondo na hora, sem sair dos agrupados.",
+     resp:function(t){return "Recebi aqui no Muse: “"+t+"”. Continuo ativo neste painel enquanto você usa os outros.";}},
+    {id:"meta",    nome:"Meta AI",    letra:"∞", cor:"#7c3aed", tipo:"chat",
+     oi:"Olá! Meta AI neste painel, funcionando ao mesmo tempo que os outros. Pode digitar.",
+     resp:function(t){return "Meta AI respondeu: entendi “"+t+"”. Os outros painéis seguem vivos do lado.";}},
+    {id:"chatgpt", nome:"ChatGPT",    letra:"G", cor:"#0d9488", tipo:"chat",
+     oi:"Olá! ChatGPT neste painel. Escreve aqui que eu respondo sem atualizar página nenhuma.",
+     resp:function(t){return "ChatGPT: “"+t+"” recebido e respondido em tempo real nesta telha.";}},
+    {id:"korvil",  nome:"KORVIL",     letra:"K", cor:"#0891b2", tipo:"chat",
+     oi:"KORVIL ativo. Todas as IAs ligadas ao mesmo tempo. Fala comigo aqui e usa os outros painéis junto.",
+     resp:function(t){return "KORVIL executando: “"+t+"”. Nenhum painel parou — todos em tempo real.";}},
+    {id:"whats",   nome:"WhatsApp",   letra:"W", cor:"#16a34a", tipo:"chat",
+     oi:"Conversa neste painel. Digita e envia: a mensagem entra aqui na hora.",
+     resp:function(t){return "✓✓ “"+t+"” entregue e lido neste painel.";}},
+    {id:"chrome",  nome:"Chrome / Site", letra:"C", cor:"#d97706", tipo:"site", url:"https://example.com"},
+    {id:"camera",  nome:"Câmera",     letra:"◉", cor:"#475569", tipo:"camera"},
+    {id:"notas",   nome:"Notas",      letra:"N", cor:"#65a30d", tipo:"notas"},
+    {id:"relogio", nome:"Relógio",    letra:"◷", cor:"#334155", tipo:"relogio"},
+    {id:"calc",    nome:"Calculadora",letra:"=", cor:"#b45309", tipo:"calc"}
+  ];
+
+  function el(tag, cls, texto){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(texto != null) e.textContent = texto;
+    return e;
+  }
+
+  /* ---------- persistência no aparelho ---------- */
+  function descreverTelha(telha){
+    var app = telha._app || {};
+    var d = { app: app.id || "site" };
+    if(app.tipo === "site"){
+      var campo = telha.querySelector(".barra-site input");
+      d.url = (campo && campo.value) || telha._urlSite || app.url || "";
+    } else if(app.tipo === "arquivo"){
+      var arq = telha._arquivo || {};
+      d.arquivo = {
+        nome: arq.nome || app.nome, mime: arq.mime || "",
+        dados: arq.dados || null, texto: arq.texto != null ? arq.texto : null
+      };
+    } else if(app.tipo === "notas"){
+      var area = telha.querySelector(".notas");
+      d.notas = area ? area.value : "";
+    } else if(app.tipo === "chat"){
+      d.mensagens = [];
+      telha.querySelectorAll(".balao:not(.digitando)").forEach(function(b){
+        d.mensagens.push({ eu: b.classList.contains("eu"), texto: b.textContent });
+      });
+    }
+    return d;
+  }
+  function serializarEstado(){
+    return {
+      atual: agrupamentoAtual,
+      agrupamentos: agrupamentos.map(function(ag){
+        return {
+          salvo: true,
+          telhas: Array.prototype.map.call(ag.gradeEl.querySelectorAll(".telha"), descreverTelha)
+        };
+      })
+    };
+  }
+  function persistir(){
+    if(restaurando) return;
+    function gravar(){
+      var estado = serializarEstado();
+      estado.versao = 2;
+      estado.desfazer = { dia: diaDesfazer, pilha: pilhaDesfazer };
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+    }
+    try {
+      gravar();
+    } catch(e){
+      /* sem espaço por causa da pilha: solta os desfazeres mais antigos e tenta de novo */
+      if(pilhaDesfazer.length){
+        pilhaDesfazer.splice(0, Math.ceil(pilhaDesfazer.length / 2));
+        atualizarBotaoDesfazer();
+        try { gravar(); } catch(e2){ /* bloqueado: continua funcionando na sessão */ }
+      }
+    }
+  }
+
+  /* ---------- desfazer: uma ação de cada vez, só as de hoje ---------- */
+  function atualizarBotaoDesfazer(){
+    var btn = document.getElementById("btnDesfazer");
+    if(!btn) return;
+    btn.disabled = pilhaDesfazer.length === 0;
+    var badge = document.getElementById("badgeDesfazer");
+    if(badge){
+      badge.textContent = pilhaDesfazer.length ? String(pilhaDesfazer.length) : "";
+      badge.classList.toggle("visivel", pilhaDesfazer.length > 0);
+    }
+  }
+  function garantirDiaDesfazer(){
+    var hoje = hojeStr();
+    if(diaDesfazer === hoje) return false;
+    diaDesfazer = hoje;
+    pilhaDesfazer = [];
+    atualizarBotaoDesfazer();
+    return true;
+  }
+  function registrarDesfazer(snapshot){
+    if(!pronto || restaurando) return;
+    garantirDiaDesfazer();
+    pilhaDesfazer.push(snapshot || serializarEstado());
+    while(pilhaDesfazer.length > 60) pilhaDesfazer.shift();
+    atualizarBotaoDesfazer();
+  }
+  /* ao desfazer, o que foi digitado depois nas telhas que continuam não se perde */
+  function mesclarConteudoAtual(snap){
+    var atual = serializarEstado();
+    (snap.agrupamentos || []).forEach(function(agSnap, i){
+      var agAtual = atual.agrupamentos[i];
+      if(!agAtual) return;
+      var porApp = {};
+      (agAtual.telhas || []).forEach(function(t){
+        (porApp[t.app] = porApp[t.app] || []).push(t);
+      });
+      (agSnap.telhas || []).forEach(function(t){
+        var fila = porApp[t.app];
+        if(fila && fila.length){
+          var corrente = fila.shift();
+          if(corrente.notas != null) t.notas = corrente.notas;
+          if(corrente.mensagens) t.mensagens = corrente.mensagens;
+          if(corrente.url) t.url = corrente.url;
+          if(corrente.arquivo) t.arquivo = corrente.arquivo;
+        }
+      });
+    });
+    return snap;
+  }
+  function desfazerAcao(){
+    if(garantirDiaDesfazer()) persistir();
+    var snap = pilhaDesfazer.pop();
+    atualizarBotaoDesfazer();
+    if(!snap) return;
+    reconstruir(mesclarConteudoAtual(snap));
+    persistir();
+    atualizarBotaoDesfazer();
+  }
+  function agendarPersistir(){
+    if(timerPersistir) clearTimeout(timerPersistir);
+    timerPersistir = setTimeout(persistir, 120);
+  }
+  function carregarEstado(){
+    try {
+      var bruto = localStorage.getItem(CHAVE);
+      if(!bruto) return null;
+      var estado = JSON.parse(bruto);
+      if(!estado || !Array.isArray(estado.agrupamentos) || !estado.agrupamentos.length) return null;
+      return estado;
+    } catch(e){ return null; }
+  }
+
+  /* ---------- grade: menos = maior, mais = menorzinho ---------- */
+  function ajustarGrade(){
+    var n = grade.querySelectorAll(".telha").length;
+    contador.textContent = n + (n === 1 ? " agrupado" : " agrupados");
+    var w = window.innerWidth;
+    var cols;
+    if(n <= 1) cols = 1;
+    else if(n === 2) cols = w >= 760 ? 2 : 1;
+    else if(n <= 4) cols = 2;
+    else if(n <= 9) cols = w >= 760 ? 3 : 3;
+    else if(n <= 16) cols = w >= 760 ? 4 : 3;
+    else cols = w >= 1100 ? 5 : (w >= 760 ? 4 : 3);
+    if(w >= 1400 && n > 4) cols = Math.min(cols + 1, 6);
+    var linhasVisiveis = Math.max(1, Math.ceil(n / cols));
+    var topoEl = document.querySelector(".topo");
+    var alturaUtil = window.innerHeight - (topoEl ? topoEl.offsetHeight : 60) - 90;
+    var rowh;
+    if(n <= 2) rowh = Math.max(300, Math.min(560, alturaUtil * 0.62));
+    else if(linhasVisiveis <= 2) rowh = Math.max(250, Math.min(460, alturaUtil / 2 - 14));
+    else if(cols >= 4) rowh = 215;
+    else if(cols === 3) rowh = 240;
+    else rowh = 300;
+    grade.style.setProperty("--cols", cols);
+    grade.style.setProperty("--rowh", Math.round(rowh) + "px");
+    var vazio = grade.querySelector(".vazio");
+    if(n === 0 && !vazio){
+      vazio = el("div","vazio");
+      var b = el("button","btn-agrupar","＋ Agrupar aplicativo");
+      b.type = "button";
+      b.addEventListener("click", abrirFolha);
+      vazio.appendChild(b);
+      grade.appendChild(vazio);
+    } else if(n > 0 && vazio){
+      vazio.remove();
+    }
+  }
+
+  /* ---------- telha ---------- */
+  function criarTelha(app, urlSite, opcoes){
+    opcoes = opcoes || {};
+    registrarDesfazer();
+    seq++;
+    var telha = el("section","telha");
+    telha._uid = seq;
+    telha.dataset.inicio = Date.now();
+    telha._app = app;
+    telha._urlSite = urlSite || null;
+    telha._arquivo = opcoes.arquivo || null;
+
+    var cabeca = el("div","cabeca");
+    var logo = el("span","logo", app.letra);
+    logo.style.background = app.cor;
+    var nome = el("span","nome", urlSite ? nomeDoSite(urlSite) : app.nome);
+    var vivo = el("span","vivo");
+    vivo.appendChild(el("i"));
+    vivo.appendChild(document.createTextNode("ativo"));
+    var tempo = el("span","tempo","0s");
+    telha._tempoEl = tempo;
+    var voltar = el("button","btn-voltar","← Agrupados");
+    voltar.type = "button";
+    voltar.addEventListener("click", function(){ sairCheia(telha); });
+    var abrir = el("button","iconbtn abrir","⛶");
+    abrir.type = "button";
+    abrir.title = "Abrir só este aplicativo (ou toque duas vezes na telha)";
+    abrir.setAttribute("aria-label","Abrir só " + app.nome + " em tela cheia");
+    abrir.addEventListener("click", function(){ entrarCheia(telha); });
+    var fechar = el("button","iconbtn fechar","✕");
+    fechar.type = "button";
+    fechar.title = "Remover dos agrupados";
+    fechar.setAttribute("aria-label","Remover " + app.nome + " dos agrupados");
+    fechar.addEventListener("click", function(){ removerTelha(telha); });
+
+    cabeca.appendChild(logo);
+    cabeca.appendChild(nome);
+    cabeca.appendChild(vivo);
+    cabeca.appendChild(tempo);
+    cabeca.appendChild(el("span","espaco"));
+    cabeca.appendChild(voltar);
+    cabeca.appendChild(abrir);
+    cabeca.appendChild(fechar);
+    telha.appendChild(cabeca);
+
+    var corpo = el("div","corpo");
+    telha.appendChild(corpo);
+
+    if(app.tipo === "chat") montarChat(corpo, app, opcoes.mensagens);
+    else if(app.tipo === "site") montarSite(corpo, urlSite || app.url, telha);
+    else if(app.tipo === "notas") montarNotas(corpo, opcoes.notas);
+    else if(app.tipo === "relogio") montarRelogio(corpo, telha);
+    else if(app.tipo === "calc") montarCalc(corpo);
+    else if(app.tipo === "camera") montarCamera(corpo, telha);
+    else if(app.tipo === "arquivo") montarArquivo(corpo, telha);
+
+    /* foco: tocar numa telha foca nela, as outras continuam vivas */
+    telha.addEventListener("pointerdown", function(){ focar(telha); });
+    telha.addEventListener("focusin", function(){ focar(telha); });
+
+    /* toque duplo / clique duplo abre só aquele aplicativo.
+       Não dispara digitando nem apertando botão. */
+    var ultimoToque = 0;
+    telha.addEventListener("pointerup", function(ev){
+      if(telha.classList.contains("cheia")) return;
+      if(telha.classList.contains("arrastando") || Date.now() < (telha._suprimirToqueAte || 0)){
+        ultimoToque = 0; return;
+      }
+      var alvo = ev.target;
+      if(alvo.closest("input,textarea,button,iframe,video")) { ultimoToque = 0; return; }
+      var agora = Date.now();
+      if(agora - ultimoToque < 380){
+        ultimoToque = 0;
+        entrarCheia(telha);
+      } else {
+        ultimoToque = agora;
+      }
+    });
+    telha.addEventListener("dblclick", function(ev){
+      if(Date.now() < (telha._suprimirToqueAte || 0)) return;
+      if(ev.target.closest("input,textarea,button,iframe")) return;
+      if(!telha.classList.contains("cheia")) entrarCheia(telha);
+    });
+
+    ativarArrastar(telha);
+
+    grade.appendChild(telha);
+    ajustarGrade();
+    focar(telha);
+    salvarOrdem(grade);
+    return telha;
+  }
+
+  /* ---------- segurar rápido (600ms) e arrastar para reorganizar ---------- */
+  var arrastoAtual = null;
+
+  function salvarOrdem(gradeEl){
+    var telhas = Array.prototype.slice.call(gradeEl.querySelectorAll(".telha"));
+    telhas.forEach(function(t, i){ t.dataset.posicao = i + 1; });
+    agrupamentos.forEach(function(ag){ if(ag.gradeEl === gradeEl) ag.ordem = telhas; });
+    renderNumeros();
+    persistir();
+    return telhas;
+  }
+
+  function ativarArrastar(telha){
+    var timer = null, pointerId = null, ativo = false;
+    var inicioX = 0, inicioY = 0, ultimoX = 0, ultimoY = 0;
+    var deslocX = 0, deslocY = 0, espaco = null, gradeDaTelha = null, raf = null;
+    var snapshotAntes = null, ordemAntes = "";
+
+    function limparPendente(){
+      if(timer){ clearTimeout(timer); timer = null; }
+      telha.classList.remove("segurando");
+    }
+
+    function posicionarEspaco(x, y){
+      if(!espaco || !gradeDaTelha) return;
+      var outras = gradeDaTelha.querySelectorAll(".telha:not(.arrastando)");
+      var alvo = null;
+      for(var i = 0; i < outras.length; i++){
+        var r = outras[i].getBoundingClientRect();
+        if(y < r.top || (y <= r.bottom && x < r.left + r.width / 2)){
+          alvo = outras[i];
+          break;
+        }
+      }
+      if(alvo){
+        if(espaco.nextElementSibling !== alvo) gradeDaTelha.insertBefore(espaco, alvo);
+      } else if(gradeDaTelha.lastElementChild !== espaco){
+        gradeDaTelha.appendChild(espaco);
+      }
+    }
+
+    function mover(x, y){
+      ultimoX = x; ultimoY = y;
+      telha.style.left = (x - deslocX) + "px";
+      telha.style.top = (y - deslocY) + "px";
+      posicionarEspaco(x, y);
+    }
+
+    function lacoRolagem(){
+      if(!ativo) return;
+      var margem = 72, rolou = false;
+      if(ultimoY < margem){ window.scrollBy(0, -14); rolou = true; }
+      else if(ultimoY > window.innerHeight - margem){ window.scrollBy(0, 14); rolou = true; }
+      if(rolou) posicionarEspaco(ultimoX, ultimoY);
+      raf = requestAnimationFrame(lacoRolagem);
+    }
+
+    function iniciar(){
+      if(telha.classList.contains("cheia") || !telha.parentNode) return;
+      gradeDaTelha = telha.parentNode;
+      snapshotAntes = serializarEstado();
+      ordemAntes = Array.prototype.map.call(
+        gradeDaTelha.querySelectorAll(".telha"), function(t){ return t._uid; }
+      ).join(",");
+      var r = telha.getBoundingClientRect();
+      deslocX = inicioX - r.left;
+      deslocY = inicioY - r.top;
+      espaco = el("div", "espaco-arrasto");
+      espaco.setAttribute("aria-hidden", "true");
+      gradeDaTelha.insertBefore(espaco, telha);
+      telha.style.width = r.width + "px";
+      telha.style.height = r.height + "px";
+      telha.style.left = r.left + "px";
+      telha.style.top = r.top + "px";
+      telha.classList.remove("segurando");
+      telha.classList.add("arrastando");
+      document.body.classList.add("arrastando-geral");
+      ativo = true;
+      arrastoAtual = { telha: telha, finalizar: finalizar };
+      focar(telha);
+      if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      try { telha.setPointerCapture(pointerId); } catch(e){}
+      if(navigator.vibrate) navigator.vibrate(30);
+      ultimoX = inicioX; ultimoY = inicioY;
+      raf = requestAnimationFrame(lacoRolagem);
+    }
+
+    function finalizar(){
+      if(!ativo) return;
+      ativo = false;
+      if(raf) cancelAnimationFrame(raf);
+      raf = null;
+      telha._suprimirToqueAte = Date.now() + 500;
+      if(espaco && espaco.parentNode){
+        espaco.parentNode.insertBefore(telha, espaco);
+        espaco.remove();
+      }
+      espaco = null;
+      telha.classList.remove("arrastando");
+      telha.style.left = ""; telha.style.top = "";
+      telha.style.width = ""; telha.style.height = "";
+      document.body.classList.remove("arrastando-geral");
+      if(arrastoAtual && arrastoAtual.telha === telha) arrastoAtual = null;
+      try {
+        if(telha.hasPointerCapture && telha.hasPointerCapture(pointerId)) telha.releasePointerCapture(pointerId);
+      } catch(e){}
+      pointerId = null;
+      if(gradeDaTelha && snapshotAntes){
+        var ordemDepois = Array.prototype.map.call(
+          gradeDaTelha.querySelectorAll(".telha"), function(t){ return t._uid; }
+        ).join(",");
+        if(ordemDepois !== ordemAntes) registrarDesfazer(snapshotAntes);
+      }
+      snapshotAntes = null;
+      if(gradeDaTelha) salvarOrdem(gradeDaTelha);
+      gradeDaTelha = null;
+      focar(telha);
+      ajustarGrade();
+    }
+
+    telha.addEventListener("pointerdown", function(ev){
+      if(ativo || arrastoAtual) return;
+      if(telha.classList.contains("cheia")) return;
+      if(ev.isPrimary === false) return;
+      if(ev.pointerType === "mouse" && ev.button !== 0) return;
+      if(ev.target.closest("input,textarea,button,iframe,a,select")) return;
+      pointerId = ev.pointerId;
+      inicioX = ev.clientX; inicioY = ev.clientY;
+      telha.classList.add("segurando");
+      timer = setTimeout(function(){
+        timer = null;
+        iniciar();
+      }, 600);
+    });
+
+    telha.addEventListener("pointermove", function(ev){
+      if(ev.pointerId !== pointerId) return;
+      if(ativo){
+        ev.preventDefault();
+        mover(ev.clientX, ev.clientY);
+      } else if(timer){
+        var dx = ev.clientX - inicioX, dy = ev.clientY - inicioY;
+        if(dx * dx + dy * dy > 144){
+          limparPendente();
+          pointerId = null;
+        }
+      }
+    });
+
+    function soltar(ev){
+      if(ev.pointerId !== pointerId) return;
+      limparPendente();
+      if(ativo) finalizar();
+      else pointerId = null;
+    }
+    telha.addEventListener("pointerup", soltar);
+    telha.addEventListener("pointercancel", soltar);
+    telha.addEventListener("touchmove", function(ev){
+      if(ativo) ev.preventDefault();
+    }, { passive: false });
+    telha.addEventListener("contextmenu", function(ev){
+      if(ativo || timer) ev.preventDefault();
+    });
+  }
+
+  function focar(telha){
+    document.querySelectorAll(".telha.focada").forEach(function(t){ t.classList.remove("focada"); });
+    telha.classList.add("focada");
+  }
+  function entrarCheia(telha){
+    document.querySelectorAll(".telha.cheia").forEach(function(t){ t.classList.remove("cheia"); });
+    telha.classList.add("cheia");
+    focar(telha);
+    var campo = telha.querySelector(".digitar input, .notas, .barra-site input");
+    if(campo) setTimeout(function(){ campo.focus({preventScroll:true}); }, 60);
+  }
+  function sairCheia(telha){ telha.classList.remove("cheia"); ajustarGrade(); }
+  function removerTelha(telha){
+    registrarDesfazer();
+    var gradeDaTelha = telha.parentNode;
+    if(telha._stream) telha._stream.getTracks().forEach(function(t){ t.stop(); });
+    if(telha._timer) clearInterval(telha._timer);
+    if(telha._arquivo && telha._arquivo.url) URL.revokeObjectURL(telha._arquivo.url);
+    telha.remove();
+    ajustarGrade();
+    if(gradeDaTelha) salvarOrdem(gradeDaTelha);
+    else persistir();
+  }
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape"){
+      if(arrastoAtual) arrastoAtual.finalizar();
+      document.querySelectorAll(".telha.cheia").forEach(function(t){ t.classList.remove("cheia"); });
+      fundo.classList.remove("aberto");
+    }
+  });
+
+  /* ---------- agrupamentos: salvamento automático, + novo, números 1, 2, 3... ---------- */
+  function renderNumeros(){
+    var caixa = document.getElementById("agrupamentos");
+    var badge = document.getElementById("badgeAgrupamentos");
+    var temAgrupamento = agrupamentos.length > 1 || agrupamentos.some(function(ag){
+      return ag.gradeEl.querySelector(".telha");
+    });
+    caixa.innerHTML = "";
+    caixa.classList.toggle("visivel", !!temAgrupamento);
+    if(badge){
+      badge.textContent = temAgrupamento ? String(agrupamentos.length) : "";
+      badge.classList.toggle("visivel", !!temAgrupamento);
+    }
+    if(!temAgrupamento) return;
+    agrupamentos.forEach(function(ag, i){
+      var b = el("button", "num-btn" + (i === agrupamentoAtual ? " ativo" : ""), String(i + 1));
+      b.type = "button";
+      b.setAttribute("aria-label", "Agrupamento " + (i + 1));
+      if(i === agrupamentoAtual) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", function(){ trocarAgrupamento(i); });
+      caixa.appendChild(b);
+    });
+  }
+
+  function trocarAgrupamento(indice, semRegistrar){
+    if(indice < 0 || indice >= agrupamentos.length) return;
+    if(!semRegistrar && indice !== agrupamentoAtual) registrarDesfazer();
+    document.querySelectorAll(".telha.cheia").forEach(function(t){ t.classList.remove("cheia"); });
+    agrupamentoAtual = indice;
+    agrupamentos.forEach(function(ag, i){
+      ag.gradeEl.classList.toggle("oculta", i !== indice);
+    });
+    grade = agrupamentos[indice].gradeEl;
+    renderNumeros();
+    ajustarGrade();
+    salvarOrdem(grade);
+    var primeira = grade.querySelector(".telha");
+    if(primeira) focar(primeira);
+    window.scrollTo(0, 0);
+  }
+
+  function novoAgrupamento(){
+    registrarDesfazer();
+    var novaGrade = el("main", "grade oculta");
+    document.body.insertBefore(novaGrade, fundo);
+    agrupamentos.push({ gradeEl: novaGrade, salvo: false, ordem: [] });
+    trocarAgrupamento(agrupamentos.length - 1, true);
+  }
+
+  document.getElementById("btnNovo").addEventListener("click", novoAgrupamento);
+  document.getElementById("btnDesfazer").addEventListener("click", desfazerAcao);
+
+  /* remonta todos os agrupamentos a partir de um estado salvo (abrir a página ou desfazer) */
+  function reconstruir(estado){
+    var antes = restaurando;
+    restaurando = true;
+    document.querySelectorAll(".telha").forEach(function(t){
+      if(t._stream) t._stream.getTracks().forEach(function(tr){ tr.stop(); });
+      if(t._timer) clearInterval(t._timer);
+      if(t._arquivo && t._arquivo.url) URL.revokeObjectURL(t._arquivo.url);
+    });
+    agrupamentos.forEach(function(ag){ ag.gradeEl.remove(); });
+    agrupamentos = [];
+    var lista = (estado && Array.isArray(estado.agrupamentos) && estado.agrupamentos.length)
+      ? estado.agrupamentos : [{ telhas: [] }];
+    lista.forEach(function(agSalvo){
+      var gradeEl = el("main", "grade oculta");
+      document.body.insertBefore(gradeEl, fundo);
+      agrupamentos.push({ gradeEl: gradeEl, salvo: true, ordem: [] });
+      grade = gradeEl;
+      (Array.isArray(agSalvo.telhas) ? agSalvo.telhas : []).forEach(function(d){
+        if(!d) return;
+        var app = CATALOGO.filter(function(a){ return a.id === d.app; })[0];
+        if(!app){
+          if(d.app === "site" && d.url) app = {nome:"Site",letra:"◎",cor:"#0369a1",tipo:"site"};
+          else if(d.app === "arquivo") app = {
+            id: "arquivo",
+            nome: (d.arquivo && d.arquivo.nome) || "Arquivo",
+            letra: "▤", cor: "#0f766e", tipo: "arquivo"
+          };
+          else return;
+        }
+        criarTelha(app, d.url || null,
+          { notas: d.notas, mensagens: d.mensagens, arquivo: d.arquivo });
+      });
+      salvarOrdem(gradeEl);
+    });
+    agrupamentoAtual = Math.min(
+      Math.max(0, (estado && estado.atual) | 0), agrupamentos.length - 1);
+    agrupamentos.forEach(function(ag, i){
+      ag.gradeEl.classList.toggle("oculta", i !== agrupamentoAtual);
+    });
+    grade = agrupamentos[agrupamentoAtual].gradeEl;
+    restaurando = antes;
+    renderNumeros();
+    ajustarGrade();
+    var primeira = grade.querySelector(".telha");
+    if(primeira) focar(primeira);
+  }
+
+  /* ---------- conversa ---------- */
+  function montarChat(corpo, app, mensagensSalvas){
+    var msgs = el("div","msgs");
+    if(mensagensSalvas && mensagensSalvas.length){
+      mensagensSalvas.forEach(function(m){
+        msgs.appendChild(el("div","balao " + (m.eu ? "eu" : "ele"), String(m.texto || "")));
+      });
+    } else {
+      msgs.appendChild(el("div","balao ele", app.oi));
+    }
+    corpo.appendChild(msgs);
+    setTimeout(function(){ msgs.scrollTop = msgs.scrollHeight; }, 0);
+
+    var form = el("form","digitar");
+    var input = el("input");
+    input.type = "text";
+    input.placeholder = "Digitar no " + app.nome + "…";
+    input.setAttribute("aria-label","Digitar no " + app.nome);
+    input.autocomplete = "off";
+    var enviar = el("button","enviar","↑");
+    enviar.type = "submit";
+    enviar.setAttribute("aria-label","Enviar no " + app.nome);
+    form.appendChild(input);
+    form.appendChild(enviar);
+    corpo.appendChild(form);
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var texto = input.value.trim();
+      if(!texto) return;
+      input.value = "";
+      msgs.appendChild(el("div","balao eu", texto));
+      msgs.scrollTop = msgs.scrollHeight;
+      var digitando = el("div","balao ele digitando", app.nome + " digitando…");
+      msgs.appendChild(digitando);
+      msgs.scrollTop = msgs.scrollHeight;
+      persistir();
+      setTimeout(function(){
+        digitando.classList.remove("digitando");
+        digitando.textContent = app.resp(texto);
+        msgs.scrollTop = msgs.scrollHeight;
+        persistir();
+      }, 450);
+      input.focus({preventScroll:true});
+    });
+  }
+
+  /* ---------- site ---------- */
+  function nomeDoSite(url){
+    try { return new URL(url).hostname.replace(/^www\./,""); }
+    catch(e){ return "Site"; }
+  }
+  function normalizarUrl(texto){
+    texto = (texto || "").trim();
+    if(!texto) return null;
+    if(!/^https?:\/\//i.test(texto)) texto = "https://" + texto;
+    try { return new URL(texto).href; } catch(e){ return null; }
+  }
+  function montarSite(corpo, url, telha){
+    var barra = el("form","barra-site");
+    var input = el("input");
+    input.type = "url"; input.inputMode = "url"; input.value = url;
+    input.setAttribute("aria-label","Endereço do site");
+    input.autocomplete = "off";
+    var ir = el("button",null,"Ir");
+    ir.type = "submit";
+    barra.appendChild(input); barra.appendChild(ir);
+    corpo.appendChild(barra);
+
+    var quadro = el("iframe","quadro");
+    quadro.src = url;
+    quadro.title = "Site agrupado: " + nomeDoSite(url);
+    quadro.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups");
+    corpo.appendChild(quadro);
+
+    barra.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var nova = normalizarUrl(input.value);
+      if(nova){
+        input.value = nova; quadro.src = nova;
+        if(telha) telha._urlSite = nova;
+        persistir();
+      }
+    });
+  }
+
+  /* ---------- notas ---------- */
+  function montarNotas(corpo, textoSalvo){
+    var area = el("textarea","notas");
+    area.placeholder = "Escreve aqui… fica nesta telha enquanto você usa as outras.";
+    area.setAttribute("aria-label","Notas");
+    area.value = textoSalvo || "";
+    corpo.appendChild(area);
+    var rodape = el("div","rodape-painel","0 palavras · editável em tempo real");
+    corpo.appendChild(rodape);
+    function atualizar(){
+      var palavras = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+      rodape.textContent = palavras + (palavras === 1 ? " palavra" : " palavras") + " · editável em tempo real";
+    }
+    atualizar();
+    area.addEventListener("input", function(){
+      atualizar();
+      agendarPersistir();
+    });
+  }
+
+  /* ---------- relógio ---------- */
+  function montarRelogio(corpo, telha){
+    var caixa = el("div","relogio");
+    var hora = el("div","hora","--:--:--");
+    var data = el("div","data","");
+    var crono = el("div","cronometro","00:00,0");
+    var linha = el("div","linha-btns");
+    var btnIniciar = el("button",null,"Iniciar");
+    btnIniciar.type = "button";
+    var btnZerar = el("button",null,"Zerar");
+    btnZerar.type = "button";
+    linha.appendChild(btnIniciar); linha.appendChild(btnZerar);
+    caixa.appendChild(hora); caixa.appendChild(data);
+    caixa.appendChild(crono); caixa.appendChild(linha);
+    corpo.appendChild(caixa);
+
+    var acumulado = 0, comecouEm = null;
+    function mostrarCrono(){
+      var ms = acumulado + (comecouEm ? Date.now() - comecouEm : 0);
+      var s = Math.floor(ms / 1000);
+      crono.textContent =
+        String(Math.floor(s / 60)).padStart(2,"0") + ":" +
+        String(s % 60).padStart(2,"0") + "," + Math.floor((ms % 1000) / 100);
+    }
+    btnIniciar.addEventListener("click", function(){
+      if(comecouEm){
+        acumulado += Date.now() - comecouEm; comecouEm = null;
+        btnIniciar.textContent = "Continuar";
+      } else {
+        comecouEm = Date.now();
+        btnIniciar.textContent = "Pausar";
+      }
+      mostrarCrono();
+    });
+    btnZerar.addEventListener("click", function(){
+      acumulado = 0; comecouEm = null; btnIniciar.textContent = "Iniciar"; mostrarCrono();
+    });
+    telha._timer = setInterval(function(){
+      var agora = new Date();
+      hora.textContent = agora.toLocaleTimeString("pt-BR");
+      data.textContent = agora.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+      if(comecouEm) mostrarCrono();
+    }, 100);
+  }
+
+  /* ---------- calculadora ---------- */
+  function montarCalc(corpo){
+    var conta = el("div","calc-conta","");
+    var visor = el("div","calc-visor","0");
+    corpo.appendChild(conta);
+    corpo.appendChild(visor);
+    var teclas = el("div","calc-teclas");
+    corpo.appendChild(teclas);
+
+    var atual = "0", anterior = null, operador = null, novoNumero = true;
+    function mostrar(){
+      visor.textContent = atual;
+      conta.textContent = anterior !== null && operador ? anterior + " " + operador : "";
+    }
+    function calcular(a, b, op){
+      if(op === "+") return a + b;
+      if(op === "−") return a - b;
+      if(op === "×") return a * b;
+      if(op === "÷") return b === 0 ? NaN : a / b;
+      return b;
+    }
+    function tecla(rotulo, classe, acao){
+      var b = el("button", classe || null, rotulo);
+      b.type = "button";
+      b.addEventListener("click", function(){ acao(); mostrar(); });
+      teclas.appendChild(b);
+    }
+    ["7","8","9"].forEach(function(d){ tecla(d,null,function(){ digito(d); }); });
+    tecla("÷","op",function(){ operar("÷"); });
+    ["4","5","6"].forEach(function(d){ tecla(d,null,function(){ digito(d); }); });
+    tecla("×","op",function(){ operar("×"); });
+    ["1","2","3"].forEach(function(d){ tecla(d,null,function(){ digito(d); }); });
+    tecla("−","op",function(){ operar("−"); });
+    tecla("C","op",function(){ atual = "0"; anterior = null; operador = null; novoNumero = true; });
+    tecla("0",null,function(){ digito("0"); });
+    tecla(",",null,function(){
+      if(novoNumero){ atual = "0,"; novoNumero = false; }
+      else if(atual.indexOf(",") < 0) atual += ",";
+    });
+    tecla("+","op",function(){ operar("+"); });
+    tecla("=","igual",function(){
+      if(anterior !== null && operador){
+        var r = calcular(parseFloat(anterior.replace(",",".")), parseFloat(atual.replace(",",".")), operador);
+        atual = isNaN(r) ? "Erro" : String(Math.round(r * 1e10) / 1e10).replace(".",",");
+        anterior = null; operador = null; novoNumero = true;
+      }
+    });
+    function digito(d){
+      if(novoNumero || atual === "0" || atual === "Erro"){ atual = d; novoNumero = false; }
+      else if(atual.replace("-","").replace(",","").length < 14) atual += d;
+    }
+    function operar(op){
+      if(anterior !== null && operador && !novoNumero){
+        var r = calcular(parseFloat(anterior.replace(",",".")), parseFloat(atual.replace(",",".")), operador);
+        atual = isNaN(r) ? "Erro" : String(Math.round(r * 1e10) / 1e10).replace(".",",");
+      }
+      anterior = atual; operador = op; novoNumero = true;
+    }
+    mostrar();
+  }
+
+  /* ---------- câmera ---------- */
+  function montarCamera(corpo, telha){
+    var area = el("div","camera-area");
+    var video = el("video");
+    video.autoplay = true; video.playsInline = true; video.muted = true;
+    var msg = el("div","camera-msg");
+    msg.appendChild(el("div",null,"Câmera ao vivo nesta telha, junto com os outros painéis."));
+    var btn = el("button",null,"Ligar câmera");
+    btn.type = "button";
+    msg.appendChild(btn);
+    area.appendChild(video);
+    area.appendChild(msg);
+    corpo.appendChild(area);
+    btn.addEventListener("click", function(){
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        msg.firstChild.textContent = "Este navegador não liberou câmera aqui dentro.";
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Ligando…";
+      navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false})
+        .then(function(stream){
+          telha._stream = stream;
+          video.srcObject = stream;
+          msg.style.display = "none";
+        })
+        .catch(function(){
+          btn.disabled = false; btn.textContent = "Tentar de novo";
+          msg.firstChild.textContent = "Câmera não liberada. Permita o acesso e tente de novo.";
+        });
+    });
+  }
+
+  /* ---------- arquivo do aparelho ---------- */
+  var LIMITE_ARQUIVO_SALVO = 1200000; /* acima disso fica só na sessão */
+  var telhaReescolher = null;
+
+  function lerDados(file){
+    return new Promise(function(resolve){
+      var leitor = new FileReader();
+      leitor.onload = function(){ resolve(leitor.result); };
+      leitor.onerror = function(){ resolve(null); };
+      leitor.readAsDataURL(file);
+    });
+  }
+  function imagemReduzida(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var escala = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+          var tela = document.createElement("canvas");
+          tela.width = Math.max(1, Math.round(img.naturalWidth * escala));
+          tela.height = Math.max(1, Math.round(img.naturalHeight * escala));
+          tela.getContext("2d").drawImage(img, 0, 0, tela.width, tela.height);
+          URL.revokeObjectURL(url);
+          resolve(tela.toDataURL("image/jpeg", 0.85));
+        } catch(e){ URL.revokeObjectURL(url); resolve(null); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+  function processarArquivo(file){
+    var arq = { nome: file.name, mime: file.type || "", dados: null, texto: null, url: null };
+    var ehTexto = (/^text\//.test(arq.mime) && arq.mime !== "text/html") ||
+      /\.(txt|md|json|csv|log)$/i.test(file.name);
+    if(ehTexto){
+      return file.text().then(function(t){
+        arq.texto = t.slice(0, 300000);
+        return arq;
+      }).catch(function(){ return arq; });
+    }
+    if(/^image\//.test(arq.mime)){
+      if(file.size <= LIMITE_ARQUIVO_SALVO){
+        return lerDados(file).then(function(d){ arq.dados = d; return arq; });
+      }
+      if(arq.mime === "image/gif" || arq.mime === "image/svg+xml"){
+        arq.url = URL.createObjectURL(file);
+        return Promise.resolve(arq);
+      }
+      return imagemReduzida(file).then(function(d){
+        if(d) arq.dados = d;
+        else arq.url = URL.createObjectURL(file);
+        return arq;
+      });
+    }
+    if(file.size <= LIMITE_ARQUIVO_SALVO){
+      arq.url = URL.createObjectURL(file);
+      return lerDados(file).then(function(d){ arq.dados = d; return arq; });
+    }
+    arq.url = URL.createObjectURL(file);
+    return Promise.resolve(arq);
+  }
+
+  function montarArquivo(corpo, telha){
+    corpo.innerHTML = "";
+    var arq = telha._arquivo || {};
+    var src = arq.url || arq.dados;
+    var area = el("div", "arquivo-area");
+    if(arq.texto != null){
+      area.appendChild(el("pre", "arquivo-texto", arq.texto));
+    } else if(src && /^image\//.test(arq.mime || "")){
+      var img = el("img");
+      img.src = src;
+      img.alt = arq.nome || "Arquivo";
+      area.appendChild(img);
+    } else if(src && /^video\//.test(arq.mime || "")){
+      var video = el("video");
+      video.src = src;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      area.appendChild(video);
+    } else if(src && /^audio\//.test(arq.mime || "")){
+      area.classList.add("audio");
+      var audio = el("audio");
+      audio.src = src;
+      audio.controls = true;
+      area.appendChild(audio);
+    } else if(src && (arq.mime === "application/pdf" || arq.mime === "text/html" ||
+                       /\.(pdf|html?)$/i.test(arq.nome || ""))){
+      var quadro = el("iframe", "quadro");
+      quadro.src = src;
+      quadro.title = arq.nome || "Arquivo";
+      quadro.setAttribute("sandbox", "allow-scripts");
+      area.appendChild(quadro);
+    } else if(src){
+      var caixa = el("div", "arquivo-vazio");
+      caixa.appendChild(el("div", null, arq.nome || "Arquivo"));
+      var abrirArq = el("a", null, "Abrir arquivo");
+      abrirArq.href = src;
+      abrirArq.download = arq.nome || "arquivo";
+      caixa.appendChild(abrirArq);
+      area.appendChild(caixa);
+    } else {
+      var vazio = el("div", "arquivo-vazio");
+      vazio.appendChild(el("div", null, arq.nome || "Arquivo"));
+      var btn = el("button", null, "Escolher arquivo");
+      btn.type = "button";
+      btn.addEventListener("click", function(){
+        telhaReescolher = telha;
+        var seletor = document.getElementById("seletorArquivo");
+        seletor.multiple = false;
+        seletor.click();
+      });
+      vazio.appendChild(btn);
+      area.appendChild(vazio);
+    }
+    corpo.appendChild(area);
+  }
+
+  /* ---------- seletor ---------- */
+  var listaApps = document.getElementById("listaApps");
+  CATALOGO.forEach(function(app){
+    var b = el("button","app-btn");
+    b.type = "button";
+    var logo = el("span","logo", app.letra);
+    logo.style.background = app.cor;
+    b.appendChild(logo);
+    b.appendChild(el("span",null, app.nome));
+    b.addEventListener("click", function(){
+      criarTelha(app);
+      fundo.classList.remove("aberto");
+    });
+    listaApps.appendChild(b);
+  });
+  var btnArquivo = el("button","app-btn");
+  btnArquivo.type = "button";
+  var logoArquivo = el("span","logo","▤");
+  logoArquivo.style.background = "#0f766e";
+  btnArquivo.appendChild(logoArquivo);
+  btnArquivo.appendChild(el("span",null,"Arquivo"));
+  btnArquivo.addEventListener("click", function(){
+    telhaReescolher = null;
+    var seletor = document.getElementById("seletorArquivo");
+    seletor.multiple = true;
+    seletor.click();
+  });
+  listaApps.appendChild(btnArquivo);
+
+  document.getElementById("seletorArquivo").addEventListener("change", function(ev){
+    var arquivos = Array.prototype.slice.call(ev.target.files || []);
+    ev.target.value = "";
+    if(!arquivos.length){ telhaReescolher = null; return; }
+    fundo.classList.remove("aberto");
+    var alvo = telhaReescolher;
+    telhaReescolher = null;
+    arquivos.reduce(function(cadeia, file){
+      return cadeia.then(function(){ return processarArquivo(file); }).then(function(arq){
+        if(alvo){
+          registrarDesfazer();
+          if(alvo._arquivo && alvo._arquivo.url) URL.revokeObjectURL(alvo._arquivo.url);
+          alvo._arquivo = arq;
+          alvo._app.nome = arq.nome;
+          var nomeEl = alvo.querySelector(".nome");
+          if(nomeEl) nomeEl.textContent = arq.nome;
+          montarArquivo(alvo.querySelector(".corpo"), alvo);
+          focar(alvo);
+          persistir();
+          alvo = null;
+        } else {
+          criarTelha(
+            {id:"arquivo", nome:arq.nome, letra:"▤", cor:"#0f766e", tipo:"arquivo"},
+            null, { arquivo: arq });
+        }
+      });
+    }, Promise.resolve());
+  });
+
+  function abrirFolha(){ fundo.classList.add("aberto"); }
+  document.getElementById("btnAgrupar").addEventListener("click", abrirFolha);
+  document.getElementById("btnTesoura").addEventListener("click", abrirFolha);
+  document.getElementById("btnFecharFolha").addEventListener("click", function(){ fundo.classList.remove("aberto"); });
+  fundo.addEventListener("click", function(ev){ if(ev.target === fundo) fundo.classList.remove("aberto"); });
+  document.getElementById("btnSite").addEventListener("click", adicionarSite);
+  document.getElementById("enderecoSite").addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); adicionarSite(); }
+  });
+  function adicionarSite(){
+    var campo = document.getElementById("enderecoSite");
+    var url = normalizarUrl(campo.value);
+    if(!url){ campo.focus(); return; }
+    criarTelha({nome:"Site",letra:"◎",cor:"#0369a1",tipo:"site"}, url);
+    campo.value = "";
+    fundo.classList.remove("aberto");
+  }
+  document.getElementById("btnLimpar").addEventListener("click", function(){
+    grade.querySelectorAll(".telha").forEach(removerTelha);
+  });
+
+  /* contador ao vivo em cada painel: prova que está ativo */
+  setInterval(function(){
+    if(garantirDiaDesfazer()) persistir();
+    var agora = Date.now();
+    document.querySelectorAll(".telha").forEach(function(t){
+      var s = Math.floor((agora - Number(t.dataset.inicio)) / 1000);
+      var texto = s < 60 ? s + "s" : Math.floor(s / 60) + "min" + String(s % 60).padStart(2,"0") + "s";
+      if(t._tempoEl) t._tempoEl.textContent = texto;
+    });
+  }, 1000);
+
+  window.addEventListener("resize", ajustarGrade);
+  window.addEventListener("pagehide", persistir);
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") persistir();
+  });
+
+  /* carrega o que estava salvo no aparelho; sem nada salvo, começa com 4 agrupados.
+     A pilha de desfazer só volta se for de hoje; dia novo começa do zero. */
+  var estadoSalvo = carregarEstado();
+  if(estadoSalvo){
+    if(estadoSalvo.desfazer && estadoSalvo.desfazer.dia === diaDesfazer &&
+       Array.isArray(estadoSalvo.desfazer.pilha)){
+      pilhaDesfazer = estadoSalvo.desfazer.pilha.filter(function(s){
+        return s && Array.isArray(s.agrupamentos);
+      }).slice(-60);
+    }
+    reconstruir(estadoSalvo);
+    persistir();
+  } else {
+    ["muse","meta","chatgpt","korvil"].forEach(function(id){
+      criarTelha(CATALOGO.filter(function(a){ return a.id === id; })[0]);
+    });
+    salvarOrdem(grade);
+    renderNumeros();
+    ajustarGrade();
+  }
+  pronto = true;
+  atualizarBotaoDesfazer();
+})();
+</script>
+</body>
+</html>

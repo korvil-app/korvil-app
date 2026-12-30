@@ -71,6 +71,7 @@
   var h='<button class="kMain '+(estado.korvil?'on':'off')+'" data-acao="korvil">KORVIL '+(estado.korvil?'●':'○')+'</button>';
   h+='<button data-acao="evo">Evoluções</button>';
   h+='<button data-acao="cfg">Configurações</button>';
+  h+='<button data-acao="agrupar">✂ Agrupar</button>';
   h+='<button class="'+(estado.cg?'on':'off')+'" data-acao="cg">CG</button>';
   h+='<button class="'+(estado.cll?'on':'off')+'" data-acao="cll">CLL</button>';
   h+='<button class="'+(estado.cgm?'on':'off')+'" data-acao="cgm">CGM</button>';
@@ -94,6 +95,7 @@
     if(a==='korvil')alternarKorvil();
     else if(a==='evo'){evo.style.display=evo.style.display==='block'?'none':'block';pintarEvo();}
     else if(a==='cfg')abrirCfg('geral');
+    else if(a==='agrupar')abrirAgrupamento();
     else if(a)alternar(a);
     else if(ia)alternarIa(ia);
    });
@@ -140,6 +142,14 @@
   f.title=titulo||'IA KORVIL';f.src=url;frame.style.display='block';
  }
  frame.querySelector('.fechar').onclick=function(){frame.style.display='none';};
+ function abrirAgrupamento(){
+  function abrir(){abrirUrl('https://korvil-app.github.io/korvil-app/funcoes/agrupamento/index.html','Aplicativos agrupados');}
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){
+    st.getTracks().forEach(function(t){t.stop()});abrir();
+   }).catch(function(){abrir();});
+  }else abrir();
+ }
  function abrirIa(nome){
   var achou=null;
   IAS.forEach(function(x){if(x[0]===nome)achou=x});
