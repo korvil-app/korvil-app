@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 200).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 201).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes200) return;
-  window.__korvilWidgetEvolucoes200 = true;
+  if (window.__korvilWidgetEvolucoes201) return;
+  window.__korvilWidgetEvolucoes201 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
@@ -142,15 +142,19 @@
       "<p>Só registros reais. Hora atual: " + pad(new Date().getHours()) + "h.</p>"];
     if (!registros) linhas.push("<p>Conferindo registros…</p>");
     else {
-      if (registros.slots.length) {
-        linhas.push("<h4>Slots da hora atual (histórico)</h4>");
-        registros.slots.slice().sort(function (a, b) {
+      var horaAtual = pad(new Date().getHours()) + ":";
+      var slotsHora = registros.slots.filter(function (s) {
+        return s && String(s.slot || "").indexOf(horaAtual) === 0;
+      });
+      if (slotsHora.length) {
+        linhas.push("<h4>Execução em tempo real — só a hora atual, de 3 em 3 minutos</h4>");
+        slotsHora.slice().sort(function (a, b) {
           return String(a.slot) < String(b.slot) ? -1 : 1;
         }).forEach(function (s) {
           linhas.push("<div>" + (s.slot || "") + " · " + (s.ia || "") + " · " +
             String(s.foco || s.feito || "").slice(0, 140) + "</div>");
         });
-      } else linhas.push("<p>Sem slot registrado nesta hora ainda.</p>");
+      } else linhas.push("<p>Sem execução registrada nesta hora ainda (desde " + horaAtual + "00).</p>");
       if (registros.execucoes.length) {
         linhas.push("<h4>Execuções do Escrituário físico (fila)</h4>");
         registros.execucoes.slice().reverse().forEach(function (e) {
@@ -159,11 +163,18 @@
         });
       } else linhas.push("<p>Sem execução registrada na fila ainda.</p>");
     }
+    linhas.push("<p>Histórico em camadas (calendário já existente): hora fechada vai para a pasta de horas; dia fechado, pasta do dia; semana de domingo a sábado fecha e junta; mês fecha dentro da fase (fase 1: janeiro e fevereiro; fase 2: março, abril e maio; fase 3: junho, julho e agosto; fase 4: setembro, outubro e novembro; dezembro: refinamento).</p>");
     linhas.push("<p><button type=\"button\" id=\"korvilWidgetFechar\" style=\"border:1px solid #00e5ff;" +
       "background:#02182e;color:#eef4ff;border-radius:999px;padding:11px 18px;font:700 15px system-ui\">Voltar</button></p>");
     tela.innerHTML = linhas.join("");
     document.body.appendChild(tela);
     tela.querySelector("#korvilWidgetFechar").addEventListener("click", function () { tela.remove(); });
+    var relogio = setInterval(function () {
+      if (!document.body.contains(tela)) { clearInterval(relogio); return; }
+      carregarRegistros().then(function () {
+        if (document.body.contains(tela)) { tela.remove(); abrirLista(); }
+      });
+    }, 30000);
   }
 
   var cabecalho = null;
