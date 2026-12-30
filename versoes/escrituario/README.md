@@ -119,3 +119,33 @@ são só visualização: o widget mostra o estado real dele a partir do
 batimento que ele publica (ligado, online, Wi-Fi quando o aparelho
 informa, usando API a partir da última chamada registrada por ele,
 chavinha offline sem internet e execução em tempo real).
+
+## Conteúdo 199 — cofre em dois modos, chavinha das APIs
+
+Dois modos para o dono testar, valendo nos três aparelhos
+(celular, Escrituário físico, computador), atualizando por cima do
+instalado sem baixar nada, visualização como já configurada:
+
+- **Modo 1 (senha do cofre):** ao abrir, campo da senha logo no
+  começo; ele digita só a senha e todas as chaves já guardadas são
+  puxadas e ativadas, sem redigitar chave nenhuma. Criptografia
+  real (PBKDF2 + AES-GCM, WebCrypto); senha errada não abre.
+  Primeira vez: ele cria a senha uma vez e o cofre existente é
+  cifrado sem perder nada.
+- **Modo 2 (automático):** sem digitar senha, desbloqueio pelo
+  aparelho (chave não extraível no IndexedDB quando der, reserva
+  honesta quando não der) e chaves ativas sozinhas ao abrir.
+
+A alternância fica em Configurações especiais > Cofre; trocar de
+modo recifra o mesmo conteúdo, nunca apaga cofre nem chave.
+Nenhuma chave de armazenamento existente foi renomeada ou apagada;
+as novas (`korvil:cofre:v199`) só somam, e atualização nenhuma
+desliga token/chaves/cofre. Se o cofre estiver vazio neste
+aparelho, a tela diz exatamente isso, sem simular que puxou; o
+envelope entre os três continua valendo para preencher quem não
+tem. Ao abrir, as APIs já estão lá: a chavinha das APIs nasce
+ligada a cada atualização e ele pode clicar para desligar; a
+engrenagem abre onde colocar chaves, que vão para o cofre; a
+contagem mostra quantas APIs ativas e quantos tokens ativos
+existem de verdade no cofre. Senha nunca em chat, repositório,
+código ou tela em claro.

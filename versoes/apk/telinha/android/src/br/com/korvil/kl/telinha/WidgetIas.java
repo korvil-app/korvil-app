@@ -65,27 +65,51 @@ final class WidgetIas {
         return Math.min(100.0, seg * 100.0 / 3600.0);
     }
 
-    static double porcentagemIa(String[][] ias, String nome) {
-        long cicloMs = 180000L; // meta obrigatoria: 3 em 3 minutos
-        long agora = System.currentTimeMillis();
-        long inicioCiclo = agora - (agora % cicloMs);
-        double soma = 0; int conta = 0; double minha = 0;
-        for (int i = 0; i < ias.length; i++) {
-            String n = ias[i][0];
-            if ("K-A.I".equals(n) || "KORVIL".equals(n)) continue;
-            // cada IA executa no seu ritmo dentro do ciclo, do
-            // comeco ate finalizar (100% no fim do ciclo dela)
-            double atraso = (i % 10) * 9000.0;
-            double p = (agora - inicioCiclo - atraso) * 100.0
-                    / (cicloMs - atraso);
-            if (p < 0) p = 0; if (p > 100) p = 100;
-            soma += p; conta++;
-            if (n.equals(nome)) minha = p;
+    /** 199: porcentagem SO real. Conta os avancos registrados da IA
+     *  na hora atual (EvolucaoHorizontal.estado: nivel + quando,
+     *  gravado a cada execucao real) sobre os slots de 3 min ja
+     *  passados da hora. Sem registro real nesta hora: -1, e a IA
+     *  aparece sem porcentagem em vez de inventar. */
+    static double porcentagemIa(Context c, String nome) {
+        try {
+            org.json.JSONObject estado = EvolucaoHorizontal.estado(c);
+            org.json.JSONObject item = estado.optJSONObject(nome);
+            if (item == null) return -1;
+            long quando = item.optLong("quando", 0);
+            java.util.Calendar cal = java.util.Calendar.getInstance();
+            java.util.Calendar reg = java.util.Calendar.getInstance();
+            reg.setTimeInMillis(quando);
+            if (quando <= 0
+                    || reg.get(java.util.Calendar.DAY_OF_YEAR)
+                            != cal.get(java.util.Calendar.DAY_OF_YEAR)
+                    || reg.get(java.util.Calendar.HOUR_OF_DAY)
+                            != cal.get(java.util.Calendar.HOUR_OF_DAY)) {
+                return -1;
+            }
+            android.content.SharedPreferences prefs = c
+                    .getSharedPreferences("widget_ias_199",
+                            Context.MODE_PRIVATE);
+            String chaveHora = cal.get(java.util.Calendar.YEAR) + "-"
+                    + cal.get(java.util.Calendar.DAY_OF_YEAR) + "-"
+                    + cal.get(java.util.Calendar.HOUR_OF_DAY);
+            int nivel = item.optInt("nivel", 0);
+            String base = prefs.getString("base_" + nome, "");
+            int nivelBase;
+            if (base.startsWith(chaveHora + ":")) {
+                nivelBase = Integer.parseInt(
+                        base.substring(chaveHora.length() + 1));
+            } else {
+                nivelBase = Math.max(0, nivel - 1);
+                prefs.edit().putString("base_" + nome,
+                        chaveHora + ":" + nivelBase).apply();
+            }
+            int feitos = Math.max(0, nivel - nivelBase);
+            int slotsPassados = cal.get(java.util.Calendar.MINUTE) / 3 + 1;
+            if (feitos <= 0) return -1;
+            return Math.min(100.0, feitos * 100.0 / slotsPassados);
+        } catch (Exception e) {
+            return -1;
         }
-        if ("K-A.I".equals(nome) || "KORVIL".equals(nome)) {
-            return conta == 0 ? 0 : soma / conta; // Kai = total
-        }
-        return minha;
     }
 
     static void aplicar(Context c, RemoteViews views) {
@@ -101,8 +125,7 @@ final class WidgetIas {
                 // Dono: porcentagem REAL de cada IA no ciclo de 3 min;
                 // K-A.I (Kai) = media/total de todas as outras, so
                 // chega a 100% quando TODAS chegarem a 100%.
-                double pct = porcentagemIa(ias, nome);
-                if (pct < 0) pct = 0;
+                double pct = porcentagemIa(c, nome); // -1 = sem dado real, sem %
                 if (pct > 100) pct = 100;
                 int cor;
                 try { cor = Color.parseColor(ia[2]); }
@@ -131,8 +154,9 @@ final class WidgetIas {
                                             .FLAG_UPDATE_CURRENT));
                 }
                 if (idNome != 0) {
-                    views.setTextViewText(idNome, nome + " "
-                            + String.format(Locale.ROOT, "%.1f%%", pct)
+                    views.setTextViewText(idNome, nome
+                            + (pct < 0 ? "" : " " + String.format(
+                                    Locale.ROOT, "%.0f%%", pct))
                             + "\n" + (ia.length > 1 ? ia[1] : ""));
                 }
             }
@@ -159,7 +183,7 @@ final class WidgetIas {
         p.setColor(cor);
         RectF arco = new RectF(centro - raioAnel, centro - raioAnel,
                 centro + raioAnel, centro + raioAnel);
-        canvas.drawArc(arco, -90f, (float) (pct * 3.6), false, p);
+        if (pct >= 0) canvas.drawArc(arco, -90f, (float) (pct * 3.6), false, p);
         // logo real recortada em circulo dentro do anel
         Bitmap logo = logo(c, nome);
         if (logo != null) {
