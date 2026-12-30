@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 203).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 204).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes203) return;
-  window.__korvilWidgetEvolucoes203 = true;
+  if (window.__korvilWidgetEvolucoes204) return;
+  window.__korvilWidgetEvolucoes204 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
@@ -133,9 +133,18 @@
       if (!selo) {
         selo = document.createElement("div");
         selo.className = "korvil-pct-ia";
-        selo.style.cssText = "font:800 11px system-ui;color:#00f5d4;text-align:center";
         item.appendChild(selo);
       }
+      /* 204 (correcao do dono): os mini icones (.body-ico, a parte/
+         coisa de cada IA: cabeca, mao etc., originais do index)
+         ficam exatamente como estavam, sem mexer. A porcentagem
+         entra so acrescentada, em posicao absoluta na faixa da
+         direita, logo ABAIXO do mini icone (que fica em right:-28px,
+         top:50%): nao cobre logo nem mini icone e nao desloca nada,
+         porque fora do fluxo nao muda a altura do item. */
+      selo.style.cssText = "position:absolute;right:-28px;top:calc(50% + 13px);" +
+        "width:24px;font:800 9px/1.1 system-ui;color:#00f5d4;text-align:center;" +
+        "pointer-events:none;z-index:2";
       selo.textContent = pct + "%";
     });
   }
