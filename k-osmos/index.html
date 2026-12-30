@@ -27,7 +27,9 @@ async function baixar(){
   catch(e){status('Esse site bloqueou baixar direto, abri o original pelo link.')}
 }
 function abrirFora(){var url=urlAtual();if(url)window.open(/^https?:\/\//i.test(url)?url:'https://'+url,'_blank','noopener')}
+var tempoEndereco=null;
 document.getElementById('endereco').addEventListener('paste',function(){setTimeout(ir,50)});
+document.getElementById('endereco').addEventListener('input',function(){clearTimeout(tempoEndereco);tempoEndereco=setTimeout(ir,700)});
 document.getElementById('endereco').addEventListener('keydown',function(e){if(e.key==='Enter')ir()});
 window.addEventListener('message',async function(ev){
   var msg=ev.data||{};
