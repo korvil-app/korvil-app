@@ -926,7 +926,7 @@
   "use strict";
   if (window.__korvilVozesDasIas) return;
   window.__korvilVozesDasIas = true;
-  var URL_TELINHA = "https://korvil-app.github.io/konversa/vozes/vozes-das-ias/";
+  var URL_TELINHA = "https://korvil-app.github.io/konversa/vozes/vozes-das-ias/?v=194";
 
   function abrirTelinha() {
     var antiga = document.getElementById("korvilVozesDasIasTela");
@@ -969,9 +969,8 @@
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", vigiar);
   else vigiar();
-  try {
-    new MutationObserver(function () { vigiar(); })
-      .observe(document.documentElement, { childList: true, subtree: true });
-  } catch (e) {}
+  /* Sem MutationObserver na pagina inteira (pesava e podia travar):
+     confere leve de tempos em tempos se o painel abriu. */
+  setInterval(vigiar, 900);
   window.KorvilVozesDasIas = { abrir: abrirTelinha, montar: vigiar };
 })();
