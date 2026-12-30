@@ -1,7 +1,7 @@
 {
  "arquivo": "korvil-kai-pc.pyw",
  "celular": "../apk/telinha/",
- "notas": "Conteudo 211 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre/token: mensagem exata dele em qualquer chat de IA entra direto nas execucoes do Escrituario/widget como PEDIDO DO K-RIADOR (na hora primeiro, sem parar as outras), Escrituario refina com todas as chaves do cofre e posta no repositorio certo de cada IA; engrenagem do cofre reativa chaves/token uma vez para todas as IAs e para o Escrituario, propagando cifrado aos tres. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
+ "notas": "Conteudo 212 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder nada: tudo leve sempre pelo metodo K-ONVERTOR (compactando em binario sem perda, manifesto com sha256) + abertura instantanea do cache do aparelho, midia pesada (imagem, animacao, musica, video) so quando aparece ou toca, atualizacao so do pedaco que mudou (delta por hash). Fluxo PEDIDO DO K-RIADOR, widget, Vozes, menu e cofre intactos. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
  "plataforma": "computador-windows",
  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v102.zip.b64",
@@ -28,7 +28,7 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 211,
+ "conteudo_versionCode": 212,
  "exige_instalador_novo": false,
  "atualizacao_automatica": true,
  "exige_apk_novo": false

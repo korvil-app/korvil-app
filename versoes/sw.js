@@ -1,13 +1,16 @@
-/* KORVIL PWA V166: rede-primeiro sempre, sem travas de cache anterior.
-   Service worker novo assume na hora (skipWaiting + clients.claim),
-   caches antigos apagados, conteudo buscado com no-store furando o
-   cache HTTP; cache so como reserva offline. */
-var CACHE='korvil-pwa-v166';
-var ARQUIVOS=['./index.html','./app/celular.html','./app/computador.html','./painel.html','./manifest.webmanifest','./celular.webmanifest','./computador.webmanifest','./icon.svg','./ativacao.js'];
+/* KORVIL PWA conteudo 212: leve sempre, abertura instantanea.
+   Antes era rede-primeiro com no-store em tudo: cada abertura rebaixava
+   o index inteiro e travava. Agora: cache primeiro (abre na hora do
+   aparelho), rede atualiza por tras so o que mudou (delta), e a
+   conferencia de versao continua fresca no index (atualizacao.json
+   fora daqui). Com ?v=NNN na URL (atualizacao mandada pelo index),
+   busca da rede para pegar a versao nova na hora. Offline: cache. */
+var CACHE='korvil-pwa-v212';
+var ARQUIVOS=['./index.html','./app/celular.html','./app/computador.html','./painel.html','./manifest.webmanifest','./celular.webmanifest','./computador.webmanifest','./icon.svg','./ativacao.js','./leve/leve.js','./leve/manifest-leve.json','./escrituario/escrituario.js','./escrituario/remoto.js','./escrituario/fluxo-kriador.js'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
     return Promise.all(ARQUIVOS.map(function(u){
-      return fetch(u,{cache:'no-store'}).then(function(r){if(r.ok)return c.put(u,r);}).catch(function(){});
+      return fetch(u).then(function(r){if(r.ok)return c.put(u,r);}).catch(function(){});
     }));
   }).then(function(){return self.skipWaiting();}));
 });
@@ -25,17 +28,33 @@ self.addEventListener('message',function(e){
   }
   if(e.data==='korvil:assumir-agora')self.skipWaiting();
 });
+function guardar(req,resp){
+  if(resp&&resp.ok){
+    var copia=resp.clone();
+    caches.open(CACHE).then(function(c){c.put(req,copia);}).catch(function(){});
+  }
+  return resp;
+}
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
   var url=new URL(e.request.url);
   if(url.origin!==self.location.origin)return;
-  /* Rede-primeiro furando cache: nunca servir versao antiga online. */
-  e.respondWith(fetch(e.request,{cache:'no-store'}).then(function(r){
-    if(r.ok){var copia=r.clone();
-      caches.open(CACHE).then(function(c){c.put(e.request,copia);});}
-    return r;
-  }).catch(function(){
-    return caches.match(e.request,{ignoreSearch:true});
+  if(/atualizacao\.json$/.test(url.pathname)||/versao[^/]*\.json$/.test(url.pathname)){
+    e.respondWith(fetch(e.request,{cache:'no-store'}).catch(function(){
+      return caches.match(e.request,{ignoreSearch:true});
+    }));
+    return;
+  }
+  var forcado=url.searchParams.has('v');
+  if(forcado){
+    e.respondWith(fetch(e.request).then(function(r){return guardar(e.request,r);})
+      .catch(function(){return caches.match(e.request,{ignoreSearch:true});}));
+    return;
+  }
+  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(cache){
+    var rede=fetch(e.request).then(function(r){return guardar(e.request,r);})
+      .catch(function(){return cache;});
+    return cache||rede;
   }));
 });
 self.addEventListener('notificationclick',function(e){
