@@ -7,7 +7,7 @@
  "notas": "v219 volta ao menu lateral esquerdo das IAs em segundo plano pela seta da borda azul (v171/v172, 26 IAs, logos originais, rolagem, setinha a direita do menu aberto), tira o botao/funcao Agrupar ao lado da tesourinha nas recentes da v217, mantem correcoes v218 (Kai liga, nao fecha sozinho). Atualiza por cima do instalado, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "atualizacao_automatica": true,
  "apk_b64": "korvil-v219.apk.b64",
- "conteudo_versionCode": 219,
+ "conteudo_versionCode": 220,
  "nativo_versionCode": 219,
  "exige_apk_novo": true,
  "setup": "../../setup/setup.json",
