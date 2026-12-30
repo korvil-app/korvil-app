@@ -1138,8 +1138,8 @@
     });
   }
   function iniciar() {
-    carregar(BASE + "escrituario.js?v=213")
-      .then(function () { return carregar(BASE + "remoto.js?v=213"); })
+    carregar(BASE + "escrituario.js?v=214")
+      .then(function () { return carregar(BASE + "remoto.js?v=214"); })
       .then(function () {
         atualizarFaixa();
         setInterval(atualizarFaixa, 15000);

@@ -1,4 +1,4 @@
-/* KORVIL conteudo 213 — fluxo PEDIDO DO K-RIADOR, so por dentro.
+/* KORVIL conteudo 214 — fluxo PEDIDO DO K-RIADOR, so por dentro.
    Sem layout novo, sem caixa nova: o layout e o widget nativo que ja
    existem ficam exatamente como estao.
    Fluxo do dono: ele manda a mensagem no chat de qualquer IA dele
@@ -19,7 +19,7 @@
 (function (raiz) {
   "use strict";
   if (raiz.KorvilFluxoKriador) return;
-  var VERSAO = 213;
+  var VERSAO = 214;
   var CH_PEDIDOS = "korvil-pedidos";
   var CH_EXEC = "korvil:execucoes:v1";
   var CH_TOKEN = "korvil:escrituario:token-github:v1";
@@ -260,7 +260,7 @@
     });
   }
 
-  /* 213 tempo real: a fila remota (onde esta conta e as IAs postam
+  /* 214 tempo real: a fila remota (onde esta conta e as IAs postam
      o PEDIDO DO K-RIADOR) entra nas execucoes deste aparelho em
      segundos, com a mensagem exata e a tarefa, e aparece na faixa
      do widget/index que ja existe. Sem layout novo. Pedido

@@ -1,25 +1,25 @@
 {
  "nome": "KORVIL leve — manifesto K-ONVERTOR (compactando sempre, sem perda)",
- "versao": 213,
+ "versao": 214,
  "metodo": "K-ONVERTOR da Forja: manifesto com sha256 por arquivo, delta so do que mudou, original intacto",
  "abertura_antes_bytes": 866894,
  "arquivos": [
   {
    "caminho": "index.html",
-   "tamanho": 689367,
-   "sha256": "43cbf53ac9c54628c59e72e296a79487e9520ddea525c40906234bac093d5fc3",
-   "gzip": 305225
+   "tamanho": 689815,
+   "sha256": "eef2a1a94f85493082dd95c8ba41e4615c798a24e2f24f3756e4d7de55ce3ae9",
+   "gzip": 305353
   },
   {
    "caminho": "sw.js",
    "tamanho": 3139,
-   "sha256": "d5a9c272544799c669427ca4d3ec77a42d97ba511424b52889a3398151a753ee",
+   "sha256": "ce55d5cfa867aad8c0823bde721f92278fee33c288cffca90423a6302648f091",
    "gzip": 1191
   },
   {
    "caminho": "leve/leve.js",
    "tamanho": 4561,
-   "sha256": "a1d67a421e3c9e1c25e498aa69bf9ae3284ee9c6d53890d1d7784c60675c6e59",
+   "sha256": "e5c1da39940cb580f297392458428494b0a55e5ae8d8e0b12abdcc32423b84a4",
    "gzip": 1798
   },
   {
@@ -31,7 +31,7 @@
   {
    "caminho": "ativacao.js",
    "tamanho": 56238,
-   "sha256": "89f9cd66a1a566cb1746ee2389e53c424894b97d4a68a18d3902ed7e8e88a1cd",
+   "sha256": "893ded9ca51a12d71c82487297ca25aa7df8d884f239a0d6c04bc251f8db0533",
    "gzip": 16497
   },
   {
@@ -49,14 +49,14 @@
   {
    "caminho": "escrituario/fluxo-kriador.js",
    "tamanho": 22786,
-   "sha256": "02cb8110be6a3492bcd927c0e4fb523593719dbdab4d1cff8778da7c20874aa2",
+   "sha256": "037643519ebf5cfb67323e76b5c30270b6cfd80640001802e4d11291a48d69b7",
    "gzip": 7490
   },
   {
    "caminho": "atualizacao.json",
-   "tamanho": 9472,
-   "sha256": "f1bf5df748dc9825c8950a0a3e493d67651a469bc3413a3836dec16b3bc960af",
-   "gzip": 3242
+   "tamanho": 9340,
+   "sha256": "700c7fcee2e57ed8079caab829fba1856796dbbfdaf9dfdb9fc9a8e3d6881f3b",
+   "gzip": 3211
   }
  ]
 }

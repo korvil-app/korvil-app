@@ -17,6 +17,19 @@
     "Conteudo 213 postado em korvil-app/korvil-app: versoes/index.html, versoes/ativacao.js, versoes/escrituario/fluxo-kriador.js, versoes/sw.js, versoes/leve/, canais das tres juntas. Sem imagens/layout do exemplo."
    ],
    "em": "2026-12-30T07:49:09.175003Z"
+  },
+  {
+   "id": "kriador-214-agrupamento",
+   "nome": "PEDIDO DO K-RIADOR",
+   "mensagem": "Ele quer usar nativo no celular, com permissão pedida/ativada para ele. Ligue o agrupamento dentro do index/app sem mudar layout, para abrir e usar no celular; permissão nativa que só ele pode tocar, deixe pedindo na tela dele.",
+   "tarefa": "ligar funcoes/agrupamento/index.html dentro do index/app, abrir no celular pedindo permissao nativa sobreposicao",
+   "origem": "K-T.P",
+   "prioridade": "faz-agora",
+   "estado": "postado",
+   "relatorio": [
+    "Conteudo 214 postado: Agrupamento ligado no card existente do index, clique pede KorvilApp.pedirPermissao('sobreposicao') e abre ../funcoes/agrupamento/ dentro do app."
+   ],
+   "em": "2026-12-30T07:53:19.320739Z"
   }
  ],
  "aparelhos_chaves_publicas": {},

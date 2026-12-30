@@ -1,4 +1,4 @@
-/* KORVIL conteudo 213 — leve sempre, so por dentro, sem layout novo.
+/* KORVIL conteudo 214 — leve sempre, so por dentro, sem layout novo.
    Metodo do dono: K-ONVERTOR (Forja) compactando sempre em binario sem
    perda para guardar/transportar (manifesto com sha256 por arquivo,
    igual ao k-onvertor.py) + abertura leve: primeira tela primeiro,
@@ -8,8 +8,8 @@
    so a entrega fica leve. */
 (function(){
   'use strict';
-  if(window.__korvilLeve213)return; window.__korvilLeve213=1;
-  var VERSAO=213;
+  if(window.__korvilLeve214)return; window.__korvilLeve214=1;
+  var VERSAO=214;
 
   function ocioso(fn,espera){
     if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:espera||3000});
