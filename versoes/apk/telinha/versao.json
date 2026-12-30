@@ -7,7 +7,7 @@
  "notas": "Conteudo 196 nas tres juntas (celular, TV Box Escrituario, computador), por cima sem baixar/instalar/desinstalar e sem APK novo: fila remota de pedidos do Kai para a TV Box puxar sozinha, envelope cifrado da chave ativada pelo celular (token nunca em claro no repositorio), batimento de status da TV Box e estado dela em cima do widget Evolucoes. Mesmo numero nas tres: celular, TV Box e computador. Se o app estava travado/aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
  "atualizacao_automatica": true,
  "apk_b64": "korvil-v172.apk.b64",
- "conteudo_versionCode": 201,
+ "conteudo_versionCode": 202,
  "nativo_versionCode": 172,
  "exige_apk_novo": false,
  "setup": "../../setup/setup.json",

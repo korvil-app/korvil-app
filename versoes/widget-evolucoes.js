@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 201).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 202).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes201) return;
-  window.__korvilWidgetEvolucoes201 = true;
+  if (window.__korvilWidgetEvolucoes202) return;
+  window.__korvilWidgetEvolucoes202 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
@@ -30,7 +30,7 @@
     ["K.L", "logo-k-l.jpg", "#C084FC"], ["K-OMFOME", "logo-k-omfome.jpg", "#F9A8D4"],
     ["K-LONE", "logo-klone-original.svg", "#F2C29B"], ["K-O.D", "logo-kod.svg", "#F472B6"]
   ];
-  var REPO = {"ALFA": "alfa", "K-A.I": "kai", "K-B.D": "kbd", "K-O.R": "kor", "K-ONVERSA": "konversa", "K-EDITOR": "keditor", "SISTEMA K": "sistemak", "K-TP": "ktp", "K-AFORTUNADO": "kafortunado", "K-ALMA": "kalma", "S.O.K": "sok", "OMEGA": "omega", "FORJA": "forja", "K.L": "kloja", "K-OMFOME": "komfome", "K-LONE": "klone", "K-O.D": "kod"};
+  var REPO = {"KORVIL":"korvil-app","GENESIS":"genesis","K-ONECTOR":"kod","ESTRUTUARIO":"alfa","K-UANTUS":"kuantus","ARMAGEDOM":"armageddon","ESCRITUARIO":"alfa","APOCALIPSE":"apocalipse","K-ARA":"korvil-app","ALFA": "alfa", "K-A.I": "kai", "K-B.D": "kbd", "K-O.R": "kor", "K-ONVERSA": "konversa", "K-EDITOR": "keditor", "SISTEMA K": "sistemak", "K-TP": "ktp", "K-AFORTUNADO": "kafortunado", "K-ALMA": "kalma", "S.O.K": "sok", "OMEGA": "omega", "FORJA": "forja", "K.L": "kloja", "K-OMFOME": "komfome", "K-LONE": "klone", "K-O.D": "kod"};
   var FUNCAO = {"ALFA": "memoria e cerebro", "K-A.I": "arquiteto", "K-B.D": "dados e logica", "K-O.R": "olhos e camera", "K-ONVERSA": "boca e voz", "K-EDITOR": "maos e edicao", "SISTEMA K": "servicos", "K-TP": "treinamento", "K-AFORTUNADO": "financas", "K-ALMA": "saude", "S.O.K": "sistema", "OMEGA": "finaliza", "FORJA": "ferramentas", "K.L": "loja", "K-OMFOME": "comida", "K-LONE": "clona e recria", "K-O.D": "linguagem"};
   var BASE = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/";
   var registros = null; /* {slots:[], execucoes:[]} reais ou null */
@@ -56,7 +56,8 @@
   function carregarRegistros() {
     var agora = new Date();
     var caminho = caminhoHistorico(agora);
-    var buscas = IAS.map(function (ia) {
+    var todas = IAS.concat(Object.keys(REPO).filter(function(n){return !IAS.some(function(i){return i[0]===n;});}).map(function(n){return [n];}));
+    var buscas = todas.map(function (ia) {
       return buscarJson("https://raw.githubusercontent.com/korvil-app/" +
         REPO[ia[0]] + "/main/" + caminho).then(function (doc) {
         return { ia: ia[0], slots: (doc && Array.isArray(doc.slots)) ? doc.slots : [] };
@@ -114,23 +115,27 @@
   }
 
   var faixa = null;
+  /* 202 (mudanca do dono): sem fileira de IAs dentro do widget.
+     A porcentagem individual de cada IA vai nas IAs da barra
+     lateral esquerda (menu da seta esquerda, igual ao index),
+     avancando de 3 em 3 minutos, so de registro real. */
   function desenhar() {
-    if (!faixa) return;
-    faixa.innerHTML = IAS.map(function (ia) {
-      var pct = porcentagem(ia[0]);
-      var src = logoSrc(ia[1]);
-      var anel = pct === null ? "#1B2A3A"
-        : "conic-gradient(" + ia[2] + " " + (pct * 3.6) + "deg,#1B2A3A 0deg)";
-      return "<div style=\"flex:0 0 auto;text-align:center;width:64px\">" +
-        "<div style=\"width:52px;height:52px;margin:0 auto;border-radius:50%;padding:4px;background:" + anel + "\">" +
-        (src ? "<img src=\"" + src + "\" alt=\"Logo original " + ia[0] +
-          "\" style=\"width:100%;height:100%;border-radius:50%;object-fit:cover;display:block\">" : "") +
-        "</div><div style=\"font:700 10px system-ui;color:#eef4ff\">" + ia[0] +
-        (pct === null ? "" : " " + pct + "%") + "</div>" +
-        "<div style=\"font:600 9px system-ui;color:#c0c8d4\">" + (FUNCAO[ia[0]] || "") + "</div></div>";
-    }).join("");
+    document.querySelectorAll(".rail-item").forEach(function (item) {
+      var rotulo = item.querySelector(".lbl");
+      if (!rotulo) return;
+      var nome = rotulo.textContent.trim().toUpperCase();
+      var pct = porcentagem(nome);
+      var selo = item.querySelector(".korvil-pct-ia");
+      if (pct === null) { if (selo) selo.remove(); return; }
+      if (!selo) {
+        selo = document.createElement("div");
+        selo.className = "korvil-pct-ia";
+        selo.style.cssText = "font:800 11px system-ui;color:#00f5d4;text-align:center";
+        item.appendChild(selo);
+      }
+      selo.textContent = pct + "%";
+    });
   }
-
   function abrirLista() {
     var antiga = document.getElementById("korvilWidgetLista");
     if (antiga) { antiga.remove(); return; }
@@ -204,18 +209,11 @@
       "border:1px solid rgba(0,229,255,.4);border-radius:18px;padding:10px 12px;cursor:pointer";
     cabecalho = document.createElement("div");
     caixa.appendChild(cabecalho);
-    faixa = document.createElement("div");
-    faixa.style.cssText = "display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:6px";
-    caixa.appendChild(faixa);
     caixa.addEventListener("click", abrirLista);
     document.body.appendChild(caixa);
     desenharCabecalho(); desenhar();
     setInterval(function () {
-      desenharCabecalho();
-      if (!faixa || faixa.scrollWidth <= faixa.clientWidth) return;
-      faixa.scrollLeft += 70;
-      if (faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 4)
-        faixa.scrollLeft = 0;
+      desenharCabecalho(); desenhar();
     }, 2000);
   }
   function iniciar() {
