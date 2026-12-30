@@ -1096,8 +1096,7 @@ public class PermissoesActivity extends Activity {
     private void ligarEscuta() {
         Intent servico = new Intent(this, OverlayService.class);
         servico.setAction(OverlayService.ACAO_VOZ);
-        if (Build.VERSION.SDK_INT >= 26) startForegroundService(servico);
-        else startService(servico);
+        try { if (Build.VERSION.SDK_INT >= 26) startForegroundService(servico); else startService(servico); } catch (Exception ignorado) { }
         if (Settings.canDrawOverlays(this)) {
             Intent bolha = new Intent(this, OverlayService.class);
             bolha.setAction(OverlayService.ACAO_BOLHA);

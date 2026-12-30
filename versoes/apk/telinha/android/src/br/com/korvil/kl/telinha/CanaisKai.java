@@ -30,6 +30,8 @@ final class CanaisKai {
 
         criar(nm, "kai", "K-A.I",
                 "K-A.I ligado, ouvindo o nome dele e com a bolinha flutuante.");
+        criar(nm, "kai_resumo", "K-A.I respostas resumidas",
+                "Respostas do Kai resumidas, sem voz.");
         criar(nm, "tela", "K-A.I vendo a tela",
                 "Aviso enquanto o K-A.I está vendo tua tela ao vivo.");
 

@@ -178,11 +178,12 @@ public class OverlayService extends Service {
         // camera, sem bordas, sem evolucao). So o
         // botao do corvo religa, voltando tudo como configurado.
         if (!Automacoes.tileTopoLigado(this)) {
-            // V151 TRAVA: corvo desligado = servico nem fica de pe.
+            // Corvo desligado: NAO matar aqui. O onCreate roda antes
+            // do onStartCommand; matar aqui impedia o proprio botao
+            // do topo (ACAO_POPUP) de ligar o Kai (servico morria
+            // logo apos ligar). Quem decide e o onStartCommand:
+            // ACAO_POPUP liga, qualquer outra acao para o servico.
             rodando = false;
-            CameraSempre.desligar();
-            stopForeground(true);
-            stopSelf();
             return;
         }
         iniciarFuncionamento();
@@ -272,11 +273,13 @@ public class OverlayService extends Service {
             try {
                 startForeground(1, n, tipo);
             } catch (Exception e) {
-                startForeground(1, n,
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+                try {
+                    startForeground(1, n,
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+                } catch (Exception ignorado) { }
             }
         } else {
-            startForeground(1, n);
+            try { startForeground(1, n); } catch (Exception ignorado) { }
         }
     }
 

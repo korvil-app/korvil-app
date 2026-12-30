@@ -13,7 +13,7 @@
   "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
   "celular_versao_json": "versoes/apk/telinha/versao.json",
   "computador_versao_json": "versoes/computador/versao-computador.json",
-  "versionCode_sincronizado": 217
+  "versionCode_sincronizado": 218
  },
  "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
  "setup": "../setup/setup.json",
@@ -28,7 +28,7 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 217,
+ "conteudo_versionCode": 218,
  "exige_instalador_novo": false,
  "atualizacao_automatica": true,
  "exige_apk_novo": false

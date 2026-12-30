@@ -937,8 +937,7 @@ public class MainActivity extends Activity {
     }
 
     private void iniciarServico(Intent i) {
-        if (Build.VERSION.SDK_INT >= 26) startForegroundService(i);
-        else startService(i);
+        try { if (Build.VERSION.SDK_INT >= 26) startForegroundService(i); else startService(i); } catch (Exception ignorado) { }
     }
 
 

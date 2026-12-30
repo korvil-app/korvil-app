@@ -130,10 +130,12 @@ public class TelaService extends Service {
         Notification n = new Notification.Builder(this, "tela")
                 .setContentTitle("K-A.I do KORVIL").setContentText("K-A.I está vendo tua tela ao vivo.")
                 .setSmallIcon(android.R.drawable.ic_menu_view).setOngoing(true).build();
-        if (Build.VERSION.SDK_INT >= 29)
-            startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
-        else startForeground(2, n);
-
+        try {
+            if (Build.VERSION.SDK_INT >= 29)
+                startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+            else startForeground(2, n);
+        } catch (Exception ignorado) { }
+        if (intent == null) { stopSelf(); return START_NOT_STICKY; }
         int codigo = intent.getIntExtra("codigo", 0);
         Intent dados = intent.getParcelableExtra("dados");
         MediaProjectionManager mpm =

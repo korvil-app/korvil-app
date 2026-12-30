@@ -2,14 +2,14 @@
  "atualizacao_json": "../atualizacao.json",
  "atualizado_em": "2026-12-29",
  "celular": {
-  "apk": "korvil-v217.apk.b64",
-  "apk_b64": "korvil-v217.apk.b64",
+  "apk": "korvil-v218.apk.b64",
+  "apk_b64": "korvil-v218.apk.b64",
   "versao_json": "../apk/telinha/versao.json",
-  "versionCode": 217,
-  "sha256_apk": "5a28cd9baf39ec793162aad63c7dbdd17e0826c9cb98f26acbd10e23c1f02201",
-  "versionName": "21.7-korvil",
+  "versionCode": 218,
+  "sha256_apk": "df6aa5c2c6066cf611fd1788fd3077743dd2f8406e12428babeb9d098bd93f48",
+  "versionName": "21.8-korvil",
   "exige_apk_novo": true,
-  "conteudo_versionCode": 217
+  "conteudo_versionCode": 218
  },
  "computador": {
   "versao_json": "../computador/versao-computador.json",
@@ -27,13 +27,13 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 217
+  "conteudo_versionCode": 218
  },
  "nome": "KORVIL Setup",
  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
- "versionCode": 217,
- "versionName": "21.7-korvil",
- "conteudo_versionCode": 217,
+ "versionCode": 218,
+ "versionName": "21.8-korvil",
+ "conteudo_versionCode": 218,
  "exige_apk_novo": true,
  "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde.",
  "notas": "Conteudo 215 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre: PEDIDO DO K-RIADOR em tempo real no index/widget (mensagem exata + tarefa, fila a cada 15s), Escrituario executa sozinho e posta direto com token/APIs do cofre; Agrupamento de aplicativos ligado dentro do index para abrir e usar no celular, pedindo a permissao nativa de aparecer sobre outros aplicativos na tela dele ao abrir. Leve sempre, sem travar nos 70%.",
