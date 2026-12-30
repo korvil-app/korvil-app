@@ -743,7 +743,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
 .kai-api-status.on .dot{background:#10c98d;box-shadow:0 0 8px #10c98d}
 .kai-api-status small{color:var(--muted);font-weight:600}
 </style>
-  <style id="korvil-rail-rolagem-dono">.rail-list{overflow-y:scroll!important;overflow-x:hidden!important;height:100%!important;max-height:100%!important;touch-action:none!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}.rail-list::-webkit-scrollbar{width:0!important;display:none!important}.rail-item{touch-action:none!important}#railBar{position:absolute;right:0;top:0;bottom:0;width:10px;z-index:47;touch-action:none}#railBarThumb{position:absolute;right:1px;width:6px;border-radius:3px;background:#22c8f2;touch-action:none;cursor:grab}#railBarThumb:active{cursor:grabbing}</style>
+  <style id="korvil-rail-rolagem-dono">.rail-list{overflow-y:scroll!important;overflow-x:hidden!important;height:100%!important;max-height:100%!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}.rail-list::-webkit-scrollbar{width:8px!important;display:block!important}.rail-list::-webkit-scrollbar-thumb{background:#22c8f2!important;border-radius:4px}.rail-item{touch-action:pan-y!important}</style>
 </head>
   <body>
     <div class="board">
@@ -1573,56 +1573,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
          (gesto no script, mais abaixo). syncRailBar fica vazia só
          porque os outros trechos ainda a chamam. */
       var railList = document.getElementById('railList');
-      /* Barrinha propria na borda direita do menu: acompanha a rolagem
-         e arrastar ela rola a lista. touch-action:none nos itens e na
-         barrinha: sem isso o WebView toma o gesto vertical, dispara
-         pointercancel e a rolagem manual morre (era o defeito). */
-      var railBar = document.createElement('div'); railBar.id = 'railBar';
-      railBar.setAttribute('aria-hidden','true');
-      var railBarThumb = document.createElement('div'); railBarThumb.id = 'railBarThumb';
-      railBar.appendChild(railBarThumb);
-      railList.parentNode.appendChild(railBar);
-      function syncRailBar(){
-        var h = railList.clientHeight, total = railList.scrollHeight;
-        if(!h || total <= h){ railBar.style.display = 'none'; return; }
-        railBar.style.display = 'block';
-        var th = Math.max(36, Math.round(h * h / total));
-        var maxTop = h - th;
-        var top = Math.round(maxTop * railList.scrollTop / (total - h));
-        railBarThumb.style.height = th + 'px';
-        railBarThumb.style.top = top + 'px';
-      }
-      railList.addEventListener('scroll', syncRailBar, {passive:true});
-      window.addEventListener('resize', syncRailBar);
-      (function(){
-        var dragBar = null;
-        railBar.addEventListener('pointerdown', function(e){
-          e.preventDefault(); e.stopPropagation();
-          var rect = railBar.getBoundingClientRect();
-          var th = railBarThumb.offsetHeight;
-          var y = e.clientY - rect.top;
-          var top = railBarThumb.offsetTop;
-          if(y < top || y > top + th){
-            /* tocou na trilha: pula para ali e ja segue arrastando */
-            var alvo = Math.min(Math.max(y - th/2, 0), rect.height - th);
-            railList.scrollTop = (railList.scrollHeight - railList.clientHeight) * alvo / Math.max(1, rect.height - th);
-            top = railBarThumb.offsetTop;
-          }
-          dragBar = {id:e.pointerId, dy:(e.clientY - rect.top) - top, rect:rect, th:th};
-          try{ railBar.setPointerCapture(e.pointerId); }catch(err){}
-        });
-        railBar.addEventListener('pointermove', function(e){
-          if(!dragBar || e.pointerId !== dragBar.id) return;
-          e.preventDefault(); e.stopPropagation();
-          var maxTop = dragBar.rect.height - dragBar.th;
-          var top = Math.min(Math.max((e.clientY - dragBar.rect.top) - dragBar.dy, 0), maxTop);
-          railList.scrollTop = (railList.scrollHeight - railList.clientHeight) * top / Math.max(1, maxTop);
-        }, {passive:false});
-        function soltaBar(e){ if(dragBar && e.pointerId === dragBar.id) dragBar = null; }
-        railBar.addEventListener('pointerup', soltaBar);
-        railBar.addEventListener('pointercancel', soltaBar);
-      })();
-      requestAnimationFrame(syncRailBar);
+      function syncRailBar(){}
       ensureBodyIcons();
       syncBodyNames();
       railList.addEventListener('scroll', function(){
@@ -5116,7 +5067,7 @@ function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="bu
 document.addEventListener('click',function(e){if(!e.isTrusted&&!window.__korvilComandoVozAtivo&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 })();</script>
-<script src="./cg-cll.js?v=1732"></script>
+<script src="./cg-cll.js?v=1733"></script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -6282,9 +6233,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script src="cofre.js?v=205"></script>
-<script src="widget-evolucoes.js?v=205"></script>
-<script src="ativacao.js?v=205"></script>
+<script src="ativacao.js?v=192"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
@@ -6471,7 +6420,7 @@ html.korvil-celular #kaiPanel{left:8px!important;right:8px!important;width:auto!
 #kaiMsgs{min-height:0!important}
 .kai-form{flex:none!important}
 html.korvil-celular #kaiInput{font-size:16px!important}
-/* 199: chavinha das APIs e engrenagem visiveis (pedido do dono) */
+html.korvil-celular #kaiApiBar,html.korvil-celular #kaiCfg,html.korvil-celular #kaiCfgBtn{display:none!important}
 #korvilMenuIa button{background:#151a1f!important;color:#e8f6fb!important;margin-top:6px!important}
 </style>
 <script>
@@ -6524,7 +6473,7 @@ setTimeout(aplicar,350);setTimeout(aplicar,1600);
      sobrescreve: deteccao por largura (PC com toque nao vira celular)
      + posicao forcada no elemento. Sem mostrar o que ele nao pediu. -->
 <style>
-/* 199: chavinha das APIs e engrenagem visiveis (pedido do dono) */
+#kaiApiBar,#kaiCfg,#kaiCfgBtn{display:none!important}
 </style>
 <script>
 (function(){
