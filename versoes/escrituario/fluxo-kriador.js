@@ -1,4 +1,4 @@
-/* KORVIL conteudo 211 — fluxo PEDIDO DO K-RIADOR, so por dentro.
+/* KORVIL conteudo 213 — fluxo PEDIDO DO K-RIADOR, so por dentro.
    Sem layout novo, sem caixa nova: o layout e o widget nativo que ja
    existem ficam exatamente como estao.
    Fluxo do dono: ele manda a mensagem no chat de qualquer IA dele
@@ -19,7 +19,7 @@
 (function (raiz) {
   "use strict";
   if (raiz.KorvilFluxoKriador) return;
-  var VERSAO = 211;
+  var VERSAO = 213;
   var CH_PEDIDOS = "korvil-pedidos";
   var CH_EXEC = "korvil:execucoes:v1";
   var CH_TOKEN = "korvil:escrituario:token-github:v1";
@@ -83,7 +83,8 @@
     if (!Array.isArray(pedidos)) pedidos = [];
     pedidos = pedidos.filter(function (x) { return x.id !== item.id; });
     pedidos.unshift({ id: item.id, titulo: "PEDIDO DO K-RIADOR", texto: item.texto,
-      prioridade: item.prioridade === "faz-agora", estado: item.estado, quando: item.quando });
+      prioridade: item.prioridade === "faz-agora", estado: item.estado, quando: item.quando,
+      tarefa: item.tarefa || "", relatorio: item.relatorio || [] });
     gravar(CH_PEDIDOS, JSON.stringify(pedidos.slice(0, 100)));
     return item;
   }
@@ -258,6 +259,114 @@
       return { enviado: false, motivo: e.message };
     });
   }
+
+  /* 213 tempo real: a fila remota (onde esta conta e as IAs postam
+     o PEDIDO DO K-RIADOR) entra nas execucoes deste aparelho em
+     segundos, com a mensagem exata e a tarefa, e aparece na faixa
+     do widget/index que ja existe. Sem layout novo. Pedido
+     aguardando sem batimento recente do Escrituario fisico:
+     este aparelho (celular/computador) reivindica na fila e
+     executa/postar direto com o token e as APIs do cofre dele,
+     devolvendo o estado real para a fila. Com batimento recente,
+     quem executa e o Escrituario fisico, sozinho. */
+  var sincronizando=false;
+  function tarefaDe(pacote){
+    var d=(pacote&&pacote.destinos)||[];
+    if(d.length) return d.map(function(x){return x.repo+"/"+x.caminho;}).join(", ");
+    return (pacote&&(pacote.tarefa||pacote.nome))||"executar o pedido";
+  }
+  function pintarFaixa(item){
+    if(typeof document==="undefined"||!item) return;
+    var el=document.getElementById("korvilTvBoxEstado");
+    if(el){
+      el.textContent="PEDIDO DO K-RIADOR • "+item.estado+" • "+item.texto;
+      el.title="PEDIDO DO K-RIADOR\n"+item.texto+"\nTarefa: "+(item.tarefa||"")+
+        ((item.relatorio&&item.relatorio.length)?"\n"+item.relatorio.join("\n"):"");
+    }
+    try{
+      var ponte=raiz.KorvilApp||raiz.KorvilTelinha||raiz.Android;
+      if(ponte)["atualizarWidget","atualizarEvolucoes","notificarExecucao","mostrarExecucao"].forEach(function(m){
+        if(typeof ponte[m]==="function") ponte[m](JSON.stringify(item));
+      });
+    }catch(e){}
+    try{ raiz.dispatchEvent(new CustomEvent("korvil:execucao",{detail:item})); }catch(e){}
+  }
+  function mesclar(fila){
+    var itens=[];
+    (fila.pedidos||[]).forEach(function(p){
+      var pacote=p.pacote||{};
+      itens.push({id:p.id,titulo:"PEDIDO DO K-RIADOR",
+        texto:pacote.mensagem||pacote.nome||p.id,tarefa:tarefaDe(pacote),
+        origem:pacote.origem||"",prioridade:p.prioridade||"normal",
+        estado:p.estado==="aguardando-tvbox"?"executando":(p.estado||"executando"),
+        relatorio:p.relatorio||[],quando:Date.parse(p.enviado_em||"")||Date.now()});
+    });
+    (fila.execucoes||[]).forEach(function(e){
+      itens.push({id:e.id,titulo:"PEDIDO DO K-RIADOR",
+        texto:e.mensagem||e.nome||e.id,tarefa:e.tarefa||"",
+        origem:e.origem||"",prioridade:e.prioridade||"normal",
+        estado:e.estado||"concluido",relatorio:e.relatorio||[],
+        quando:Date.parse(e.em||"")||Date.now()});
+    });
+    itens.sort(function(a,b){return b.quando-a.quando;});
+    itens.slice().reverse().forEach(function(i){registrarExecucao(i);});
+    if(itens.length) pintarFaixa(itens[0]);
+    return itens;
+  }
+  function reivindicarEExecutar(pedido,fila){
+    var R=raiz.KorvilEscrituarioRemoto;
+    if(!R||!R.atualizarFilaRemota) return Promise.resolve(null);
+    return tokenDoCofre().then(function(token){
+      if(!token) return null;
+      var meu=(R.aparelhoAtual&&R.aparelhoAtual())||"celular";
+      return R.atualizarFilaRemota(token,"Escrituário: "+meu+" executando PEDIDO DO K-RIADOR",function(f){
+        var alvo=null;
+        f.pedidos.forEach(function(p){ if(p.id===pedido.id&&p.estado==="aguardando-tvbox"){p.estado="executando";alvo=p;} });
+        return alvo?{reivindicado:true}:{semEscrita:true,reivindicado:false};
+      }).then(function(r){
+        if(!r||!r.reivindicado) return null;
+        var pacote=pedido.pacote||{};
+        var item={id:pedido.id,texto:pacote.mensagem||"",origem:pacote.origem||"",
+          prioridade:pedido.prioridade||"normal",estado:"executando",quando:Date.now()};
+        var trabalho;
+        if(pacote.destinos&&pacote.destinos.length&&raiz.KorvilEscrituario&&KorvilEscrituario.receber)
+          trabalho=KorvilEscrituario.receber(pacote,{prioridade:item.prioridade})
+            .then(function(x){return {estado:x.estado==="postado"?"postado":x.estado,relatorio:x.relatorio||[]};});
+        else trabalho=executar(item).then(function(x){
+          return {estado:(x&&(x.postadoDireto||x.estado==="postado"))?"postado":"na-fila",
+            relatorio:[(x&&x.motivo)||"executado pelo fluxo"]};});
+        return trabalho.then(function(res){
+          atualizarExecucao(pedido.id,res.estado,res.relatorio);
+          return R.atualizarFilaRemota(token,"Escrituário: PEDIDO DO K-RIADOR "+res.estado,function(f){
+            f.pedidos.forEach(function(p){ if(p.id===pedido.id){p.estado=res.estado;p.relatorio=res.relatorio;p.executado_em=new Date().toISOString();} });
+            f.execucoes.push({id:pedido.id,nome:"PEDIDO DO K-RIADOR",mensagem:item.texto,
+              tarefa:tarefaDe(pacote),prioridade:item.prioridade,estado:res.estado,
+              relatorio:res.relatorio,em:new Date().toISOString()});
+            f.execucoes=f.execucoes.slice(-50);
+            return {estado:res.estado};
+          }).catch(function(){return res;});
+        });
+      }).catch(function(){return null;});
+    });
+  }
+  function sincronizarFilaRemota(){
+    var R=raiz.KorvilEscrituarioRemoto;
+    if(!R||!R.lerFilaRemota||sincronizando) return Promise.resolve(null);
+    if(typeof document!=="undefined"&&document.hidden) return Promise.resolve(null);
+    sincronizando=true;
+    return R.lerFilaRemota().then(function(atual){
+      var fila=atual.fila; mesclar(fila);
+      var b=fila.batimento_tvbox;
+      var recente=b&&b.em&&(Date.now()-Date.parse(b.em)<20*60*1000);
+      var eu=(R.aparelhoAtual&&R.aparelhoAtual())||"celular";
+      if(recente||eu==="escrituario") return fila;
+      var pendentes=(fila.pedidos||[]).filter(function(p){return p.estado==="aguardando-tvbox";});
+      var cadeia=Promise.resolve();
+      pendentes.forEach(function(p){ cadeia=cadeia.then(function(){return reivindicarEExecutar(p,fila);}); });
+      return cadeia.then(function(){return fila;});
+    }).catch(function(){return null;})
+      .then(function(r){sincronizando=false;return r;});
+  }
   /* Entrada unica: mensagem exata dele, de qualquer chat de IA. */
   function receberMensagem(texto, origem) {
     texto = String(texto || "");
@@ -307,10 +416,16 @@
       var R = raiz.KorvilEscrituarioRemoto;
       if (R && R.agenteAparelho) R.agenteAparelho().catch(function () {});
     }, 3 * 60 * 1000);
+    sincronizarFilaRemota();
+    setInterval(sincronizarFilaRemota, 15000);
+    document.addEventListener("visibilitychange", sincronizarFilaRemota);
+    raiz.addEventListener("focus", sincronizarFilaRemota);
+    raiz.addEventListener("online", sincronizarFilaRemota);
   }
   raiz.KorvilFluxoKriador = { versao: VERSAO, receberMensagem: receberMensagem,
     reativarCofre: reativarCofre, tokenDoCofre: tokenDoCofre,
-    execucoes: function () { return lerJson(CH_EXEC, []); }, rotaDe: rotaDe };
+    execucoes: function () { return lerJson(CH_EXEC, []); }, rotaDe: rotaDe,
+    sincronizarFilaRemota: sincronizarFilaRemota };
   if (typeof module !== "undefined" && module.exports)
     module.exports = raiz.KorvilFluxoKriador;
 })(typeof window !== "undefined" ? window : globalThis);

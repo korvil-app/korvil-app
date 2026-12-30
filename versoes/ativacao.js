@@ -1116,8 +1116,17 @@
       var extra = e.pedidos_aguardando ? " • " + e.pedidos_aguardando + " pedido(s) na fila" : "";
       if (e.pedidos_prioridade) extra += " • " + e.pedidos_prioridade + " faz agora";
       var ultima = e.execucoes && e.execucoes[0];
-      if (ultima && !e.executando) extra += " • última execução: " + ultima.estado;
-      el.textContent = e.texto + extra;
+      var local = null;
+      try { local = (JSON.parse(localStorage.getItem("korvil:execucoes:v1") || "[]") || [])[0]; } catch (err) {}
+      if (local && local.texto) {
+        el.textContent = "PEDIDO DO K-RIADOR • " + local.estado + " • " + local.texto;
+        el.title = "PEDIDO DO K-RIADOR\n" + local.texto +
+          (local.tarefa ? "\nTarefa: " + local.tarefa : "") +
+          ((local.relatorio && local.relatorio.length) ? "\n" + local.relatorio.join("\n") : "");
+      } else {
+        if (ultima && !e.executando) extra += " • última execução: " + ultima.estado;
+        el.textContent = e.texto + extra;
+      }
       el.title = "Escrituário físico. " + (e.motivo_rota || "");
       el.style.borderColor = (e.ligada && e.online) ? "rgba(93,255,157,.7)" : "rgba(255,215,93,.7)";
     }).catch(function () {
@@ -1129,11 +1138,11 @@
     });
   }
   function iniciar() {
-    carregar(BASE + "escrituario.js?v=205")
-      .then(function () { return carregar(BASE + "remoto.js?v=205"); })
+    carregar(BASE + "escrituario.js?v=213")
+      .then(function () { return carregar(BASE + "remoto.js?v=213"); })
       .then(function () {
         atualizarFaixa();
-        setInterval(atualizarFaixa, 60000);
+        setInterval(atualizarFaixa, 15000);
         var R = window.KorvilEscrituarioRemoto;
         if (!R) return;
         /* Voltou a internet: junta offline + online e envia tudo

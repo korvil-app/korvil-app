@@ -4,7 +4,21 @@
  "tvbox_chave_publica": null,
  "envelope_chave": null,
  "batimento_tvbox": null,
- "execucoes": [],
+ "execucoes": [
+  {
+   "id": "kriador-213-tempo-real",
+   "nome": "PEDIDO DO K-RIADOR",
+   "mensagem": "Já falei não é para não é para não é para usar essas imagens que você usou aí certinho. Não mudar nada. É só para você fazer funcionar. Eu já falei que eu vou mandar as mensagens para você aqui igual estou fazendo agora. Aí eu quero que você faça. Eu quero que você envie diretamente para o escritório para aparecer. As execuções quando em tempo real. Lá no índice da tela do celular nativo do meu celular.",
+   "tarefa": "postar o fluxo real: mensagem desta conta direto ao Escrituário, execuções em tempo real no index/widget, Escrituário executa sozinho e posta direto no repositório certo com token/APIs do cofre",
+   "origem": "K-T.P",
+   "prioridade": "faz-agora",
+   "estado": "postado",
+   "relatorio": [
+    "Conteudo 213 postado em korvil-app/korvil-app: versoes/index.html, versoes/ativacao.js, versoes/escrituario/fluxo-kriador.js, versoes/sw.js, versoes/leve/, canais das tres juntas. Sem imagens/layout do exemplo."
+   ],
+   "em": "2026-12-30T07:49:09.175003Z"
+  }
+ ],
  "aparelhos_chaves_publicas": {},
  "envelopes": [],
  "aparelhos_confirmados": {}

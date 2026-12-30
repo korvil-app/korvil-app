@@ -1,7 +1,7 @@
 {
  "arquivo": "korvil-kai-pc.pyw",
  "celular": "../apk/telinha/",
- "notas": "Conteudo 212 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder nada: tudo leve sempre pelo metodo K-ONVERTOR (compactando em binario sem perda, manifesto com sha256) + abertura instantanea do cache do aparelho, midia pesada (imagem, animacao, musica, video) so quando aparece ou toca, atualizacao so do pedaco que mudou (delta por hash). Fluxo PEDIDO DO K-RIADOR, widget, Vozes, menu e cofre intactos. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
+ "notas": "Conteudo 213 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre: PEDIDO DO K-RIADOR em tempo real no index/widget (mensagem exata + tarefa de execucao, fila remota conferida a cada 15s com a tela aberta), Escrituario executa sozinho e posta direto no repositorio certo com token/APIs do cofre do aparelho (todos autorizados pelo dono, valores nunca em chat/repo); sem batimento recente dele, celular/computador reivindica e posta direto. Leve sempre, sem travar nos 70%. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
  "plataforma": "computador-windows",
  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
  "url_zip": "https://korvil-app.github.io/korvil-app/versoes/computador/korvil-kai-computador-v102.zip.b64",
@@ -28,7 +28,7 @@
   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
  },
- "conteudo_versionCode": 212,
+ "conteudo_versionCode": 213,
  "exige_instalador_novo": false,
  "atualizacao_automatica": true,
  "exige_apk_novo": false

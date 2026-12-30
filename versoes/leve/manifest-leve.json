@@ -1,26 +1,26 @@
 {
  "nome": "KORVIL leve — manifesto K-ONVERTOR (compactando sempre, sem perda)",
- "versao": 212,
+ "versao": 213,
  "metodo": "K-ONVERTOR da Forja: manifesto com sha256 por arquivo, delta so do que mudou, original intacto",
  "abertura_antes_bytes": 866894,
  "arquivos": [
   {
    "caminho": "index.html",
-   "tamanho": 689308,
-   "sha256": "dfcfc8a35bc5e8b1fdd646d3526331354f303b13288c07120542a5222d8c6b45",
-   "gzip": 305186
+   "tamanho": 689367,
+   "sha256": "43cbf53ac9c54628c59e72e296a79487e9520ddea525c40906234bac093d5fc3",
+   "gzip": 305225
   },
   {
    "caminho": "sw.js",
    "tamanho": 3139,
-   "sha256": "06b8dee742105a88bab5f9d24a24748bf5f54ee24b4f8267eed4f01f67b56967",
-   "gzip": 1190
+   "sha256": "d5a9c272544799c669427ca4d3ec77a42d97ba511424b52889a3398151a753ee",
+   "gzip": 1191
   },
   {
    "caminho": "leve/leve.js",
    "tamanho": 4561,
-   "sha256": "99506f07634b6d0d2f88f265dd81e669690a89cfba782340554a9be69a7ee94e",
-   "gzip": 1797
+   "sha256": "a1d67a421e3c9e1c25e498aa69bf9ae3284ee9c6d53890d1d7784c60675c6e59",
+   "gzip": 1798
   },
   {
    "caminho": "telinha-kai.js",
@@ -30,9 +30,9 @@
   },
   {
    "caminho": "ativacao.js",
-   "tamanho": 55731,
-   "sha256": "bdfbdf1055f60745fe4929ec5602331f0a33cf20a101b39528c88a7083e6f814",
-   "gzip": 16341
+   "tamanho": 56238,
+   "sha256": "89f9cd66a1a566cb1746ee2389e53c424894b97d4a68a18d3902ed7e8e88a1cd",
+   "gzip": 16497
   },
   {
    "caminho": "escrituario/escrituario.js",
@@ -48,15 +48,15 @@
   },
   {
    "caminho": "escrituario/fluxo-kriador.js",
-   "tamanho": 16529,
-   "sha256": "1a6807587576ce23e63d5193154d10980c75aac804e68e1812870ffe88461ed4",
-   "gzip": 5803
+   "tamanho": 22786,
+   "sha256": "02cb8110be6a3492bcd927c0e4fb523593719dbdab4d1cff8778da7c20874aa2",
+   "gzip": 7490
   },
   {
    "caminho": "atualizacao.json",
-   "tamanho": 9391,
-   "sha256": "9405e89c9c55366efdf09191206b816b4699f80b9a30bf17fb9d12158a8c6aaa",
-   "gzip": 3239
+   "tamanho": 9472,
+   "sha256": "f1bf5df748dc9825c8950a0a3e493d67651a469bc3413a3836dec16b3bc960af",
+   "gzip": 3242
   }
  ]
 }

@@ -1,11 +1,11 @@
-/* KORVIL PWA conteudo 212: leve sempre, abertura instantanea.
+/* KORVIL PWA conteudo 213: leve sempre, abertura instantanea.
    Antes era rede-primeiro com no-store em tudo: cada abertura rebaixava
    o index inteiro e travava. Agora: cache primeiro (abre na hora do
    aparelho), rede atualiza por tras so o que mudou (delta), e a
    conferencia de versao continua fresca no index (atualizacao.json
    fora daqui). Com ?v=NNN na URL (atualizacao mandada pelo index),
    busca da rede para pegar a versao nova na hora. Offline: cache. */
-var CACHE='korvil-pwa-v212';
+var CACHE='korvil-pwa-v213';
 var ARQUIVOS=['./index.html','./app/celular.html','./app/computador.html','./painel.html','./manifest.webmanifest','./celular.webmanifest','./computador.webmanifest','./icon.svg','./ativacao.js','./leve/leve.js','./leve/manifest-leve.json','./escrituario/escrituario.js','./escrituario/remoto.js','./escrituario/fluxo-kriador.js'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
