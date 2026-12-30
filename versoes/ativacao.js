@@ -915,3 +915,63 @@
   } catch (e) {}
   window.KorvilBox = { montar: vigiar, endereco: salvo };
 })();
+
+/* KORVIL — Configuracoes especiais: Vozes das IAs (K-ONVERSA).
+   A funcao mora so na K-ONVERSA (repo konversa, vozes/vozes-das-ias/);
+   aqui fica so a entrada: o botao do modelo de voz abre a telinha dela
+   dentro do aplicativo ja instalado, atualizando por cima pelo
+   conteudo, sem baixar/instalar nada. A configuracao salva na telinha
+   e a fonte que o motor vozes/vozes.js da K-ONVERSA le ao falar. */
+(function () {
+  "use strict";
+  if (window.__korvilVozesDasIas) return;
+  window.__korvilVozesDasIas = true;
+  var URL_TELINHA = "https://korvil-app.github.io/konversa/vozes/vozes-das-ias/";
+
+  function abrirTelinha() {
+    var antiga = document.getElementById("korvilVozesDasIasTela");
+    if (antiga) antiga.remove();
+    var tela = document.createElement("div");
+    tela.id = "korvilVozesDasIasTela";
+    tela.style.cssText = "position:fixed;inset:0;z-index:99999;background:#050b14;display:flex;flex-direction:column";
+    tela.innerHTML =
+      "<div style=\"display:flex;align-items:center;gap:10px;padding:10px 12px;" +
+      "border-bottom:2px solid #00e5ff;color:#eef4ff;font:700 16px system-ui\">" +
+      "<button type=\"button\" id=\"korvilVozesDasIasFechar\" style=\"border:1px solid #00e5ff;" +
+      "background:#02182e;color:#eef4ff;border-radius:999px;padding:10px 16px;font:700 15px system-ui\">Voltar</button>" +
+      "<span>Configurações especiais — Vozes das IAs</span></div>" +
+      "<iframe title=\"Vozes das IAs — K-ONVERSA\" src=\"" + URL_TELINHA + "\" " +
+      "style=\"flex:1;width:100%;border:0;background:#050b14\"></iframe>";
+    document.body.appendChild(tela);
+    tela.querySelector("#korvilVozesDasIasFechar").addEventListener("click", function () {
+      tela.remove();
+    });
+  }
+
+  function montar(painel) {
+    if (!painel || document.getElementById("korvilVozesDasIasCard")) return;
+    var card = document.createElement("div");
+    card.className = "card"; card.id = "korvilVozesDasIasCard";
+    card.innerHTML =
+      "<h3>Configurações especiais — Vozes das IAs</h3>" +
+      "<div class=\"sub\">Modelo de voz de cada IA, na K-ONVERSA: masculina ou " +
+      "feminina, metade/metade (13/13), com painel editável e salvo " +
+      "automaticamente. Abre aqui dentro, sem baixar nem instalar nada.</div>" +
+      "<div><button type=\"button\" id=\"korvilVozesDasIasAbrir\">Vozes das IAs — modelo de voz</button></div>";
+    painel.appendChild(card);
+    card.querySelector("#korvilVozesDasIasAbrir").addEventListener("click", abrirTelinha);
+  }
+
+  function vigiar() {
+    var painel = document.getElementById("v139Cfg");
+    if (painel) montar(painel);
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", vigiar);
+  else vigiar();
+  try {
+    new MutationObserver(function () { vigiar(); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  window.KorvilVozesDasIas = { abrir: abrirTelinha, montar: vigiar };
+})();
