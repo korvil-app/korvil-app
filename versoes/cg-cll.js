@@ -419,3 +419,44 @@
  });
  window.KorvilHome={fechar:fechar,abrir:abrir};
 })();
+
+/* Fila de execucoes: atuais no topo, concluidos azul neon */
+(function(){
+ if(window.__korvilFila)return;window.__korvilFila=1;
+ var fila=[];
+ try{fila=JSON.parse(localStorage.getItem('korvil-fila')||'[]')}catch(e){}
+ var css=document.createElement('style');
+ css.textContent='#kFilaBtn{position:fixed;left:12px;bottom:82px;z-index:99991;border:2px solid #00d5ff;background:#041824;color:#00d5ff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:system-ui}'
+ +'#kFila{position:fixed;left:12px;bottom:132px;z-index:99992;width:min(340px,90vw);max-height:60vh;overflow:auto;display:none;background:#041824f5;border:1px solid #00d5ff;border-radius:18px;padding:14px;font-family:system-ui;color:#e8fbff}'
+ +'#kFila .item{padding:9px 10px;margin:7px 0;border:1px solid #ffffff22;border-radius:12px;font-size:14px}'
+ +'#kFila .prioridade{border-color:#ffd54f}'
+ +'#kFila .concluido{border-color:#00d5ff;color:#00d5ff;box-shadow:0 0 12px #00d5ff55;font-weight:700}';
+ document.head.appendChild(css);
+ var btn=document.createElement('button');btn.id='kFilaBtn';btn.textContent='Execuções';
+ var box=document.createElement('div');box.id='kFila';
+ document.body.appendChild(btn);document.body.appendChild(box);
+ function salvar(){try{localStorage.setItem('korvil-fila',JSON.stringify(fila.slice(0,100)))}catch(e){}}
+ function pintar(){
+  btn.textContent='Execuções'+(fila.length?' ('+fila.length+')':'');
+  box.innerHTML='<b>Fila de execuções</b>'+(fila.length?fila.map(function(x){
+   return '<div class="item '+(x.estado==='concluido'?'concluido':x.prioridade?'prioridade':'')+'">'
+   +(x.estado==='concluido'?'✓ Concluído — ':x.prioridade?'★ Na hora — ':'Executando — ')
+   +String(x.texto).replace(/</g,'&lt;')+'</div>';
+  }).join(''):'<div class="item">Nada na fila</div>');
+ }
+ function adicionar(texto,prioridade){
+  fila.unshift({texto:texto,prioridade:!!prioridade,estado:'executando',quando:Date.now()});
+  salvar();pintar();
+ }
+ function concluir(texto){
+  for(var i=0;i<fila.length;i++){
+   if(fila[i].texto===texto&&fila[i].estado!=='concluido'){
+    var x=fila.splice(i,1)[0];x.estado='concluido';fila.unshift(x);break;
+   }
+  }
+  salvar();pintar();
+ }
+ btn.onclick=function(){box.style.display=box.style.display==='block'?'none':'block';pintar();};
+ window.KorvilFila={adicionar:adicionar,concluir:concluir,lista:function(){return fila}};
+ pintar();
+})();
