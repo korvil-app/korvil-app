@@ -974,3 +974,61 @@
   setInterval(vigiar, 900);
   window.KorvilVozesDasIas = { abrir: abrirTelinha, montar: vigiar };
 })();
+
+/* KORVIL — Configuracoes especiais: Escrituario (TV Box).
+   Primeira parte real: fila local, validacao/refino, compactacao
+   em camadas com SHA-256 e postagem direta com o token guardado
+   so no aparelho (permissao total do dono, sem aceite repetido).
+   A tela mora em versoes/escrituario/ e abre aqui dentro do app
+   ja instalado, nas tres versoes juntas (celular, TV Box,
+   computador), atualizando por cima pelo conteudo 195. */
+(function () {
+  "use strict";
+  if (window.__korvilEscrituario) return;
+  window.__korvilEscrituario = true;
+  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=195";
+
+  function abrirTelinha() {
+    var antiga = document.getElementById("korvilEscrituarioTela");
+    if (antiga) antiga.remove();
+    var tela = document.createElement("div");
+    tela.id = "korvilEscrituarioTela";
+    tela.style.cssText = "position:fixed;inset:0;z-index:99999;background:#050b14;display:flex;flex-direction:column";
+    tela.innerHTML =
+      "<div style=\"display:flex;align-items:center;gap:10px;padding:10px 12px;" +
+      "border-bottom:2px solid #00e5ff;color:#eef4ff;font:700 16px system-ui\">" +
+      "<button type=\"button\" id=\"korvilEscrituarioFechar\" style=\"border:1px solid #00e5ff;" +
+      "background:#02182e;color:#eef4ff;border-radius:999px;padding:10px 16px;font:700 15px system-ui\">Voltar</button>" +
+      "<span>Configurações especiais — Escrituário (TV Box)</span></div>" +
+      "<iframe title=\"Escrituário — TV Box\" src=\"" + URL_TELINHA + "\" " +
+      "style=\"flex:1;width:100%;border:0;background:#050b14\"></iframe>";
+    document.body.appendChild(tela);
+    tela.querySelector("#korvilEscrituarioFechar").addEventListener("click", function () {
+      tela.remove();
+    });
+  }
+
+  function montar(painel) {
+    if (!painel || document.getElementById("korvilEscrituarioCard")) return;
+    var card = document.createElement("div");
+    card.className = "card"; card.id = "korvilEscrituarioCard";
+    card.innerHTML =
+      "<h3>Configurações especiais — Escrituário (TV Box)</h3>" +
+      "<div class=\"sub\">Recebe o pacote, valida e refina, compacta em camadas " +
+      "com SHA-256 e posta direto nos repositórios originais com a sua permissão " +
+      "total, sem aceite repetido. Abre aqui dentro, sem baixar nem instalar nada.</div>" +
+      "<div><button type=\"button\" id=\"korvilEscrituarioAbrir\">Escrituário — fila e postagem</button></div>";
+    painel.appendChild(card);
+    card.querySelector("#korvilEscrituarioAbrir").addEventListener("click", abrirTelinha);
+  }
+
+  function vigiar() {
+    var painel = document.getElementById("v139Cfg");
+    if (painel) montar(painel);
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", vigiar);
+  else vigiar();
+  setInterval(vigiar, 900);
+  window.KorvilEscrituarioEntrada = { abrir: abrirTelinha, montar: vigiar };
+})();

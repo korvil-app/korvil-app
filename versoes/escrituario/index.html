@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>KORVIL — Escrituário (TV Box)</title>
+<style>
+  body{margin:0;background:#050b14;color:#eef4ff;font:15px system-ui,sans-serif;padding:16px;box-sizing:border-box}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:22px 0 8px}
+  .sub{color:#9fc7e8;font-size:13px;line-height:1.5}
+  .card{border:1px solid #0e7fd6;border-radius:14px;padding:14px;margin:12px 0;background:rgba(2,24,46,.65)}
+  textarea,input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #0e7fd6;
+    background:rgba(5,11,20,.88);color:inherit;font:13px ui-monospace,monospace}
+  button{border:1px solid #00e5ff;background:#02182e;color:#eef4ff;border-radius:999px;
+    padding:10px 16px;font:700 14px system-ui;margin:6px 6px 0 0;cursor:pointer}
+  .item{border-top:1px solid #0e7fd6;padding:10px 0;font-size:13px;line-height:1.55;word-break:break-word}
+  .ok{color:#5dff9d}.erro{color:#ff8a8a}.espera{color:#ffd75d}
+  code{color:#9fe8ff}
+</style>
+</head>
+<body>
+<h1>Escrituário — TV Box</h1>
+<div class="sub">Pacote enviado para cá já está permitido (permissão total sua, sem aceite
+repetido). O Escrituário valida e refina: sintaxe, versão igual nas três (celular, TV Box,
+computador) e destinos nos repositórios originais. Estando certo, posta direto e os três
+aparelhos pegam atualizado por cima ao abrir, sem baixar/instalar/desinstalar. Estando
+errado, segura na fila mostrando o erro. Sem token ou sem internet, valida, compacta e
+espera na fila — não finge que postou. Os arquivos inteiros não ficam implantados aqui:
+os originais ficam nos repositórios donos; aqui fica a fila e a cópia compactada.</div>
+
+<div class="card">
+  <h2>Token do GitHub (uma vez só, só neste aparelho)</h2>
+  <div class="sub" id="estadoToken"></div>
+  <input id="token" type="password" autocomplete="off" placeholder="Cole o token aqui, só neste aparelho">
+  <div>
+    <button type="button" id="salvarToken">Guardar token neste aparelho</button>
+    <button type="button" id="apagarToken">Apagar token</button>
+  </div>
+  <div class="sub">O token nunca vai para o chat, para repositório nem para o código
+  publicado. Sem ele, nada é postado.</div>
+</div>
+
+<div class="card">
+  <h2>Receber pacote</h2>
+  <div class="sub">Cole o pacote em JSON (nome, versoes celular/tvbox/computador com o
+  mesmo número, destinos com repo, caminho, acao novo/atualizar e conteudo). Ao receber,
+  ele já entra permitido: valida, compacta em camadas com SHA-256, guarda a cópia neste
+  aparelho e, havendo token e internet, posta direto.</div>
+  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":195,"tvbox":195,"computador":195},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
+  <div>
+    <button type="button" id="receber">Enviar para o Escrituário</button>
+    <button type="button" id="importarBtn">Importar pacote compactado</button>
+    <input id="importar" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="sub" id="estadoReceber" role="status"></div>
+</div>
+
+<div class="card">
+  <h2>Fila neste aparelho</h2>
+  <div><button type="button" id="processar">Processar fila agora</button></div>
+  <div id="fila"></div>
+</div>
+
+<script src="./escrituario.js?v=195"></script>
+<script>
+(function () {
+  "use strict";
+  var E = window.KorvilEscrituario;
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function estadoToken() {
+    $("estadoToken").textContent = E.temToken()
+      ? "Token guardado só neste aparelho. Pacote certo posta direto, sem pedir aceite de novo."
+      : "Sem token neste aparelho: valida, compacta e espera na fila, sem postar.";
+  }
+  function mostrarFila() {
+    var fila = E.lerFila();
+    if (!fila.length) { $("fila").innerHTML = '<div class="item">Fila vazia.</div>'; return; }
+    $("fila").innerHTML = fila.slice().reverse().map(function (x) {
+      var classe = x.estado === "postado" ? "ok" : x.estado === "segurado-erro" ? "erro" : "espera";
+      var c = x.compactado || {};
+      return '<div class="item"><b>' + esc(x.nome) + '</b> — <span class="' + classe + '">' +
+        esc(x.estado) + "</span><br>Recebido: " + esc(x.recebido_em) +
+        "<br>Compactação: " + esc(c.metodo || "?") + ", " + (c.tamanho_original || 0) +
+        " → " + (c.tamanho_compactado || 0) + " bytes" +
+        "<br>SHA-256 original: <code>" + esc(c.sha256_original || "indisponível neste aparelho") + "</code>" +
+        "<br>SHA-256 compactado: <code>" + esc(c.sha256_compactado || "indisponível neste aparelho") + "</code>" +
+        (x.relatorio && x.relatorio.length
+          ? "<br>Relatório: " + x.relatorio.map(esc).join("<br>") : "") +
+        '<br><button type="button" data-exportar="' + esc(x.id) + '">Exportar cópia compactada</button>' +
+        '<button type="button" data-remover="' + esc(x.id) + '">Remover da fila</button></div>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-exportar]"), function (b) {
+      b.addEventListener("click", function () {
+        var x = E.lerFila().filter(function (i) { return i.id === b.getAttribute("data-exportar"); })[0];
+        if (!x) return;
+        var blob = new Blob([JSON.stringify(x.compactado, null, 1)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "korvil-escrituario-" + x.id + ".json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-remover]"), function (b) {
+      b.addEventListener("click", function () {
+        E.gravarFila(E.lerFila().filter(function (i) { return i.id !== b.getAttribute("data-remover"); }));
+        mostrarFila();
+      });
+    });
+  }
+  $("salvarToken").addEventListener("click", function () {
+    var t = $("token").value.trim();
+    if (!t) { $("estadoToken").textContent = "Cole o token antes de guardar."; return; }
+    E.gravarToken(t); $("token").value = ""; estadoToken();
+    E.processarFila().then(mostrarFila);
+  });
+  $("apagarToken").addEventListener("click", function () {
+    E.apagarToken(); $("token").value = ""; estadoToken(); mostrarFila();
+  });
+  $("receber").addEventListener("click", function () {
+    var pacote;
+    try { pacote = JSON.parse($("pacote").value); }
+    catch (e) { $("estadoReceber").textContent = "JSON do pacote quebrado: " + e.message; return; }
+    $("estadoReceber").textContent = "Validando, compactando e refinando…";
+    E.receber(pacote).then(function (item) {
+      $("estadoReceber").textContent = item.estado === "postado"
+        ? "Postado direto. Os três aparelhos pegam por cima ao abrir."
+        : item.estado === "segurado-erro"
+          ? "Segurado na fila com erro: " + item.relatorio.join(" ")
+          : "Na fila: " + item.relatorio.join(" ");
+      mostrarFila();
+    });
+  });
+  $("importarBtn").addEventListener("click", function () { $("importar").click(); });
+  $("importar").addEventListener("change", function () {
+    var arq = $("importar").files[0];
+    if (!arq) return;
+    arq.text().then(function (texto) {
+      return E.descompactarPacote(JSON.parse(texto));
+    }).then(function (pacote) {
+      $("pacote").value = JSON.stringify(pacote, null, 1);
+      $("estadoReceber").textContent = "Cópia compactada conferida pelo SHA-256 e aberta acima. Envie para entrar na fila.";
+    }).catch(function (e) {
+      $("estadoReceber").textContent = "Não importou: " + e.message;
+    });
+  });
+  $("processar").addEventListener("click", function () {
+    E.processarFila().then(mostrarFila);
+  });
+  window.addEventListener("online", function () { E.processarFila().then(mostrarFila); });
+  estadoToken(); mostrarFila();
+  /* Ao abrir com token e internet, a fila anda sozinha, sem aceite. */
+  E.processarFila().then(mostrarFila);
+})();
+</script>
+</body>
+</html>
