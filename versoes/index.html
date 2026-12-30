@@ -5181,6 +5181,23 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  atualizar();setInterval(atualizar,60000);
 })();
 </script>
+<script>
+/* Cofre: chaves, APIs e token salvos nunca sao apagados nem desativados */
+(function(){
+ if(window.KorvilCofre)return;
+ function contar(){
+  var n=0;
+  try{
+   for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i)||'';
+    if(/cofre|api|gemini|groq|openai|openrouter|claude|token|chave/i.test(k)&&localStorage.getItem(k))n++;
+   }
+  }catch(e){}
+  return n;
+ }
+ window.KorvilCofre={contar:contar,regra:'nunca apagar, nunca desativar, sempre usar a conexao salva'};
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
