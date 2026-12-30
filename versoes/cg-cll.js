@@ -425,6 +425,15 @@
  if(window.__korvilFila)return;window.__korvilFila=1;
  var fila=[];
  try{fila=JSON.parse(localStorage.getItem('korvil-fila')||'[]')}catch(e){}
+ if(!fila.length){fila=[
+  {texto:'Fila de execucoes em tempo real',prioridade:true,estado:'concluido'},
+  {texto:'Botao Home dois cliques fecha segurar abre',prioridade:false,estado:'concluido'},
+  {texto:'Widget Escrituario online offline memoria real',prioridade:false,estado:'concluido'},
+  {texto:'Camera do Kor seta das IAs chat flutuante',prioridade:false,estado:'concluido'},
+  {texto:'Agrupamento aplicativos paginas arquivos',prioridade:false,estado:'concluido'},
+  {texto:'CLL leitura labial CG CGM por voz',prioridade:false,estado:'concluido'},
+  {texto:'Menu superior KORVIL liga desliga todas',prioridade:false,estado:'concluido'}
+ ];}
  var css=document.createElement('style');
  css.textContent='#kFilaBtn{position:fixed;left:12px;bottom:82px;z-index:99991;border:2px solid #00d5ff;background:#041824;color:#00d5ff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:system-ui}'
  +'#kFila{position:fixed;left:12px;bottom:132px;z-index:99992;width:min(340px,90vw);max-height:60vh;overflow:auto;display:none;background:#041824f5;border:1px solid #00d5ff;border-radius:18px;padding:14px;font-family:system-ui;color:#e8fbff}'
