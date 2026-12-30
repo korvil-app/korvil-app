@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-OSMOS — Navegador KORVIL</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="k-osmos-versao" content="2026-12-30.6">
+<meta name="k-osmos-versao" content="2026-12-30.7">
 <link rel="manifest" href="https://korvil-app.github.io/korvil-app/k-osmos/manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22planeta%22%20cx%3D%2238%25%22%20cy%3D%2234%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ff5d2%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2300bfa5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300695c%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22anel%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e676%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22408%22%20cy%3D%2280%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22400%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2284%22%20cy%3D%22420%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22118%22%20fill%3D%22url%28%23planeta%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20stroke-dasharray%3D%22330%201000%22%20stroke-dashoffset%3D%22-120%22%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22428%22%20cy%3D%22168%22%20r%3D%2220%22%20fill%3D%22%2300e5ff%22/%3E%0A%3C/svg%3E%0A" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{height:100%}
@@ -35,7 +35,7 @@ button{font-family:inherit;cursor:pointer}
 #status{font-size:12.5px;color:#5b8a80;min-height:16px;margin:5px 4px 0}
 #palco{flex:1;position:relative;min-height:0}
 #quadros,#casa,#destino{position:absolute;inset:0}
-#quadros iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#quadros iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;margin:0;padding:0;background:#fff;opacity:1;filter:none;transform:none}
 #casa{overflow-y:auto;background:radial-gradient(900px 520px at 50% -10%,#ffffff,#ffffff 68%);text-align:center;padding:30px 16px 50px}
 #casa>img{width:168px;height:168px;animation:flutuar 4s ease-in-out infinite}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -418,7 +418,7 @@ try{
    sem desinstalar. Configurações, guias e cofre ficam: nada de
    localStorage/IndexedDB é apagado, é a mesma origem/aparelho.
    Sem rede ou já atualizado: segue normal, sem travar a abertura. */
-var VERSAO_ATUAL="2026-12-30.6";
+var VERSAO_ATUAL="2026-12-30.7";
 var FONTE_OFICIAL="https://korvil-app.github.io/korvil-app/k-osmos/index.html";
 window.KOSMOS_VERSAO=VERSAO_ATUAL;
 function sessao(chave,valor){
@@ -1058,15 +1058,14 @@ document.getElementById("copiar-codigo").onclick=async function(){
 </script>
 <style>
 /* ===== 3D leve (4 exemplos) + painel das 30 funções ===== */
-#palco{perspective:1200px}
+#palco{perspective:none;width:100%}
 #casa>img{transform-style:preserve-3d;will-change:transform;transition:transform .35s ease}
 #casa h1{text-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 28px rgba(0,229,255,.25)}
 .destino-atalho .circulo,.descoberta,.continuar-card,.chip,.guia{transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease}
 .destino-atalho:hover .circulo{transform:rotateX(14deg) rotateY(-14deg) translateZ(10px);box-shadow:0 16px 30px rgba(0,0,0,.28)}
 .descoberta:hover{transform:rotateX(4deg) rotateY(-4deg) translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.22)}
 #destinos{perspective:900px}
-@keyframes virarPagina{from{transform:rotateY(7deg) translateX(26px);opacity:.35}to{transform:rotateY(0) translateX(0);opacity:1}}
-.virando{animation:virarPagina .45s ease}
+@keyframes virarPagina{from{transform:none;opacity:1}to{transform:none;opacity:1}} .virando{animation:none;opacity:1;transform:none;filter:none}
 body.pausado *,body.leve *{animation-play-state:paused!important}
 body.leve .destino-atalho:hover .circulo,body.leve .descoberta:hover{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1118,7 +1117,7 @@ textarea.p30-campo{min-height:110px;resize:vertical}
 #dividida input{flex:1;min-width:0;border:1.5px solid #e5e7eb;border-radius:999px;padding:8px 12px;font-size:13.5px}
 #dividida iframe{flex:1;border:0;width:100%}
 #camera-caixa video,#video-caixa video{width:100%;border-radius:14px;background:#06231f;max-height:300px}
-@media(min-width:761px){body:has(#painel30:not([hidden])) #topo,body:has(#painel30:not([hidden])) #palco{margin-right:min(430px,96vw)}}
+@media(min-width:761px){body:has(#painel30:not([hidden])) #topo,body:has(#painel30:not([hidden])) #palco{margin-right:0}}
 @media(max-width:560px){#funcoes-btn{padding:6px 9px;font-size:11px}#dividida{width:100%}#favoritos-barra{flex-wrap:wrap;overflow-x:visible}}
 </style>
 <style>
@@ -4954,12 +4953,12 @@ setTimeout(function(){reconectar("abriu")},1200);
 agendarReconectar();
 })();
 </script>
-<script>/* K-OSMOS 2026-12-30.6: sair do cache antigo ao abrir */
+<script>/* K-OSMOS 2026-12-30.7: sair do cache antigo ao abrir */
 (function(){try{var e=JSON.parse(localStorage.getItem("k-osmos-v3-estado")||"{}");
 if(e.config&&e.config.buscador!=="kosmos"){e.config.buscador="kosmos";
 localStorage.setItem("k-osmos-v3-estado",JSON.stringify(e))}}catch(x){}
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
-navigator.serviceWorker.register("sw.js?v=2026-12-30-6",{updateViaCache:"none"})
+navigator.serviceWorker.register("sw.js?v=2026-12-30-7",{updateViaCache:"none"})
 .then(function(r){return r.update()}).catch(function(){});}})();</script>
 </body>
 </html>
