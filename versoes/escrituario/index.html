@@ -47,7 +47,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   mesmo número, destinos com repo, caminho, acao novo/atualizar e conteudo). Ao receber,
   ele já entra permitido: valida, compacta em camadas com SHA-256, guarda a cópia neste
   aparelho e, havendo token e internet, posta direto.</div>
-  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":195,"tvbox":195,"computador":195},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
+  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":196,"tvbox":196,"computador":196},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
   <div>
     <button type="button" id="receber">Enviar para o Escrituário</button>
     <button type="button" id="importarBtn">Importar pacote compactado</button>
@@ -56,13 +56,53 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <div class="sub" id="estadoReceber" role="status"></div>
 </div>
 
+
+<div class="card">
+  <h2>TV Box — estado e execuções</h2>
+  <div class="sub" id="estadoTvBox">Conferindo o batimento da TV Box…</div>
+  <div id="execucoesTvBox"></div>
+  <div><button type="button" id="conferirTvBox">Conferir agora</button></div>
+  <div class="sub">Ligada/online/Wi-Fi só aparecem com batimento recente publicado
+  pela própria TV Box. Sem batimento, mostra sem sinal e o último horário — nunca
+  inventa que ela está ligada.</div>
+</div>
+
+<div class="card">
+  <h2>Enviar pedido para a TV Box puxar sozinha</h2>
+  <div class="sub">Monte o pacote na caixa "Receber pacote" acima e envie para a fila
+  remota: a TV Box puxa sozinha ao abrir e de tempos em tempos, valida, refina e posta
+  com a sua permissão total, sem você abrir a tela dela. Ler a fila não exige credencial;
+  enviar exige o token guardado só neste aparelho (celular/PC). Sem token aqui, o pedido
+  não sai — e a tela diz isso.</div>
+  <div><button type="button" id="enviarRemoto">Enviar pacote acima para a fila da TV Box</button></div>
+  <div class="sub" id="estadoRemoto" role="status"></div>
+</div>
+
+<div class="card">
+  <h2>Ativar a chave pelo celular (TV Box puxa sozinha)</h2>
+  <div class="sub">Com o token guardado neste aparelho, este botão cifra a chave para a
+  chave pública da TV Box e deposita só o envelope cifrado na fila. A TV Box abre com a
+  chave privada dela e guarda o token só nela — você não cola nada nela nem abre a tela
+  dela. O token em claro nunca vai para o repositório. Se a chave pública dela ainda não
+  estiver registrada, a tela mostra o bloqueio exato do pareamento inicial.</div>
+  <div><button type="button" id="ativarChave">Ativar chave na TV Box pelo celular</button></div>
+  <div class="sub" id="estadoChave" role="status"></div>
+  <h2>Papel deste aparelho</h2>
+  <div class="sub" id="estadoPapel"></div>
+  <div>
+    <button type="button" id="papelEmissor">Este aparelho: celular/PC (envia)</button>
+    <button type="button" id="papelTvBox">Este aparelho: TV Box (puxa sozinha)</button>
+  </div>
+</div>
+
 <div class="card">
   <h2>Fila neste aparelho</h2>
   <div><button type="button" id="processar">Processar fila agora</button></div>
   <div id="fila"></div>
 </div>
 
-<script src="./escrituario.js?v=195"></script>
+<script src="./escrituario.js?v=196"></script>
+<script src="./remoto.js?v=196"></script>
 <script>
 (function () {
   "use strict";
@@ -151,6 +191,64 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
     E.processarFila().then(mostrarFila);
   });
   window.addEventListener("online", function () { E.processarFila().then(mostrarFila); });
+
+  var R = window.KorvilEscrituarioRemoto;
+  function mostrarTvBox() {
+    if (!R) { $("estadoTvBox").textContent = "Motor remoto não carregou neste aparelho."; return; }
+    R.lerEstadoTvBox().then(function (e) {
+      $("estadoTvBox").textContent = e.texto +
+        " • Pedidos aguardando a TV Box: " + e.pedidos_aguardando +
+        " • Chave pública dela registrada: " + (e.chave_publica_registrada ? "sim" : "não (pareamento inicial pendente)") +
+        (e.envelope_aguardando ? " • Envelope cifrado aguardando ela puxar" : "");
+      $("execucoesTvBox").innerHTML = e.execucoes.length
+        ? e.execucoes.map(function (x) {
+            return '<div class="item"><b>' + esc(x.nome) + "</b> — " + esc(x.estado) +
+              "<br>" + esc(x.em) +
+              (x.relatorio && x.relatorio.length ? "<br>" + x.relatorio.map(esc).join("<br>") : "") + "</div>";
+          }).join("")
+        : '<div class="item">Nenhuma execução da TV Box registrada ainda.</div>';
+    }).catch(function (e) {
+      $("estadoTvBox").textContent = "Não deu para ler a fila remota agora: " + e.message;
+    });
+  }
+  function mostrarPapel() {
+    if (!R) return;
+    $("estadoPapel").textContent = R.pareceTvBox()
+      ? "Este aparelho está como TV Box: puxa pedidos, envelope e publica batimento sozinho com o app aberto."
+      : "Este aparelho está como celular/PC: envia pedidos e ativa a chave; quem puxa é a TV Box.";
+  }
+  $("conferirTvBox").addEventListener("click", mostrarTvBox);
+  $("enviarRemoto").addEventListener("click", function () {
+    var pacote;
+    try { pacote = JSON.parse($("pacote").value); }
+    catch (e) { $("estadoRemoto").textContent = "JSON do pacote quebrado: " + e.message; return; }
+    $("estadoRemoto").textContent = "Validando e enviando para a fila da TV Box…";
+    R.enviarPedido(pacote).then(function (r) {
+      $("estadoRemoto").textContent = "Pedido na fila (" + r.id + "). A TV Box puxa sozinha, valida e posta com a sua permissão total.";
+      mostrarTvBox();
+    }).catch(function (e) { $("estadoRemoto").textContent = e.message; });
+  });
+  $("ativarChave").addEventListener("click", function () {
+    var token = R.lerToken();
+    if (!token) {
+      $("estadoChave").textContent = "Guarde o token neste aparelho primeiro (caixa do token acima, uma vez só). Depois este botão cifra e deposita o envelope para a TV Box puxar.";
+      return;
+    }
+    $("estadoChave").textContent = "Cifrando a chave para a TV Box e depositando o envelope…";
+    R.depositarEnvelope(token, token).then(function () {
+      $("estadoChave").textContent = "Envelope cifrado depositado. A TV Box puxa sozinha, abre com a chave privada dela e guarda o token só nela.";
+      mostrarTvBox();
+    }).catch(function (e) { $("estadoChave").textContent = e.message; });
+  });
+  $("papelEmissor").addEventListener("click", function () { R.definirPapel("emissor"); mostrarPapel(); });
+  $("papelTvBox").addEventListener("click", function () {
+    R.definirPapel("tvbox"); mostrarPapel();
+    R.agenteTvBox().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); });
+  });
+  mostrarTvBox(); mostrarPapel();
+  setInterval(mostrarTvBox, 60000);
+  /* Na TV Box, abrir esta tela já puxa tudo sozinho, sem aceite. */
+  if (R && R.pareceTvBox()) R.agenteTvBox().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); });
   estadoToken(); mostrarFila();
   /* Ao abrir com token e internet, a fila anda sozinha, sem aceite. */
   E.processarFila().then(mostrarFila);

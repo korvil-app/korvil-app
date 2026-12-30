@@ -986,7 +986,7 @@
   "use strict";
   if (window.__korvilEscrituario) return;
   window.__korvilEscrituario = true;
-  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=195";
+  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=196";
 
   function abrirTelinha() {
     var antiga = document.getElementById("korvilEscrituarioTela");
@@ -1031,4 +1031,81 @@
   else vigiar();
   setInterval(vigiar, 900);
   window.KorvilEscrituarioEntrada = { abrir: abrirTelinha, montar: vigiar };
+})();
+
+/* KORVIL — Escrituario remoto + estado da TV Box no widget (196).
+   Nas tres versoes juntas, pelo conteudo, sem baixar/instalar:
+   em cima do widget Evolucoes (celular e computador) aparece se a
+   TV Box esta ligada/online/Wi-Fi, so a partir do batimento real
+   que ela publica; sem batimento recente, sem sinal + ultimo
+   horario, nunca inventa ligada. Na TV Box, com o app aberto, o
+   agente puxa pedidos/envelope e bate status sozinho, sem abrir
+   tela nova nem pedir aceite. Visualizacao como ja configurada:
+   so entra a faixinha de estado acima do widget. */
+(function () {
+  "use strict";
+  if (window.__korvilEscrituarioRemoto) return;
+  window.__korvilEscrituarioRemoto = true;
+  var BASE = "https://korvil-app.github.io/korvil-app/versoes/escrituario/";
+
+  function carregar(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = resolve; s.onerror = resolve;
+      document.head.appendChild(s);
+    });
+  }
+  function ehPc() {
+    var ua = navigator.userAgent || "";
+    if (/android|iphone|ipod/i.test(ua)) return false;
+    return window.innerWidth >= 900;
+  }
+  function faixa() {
+    var el = document.getElementById("korvilTvBoxEstado");
+    if (el) return el;
+    el = document.createElement("button");
+    el.type = "button"; el.id = "korvilTvBoxEstado";
+    el.title = "Escrituário — TV Box";
+    el.style.cssText = "position:fixed;z-index:99961;max-width:min(78vw,360px);" +
+      "border:1px solid rgba(0,229,255,.55);background:rgba(3,20,29,.92);color:#eef4ff;" +
+      "border-radius:999px;padding:6px 12px;font:700 12px system-ui;cursor:pointer;" +
+      "box-shadow:0 6px 22px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+    if (ehPc()) { el.style.top = "76px"; el.style.right = "12px"; }
+    else { el.style.bottom = "calc(var(--tabbar-h,62px) + 76px)"; el.style.right = "10px"; }
+    el.textContent = "TV Box: conferindo…";
+    el.addEventListener("click", function () {
+      if (window.KorvilEscrituarioEntrada) KorvilEscrituarioEntrada.abrir();
+    });
+    document.body.appendChild(el);
+    return el;
+  }
+  function atualizarFaixa() {
+    var R = window.KorvilEscrituarioRemoto;
+    if (!R) return;
+    R.lerEstadoTvBox().then(function (e) {
+      var el = faixa();
+      var extra = e.pedidos_aguardando ? " • " + e.pedidos_aguardando + " pedido(s) na fila" : "";
+      var ultima = e.execucoes && e.execucoes[0];
+      if (ultima) extra += " • última execução: " + ultima.estado;
+      el.textContent = e.texto + extra;
+      el.style.borderColor = e.ligada ? "rgba(93,255,157,.7)" : "rgba(255,215,93,.7)";
+    }).catch(function () {
+      faixa().textContent = "TV Box: sem sinal (fila remota não respondeu agora)";
+    });
+  }
+  function iniciar() {
+    carregar(BASE + "escrituario.js?v=196")
+      .then(function () { return carregar(BASE + "remoto.js?v=196"); })
+      .then(function () {
+        atualizarFaixa();
+        setInterval(atualizarFaixa, 60000);
+        var R = window.KorvilEscrituarioRemoto;
+        if (R && R.pareceTvBox()) {
+          R.agenteTvBox().then(atualizarFaixa).catch(function () {});
+          setInterval(function () { R.agenteTvBox().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
+        }
+      });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
 })();

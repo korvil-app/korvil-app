@@ -37,3 +37,34 @@ por cima ao abrir, sem baixar/instalar/desinstalar).
   momento. A autonomia de receber pacotes sozinha dos outros
   aparelhos (sem colar/importar) é a próxima parte, ainda não
   construída.
+
+## Conteúdo 196 — fila remota, chave pelo celular e batimento
+
+- Fila remota real: `versoes/escrituario/fila-remota.json`.
+  Celular/PC enviam o pedido do Kai para ela (mesmo formato
+  validado do 195); a TV Box puxa sozinha ao abrir o app e a cada
+  3 minutos com ele aberto, valida/refina e posta com permissão
+  total, devolvendo o resultado real para a fila. Ler a fila é
+  público e não exige credencial; escrever nela exige o token
+  guardado só no aparelho de quem escreve.
+- Ativação da chave pelo celular: a TV Box gera o par de chaves
+  nela (a privada nunca sai dela). O celular cifra o token para a
+  chave pública dela (ECDH P-256 + HKDF + AES-GCM) e deposita só
+  o envelope cifrado na fila; a TV Box abre sozinha e guarda o
+  token só nela. Token em claro nunca entra no repositório.
+- Bloqueio exato do primeiro pareamento: registrar a chave pública
+  da TV Box na fila é uma escrita no GitHub e exige credencial. Se
+  ela já tem token guardado, registra sozinha e tudo é automático.
+  Se não tem, falta um passo único inicial — sem ele não existe
+  canal seguro para a chave pública dela chegar ao celular sem
+  abrir a tela dela, e nada aqui simula que puxou.
+- Batimento de status: a TV Box publica horário, online e tipo de
+  conexão quando o aparelho sabe (Wi-Fi/ethernet; se não sabe, não
+  inventa), no máximo a cada 15 minutos. O widget Evoluções do
+  celular e do computador mostra em cima ligada/online/Wi-Fi só
+  com batimento recente; sem batimento, sem sinal + último horário.
+  Publicar batimento exige token nela; sem token, fica só local e
+  o widget diz sem sinal.
+- Limite: o agente roda com o KORVIL aberto na TV Box (o conteúdo
+  196 chega por cima sozinho ao abrir). App fechado nela = nada
+  puxa nem bate até abrir de novo.
