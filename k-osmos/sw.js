@@ -1,7 +1,7 @@
 // K-OSMOS — abre rápido e funciona sem internet na tela inicial.
 // Só guarda os arquivos do próprio K-OSMOS, nunca as páginas visitadas.
-const CACHE = "k-osmos-v2";
-const ARQUIVOS = ["./", "./index.html", "./atalhos.js", "./icone.svg", "./manifest.webmanifest", "./funcionamento/conector.js", "./funcionamento/motor.js"];
+const CACHE = "k-osmos-v3";
+const ARQUIVOS = ["./", "./index.html", "./icone.svg", "./manifest.webmanifest", "./funcionamento/conector.js", "./funcionamento/motor.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
