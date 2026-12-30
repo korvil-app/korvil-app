@@ -1,15 +1,16 @@
 {
- "versionCode": 172,
- "versionName": "17.3-korvil",
- "apk": "korvil-v172.apk.b64",
+ "versionCode": 217,
+ "versionName": "21.7-korvil",
+ "apk": "korvil-v217.apk.b64",
  "pacote": "br.com.korvil.kl.telinha",
  "assinatura_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
- "notas": "Conteudo 215 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre: PEDIDO DO K-RIADOR em tempo real no index/widget (mensagem exata + tarefa, fila a cada 15s), Escrituario executa sozinho e posta direto com token/APIs do cofre; Agrupamento de aplicativos ligado dentro do index para abrir e usar no celular, pedindo a permissao nativa de aparecer sobre outros aplicativos na tela dele ao abrir. Leve sempre, sem travar nos 70%.",
+ "notas": "Conteudo/nativo 217 nas tres juntas, por cima do instalado, mesma assinatura, sem perder cofre/chaves: Agrupar ao lado da tesourinha na tela de recentes/segundo plano (sobreposicao nativa detectando recentes pela acessibilidade; tela de recentes e do sistema, botao aparece por cima ao lado da tesourinha), agrupamento real sem telinha falsa (so aplicativo instalado/pagina/arquivo escolhido por ele), botao Agrupar errado tirado do index. Permissao sobrepor+acessibilidade entra na cascata do Botao Mestre; se faltar, a tela de permissao aparece para ele tocar uma vez.",
  "atualizacao_automatica": true,
- "apk_b64": "korvil-v172.apk.b64",
- "conteudo_versionCode": 216,
- "nativo_versionCode": 172,
- "exige_apk_novo": false,
+ "apk_b64": "korvil-v217.apk.b64",
+ "conteudo_versionCode": 217,
+ "nativo_versionCode": 217,
+ "exige_apk_novo": true,
  "setup": "../../setup/setup.json",
- "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/"
+ "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
+ "sha256_apk": "5a28cd9baf39ec793162aad63c7dbdd17e0826c9cb98f26acbd10e23c1f02201"
 }

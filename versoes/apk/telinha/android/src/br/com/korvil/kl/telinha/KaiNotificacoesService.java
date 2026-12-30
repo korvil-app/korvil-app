@@ -28,6 +28,16 @@ public class KaiNotificacoesService extends NotificationListenerService {
     static volatile long chamadaQuando;
     static volatile android.app.PendingIntent chamadaIntent;
 
+    static int quantidadeAtivas() {
+        try {
+            KaiNotificacoesService s = instancia;
+            if (s == null) return 0;
+            android.service.notification.StatusBarNotification[] ativas =
+                    s.getActiveNotifications();
+            return ativas == null ? 0 : ativas.length;
+        } catch (Exception e) { return 0; }
+    }
+
     @Override
     public void onListenerConnected() {
         instancia = this;

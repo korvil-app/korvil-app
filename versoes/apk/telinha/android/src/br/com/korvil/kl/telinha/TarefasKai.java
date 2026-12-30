@@ -60,6 +60,18 @@ final class TarefasKai {
         } catch (Exception ignorado) { }
     }
 
+    static String ultimaEvolucao(Context c) {
+        try {
+            JSONArray log = new JSONArray(Automacoes.prefs(c)
+                    .getString("evolucao_log", "[]"));
+            if (log.length() > 0) {
+                JSONObject e = log.optJSONObject(log.length() - 1);
+                if (e != null) return e.optString("texto", "");
+            }
+        } catch (Exception ignorado) { }
+        return "";
+    }
+
     static JSONArray logUltimaHora(Context c) {
         JSONArray resultado = new JSONArray();
         try {

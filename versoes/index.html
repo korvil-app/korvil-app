@@ -746,7 +746,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
 </style>
   <style id="korvil-rail-rolagem-dono">.rail-list{overflow-y:scroll!important;overflow-x:hidden!important;height:100%!important;max-height:100%!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}.rail-list::-webkit-scrollbar{width:8px!important;display:block!important}.rail-list::-webkit-scrollbar-thumb{background:#22c8f2!important;border-radius:4px}.rail-item{touch-action:pan-y!important}</style>
 </head>
-  <body><script id="korvil-215-rapido">(function(){window.__korvilConteudo=215;function canto(){try{if(!document.body)return;var e=document.getElementById('korvilVersao215');if(!e){e=document.createElement('div');e.id='korvilVersao215';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v215';}catch(_){}}document.addEventListener('DOMContentLoaded',function(){canto();try{document.querySelectorAll('iframe:not([src])').forEach(function(f){f.loading='lazy';});}catch(_){}});setTimeout(canto,600);})();</script>
+  <body><script id="korvil-217-rapido">(function(){window.__korvilConteudo=217;function canto(){try{if(!document.body)return;var e=document.getElementById('korvilVersao217');if(!e){e=document.createElement('div');e.id='korvilVersao217';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v217';}catch(_){}}document.addEventListener('DOMContentLoaded',function(){canto();try{document.querySelectorAll('iframe:not([src])').forEach(function(f){f.loading='lazy';});}catch(_){}});setTimeout(canto,600);})();</script>
     <div class="board">
     <div class="app" id="app">
     <header>
@@ -5244,22 +5244,7 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  window.KorvilExecOrdem={pintar:pintar,ordem:'atuais em cima, primeiros embaixo',titulo:'PEDIDO DO K-RIADOR'};
 })();
 </script>
-<script>
-/* Agrupamento: botao visivel abre aplicativos agrupados */
-(function(){
- if(document.getElementById('korvil-agrupar-btn'))return;
- var b=document.createElement('button');
- b.id='korvil-agrupar-btn';b.textContent='✂ Agrupar';
- b.style.cssText='position:fixed;right:14px;bottom:92px;z-index:99995;border:2px solid #00d5ff;background:#041824;color:#00d5ff;border-radius:999px;padding:12px 16px;font-weight:900;box-shadow:0 0 18px #00d5ff66;cursor:pointer';
- b.onclick=function(){
-  function abrir(){location.href='https://korvil-app.github.io/korvil-app/funcoes/agrupamento/index.html'}
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
-   navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()});abrir()}).catch(abrir);
-  }else abrir();
- };
- document.body.appendChild(b);
-})();
-</script>
+
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
@@ -7121,7 +7106,7 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
 })();
 </script>
 <script>/* Conteudo 215: Fluxo Acelerador no Apocalipse (gatilhos 1-35 + analisador mestre, K-ONECTOR/KOD) + PEDIDO DO K-RIADOR em tempo real + Agrupamento, leve sempre, abertura instantanea, midia sob demanda, delta por hash (K-ONVERTOR), nas tres juntas, por cima do casco, sem bip. */
-(function(){window.__korvilConteudo=215;
+(function(){window.__korvilConteudo=217;
 var LINKS=[["Agrupamento de aplicativos","../funcoes/agrupamento/"],["Vozes das IAs","https://korvil-app.github.io/konversa/vozes/vozes-das-ias/"],["Motor KORVIL de voz","https://korvil-app.github.io/konversa/vozes/motor-korvil/"],["Chat Ao Vivo","https://korvil-app.github.io/konversa/chat/"],["CG do Kor (olhos, CLL, maos, corpo)","https://korvil-app.github.io/kor/CG/"]];
 function por(){var c=document.getElementById('v139Cfg');if(!c||document.getElementById('korvil214Links'))return;
 var d=document.createElement('div');d.className='card';d.id='korvil214Links';
@@ -7137,8 +7122,8 @@ if(cc&&cc.executar&&!cc.__214){var old=cc.executar;cc.executar=function(txt){var
 for(var i=0;i<LINKS.length;i++){var k=LINKS[i][0].toLowerCase().split(' ')[0];if(s.indexOf(k)>-1&&(s.indexOf('abr')>-1||s.indexOf('mostr')>-1)){location.href=LINKS[i][1];return LINKS[i][0];}}
 return old(txt);};cc.__214=true;cc.versao=214;}
 })();</script>
-<script id="korvil-214-correcao">(function(){window.__korvilConteudo=215;
-function canto(){var e=document.getElementById('korvilVersao215');if(!e){e=document.createElement('div');e.id='korvilVersao215';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v215';}
+<script id="korvil-214-correcao">(function(){window.__korvilConteudo=217;
+function canto(){var e=document.getElementById('korvilVersao217');if(!e){e=document.createElement('div');e.id='korvilVersao217';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v217';}
 function destravar(){try{document.querySelectorAll('[id*=carreg],[id*=load],[class*=carreg],[class*=loading],[class*=splash]').forEach(function(e){var t=(e.textContent||'');if(/70\s*%|carregando/i.test(t)){e.style.display='none';}});}catch(_){}}
 function tudo(){canto();destravar();}
 if(document.body)tudo();document.addEventListener('DOMContentLoaded',tudo);
@@ -7146,8 +7131,8 @@ setInterval(tudo,4000);setTimeout(destravar,3000);setTimeout(destravar,8000);
 try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('korvil-pwa-')!==0&&k.indexOf('214')<0)caches.delete(k);});});
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(_){}
 })();</script>
-<script id="korvil-214-final">(function(){window.__korvilConteudo=215;
-function canto(){try{var e=document.getElementById('korvilVersao215');if(!e){e=document.createElement('div');e.id='korvilVersao215';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v215';}catch(_){}}
+<script id="korvil-214-final">(function(){window.__korvilConteudo=217;
+function canto(){try{var e=document.getElementById('korvilVersao217');if(!e){e=document.createElement('div');e.id='korvilVersao217';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v217';}catch(_){}}
 function destravar(){try{document.querySelectorAll('[id*=carreg],[id*=load],[class*=carreg],[class*=loading],[class*=splash]').forEach(function(e){if(/70\s*%|carregando/i.test(e.textContent||''))e.style.display='none';});}catch(_){}}
 function gif(){try{document.querySelectorAll('img[data-src]').forEach(function(i){if(!i.src)i.src=i.getAttribute('data-src');});}catch(_){}}
 function tudo(){canto();destravar();}

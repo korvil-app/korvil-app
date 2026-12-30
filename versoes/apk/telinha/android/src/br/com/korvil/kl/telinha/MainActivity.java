@@ -310,6 +310,35 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> Atualizador.verificar(MainActivity.this));
             }
             // V102 BOTAO MESTRE em cascata: reativa tudo em sequencia.
+            @android.webkit.JavascriptInterface public String listarAppsInstalados() {
+                try {
+                    android.content.pm.PackageManager pm = getPackageManager();
+                    Intent q = new Intent(Intent.ACTION_MAIN);
+                    q.addCategory(Intent.CATEGORY_LAUNCHER);
+                    java.util.List<android.content.pm.ResolveInfo> lista =
+                            pm.queryIntentActivities(q, 0);
+                    org.json.JSONArray arr = new org.json.JSONArray();
+                    java.util.Set<String> vistos = new java.util.HashSet<>();
+                    for (android.content.pm.ResolveInfo ri : lista) {
+                        String pacote = ri.activityInfo.packageName;
+                        if (!vistos.add(pacote)) continue;
+                        org.json.JSONObject o = new org.json.JSONObject();
+                        o.put("nome", String.valueOf(ri.loadLabel(pm)));
+                        o.put("pacote", pacote);
+                        arr.put(o);
+                    }
+                    return arr.toString();
+                } catch (Exception e) { return "[]"; }
+            }
+            @android.webkit.JavascriptInterface public boolean abrirAppInstalado(String pacote) {
+                try {
+                    Intent i = getPackageManager().getLaunchIntentForPackage(pacote);
+                    if (i == null) return false;
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                    return true;
+                } catch (Exception e) { return false; }
+            }
             @android.webkit.JavascriptInterface public void ativarTudoMestre() {
                 runOnUiThread(() -> BotaoMestre.ativarTudo(MainActivity.this));
             }
@@ -607,6 +636,15 @@ public class MainActivity extends Activity {
     }
 
     private void tratarIntent(Intent intent) {
+        // Agrupar dos recentes: abre a pagina pedida dentro do app.
+        if (intent != null) {
+            String abrirUrl = intent.getStringExtra("abrir_url");
+            if (abrirUrl != null && abrirUrl.startsWith(
+                    "https://korvil-app.github.io/") && web != null) {
+                web.loadUrl(abrirUrl);
+                return;
+            }
+        }
         // V149: IA vinda do botao do topo/controle/atalho do icone.
         if (intent != null) {
             String ia = intent.getStringExtra("ia");

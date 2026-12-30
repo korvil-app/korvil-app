@@ -12,18 +12,18 @@
   "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
  },
  "celular": {
-  "versionCode": 154,
-  "versionName": "16.3-korvil",
+  "versionCode": 217,
+  "versionName": "21.7-korvil",
   "pacote": "br.com.korvil.kl.telinha",
   "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
   "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
-  "apk_b64": "korvil-v154.apk.b64",
+  "apk_b64": "korvil-v217.apk.b64",
   "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
-  "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
-  "apk": "korvil-v154.apk.b64",
-  "conteudo_versionCode": 215,
-  "nativo_versionCode": 172,
-  "exige_apk_novo": false
+  "sha256_apk": "5a28cd9baf39ec793162aad63c7dbdd17e0826c9cb98f26acbd10e23c1f02201",
+  "apk": "korvil-v217.apk.b64",
+  "conteudo_versionCode": 217,
+  "nativo_versionCode": 217,
+  "exige_apk_novo": true
  },
  "computador": {
   "versionCode": 174,
@@ -46,7 +46,7 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 215,
+  "conteudo_versionCode": 217,
   "exige_instalador_novo": false
  },
  "como_publicar_nova_versao": [
@@ -71,7 +71,7 @@
  },
  "versionCode": 154,
  "versionName": "16.3-korvil",
- "notas": "Conteudo 215 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre: PEDIDO DO K-RIADOR em tempo real no index/widget (mensagem exata + tarefa, fila a cada 15s), Escrituario executa sozinho e posta direto com token/APIs do cofre; Agrupamento de aplicativos ligado dentro do index para abrir e usar no celular, pedindo a permissao nativa de aparecer sobre outros aplicativos na tela dele ao abrir. Leve sempre, sem travar nos 70%.",
+ "notas": "Conteudo/nativo 217 nas tres juntas, por cima do instalado, mesma assinatura, sem perder cofre/chaves: Agrupar ao lado da tesourinha na tela de recentes/segundo plano (sobreposicao nativa detectando recentes pela acessibilidade; tela de recentes e do sistema, botao aparece por cima ao lado da tesourinha), agrupamento real sem telinha falsa (so aplicativo instalado/pagina/arquivo escolhido por ele), botao Agrupar errado tirado do index. Permissao sobrepor+acessibilidade entra na cascata do Botao Mestre; se faltar, a tela de permissao aparece para ele tocar uma vez.",
  "traducoes": {
   "pasta": "traducoes/",
   "indice": "traducoes/idiomas.json",
@@ -119,16 +119,16 @@
    "kai"
   ]
  },
- "conteudo_versionCode": 215,
- "nativo_versionCode": 172,
- "exige_apk_novo": false,
+ "conteudo_versionCode": 217,
+ "nativo_versionCode": 217,
+ "exige_apk_novo": true,
  "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows.",
  "tvbox": {
   "nome": "Escrituário",
   "aparelho": "TV Box Android 10",
-  "conteudo_versionCode": 215,
-  "nativo_versionCode": 172,
-  "exige_apk_novo": false,
+  "conteudo_versionCode": 217,
+  "nativo_versionCode": 217,
+  "exige_apk_novo": true,
   "atualizacao": "Mesmo conteudo do index unico (versoes/index.html): ao abrir o app ja instalado na TV Box com internet, pega o conteudo 212 sozinho, por cima, sem pendrive, sem baixar/instalar versao separada e sem desinstalar. Com o app aberto nela, o agente do Escrituario puxa pedidos da fila remota, ativa envelope cifrado da chave e publica batimento de status, sem abrir tela nem pedir aceite. Se estava aberto/travado na copia velha, fechar e abrir de novo uma vez.",
   "pagina": "https://korvil-app.github.io/korvil-app/versoes/",
   "fila_remota": "versoes/escrituario/fila-remota.json (ler e publico; escrever exige token guardado so no aparelho de quem escreve; token nunca em claro nela)"

@@ -1406,7 +1406,7 @@ public class OverlayService extends Service {
     private String ultimoResumo;
     private long ultimoResumoQuando;
     private void notificarResumoSemVoz(String texto) {
-        return; // dono 2026-12-27: sem notificacao/toque automatico sem ordem dele
+        if (true) return; // dono 2026-12-27: sem notificacao/toque automatico sem ordem dele
         // Sem repetir toda hora: mesmo resumo so de novo apos 10 min.
         String chaveResumo = texto.trim();
         long agoraResumo = System.currentTimeMillis();
@@ -1524,7 +1524,7 @@ public class OverlayService extends Service {
                 @Override public void ok(String t) {
                     new Handler(Looper.getMainLooper()).post(() ->
                             falarTextoKaiIdioma(t,
-                                    TradutorKorvil.localeDe(para)));
+                                    TradutorKorvil.localeDe(para).toLanguageTag()));
                 }
                 @Override public void erro(String m) {
                     new Handler(Looper.getMainLooper()).post(
@@ -2340,7 +2340,7 @@ public class OverlayService extends Service {
      *  última hora; tocar abre a lista completa nas configurações.
      *  Nos ciclos de 3 em 3 minutos, nenhuma mensagem. */
     private void notificarResumoHora() {
-        return; // dono 2026-12-27: sem alarme/notificacao/voz automatica de hora
+        if (true) return; // dono 2026-12-27: sem alarme/notificacao/voz automatica de hora
         try {
             CanaisKai.arrumar(this);
             Intent abrir = new Intent(this, EvolucoesActivity.class);

@@ -337,28 +337,7 @@
       String(d.getDate()).padStart(2, "0");
   }
 
-  var CATALOGO = [
-    {id:"muse",    nome:"Muse",       letra:"M", cor:"#2563eb", tipo:"chat",
-     oi:"Oi, Criador. Sou o Muse neste painel. Digita aqui e eu respondo na hora, sem sair dos agrupados.",
-     resp:function(t){return "Recebi aqui no Muse: “"+t+"”. Continuo ativo neste painel enquanto você usa os outros.";}},
-    {id:"meta",    nome:"Meta AI",    letra:"∞", cor:"#7c3aed", tipo:"chat",
-     oi:"Olá! Meta AI neste painel, funcionando ao mesmo tempo que os outros. Pode digitar.",
-     resp:function(t){return "Meta AI respondeu: entendi “"+t+"”. Os outros painéis seguem vivos do lado.";}},
-    {id:"chatgpt", nome:"ChatGPT",    letra:"G", cor:"#0d9488", tipo:"chat",
-     oi:"Olá! ChatGPT neste painel. Escreve aqui que eu respondo sem atualizar página nenhuma.",
-     resp:function(t){return "ChatGPT: “"+t+"” recebido e respondido em tempo real nesta telha.";}},
-    {id:"korvil",  nome:"KORVIL",     letra:"K", cor:"#0891b2", tipo:"chat",
-     oi:"KORVIL ativo. Todas as IAs ligadas ao mesmo tempo. Fala comigo aqui e usa os outros painéis junto.",
-     resp:function(t){return "KORVIL executando: “"+t+"”. Nenhum painel parou — todos em tempo real.";}},
-    {id:"whats",   nome:"WhatsApp",   letra:"W", cor:"#16a34a", tipo:"chat",
-     oi:"Conversa neste painel. Digita e envia: a mensagem entra aqui na hora.",
-     resp:function(t){return "✓✓ “"+t+"” entregue e lido neste painel.";}},
-    {id:"chrome",  nome:"Chrome / Site", letra:"C", cor:"#d97706", tipo:"site", url:"https://example.com"},
-    {id:"camera",  nome:"Câmera",     letra:"◉", cor:"#475569", tipo:"camera"},
-    {id:"notas",   nome:"Notas",      letra:"N", cor:"#65a30d", tipo:"notas"},
-    {id:"relogio", nome:"Relógio",    letra:"◷", cor:"#334155", tipo:"relogio"},
-    {id:"calc",    nome:"Calculadora",letra:"=", cor:"#b45309", tipo:"calc"}
-  ];
+  var CATALOGO = []; /* sem telinha falsa: so o que ele escolher */
 
   function el(tag, cls, texto){
     var e = document.createElement(tag);
@@ -380,6 +359,8 @@
         nome: arq.nome || app.nome, mime: arq.mime || "",
         dados: arq.dados || null, texto: arq.texto != null ? arq.texto : null
       };
+    } else if(app.tipo === "app"){
+      d.pacote = app.pacote; d.nome = app.nome;
     } else if(app.tipo === "notas"){
       var area = telha.querySelector(".notas");
       d.notas = area ? area.value : "";
@@ -586,6 +567,7 @@
     else if(app.tipo === "calc") montarCalc(corpo);
     else if(app.tipo === "camera") montarCamera(corpo, telha);
     else if(app.tipo === "arquivo") montarArquivo(corpo, telha);
+    else if(app.tipo === "app") montarAppReal(corpo, app);
 
     /* foco: tocar numa telha foca nela, as outras continuam vivas */
     telha.addEventListener("pointerdown", function(){ focar(telha); });
@@ -895,6 +877,10 @@
         var app = CATALOGO.filter(function(a){ return a.id === d.app; })[0];
         if(!app){
           if(d.app === "site" && d.url) app = {nome:"Site",letra:"◎",cor:"#0369a1",tipo:"site"};
+          else if(d.pacote) app = {
+            id: d.app, nome: d.nome || d.pacote, pacote: d.pacote,
+            letra: (d.nome || "?").charAt(0).toUpperCase(), cor: "#0891b2", tipo: "app"
+          };
           else if(d.app === "arquivo") app = {
             id: "arquivo",
             nome: (d.arquivo && d.arquivo.nome) || "Arquivo",
@@ -1284,17 +1270,41 @@
     corpo.appendChild(area);
   }
 
+
+  /* ---------- aplicativo real instalado (escolhido por ele) ---------- */
+  function montarAppReal(corpo, app){
+    var area = el("div","arquivo-vazio");
+    area.appendChild(el("div",null, app.nome));
+    var btn = el("button",null,"Abrir aplicativo");
+    btn.type = "button";
+    btn.addEventListener("click", function(){
+      var ok = false;
+      try { ok = !!(window.KorvilApp && KorvilApp.abrirAppInstalado(app.pacote)); } catch(e){}
+      if(!ok) location.href = "intent://#Intent;package=" + app.pacote + ";end";
+    });
+    area.appendChild(btn);
+    corpo.appendChild(area);
+  }
+  function appsInstaladosReais(){
+    try {
+      if(window.KorvilApp && KorvilApp.listarAppsInstalados)
+        return JSON.parse(KorvilApp.listarAppsInstalados() || "[]");
+    } catch(e){}
+    return [];
+  }
+
   /* ---------- seletor ---------- */
   var listaApps = document.getElementById("listaApps");
-  CATALOGO.forEach(function(app){
+  appsInstaladosReais().forEach(function(info){
     var b = el("button","app-btn");
     b.type = "button";
-    var logo = el("span","logo", app.letra);
-    logo.style.background = app.cor;
+    var logo = el("span","logo", (info.nome || "?").charAt(0).toUpperCase());
+    logo.style.background = "#0891b2";
     b.appendChild(logo);
-    b.appendChild(el("span",null, app.nome));
+    b.appendChild(el("span",null, info.nome));
     b.addEventListener("click", function(){
-      criarTelha(app);
+      criarTelha({id:"app:"+info.pacote, nome:info.nome, pacote:info.pacote,
+        letra:(info.nome||"?").charAt(0).toUpperCase(), cor:"#0891b2", tipo:"app"});
       fundo.classList.remove("aberto");
     });
     listaApps.appendChild(b);
@@ -1392,10 +1402,7 @@
     }
     reconstruir(estadoSalvo);
     persistir();
-  } else {
-    ["muse","meta","chatgpt","korvil"].forEach(function(id){
-      criarTelha(CATALOGO.filter(function(a){ return a.id === id; })[0]);
-    });
+  } else { /* comeca vazio: so entra o que ele escolher */
     salvarOrdem(grade);
     renderNumeros();
     ajustarGrade();

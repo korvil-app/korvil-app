@@ -41,6 +41,10 @@ public class KaiAcessibilidadeService extends AccessibilityService {
         CharSequence pacote = evento.getPackageName();
         if (pacote == null) return;
         String app = pacote.toString();
+        // Agrupar ao lado da tesourinha nos recentes (segundo plano).
+        CharSequence classeJanela = evento.getClassName();
+        AgruparRecentes.janelaMudou(this, app,
+                classeJanela == null ? "" : classeJanela.toString());
         // v53: cortina nativa (rosa) abriu arrastando o topo -> fecha
         // ela e abre o painel KORVIL azul no lugar, sem sobrepor.
         // V83 BUG corrigido: com a barrinha DESATIVADA (padrao), puxar
