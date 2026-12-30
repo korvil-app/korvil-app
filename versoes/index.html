@@ -5198,6 +5198,31 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  window.KorvilCofre={contar:contar,regra:'nunca apagar, nunca desativar, sempre usar a conexao salva'};
 })();
 </script>
+<script>
+/* Segurar numa IA abre configuracoes dela; salvar automatico no aparelho */
+(function(){
+ if(window.KorvilConfigIa)return;window.KorvilConfigIa=1;
+ var timer=null;
+ document.addEventListener('pointerdown',function(e){
+  var item=e.target.closest&&e.target.closest('.rail-item');
+  if(!item)return;
+  timer=setTimeout(function(){
+   var nome=item.getAttribute('data-name')||item.textContent.trim();
+   var chave='korvil-config-'+nome;
+   var atual={};
+   try{atual=JSON.parse(localStorage.getItem(chave)||'{}')}catch(err){}
+   var ligada=confirm(nome+'\n\nOK = ligada\nCancelar = desligada');
+   atual.ligada=ligada;atual.quando=Date.now();
+   try{localStorage.setItem(chave,JSON.stringify(atual))}catch(err){}
+   item.style.filter=ligada?'':'grayscale(1)';
+   item.style.opacity=ligada?'1':'0.45';
+  },700);
+ },true);
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+  document.addEventListener(ev,function(){clearTimeout(timer)},true);
+ });
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
