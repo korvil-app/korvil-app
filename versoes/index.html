@@ -747,7 +747,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
 </style>
   <style id="korvil-rail-rolagem-dono">.rail-list{overflow-y:scroll!important;overflow-x:hidden!important;height:100%!important;max-height:100%!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important}.rail-list::-webkit-scrollbar{width:8px!important;display:block!important}.rail-list::-webkit-scrollbar-thumb{background:#22c8f2!important;border-radius:4px}.rail-item{touch-action:pan-y!important}</style>
 </head>
-  <body><script id="korvil-209-rapido">(function(){window.__korvilConteudo=209;function canto(){try{if(!document.body)return;var e=document.getElementById('korvilVersao209');if(!e){e=document.createElement('div');e.id='korvilVersao209';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v209';}catch(_){}}document.addEventListener('DOMContentLoaded',function(){canto();try{document.querySelectorAll('iframe:not([src])').forEach(function(f){f.loading='lazy';});}catch(_){}});setTimeout(canto,600);})();</script>
+  <body><script id="korvil-210-rapido">(function(){window.__korvilConteudo=210;function canto(){try{if(!document.body)return;var e=document.getElementById('korvilVersao210');if(!e){e=document.createElement('div');e.id='korvilVersao210';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v210';}catch(_){}}document.addEventListener('DOMContentLoaded',function(){canto();try{document.querySelectorAll('iframe:not([src])').forEach(function(f){f.loading='lazy';});}catch(_){}});setTimeout(canto,600);})();</script>
     <div class="board">
     <div class="app" id="app">
     <header>
@@ -786,7 +786,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
       <div id="raPanel" aria-label="Realidade aumentada">
         <video id="raVideo" autoplay playsinline muted></video>
         <div id="raPortaA" aria-hidden="true"><b>PORTA A</b></div>
-        <img id="raBonequinho" loading="lazy" decoding="async" src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="Bonequinho KORVIL" draggable="false">
+        <img id="raBonequinho" loading="lazy" decoding="async" data-src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="Bonequinho KORVIL" draggable="false">
         <div id="raPessoa" role="group" aria-label="Pessoa da câmera">
           <button type="button" data-pessoa="1" class="active">1ª</button>
           <button type="button" data-pessoa="2">2ª</button>
@@ -901,7 +901,7 @@ html.korvil-pc #kaiPanel{max-width:520px!important}
 
     <!-- K-ARA: animações originais, exatamente como foram mandadas -->
     <section id="karaPanel" aria-label="Animação">
-      <figure><img id="animImg" decoding="async" fetchpriority="low" src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="CORPO COM ARMADURA"><figcaption id="animCap"></figcaption></figure>
+      <figure><img id="animImg" decoding="async" fetchpriority="low" loading="lazy" data-src="https://korvil-app.github.io/sok/fluxo/animacoes/corpo-com-armadura.gif" alt="CORPO COM ARMADURA"><figcaption id="animCap"></figcaption></figure>
     </section>
 
     <section id="kaiPanel" aria-label="Chat do K-A.I" aria-hidden="true">
@@ -4940,7 +4940,7 @@ else iniciar();
 <script>
 (function(){
 "use strict";
-var VERSAO=209;
+var VERSAO=210;
 var URLS=["atualizacao.json",
  "https://korvil-app.github.io/korvil-app/versoes/atualizacao.json",
  "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json"];
@@ -5037,7 +5037,7 @@ window.__korvilV167Tv={mover:mover,alvos:alvos,focoInicial:focoInicial};
 <script id="korvil-mascara-v176-js">
 (function(){
  if(window.__korvilMascara176)return;window.__korvilMascara176=1;
- var V=209,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
+ var V=210,MAN='https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/atualizacao.json';
  var st=document.getElementById('korvilMascaraStatus176');
  function diz(t){if(st)st.textContent=t;}
  function conferir(){
@@ -6410,7 +6410,7 @@ else iniciar();
 })();
 </script>
 <!-- KORVIL ativacao real: aviso + notificacao + Ativar tudo num toque -->
-<script defer src="ativacao.js?v=209"></script>
+<script defer src="ativacao.js?v=210"></script>
 
 <!-- KORVIL correcao visual (dono): permissao so no pop-up; sem barra
      amarela embaixo; sem autorizacao de cima; canto esquerdo inferior
@@ -7101,25 +7101,36 @@ window.__korvilV168={abrirMenu:abrirMenu,abrirPainel:abrirPainel,abrirConfig:abr
  
 })();
 </script>
-<script>/* Conteudo 209: tudo que faltava, nas tres juntas, por cima do casco, sem bip. */
-(function(){window.__korvilConteudo=209;
+<script>/* Conteudo 210: tudo que faltava, nas tres juntas, por cima do casco, sem bip. */
+(function(){window.__korvilConteudo=210;
 var LINKS=[["Vozes das IAs","https://korvil-app.github.io/konversa/vozes/vozes-das-ias/"],["Motor KORVIL de voz","https://korvil-app.github.io/konversa/vozes/motor-korvil/"],["Chat Ao Vivo","https://korvil-app.github.io/konversa/chat/"],["CG do Kor (olhos, CLL, maos, corpo)","https://korvil-app.github.io/kor/CG/"]];
-function por(){var c=document.getElementById('v139Cfg');if(!c||document.getElementById('korvil209Links'))return;
-var d=document.createElement('div');d.className='card';d.id='korvil209Links';
-d.innerHTML='<h3>Conteudo 209 — Vozes, motor, chat e CG</h3><div class="sub">Sem bip. Salva automatico. Mesmo nas tres: celular, computador e Escrituario.</div>'+LINKS.map(function(l){return '<p><a href="'+l[1]+'" style="color:inherit;font-weight:800">'+l[0]+'</a></p>';}).join('');
+function por(){var c=document.getElementById('v139Cfg');if(!c||document.getElementById('korvil210Links'))return;
+var d=document.createElement('div');d.className='card';d.id='korvil210Links';
+d.innerHTML='<h3>Conteudo 210 — Vozes, motor, chat e CG</h3><div class="sub">Sem bip. Salva automatico. Mesmo nas tres: celular, computador e Escrituario.</div>'+LINKS.map(function(l){return '<p><a href="'+l[1]+'" style="color:inherit;font-weight:800">'+l[0]+'</a></p>';}).join('');
 c.appendChild(d);}
 por();try{new MutationObserver(por).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 var cc=window.__korvilComandoControle;
-if(cc&&cc.executar&&!cc.__209){var old=cc.executar;cc.executar=function(txt){var s=String(txt||'').toLowerCase();
+if(cc&&cc.executar&&!cc.__210){var old=cc.executar;cc.executar=function(txt){var s=String(txt||'').toLowerCase();
 for(var i=0;i<LINKS.length;i++){var k=LINKS[i][0].toLowerCase().split(' ')[0];if(s.indexOf(k)>-1&&(s.indexOf('abr')>-1||s.indexOf('mostr')>-1)){location.href=LINKS[i][1];return LINKS[i][0];}}
-return old(txt);};cc.__209=true;cc.versao=209;}
+return old(txt);};cc.__210=true;cc.versao=210;}
 })();</script>
-<script id="korvil-209-correcao">(function(){window.__korvilConteudo=209;
-function canto(){var e=document.getElementById('korvilVersao209');if(!e){e=document.createElement('div');e.id='korvilVersao209';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v209';}
+<script id="korvil-210-correcao">(function(){window.__korvilConteudo=210;
+function canto(){var e=document.getElementById('korvilVersao210');if(!e){e=document.createElement('div');e.id='korvilVersao210';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v210';}
 function destravar(){try{document.querySelectorAll('[id*=carreg],[id*=load],[class*=carreg],[class*=loading],[class*=splash]').forEach(function(e){var t=(e.textContent||'');if(/70\s*%|carregando/i.test(t)){e.style.display='none';}});}catch(_){}}
 function tudo(){canto();destravar();}
 if(document.body)tudo();document.addEventListener('DOMContentLoaded',tudo);
 setInterval(tudo,4000);setTimeout(destravar,3000);setTimeout(destravar,8000);
-try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('209')<0)caches.delete(k);});});
+try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('210')<0)caches.delete(k);});});
 if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});});}catch(_){}
 })();</script>
+<script id="korvil-210-final">(function(){window.__korvilConteudo=210;
+function canto(){try{var e=document.getElementById('korvilVersao210');if(!e){e=document.createElement('div');e.id='korvilVersao210';e.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.75);color:#7dd7ff;border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:3px 9px;font:800 12px system-ui;pointer-events:none';document.body.appendChild(e);}e.textContent='v210';}catch(_){}}
+function destravar(){try{document.querySelectorAll('[id*=carreg],[id*=load],[class*=carreg],[class*=loading],[class*=splash]').forEach(function(e){if(/70\s*%|carregando/i.test(e.textContent||''))e.style.display='none';});}catch(_){}}
+function gif(){try{document.querySelectorAll('img[data-src]').forEach(function(i){if(!i.src)i.src=i.getAttribute('data-src');});}catch(_){}}
+function tudo(){canto();destravar();}
+if(document.body)tudo();document.addEventListener('DOMContentLoaded',tudo);
+window.addEventListener('load',function(){tudo();setTimeout(gif,800);});
+setTimeout(gif,4000);setInterval(tudo,5000);
+try{if('caches' in window)caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('210')<0)caches.delete(k);});});}catch(_){}
+})();</script>
+</body></html>
