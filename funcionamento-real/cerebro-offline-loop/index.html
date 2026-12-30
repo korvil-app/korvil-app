@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALFA — Cérebro Offline em Loop</title><style>body{background:#07020f;color:#e9e4ff;font-family:system-ui;margin:0;padding:20px}h1{color:#b388ff;text-shadow:0 0 18px #7c4dff}button,input{background:#160a2e;color:#fff;border:1px solid #7c4dff;border-radius:10px;padding:10px;margin:4px}pre{white-space:pre-wrap;background:#0d0520;padding:12px;border-radius:10px}</style></head>
+<body><h1>⚡ ALFA — Cérebro Offline em Loop</h1><p>Todas evoluem por si e em conjunto · K-TP treina todas · criptografado e em camadas, leve · baixar/copiar completo sempre visíveis.</p>
+<input id="q" size="42" placeholder="Ex.: arquivo de voz e conversa"><button onclick="testar()">Classificar + combinar</button>
+<button onclick="treinar()">K-TP treinar todas</button><button onclick="baixar()">Baixar completo</button><button onclick="copiar()">Copiar completo</button>
+<input id="senha" type="password" placeholder="Senha do cofre (só no aparelho)"><button onclick="cripto()">Criptografar memória</button>
+<pre id="out">carregando camadas 0+2+4…</pre><script src="cerebro-loop.js"></script><script>
+const c=new CerebroAlfa();let pronto=(async()=>{await c.carregarCamada(0);await c.carregarCamada(2);await c.carregarCamada(4);
+out.textContent='pronto: '+c.manifesto.versao+'\nacurácia held-out: '+c.manifesto.acuracia_heldout+'\ncombinações: '+c.evolucao.combinacoes_total+'\nmeta: nota 50'})();
+async function testar(){await pronto;out.textContent=JSON.stringify({resultado:c.detectarDiferenca(q.value),combinacoes:c.combinar(q.value)},null,1)}
+async function treinar(){await pronto;out.textContent=JSON.stringify(c.treinarTodas(1),null,1)}
+async function baixar(){const t=await(await fetch('README.md')).text();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download='cerebro-offline-loop.md';a.click()}
+async function copiar(){await navigator.clipboard.writeText(await(await fetch('README.md')).text());out.textContent='copiado completo'}
+async function cripto(){await c.carregarCamada(3);const enc=await criptografar(new TextEncoder().encode(JSON.stringify(c.memoria)),senha.value);
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([enc]));a.download='memoria-alfa.korvilbin';a.click();out.textContent='memória criptografada binária: '+enc.byteLength+' bytes'}
+</script></body></html>

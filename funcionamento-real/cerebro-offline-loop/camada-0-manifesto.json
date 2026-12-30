@@ -1,0 +1,34 @@
+{
+ "versao": "cerebro-offline-loop-v3-2026-12-30",
+ "comando": "K-ONECTOR:cerebro-offline-loop:sincronizar",
+ "regra": "mesma cópia em todos os lugares; offline grava o que já está nos repositórios, online atualiza e volta atualizado para o offline; ciclo/looping, nunca atrasado, nunca do zero",
+ "leve": "criptografado e em camadas: carregar só a camada necessária (0 manifesto, 1 mapa, 2 pesos, 3 memória); binário compactado gzip + AES-GCM com senha só no aparelho",
+ "camadas": [
+  {
+   "arquivo": "camada-1-mapa.json",
+   "bytes": 2730,
+   "sha256": "545b565280e0f98437872cf70a6dd7e8fa2b0d06e0d92d09408b2e903566c71b"
+  },
+  {
+   "arquivo": "camada-2-pesos.json.gz.b64",
+   "bytes": 18072,
+   "sha256": "7a7be16ce89ba5b8b8655c58317345a7a52f18349883bbf11595b1efbde0c662",
+   "formato": "gzip binario em base64 (leve, carrega so a camada)"
+  },
+  {
+   "arquivo": "camada-3-memoria.jsonl.gz.b64",
+   "bytes": 20136,
+   "sha256": "4d967f82160a815776b4de7968427db28d1bddf76455d65084907d9ba842cda7",
+   "formato": "gzip binario em base64 (leve, carrega so a camada)"
+  },
+  {
+   "arquivo": "camada-4-evolucao.json.gz.b64",
+   "bytes": 1788,
+   "sha256": "54a6f616796aa4aa22b2b6392ba0e8564355fa5239a7a5380f38c706d0998c0b",
+   "formato": "gzip binario em base64 (leve, carrega so a camada)"
+  }
+ ],
+ "acuracia_heldout": 0.9349,
+ "meta": "nota 50",
+ "nivel_real": "classificador centroide TF-IDF (peso de memória), acurácia held-out 0.9349 em 169 exemplos; treino neural LoRA ainda precisa GPU/PC + pesos base no aparelho"
+}
