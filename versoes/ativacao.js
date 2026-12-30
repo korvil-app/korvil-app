@@ -784,8 +784,8 @@
   else ligar();
 })();
 
-/* KORVIL — Configurações especiais: Ativar Box (TV Box / rede Cosmos).
-   Verdade sem inventar: esta página não enxerga a tela da TV Box
+/* KORVIL — Configurações especiais: Ativar Box (Escrituário físico / rede Cosmos).
+   Verdade sem inventar: esta página não enxerga a tela do Escrituário físico
    sozinha. O que ela faz de verdade: pede a permissão que o aparelho
    oferece (notificação, uma vez só), procura a interface da Box pelo
    endereço dela na rede local que o dono informar (ou poucos
@@ -827,7 +827,7 @@
     card.className = "card"; card.id = "korvilBoxCard";
     card.innerHTML =
       "<h3>Configurações especiais — Ativar Box</h3>" +
-      "<div class=\"sub\">TV Box como ponto da rede Cosmos. O app não vê a tela " +
+      "<div class=\"sub\">Escrituário físico como ponto da rede Cosmos. O app não vê a tela " +
       "da Box sozinho: aqui ele pede a permissão, procura a interface dela na " +
       "sua rede e abre quando ela responder. Celular e Box precisam estar no " +
       "mesmo Wi-Fi.</div>" +
@@ -975,18 +975,18 @@
   window.KorvilVozesDasIas = { abrir: abrirTelinha, montar: vigiar };
 })();
 
-/* KORVIL — Configuracoes especiais: Escrituario (TV Box).
+/* KORVIL — Configuracoes especiais: Escrituario (Escrituário físico).
    Primeira parte real: fila local, validacao/refino, compactacao
    em camadas com SHA-256 e postagem direta com o token guardado
    so no aparelho (permissao total do dono, sem aceite repetido).
    A tela mora em versoes/escrituario/ e abre aqui dentro do app
-   ja instalado, nas tres versoes juntas (celular, TV Box,
+   ja instalado, nas tres versoes juntas (celular, Escrituário físico,
    computador), atualizando por cima pelo conteudo 195. */
 (function () {
   "use strict";
   if (window.__korvilEscrituario) return;
   window.__korvilEscrituario = true;
-  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=197";
+  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=198";
 
   function abrirTelinha() {
     var antiga = document.getElementById("korvilEscrituarioTela");
@@ -999,8 +999,8 @@
       "border-bottom:2px solid #00e5ff;color:#eef4ff;font:700 16px system-ui\">" +
       "<button type=\"button\" id=\"korvilEscrituarioFechar\" style=\"border:1px solid #00e5ff;" +
       "background:#02182e;color:#eef4ff;border-radius:999px;padding:10px 16px;font:700 15px system-ui\">Voltar</button>" +
-      "<span>Configurações especiais — Escrituário (TV Box)</span></div>" +
-      "<iframe title=\"Escrituário — TV Box\" src=\"" + URL_TELINHA + "\" " +
+      "<span>Configurações especiais — Escrituário físico</span></div>" +
+      "<iframe title=\"Escrituário físico\" src=\"" + URL_TELINHA + "\" " +
       "style=\"flex:1;width:100%;border:0;background:#050b14\"></iframe>";
     document.body.appendChild(tela);
     tela.querySelector("#korvilEscrituarioFechar").addEventListener("click", function () {
@@ -1013,7 +1013,7 @@
     var card = document.createElement("div");
     card.className = "card"; card.id = "korvilEscrituarioCard";
     card.innerHTML =
-      "<h3>Configurações especiais — Escrituário (TV Box)</h3>" +
+      "<h3>Configurações especiais — Escrituário físico</h3>" +
       "<div class=\"sub\">Recebe o pacote, valida e refina, compacta em camadas " +
       "com SHA-256 e posta direto nos repositórios originais com a sua permissão " +
       "total, sem aceite repetido. Abre aqui dentro, sem baixar nem instalar nada.</div>" +
@@ -1031,7 +1031,7 @@
     function pintarBotao() {
       var on = ligadoAqui();
       card.querySelector("#korvilLigadoEstado").textContent = on
-        ? "KORVIL ligado neste aparelho. Desligar aqui desliga só aqui — celular, TV Box e computador são separados."
+        ? "KORVIL ligado neste aparelho. Desligar aqui desliga só aqui — celular, Escrituário físico e computador são separados."
         : "KORVIL desligado neste aparelho (só aqui). Fila pausada, cofre e chaves intactos; os outros aparelhos seguem normais.";
       card.querySelector("#korvilLigadoBotao").textContent = on
         ? "Desligar o KORVIL só neste aparelho" : "Religar o KORVIL neste aparelho";
@@ -1057,17 +1057,17 @@
   window.KorvilEscrituarioEntrada = { abrir: abrirTelinha, montar: vigiar };
 })();
 
-/* KORVIL — Escrituario remoto + estado da TV Box no widget (197).
+/* KORVIL — Escrituario remoto + estado do Escrituário físico no widget (197).
    Sem Wi-Fi/online ou sem batimento recente: chavinha
    "funcionando offline" + fila aguardando; voltou a internet,
-   envia tudo junto. Rota valendo (TV Box posta x direto daqui)
-   vem do batimento real. Execucao atual da TV Box aparece a
+   envia tudo junto. Rota valendo (Escrituário físico posta x direto daqui)
+   vem do batimento real. Execucao atual do Escrituário físico aparece a
    partir do registro real dela, sem inventar.
    Nas tres versoes juntas, pelo conteudo, sem baixar/instalar:
    em cima do widget Evolucoes (celular e computador) aparece se a
-   TV Box esta ligada/online/Wi-Fi, so a partir do batimento real
+   Escrituário físico esta ligada/online/Wi-Fi, so a partir do batimento real
    que ela publica; sem batimento recente, sem sinal + ultimo
-   horario, nunca inventa ligada. Na TV Box, com o app aberto, o
+   horario, nunca inventa ligada. No Escrituário físico, com o app aberto, o
    agente puxa pedidos/envelope e bate status sozinho, sem abrir
    tela nova nem pedir aceite. Visualizacao como ja configurada:
    so entra a faixinha de estado acima do widget. */
@@ -1094,14 +1094,14 @@
     if (el) return el;
     el = document.createElement("button");
     el.type = "button"; el.id = "korvilTvBoxEstado";
-    el.title = "Escrituário — TV Box";
+    el.title = "Escrituário físico";
     el.style.cssText = "position:fixed;z-index:99961;max-width:min(78vw,360px);" +
       "border:1px solid rgba(0,229,255,.55);background:rgba(3,20,29,.92);color:#eef4ff;" +
       "border-radius:999px;padding:6px 12px;font:700 12px system-ui;cursor:pointer;" +
       "box-shadow:0 6px 22px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
     if (ehPc()) { el.style.top = "76px"; el.style.right = "12px"; }
     else { el.style.bottom = "calc(var(--tabbar-h,62px) + 76px)"; el.style.right = "10px"; }
-    el.textContent = "TV Box: conferindo…";
+    el.textContent = "Escrituário físico: conferindo…";
     el.addEventListener("click", function () {
       if (window.KorvilEscrituarioEntrada) KorvilEscrituarioEntrada.abrir();
     });
@@ -1118,7 +1118,7 @@
       var ultima = e.execucoes && e.execucoes[0];
       if (ultima && !e.executando) extra += " • última execução: " + ultima.estado;
       el.textContent = e.texto + extra;
-      el.title = "Escrituário — TV Box. " + (e.motivo_rota || "");
+      el.title = "Escrituário físico. " + (e.motivo_rota || "");
       el.style.borderColor = (e.ligada && e.online) ? "rgba(93,255,157,.7)" : "rgba(255,215,93,.7)";
     }).catch(function () {
       var saida = 0;
@@ -1129,8 +1129,8 @@
     });
   }
   function iniciar() {
-    carregar(BASE + "escrituario.js?v=197")
-      .then(function () { return carregar(BASE + "remoto.js?v=197"); })
+    carregar(BASE + "escrituario.js?v=198")
+      .then(function () { return carregar(BASE + "remoto.js?v=198"); })
       .then(function () {
         atualizarFaixa();
         setInterval(atualizarFaixa, 60000);
@@ -1139,13 +1139,18 @@
         /* Voltou a internet: junta offline + online e envia tudo
            de uma vez (lote), sem esperar o ciclo normal. */
         window.addEventListener("online", function () {
-          R.processarTudo().then(atualizarFaixa).catch(function () { atualizarFaixa(); });
+          /* Voltou online: reconecta sozinho com a chave salva no
+             cofre (offline + online + APIs), sem pedir de novo. */
+          R.reconectar().then(atualizarFaixa).catch(function () { atualizarFaixa(); });
         });
         window.addEventListener("offline", atualizarFaixa);
-        if (R.pareceTvBox()) {
-          R.agenteTvBox().then(atualizarFaixa).catch(function () {});
-          setInterval(function () { R.agenteTvBox().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
-        } else {
+        /* Os tres aparelhos: gera o par, puxa envelopes e registra
+           a chave publica dele. Funcionamento real dentro do
+           Escrituario fisico; celular/computador sao visualizacao
+           (widget com estado real dele) + cofre deles. */
+        R.agenteAparelho().then(atualizarFaixa).catch(function () {});
+        setInterval(function () { R.agenteAparelho().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
+        if (!R.pareceTvBox()) {
           R.processarTudo().then(atualizarFaixa).catch(function () {});
           setInterval(function () { R.processarSaida().then(atualizarFaixa).catch(function () {}); }, 3 * 60 * 1000);
         }

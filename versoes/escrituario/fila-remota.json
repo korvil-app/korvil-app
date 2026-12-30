@@ -4,5 +4,8 @@
  "tvbox_chave_publica": null,
  "envelope_chave": null,
  "batimento_tvbox": null,
- "execucoes": []
+ "execucoes": [],
+ "aparelhos_chaves_publicas": {},
+ "envelopes": [],
+ "aparelhos_confirmados": {}
 }

@@ -1,16 +1,16 @@
-/* KORVIL — Escrituário remoto (conteúdo 197).
-   197, regras do dono: sem Wi-Fi/online ou sem batimento recente
+/* KORVIL — Escrituário remoto (conteúdo 198).
+   198, regras do dono: sem Wi-Fi/online ou sem batimento recente
    mostra a chavinha "funcionando offline" (funciona normal, so
    nao posta direto; a fila acumula e, voltando a internet, envia
    tudo junto de uma vez). Botao KORVIL desliga so o aparelho onde
-   foi desligado. TV Box ligada/online tem prioridade de postar:
+   foi desligado. Escrituário físico ligada/online tem prioridade de postar:
    celular/PC so enfileiram para ela; sem batimento recente dela,
    celular/PC posta direto juntando as edicoes sem conflito
    (rele e reaplica). Pedido "faz agora" do dono entra primeiro,
    sem parar o resto. Refinamento real de hoje: validacao offline
    existente + conferencia online; nao existe IA offline evoluida
    alem disso e nada aqui simula que exista.
-   Celular/PC enviam o pedido para a fila remota; a TV Box puxa
+   Celular/PC enviam o pedido para a fila remota; o Escrituário físico puxa
    sozinha ao abrir e de tempos em tempos, valida/refina com o
    motor que já existe (escrituario.js) e posta com a permissão
    total do dono, sem aceite repetido e sem ele abrir a tela dela.
@@ -19,13 +19,13 @@
    Escrever na fila (enviar pedido, depositar envelope, publicar
    batimento/resultado) exige o token do GitHub guardado só no
    aparelho de quem escreve — nunca em repositório, código ou chat.
-   Ativação da chave pelo celular: a TV Box gera o par de chaves
+   Ativação da chave pelo celular: o Escrituário físico gera o par de chaves
    nela mesma (a privada nunca sai dela); a pública registrada na
    fila recebe, do celular, um envelope cifrado (ECDH P-256 +
-   HKDF + AES-GCM, WebCrypto) com o token. Só a TV Box abre.
+   HKDF + AES-GCM, WebCrypto) com o token. Só o Escrituário físico abre.
    Bloqueio honesto do primeiro pareamento: registrar a chave
-   pública da TV Box na fila é uma escrita, e escrita no GitHub
-   exige credencial. Se a TV Box já tem token guardado nela, ela
+   pública do Escrituário físico na fila é uma escrita, e escrita no GitHub
+   exige credencial. Se o Escrituário físico já tem token guardado nela, ela
    registra sozinha e tudo anda automático. Se não tem, falta um
    passo único inicial (token uma vez nela, ou registrar a pública
    dela uma vez) — sem isso, nenhum canal seguro entrega a chave
@@ -43,7 +43,7 @@
   var CH_VISTOS = "korvil:escrituario:remoto:vistos:v1";
   var CH_ULTIMO_BATIMENTO = "korvil:escrituario:remoto:ultimo-batimento:v1";
   var JANELA_LIGADA_MS = 20 * 60 * 1000; /* batimento a cada ~15 min */
-  /* 197: chaves NOVAS, so somam. Nenhuma chave existente muda de
+  /* 197/198: chaves NOVAS, so somam. Nenhuma chave existente muda de
      nome nem e apagada; cofre/chaves/tokens ficam intactos. */
   var CH_LIGADO = "korvil:aparelho:korvil-ligado:v1";
   var CH_SAIDA = "korvil:escrituario:saida:v1"; /* fila deste aparelho aguardando internet/rota */
@@ -73,17 +73,20 @@
     if (!onlineAqui) return { rota: "aguardando-internet", motivo: "Funcionando offline neste aparelho: a fila acumula e envia tudo junto quando a internet voltar." };
     if (estado && estado.ligada && estado.online)
       return { rota: "tvbox", batimento_em: estado.ultimo,
-        motivo: "TV Box ligada e online (batimento de " + estado.ultimo + "): ela tem prioridade e posta; este aparelho só enfileira para ela." };
+        motivo: "Escrituário físico ligada e online (batimento de " + estado.ultimo + "): ela tem prioridade e posta; este aparelho só enfileira para ela." };
     return { rota: "direto", batimento_em: estado ? estado.ultimo : null,
-      motivo: "Sem batimento recente da TV Box" + (estado && estado.ultimo ? " (último: " + estado.ultimo + ")" : "") +
+      motivo: "Sem batimento recente do Escrituário físico" + (estado && estado.ultimo ? " (último: " + estado.ultimo + ")" : "") +
         ": ela não está como prioridade agora, então este aparelho pode postar direto." };
   }
 
   function ls() { try { return raiz.localStorage || null; } catch (e) { return null; } }
   function lerLocal(ch) { var s = ls(); try { return s ? s.getItem(ch) || "" : ""; } catch (e) { return ""; } }
   function gravarLocal(ch, v) {
-    var s = ls(); if (!s) return;
-    try { v ? s.setItem(ch, v) : s.removeItem(ch); } catch (e) {}
+    /* 198: nunca apaga chave de armazenamento. Valor vazio/null nao
+       remove nada: cofre, chaves e tokens ficam para sempre, em
+       nenhuma versao a atualizacao desliga ou exclui. */
+    var s = ls(); if (!s || v === null || v === undefined || v === "") return;
+    try { s.setItem(ch, String(v)); } catch (e) {}
   }
   function lerToken() { return lerLocal(CH_TOKEN); }
   function papel() { return lerLocal(CH_PAPEL); }
@@ -93,7 +96,7 @@
     if (papel() === "emissor") return false;
     var ua = (raiz.navigator && navigator.userAgent) || "";
     if (/android tv|smarttv|smart-tv|tv box|aft[a-z]|bravia|shield/i.test(ua)) return true;
-    /* WebView da TV Box: Android sem "Mobile"; celular tem Mobile. */
+    /* WebView do Escrituário físico: Android sem "Mobile"; celular tem Mobile. */
     return /android/i.test(ua) && !/mobile/i.test(ua);
   }
 
@@ -111,16 +114,34 @@
   function filaVazia() {
     return { formato: "korvil-escrituario-fila-remota-v1", pedidos: [],
       tvbox_chave_publica: null, envelope_chave: null,
-      batimento_tvbox: null, execucoes: [] };
+      batimento_tvbox: null, execucoes: [],
+      /* 198: chave uma vez so para os tres aparelhos. Campos NOVOS,
+         somam sem renomear nem apagar os de cima. */
+      aparelhos_chaves_publicas: {}, envelopes: [],
+      aparelhos_confirmados: {} };
   }
   function normalizarFila(f) {
     var base = filaVazia();
     if (!f || typeof f !== "object") return base;
+    /* Preserva qualquer campo que esta versao nao conhece: escrever
+       a fila nunca apaga registro de outra versao/aparelho. */
+    Object.keys(f).forEach(function (k) { base[k] = f[k]; });
     base.pedidos = Array.isArray(f.pedidos) ? f.pedidos : [];
     base.execucoes = Array.isArray(f.execucoes) ? f.execucoes : [];
     base.tvbox_chave_publica = f.tvbox_chave_publica || null;
     base.envelope_chave = f.envelope_chave || null;
     base.batimento_tvbox = f.batimento_tvbox || null;
+    base.aparelhos_chaves_publicas =
+      (f.aparelhos_chaves_publicas && typeof f.aparelhos_chaves_publicas === "object")
+        ? f.aparelhos_chaves_publicas : {};
+    base.envelopes = Array.isArray(f.envelopes) ? f.envelopes : [];
+    base.aparelhos_confirmados =
+      (f.aparelhos_confirmados && typeof f.aparelhos_confirmados === "object")
+        ? f.aparelhos_confirmados : {};
+    /* Legado: chave publica antiga do Escrituario fisico conta como
+       registro dele, sem precisar registrar de novo. */
+    if (!base.aparelhos_chaves_publicas.escrituario && base.tvbox_chave_publica)
+      base.aparelhos_chaves_publicas.escrituario = base.tvbox_chave_publica;
     return base;
   }
   function cabecalhos(token) {
@@ -128,7 +149,19 @@
     if (token) h["Authorization"] = "Bearer " + token;
     return h;
   }
-  function buscar() { return raiz.fetch.apply(null, arguments); }
+  function buscar() {
+    var promessa = raiz.fetch.apply(null, arguments);
+    /* Registro real de uso de API pelo Escrituario fisico: toda
+       chamada que ele faz a API do GitHub fica registrada nele
+       (provedor, hora, ok). O batimento mostra isso; sem registro,
+       mostra que nao ha uso registrado, sem inventar. */
+    try {
+      if (aparelhoAtual() === "escrituario" && promessa && promessa.then)
+        promessa.then(function (r) { registrarUsoApi("github", !!(r && r.ok)); },
+                      function () { registrarUsoApi("github", false); });
+    } catch (e) {}
+    return promessa;
+  }
 
   /* Ler a fila: público, sem credencial. */
   function lerFilaRemota() {
@@ -167,7 +200,7 @@
     return tentativa(1);
   }
 
-  /* ---- Envelope cifrado da chave (celular -> TV Box) ---- */
+  /* ---- Envelope cifrado da chave (celular -> Escrituário físico) ---- */
   function sutil() {
     if (!(raiz.crypto && crypto.subtle)) throw new Error("Este aparelho não tem WebCrypto: envelope indisponível aqui.");
     return crypto.subtle;
@@ -180,18 +213,6 @@
           sutil().exportKey("jwk", par.privateKey)
         ]).then(function (jwks) { return { publica: jwks[0], privada: jwks[1] }; });
       });
-  }
-  function garantirParTvBox() {
-    var pub = lerLocal(CH_PUBLICA), priv = lerLocal(CH_PRIVADA);
-    if (pub && priv) {
-      try { return Promise.resolve({ publica: JSON.parse(pub), privada: JSON.parse(priv), novo: false }); }
-      catch (e) { /* par quebrado: gera outro abaixo */ }
-    }
-    return gerarPar().then(function (par) {
-      gravarLocal(CH_PUBLICA, JSON.stringify(par.publica));
-      gravarLocal(CH_PRIVADA, JSON.stringify(par.privada));
-      return { publica: par.publica, privada: par.privada, novo: true };
-    });
   }
   function chaveAes(bits, salt) {
     return sutil().importKey("raw", bits, "HKDF", false, ["deriveKey"]).then(function (base) {
@@ -237,59 +258,17 @@
       }).then(function (claro) { return new TextDecoder().decode(claro); });
   }
 
-  /* TV Box registra a própria chave pública (escrita: exige token
-     nela; sem token, reporta o bloqueio em vez de fingir). */
-  function registrarChavePublica() {
-    return garantirParTvBox().then(function (par) {
-      var token = lerToken();
-      if (!token) return { registrado: false, motivo: "sem-token-na-tvbox",
-        erro: "A TV Box gerou o par de chaves nela, mas registrar a chave pública na fila é uma escrita e exige credencial. Sem token nela, falta o passo único inicial de pareamento." };
-      return atualizarFilaRemota(token, "Escrituário: TV Box registra a chave pública dela", function (fila) {
-        var atual = fila.tvbox_chave_publica && fila.tvbox_chave_publica.jwk;
-        if (atual && atual.x === par.publica.x && atual.y === par.publica.y)
-          return { registrado: true, jaEstava: true, semEscrita: true };
-        fila.tvbox_chave_publica = { jwk: par.publica, registrada_em: new Date().toISOString() };
-        return { registrado: true };
-      });
-    });
+  /* Compatibilidade 196/197: os nomes antigos seguem valendo e
+     delegam para a chave-uma-vez dos tres aparelhos (198). */
+  function registrarChavePublica() { return registrarChavePublicaAparelho("escrituario"); }
+  function depositarEnvelope(tokenParaEscrituario, tokenEscrita) {
+    return enviarChaveUmaVez({ tipo: "token-github", valor: tokenParaEscrituario },
+      { tokenEscrita: tokenEscrita, somentePara: ["escrituario"] });
   }
-  /* Celular/PC: cifra o token para a TV Box e deposita só o
-     envelope. O token em claro nunca entra na fila. */
-  function depositarEnvelope(tokenParaTvBox, tokenEscrita) {
-    if (!tokenParaTvBox) return Promise.reject(new Error("Sem chave para ativar: guarde o token neste aparelho primeiro."));
-    return lerFilaRemota().then(function (atual) {
-      var pub = atual.fila.tvbox_chave_publica && atual.fila.tvbox_chave_publica.jwk;
-      if (!pub) throw new Error("A chave pública da TV Box ainda não está registrada na fila: falta o pareamento inicial dela (uma vez). Sem ela, não há para quem cifrar com segurança.");
-      return cifrarToken(tokenParaTvBox, pub).then(function (envelope) {
-        return atualizarFilaRemota(tokenEscrita || tokenParaTvBox,
-          "Escrituário: envelope cifrado da chave para a TV Box", function (fila) {
-            fila.envelope_chave = { para: "tvbox", criado_em: new Date().toISOString(), envelope: envelope };
-            return { depositado: true };
-          });
-      });
-    });
-  }
-  /* TV Box puxa o envelope sozinha, abre com a privada dela e
-     guarda o token só nela. Depois limpa o envelope da fila. */
-  function puxarEnvelope() {
-    return lerFilaRemota().then(function (atual) {
-      var caixa = atual.fila.envelope_chave;
-      if (!caixa || !caixa.envelope) return { puxado: false, motivo: "sem-envelope" };
-      var priv = lerLocal(CH_PRIVADA);
-      if (!priv) return { puxado: false, motivo: "sem-chave-privada-neste-aparelho" };
-      return decifrarToken(caixa.envelope, JSON.parse(priv)).then(function (token) {
-        gravarLocal(CH_TOKEN, token);
-        return atualizarFilaRemota(token, "Escrituário: TV Box ativou a chave e limpou o envelope",
-          function (fila) { fila.envelope_chave = null; return { puxado: true }; })
-          .catch(function () { return { puxado: true, aviso: "Chave ativada nela; limpar o envelope da fila falhou e tenta de novo depois." }; });
-      }).catch(function () {
-        return { puxado: false, motivo: "envelope-nao-abre-neste-aparelho" };
-      });
-    });
-  }
+  function puxarEnvelope() { return puxarEnvelopes(); }
 
-  /* ---- Pedidos do Kai (celular/PC) para a TV Box puxar ---- */
-  /* Enviar pedido do celular/PC (197): com a TV Box ligada/online
+  /* ---- Pedidos do Kai (celular/PC) para o Escrituário físico puxar ---- */
+  /* Enviar pedido do celular/PC (197): com o Escrituário físico ligada/online
      so enfileira para ela postar (prioridade dela); sem batimento
      recente dela, posta direto daqui pelo motor existente; offline
      ou desligado aqui, acumula na saida deste aparelho e sai tudo
@@ -318,7 +297,7 @@
       var rota = decidirRota(estado, {});
       if (rota.rota === "tvbox") {
         return atualizarFilaRemota(token,
-          "Escrituário: pedido do Kai para a TV Box (" + (pacote.nome || item.id) + ")", function (fila) {
+          "Escrituário: pedido do Kai para o Escrituário físico (" + (pacote.nome || item.id) + ")", function (fila) {
             fila.pedidos.push({ id: item.id, enviado_em: item.criado_em,
               prioridade: item.prioridade, estado: "aguardando-tvbox", pacote: pacote });
             return { enviado: true, id: item.id, prioridade: item.prioridade,
@@ -337,7 +316,7 @@
     });
   }
   /* Voltou a internet / religou: envia tudo que acumulou de uma
-     vez. Rota TV Box = uma escrita so com todos os pedidos (lote);
+     vez. Roto Escrituário físico = uma escrita so com todos os pedidos (lote);
      rota direta = posta um a um na ordem, "faz agora" primeiro,
      reaplicando em conflito. Falha fica na saida, sem sumir. */
   function processarSaida(token) {
@@ -354,7 +333,7 @@
       var rota = decidirRota(estado, {});
       if (rota.rota === "tvbox") {
         return atualizarFilaRemota(token,
-          "Escrituário: lote de " + itens.length + " pedido(s) para a TV Box", function (fila) {
+          "Escrituário: lote de " + itens.length + " pedido(s) para o Escrituário físico", function (fila) {
             itens.forEach(function (item) {
               if (!fila.pedidos.some(function (p) { return p.id === item.id; }))
                 fila.pedidos.push({ id: item.id, enviado_em: item.criado_em,
@@ -393,7 +372,7 @@
     try { var v = JSON.parse(lerLocal(CH_VISTOS) || "[]"); return Array.isArray(v) ? v : []; }
     catch (e) { return []; }
   }
-  /* TV Box: puxa pedidos aguardando, processa pelo motor do 195
+  /* Escrituário físico: puxa pedidos aguardando, processa pelo motor do 195
      (valida, compacta, posta com permissão total) e devolve o
      resultado real para a fila. Sem token nela, valida e segura
      local, sem fingir postagem nem resultado remoto. */
@@ -441,8 +420,8 @@
         });
         var token = lerToken();
         if (!token) return { processados: resultados.length, resultados: resultados,
-          aviso: "Processado e segurado local na TV Box: sem token nela, nada foi postado nem devolvido à fila." };
-        return atualizarFilaRemota(token, "Escrituário: TV Box executou pedidos da fila", function (fila) {
+          aviso: "Processado e segurado local no Escrituário físico: sem token nela, nada foi postado nem devolvido à fila." };
+        return atualizarFilaRemota(token, "Escrituário: Escrituário físico executou pedidos da fila", function (fila) {
           resultados.forEach(function (r) {
             fila.pedidos.forEach(function (p) {
               if (p.id === r.id) { p.estado = r.estado; p.relatorio = r.relatorio; p.executado_em = r.em; }
@@ -457,7 +436,7 @@
     });
   }
 
-  /* ---- Batimento de status da TV Box ---- */
+  /* ---- Batimento de status do Escrituário físico ---- */
   function tipoConexao() {
     var nav = raiz.navigator || {}, c = nav.connection || {};
     if (c.type) return c.type; /* wifi, ethernet, cellular... quando o aparelho diz */
@@ -476,17 +455,21 @@
       segurados: filaLocal.filter(function (x) { return x.estado === "segurado-erro"; }).length,
       ligado: ligado(),
       executando: extras.executando || null,
-      conteudo_versionCode: 197 };
+      aparelho: "escrituario",
+      tem_token: !!lerToken(),
+      apis_guardadas: idsApisGuardadas(),
+      usando_api: estadoUsoApi(),
+      conteudo_versionCode: 198 };
   }
   function publicarBatimento(forcar, extras) {
     var token = lerToken();
     if (!token) return Promise.resolve({ publicado: false, motivo: "sem-token-na-tvbox",
-      aviso: "Batimento fica só local: publicar exige token guardado na TV Box." });
+      aviso: "Batimento fica só local: publicar exige token guardado no Escrituário físico." });
     var ultimo = Number(lerLocal(CH_ULTIMO_BATIMENTO) || 0);
     if (!forcar && Date.now() - ultimo < 15 * 60 * 1000)
       return Promise.resolve({ publicado: false, motivo: "recente" });
     var batimento = montarBatimento(extras);
-    return atualizarFilaRemota(token, "Escrituário: batimento da TV Box", function (fila) {
+    return atualizarFilaRemota(token, "Escrituário: batimento do Escrituário físico", function (fila) {
       fila.batimento_tvbox = batimento;
       return { publicado: true, batimento: batimento };
     }).then(function (r) {
@@ -527,16 +510,24 @@
       estado.texto = "🔑 funcionando offline neste aparelho" + filaTxt +
         " • envia tudo junto quando a internet voltar";
     else if (estado.ligada && estado.online) {
-      var partes = ["TV Box ligada", "online"];
+      var partes = ["Escrituário físico ligada", "online"];
       if (estado.conexao) partes.push(estado.conexao === "wifi" ? "Wi-Fi" : estado.conexao);
-      estado.texto = partes.join(" • ") + " • rota: TV Box posta" + filaTxt;
+      estado.texto = partes.join(" • ") + " • rota: Escrituário físico posta" + filaTxt;
     } else if (estado.ligada)
-      estado.texto = "🔑 TV Box funcionando offline (batimento de " + estado.ultimo +
+      estado.texto = "🔑 Escrituário físico funcionando offline (batimento de " + estado.ultimo +
         ") • rota: este aparelho pode postar direto" + filaTxt;
     else
-      estado.texto = "🔑 funcionando offline — TV Box sem batimento recente" +
+      estado.texto = "🔑 funcionando offline — Escrituário físico sem batimento recente" +
         (estado.ultimo ? " (último: " + estado.ultimo + ")" : "") +
         " • rota: este aparelho pode postar direto" + filaTxt;
+    var ua = b && b.usando_api;
+    estado.usando_api = ua || null;
+    if (estado.ligada && ua && ua.ultima_em)
+      estado.texto += ua.agora
+        ? " • usando API agora (" + (ua.provedor || "api") + ")"
+        : " • última API registrada por ele: " + (ua.provedor || "api") + " em " + ua.ultima_em;
+    else if (estado.ligada)
+      estado.texto += " • sem uso de API registrado por ele ainda";
     if (estado.executando)
       estado.texto += " • executando agora: " + (estado.executando.nome || estado.executando.id) +
         (estado.executando.prioridade === "faz-agora" ? " (faz agora)" : "") +
@@ -554,33 +545,378 @@
         return p.estado === "aguardando-tvbox" && p.prioridade === "faz-agora";
       }).length;
       estado.chave_publica_registrada = !!atual.fila.tvbox_chave_publica;
-      estado.envelope_aguardando = !!atual.fila.envelope_chave;
+      estado.envelope_aguardando = !!atual.fila.envelope_chave ||
+        (atual.fila.envelopes || []).length > 0;
+      estado.aparelhos = estadoChavesAparelhos(atual.fila);
+      estado.envelopes_aguardando = (atual.fila.envelopes || []).length;
       return estado;
     });
   }
 
-  /* Agente automático da TV Box: roda com o app aberto nela (o
-     conteúdo chega por cima sozinho). Gera o par, puxa envelope,
-     registra a pública se já tem token, puxa pedidos e bate o
-     status. Nada disso pede aceite nem abre tela nova. */
-  function agenteTvBox() {
-    if (!pareceTvBox()) return Promise.resolve({ agente: false, motivo: "este aparelho não é a TV Box" });
-    if (!ligado()) return Promise.resolve({ agente: false, rota: "pausado",
-      motivo: "KORVIL desligado na TV Box (só nela): agente pausado, cofre e chaves intactos; religar retoma o acumulado." });
-    if (!online()) return Promise.resolve({ agente: false, rota: "aguardando-internet",
-      motivo: "🔑 TV Box funcionando offline: valida e guarda na fila; voltando a internet, junta offline + online + APIs e envia tudo de uma vez." });
-    return garantirParTvBox()
-      .then(function () { return puxarEnvelope().catch(function () { return {}; }); })
-      .then(function () { return registrarChavePublica().catch(function (e) { return { erro: e.message }; }); })
-      .then(function (registro) {
-        return puxarPedidos().catch(function (e) { return { erro: e.message }; })
-          .then(function (pedidos) {
-            return publicarBatimento(false).catch(function (e) { return { erro: e.message }; })
-              .then(function (batimento) {
-                return { agente: true, registro: registro, pedidos: pedidos, batimento: batimento };
+
+  /* ---- 198: chave/token e chaves de API, uma vez so, tres aparelhos ----
+     Enviada uma vez de qualquer um dos tres (celular, Escrituario
+     fisico, computador), chega cifrada aos outros dois e fica salva
+     para sempre no cofre de cada um. Cada aparelho gera o par dele
+     localmente (a privada nunca sai dele) e registra a publica na
+     fila; escrita na fila exige a credencial guardada so no aparelho
+     que escreve. Sem credencial para registrar, a tela mostra o
+     pareamento pendente daquele aparelho, sem simular. Quem ja tem a
+     chave salva nunca e sobrescrito nem pede de novo; reenvio so
+     preenche quem ainda nao confirmou. Token/chave em claro nunca em
+     repositorio, chat ou codigo: na fila so envelope cifrado
+     (ECDH P-256 + HKDF + AES-GCM, o mesmo do 196). */
+  var APARELHOS = [
+    { id: "celular", nome: "celular" },
+    { id: "escrituario", nome: "Escrituário físico" },
+    { id: "computador", nome: "computador" }
+  ];
+  var CH_APARELHO = "korvil:escrituario:aparelho:v1";
+  var CH_APIS = "korvil-kai-api"; /* cofre de APIs ja existente no index, intacto */
+  var CH_CONFIRMADO_LOCAL = "korvil:escrituario:chave-confirmada:v1";
+  var CH_API_USO = "korvil:escrituario:api-ultimo-uso:v1";
+  function nomeAparelho(id) {
+    var a = APARELHOS.filter(function (x) { return x.id === id; })[0];
+    return a ? a.nome : id;
+  }
+  function aparelhoAtual() {
+    var salvo = lerLocal(CH_APARELHO);
+    if (APARELHOS.some(function (a) { return a.id === salvo; })) return salvo;
+    if (pareceTvBox()) return "escrituario";
+    var ua = (raiz.navigator && navigator.userAgent) || "";
+    if (/windows|macintosh|linux x11|cros/i.test(ua) && !/android|mobile/i.test(ua))
+      return "computador";
+    return "celular";
+  }
+  function definirAparelho(id) {
+    if (!APARELHOS.some(function (a) { return a.id === id; })) return aparelhoAtual();
+    gravarLocal(CH_APARELHO, id);
+    definirPapel(id === "escrituario" ? "tvbox" : "emissor"); /* papel antigo, intacto */
+    return id;
+  }
+  function chavesPar(id) {
+    if (id === "escrituario") return { privada: CH_PRIVADA, publica: CH_PUBLICA };
+    return { privada: "korvil:escrituario:" + id + ":chave-privada:v1",
+             publica: "korvil:escrituario:" + id + ":chave-publica:v1" };
+  }
+  function garantirParAparelho(id) {
+    id = id || aparelhoAtual();
+    var ch = chavesPar(id), pub = lerLocal(ch.publica), priv = lerLocal(ch.privada);
+    if (pub && priv) {
+      try { return Promise.resolve({ aparelho: id, publica: JSON.parse(pub),
+        privada: JSON.parse(priv), novo: false }); }
+      catch (e) { /* par quebrado: gera outro abaixo, sem apagar o resto do cofre */ }
+    }
+    return gerarPar().then(function (par) {
+      gravarLocal(ch.publica, JSON.stringify(par.publica));
+      gravarLocal(ch.privada, JSON.stringify(par.privada));
+      return { aparelho: id, publica: par.publica, privada: par.privada, novo: true };
+    });
+  }
+  function garantirParTvBox() { return garantirParAparelho("escrituario"); }
+  function lerCofreApis() {
+    try { var c = JSON.parse(lerLocal(CH_APIS) || "null");
+      return (c && typeof c === "object") ? c : { active: false, apis: {} }; }
+    catch (e) { return { active: false, apis: {} }; }
+  }
+  function idsApisGuardadas() {
+    var c = lerCofreApis(), ids = [];
+    Object.keys(c.apis || {}).forEach(function (id) {
+      if (c.apis[id] && c.apis[id].key) ids.push(id);
+    });
+    return ids;
+  }
+  function confirmadoLocal() {
+    try { return JSON.parse(lerLocal(CH_CONFIRMADO_LOCAL) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  /* O que este aparelho ja tem salvo no cofre dele (para sempre). */
+  function temNoCofre(tipo, apiId) {
+    if (tipo === "token-github") return !!lerToken();
+    if (tipo === "chave-api") return idsApisGuardadas().indexOf(apiId) >= 0;
+    if (tipo === "chaves-api") return idsApisGuardadas().length > 0;
+    return false;
+  }
+  /* Guarda no cofre deste aparelho sem sobrescrever o que ja existe:
+     chave ja salva fica, nunca e trocada sem o dono mandar. */
+  function guardarNoCofre(segredo) {
+    var guardado = [], jaTinha = [];
+    if (segredo.tipo === "token-github") {
+      if (lerToken()) jaTinha.push("token-github");
+      else { gravarLocal(CH_TOKEN, segredo.valor); guardado.push("token-github"); }
+    }
+    var apis = {};
+    if (segredo.tipo === "chave-api" && segredo.id) apis[segredo.id] = segredo.valor;
+    if (segredo.tipo === "chaves-api" && segredo.apis) apis = segredo.apis;
+    var ids = Object.keys(apis);
+    if (ids.length) {
+      var cofre = lerCofreApis(); cofre.apis = cofre.apis || {};
+      ids.forEach(function (id) {
+        if (!apis[id]) return;
+        if (cofre.apis[id] && cofre.apis[id].key) { jaTinha.push(id); return; }
+        cofre.apis[id] = Object.assign({}, cofre.apis[id] || {},
+          { key: apis[id], on: true });
+        guardado.push(id);
+      });
+      if (guardado.length) { cofre.active = true; gravarLocal(CH_APIS, JSON.stringify(cofre)); }
+    }
+    var conf = confirmadoLocal();
+    if (segredo.tipo === "token-github") conf.token = true;
+    conf.apis = Array.from(new Set((conf.apis || []).concat(idsApisGuardadas())));
+    conf.em = new Date().toISOString();
+    gravarLocal(CH_CONFIRMADO_LOCAL, JSON.stringify(conf));
+    return { guardado: guardado, jaTinha: jaTinha };
+  }
+  function registrarUsoApi(provedor, ok) {
+    gravarLocal(CH_API_USO, JSON.stringify(
+      { provedor: provedor || "api", ok: !!ok, em: new Date().toISOString() }));
+  }
+  function estadoUsoApi(agoraMs) {
+    var u = null;
+    try { u = JSON.parse(lerLocal(CH_API_USO) || "null"); } catch (e) {}
+    if (!u || !u.em) return { agora: false, provedor: null, ultima_em: null, ok: null };
+    var idade = (agoraMs || Date.now()) - Date.parse(u.em);
+    return { agora: idade >= 0 && idade <= 2 * 60 * 1000,
+      provedor: u.provedor || "api", ultima_em: u.em, ok: !!u.ok };
+  }
+  /* Estado honesto por aparelho, a partir da fila real. */
+  function estadoChavesAparelhos(fila) {
+    fila = normalizarFila(fila);
+    return APARELHOS.map(function (a) {
+      var reg = fila.aparelhos_chaves_publicas[a.id];
+      var conf = fila.aparelhos_confirmados[a.id] || {};
+      var envelopes = fila.envelopes.filter(function (e) { return e.para === a.id; }).length;
+      return { aparelho: a.id, nome: a.nome, registrado: !!reg,
+        registrado_em: reg ? reg.registrada_em || null : null,
+        token_confirmado: !!conf.token,
+        apis_confirmadas: conf.apis || [],
+        confirmado_em: conf.em || null,
+        envelopes_aguardando: envelopes,
+        pendente: !reg
+          ? "Pareamento pendente do " + a.nome + ": abrir o KORVIL nele uma vez com a chave/token ja guardada nele para ele registrar a chave publica dele. Sem isso nao ha para quem cifrar, e nada e simulado."
+          : (!conf.token && !envelopes
+              ? "Registrado; ainda sem confirmacao de chave salva no cofre dele."
+              : null) };
+    });
+  }
+  function registrarChavePublicaAparelho(id) {
+    id = id || aparelhoAtual();
+    return garantirParAparelho(id).then(function (par) {
+      var token = lerToken();
+      if (!token) return { registrado: false, aparelho: id, motivo: "sem-credencial-neste-aparelho",
+        erro: "O " + nomeAparelho(id) + " gerou o par de chaves nele, mas registrar a chave pública na fila é uma escrita e exige a credencial guardada só nele. Passo único: guardar a chave/token nele uma vez (ou receber o envelope depois que ele registrar); sem isso o pareamento dele fica pendente, sem simular." };
+      return atualizarFilaRemota(token,
+        "Escrituário: " + nomeAparelho(id) + " registra a chave pública dele", function (fila) {
+          var atual = fila.aparelhos_chaves_publicas[id] &&
+            fila.aparelhos_chaves_publicas[id].jwk;
+          if (atual && atual.x === par.publica.x && atual.y === par.publica.y)
+            return { registrado: true, aparelho: id, jaEstava: true, semEscrita: true };
+          fila.aparelhos_chaves_publicas[id] =
+            { jwk: par.publica, registrada_em: new Date().toISOString() };
+          if (id === "escrituario")
+            fila.tvbox_chave_publica = fila.aparelhos_chaves_publicas[id];
+          return { registrado: true, aparelho: id };
+        });
+    });
+  }
+  /* Enviar uma vez so: cifra um envelope para cada outro aparelho
+     registrado que ainda nao confirmou ter a chave. Quem ja tem nao
+     recebe de novo; quem nao registrou fica pendente nomeado. */
+  function enviarChaveUmaVez(segredo, opcoes) {
+    opcoes = opcoes || {};
+    if (!segredo || !(segredo.valor || segredo.apis))
+      return Promise.reject(new Error("Sem chave para enviar: guarde a chave/token neste aparelho primeiro (uma vez só)."));
+    var eu = aparelhoAtual();
+    guardarNoCofre(segredo); /* quem envia tambem guarda no cofre dele, sem sobrescrever */
+    var tokenEscrita = opcoes.tokenEscrita || lerToken() ||
+      (segredo.tipo === "token-github" ? segredo.valor : "");
+    if (!tokenEscrita)
+      return Promise.reject(new Error("Sem credencial neste aparelho para escrever na fila: a chave ficou guardada no cofre daqui, mas o envelope para os outros exige a credencial guardada só aqui."));
+    return lerFilaRemota().then(function (atual) {
+      var fila = atual.fila, destinos = [], pendentes = [], jaTem = [];
+      APARELHOS.forEach(function (a) {
+        if (a.id === eu) return;
+        if (opcoes.somentePara && opcoes.somentePara.indexOf(a.id) < 0) return;
+        var conf = fila.aparelhos_confirmados[a.id] || {};
+        var confirmado = segredo.tipo === "token-github" ? !!conf.token
+          : segredo.tipo === "chave-api"
+            ? (conf.apis || []).indexOf(segredo.id) >= 0
+            : Object.keys(segredo.apis || {}).every(function (id) {
+                return (conf.apis || []).indexOf(id) >= 0; });
+        if (confirmado) { jaTem.push(a.id); return; }
+        var reg = fila.aparelhos_chaves_publicas[a.id];
+        if (!reg || !reg.jwk) {
+          pendentes.push({ aparelho: a.id, nome: a.nome,
+            passo: "Abrir o KORVIL no " + a.nome + " uma vez com a chave/token já guardada nele para ele registrar a chave pública dele; depois enviar de novo preenche só ele." });
+          return;
+        }
+        destinos.push({ aparelho: a.id, nome: a.nome, jwk: reg.jwk });
+      });
+      if (!destinos.length)
+        return { enviado: false, de: eu, envelopes: 0, jaTem: jaTem, pendentes: pendentes,
+          motivo: jaTem.length && !pendentes.length
+            ? "Os outros aparelhos já confirmaram a chave salva no cofre deles: nada reenviado, ninguém pede de novo."
+            : "Nenhum outro aparelho registrado ainda: envelope não depositado para quem não tem chave pública registrada." };
+      var texto = JSON.stringify(segredo);
+      return Promise.all(destinos.map(function (d) {
+        return cifrarToken(texto, d.jwk).then(function (envelope) {
+          return { id: "env-" + Date.now().toString(36) + "-" +
+              Math.floor(Math.random() * 1e9).toString(36),
+            para: d.aparelho, de: eu, tipo: segredo.tipo,
+            api_id: segredo.id || null, criado_em: new Date().toISOString(),
+            envelope: envelope };
+        });
+      })).then(function (novos) {
+        return atualizarFilaRemota(tokenEscrita,
+          "Escrituário: envelope cifrado da chave para " +
+            novos.map(function (e) { return nomeAparelho(e.para); }).join(" e "),
+          function (fila2) {
+            novos.forEach(function (e) { fila2.envelopes.push(e); });
+            /* Legado 196: Escrituario fisico em versao anterior puxa
+               o token pelo campo antigo, sem perder a entrega. */
+            var paraEscrituario = novos.filter(function (e) {
+              return e.para === "escrituario" && e.tipo === "token-github"; })[0];
+            if (paraEscrituario)
+              fila2.envelope_chave = { para: "tvbox", criado_em: paraEscrituario.criado_em,
+                envelope: paraEscrituario.envelope, legado_de: paraEscrituario.id };
+            return { enviado: true, de: eu, envelopes: novos.length,
+              para: novos.map(function (e) { return e.para; }),
+              jaTem: jaTem, pendentes: pendentes };
+          });
+      });
+    });
+  }
+  /* Puxar envelopes deste aparelho: abre so com a privada dele,
+     guarda no cofre dele para sempre (sem sobrescrever quem ja tem),
+     confirma na fila e limpa o envelope. Falha de escrita nao perde
+     a chave ja guardada: confirma na proxima abertura. */
+  function puxarEnvelopes() {
+    var eu = aparelhoAtual();
+    return garantirParAparelho(eu).then(function (par) {
+      return lerFilaRemota().then(function (atual) {
+        var meus = (atual.fila.envelopes || []).filter(function (e) { return e.para === eu; });
+        var legado = (eu === "escrituario" && atual.fila.envelope_chave &&
+          atual.fila.envelope_chave.envelope &&
+          !meus.some(function (e) { return e.id === atual.fila.envelope_chave.legado_de; }))
+          ? atual.fila.envelope_chave : null;
+        if (!meus.length && !legado) {
+          /* Ja tem chave salva e nenhuma confirmacao na fila: confirma
+             uma vez, para ninguem reenviar nem pedir de novo. */
+          var confFila = atual.fila.aparelhos_confirmados[eu] || {};
+          if (lerToken() && !confFila.token)
+            return confirmarNaFila(eu, []).then(function () {
+              return { puxado: false, aparelho: eu, motivo: "ja-tinha-confirmado-agora" };
+            }).catch(function () {
+              return { puxado: false, aparelho: eu, motivo: "ja-tinha-sem-confirmar" };
+            });
+          return { puxado: false, aparelho: eu, motivo: "sem-envelope" };
+        }
+        var resultados = [], cadeia = Promise.resolve();
+        meus.forEach(function (caixa) {
+          cadeia = cadeia.then(function () {
+            return decifrarToken(caixa.envelope, par.privada).then(function (texto) {
+              var segredo;
+              try { segredo = JSON.parse(texto); }
+              catch (e) { segredo = { tipo: "token-github", valor: texto }; }
+              var r = guardarNoCofre(segredo);
+              resultados.push({ id: caixa.id, tipo: segredo.tipo,
+                guardado: r.guardado, jaTinha: r.jaTinha });
+            }).catch(function () {
+              resultados.push({ id: caixa.id, erro: "envelope-nao-abre-neste-aparelho" });
+            });
+          });
+        });
+        if (legado) cadeia = cadeia.then(function () {
+          return decifrarToken(legado.envelope, par.privada).then(function (texto) {
+            var segredo;
+            try { segredo = JSON.parse(texto); }
+            catch (e) { segredo = { tipo: "token-github", valor: texto }; }
+            var r = guardarNoCofre(segredo);
+            resultados.push({ id: "legado", tipo: segredo.tipo,
+              guardado: r.guardado, jaTinha: r.jaTinha });
+          }).catch(function () {
+            resultados.push({ id: "legado", erro: "envelope-nao-abre-neste-aparelho" });
+          });
+        });
+        return cadeia.then(function () {
+          var abertos = resultados.filter(function (r) { return !r.erro; })
+            .map(function (r) { return r.id; });
+          if (!abertos.length)
+            return { puxado: false, aparelho: eu, resultados: resultados,
+              motivo: "envelope-nao-abre-neste-aparelho" };
+          return confirmarNaFila(eu, abertos).then(function () {
+            return { puxado: true, aparelho: eu, resultados: resultados };
+          }).catch(function () {
+            return { puxado: true, aparelho: eu, resultados: resultados,
+              aviso: "Chave guardada no cofre deste aparelho para sempre; confirmar/limpar o envelope na fila falhou e tenta de novo ao abrir." };
+          });
+        });
+      });
+    });
+  }
+  function confirmarNaFila(eu, idsAbertos) {
+    var token = lerToken();
+    if (!token) return Promise.reject(new Error("sem-credencial-para-confirmar"));
+    return atualizarFilaRemota(token,
+      "Escrituário: " + nomeAparelho(eu) + " guardou a chave no cofre e limpou o envelope",
+      function (fila) {
+        fila.envelopes = (fila.envelopes || []).filter(function (e) {
+          return !(e.para === eu && idsAbertos.indexOf(e.id) >= 0);
+        });
+        if (eu === "escrituario" && fila.envelope_chave &&
+            (idsAbertos.indexOf("legado") >= 0 ||
+             idsAbertos.indexOf(fila.envelope_chave.legado_de) >= 0))
+          fila.envelope_chave = null;
+        var conf = fila.aparelhos_confirmados[eu] || {};
+        if (lerToken()) conf.token = true;
+        conf.apis = Array.from(new Set((conf.apis || []).concat(idsApisGuardadas())));
+        conf.em = new Date().toISOString();
+        fila.aparelhos_confirmados[eu] = conf;
+        return { confirmado: true, aparelho: eu };
+      });
+  }
+
+  /* Agente de cada aparelho (198): ao abrir e ao voltar online,
+     gera o par dele se ainda nao tem, puxa envelopes para ele,
+     guarda no cofre dele para sempre e registra a chave publica
+     dele se ja tem credencial. No Escrituario fisico tambem puxa
+     pedidos e publica batimento: o funcionamento real e dentro
+     dele; celular/computador sao visualizacao + cofre deles.
+     Ja tendo chave salva, nunca pede de novo nem sobrescreve. */
+  function agenteAparelho() {
+    var eu = aparelhoAtual();
+    if (!ligado()) return Promise.resolve({ agente: false, aparelho: eu, rota: "pausado",
+      motivo: "KORVIL desligado neste aparelho (só aqui): agente pausado, cofre e chaves intactos; religar retoma o acumulado." });
+    if (!online()) return Promise.resolve({ agente: false, aparelho: eu, rota: "aguardando-internet",
+      motivo: "🔑 funcionando offline neste aparelho: cofre e fila guardados; voltando a internet, reconecta sozinho com a chave salva, sem pedir de novo." });
+    return garantirParAparelho(eu)
+      .then(function () { return puxarEnvelopes().catch(function (e) { return { erro: e.message }; }); })
+      .then(function (envelopes) {
+        return registrarChavePublicaAparelho(eu)
+          .catch(function (e) { return { registrado: false, erro: e.message }; })
+          .then(function (registro) {
+            if (eu !== "escrituario")
+              return { agente: true, aparelho: eu, envelopes: envelopes, registro: registro };
+            return puxarPedidos().catch(function (e) { return { erro: e.message }; })
+              .then(function (pedidos) {
+                return publicarBatimento(false).catch(function (e) { return { erro: e.message }; })
+                  .then(function (batimento) {
+                    return { agente: true, aparelho: eu, envelopes: envelopes,
+                      registro: registro, pedidos: pedidos, batimento: batimento };
+                  });
               });
           });
       });
+  }
+  function agenteTvBox() { return agenteAparelho(); }
+  /* Voltou online: reconecta sozinho offline + online + APIs com
+     a chave ja salva no cofre, sem pedir nada de novo. */
+  function reconectar() {
+    return agenteAparelho().then(function (agente) {
+      return processarTudo().then(function (tudo) {
+        return { agente: agente, saida: tudo.saida };
+      });
+    });
   }
 
   var api = {
@@ -597,6 +933,14 @@
     lerSaida: lerSaida, processarSaida: processarSaida, processarTudo: processarTudo,
     decidirRota: decidirRota, ordenarPrioridade: ordenarPrioridade,
     papel: papel, definirPapel: definirPapel, lerToken: lerToken,
+    APARELHOS: APARELHOS, aparelhoAtual: aparelhoAtual, definirAparelho: definirAparelho,
+    nomeAparelho: nomeAparelho, garantirParAparelho: garantirParAparelho,
+    registrarChavePublicaAparelho: registrarChavePublicaAparelho,
+    enviarChaveUmaVez: enviarChaveUmaVez, puxarEnvelopes: puxarEnvelopes,
+    estadoChavesAparelhos: estadoChavesAparelhos, guardarNoCofre: guardarNoCofre,
+    temNoCofre: temNoCofre, idsApisGuardadas: idsApisGuardadas,
+    registrarUsoApi: registrarUsoApi, estadoUsoApi: estadoUsoApi,
+    agenteAparelho: agenteAparelho, reconectar: reconectar,
     filaVazia: filaVazia, normalizarFila: normalizarFila
   };
   raiz.KorvilEscrituarioRemoto = api;

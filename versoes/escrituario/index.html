@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>KORVIL — Escrituário (TV Box)</title>
+<title>KORVIL — Escrituário (Escrituário físico)</title>
 <style>
   body{margin:0;background:#050b14;color:#eef4ff;font:15px system-ui,sans-serif;padding:16px;box-sizing:border-box}
   h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:22px 0 8px}
@@ -20,9 +20,9 @@
 </style>
 </head>
 <body>
-<h1>Escrituário — TV Box</h1>
+<h1>Escrituário — Escrituário físico</h1>
 <div class="sub">Pacote enviado para cá já está permitido (permissão total sua, sem aceite
-repetido). O Escrituário valida e refina: sintaxe, versão igual nas três (celular, TV Box,
+repetido). O Escrituário valida e refina: sintaxe, versão igual nas três (celular, Escrituário físico,
 computador) e destinos nos repositórios originais. Estando certo, posta direto e os três
 aparelhos pegam atualizado por cima ao abrir, sem baixar/instalar/desinstalar. Estando
 errado, segura na fila mostrando o erro. Sem token ou sem internet, valida, compacta e
@@ -35,10 +35,37 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <input id="token" type="password" autocomplete="off" placeholder="Cole o token aqui, só neste aparelho">
   <div>
     <button type="button" id="salvarToken">Guardar token neste aparelho</button>
-    <button type="button" id="apagarToken">Apagar token</button>
+    <button type="button" id="enviarTokenTres">Enviar uma vez para os outros dois aparelhos</button>
   </div>
   <div class="sub">O token nunca vai para o chat, para repositório nem para o código
-  publicado. Sem ele, nada é postado.</div>
+  publicado. Enviado uma vez de qualquer um dos três aparelhos, chega criptografado aos
+  outros dois e fica salvo para sempre no cofre de cada um — atualização nenhuma desliga
+  essa função, perde a conexão ou pede de novo. Quem já tem não é sobrescrito; reenvio só
+  preenche quem ainda não tem.</div>
+  <div class="sub" id="estadoTres" role="status"></div>
+</div>
+
+<div class="card">
+  <h2>Chaves de API (uma vez só, para os três aparelhos)</h2>
+  <div class="sub">Escolha o provedor, cole a chave uma vez neste aparelho e envie: ela
+  chega criptografada aos outros dois e fica guardada para sempre no cofre de cada um,
+  inclusive internamente no Escrituário físico. Ao voltar online, ele reconecta sozinho
+  (offline + online + APIs) usando a chave salva, sem pedir de novo. Celular e computador
+  são só visualização; o funcionamento real é dentro do Escrituário físico.</div>
+  <input id="apiId" list="apiIds" placeholder="Provedor (ex.: groq, openai, gemini)">
+  <datalist id="apiIds">
+    <option value="groq"></option><option value="openai"></option>
+    <option value="gemini"></option><option value="openrouter"></option>
+    <option value="anthropic"></option><option value="xai"></option>
+    <option value="deepseek"></option><option value="custom"></option>
+  </datalist>
+  <input id="apiChave" type="password" autocomplete="off" placeholder="Cole a chave de API aqui, só neste aparelho">
+  <div>
+    <button type="button" id="enviarApiTres">Guardar aqui e enviar uma vez para os outros dois</button>
+  </div>
+  <div class="sub" id="estadoApi" role="status"></div>
+  <h2>Os três aparelhos — pareamento e cofre</h2>
+  <div class="sub" id="estadoAparelhos">Conferindo os três aparelhos…</div>
 </div>
 
 <div class="card">
@@ -47,7 +74,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   mesmo número, destinos com repo, caminho, acao novo/atualizar e conteudo). Ao receber,
   ele já entra permitido: valida, compacta em camadas com SHA-256, guarda a cópia neste
   aparelho e, havendo token e internet, posta direto.</div>
-  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":197,"tvbox":197,"computador":197},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
+  <textarea id="pacote" rows="9" spellcheck="false" placeholder='{"nome":"...","versoes":{"celular":198,"tvbox":198,"computador":198},"destinos":[{"repo":"korvil-app/korvil-app","caminho":"pasta/arquivo.js","acao":"novo","conteudo":"..."}]}'></textarea>
   <div>
     <button type="button" id="receber">Enviar para o Escrituário</button>
     <button type="button" id="importarBtn">Importar pacote compactado</button>
@@ -62,24 +89,24 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <div class="sub" id="estadoLigado"></div>
   <div><button type="button" id="botaoLigado"></button></div>
   <div class="sub">Desligar aqui desliga só este aparelho: no celular só o celular, no
-  computador só o computador, na TV Box só a TV Box. Não apaga cofre, chaves nem token.
+  computador só o computador, no Escrituário físico só o Escrituário físico. Não apaga cofre, chaves nem token.
   Desligado, a fila deste aparelho pausa; religando, retoma e processa o acumulado.</div>
 </div>
 
 <div class="card">
-  <h2>TV Box — estado e execuções</h2>
-  <div class="sub" id="estadoTvBox">Conferindo o batimento da TV Box…</div>
+  <h2>Escrituário físico — estado e execuções</h2>
+  <div class="sub" id="estadoTvBox">Conferindo o batimento do Escrituário físico…</div>
   <div id="execucoesTvBox"></div>
   <div><button type="button" id="conferirTvBox">Conferir agora</button></div>
   <div class="sub">Ligada/online/Wi-Fi só aparecem com batimento recente publicado
-  pela própria TV Box. Sem batimento, mostra sem sinal e o último horário — nunca
+  pela próprio Escrituário físico. Sem batimento, mostra sem sinal e o último horário — nunca
   inventa que ela está ligada.</div>
 </div>
 
 <div class="card">
-  <h2>Enviar pedido para a TV Box puxar sozinha</h2>
+  <h2>Enviar pedido para o Escrituário físico puxar sozinha</h2>
   <div class="sub">Monte o pacote na caixa "Receber pacote" acima e envie para a fila
-  remota: a TV Box puxa sozinha ao abrir e de tempos em tempos, valida, refina e posta
+  remota: o Escrituário físico puxa sozinha ao abrir e de tempos em tempos, valida, refina e posta
   com a sua permissão total, sem você abrir a tela dela. Ler a fila não exige credencial;
   enviar exige o token guardado só neste aparelho (celular/PC). Sem token aqui, o pedido
   não sai — e a tela diz isso.</div>
@@ -87,7 +114,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
     <button type="button" id="enviarRemoto">Enviar pacote acima</button>
     <button type="button" id="enviarFazAgora">⚡ Faz agora (prioridade máxima)</button>
   </div>
-  <div class="sub">Com a TV Box ligada e online, ela tem prioridade: o pedido só
+  <div class="sub">Com o Escrituário físico ligada e online, ela tem prioridade: o pedido só
   enfileira para ela postar. Sem batimento recente dela, este aparelho posta direto.
   Offline, acumula aqui e envia tudo junto quando a internet voltar. "Faz agora"
   entra primeiro na fila, sem parar o resto.</div>
@@ -95,19 +122,20 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
 </div>
 
 <div class="card">
-  <h2>Ativar a chave pelo celular (TV Box puxa sozinha)</h2>
+  <h2>Chave uma vez só — os três aparelhos</h2>
   <div class="sub">Com o token guardado neste aparelho, este botão cifra a chave para a
-  chave pública da TV Box e deposita só o envelope cifrado na fila. A TV Box abre com a
+  chave pública do Escrituário físico e deposita só o envelope cifrado na fila. A Escrituário físico abre com a
   chave privada dela e guarda o token só nela — você não cola nada nela nem abre a tela
   dela. O token em claro nunca vai para o repositório. Se a chave pública dela ainda não
   estiver registrada, a tela mostra o bloqueio exato do pareamento inicial.</div>
-  <div><button type="button" id="ativarChave">Ativar chave na TV Box pelo celular</button></div>
+  <div><button type="button" id="ativarChave">Enviar a chave guardada aqui para os outros dois</button></div>
   <div class="sub" id="estadoChave" role="status"></div>
   <h2>Papel deste aparelho</h2>
   <div class="sub" id="estadoPapel"></div>
   <div>
-    <button type="button" id="papelEmissor">Este aparelho: celular/PC (envia)</button>
-    <button type="button" id="papelTvBox">Este aparelho: TV Box (puxa sozinha)</button>
+    <button type="button" id="papelCelular">Este aparelho: celular</button>
+    <button type="button" id="papelTvBox">Este aparelho: Escrituário físico</button>
+    <button type="button" id="papelComputador">Este aparelho: computador</button>
   </div>
 </div>
 
@@ -117,8 +145,8 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   <div id="fila"></div>
 </div>
 
-<script src="./escrituario.js?v=197"></script>
-<script src="./remoto.js?v=197"></script>
+<script src="./escrituario.js?v=198"></script>
+<script src="./remoto.js?v=198"></script>
 <script>
 (function () {
   "use strict";
@@ -173,9 +201,6 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
     E.gravarToken(t); $("token").value = ""; estadoToken();
     E.processarFila().then(mostrarFila);
   });
-  $("apagarToken").addEventListener("click", function () {
-    E.apagarToken(); $("token").value = ""; estadoToken(); mostrarFila();
-  });
   $("receber").addEventListener("click", function () {
     var pacote;
     try { pacote = JSON.parse($("pacote").value); }
@@ -214,7 +239,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
     R.lerEstadoTvBox().then(function (e) {
       $("estadoTvBox").textContent = e.texto +
         " • " + e.motivo_rota +
-        " • Pedidos aguardando a TV Box: " + e.pedidos_aguardando +
+        " • Pedidos aguardando o Escrituário físico: " + e.pedidos_aguardando +
         (e.pedidos_prioridade ? " (" + e.pedidos_prioridade + " faz agora)" : "") +
         " • Chave pública dela registrada: " + (e.chave_publica_registrada ? "sim" : "não (pareamento inicial pendente)") +
         (e.envelope_aguardando ? " • Envelope cifrado aguardando ela puxar" : "");
@@ -224,7 +249,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
               "<br>" + esc(x.em) +
               (x.relatorio && x.relatorio.length ? "<br>" + x.relatorio.map(esc).join("<br>") : "") + "</div>";
           }).join("")
-        : '<div class="item">Nenhuma execução da TV Box registrada ainda.</div>';
+        : '<div class="item">Nenhuma execução do Escrituário físico registrada ainda.</div>';
     }).catch(function (e) {
       var saida = R ? R.lerSaida().length : 0;
       $("estadoTvBox").textContent = "🔑 funcionando offline" +
@@ -234,9 +259,39 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   }
   function mostrarPapel() {
     if (!R) return;
-    $("estadoPapel").textContent = R.pareceTvBox()
-      ? "Este aparelho está como TV Box: puxa pedidos, envelope e publica batimento sozinho com o app aberto."
-      : "Este aparelho está como celular/PC: envia pedidos e ativa a chave; quem puxa é a TV Box.";
+    var eu = R.aparelhoAtual();
+    $("estadoPapel").textContent = eu === "escrituario"
+      ? "Este aparelho é o Escrituário físico: funcionamento real aqui dentro — puxa pedidos e envelopes, guarda token e chaves de API no cofre dele para sempre, reconecta sozinho ao voltar online e publica o batimento."
+      : "Este aparelho é o " + R.nomeAparelho(eu) + ": visualização e cofre dele; o funcionamento real é dentro do Escrituário físico.";
+  }
+  function mostrarAparelhos() {
+    if (!R) return;
+    R.lerFilaRemota().then(function (atual) {
+      var eu = R.aparelhoAtual();
+      $("estadoAparelhos").innerHTML = R.estadoChavesAparelhos(atual.fila).map(function (a) {
+        return esc(a.nome) + (a.aparelho === eu ? " (este aparelho)" : "") + ": " +
+          (a.registrado ? "chave pública registrada" : "sem chave pública registrada") +
+          " • token no cofre: " + (a.token_confirmado ? "confirmado para sempre" : "ainda não confirmado") +
+          " • APIs no cofre: " + (a.apis_confirmadas.length ? a.apis_confirmadas.join(", ") : "nenhuma confirmada") +
+          (a.envelopes_aguardando ? " • " + a.envelopes_aguardando + " envelope(s) aguardando ele puxar" : "") +
+          (a.pendente ? "<br>" + esc(a.pendente) : "");
+      }).join("<br>");
+    }).catch(function (e) {
+      $("estadoAparelhos").textContent = "🔑 funcionando offline: cofre deste aparelho guardado; estado dos outros confere quando a internet voltar. (" + e.message + ")";
+    });
+  }
+  function resultadoEnvio(r) {
+    var partes = [];
+    if (r.envelopes) partes.push("Envelope cifrado depositado para: " +
+      r.para.map(function (id) { return R.nomeAparelho(id); }).join(" e ") +
+      ". Cada um puxa sozinho, abre com a chave privada dele e guarda no cofre dele para sempre.");
+    if (r.jaTem && r.jaTem.length) partes.push("Já tinha e não foi sobrescrito nem recebe de novo: " +
+      r.jaTem.map(function (id) { return R.nomeAparelho(id); }).join(", ") + ".");
+    (r.pendentes || []).forEach(function (pd) {
+      partes.push("Pendente no " + pd.nome + ": " + pd.passo);
+    });
+    if (r.motivo) partes.push(r.motivo);
+    return partes.join(" ");
   }
   $("conferirTvBox").addEventListener("click", mostrarTvBox);
   function pintarLigado() {
@@ -266,7 +321,7 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
         ? "Postado direto deste aparelho (" + r.id + "). " + r.motivo
         : r.enfileiradoLocal
           ? "Guardado na fila deste aparelho (" + r.id + "). " + r.motivo
-          : "Pedido na fila da TV Box (" + r.id + ")" +
+          : "Pedido na fila do Escrituário físico (" + r.id + ")" +
             (r.prioridade === "faz-agora" ? ", faz agora: entra primeiro" : "") + ". " + r.motivo;
       mostrarTvBox(); mostrarFila();
     }).catch(function (e) { $("estadoRemoto").textContent = e.message; });
@@ -274,31 +329,55 @@ os originais ficam nos repositórios donos; aqui fica a fila e a cópia compacta
   $("enviarRemoto").addEventListener("click", function () { enviar("normal"); });
   $("enviarFazAgora").addEventListener("click", function () { enviar("faz-agora"); });
   window.addEventListener("online", function () {
-    if (R) R.processarTudo().then(function () { mostrarTvBox(); mostrarFila(); });
+    if (R) R.reconectar().then(function () { mostrarTvBox(); mostrarFila(); });
   });
   window.addEventListener("offline", mostrarTvBox);
   pintarLigado();
-  $("ativarChave").addEventListener("click", function () {
+  function enviarTokenTres() {
     var token = R.lerToken();
     if (!token) {
-      $("estadoChave").textContent = "Guarde o token neste aparelho primeiro (caixa do token acima, uma vez só). Depois este botão cifra e deposita o envelope para a TV Box puxar.";
+      $("estadoChave").textContent = "Guarde o token neste aparelho primeiro (caixa do token acima, uma vez só). Depois ele chega criptografado aos outros dois.";
       return;
     }
-    $("estadoChave").textContent = "Cifrando a chave para a TV Box e depositando o envelope…";
-    R.depositarEnvelope(token, token).then(function () {
-      $("estadoChave").textContent = "Envelope cifrado depositado. A TV Box puxa sozinha, abre com a chave privada dela e guarda o token só nela.";
-      mostrarTvBox();
+    $("estadoChave").textContent = "Cifrando a chave para os outros dois aparelhos…";
+    R.enviarChaveUmaVez({ tipo: "token-github", valor: token }).then(function (r) {
+      $("estadoChave").textContent = resultadoEnvio(r);
+      $("estadoTres").textContent = resultadoEnvio(r);
+      mostrarTvBox(); mostrarAparelhos();
     }).catch(function (e) { $("estadoChave").textContent = e.message; });
+  }
+  $("ativarChave").addEventListener("click", enviarTokenTres);
+  $("enviarTokenTres").addEventListener("click", enviarTokenTres);
+  $("enviarApiTres").addEventListener("click", function () {
+    var id = $("apiId").value.trim().toLowerCase(), chave = $("apiChave").value.trim();
+    if (!id || !chave) {
+      $("estadoApi").textContent = "Escolha o provedor e cole a chave de API uma vez neste aparelho.";
+      return;
+    }
+    $("estadoApi").textContent = "Guardando no cofre daqui e cifrando para os outros dois…";
+    R.enviarChaveUmaVez({ tipo: "chave-api", id: id, valor: chave }).then(function (r) {
+      $("apiChave").value = "";
+      $("estadoApi").textContent = "Chave de API (" + id + ") guardada no cofre deste aparelho para sempre. " + resultadoEnvio(r);
+      mostrarAparelhos();
+    }).catch(function (e) { $("estadoApi").textContent = e.message; });
   });
-  $("papelEmissor").addEventListener("click", function () { R.definirPapel("emissor"); mostrarPapel(); });
+  $("papelCelular").addEventListener("click", function () {
+    R.definirAparelho("celular"); mostrarPapel();
+    R.agenteAparelho().then(function () { mostrarAparelhos(); estadoToken(); });
+  });
+  $("papelComputador").addEventListener("click", function () {
+    R.definirAparelho("computador"); mostrarPapel();
+    R.agenteAparelho().then(function () { mostrarAparelhos(); estadoToken(); });
+  });
+  $("papelEmissor").addEventListener("click", function () { R.definirAparelho("celular"); mostrarPapel(); });
   $("papelTvBox").addEventListener("click", function () {
-    R.definirPapel("tvbox"); mostrarPapel();
-    R.agenteTvBox().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); });
+    R.definirAparelho("escrituario"); mostrarPapel();
+    R.agenteAparelho().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); });
   });
-  mostrarTvBox(); mostrarPapel();
+  mostrarTvBox(); mostrarPapel(); mostrarAparelhos();
   setInterval(mostrarTvBox, 60000);
-  /* Na TV Box, abrir esta tela já puxa tudo sozinho, sem aceite. */
-  if (R && R.pareceTvBox()) R.agenteTvBox().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); });
+  /* No Escrituário físico, abrir esta tela já puxa tudo sozinho, sem aceite. */
+  if (R) R.agenteAparelho().then(function () { mostrarTvBox(); mostrarFila(); estadoToken(); mostrarAparelhos(); });
   estadoToken(); mostrarFila();
   /* Ao abrir com token e internet, a fila anda sozinha, sem aceite. */
   E.processarFila().then(mostrarFila);

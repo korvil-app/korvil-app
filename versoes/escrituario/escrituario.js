@@ -1,8 +1,8 @@
-/* KORVIL — Escrituário (TV Box), primeira parte real.
+/* KORVIL — Escrituário (Escrituário físico), primeira parte real.
    Desenho do dono: celular e computador enviam o pacote para o
    Escrituário; se foi enviado a ela, já está permitido (permissão
    total dele, sem aceite repetido aqui dentro). Ela valida/refina:
-   confere sintaxe, versão igual nas três (celular, TV Box,
+   confere sintaxe, versão igual nas três (celular, Escrituário físico,
    computador) e destinos nos repositórios originais. Estando certo
    e com o token guardado só neste aparelho, posta direto no GitHub
    e os três aparelhos pegam atualizado por cima ao abrir. Estando
@@ -16,7 +16,7 @@
    tamanho antes/depois e SHA-256 de cada camada. Sem
    CompressionStream, guarda sem comprimir e diz isso na tela.
    Limite honesto: isto não criptografa a conta do GitHub nem
-   implanta os arquivos inteiros na TV Box; os originais ficam nos
+   implanta os arquivos inteiros no Escrituário físico; os originais ficam nos
    repositórios donos, aqui fica a fila e a cópia compactada. */
 (function (raiz) {
   "use strict";
@@ -45,7 +45,9 @@
   function gravarFila(f) { try { localStorage.setItem(CH_FILA, JSON.stringify(f)); } catch (e) {} }
   function lerToken() { try { return localStorage.getItem(CH_TOKEN) || ""; } catch (e) { return ""; } }
   function gravarToken(t) {
-    try { t ? localStorage.setItem(CH_TOKEN, t) : localStorage.removeItem(CH_TOKEN); } catch (e) {}
+    /* 198: token guardado fica para sempre. Valor vazio nao apaga
+       nada; atualizacao nenhuma desliga, exclui ou pede de novo. */
+    try { if (t) localStorage.setItem(CH_TOKEN, t); } catch (e) {}
   }
 
   /* Validação offline real, sem rede: estrutura, caminhos seguros,
@@ -57,9 +59,9 @@
     var v = pacote.versoes || {};
     var tres = [v.celular, v.tvbox, v.computador];
     if (tres.some(function (x) { return typeof x !== "number"; }))
-      erros.push("Falta a versão das três (celular, TV Box, computador).");
+      erros.push("Falta a versão das três (celular, Escrituário físico, computador).");
     else if (!(tres[0] === tres[1] && tres[1] === tres[2]))
-      erros.push("Versão diferente nas três: celular " + tres[0] + ", TV Box " + tres[1] + ", computador " + tres[2] + ". Tem que ser o mesmo número.");
+      erros.push("Versão diferente nas três: celular " + tres[0] + ", Escrituário físico " + tres[1] + ", computador " + tres[2] + ". Tem que ser o mesmo número.");
     if (typeof pacote.conteudo_versionCode === "number" && tres[0] !== pacote.conteudo_versionCode)
       erros.push("conteudo_versionCode (" + pacote.conteudo_versionCode + ") diferente da versão das três (" + tres[0] + ").");
     var destinos = pacote.destinos;
@@ -297,7 +299,7 @@
     lerFila: lerFila, gravarFila: gravarFila,
     ligado: ligado, definirLigado: definirLigado, online: online,
     temToken: function () { return !!lerToken(); },
-    gravarToken: gravarToken, apagarToken: function () { gravarToken(""); }
+    gravarToken: gravarToken
   };
   raiz.KorvilEscrituario = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
