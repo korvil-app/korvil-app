@@ -1,72 +1,266 @@
-/* KORVIL CG/CLL: comandos de gestos e leitura labial.
-   Mesmo arquivo no celular e no computador; so a visualizacao muda.
+/* KORVIL CG/CLL + menu superior nativo.
+   Mesmo arquivo celular/computador, so a visualizacao muda.
    Atualiza ao abrir o aplicativo, sem baixar APK novo. */
 (function(){
- if(window.__korvilCgCll)return;window.__korvilCgCll=1;
+ if(window.__korvilCgCll2)return;window.__korvilCgCll2=1;
  var CLL='https://korvil-app.github.io/konversa/funcoes/leitura-labial/index.html';
- var estado={cg:false,cll:false,cgm:false};
- try{estado=Object.assign(estado,JSON.parse(localStorage.getItem('korvil-cg')||'{}'))}catch(e){}
- function salvar(){try{localStorage.setItem('korvil-cg',JSON.stringify(estado))}catch(e){}}
+ var IAS=[
+  ['KORVIL','korvil-app'],['Kai','kai'],['Kor','kor'],['K-ONVERSA','konversa'],
+  ['K-LONE','klone'],['K-EDITOR','keditor'],['Forja','forja'],['ALFA','alfa'],
+  ['Ômega','omega'],['K-B.D','kbd'],['KOD','kod'],['S.O.K','sok'],
+  ['K.L','kloja'],['K-OMFOME','komfome'],['K-ALMA','kalma'],['K-TP','ktp'],
+  ['K-AFORTUNADO','kafortunado'],['Sistema K','sistemak'],['K-UANTUS','kuantus']
+ ];
+ var estado={korvil:true,cg:true,cll:true,cgm:true,ias:{}};
+ IAS.forEach(function(x){estado.ias[x[0]]=true});
+ try{
+  var salvo=JSON.parse(localStorage.getItem('korvil-cg2')||'null');
+  if(salvo&&typeof salvo==='object'){
+   estado.korvil=salvo.korvil!==false;
+   estado.cg=salvo.cg!==false;estado.cll=salvo.cll!==false;estado.cgm=salvo.cgm!==false;
+   if(salvo.ias)IAS.forEach(function(x){if(x[0]in salvo.ias)estado.ias[x[0]]=!!salvo.ias[x[0]]});
+  }
+ }catch(e){}
+ if(estado.korvil){/* abrir com KORVIL ligado: todas ligadas, salvo as que ele desligou uma a uma */}
+ function salvar(){try{localStorage.setItem('korvil-cg2',JSON.stringify(estado))}catch(e){}}
  var pc=window.__korvilDispositivo==='computador';
  var css=document.createElement('style');
- css.textContent='#korvilCgBtn{position:fixed;left:14px;bottom:14px;z-index:99999;width:58px;height:58px;border-radius:50%;background:#041824;color:#00d5ff;border:2px solid #00d5ff;font-weight:800;box-shadow:0 0 18px #00d5ff88;cursor:pointer}'
- +'#korvilCgMenu{position:fixed;left:14px;bottom:82px;z-index:99999;display:none;background:#041824ee;color:#e8fbff;border:1px solid #00d5ff;border-radius:16px;padding:12px;font-family:system-ui;max-width:82vw}'
- +'#korvilCgMenu button{display:block;width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #00d5ff;background:#0a2a3d;color:#e8fbff;font-size:16px;cursor:pointer;text-align:left}'
- +'#korvilCgMenu button.on{background:#00d5ff;color:#02131c;font-weight:800}'
- +'#korvilCllFrame{position:fixed;inset:0;z-index:99998;display:none;background:#020b12}'
- +'#korvilCllFrame iframe{width:100%;height:100%;border:0}'
- +'#korvilCllFechar{position:absolute;right:14px;top:14px;z-index:2;padding:12px 16px;border-radius:12px;border:0;background:#00d5ff;color:#02131c;font-weight:800;cursor:pointer}';
+ css.textContent=
+ '#kTop{position:fixed;top:0;left:0;right:0;z-index:99990;display:flex;gap:6px;align-items:center;padding:6px 8px;background:linear-gradient(180deg,#041824f2,#041824cc);border-bottom:1px solid #00d5ff66;overflow-x:auto;font-family:system-ui;scrollbar-width:none}'
+ +'#kTop::-webkit-scrollbar{display:none}'
+ +'#kTop button{flex:0 0 auto;border:1px solid #00d5ff88;background:#0a2a3d;color:#9beaff;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}'
+ +'#kTop button.on{background:#00d5ff;color:#02131c;border-color:#00d5ff;box-shadow:0 0 12px #00d5ff77}'
+ +'#kTop button.off{opacity:.45}'
+ +'#kTop .kMain{font-size:15px;padding:8px 16px}'
+ +'#kEvo{position:fixed;z-index:99989;top:52px;'+(pc?'right:12px':'left:12px')+';width:min(330px,86vw);background:#041824e8;color:#e8fbff;border:1px solid #00d5ff88;border-radius:18px;padding:12px;font-family:system-ui;display:none;box-shadow:0 12px 40px #000a}'
+ +'#kEvo h3{margin:0 0 8px;font-size:16px;color:#00d5ff}'
+ +'#kEvo .linha{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #ffffff14;font-size:13px}'
+ +'#kEvo .ouvindo{color:#5cff9d;font-weight:700}#kEvo .parada{color:#ff9b9b}'
+ +'#kCfg{position:fixed;inset:0;z-index:99995;display:none;background:#020b12f5;color:#e8fbff;font-family:system-ui;overflow:auto}'
+ +'#kCfg .caixa{max-width:720px;margin:0 auto;padding:18px 14px 40px}'
+ +'#kCfg h2{color:#00d5ff;margin:6px 0 4px}#kCfg .sub{opacity:.8;font-size:14px;margin-bottom:14px}'
+ +'#kCfg .abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}'
+ +'#kCfg .abas button,#kCfg .acao{border:1px solid #00d5ff88;background:#0a2a3d;color:#e8fbff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}'
+ +'#kCfg .abas button.on{background:#00d5ff;color:#02131c}'
+ +'#kCfg .cartao{background:#071c2b;border:1px solid #00d5ff44;border-radius:18px;padding:14px;margin:10px 0}'
+ +'#kCfg .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff14}'
+ +'#kCfg .item:last-child{border-bottom:0}'
+ +'#kCfg .interruptor{min-width:86px;border:0;border-radius:999px;padding:9px 12px;font-weight:800;cursor:pointer;background:#24404f;color:#cfefff}'
+ +'#kCfg .interruptor.on{background:#00d5ff;color:#02131c}'
+ +'#kFrame{position:fixed;inset:0;z-index:99994;display:none;background:#020b12}'
+ +'#kFrame iframe{width:100%;height:100%;border:0}'
+ +'#kFrame .fechar{position:absolute;right:14px;top:56px;z-index:2;padding:12px 16px;border-radius:12px;border:0;background:#00d5ff;color:#02131c;font-weight:800;cursor:pointer}'
+ +'#kToast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:99999;background:#041824f0;color:#e8fbff;border:1px solid #00d5ff;border-radius:999px;padding:11px 18px;font-family:system-ui;font-size:15px;display:none;max-width:90vw;text-align:center}';
  document.head.appendChild(css);
- var btn=document.createElement('button');btn.id='korvilCgBtn';btn.textContent='CG';btn.title='Comandos de gestos';
- var menu=document.createElement('div');menu.id='korvilCgMenu';
- var frame=document.createElement('div');frame.id='korvilCllFrame';
- frame.innerHTML='<button id="korvilCllFechar">Fechar CLL</button><iframe title="CLL leitura labial" allow="camera; microphone"></iframe>';
- document.body.appendChild(btn);document.body.appendChild(menu);document.body.appendChild(frame);
- function pintar(){
-  menu.innerHTML='<b>CG — comandos de gestos</b>'
-  +'<button data-k="cg" class="'+(estado.cg?'on':'')+'">CG total: '+(estado.cg?'ligado':'desligado')+'</button>'
-  +'<button data-k="cll" class="'+(estado.cll?'on':'')+'">CLL leitura labial: '+(estado.cll?'ligado':'desligado')+'</button>'
-  +'<button data-k="cgm" class="'+(estado.cgm?'on':'')+'">CGM gestos de mão: '+(estado.cgm?'ligado':'desligado')+'</button>'
-  +'<div style="font-size:13px;opacity:.85">Fale: “Kor CG”, “Kor CG CLL” ou “Kor CG CGM”. '+(pc?'Computador':'Celular')+', mesmo arquivo.</div>';
-  Array.prototype.forEach.call(menu.querySelectorAll('button'),function(b){
-   b.onclick=function(){alternar(b.getAttribute('data-k'))};
-  });
-  btn.style.background=estado.cg||estado.cll||estado.cgm?'#00d5ff':'#041824';
-  btn.style.color=estado.cg||estado.cll||estado.cgm?'#02131c':'#00d5ff';
+ var top=document.createElement('div');top.id='kTop';
+ var evo=document.createElement('div');evo.id='kEvo';
+ var cfg=document.createElement('div');cfg.id='kCfg';
+ var frame=document.createElement('div');frame.id='kFrame';
+ frame.innerHTML='<button class="fechar">Fechar</button><iframe title="IA KORVIL" allow="camera; microphone"></iframe>';
+ var toast=document.createElement('div');toast.id='kToast';
+ document.body.appendChild(top);document.body.appendChild(evo);
+ document.body.appendChild(cfg);document.body.appendChild(frame);document.body.appendChild(toast);
+ var toastTimer=null;
+ function avisar(t){toast.textContent=t;toast.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.style.display='none'},2600);}
+ var logEvo=[];
+ function registrar(t){
+  logEvo.unshift(new Date().toLocaleTimeString('pt-BR')+' — '+t);
+  logEvo=logEvo.slice(0,8);pintarEvo();
  }
- function abrirCll(){
-  var f=frame.querySelector('iframe');
-  if(!f.src)f.src=CLL;
-  frame.style.display='block';
+ function pintarTop(){
+  var h='<button class="kMain '+(estado.korvil?'on':'off')+'" data-acao="korvil">KORVIL '+(estado.korvil?'●':'○')+'</button>';
+  h+='<button data-acao="evo">Evoluções</button>';
+  h+='<button data-acao="cfg">Configurações</button>';
+  h+='<button class="'+(estado.cg?'on':'off')+'" data-acao="cg">CG</button>';
+  h+='<button class="'+(estado.cll?'on':'off')+'" data-acao="cll">CLL</button>';
+  h+='<button class="'+(estado.cgm?'on':'off')+'" data-acao="cgm">CGM</button>';
+  IAS.slice(1).forEach(function(x){
+   var on=estado.korvil&&estado.ias[x[0]];
+   h+='<button class="'+(on?'on':'off')+'" data-ia="'+x[0]+'">'+x[0]+'</button>';
+  });
+  top.innerHTML=h;
+  Array.prototype.forEach.call(top.querySelectorAll('button'),function(b){
+   var segurar=null,segurou=false;
+   b.addEventListener('pointerdown',function(){
+    segurou=false;
+    segurar=setTimeout(function(){segurou=true;abrirCfg(b.getAttribute('data-ia')||'geral')},650);
+   });
+   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    b.addEventListener(ev,function(){clearTimeout(segurar)});
+   });
+   b.addEventListener('click',function(){
+    if(segurou)return;
+    var a=b.getAttribute('data-acao'),ia=b.getAttribute('data-ia');
+    if(a==='korvil')alternarKorvil();
+    else if(a==='evo'){evo.style.display=evo.style.display==='block'?'none':'block';pintarEvo();}
+    else if(a==='cfg')abrirCfg('geral');
+    else if(a)alternar(a);
+    else if(ia)alternarIa(ia);
+   });
+  });
+ }
+ function pintarEvo(){
+  var online=navigator.onLine;
+  var h='<h3>Evoluções — escutando agora</h3>';
+  h+='<div class="linha"><span>Modo</span><b>'+(online?'Online + offline, mais rápido':'Offline, continua funcionando')+'</b></div>';
+  IAS.forEach(function(x){
+   var on=estado.korvil&&estado.ias[x[0]];
+   h+='<div class="linha"><span>'+x[0]+'</span><span class="'+(on?'ouvindo':'parada')+'">'+(on?'ouvindo e evoluindo':'desligada')+'</span></div>';
+  });
+  if(logEvo.length)h+='<div style="margin-top:10px;font-size:12px;opacity:.85">'+logEvo.join('<br>')+'</div>';
+  evo.innerHTML=h;
+ }
+ function tudo(ligar){
+  estado.korvil=ligar;estado.cg=ligar;estado.cll=ligar;estado.cgm=ligar;
+  IAS.forEach(function(x){estado.ias[x[0]]=ligar});
+  salvar();pintarTop();pintarEvo();
+ }
+ function alternarKorvil(){
+  tudo(!estado.korvil);
+  avisar(estado.korvil?'KORVIL ligado: todas as IAs e funções ligadas':'KORVIL desligado: todas desligadas');
+  registrar(estado.korvil?'KORVIL ligou todas':'KORVIL desligou todas');
+  if(estado.korvil)ouvir();
+ }
+ function alternarIa(nome){
+  if(!estado.korvil){avisar('Ligue o KORVIL primeiro');return;}
+  estado.ias[nome]=!estado.ias[nome];salvar();pintarTop();pintarEvo();
+  avisar(nome+(estado.ias[nome]?' ligada':' desligada')+' — as outras continuam');
+  registrar(nome+(estado.ias[nome]?' ligada':' desligada'));
  }
  function alternar(k){
   estado[k]=!estado[k];
   if(k==='cg'){estado.cll=estado.cg;estado.cgm=estado.cg;}
-  salvar();pintar();
-  if(k==='cll'&&estado.cll)abrirCll();
-  if(k==='cll'&&!estado.cll)frame.style.display='none';
+  salvar();pintarTop();pintarEvo();
+  avisar(k.toUpperCase()+(estado[k]?' ligado':' desligado'));
+  registrar(k.toUpperCase()+(estado[k]?' ligado':' desligado'));
+  if(k==='cll'&&estado.cll)abrirUrl(CLL,'CLL leitura labial');
  }
- btn.onclick=function(){menu.style.display=menu.style.display==='block'?'none':'block';pintar();ouvir();};
- frame.querySelector('#korvilCllFechar').onclick=function(){frame.style.display='none';};
- var rec=null;
+ function abrirUrl(url,titulo){
+  var f=frame.querySelector('iframe');
+  f.title=titulo||'IA KORVIL';f.src=url;frame.style.display='block';
+ }
+ frame.querySelector('.fechar').onclick=function(){frame.style.display='none';};
+ function abrirIa(nome){
+  var achou=null;
+  IAS.forEach(function(x){if(x[0]===nome)achou=x});
+  if(!achou)return;
+  if(!estado.korvil||!estado.ias[nome]){avisar(nome+' está desligada');return;}
+  abrirUrl('https://korvil-app.github.io/'+achou[1]+'/app/',nome);
+  avisar('Abrindo '+nome);
+  registrar('Abriu '+nome+' por comando');
+ }
+ var abaCfg='geral';
+ function interruptor(rotulo,on,acao){
+  return '<div class="item"><span>'+rotulo+'</span><button class="interruptor '+(on?'on':'')+'" data-cfg="'+acao+'">'+(on?'Ligado':'Desligado')+'</button></div>';
+ }
+ function abrirCfg(aba){
+  abaCfg=['geral','ias','voz','evo'].indexOf(aba)>=0?aba:'ias';
+  cfg.style.display='block';pintarCfg();
+ }
+ function pintarCfg(){
+  var h='<div class="caixa"><button class="acao" data-cfg="fechar">← Voltar</button>'
+  +'<h2>Configurações do KORVIL</h2><div class="sub">Um botão liga tudo. Cada IA liga e desliga sozinha. Segurar num nome abre aqui.</div>'
+  +'<div class="abas">'
+  +[['geral','Geral'],['ias','IAs'],['voz','Voz e gestos'],['evo','Evoluções']].map(function(x){
+     return '<button class="'+(abaCfg===x[0]?'on':'')+'" data-aba="'+x[0]+'">'+x[1]+'</button>';
+   }).join('')
+  +'</div>';
+  if(abaCfg==='geral'){
+   h+='<div class="cartao">'+interruptor('KORVIL — todas as IAs e funções',estado.korvil,'korvil')
+   +interruptor('CG — comandos de gestos',estado.cg,'cg')
+   +interruptor('CLL — leitura labial',estado.cll,'cll')
+   +interruptor('CGM — gestos de mão',estado.cgm,'cgm')+'</div>'
+   +'<div class="cartao"><b>Atualização</b><div class="item"><span>Ao abrir o aplicativo, já vem atualizado por cima, sem baixar nada. Mesmo aplicativo no celular e no computador, só a visão muda.</span></div></div>';
+  }else if(abaCfg==='ias'){
+   h+='<div class="cartao">'+IAS.slice(1).map(function(x){
+     return interruptor(x[0],estado.korvil&&estado.ias[x[0]],'ia:'+x[0]);
+   }).join('')+'</div>';
+  }else if(abaCfg==='voz'){
+   h+='<div class="cartao"><b>K-LONE ouvindo</b>'
+   +'<div class="item"><span>Fale o nome da IA e ela abre na hora. Comandos: “Kor CG”, “Kor CG CLL”, “Kor CG CGM”, “KORVIL ligar tudo”, “KORVIL desligar tudo”.</span></div>'
+   +'<div class="item"><span>Ele mostra o que entendeu enquanto você fala e executa assim que você termina, sem demora.</span></div>'
+   +'<button class="acao" data-cfg="ouvir">Ativar escuta agora</button></div>';
+  }else{
+   h+='<div class="cartao"><b>Evoluções em tempo real</b>'
+   +IAS.map(function(x){
+      var on=estado.korvil&&estado.ias[x[0]];
+      return '<div class="item"><span>'+x[0]+'</span><b>'+(on?'ouvindo e evoluindo':'desligada')+'</b></div>';
+    }).join('')
+   +'<div class="item"><span>'+(navigator.onLine?'Online junto do offline: mais rápido e aprimorado.':'Offline: continua funcionando, sem parar.')+'</span></div></div>';
+  }
+  h+='</div>';
+  cfg.innerHTML=h;
+  Array.prototype.forEach.call(cfg.querySelectorAll('[data-aba]'),function(b){
+   b.onclick=function(){abaCfg=b.getAttribute('data-aba');pintarCfg();};
+  });
+  Array.prototype.forEach.call(cfg.querySelectorAll('[data-cfg]'),function(b){
+   b.onclick=function(){
+    var a=b.getAttribute('data-cfg');
+    if(a==='fechar')cfg.style.display='none';
+    else if(a==='korvil')alternarKorvil();
+    else if(a==='ouvir'){ouvir();avisar('K-LONE ouvindo');}
+    else if(a.indexOf('ia:')===0)alternarIa(a.slice(3));
+    else alternar(a);
+    pintarCfg();
+   };
+  });
+ }
+ /* K-LONE: escuta rapida, mostra enquanto fala, executa ao terminar */
+ var rec=null,ouvindo=false;
+ function normalizar(t){
+  var s=String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  s=s.replace(/\b(core|cor)\b/g,'kor')
+     .replace(/\bc g\b/g,'cg').replace(/\bc l l\b/g,'cll').replace(/\bc g m\b/g,'cgm')
+     .replace(/\bk ai\b/g,'kai').replace(/\bca i\b/g,'kai')
+     .replace(/\bk conversa\b/g,'konversa').replace(/\bk lone\b/g,'klone')
+     .replace(/\bk editor\b/g,'keditor').replace(/\bk b d\b/g,'kbd')
+     .replace(/\bs o k\b/g,'sok').replace(/\bk l\b/g,'kl')
+     .replace(/\bk omfome\b/g,'komfome').replace(/\bk alma\b/g,'kalma')
+     .replace(/\bk tp\b/g,'ktp').replace(/\bk afortunado\b/g,'kafortunado')
+     .replace(/\bk uantus\b/g,'kuantus');
+  return s;
+ }
+ var NOMES={kai:'Kai',kor:'Kor',konversa:'K-ONVERSA',klone:'K-LONE',keditor:'K-EDITOR',
+  forja:'Forja',alfa:'ALFA',omega:'Ômega',kbd:'K-B.D',kod:'KOD',sok:'S.O.K',kl:'K.L',
+  komfome:'K-OMFOME',kalma:'K-ALMA',ktp:'K-TP',kafortunado:'K-AFORTUNADO',
+  'sistema k':'Sistema K',kuantus:'K-UANTUS'};
+ function comando(t){
+  var s=normalizar(t);
+  if(!s)return;
+  if(/\bkorvil (ligar|liga|ativar|ativa) tudo\b/.test(s)||s==='korvil ligar'){tudo(true);avisar('Todas ligadas');ouvir();return;}
+  if(/\bkorvil (desligar|desliga|desativar|desativa) tudo\b/.test(s)||s==='korvil desligar'){tudo(false);avisar('Todas desligadas');return;}
+  if(/\bkor cg cll\b/.test(s)){alternar('cll');return;}
+  if(/\bkor cg cgm\b/.test(s)){alternar('cgm');return;}
+  if(/\bkor cg\b/.test(s)){alternar('cg');return;}
+  var chaves=Object.keys(NOMES).sort(function(a,b){return b.length-a.length});
+  for(var i=0;i<chaves.length;i++){
+   if(new RegExp('\\b'+chaves[i]+'\\b').test(s)){abrirIa(NOMES[chaves[i]]);return;}
+  }
+ }
  function ouvir(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR||rec)return;
-  rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=false;
+  if(!SR||ouvindo||!estado.korvil)return;
+  rec=new SR();rec.lang='pt-BR';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
   rec.onresult=function(e){
-   var t='';for(var i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;
-   comando(t);
+   for(var i=e.resultIndex;i<e.results.length;i++){
+    var r=e.results[i],t=r[0].transcript;
+    if(!r.isFinal){avisar('Ouvindo: '+t);continue;}
+    avisar('Entendi: '+t);
+    comando(t);
+   }
   };
-  rec.onend=function(){rec=null;};
-  try{rec.start()}catch(e){rec=null;}
+  rec.onerror=function(){};
+  rec.onend=function(){
+   ouvindo=false;rec=null;
+   if(estado.korvil)setTimeout(ouvir,350);
+  };
+  try{rec.start();ouvindo=true;}catch(e){ouvindo=false;rec=null;}
  }
- function comando(t){
-  var s=String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-  s=s.replace(/\b(core|cor)\b/g,'kor').replace(/\bc g\b/g,'cg').replace(/\bc l l\b/g,'cll').replace(/\bc g m\b/g,'cgm');
-  if(/\bkor cg cll\b/.test(s))alternar('cll');
-  else if(/\bkor cg cgm\b/.test(s))alternar('cgm');
-  else if(/\bkor cg\b/.test(s))alternar('cg');
- }
- window.KorvilCG={estado:function(){return estado},comando:comando,alternar:alternar,abrirCll:abrirCll};
- pintar();
+ window.addEventListener('online',function(){registrar('Online: uniu com offline, mais rápido');pintarEvo();});
+ window.addEventListener('offline',function(){registrar('Offline: continua funcionando');pintarEvo();});
+ window.KorvilCG={estado:function(){return estado},comando:comando,tudo:tudo,abrirIa:abrirIa,ouvir:ouvir};
+ pintarTop();pintarEvo();salvar();
+ if(estado.korvil)ouvir();
+ registrar('Aplicativo aberto: KORVIL '+(estado.korvil?'ligado, todas ativas':'desligado'));
 })();
