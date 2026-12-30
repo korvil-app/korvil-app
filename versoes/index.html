@@ -5146,6 +5146,41 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  document.addEventListener('pointerdown',function uma(){document.removeEventListener('pointerdown',uma);ouvir();});
 })();
 </script>
+<script>
+/* Escrituário: leitura real de memoria, online e APIs salvas neste aparelho */
+(function(){
+ if(window.KorvilEscrituario)return;
+ var estado={online:navigator.onLine,memoriaPct:null,apis:0,quando:Date.now()};
+ function contarApis(){
+  var n=0;
+  try{
+   for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i)||'';
+    if(/api|gemini|groq|openai|openrouter|claude|token/i.test(k)&&localStorage.getItem(k))n++;
+   }
+  }catch(e){}
+  return n;
+ }
+ function atualizar(){
+  estado.online=navigator.onLine;
+  estado.apis=contarApis();
+  estado.quando=Date.now();
+  if(navigator.storage&&navigator.storage.estimate){
+   navigator.storage.estimate().then(function(e){
+    if(e&&e.quota)estado.memoriaPct=Math.round((e.usage||0)/e.quota*100);
+    salvar();
+   }).catch(salvar);
+  }else salvar();
+ }
+ function salvar(){
+  try{localStorage.setItem('korvil-escrituario-estado',JSON.stringify(estado))}catch(e){}
+ }
+ window.addEventListener('online',atualizar);
+ window.addEventListener('offline',atualizar);
+ window.KorvilEscrituario={estado:function(){return estado},atualizar:atualizar};
+ atualizar();setInterval(atualizar,60000);
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
