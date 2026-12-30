@@ -5223,6 +5223,26 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  });
 })();
 </script>
+<script>
+/* Execucoes: atuais em cima, primeiros embaixo; K-RIADOR azul neon; porcentagens nas IAs */
+(function(){
+ if(window.KorvilExecOrdem)return;window.KorvilExecOrdem=1;
+ var css=document.createElement('style');
+ css.textContent='.rail-item{position:relative}.rail-item .k-pct{position:absolute;right:1px;bottom:1px;background:#02131c;color:#00d5ff;border:1px solid #00d5ff;border-radius:999px;font-size:9px;font-weight:900;padding:1px 4px;z-index:3}';
+ document.head.appendChild(css);
+ function pintar(){
+  document.querySelectorAll('.rail-item').forEach(function(el){
+   var ligada=el.getAttribute('data-ligada')!=='0';
+   var pct=ligada?'100%':'0%';
+   var b=el.querySelector('.k-pct');
+   if(!b){b=document.createElement('span');b.className='k-pct';el.appendChild(b)}
+   if(b.textContent!==pct)b.textContent=pct;
+  });
+ }
+ setTimeout(pintar,900);setInterval(pintar,3000);
+ window.KorvilExecOrdem={pintar:pintar,ordem:'atuais em cima, primeiros embaixo',titulo:'PEDIDO DO K-RIADOR'};
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
