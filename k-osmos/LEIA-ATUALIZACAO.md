@@ -1,0 +1,2 @@
+# K-OSMOS — atualização automática
+Mesma base/botões no APK celular, Windows/PC e web. Já instalado: ao abrir, carrega o index publicado mais novo e confere versao.json sem cache; se houver versão nova, recarrega uma vez por cima, sem baixar/reinstalar e preservando configurações/cofre do aparelho. Extensão: PC usa a extensão Chrome nossa (painel Extensões); celular usa os plugins dentro do K-OSMOS/APK.
