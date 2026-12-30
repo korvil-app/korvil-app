@@ -384,3 +384,38 @@
  window.addEventListener('offline',atualizar);
  atualizar();setInterval(atualizar,60000);
 })();
+
+/* Botao virtual Home: 2 cliques fecha o aplicativo, segurar abre */
+(function(){
+ if(window.__korvilHomeVirtual)return;window.__korvilHomeVirtual=1;
+ var css=document.createElement('style');
+ css.textContent='#kHome{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:99996;width:64px;height:64px;border-radius:50%;border:3px solid #00d5ff;background:#041824cc;color:#00d5ff;font-size:26px;cursor:pointer;box-shadow:0 0 20px #00d5ff66}';
+ document.head.appendChild(css);
+ var b=document.createElement('button');b.id='kHome';b.textContent='⌂';b.title='Home KORVIL';
+ document.body.appendChild(b);
+ var ids=['kTop','kSeta','kLateral','kCamBtn','kChatFlut','kEvo','kCfg','kFrame'];
+ function fechar(){
+  ids.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+  document.body.style.boxShadow='none';
+ }
+ function abrir(){
+  ids.forEach(function(id){
+   var e=document.getElementById(id);
+   if(e&&(id==='kTop'||id==='kSeta'||id==='kCamBtn'))e.style.display='';
+  });
+  window.scrollTo(0,0);
+ }
+ var ultimo=0,segurar=null;
+ b.addEventListener('pointerdown',function(){
+  segurar=setTimeout(function(){abrir();ultimo=0;},650);
+ });
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+  b.addEventListener(ev,function(){clearTimeout(segurar);});
+ });
+ b.addEventListener('click',function(){
+  var agora=Date.now();
+  if(agora-ultimo<450){fechar();ultimo=0;}
+  else ultimo=agora;
+ });
+ window.KorvilHome={fechar:fechar,abrir:abrir};
+})();
