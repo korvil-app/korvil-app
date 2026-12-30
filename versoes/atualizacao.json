@@ -26,8 +26,8 @@
   "exige_apk_novo": false
  },
  "computador": {
-  "versionCode": 154,
-  "versionName": "16.3-korvil",
+  "versionCode": 174,
+  "versionName": "17.4-korvil",
   "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
   "versao_json": "versao-computador.json",
   "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
