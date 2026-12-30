@@ -55,9 +55,29 @@ public class KaiWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_IMMUTABLE
                         | PendingIntent.FLAG_UPDATE_CURRENT);
         views.setOnClickPendingIntent(R.id.widgetKaiTopo, evolucao);
+        // 200: em cima, junto do Kai, a porcentagem total = media
+        // das porcentagens individuais reais; 100% so quando TODAS
+        // estiverem em 100% (fechamento da hora). Sem medicao real,
+        // sem numero inventado.
+        String totalKai = "";
+        try {
+            double soma = 0; int medidas = 0; boolean todas100 = true;
+            for (String[] ia : EvolucaoHorizontal.IAS) {
+                double p = WidgetIas.porcentagemIa(c, ia[0]);
+                if (p < 0) { todas100 = false; continue; }
+                soma += p; medidas++;
+                if (p < 100) todas100 = false;
+            }
+            if (medidas > 0) {
+                long media = Math.round(soma / medidas);
+                totalKai = " \u00b7 Kai " + (todas100 ? 100
+                        : Math.min(99, media)) + "%";
+            }
+        } catch (Exception ignorado) { }
         views.setTextViewText(R.id.widgetKaiEstado,
-                (estado != null && !estado.isEmpty()) ? estado
-                : "Executando agora \u00b7 evolu\u00e7\u00e3o da hora atual");
+                ((estado != null && !estado.isEmpty()) ? estado
+                : "Executando agora \u00b7 evolu\u00e7\u00e3o da hora atual")
+                + totalKai);
         try {
             String tarefas = TarefasKai.resumoUltimaHora(c);
             if (tarefas == null || tarefas.trim().isEmpty()) {

@@ -1,4 +1,4 @@
-/* KORVIL — Cofre, dois modos (conteúdo 199).
+/* KORVIL — Cofre, dois modos (conteúdo 200).
    Modo 1 (senha do cofre): ao abrir, campo da senha logo no começo;
    ele digita só a senha e todas as chaves já guardadas são puxadas e
    ativadas, sem redigitar chave nenhuma. Criptografia real: PBKDF2
@@ -24,7 +24,7 @@
   if (raiz.__korvilCofre199) return;
   raiz.__korvilCofre199 = true;
 
-  var CONTEUDO = 199;
+  var CONTEUDO = 200;
   var CH_COFRE = "korvil:cofre:v199";            /* novo, só soma */
   var CH_RESERVA = "korvil:cofre:aparelho-reserva:v199";
   var CH_CHAVINHA = "korvil:cofre:chavinha:v" + CONTEUDO;

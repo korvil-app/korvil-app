@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 199).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 200).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes199) return;
-  window.__korvilWidgetEvolucoes199 = true;
+  if (window.__korvilWidgetEvolucoes200) return;
+  window.__korvilWidgetEvolucoes200 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
@@ -30,6 +30,8 @@
     ["K.L", "logo-k-l.jpg", "#C084FC"], ["K-OMFOME", "logo-k-omfome.jpg", "#F9A8D4"],
     ["K-LONE", "logo-klone-original.svg", "#F2C29B"], ["K-O.D", "logo-kod.svg", "#F472B6"]
   ];
+  var REPO = {"ALFA": "alfa", "K-A.I": "kai", "K-B.D": "kbd", "K-O.R": "kor", "K-ONVERSA": "konversa", "K-EDITOR": "keditor", "SISTEMA K": "sistemak", "K-TP": "ktp", "K-AFORTUNADO": "kafortunado", "K-ALMA": "kalma", "S.O.K": "sok", "OMEGA": "omega", "FORJA": "forja", "K.L": "kloja", "K-OMFOME": "komfome", "K-LONE": "klone", "K-O.D": "kod"};
+  var FUNCAO = {"ALFA": "memoria e cerebro", "K-A.I": "arquiteto", "K-B.D": "dados e logica", "K-O.R": "olhos e camera", "K-ONVERSA": "boca e voz", "K-EDITOR": "maos e edicao", "SISTEMA K": "servicos", "K-TP": "treinamento", "K-AFORTUNADO": "financas", "K-ALMA": "saude", "S.O.K": "sistema", "OMEGA": "finaliza", "FORJA": "ferramentas", "K.L": "loja", "K-OMFOME": "comida", "K-LONE": "clona e recria", "K-O.D": "linguagem"};
   var BASE = "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/";
   var registros = null; /* {slots:[], execucoes:[]} reais ou null */
 
@@ -53,30 +55,58 @@
   }
   function carregarRegistros() {
     var agora = new Date();
-    return Promise.all([
-      buscarJson(BASE + caminhoHistorico(agora)),
-      buscarJson(BASE + "escrituario/fila-remota.json")
-    ]).then(function (res) {
+    var caminho = caminhoHistorico(agora);
+    var buscas = IAS.map(function (ia) {
+      return buscarJson("https://raw.githubusercontent.com/korvil-app/" +
+        REPO[ia[0]] + "/main/" + caminho).then(function (doc) {
+        return { ia: ia[0], slots: (doc && Array.isArray(doc.slots)) ? doc.slots : [] };
+      });
+    });
+    buscas.push(buscarJson(BASE + "escrituario/fila-remota.json"));
+    return Promise.all(buscas).then(function (res) {
+      var fila = res[res.length - 1];
       registros = {
-        slots: (res[0] && Array.isArray(res[0].slots)) ? res[0].slots : [],
-        execucoes: (res[1] && Array.isArray(res[1].execucoes)) ? res[1].execucoes : [],
-        pedidos: (res[1] && Array.isArray(res[1].pedidos)) ? res[1].pedidos : []
+        porIa: {}, slots: [],
+        execucoes: (fila && Array.isArray(fila.execucoes)) ? fila.execucoes : [],
+        pedidos: (fila && Array.isArray(fila.pedidos)) ? fila.pedidos : [],
+        batimento: fila ? (fila.batimento_tvbox || null) : null
       };
-      desenhar();
+      res.slice(0, -1).forEach(function (r) {
+        registros.porIa[r.ia] = r.slots;
+        r.slots.forEach(function (s) { registros.slots.push(s); });
+      });
+      desenharCabecalho(); desenhar();
     });
   }
-  /* % real da hora atual; null = sem dado real, sem porcentagem. */
+  /* % individual real: slots de 3 em 3 min da hora atual com
+     registro daquela IA no repositorio/arquivos dela, sobre os
+     slots ja passados da hora. Sem registro real: null, sem %. */
   function porcentagem(nome) {
-    if (!registros) return null;
+    if (!registros || !registros.porIa) return null;
     var agora = new Date();
     var slotsPassados = Math.floor(agora.getMinutes() / 3) + 1;
     var meus = {};
-    registros.slots.forEach(function (s) {
-      if (s && s.ia === nome && s.slot) meus[s.slot] = true;
+    (registros.porIa[nome] || []).forEach(function (s) {
+      if (s && s.slot) meus[s.slot] = true;
     });
     var feitos = Object.keys(meus).length;
     if (!feitos) return null;
     return Math.min(100, Math.round(feitos * 100 / slotsPassados));
+  }
+  /* Total do Kai em cima: media das porcentagens individuais
+     medidas. So marca 100% quando TODAS estiverem em 100%, no
+     fechamento da hora. Sem nenhuma medida: sem numero. */
+  function porcentagemTotalKai() {
+    var soma = 0, medidas = 0, todas100 = true;
+    IAS.forEach(function (ia) {
+      var p = porcentagem(ia[0]);
+      if (p === null) { todas100 = false; return; }
+      soma += p; medidas++;
+      if (p < 100) todas100 = false;
+    });
+    if (!medidas) return null;
+    var media = Math.round(soma / medidas);
+    return todas100 ? 100 : Math.min(99, media);
   }
   function logoSrc(arquivo) {
     var img = document.querySelector('img[data-logo="' + arquivo + '"]');
@@ -96,7 +126,8 @@
         (src ? "<img src=\"" + src + "\" alt=\"Logo original " + ia[0] +
           "\" style=\"width:100%;height:100%;border-radius:50%;object-fit:cover;display:block\">" : "") +
         "</div><div style=\"font:700 10px system-ui;color:#eef4ff\">" + ia[0] +
-        (pct === null ? "" : " " + pct + "%") + "</div></div>";
+        (pct === null ? "" : " " + pct + "%") + "</div>" +
+        "<div style=\"font:600 9px system-ui;color:#c0c8d4\">" + (FUNCAO[ia[0]] || "") + "</div></div>";
     }).join("");
   }
 
@@ -135,22 +166,41 @@
     tela.querySelector("#korvilWidgetFechar").addEventListener("click", function () { tela.remove(); });
   }
 
+  var cabecalho = null;
+  function desenharCabecalho() {
+    if (!cabecalho) return;
+    var total = porcentagemTotalKai();
+    var agora = new Date();
+    var b = registros && registros.batimento;
+    var fonte = b && b.em
+      ? "Escrituário executando · batimento " + String(b.em).slice(11, 19)
+      : "Escrituário: sem batimento recente registrado";
+    cabecalho.innerHTML =
+      "<div style=\"font:800 17px system-ui;color:#00e5ff\">K-A.I — Evoluções" +
+      (total === null ? "" : " · " + total + "%") + "</div>" +
+      "<div style=\"font:600 12px system-ui;color:#eef4ff\">Executando agora: todas as IAs trabalhando · hora atual</div>" +
+      "<div style=\"font:600 12px system-ui;color:#c0c8d4\">Hora atual " + pad(agora.getHours()) +
+      ":00 — evolução de 3 em 3 min · " + fonte + "</div>" +
+      "<div style=\"font:800 13px system-ui;color:#00f5d4;margin-top:4px\">IAs trabalhando agora</div>";
+  }
   function montar() {
     if (document.getElementById("korvilWidgetEvolucoes")) return;
     var caixa = document.createElement("div");
     caixa.id = "korvilWidgetEvolucoes";
     caixa.title = "Evoluções — tocar abre o que foi executado";
     caixa.style.cssText = "position:fixed;left:8px;right:8px;z-index:99950;" +
-      "bottom:calc(var(--tabbar-h,62px) + 8px);background:rgba(2,24,46,.94);" +
-      "border:1px solid #762ed0;border-radius:14px;padding:6px 4px;cursor:pointer";
+      "bottom:calc(var(--tabbar-h,62px) + 8px);background:rgba(5,11,20,.96);" +
+      "border:1px solid rgba(0,229,255,.4);border-radius:18px;padding:10px 12px;cursor:pointer";
+    cabecalho = document.createElement("div");
+    caixa.appendChild(cabecalho);
     faixa = document.createElement("div");
-    faixa.style.cssText = "display:flex;gap:6px;overflow-x:auto;scrollbar-width:none";
+    faixa.style.cssText = "display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:6px";
     caixa.appendChild(faixa);
     caixa.addEventListener("click", abrirLista);
     document.body.appendChild(caixa);
-    desenhar();
-    /* Rolando na horizontal sozinha, como na V94. */
+    desenharCabecalho(); desenhar();
     setInterval(function () {
+      desenharCabecalho();
       if (!faixa || faixa.scrollWidth <= faixa.clientWidth) return;
       faixa.scrollLeft += 70;
       if (faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 4)
@@ -165,5 +215,5 @@
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", iniciar);
   else iniciar();
-  window.KorvilWidgetEvolucoes = { abrirLista: abrirLista, porcentagem: porcentagem };
+  window.KorvilWidgetEvolucoes = { abrirLista: abrirLista, porcentagem: porcentagem, porcentagemTotalKai: porcentagemTotalKai };
 })();
