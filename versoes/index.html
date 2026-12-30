@@ -5067,6 +5067,40 @@ function alvo(e){var t=e.target;return t&&t.closest&&t.closest('button,[role="bu
 document.addEventListener('click',function(e){if(!e.isTrusted&&!window.__korvilComandoVozAtivo&&alvo(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
 })();</script>
+<script>
+/* KORVIL topo liga/desliga todas; cada IA liga/desliga sozinha. Sem mudar a abertura. */
+(function(){
+ var estado={korvil:true,ias:{}};
+ try{var salvo=JSON.parse(localStorage.getItem('korvil-ligadas')||'null');if(salvo)estado=salvo;}catch(e){}
+ function salvar(){try{localStorage.setItem('korvil-ligadas',JSON.stringify(estado))}catch(e){}}
+ function pintar(){
+  document.querySelectorAll('.rail-item').forEach(function(el,i){
+   var nome=el.getAttribute('aria-label')||el.textContent.trim()||('ia'+i);
+   var ligada=estado.korvil&&estado.ias[nome]!==false;
+   el.style.filter=ligada?'':'grayscale(1)';
+   el.style.opacity=ligada?'1':'0.45';
+   el.setAttribute('data-ligada',ligada?'1':'0');
+  });
+  var logo=document.getElementById('headerLogo');
+  if(logo){logo.style.filter=estado.korvil?'':'grayscale(1)';logo.style.opacity=estado.korvil?'1':'0.5';}
+ }
+ document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#headerLogo')){
+   estado.korvil=!estado.korvil;salvar();setTimeout(pintar,50);
+  }
+ },true);
+ document.addEventListener('dblclick',function(e){
+  var item=e.target.closest&&e.target.closest('.rail-item');
+  if(item){
+   var nome=item.getAttribute('aria-label')||item.textContent.trim();
+   estado.ias[nome]=estado.ias[nome]===false?true:false;
+   salvar();pintar();
+  }
+ },true);
+ window.KorvilLigadas={estado:function(){return estado},pintar:pintar};
+ setTimeout(pintar,800);setInterval(pintar,3000);
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
