@@ -5101,13 +5101,51 @@ document.addEventListener('keydown',function(e){if(!e.isTrusted&&(e.key==='Enter
  setTimeout(pintar,800);setInterval(pintar,3000);
 })();
 </script>
-<style id="korvil-lateral-visivel">
-.rail,.rail-list{background:#041824!important;visibility:visible!important;opacity:1!important}
-.rail-item{color:#e8fbff!important;visibility:visible!important}
-.rail-item[data-ligada="1"],.rail-item:not([data-ligada]){filter:none!important;opacity:1!important}
-.rail-item img,.rail-item .logo-wrap,.rail-item .badge-svg{visibility:visible!important;opacity:1!important}
-.rail-item .lbl{color:#e8fbff!important}
-</style>
+<script>
+/* Voz nome direto abre a IA; PEDIDO DO K-RIADOR na fila; K-ONECTOR */
+(function(){
+ if(window.KorvilVozNomes)return;
+ var fila=[];
+ try{fila=JSON.parse(localStorage.getItem('korvil-pedidos')||'[]')}catch(e){}
+ function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+ function abrirPorNome(fala){
+  var f=' '+norm(fala)+' ';
+  var itens=document.querySelectorAll('.rail-item');
+  for(var i=0;i<itens.length;i++){
+   var nome=norm(itens[i].getAttribute('data-name')||itens[i].textContent);
+   var curto=nome.replace(/^k /,'k');
+   if(nome&&(f.indexOf(' '+nome+' ')>=0||f.indexOf(' '+curto+' ')>=0)){
+    itens[i].click();return nome;
+   }
+  }
+  return null;
+ }
+ function pedido(texto,prioridade){
+  fila.unshift({titulo:'PEDIDO DO K-RIADOR',texto:texto,prioridade:!!prioridade,estado:'executando',quando:Date.now()});
+  try{localStorage.setItem('korvil-pedidos',JSON.stringify(fila.slice(0,100)))}catch(e){}
+  return fila[0];
+ }
+ window.KorvilVozNomes={abrirPorNome:abrirPorNome,pedido:pedido,fila:function(){return fila}};
+ window.KONECTOR={pedido:pedido,abrirPorNome:abrirPorNome};
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ var ouvindo=false;
+ function ouvir(){
+  if(!SR||ouvindo)return;
+  try{
+   var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=false;
+   r.onresult=function(ev){
+    var fala=ev.results[ev.results.length-1][0].transcript;
+    if(/na hora/i.test(fala))pedido(fala,true);
+    abrirPorNome(fala);
+   };
+   r.onend=function(){ouvindo=false;setTimeout(ouvir,1000)};
+   r.onerror=function(){ouvindo=false};
+   r.start();ouvindo=true;
+  }catch(e){}
+ }
+ document.addEventListener('pointerdown',function uma(){document.removeEventListener('pointerdown',uma);ouvir();});
+})();
+</script>
 </body> no index
      canonico. Edicao/config do index (localStorage, exceto chaves)
      enfileira no app (KorvilApp.enfileirarSync) ou, na web/PC, em
