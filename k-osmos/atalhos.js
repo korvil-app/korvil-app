@@ -1,5 +1,4 @@
 // Atalhos da página inicial do K-OSMOS — só sites reais.
-// Para trocar um atalho, mude nome e endereco aqui. Emoji é só o desenho do botão.
 window.KOSMOS_ATALHOS = [
   { nome: "KORVIL",    endereco: "https://github.com/korvil-app",        emoji: "🐦‍⬛" },
   { nome: "YouTube",   endereco: "https://www.youtube.com",              emoji: "▶️" },
@@ -13,12 +12,7 @@ window.KOSMOS_ATALHOS = [
   { nome: "Wikipédia", endereco: "https://pt.wikipedia.org",             emoji: "📚" }
 ];
 
-// Buscadores que a barra de endereço pode usar (Ajustes troca).
-// Bing é o padrão porque abre dentro da página; Google bloqueia abrir dentro.
+// Pesquisa própria do K-OSMOS, dentro dele, na mesma guia.
 window.KOSMOS_BUSCADORES = {
-  bing:       { nome: "Bing",       url: "https://www.bing.com/search?q=" },
-  duckduckgo: { nome: "DuckDuckGo", url: "https://duckduckgo.com/?q=" },
-  google:     { nome: "Google",     url: "https://www.google.com/search?q=" },
-  youtube:    { nome: "YouTube",    url: "https://www.youtube.com/results?search_query=" },
-  wikipedia:  { nome: "Wikipédia",  url: "https://pt.wikipedia.org/w/index.php?search=" }
+  kosmos: { nome: "K-OSMOS", url: "k-osmos://busca?q=" }
 };

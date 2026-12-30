@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-OSMOS — Navegador KORVIL</title>
 <meta name="theme-color" content="#eafff5">
-<meta name="k-osmos-versao" content="2026-12-30.2">
+<meta name="k-osmos-versao" content="2026-12-30.3">
 <link rel="manifest" href="https://korvil-app.github.io/korvil-app/k-osmos/manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22planeta%22%20cx%3D%2238%25%22%20cy%3D%2234%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ff5d2%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2300bfa5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300695c%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22anel%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e676%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22408%22%20cy%3D%2280%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22400%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2284%22%20cy%3D%22420%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22118%22%20fill%3D%22url%28%23planeta%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20stroke-dasharray%3D%22330%201000%22%20stroke-dashoffset%3D%22-120%22%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22428%22%20cy%3D%22168%22%20r%3D%2220%22%20fill%3D%22%2300e5ff%22/%3E%0A%3C/svg%3E%0A" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{height:100%}
@@ -201,17 +201,16 @@ window.KOSMOS_ATALHOS = [
 ];
 
 // Buscadores que a barra de endereço pode usar (Ajustes troca).
-// Pesquisa do K-OSMOS: resultados montados dentro dele, mesma guia.
+// Pesquisa própria do K-OSMOS, dentro dele, na mesma guia. Nada de buscador externo.
 window.KOSMOS_BUSCADORES = {
-  kosmos: { nome: "K-OSMOS", url: "https://pt.wikipedia.org/w/index.php?search=" },
-  wikipedia: { nome: "Wikipédia", url: "https://pt.wikipedia.org/w/index.php?search=" }
+  kosmos: { nome: "K-OSMOS", url: "k-osmos://busca?q=" }
 };
 
 </script>
 <script>
 /* ===== TRAVA DO K-OSMOS: nenhum clique sai daqui =====
    Puter continua ligado, principal, funcionando por trás — sem desativar.
-   Mas window.open (Puter/auth, buscador-externo, qualquer site), link e formulário
+   Mas window.open (Puter/auth, buscador externo, qualquer site), link e formulário
    NUNCA abrem janela/aba/página fora: destino vai pra dentro, na mesma guia.
    Login do Puter só aparece com toque do dono, em quadro dentro do K-OSMOS,
    e ao entrar volta pra mesma guia. Pesquisa nunca abre puter.com. */
@@ -350,7 +349,7 @@ window.addEventListener("message",function(ev){
   status("✓ Puter entrou aqui dentro do K-OSMOS. Atualizando a guia…");
   setTimeout(function(){var b=document.getElementById("recarregar");if(b)b.click()},350);
 });
-/* window.open de qualquer código (Puter, buscador-externo, site): nunca pra fora */
+/* window.open de qualquer código (Puter, buscador externo, site): nunca pra fora */
 window.__kosmosOpenNativo=window.open;
 window.open=function(url,nome){
   var u=String(url||"");
@@ -419,7 +418,7 @@ try{
    sem desinstalar. Configurações, guias e cofre ficam: nada de
    localStorage/IndexedDB é apagado, é a mesma origem/aparelho.
    Sem rede ou já atualizado: segue normal, sem travar a abertura. */
-var VERSAO_ATUAL="2026-12-30.2";
+var VERSAO_ATUAL="2026-12-30.3";
 var FONTE_OFICIAL="https://korvil-app.github.io/korvil-app/k-osmos/index.html";
 window.KOSMOS_VERSAO=VERSAO_ATUAL;
 function sessao(chave,valor){
@@ -728,9 +727,11 @@ function destino(texto){
   var d=DESTINOS.find(function(x){return limpo===x.endereco||limpo===x.id||limpo===semAcento(x.titulo)||limpo===x.id+".kosmos"});
   if(d)return "k-osmos://"+d.id;
   if(limpo==="sobre"||limpo==="kosmos://sobre"||limpo==="k-osmos://sobre")return SOBRE;
+  if(/^k-osmos:\/\/busca\?/i.test(t))return t;
+  if(ehBusca(t))return "k-osmos://busca?q="+encodeURIComponent(termoBusca(t)||t);
   if(!/\s/.test(t)&&(/^[^\s]+\.[a-z]{2,}([/?#].*)?$/i.test(t)||/^localhost(:\d+)?([/?#].*)?$/.test(t)))
     return /^https?:\/\//i.test(t)?t:"https://"+t;
-  return (window.__kosmosBuscadorUrl||"https://pt.wikipedia.org/w/index.php?search=")+encodeURIComponent(t);
+  return "k-osmos://busca?q="+encodeURIComponent(t);
 }
 function guiaAtual(){return guias.find(function(g){return g.id===ativa})}
 function quadroDe(g){
@@ -741,10 +742,10 @@ function quadroDe(g){
 /* Pesquisa sempre dentro do K-OSMOS: se o motor/Puter ainda não trouxe a
    página do buscador (ex.: Puter sem entrar), os resultados são montados
    aqui dentro (Wikipédia + DuckDuckGo) e cada clique navega na mesma guia.
-   Nunca carrega buscador-externo/buscador-externo direto, nunca abre fora. */
+   Nunca carrega buscador externo direto, nunca abre fora. */
 function ehBusca(url){
   try{var u=new URL(url),h=u.hostname.toLowerCase();
-    return ((/(^|\.)buscador-externo\.com$/.test(h)||/(^|\.)google\.[a-z.]+$/.test(h)||
+    return ((/(^|\.)bing\.com$/.test(h)||/(^|\.)google\.[a-z.]+$/.test(h)||
       /(^|\.)duckduckgo\.com$/.test(h)||/(^|\.)youtube\.com$/.test(h))&&
       /search|results/.test(u.pathname+u.search))||
       (/wikipedia\.org$/.test(h)&&/search=/.test(u.search));
@@ -785,7 +786,7 @@ async function buscaInterna(url,f,g){
   ];
   await Promise.race([Promise.all(pedidos),
     new Promise(function(r){setTimeout(r,9000)})]);
-  if(guiaAtual()!==g||g.historico[g.indice]!==url)return;
+  if(g&&(guiaAtual()!==g||g.historico[g.indice]!==url))return;
   var corpo=itens.length?itens.slice(0,14).map(function(i){
     return '<a class="r" href="'+escHtml(i.endereco)+'"><strong>'+escHtml(i.titulo)+'</strong>'+
       '<span class="end">'+escHtml(i.endereco.replace(/^https?:\/\//,""))+'</span>'+
@@ -804,7 +805,7 @@ async function buscaInterna(url,f,g){
     '.res{display:block;color:#2c4a44;font-size:14px;line-height:1.55}'+
     '.vazio{background:#fff;border:1px solid #c9f2e2;border-radius:16px;padding:16px}</style></head><body><div class="miolo">'+
     '<h1>🪐 '+escHtml(termo)+'</h1>'+
-    '<p class="nota">Pesquisa do K-OSMOS, dentro dele, na mesma guia. '+
+    '<p class="nota">Resultados dentro do K-OSMOS (Wikipédia + DuckDuckGo), na mesma guia. '+
     'O Puter segue ligado por trás; entrando nele pelo botão aqui embaixo, ele traz a página completa do buscador — sem sair daqui.</p>'+
     corpo+'</div></body></html>';
   f.removeAttribute("src");
@@ -831,6 +832,7 @@ async function mostrar(g){
   $("casa").style.display="none";$("quadros").style.display="block";$("destino").hidden=true;
   document.querySelectorAll("#quadros iframe").forEach(function(f){f.style.display=f.dataset.guia===String(g.id)?"block":"none"});
   var f=quadroDe(g);
+  if(/^k-osmos:\/\/busca\?/i.test(url)||ehBusca(url)){buscaInterna(url,f,g);return}
   var doCache=null;
   try{var salvo=JSON.parse(localStorage.getItem("k-osmos-v3-estado")||"{}");if(salvo.offline&&salvo.offline[url])doCache=salvo.offline[url]}catch(e){}
   if(doCache&&window.KOSMOS){
@@ -1866,11 +1868,11 @@ function alternarDividida(abrir){
 async function abrirDividida(){
   var texto=$("dividida-endereco").value.trim();
   var interno=CATALOGO.find(function(c){return c.nome.toLowerCase()===texto.toLowerCase()});
-  var url=interno?interno.url:(/^https?:\/\//i.test(texto)?texto:(/\.[a-z]{2,}/i.test(texto)&&!/\s/.test(texto)?"https://"+texto:"https://pt.wikipedia.org/w/index.php?search="+encodeURIComponent(texto)));
-  if(/\.kosmos$/i.test(texto))url="https://pt.wikipedia.org/w/index.php?search="+encodeURIComponent(texto.replace(/\.kosmos$/i,""));
+  var url=interno?interno.url:destino(texto);
   /* Pelo motor, renderizado dentro — nunca direto pelo link (clique da
      página dividida também fica dentro do K-OSMOS). */
   var quadro=$("dividida-quadro");
+  if(/^k-osmos:\/\/busca\?/i.test(url)||ehBusca(url)){buscaInterna(url,quadro,null);return}
   quadro.removeAttribute("src");
   quadro.srcdoc='<!doctype html><html lang="pt-BR"><body style="margin:0;font-family:system-ui,sans-serif;background:#f4fffa;color:#00796b;display:grid;place-items:center;min-height:100vh;text-align:center"><p>🪐<br>Abrindo dentro do K-OSMOS…</p></body></html>';
   try{
@@ -3509,14 +3511,14 @@ var estado=window.__kosmosEstado,salvar=window.__kosmosSalvar,registrar=window._
 if(!estado.config)estado.config={};
 var cfg=estado.config;
 if(cfg.redeAutomatica==null)cfg.redeAutomatica=true; /* ativação automática salva para sempre */
-if(!cfg.buscador||!window.KOSMOS_BUSCADORES[cfg.buscador])cfg.buscador="kosmos";
+cfg.buscador="kosmos"; /* buscador externo antigo migrado pra pesquisa própria */
 if(!Array.isArray(cfg.conexoes))cfg.conexoes=[];
 if(!Array.isArray(cfg.filaConexoes))cfg.filaConexoes=[];
 salvar();
 
 /* ---------- buscador salvo vale na barra de endereço ---------- */
 function aplicarBuscador(){
-  var b=(window.KOSMOS_BUSCADORES||{})[cfg.buscador]||(window.KOSMOS_BUSCADORES||{}).kosmos;
+  var b=(window.KOSMOS_BUSCADORES||{}).kosmos;
   if(b)window.__kosmosBuscadorUrl=b.url;
 }
 aplicarBuscador();
@@ -4008,7 +4010,7 @@ function montar(){
   '<div id="cfg-parte-navegador">'+
     '<h3 class="p30-grupo">Busca da barra de endereço</h3>'+
     '<select class="p30-campo" id="cfg-buscador" aria-label="Buscador padrão">'+opcoesBuscador+'</select>'+
-    '<p class="p30-nota">Salvo automaticamente. A pesquisa é do K-OSMOS e fica sempre aqui dentro, na mesma guia. Nada abre fora.</p>'+
+    '<p class="p30-nota">Pesquisa própria do K-OSMOS: resultados montados dentro dele, na mesma guia. Nada abre fora.</p>'+
     '<h3 class="p30-grupo">Guias e tela</h3>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
       '<button class="p30-btn" id="cfg-inicio" type="button">⌂ Página inicial</button>'+
@@ -4948,9 +4950,12 @@ setTimeout(function(){reconectar("abriu")},1200);
 agendarReconectar();
 })();
 </script>
-<script>/* K-OSMOS atualizacao automatica ao abrir */
-(function(){var V='2026-12-30-1250';try{localStorage.setItem('kosmos-versao',V)}catch(e){}
-fetch('versao.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-if(j&&j.versao&&j.versao!==V&&!sessionStorage.getItem('kosmos-recarregou-'+j.versao)){sessionStorage.setItem('kosmos-recarregou-'+j.versao,'1');location.replace(location.pathname+'?v='+encodeURIComponent(j.versao));}
-}).catch(function(){});})();</script></body>
+<script>/* K-OSMOS 2026-12-30.3: sair do cache antigo ao abrir */
+(function(){try{var e=JSON.parse(localStorage.getItem("k-osmos-v3-estado")||"{}");
+if(e.config&&e.config.buscador!=="kosmos"){e.config.buscador="kosmos";
+localStorage.setItem("k-osmos-v3-estado",JSON.stringify(e))}}catch(x){}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+navigator.serviceWorker.register("sw.js?v=2026-12-30-3",{updateViaCache:"none"})
+.then(function(r){return r.update()}).catch(function(){});}})();</script>
+</body>
 </html>
