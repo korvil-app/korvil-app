@@ -1,0 +1,15 @@
+{
+  "versao": "2026-12-30-9",
+  "index": "https://korvil-app.github.io/korvil-app/k-osmos/index.html",
+  "atualizaAoAbrir": true,
+  "semBaixarDeNovo": true,
+  "preservaConfiguracoesECofre": true,
+  "pesquisa": "propria-k-osmos",
+  "semBuscadorExterno": true,
+  "puterPopupAutomatico": false,
+  "mesmaBase": [
+    "apk",
+    "pc",
+    "web"
+  ]
+}
