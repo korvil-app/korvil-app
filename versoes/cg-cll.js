@@ -338,3 +338,49 @@
  chat.querySelector('#kChatInput').addEventListener('keydown',function(e){if(e.key==='Enter')enviar();});
  window.KorvilChatFlutuante=abrirChat;
 })();
+
+/* Widget Escrituário + APIs + Evoluções, só dados reais */
+(function(){
+ if(window.__korvilEscrituario)return;window.__korvilEscrituario=1;
+ var css=document.createElement('style');
+ css.textContent='#kEsc{position:fixed;right:12px;top:52px;z-index:99991;display:flex;align-items:center;gap:8px;background:#041824e8;border:1px solid #00d5ff88;border-radius:999px;padding:6px 12px 6px 6px;font-family:system-ui;color:#e8fbff;cursor:pointer}'
+ +'#kEsc img{width:38px;height:38px;border-radius:50%;object-fit:cover}'
+ +'#kEsc .anel{position:relative;width:44px;height:44px}'
+ +'#kEsc .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}'
+ +'#kEsc small{display:block;opacity:.85}'
+ +'#kEscPainel{position:fixed;right:12px;top:112px;z-index:99992;width:min(330px,88vw);display:none;background:#041824f5;border:1px solid #00d5ff;border-radius:18px;padding:14px;font-family:system-ui;color:#e8fbff}'
+ +'#kEscPainel .linha{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff14;font-size:14px}';
+ document.head.appendChild(css);
+ var w=document.createElement('div');w.id='kEsc';
+ var painel=document.createElement('div');painel.id='kEscPainel';
+ document.body.appendChild(w);document.body.appendChild(painel);
+ function memoriaReal(cb){
+  if(navigator.storage&&navigator.storage.estimate){
+   navigator.storage.estimate().then(function(e){
+    if(e&&e.quota)cb(Math.round((e.usage||0)/e.quota*100));
+    else cb(null);
+   }).catch(function(){cb(null)});
+  }else cb(null);
+ }
+ function pintar(pct){
+  var online=navigator.onLine;
+  var cor=online?'#5cff9d':'#888';
+  var anel=pct===null?'conic-gradient(#ff9800 0deg,#333 0deg)':
+   'conic-gradient(#ff9800 '+(pct*3.6)+'deg,#333 '+(pct*3.6)+'deg)';
+  w.innerHTML='<span class="anel" style="border-radius:50%;background:'+anel+'"><img src="https://korvil-app.github.io/alfa/icon.svg" alt="Escrituário" onerror="this.style.display=\'none\'"><span class="pct">'+(pct===null?'--%':pct+'%')+'</span></span>'
+  +'<span><b>Escrituário</b><small style="color:'+cor+'">● '+(online?'online':'offline')+' · Wi-Fi/internet '+(online?'ativo':'desativado')+'</small><small>APIs: toque para ver</small></span>';
+  var ias=window.KorvilCG?Object.keys(KorvilCG.estado().ias).filter(function(k){return KorvilCG.estado().korvil&&KorvilCG.estado().ias[k]}).length:0;
+  painel.innerHTML='<b>Escrituário e Evoluções</b>'
+  +'<div class="linha"><span>Escrituário</span><b>'+(online?'online':'offline')+'</b></div>'
+  +'<div class="linha"><span>Memória deste aparelho</span><b>'+(pct===null?'sem leitura':pct+'% usado')+'</b></div>'
+  +'<div class="linha"><span>Memória do Escrituário</span><b>sem conexão de leitura</b></div>'
+  +'<div class="linha"><span>IAs ativas agora</span><b>'+ias+'</b></div>'
+  +'<div class="linha"><span>APIs</span><b>Gemini: chaves criadas, atividade não lida aqui</b></div>'
+  +'<div class="linha"><span>Execução das IAs</span><b>sem leitura real, nada inventado</b></div>';
+ }
+ function atualizar(){memoriaReal(pintar);}
+ w.onclick=function(){painel.style.display=painel.style.display==='block'?'none':'block';atualizar();};
+ window.addEventListener('online',atualizar);
+ window.addEventListener('offline',atualizar);
+ atualizar();setInterval(atualizar,60000);
+})();
