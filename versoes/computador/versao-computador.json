@@ -13,11 +13,11 @@
   "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
   "celular_versao_json": "versoes/apk/telinha/versao.json",
   "computador_versao_json": "versoes/computador/versao-computador.json",
-  "versionCode_sincronizado": 154
+  "versionCode_sincronizado": 217
  },
  "instalador": "Setup-KORVIL.pyw + Instalar-KORVIL.pyw",
  "setup": "../setup/setup.json",
- "assinatura_sha256": "9A:2B:B5:DE:8C:C2:D9:5E:7D:D3:8C:D2:EE:8F:48:AF:7B:14:BF:A5:9F:87:DE:FF:C8:5C:2B:A0:A8:7B:2A:8F",
+ "assinatura_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
  "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
  "migracao_unica": "Assinatura nova universal: quem tem V90 (assinatura antiga) desinstala uma vez e instala a V92; da V92 em diante atualiza por cima, celular e PC.",
  "arquivos": {
