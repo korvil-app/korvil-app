@@ -9,7 +9,7 @@
   "sha256_apk": "15d5549722f14590406bf16f76f3c5f11194695f65d88c98624db7589eee3636",
   "versionName": "16.3-korvil",
   "exige_apk_novo": false,
-  "conteudo_versionCode": 210
+  "conteudo_versionCode": 211
  },
  "computador": {
   "versao_json": "../computador/versao-computador.json",
@@ -27,15 +27,15 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 210
+  "conteudo_versionCode": 211
  },
  "nome": "KORVIL Setup",
  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
  "versionCode": 154,
  "versionName": "16.3-korvil",
- "conteudo_versionCode": 210,
+ "conteudo_versionCode": 211,
  "exige_apk_novo": false,
  "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde.",
- "notas": "Conteudo 210 abertura rapida sem travar nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem perder chaves/cofre/token: Vozes das IAs 24 configuracoes sem bip, motor KORVIL de voz, Chat Ao Vivo e CG do Kor ligados dentro do app, menu lateral rolando, widget Evolucoes e comando de controle sem bip. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
+ "notas": "Conteudo 211 nas tres juntas (celular, computador, Escrituario), por cima do casco automaticamente ao abrir, sem baixar/instalar APK nem desinstalar, sem layout novo e sem perder chaves/cofre/token: mensagem exata dele em qualquer chat de IA entra direto nas execucoes do Escrituario/widget como PEDIDO DO K-RIADOR (na hora primeiro, sem parar as outras), Escrituario refina com todas as chaves do cofre e posta no repositorio certo de cada IA; engrenagem do cofre reativa chaves/token uma vez para todas as IAs e para o Escrituario, propagando cifrado aos tres. Se estava aberto na copia velha, fechar pela tela de recentes e abrir de novo uma vez.",
  "atualizacao_automatica": true
 }
