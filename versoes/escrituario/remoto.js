@@ -1,4 +1,4 @@
-/* KORVIL — Escrituário remoto (conteúdo 202).
+/* KORVIL — Escrituário remoto (conteúdo 203).
    198, regras do dono: sem Wi-Fi/online ou sem batimento recente
    mostra a chavinha "funcionando offline" (funciona normal, so
    nao posta direto; a fila acumula e, voltando a internet, envia
@@ -459,7 +459,7 @@
       tem_token: !!lerToken(),
       apis_guardadas: idsApisGuardadas(),
       usando_api: estadoUsoApi(),
-      conteudo_versionCode: 202 };
+      conteudo_versionCode: 203 };
   }
   function publicarBatimento(forcar, extras) {
     var token = lerToken();

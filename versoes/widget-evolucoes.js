@@ -1,4 +1,4 @@
-/* KORVIL — Widget Evoluções restaurado (conteúdo 202).
+/* KORVIL — Widget Evoluções restaurado (conteúdo 203).
    Visual certo da V94 (relato S.O.K 2026-12-25, confirmado no
    código nativo WidgetIas.java): embaixo, faixa horizontal com as
    logos ORIGINAIS das 17 IAs rolando, porcentagem em anel em volta
@@ -16,8 +16,8 @@
    corrigida vai junto no repositório para o próximo APK. */
 (function () {
   "use strict";
-  if (window.__korvilWidgetEvolucoes202) return;
-  window.__korvilWidgetEvolucoes202 = true;
+  if (window.__korvilWidgetEvolucoes203) return;
+  window.__korvilWidgetEvolucoes203 = true;
 
   var IAS = [
     ["ALFA", "logo-alfa.jpg", "#C4B5FD"], ["K-A.I", "logo-kai-central.svg", "#22C8F2"],
@@ -94,7 +94,7 @@
     if (!feitos) return null;
     return Math.min(100, Math.round(feitos * 100 / slotsPassados));
   }
-  /* Total do Kai em cima: media das porcentagens individuais
+  /* Total no item do topo da lateral (KORVIL): media das porcentagens individuais
      medidas. So marca 100% quando TODAS estiverem em 100%, no
      fechamento da hora. Sem nenhuma medida: sem numero. */
   function porcentagemTotalKai() {
@@ -124,7 +124,10 @@
       var rotulo = item.querySelector(".lbl");
       if (!rotulo) return;
       var nome = rotulo.textContent.trim().toUpperCase();
-      var pct = porcentagem(nome);
+      /* 203: quem mostra a porcentagem TOTAL e o item do topo do
+         menu lateral esquerdo (KORVIL), media das individuais de
+         todas as outras IAs; 100% so com todas em 100%. */
+      var pct = nome === "KORVIL" ? porcentagemTotalKai() : porcentagem(nome);
       var selo = item.querySelector(".korvil-pct-ia");
       if (pct === null) { if (selo) selo.remove(); return; }
       if (!selo) {
@@ -185,15 +188,13 @@
   var cabecalho = null;
   function desenharCabecalho() {
     if (!cabecalho) return;
-    var total = porcentagemTotalKai();
     var agora = new Date();
     var b = registros && registros.batimento;
     var fonte = b && b.em
       ? "Escrituário executando · batimento " + String(b.em).slice(11, 19)
       : "Escrituário: sem batimento recente registrado";
     cabecalho.innerHTML =
-      "<div style=\"font:800 17px system-ui;color:#00e5ff\">K-A.I — Evoluções" +
-      (total === null ? "" : " · " + total + "%") + "</div>" +
+      "<div style=\"font:800 17px system-ui;color:#00e5ff\">K-A.I — Evoluções</div>" +
       "<div style=\"font:600 12px system-ui;color:#eef4ff\">Executando agora: todas as IAs trabalhando · hora atual</div>" +
       "<div style=\"font:600 12px system-ui;color:#c0c8d4\">Hora atual " + pad(agora.getHours()) +
       ":00 — evolução de 3 em 3 min · " + fonte + "</div>" +

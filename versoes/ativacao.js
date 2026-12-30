@@ -986,7 +986,7 @@
   "use strict";
   if (window.__korvilEscrituario) return;
   window.__korvilEscrituario = true;
-  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=202";
+  var URL_TELINHA = "https://korvil-app.github.io/korvil-app/versoes/escrituario/?v=203";
 
   function abrirTelinha() {
     var antiga = document.getElementById("korvilEscrituarioTela");
@@ -1129,8 +1129,8 @@
     });
   }
   function iniciar() {
-    carregar(BASE + "escrituario.js?v=202")
-      .then(function () { return carregar(BASE + "remoto.js?v=202"); })
+    carregar(BASE + "escrituario.js?v=203")
+      .then(function () { return carregar(BASE + "remoto.js?v=203"); })
       .then(function () {
         atualizarFaixa();
         setInterval(atualizarFaixa, 60000);
