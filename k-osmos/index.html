@@ -4,55 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-OSMOS — Navegador KORVIL</title>
-<meta name="theme-color" content="#03110f">
+<meta name="theme-color" content="#eafff5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<style>
-*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:#03110f;color:#e6fff6;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
+<style>*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#f4fffa;color:#123c35;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
 button{font-family:inherit;cursor:pointer}
-#topo{background:#06231f;border-bottom:1px solid #0d4f45;padding:6px 8px 8px}
+#topo{background:#eafff5;border-bottom:1px solid #c9f2e2;padding:6px 8px 8px}
 #guias-linha{display:flex;align-items:center;gap:6px}
-#logo{display:flex;align-items:center;gap:6px;font-weight:900;letter-spacing:.18em;color:#5ff5d2;font-size:13px;white-space:nowrap}
-#logo img{width:26px;height:26px}
+#logo{display:flex;align-items:center;gap:6px;font-weight:900;letter-spacing:.3em;color:#00897b;font-size:13px;white-space:nowrap}
+#logo img{width:28px;height:28px}
 #guias{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #guias::-webkit-scrollbar{display:none}
-.guia{display:flex;align-items:center;gap:6px;background:#0a332c;color:#b9f4e2;border:1px solid #0d4f45;border-radius:10px 10px 0 0;padding:7px 8px 7px 12px;font-size:13px;max-width:190px;white-space:nowrap}
-.guia.ativa{background:#0f4a3f;color:#fff;border-bottom-color:#0f4a3f}
+.guia{display:flex;align-items:center;gap:6px;background:#d9f7ea;color:#2c4a44;border:1px solid #b9f4e2;border-radius:10px 10px 0 0;padding:7px 8px 7px 12px;font-size:13px;max-width:190px;white-space:nowrap}
+.guia.ativa{background:#fff;color:#00796b;font-weight:700}
 .guia .nome{overflow:hidden;text-overflow:ellipsis}
-.guia .fechar{background:none;border:0;color:#8fd8c6;font-size:14px;padding:0 2px}
-.icone-btn{background:#0a332c;color:#d8fff2;border:1px solid #0d4f45;border-radius:999px;width:38px;height:38px;font-size:17px;flex:none}
+.guia .fechar{background:none;border:0;color:#5b8a80;font-size:14px;padding:0 2px}
+.icone-btn{background:#fff;color:#00897b;border:1px solid #b9f4e2;border-radius:999px;width:38px;height:38px;font-size:17px;flex:none}
+.icone-btn:hover{background:#e6fff4}
 .icone-btn:disabled{opacity:.35;cursor:default}
-#barra{display:flex;align-items:center;gap:6px;margin-top:6px}
-#endereco-caixa{flex:1;display:flex;align-items:center;gap:4px;background:#02120f;border:2px solid #0d6b5c;border-radius:999px;padding:0 6px 0 14px;min-width:0}
-#endereco{flex:1;min-width:0;background:none;border:0;outline:0;color:#eafff8;font-size:15px;padding:11px 0}
-.mini-btn{background:none;border:0;color:#5ff5d2;font-size:17px;padding:6px}
-#status{font-size:12.5px;color:#8fd8c6;min-height:16px;margin:5px 4px 0}
+#barra{display:flex;align-items:center;gap:6px;margin-top:6px;background:#fff;border:1px solid #d7f5e8;border-radius:16px;padding:6px}
+#endereco-caixa{flex:1;display:flex;align-items:center;gap:4px;background:#f2fbf8;border:2px solid #b9f4e2;border-radius:999px;padding:0 6px 0 14px;min-width:0}
+#endereco{flex:1;min-width:0;background:none;border:0;outline:0;color:#123c35;font-size:15px;padding:11px 0}
+.mini-btn{background:none;border:0;color:#00a98f;font-size:17px;padding:6px}
+#favoritos-barra{display:flex;gap:6px;overflow-x:auto;margin-top:7px;scrollbar-width:none}
+#favoritos-barra::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border:1px solid #b9f4e2;color:#00796b;border-radius:999px;padding:5px 12px;font-size:12.5px}
+.chip:hover{background:#eafff5}
+#status{font-size:12.5px;color:#5b8a80;min-height:16px;margin:5px 4px 0}
 #palco{flex:1;position:relative;min-height:0}
-#quadros,#casa{position:absolute;inset:0}
+#quadros,#casa,#destino{position:absolute;inset:0}
 #quadros iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-#casa{overflow-y:auto;background:radial-gradient(900px 500px at 50% -10%,#0b4a3e,#03110f 65%);text-align:center;padding:34px 16px 50px}
-#casa img{width:110px;height:110px}
-#casa h1{margin:4px 0 2px;font-size:clamp(2.4rem,9vw,4rem);letter-spacing:.14em;background:linear-gradient(90deg,#00e676,#00bfa5,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#saudacao{color:#8fd8c6;margin:0 0 22px}
-#casa-busca{display:flex;gap:6px;max-width:620px;margin:0 auto;background:#fff;border-radius:999px;padding:5px 5px 5px 18px;align-items:center}
-#casa-campo{flex:1;min-width:0;border:0;outline:0;font-size:16px;color:#06302a;background:none}
+#casa{overflow-y:auto;background:radial-gradient(900px 520px at 50% -10%,#d8fff0,#ffffff 68%);text-align:center;padding:30px 16px 50px}
+#casa>img{width:168px;height:168px;animation:flutuar 4s ease-in-out infinite}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#casa h1{margin:-14px 0 2px;font-size:clamp(2.6rem,11vw,4.6rem);font-weight:900;letter-spacing:.08em;line-height:1;background:linear-gradient(90deg,#00c853 2%,#00bfa5 52%,#00e5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(0,229,255,.35))}
+#saudacao{color:#5b8a80;margin:6px 0 24px}
+#casa-busca{display:flex;gap:6px;max-width:620px;margin:0 auto;background:#fff;border:2px solid #b9f4e2;border-radius:999px;padding:5px 5px 5px 18px;align-items:center;box-shadow:0 10px 30px rgba(0,191,165,.16)}
+#casa-campo{flex:1;min-width:0;border:0;outline:0;font-size:16px;color:#123c35;background:none}
 #casa-busca button{background:#00897b;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700}
 #atalhos{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:680px;margin:30px auto 0}
-.atalho{background:none;border:0;color:#d8fff2;width:76px;font-size:12.5px}
-.atalho .bolha{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#0a332c;border:1px solid #14665a;font-size:24px}
-#casa-favoritos{max-width:680px;margin:26px auto 0;text-align:left}
-#casa-favoritos h2{font-size:14px;color:#5ff5d2;letter-spacing:.1em}
-.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#07271f;color:#e6fff6;border:1px solid #0d4f45;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
-.item small{display:block;color:#8fd8c6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
-.item .tirar{margin-left:auto;background:none;border:0;color:#8fd8c6;font-size:16px}
-#painel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:#052019;border-left:1px solid #14665a;z-index:40;padding:14px;overflow-y:auto}
-#painel h2{margin:4px 0 12px;font-size:16px;color:#5ff5d2}
-#menu{position:fixed;top:96px;right:10px;background:#07271f;border:1px solid #14665a;border-radius:14px;z-index:50;padding:6px;min-width:230px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#e6fff6;padding:11px 12px;border-radius:9px;font-size:14.5px}
-#menu button:hover{background:#0a332c}
-#menu hr{border:0;border-top:1px solid #0d4f45;margin:5px 4px}
-@media(max-width:560px){#logo span{display:none}.icone-btn{width:34px;height:34px}}
+.atalho{background:none;border:0;color:#2c4a44;width:76px;font-size:12.5px}
+.atalho .bolha{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;background:#fff;border:1px solid #b9f4e2;font-size:24px;box-shadow:0 6px 16px rgba(0,191,165,.14)}
+#casa h2{font-size:13px;color:#00a98f;letter-spacing:.22em;margin:34px 0 12px}
+#destinos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:760px;margin:0 auto;text-align:left}
+.destino-card{background:#fff;border:1px solid #c9f2e2;border-radius:18px;padding:16px;text-align:left;color:#123c35;box-shadow:0 6px 18px rgba(0,191,165,.10)}
+.destino-card .emoji{font-size:26px}
+.destino-card strong{display:block;color:#00796b;margin:8px 0 4px;font-size:15px}
+.destino-card small{color:#5b8a80;line-height:1.45;display:block}
+.destino-card span.end{display:block;margin-top:8px;font-size:11.5px;color:#00a98f}
+#casa-favoritos{max-width:680px;margin:10px auto 0;text-align:left}
+.item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;color:#123c35;border:1px solid #c9f2e2;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
+.item small{display:block;color:#5b8a80;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
+.item .tirar{margin-left:auto;background:none;border:0;color:#5b8a80;font-size:16px}
+#destino{overflow-y:auto;background:#fff;padding:34px 18px 60px}
+#destino .miolo{max-width:720px;margin:0 auto}
+#destino .emoji{font-size:54px}
+#destino h1{color:#00796b;font-size:clamp(2rem,8vw,3rem);margin:8px 0 4px}
+#destino .end{color:#00a98f;font-weight:700}
+#destino p{color:#2c4a44;line-height:1.75;font-size:16px}
+.fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.fato{background:#f2fbf8;border:1px solid #b9f4e2;border-radius:16px;padding:14px}
+.fato small{display:block;color:#5b8a80;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.fato strong{color:#00796b;font-size:17px}
+#painel{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);background:#fff;border-left:1px solid #b9f4e2;z-index:40;padding:14px;overflow-y:auto;box-shadow:-14px 0 40px rgba(0,105,92,.14)}
+#painel h2{margin:4px 0 12px;font-size:16px;color:#00796b}
+#menu{position:fixed;top:118px;right:10px;background:#fff;border:1px solid #b9f4e2;border-radius:14px;z-index:50;padding:6px;min-width:230px;box-shadow:0 14px 40px rgba(0,105,92,.18)}
+#menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#123c35;padding:11px 12px;border-radius:9px;font-size:14.5px}
+#menu button:hover{background:#eafff5}
+#menu hr{border:0;border-top:1px solid #d7f5e8;margin:5px 4px}
+@media(max-width:560px){#logo span{display:none}.icone-btn{width:34px;height:34px}#casa>img{width:132px;height:132px}}
+
 </style>
 </head>
 <body>
@@ -70,13 +92,14 @@ button{font-family:inherit;cursor:pointer}
     <div id="endereco-caixa">
       <span id="cadeado">🔒</span>
       <input id="endereco" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="Pesquise ou digite um endereço — ex.: youtube.com" aria-label="Barra de endereço e pesquisa">
+             placeholder="Pesquise no K-OSMOS ou digite um endereço" aria-label="Barra de endereço e pesquisa">
       <button id="estrela" class="mini-btn" title="Salvar nos favoritos" aria-label="Salvar nos favoritos">☆</button>
     </div>
     <button id="baixar" class="icone-btn" title="Baixar o arquivo desta página" aria-label="Baixar esta página">⬇</button>
     <button id="externo" class="icone-btn" title="Abrir fora do K-OSMOS" aria-label="Abrir fora">↗</button>
     <button id="menu-btn" class="icone-btn" title="Menu" aria-label="Menu">⋮</button>
   </div>
+  <div id="favoritos-barra"></div>
   <div id="status" role="status"></div>
 </header>
 
@@ -91,8 +114,11 @@ button{font-family:inherit;cursor:pointer}
       <button type="submit">Ir</button>
     </form>
     <div id="atalhos"></div>
+    <h2>DESTINOS DO K-OSMOS</h2>
+    <div id="destinos"></div>
     <div id="casa-favoritos"></div>
   </section>
+  <section id="destino" hidden><div class="miolo" id="destino-miolo"></div></section>
   <section id="quadros" aria-label="Páginas abertas"></section>
 </main>
 
@@ -129,9 +155,21 @@ var historico=ler("historico",[]);
 var buscador=ler("buscador","bing");
 var guias=[],ativa=null,seq=0;
 
+var DESTINOS=[
+{id:"aurora",titulo:"Aurora Boreal",endereco:"aurora-boreal.kosmos",emoji:"✨",resumo:"Cortinas de luz verde e turquesa dançando sobre os polos da Terra.",fatos:[["Altitude","90 a 300 km"],["Cor mais comum","Verde do oxigênio"],["Melhor época","Setembro a março"]]},
+{id:"via-lactea",titulo:"Via Láctea",endereco:"via-lactea.kosmos",emoji:"🌀",resumo:"Nossa galáxia espiral: centenas de bilhões de estrelas em um disco de luz.",fatos:[["Diâmetro","≈ 100 mil anos-luz"],["Estrelas","100 a 400 bilhões"],["Idade","≈ 13,6 bilhões de anos"]]},
+{id:"nebulosas",titulo:"Nebulosas",endereco:"nebulosas.kosmos",emoji:"⭐",resumo:"Berçários de estrelas: nuvens de gás e poeira brilhando em cores neon.",fatos:[["Famosa","Nebulosa de Órion"],["Distância de Órion","≈ 1.344 anos-luz"],["Composição","Hidrogênio e hélio"]]},
+{id:"sistema-solar",titulo:"Sistema Solar",endereco:"sistema-solar.kosmos",emoji:"☀️",resumo:"Oito planetas, cinturões de asteroides e cometas ao redor do Sol.",fatos:[["Planetas","8"],["Idade","≈ 4,6 bilhões de anos"],["Maior planeta","Júpiter"]]},
+{id:"buracos-negros",titulo:"Buracos Negros",endereco:"buracos-negros.kosmos",emoji:"🌑",resumo:"Gravidade tão intensa que nem a luz escapa — e discos de gás incandescente.",fatos:[["Primeira foto","M87*, em 2019"],["Massa de M87*","6,5 bilhões de sóis"],["Limite","Horizonte de eventos"]]},
+{id:"exoplanetas",titulo:"Exoplanetas",endereco:"exoplanetas.kosmos",emoji:"🌍",resumo:"Milhares de mundos ao redor de outras estrelas — alguns parecidos com a Terra.",fatos:[["Confirmados","Mais de 5.500"],["Primeiro (1995)","51 Pegasi b"],["Sistema famoso","TRAPPIST-1, 7 planetas"]]},
+{id:"telescopios",titulo:"Telescópios Espaciais",endereco:"telescopios.kosmos",emoji:"🛰️",resumo:"Hubble, James Webb e os olhos da humanidade acima da atmosfera.",fatos:[["Hubble","Em órbita desde 1990"],["James Webb","Espelho de 6,5 m"],["Webb orbita","Ponto L2, a 1,5 mi km"]]},
+{id:"missoes",titulo:"Missões Espaciais",endereco:"missoes.kosmos",emoji:"🚀",resumo:"Da Lua a Marte: as viagens que levaram a humanidade para fora da Terra.",fatos:[["Primeiro na Lua","Apollo 11, 1969"],["Sonda mais distante","Voyager 1"],["Próximo passo","Programa Artemis"]]}
+];
+function destinoDe(url){return DESTINOS.find(function(d){return url==="k-osmos://"+d.id})}
 function status(t){$("status").textContent=t||""}
 function tituloDe(url){
   if(url===INICIO)return "Nova guia";
+  var d=destinoDe(url);if(d)return d.titulo;
   try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return url}
 }
 function ehEndereco(t){
@@ -144,6 +182,9 @@ function destino(texto){
   var t=String(texto||"").trim();
   if(!t)return INICIO;
   if(t===INICIO||t==="inicio"||t==="k-osmos://sobre")return INICIO;
+  var limpo=t.toLowerCase().replace(/^k-osmos:\/\//,"").replace(/\/$/,"");
+  var d=DESTINOS.find(function(x){return limpo===x.id||limpo===x.endereco||limpo===x.id+".kosmos"});
+  if(d)return "k-osmos://"+d.id;
   if(ehEndereco(t))return /^https?:\/\//i.test(t)?t:"https://"+t;
   var b=(window.KOSMOS_BUSCADORES||{})[buscador]||{url:"https://www.bing.com/search?q="};
   return b.url+encodeURIComponent(t);
@@ -162,9 +203,28 @@ async function mostrar(g){
   $("avancar").disabled=g.indice>=g.historico.length-1;
   atualizarEstrela();desenharGuias();desenharCasa();
   if(url===INICIO){
-    $("casa").style.display="block";$("quadros").style.display="none";status("");return;
+    $("casa").style.display="block";$("quadros").style.display="none";$("destino").hidden=true;status("");return;
   }
-  $("casa").style.display="none";$("quadros").style.display="block";
+  var dest=destinoDe(url);
+  if(dest){
+    $("casa").style.display="none";$("quadros").style.display="none";$("destino").hidden=false;
+    $("endereco").value=dest.endereco;$("cadeado").textContent="🪐";status("");
+    $("destino-miolo").innerHTML='<div class="emoji"></div><h1></h1><div class="end"></div><p></p><div class="fatos"></div>';
+    var m=$("destino-miolo");
+    m.querySelector(".emoji").textContent=dest.emoji;
+    m.querySelector("h1").textContent=dest.titulo;
+    m.querySelector(".end").textContent=dest.endereco;
+    m.querySelector("p").textContent=dest.resumo;
+    var fc=m.querySelector(".fatos");
+    dest.fatos.forEach(function(f){
+      var div=document.createElement("div");div.className="fato";
+      var sm=document.createElement("small");sm.textContent=f[0];
+      var st=document.createElement("strong");st.textContent=f[1];
+      div.appendChild(sm);div.appendChild(st);fc.appendChild(div);
+    });
+    return;
+  }
+  $("casa").style.display="none";$("quadros").style.display="block";$("destino").hidden=true;
   document.querySelectorAll("#quadros iframe").forEach(function(f){f.style.display=f.dataset.guia===String(g.id)?"block":"none"});
   var f=quadroDe(g);
   status("Abrindo "+tituloDe(url)+"...");
@@ -241,6 +301,22 @@ function desenharCasa(){
     b.appendChild(document.createTextNode(a.nome));
     b.onclick=function(){navegar(a.endereco)};
     caixa.appendChild(b);
+  });
+  var barra=$("favoritos-barra");barra.innerHTML="";
+  DESTINOS.slice(0,6).forEach(function(d){
+    var c=document.createElement("button");c.className="chip";c.textContent=d.emoji+" "+d.titulo;
+    c.onclick=function(){navegar(d.endereco)};barra.appendChild(c);
+  });
+  var grade=$("destinos");grade.innerHTML="";
+  DESTINOS.forEach(function(d){
+    var card=document.createElement("button");card.className="destino-card";
+    card.innerHTML='<span class="emoji"></span><strong></strong><small></small><span class="end"></span>';
+    card.querySelector(".emoji").textContent=d.emoji;
+    card.querySelector("strong").textContent=d.titulo;
+    card.querySelector("small").textContent=d.resumo;
+    card.querySelector(".end").textContent=d.endereco;
+    card.onclick=function(){navegar(d.endereco)};
+    grade.appendChild(card);
   });
   var fav=$("casa-favoritos");fav.innerHTML="";
   if(favoritos.length){

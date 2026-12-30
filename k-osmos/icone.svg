@@ -10,11 +10,10 @@
       <stop offset="100%" stop-color="#00e676"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#03110f"/>
-  <circle cx="120" cy="96" r="7" fill="#b9f4e2"/>
-  <circle cx="408" cy="80" r="5" fill="#b9f4e2"/>
-  <circle cx="440" cy="400" r="7" fill="#b9f4e2"/>
-  <circle cx="84" cy="420" r="5" fill="#b9f4e2"/>
+  <circle cx="120" cy="96" r="7" fill="#00bfa5"/>
+  <circle cx="408" cy="80" r="5" fill="#00bfa5"/>
+  <circle cx="440" cy="400" r="7" fill="#00bfa5"/>
+  <circle cx="84" cy="420" r="5" fill="#00bfa5"/>
   <ellipse cx="256" cy="256" rx="205" ry="72" fill="none" stroke="url(#anel)" stroke-width="26"
            transform="rotate(-18 256 256)"/>
   <circle cx="256" cy="256" r="118" fill="url(#planeta)"/>
