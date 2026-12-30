@@ -449,7 +449,7 @@
   btn.textContent='Execuções'+(fila.length?' ('+fila.length+')':'');
   box.innerHTML='<b>Fila de execuções</b>'+(fila.length?fila.map(function(x){
    return '<div class="item '+(x.estado==='concluido'?'concluido':x.prioridade?'prioridade':'')+'">'
-   +(x.estado==='concluido'?'✓ Concluído — ':x.prioridade?'★ Na hora — ':'Executando — ')
+   +(x.estado==='concluido'?'✓ Concluído — ':x.prioridade?'PEDIDO DO K-RIADOR — ':'Executando — ')
    +String(x.texto).replace(/</g,'&lt;')+'</div>';
   }).join(''):'<div class="item">Nada na fila</div>');
  }
