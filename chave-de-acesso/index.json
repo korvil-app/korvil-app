@@ -1,0 +1,115 @@
+{
+  "funcao": "chave de acesso K-O.D + K-ONECTOR",
+  "comando": "K- conteúdo -K",
+  "permissao": {
+    "dono": "Sistema (Criador do KORVIL)",
+    "regra": "Falar direto já é permitir. Permissão permanente registrada em 2026-12-31: uma única permissão para tudo dentro do KORVIL, sem pedir aceitação de novo.",
+    "alcance": "interno KORVIL: reconhecer, chamar a dona, executar, criar, guardar pesos e sincronizar",
+    "limite": "serviços externos exigem a chave deles salva no aparelho; nenhum segredo neste código"
+  },
+  "offline": "principal; fila sincroniza sozinha quando a internet volta",
+  "donas": [
+    {
+      "ia": "K-ALMA",
+      "repo": "korvil-app/kalma",
+      "funcao": "saúde, beleza e bem-estar",
+      "destinoExtracao": "korvil-app/kalma/chave-de-acesso/"
+    },
+    {
+      "ia": "K-AFORTUNADO",
+      "repo": "korvil-app/kafortunado",
+      "funcao": "dinheiro, planos e vendas",
+      "destinoExtracao": "korvil-app/kafortunado/chave-de-acesso/"
+    },
+    {
+      "ia": "K-TP",
+      "repo": "korvil-app/ktp",
+      "funcao": "Projeto Transformação e treino",
+      "destinoExtracao": "korvil-app/ktp/chave-de-acesso/"
+    },
+    {
+      "ia": "SISTEMA K",
+      "repo": "korvil-app/sistemak",
+      "funcao": "tecnologia e acessibilidade",
+      "destinoExtracao": "korvil-app/sistemak/chave-de-acesso/"
+    },
+    {
+      "ia": "K.L",
+      "repo": "korvil-app/kl",
+      "funcao": "loja",
+      "destinoExtracao": "korvil-app/kl/chave-de-acesso/"
+    },
+    {
+      "ia": "K-OMFOME",
+      "repo": "korvil-app/komfome",
+      "funcao": "comida e pedidos",
+      "destinoExtracao": "korvil-app/komfome/chave-de-acesso/"
+    },
+    {
+      "ia": "K-A.I (Kai)",
+      "repo": "korvil-app/kai",
+      "funcao": "IA geral do dono, puxa as outras",
+      "destinoExtracao": "korvil-app/kai/chave-de-acesso/"
+    },
+    {
+      "ia": "K-B.D",
+      "repo": "korvil-app/kbd",
+      "funcao": "dados, memória e busca",
+      "destinoExtracao": "korvil-app/kbd/chave-de-acesso/"
+    },
+    {
+      "ia": "K-O.R",
+      "repo": "korvil-app/kor",
+      "funcao": "visão, câmeras e gestos",
+      "destinoExtracao": "korvil-app/kor/chave-de-acesso/"
+    },
+    {
+      "ia": "Alfa",
+      "repo": "korvil-app/alfa",
+      "funcao": "cérebro, pesos e fonte",
+      "destinoExtracao": "korvil-app/alfa/chave-de-acesso/"
+    },
+    {
+      "ia": "Forja",
+      "repo": "korvil-app/forja",
+      "funcao": "criar, converter e motor universal",
+      "destinoExtracao": "korvil-app/forja/chave-de-acesso/"
+    },
+    {
+      "ia": "S.O.K.",
+      "repo": "korvil-app/sok",
+      "funcao": "sistema operacional e fluxo",
+      "destinoExtracao": "korvil-app/sok/chave-de-acesso/"
+    },
+    {
+      "ia": "Ômega",
+      "repo": "korvil-app/omega",
+      "funcao": "execução e finalização",
+      "destinoExtracao": "korvil-app/omega/chave-de-acesso/"
+    },
+    {
+      "ia": "K-ONVERSA",
+      "repo": "korvil-app/konversa",
+      "funcao": "voz de todas e anúncios",
+      "destinoExtracao": "korvil-app/konversa/chave-de-acesso/"
+    },
+    {
+      "ia": "K-EDITOR",
+      "repo": "korvil-app/keditor",
+      "funcao": "imagem, vídeo e edição",
+      "destinoExtracao": "korvil-app/keditor/chave-de-acesso/"
+    },
+    {
+      "ia": "K-LONE",
+      "repo": "korvil-app/klone",
+      "funcao": "ouvido de todas e clonagem",
+      "destinoExtracao": "korvil-app/klone/chave-de-acesso/"
+    },
+    {
+      "ia": "K-O.D",
+      "repo": "korvil-app/kod",
+      "funcao": "linguagem híbrida e K-ONECTOR (camada de código)",
+      "destinoExtracao": "korvil-app/kod/chave-de-acesso/"
+    }
+  ]
+}
