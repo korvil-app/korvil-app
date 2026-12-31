@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v227</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v228</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;font-weight:700;overflow:hidden}
 .borda{position:fixed;background:#00cfff;box-shadow:0 0 14px #00cfff;z-index:50;pointer-events:none}.bt{top:0;left:0;right:0;height:3px}.be{left:0;top:0;bottom:0;width:3px}.bd{right:0;top:0;bottom:0;width:3px}.bb{bottom:0;left:0;right:0;height:3px}
 .seta{position:fixed;z-index:80;width:44px;height:44px;border-radius:50%;border:2px solid #00cfff;background:#00121c;color:#fff;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #00cfff}
@@ -11,9 +11,9 @@
 .logo b{position:absolute;bottom:-9px;right:-12px;background:#0077ff;border-radius:12px;padding:2px 8px;font-size:13px}
 .nome{font-size:25px;letter-spacing:1px}.sub{margin:12px 0 4px}.exec{margin:18px 0;line-height:1.5;cursor:pointer;color:#fff}.exec.sel{outline:1px solid #00cfff;border-radius:10px;padding:6px}
 .kriador{color:#2196ff}.logos{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 8px}
-.ia{text-align:center;min-width:62px;cursor:pointer;font-size:12px}.ia i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 12px var(--c);font-style:normal;margin:0 auto 5px;background:#04101e;font-size:13px}
+.ia{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center;min-width:62px;cursor:pointer;font-size:12px}.ia i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 12px var(--c);font-style:normal;margin:0 auto 5px;background:#04101e;font-size:13px}
 #menu{position:fixed;left:-300px;top:0;bottom:0;width:272px;background:rgba(3,10,22,.98);border-right:2px solid #00cfff;z-index:65;transition:left .35s;padding:64px 16px 20px;overflow:auto}
-#menu.aberto{left:0}#menu div{padding:13px 4px;border-bottom:1px solid #12384a;cursor:pointer;color:#fff}
+#menu.aberto{left:0}#menu div{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:13px 4px;border-bottom:1px solid #12384a;cursor:pointer;color:#fff}
 #menu button{width:100%;margin-top:12px;background:#00121c;color:#fff;border:1px solid #00cfff;border-radius:10px;padding:11px;font-weight:700}
 #teclado{position:fixed;inset:0;background:#000;z-index:90;display:none}#teclado.aberto{display:block}#teclado iframe{width:100%;height:100%;border:0}#tecTopo{position:fixed;top:8px;right:8px;z-index:95;display:none;gap:8px}#tecTopo.aberto{display:flex}#tecTopo button{background:#00121c;color:#fff;border:2px solid #00cfff;border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:0 0 12px #00cfff}#permMsg{position:fixed;left:10px;right:10px;bottom:12px;z-index:96;background:rgba(3,10,22,.97);border:2px solid #00cfff;border-radius:16px;padding:14px;display:none}#permMsg.aberto{display:block}#permMsg button{background:#00121c;color:#fff;border:1px solid #00cfff;border-radius:10px;padding:11px;margin:8px 6px 0 0;font-weight:700}
 #iaTela{position:fixed;inset:0;background:#000;z-index:88;display:none}#iaTela.aberto{display:block}#iaTela iframe{width:100%;height:100%;border:0}
@@ -24,9 +24,6 @@
 #cfg .caixa{max-width:560px;margin:4vh auto;background:rgba(3,10,22,.98);border:2px solid var(--c);border-radius:22px;padding:22px;box-shadow:0 0 24px var(--c)}
 #cfg .grande{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--c);box-shadow:0 0 18px var(--c);background:#04101e;font-size:18px;margin:0 auto 12px}
 #cfg h2{text-align:center;margin:6px 0}#cfg p{line-height:1.5;font-weight:400}#cfg button{width:100%;background:#00121c;color:#fff;border:2px solid var(--c);border-radius:12px;padding:13px;margin-top:10px;font-weight:700;font-size:16px}
-#atalhos{position:fixed;left:12px;right:12px;bottom:16px;z-index:75;display:flex;gap:10px;justify-content:center}
-#atalhos button{background:#00121c;color:#fff;border:2px solid #00cfff;border-radius:16px;padding:16px 20px;font-weight:700;font-size:17px;box-shadow:0 0 16px #00cfff;cursor:pointer}
-#btnTeclado{flex:1;max-width:340px}
 #render{position:fixed;inset:0;background:#000;z-index:55;display:none}#render.aberto{display:block}#cv{width:100%;height:100%;display:block}
 </style></head><body>
 <div class="borda bt"></div><div class="borda be"></div><div class="borda bd"></div><div class="borda bb"></div>
@@ -34,7 +31,6 @@
 <button class="seta" id="sEsq" aria-label="Menu">‹</button>
 <button class="seta" id="sDir" aria-label="Renderização">›</button>
 <div id="bola">K-A.I</div>
-<div id="atalhos"><button id="btnMenu">☰ IAs</button><button id="btnTeclado">⌨ Ativar teclado</button></div>
 <section id="widget"><div class="cab"><div class="logo" id="logo">ESC<b id="pct">0%</b></div><div class="nome">ESCRITUARIO</div></div>
 <p class="sub">Executando agora · evolução da hora atual</p>
 <p class="sub"><span id="qtd"></span> avanços nesta hora, <span class="kriador">K-RIADOR</span>:</p>
@@ -42,7 +38,7 @@
 <nav id="menu"></nav>
 <main id="render"><canvas id="cv"></canvas></main>
 <main id="teclado"><iframe id="tecFrame" title="Teclado Holográfico KORVIL" allow="camera; microphone; display-capture; autoplay; clipboard-read; clipboard-write"></iframe></main>
-<div id="tecTopo"><button id="tecConfig">⚙ Config</button><button id="tecBloqueio">🔒 Bloqueio de tela</button><button id="tecPerm">Ativar tudo</button><button id="tecFechar">✕ Fechar</button></div>
+<div id="tecTopo"><button id="tecFechar">✕ Fechar</button></div>
 <div id="permMsg"></div>
 <main id="iaTela"><iframe id="iaFrame" title="Tela inicial da IA" allow="camera; microphone; display-capture; autoplay; clipboard-read; clipboard-write"></iframe></main>
 <div id="iaTopo"><div class="mini" id="iaMini"></div><b id="iaNome"></b><button id="iaCfg">⚙ Configurações</button><button id="iaFechar">✕ Fechar</button></div>
@@ -62,18 +58,15 @@ function desenha(){
  $("qtd").textContent=execs.length;
  $("lista").innerHTML=execs.map(e=>'<div class="exec'+(e[2]===sel?' sel':'')+'" data-ia="'+e[2]+'">'+e[0]+" — "+e[1]+"</div>").join("");
  $("logos").innerHTML=IAS.map((n,i)=>'<div class="ia" data-ia="'+n+'" style="--c:'+CORES[i]+'"><i>'+n.replace("K-","K").slice(0,4)+"</i>"+pctIA(i)+"%<br>"+n+"</div>").join("");
- $("menu").innerHTML='<button id="menuTeclado">⌨ Ativar teclado holográfico</button>'+IAS.map((n,i)=>'<div data-ia="'+n+'">'+n+" — "+pctIA(i)+"%</div>").join("")+'<button id="baixar">Baixar completo</button><button id="copiar">Copiar código completo</button>';
+ $("menu").innerHTML=IAS.map((n,i)=>'<div data-ia="'+n+'">'+n+" — "+pctIA(i)+"%</div>").join("")+'<button id="baixar">Baixar completo</button><button id="copiar">Copiar código completo</button>';
  const t=total();$("pct").textContent=t+"%";$("logo").style.setProperty("--p",t);
  document.querySelectorAll("[data-ia]").forEach(el=>el.onclick=()=>{if(el._abriuCfg){el._abriuCfg=false;return}sel=el.dataset.ia;$("bola").textContent=sel.slice(0,6);if(el.closest("#menu,#logos"))abrirIA(sel);else desenha()});
- $("menuTeclado").onclick=()=>abrirTeclado();
- $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v227.html";a.click()};
+ $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v228.html";a.click()};
  $("copiar").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);
 }
 $("sCima").onclick=()=>$("widget").classList.toggle("aberto");
 $("sEsq").onclick=()=>{if($("render").classList.contains("aberto"))$("render").classList.remove("aberto");else $("menu").classList.toggle("aberto")};
 $("sDir").onclick=()=>{$("widget").classList.remove("aberto");$("menu").classList.remove("aberto");$("render").classList.add("aberto");renderiza()};
-$("btnTeclado").onclick=()=>abrirTeclado();
-$("btnMenu").onclick=()=>$("menu").classList.toggle("aberto");
 $("bola").onclick=()=>$("widget").classList.toggle("aberto");
 let drag=null;const bola=$("bola");
 bola.addEventListener("pointerdown",e=>{drag={x:e.clientX-bola.offsetLeft,y:e.clientY-bola.offsetTop};bola.setPointerCapture(e.pointerId)});
@@ -115,15 +108,11 @@ function fecharTeclado(){
  if(tecWake){tecWake.release().catch(()=>{});tecWake=null}
 }
 $("tecFechar").onclick=fecharTeclado;
-// v225: um botão só ativa tudo de uma vez (web + cascata nativa do casco).
-$("tecPerm").onclick=()=>{pedirPermissoes();try{window.KorvilApp&&KorvilApp.ativarTudoMestre&&KorvilApp.ativarTudoMestre()}catch(e){}};
 // v225: tela nativa Segurança e privacidade > Bloqueio de tela (moto g15),
 // pela ponte do casco já instalado; teclado só na tela de bloqueio,
 // sem mudar o teclado dos outros lugares.
 function abrirBloqueio(){try{if(window.KorvilApp&&KorvilApp.abrirAreaNativa){KorvilApp.abrirAreaNativa("K-ARA");return}}catch(e){}
  const m=$("permMsg");m.innerHTML="<b>Bloqueio de tela:</b> Configurações &gt; Segurança e privacidade &gt; Bloqueio de tela. Escolhe lá a função do teclado só na tela de bloqueio."+'<br><button id="permOk">Entendi</button>';m.classList.add("aberto");$("permOk").onclick=()=>m.classList.remove("aberto")}
-$("tecBloqueio").onclick=abrirBloqueio;
-$("tecConfig").onclick=()=>abrirConfig("SISTEMA K");
 // v226: clicar uma vez = index/tela inicial da IA; clicar e segurar = CONFIGURAÇÕES originais dela.
 const REPOS={"KORVIL":"korvil-app/","K-ALMA":"kalma/","K-AFORTUNADO":"kafortunado/","K-TP":"ktp/","SISTEMA K":"sistemak/","GENESIS":"genesis/","K-O.D":"kod/","K-ONECTOR":"kod/konector/","ESTRUTUARIO":"alfa/estrutuario/","K-UANTUS":"kuantus/","S.O.K":"sok/","ALFA":"alfa/","K-LONE":"klone/","K-O.R":"kor/","K-B.D":"kbd/","K-ONVERSA":"konversa/","ARMAGEDOM":"armageddon/","FORJA":"forja/","K-OMFOME":"komfome/","K-A.I":"kai/","K-EDITOR":"keditor/","ESCRITUARIO":"alfa/estrutuario/escrituario/","APOCALIPSE":"apocalipse/","OMEGA":"omega/","K.L":"kloja/","K-ARA":"sok/fluxo/"};
 const FUNCAO={"KORVIL":"projeto total — permissões totais do app","K-ALMA":"saúde e beleza","K-AFORTUNADO":"finanças e empreendedorismo","K-TP":"treinamento personalizado","SISTEMA K":"tecnologia e acessibilidade — teclado holográfico e mouse, só na tela de bloqueio","GENESIS":"origem e prompts","K-O.D":"linguagem e código K","K-ONECTOR":"conexões","ESTRUTUARIO":"laboratório de criação","K-UANTUS":"fluxo e energia do sistema","S.O.K":"sistema operacional — sobrepor a outros apps e acessibilidade","ALFA":"fonte e cérebro","K-LONE":"clone — sobrepor a outros apps","K-O.R":"câmera, mão e gesto de ativação","K-B.D":"lógica e dados","K-ONVERSA":"voz, conversa e notificações","ARMAGEDOM":"proteção do sistema","FORJA":"construção de ferramentas","K-OMFOME":"comida e delivery","K-A.I":"Kai, assistente geral — microfone, sobrepor a outros apps e acessibilidade","K-EDITOR":"imagem e vídeo — câmera e fotos","ESCRITUARIO":"registro e execução","APOCALIPSE":"encerramento e limpeza","OMEGA":"execução e conclusão","K.L":"loja e vendas","K-ARA":"perfil e presença"};
@@ -141,13 +130,17 @@ function abrirIA(n){
 function fecharIA(){$("iaTela").classList.remove("aberto");$("iaTopo").classList.remove("aberto");$("iaFrame").src="about:blank"}
 $("iaFechar").onclick=fecharIA;
 $("iaCfg").onclick=()=>abrirConfig(sel);
+
+function syncSalvas(){try{return JSON.parse(localStorage.getItem("korvil_teclado_sync")||"[]")}catch(e){return[]}}
+function mostrarSync(){const el=$("cfgSyncLista");if(!el)return;const l=syncSalvas();el.innerHTML=l.length?l.map(x=>"<p>• "+x+"</p>").join(""):"<p>Nenhuma sincronização salva ainda.</p>"}
+function salvarSync(){const l=syncSalvas();const nome="Este aparelho — "+new Date().toLocaleString("pt-BR");if(!l.includes(nome))l.push(nome);try{localStorage.setItem("korvil_teclado_sync",JSON.stringify(l))}catch(e){}mostrarSync()}
 function abrirConfig(n){
   sel=n;const c=corIA(n);$("cfg").style.setProperty("--c",c);
-  const extra = n==="SISTEMA K" ? '<button id="cfgTeclado">⌨ Abrir teclado holográfico</button><button id="cfgBloqueio">🔒 Tela nativa: Bloqueio de tela</button>' : "";
+  const extra = n==="SISTEMA K" ? '<p><b>Teclado holográfico:</b> função do SISTEMA K (tecnologia/acessibilidade), com o mouse. Só na tela de bloqueio do jeito configurado — não muda o teclado dos outros lugares.</p><button id="cfgTeclado">⌨ Abrir teclado holográfico</button><button id="cfgBloqueio">🔒 Bloqueio de tela</button><p><b>Sincronizações salvas:</b></p><div id="cfgSyncLista"></div><button id="cfgSyncSalvar">Salvar sincronização deste aparelho</button>' : "";
   $("cfgCaixa").innerHTML='<div class="grande">'+logoTxt(n)+'</div><h2>⚙ '+n+'</h2>'+
    '<p style="text-align:center">Configurações originais</p><p><b>Função:</b> '+(FUNCAO[n]||"")+'</p>'+
    '<p><b>Permissão nativa dela:</b> '+(PERM[n]||"notificações")+'. Ao aceitar, é esta logo que representa a '+n+' — além da logo KORVIL total do app.</p>'+extra+
-   '<button id="cfgPerm">Permitir — abrir tela nativa da '+n+'</button>'+
+   (n==="SISTEMA K"?"":'<button id="cfgPerm">Permitir — abrir tela nativa da '+n+'</button>')+
    '<button id="cfgTudo">Ativar tudo</button>'+
    '<button id="cfgInicio">Abrir tela inicial da '+n+'</button>'+
    '<button id="cfgFechar">✕ Fechar</button>';
@@ -155,8 +148,8 @@ function abrirConfig(n){
   $("cfgFechar").onclick=()=>$("cfg").classList.remove("aberto");
   $("cfgInicio").onclick=()=>{$("cfg").classList.remove("aberto");abrirIA(n)};
   $("cfgTudo").onclick=()=>{pedirPermissoes();try{window.KorvilApp&&KorvilApp.ativarTudoMestre&&KorvilApp.ativarTudoMestre()}catch(e){}};
-  $("cfgPerm").onclick=()=>permissaoNativa(n);
-  if(n==="SISTEMA K"){$("cfgTeclado").onclick=()=>{$("cfg").classList.remove("aberto");abrirTeclado()};$("cfgBloqueio").onclick=abrirBloqueio}
+  if($("cfgPerm"))$("cfgPerm").onclick=()=>permissaoNativa(n);
+  if(n==="SISTEMA K"){$("cfgTeclado").onclick=()=>{$("cfg").classList.remove("aberto");abrirTeclado()};$("cfgBloqueio").onclick=abrirBloqueio;mostrarSync();$("cfgSyncSalvar").onclick=salvarSync}
 }
 function permissaoNativa(n){
   // Ponte do casco já instalado abre direto a tela nativa certa, sem procurar.
@@ -169,11 +162,18 @@ function permissaoNativa(n){
 // Segurar qualquer IA (menu lateral, logos e topo) = configurações dela. Toque normal = tela inicial.
 document.addEventListener("pointerdown",e=>{
   const el=e.target.closest("[data-ia]"); if(!el)return;
-  el._segurou=setTimeout(()=>{el._abriuCfg=true;if(el.dataset.ia==="SISTEMA K")abrirTeclado();else abrirConfig(el.dataset.ia)},550);
+  el._x=e.clientX;el._y=e.clientY;el._abriuCfg=false;
+  clearTimeout(el._segurou);
+  el._segurou=setTimeout(()=>{el._abriuCfg=true;abrirConfig(el.dataset.ia)},550);
 });
-["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{
+document.addEventListener("pointermove",e=>{
+  const el=e.target.closest&&e.target.closest("[data-ia]");
+  if(el&&el._segurou&&Math.hypot(e.clientX-el._x,e.clientY-el._y)>12)clearTimeout(el._segurou);
+},true);
+["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,e=>{
   const el=e.target.closest&&e.target.closest("[data-ia]"); if(el&&el._segurou)clearTimeout(el._segurou);
 },true));
+document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-ia]"))e.preventDefault()});
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-ia]");
   if(el&&el._abriuCfg){el._abriuCfg=false;e.stopPropagation();e.preventDefault()}
