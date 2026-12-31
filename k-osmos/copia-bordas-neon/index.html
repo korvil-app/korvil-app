@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-OSMOS Cópia Bordas Neon — Navegador KORVIL</title>
 <meta name="theme-color" content="#eafff5">
-<meta name="k-osmos-versao" content="2026-12-30.4-copia-neon">
+<meta name="k-osmos-versao" content="2026-12-30.5-copia-neon">
 <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22K-OSMOS%20C%C3%B3pia%20Bordas%20Neon%22%2C%20%22short_name%22%3A%20%22K-OSMOS%20C%C3%B3pia%22%2C%20%22start_url%22%3A%20%22https%3A//korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/%22%2C%20%22scope%22%3A%20%22https%3A//korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f4fffa%22%2C%20%22theme_color%22%3A%20%22%23eafff5%22%7D">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22planeta%22%20cx%3D%2238%25%22%20cy%3D%2234%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ff5d2%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2300bfa5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300695c%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22anel%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e676%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22408%22%20cy%3D%2280%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22400%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2284%22%20cy%3D%22420%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22118%22%20fill%3D%22url%28%23planeta%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20stroke-dasharray%3D%22330%201000%22%20stroke-dashoffset%3D%22-120%22%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22428%22%20cy%3D%22168%22%20r%3D%2220%22%20fill%3D%22%2300e5ff%22/%3E%0A%3C/svg%3E%0A" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{height:100%}
@@ -127,6 +127,18 @@ button{font-family:inherit;cursor:pointer}
 #arquivo-acoes button{background:#fff;color:#00796b;border:1px solid #b9f4e2;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;min-height:36px}
 #arquivo-acoes button:hover{background:#e6fff4}
 @media(max-width:560px){#arquivo-acoes button{padding:6px 8px;font-size:11px;white-space:nowrap}#logo{display:none}.guia{width:110px;max-width:110px}}
+/* CÓPIA BORDAS NEON — celular: topo compacto, nada empilha nem empurra a inicial */
+@media(max-width:640px){
+#guias-linha{flex-wrap:wrap}
+#guias{flex:1 1 auto;min-width:0}
+#arquivo-acoes{flex:1 1 100%;margin:2px 0 6px;justify-content:flex-start!important;gap:4px;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#arquivo-acoes::-webkit-scrollbar{display:none}
+#arquivo-acoes button{padding:5px 9px!important;font-size:11px!important;min-height:30px!important;flex:none;white-space:nowrap}
+#casa{padding:14px 14px 44px}
+#casa>img{width:104px;height:104px}
+#casa h1{font-size:2.4rem}
+#status{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -419,7 +431,7 @@ try{
    original, nem pra fora — versão nova só vira aviso nesta página.
    Configurações, guias e cofre ficam: nada é apagado.
    Sem rede ou já atualizado: segue normal, sem travar a abertura. */
-var VERSAO_ATUAL="2026-12-30.4-copia-neon"; /* copia separada: nunca sai pro index original */
+var VERSAO_ATUAL="2026-12-30.5-copia-neon"; /* copia separada: nunca sai pro index original */
 var FONTE_OFICIAL="https://korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/"; /* a copia so se compara com ela mesma */
 window.KOSMOS_VERSAO=VERSAO_ATUAL;
 function sessao(chave,valor){
@@ -429,20 +441,35 @@ function sessao(chave,valor){
   }catch(e){return null}
 }
 async function limparCacheVelho(){
+  /* Só no endereço real da cópia (Pages): fora dele não toca em nada. */
+  if(location.hostname!=="korvil-app.github.io")return;
   try{
     if(window.caches&&caches.keys){
       var nomes=await caches.keys();
-      await Promise.all(nomes.filter(function(n){return /copia-bordas-neon/i.test(n)})
+      await Promise.all(nomes.filter(function(n){return /copia-bordas-neon|k-osmos/i.test(n)})
         .map(function(n){return caches.delete(n)}));
     }
   }catch(e){}
   try{
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
-      var regs=await navigator.serviceWorker.getRegistrations();
-      regs.forEach(function(r){
-        if(!r.scope||r.scope.indexOf("copia-bordas-neon")===-1)return; /* SW do original: nao toca */
-        try{r.update()}catch(e){}
-        try{if(r.waiting)r.waiting.postMessage({type:"SKIP_WAITING"})}catch(e){}});
+    var sw=null;try{sw=navigator.serviceWorker}catch(e){sw=null}
+    if(sw&&sw.getRegistrations){
+      var regs=await sw.getRegistrations(),desregistrou=false;
+      for(var i=0;i<regs.length;i++){
+        var r=regs[i],escopo=r.scope||"";
+        /* Desregistra só SW da própria cópia ou do escopo pai k-osmos/
+           que prende a cópia servindo versão velha/original. O original
+           não quebra: ao abrir ele, registra de novo se precisar.
+           Cofre/configurações (localStorage) não são tocados. */
+        if(escopo.indexOf("copia-bordas-neon")>-1||/\/k-osmos\/$/.test(escopo)){
+          try{if(await r.unregister())desregistrou=true}catch(e){}
+        }
+      }
+      /* Se um SW velho controlava esta página, recarrega UMA vez pra
+         carregar a cópia fresca do servidor (sem sair da cópia). */
+      if(desregistrou&&sw.controller&&sessao("k-osmos-copia-sw-limpo")!=="1"){
+        sessao("k-osmos-copia-sw-limpo","1");
+        location.reload();
+      }
     }
   }catch(e){}
 }
@@ -473,6 +500,7 @@ async function verificarAtualizacao(){
   }catch(e){/* sem rede/fonte fora do ar: abre a instalada, sem quebrar */}
   finally{verificandoAtualizacao=false}
 }
+setTimeout(limparCacheVelho,800); /* solta a cópia de cache/SW velho logo ao abrir */
 setTimeout(verificarAtualizacao,1200);
 window.addEventListener("online",function(){setTimeout(verificarAtualizacao,600)});
 window.__kosmosPuterGuard={
