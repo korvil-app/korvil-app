@@ -1,0 +1,101 @@
+[
+ {
+  "dona": "Alfa",
+  "repo_destino": "korvil-app/alfa",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/alfa/",
+  "extrair_para": "korvil-app/alfa/ (mesmos caminhos relativos)",
+  "arquivos_texto": 3,
+  "binarios_no_zip_local": 19,
+  "commit_ja_postado_na_dona": "474ae00239753eaa1e08c9dcaae32c5767a90672"
+ },
+ {
+  "dona": "K-AFORTUNADO",
+  "repo_destino": "korvil-app/kafortunado",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kafortunado/",
+  "extrair_para": "korvil-app/kafortunado/ (mesmos caminhos relativos)",
+  "arquivos_texto": 3,
+  "binarios_no_zip_local": 3,
+  "commit_ja_postado_na_dona": "721a621060c23ee0d218694cacc4213b1e8c51be"
+ },
+ {
+  "dona": "K-A.I/Kai",
+  "repo_destino": "korvil-app/kai",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kai/",
+  "extrair_para": "korvil-app/kai/ (mesmos caminhos relativos)",
+  "arquivos_texto": 6,
+  "binarios_no_zip_local": 44,
+  "commit_ja_postado_na_dona": "a0f285501f0ae093643e4feba45a8408f9d4cdf3"
+ },
+ {
+  "dona": "K-ALMA",
+  "repo_destino": "korvil-app/kalma",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kalma/",
+  "extrair_para": "korvil-app/kalma/ (mesmos caminhos relativos)",
+  "arquivos_texto": 8,
+  "binarios_no_zip_local": 3,
+  "commit_ja_postado_na_dona": "7f690be5e4f3842cbc7df2360fd5f46ae42f4115"
+ },
+ {
+  "dona": "K-B.D",
+  "repo_destino": "korvil-app/kbd",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kbd/",
+  "extrair_para": "korvil-app/kbd/ (mesmos caminhos relativos)",
+  "arquivos_texto": 6,
+  "binarios_no_zip_local": 0,
+  "commit_ja_postado_na_dona": "59704935d8294e7d438fdbf90c4c45f0d033386f"
+ },
+ {
+  "dona": "K.L",
+  "repo_destino": "korvil-app/kl",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kl/",
+  "extrair_para": "korvil-app/kl/ (mesmos caminhos relativos)",
+  "arquivos_texto": 6,
+  "binarios_no_zip_local": 1,
+  "commit_ja_postado_na_dona": "aa1a589d4b4a38d4ae3867a4f8d29e9c94087fd2"
+ },
+ {
+  "dona": "K-LONE",
+  "repo_destino": "korvil-app/klone",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/klone/",
+  "extrair_para": "korvil-app/klone/ (mesmos caminhos relativos)",
+  "arquivos_texto": 3,
+  "binarios_no_zip_local": 1,
+  "commit_ja_postado_na_dona": "f3d7ab674ccf71c31c5207990f1a5ea97ad94091"
+ },
+ {
+  "dona": "K-O.R",
+  "repo_destino": "korvil-app/kor",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/kor/",
+  "extrair_para": "korvil-app/kor/ (mesmos caminhos relativos)",
+  "arquivos_texto": 6,
+  "binarios_no_zip_local": 0,
+  "commit_ja_postado_na_dona": "ed2c25f81da3b47ba926200f718d5204f6ac3ac8"
+ },
+ {
+  "dona": "Omega",
+  "repo_destino": "korvil-app/omega",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/omega/",
+  "extrair_para": "korvil-app/omega/ (mesmos caminhos relativos)",
+  "arquivos_texto": 4,
+  "binarios_no_zip_local": 1,
+  "commit_ja_postado_na_dona": "5bb19804ab6a8769600ea8325914db1d705dd035"
+ },
+ {
+  "dona": "SISTEMA K",
+  "repo_destino": "korvil-app/sistemak",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/sistemak/",
+  "extrair_para": "korvil-app/sistemak/ (mesmos caminhos relativos)",
+  "arquivos_texto": 20,
+  "binarios_no_zip_local": 8,
+  "commit_ja_postado_na_dona": "572d188a6caac4b60bc1f8f92cc7ec9d356ded4b"
+ },
+ {
+  "dona": "S.O.K.",
+  "repo_destino": "korvil-app/sok",
+  "pasta_neste_pacote": "importacao-originais-2026-12-31/sok/",
+  "extrair_para": "korvil-app/sok/ (mesmos caminhos relativos)",
+  "arquivos_texto": 27,
+  "binarios_no_zip_local": 3,
+  "commit_ja_postado_na_dona": "2435f4490d4e79a9906623f5eb7d68481185528f"
+ }
+]

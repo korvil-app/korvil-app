@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-B.D — Clientes e dados (offline)</title>
+<link rel="stylesheet" href="clientes-dados/estilo.css"></head>
+<body>
+<header><h1>K<b>-</b>B.D</h1><div class="sub">Clientes e dados · funciona offline, salvo neste aparelho · sem conta, sem API</div></header>
+<main>
+<section class="card"><h2>Cadastrar cliente</h2>
+<form id="form" onsubmit="return false"><div class="grid">
+<div><label>Nome *</label><input id="nome" autocomplete="off"></div>
+<div><label>Contato (telefone ou e-mail)</label><input id="contato" autocomplete="off"></div>
+<div><label>Serviço / interesse</label><input id="servico"></div>
+<div><label>Status</label><select id="status"><option>ativo</option><option>aguardando</option><option>pausado</option><option>encerrado</option></select></div>
+<div><label>Tags (separadas por vírgula)</label><input id="tags"></div>
+</div><label>Observação</label><textarea id="obs" rows="2"></textarea></form>
+<div class="linha"><button id="salvar" class="primario">Salvar cliente</button>
+<button id="cancelar">Limpar / cancelar edição</button><span id="aviso"></span></div></section>
+
+<section class="card"><h2>Buscar</h2>
+<input id="busca" placeholder="nome, contato, serviço, tag...">
+<p class="mut" id="total"></p><div id="lista"></div></section>
+
+<section class="card"><h2>Backup (arquivo seu)</h2>
+<p class="mut">Exportar baixa um JSON com todos os clientes. Importar junta sem duplicar quem já existe. Nada sai do aparelho sem você baixar o arquivo.</p>
+<div class="linha"><button id="exportar">Exportar JSON</button>
+<label style="margin:0">Importar JSON <input id="importar" type="file" accept=".json,application/json" style="width:auto"></label></div></section>
+</main>
+<script src="clientes-dados/dados.js"></script>
+<script src="clientes-dados/app.js"></script>
+</body></html>

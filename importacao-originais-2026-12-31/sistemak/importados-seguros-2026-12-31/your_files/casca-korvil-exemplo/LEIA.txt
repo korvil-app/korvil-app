@@ -1,0 +1,5 @@
+CASCA KORVIL - folha branca (exemplo local, sem postar)
+1 Repositorio GitHub: arquivos reais + index
+2 Sumario: so comando de ativacao (nao manda arquivo)
+3 Casca APK leve: manifesto + tela + ponte K-ONECTOR + permissoes
+Loop: comando -> casca pede ao nativo -> voce aceita -> funciona

@@ -1,0 +1,42 @@
+[
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/Extensões/K.L KORVIL Loja/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 6977,
+  "sha1_frente1": "0e6f011722122ebbb7c8a49284d64b009a6506a3",
+  "dona_provavel": "K.L",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/Extensões/K.L KORVIL Loja/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 15733,
+  "sha1_frente1": "1a4451de78bfffc92d5715ae2052893087f1e027",
+  "dona_provavel": "K.L",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/Extensões/K.L KORVIL Loja/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 17439,
+  "sha1_frente1": "bdace71013800c7091f432711d80a1c19639a016",
+  "dona_provavel": "K.L",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/telinha-flutuante-korvil/korvil-kl-telinha.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 29435,
+  "sha1_frente1": "fed5967ea97143a5ec613906f6405b536c734037",
+  "dona_provavel": "K.L",
+  "confianca": "provavel",
+  "classe": "seguro"
+ }
+]

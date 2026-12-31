@@ -1,0 +1,202 @@
+[
+ {
+  "caminho": "workspace/your_files/korvil-v221.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 786715,
+  "sha1_frente1": "41738dc01c391e89d6d0efe8359679e4e1fd9882",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v222.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 634891,
+  "sha1_frente1": "b184b0f2f25e178f267341eb458c695c8608ece0",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v224.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 33464,
+  "sha1_frente1": "eb8a1a41b40c2aa347b13e54b6baa39b6b01e689",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v225.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 37560,
+  "sha1_frente1": "4dde3b215c47271557fee85880084f60a6113eda",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v226.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 41656,
+  "sha1_frente1": "7e3f49629b01c38e02bb6160ab5eca425eea27c1",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/sistema-k-centro-korvil-v1.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1193673,
+  "sha1_frente1": "b4f468bf123f29f18ceb4889d59b66a49fe1609a",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/sistema-k-centro-nome-v2.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1205416,
+  "sha1_frente1": "8d0c8f4a5a33d72f2b28d73832e4243fff3620a6",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-app-android/korvil.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 25339,
+  "sha1_frente1": "0596246776707a24daf4f9a28925feb8574a9e35",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/teclado-holografico-v5/tecnologia/acessibilidade/teclado-holografico/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 1498,
+  "sha1_frente1": "8fa622d3d06a0c4c88a7f667d9dffe245e9aa9b7",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/teclado-holografico-v5/tecnologia/acessibilidade/teclado-holografico/mouse/README.md",
+  "conjunto": "texto",
+  "tipo": ".md",
+  "tamanho_bytes": 562,
+  "sha1_frente1": "cd5dfd03b1a9020180d130adff573fa196aa66ea",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/teclado-holografico-v6/tecnologia/acessibilidade/teclado-holografico/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 1561,
+  "sha1_frente1": "dfe3024fa4ca63a131d443179965d78a3789429a",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/teclado-holografico-v6/tecnologia/acessibilidade/teclado-holografico/mouse/README.md",
+  "conjunto": "texto",
+  "tipo": ".md",
+  "tamanho_bytes": 435,
+  "sha1_frente1": "89911a6a3ee1d976d6a2028bf9d7b918d92e080e",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v224/versoes/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 11838,
+  "sha1_frente1": "4123fcb89f462acd9f0c0bbd91a1cecc0cfab0d0",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v224/versoes/atualizacao.json",
+  "conjunto": "texto",
+  "tipo": ".json",
+  "tamanho_bytes": 9771,
+  "sha1_frente1": "64758ee6abe213e59e1a73413fcfc1e6a3bb108a",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v224/versoes/apk/telinha/versao.json",
+  "conjunto": "texto",
+  "tipo": ".json",
+  "tamanho_bytes": 1932,
+  "sha1_frente1": "514aa76a9f507f555d9dad3779f8fc2a7a26be91",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v226/versoes/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 19467,
+  "sha1_frente1": "1095f3b321b1451c8a348c48083e95b8c0246bd6",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/korvil-v226/versoes/apk/telinha/versao.json",
+  "conjunto": "texto",
+  "tipo": ".json",
+  "tamanho_bytes": 1223,
+  "sha1_frente1": "9d177806e8c339eeb5de7fee286a1a1a1fedbaa5",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/casca-korvil-exemplo/LEIA.txt",
+  "conjunto": "texto",
+  "tipo": ".txt",
+  "tamanho_bytes": 286,
+  "sha1_frente1": "681734971053b9207af71f1842402b4ad6ff74ed",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/casca-korvil-exemplo/fluxo.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 594,
+  "sha1_frente1": "0571a37dfd0b0b5e93d7a911b6f55a1a1106565d",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/casca-korvil-exemplo/casca.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 395,
+  "sha1_frente1": "ce2d3bc13547b51afaef0a29aeb93ed358e0d08e",
+  "dona_provavel": "SISTEMA K",
+  "confianca": "provavel",
+  "classe": "seguro"
+ }
+]

@@ -1,0 +1,47 @@
+# Importacao segura 2026-12-31
+
+Arquivos de texto postados nesta pasta e/ou em funcoes-offline-2026-12-31/. Binarios/midia do pacote seguro ficaram no ZIP local (conector posta texto UTF-8 ate 16 MiB por commit): 44 arquivo(s).
+- your_files/armadura-korvil-kai-modelo-v1.webp (457318 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v2.webp (512560 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v3.webp (647060 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v4.webp (623900 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v5-base.png (2489342 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v5.png (2459950 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v5.webp (532234 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v6.webp (613370 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v7.webp (628172 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v8.webp (670582 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v9.webp (723584 bytes) - binario
+- your_files/capacete-olhos-evolucao-octaedro-fixo.mp4 (363902 bytes) - binario
+- your_files/capacete-olhos-evolucao-octaedro-fixo.gif (398005 bytes) - binario
+- your_files/capacete-olhos-ciclope-tomoe-octaedro-fixo.mp4 (257424 bytes) - binario
+- your_files/capacete-olhos-ciclope-tomoe-octaedro-fixo.gif (261326 bytes) - binario
+- your_files/capacete-animacao-tomoe-olhos.mp4 (338913 bytes) - binario
+- your_files/capacete-animacao-tomoe-olhos.gif (372793 bytes) - binario
+- your_files/armadura-korvil-kai-modelo-v10.webp (828494 bytes) - binario
+- your_files/armadura-inteira-animacao-visor-tomoe.mp4 (299629 bytes) - binario
+- your_files/armadura-inteira-animacao-visor-tomoe.gif (309893 bytes) - binario
+- your_files/armadura-korvil-modelo-exemplo-tomoe.webp (917046 bytes) - binario
+- your_files/central-korvil-organizada-v2/CENTRAL KORVIL/logo-kai.webp (45604 bytes) - binario
+- your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-181fd69e-afef-41b1-9e65-7f709f3a3754.webp (332332 bytes) - binario
+- your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-8dd5b8cb-ea83-4f70-9828-a20b3d012808.webp (335128 bytes) - binario
+- your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-66d2d5ba-c6b4-45a1-8914-eb5973b17e14.webp (342040 bytes) - binario
+- your_files/logo-korvil-nova-versao/media-generation-logo-korvil-k-centro-sem-kai-0-437e0162-5fe6-44ba-a2b0-a1f95fe9188b.webp (297964 bytes) - binario
+- your_files/logo-korvil-nova-versao/media-generation-logo-korvil-k-centro-kai-atras-0-9673337a-1729-412c-9814-4d0caaeff41a.webp (299428 bytes) - binario
+- your_files/logo-korvil-nova-versao/kai-correto/kai-frente.png (240977 bytes) - binario
+- your_files/armadura-universal-korvil-imagens-antigas/armadura-asas-guardadas.webp (910336 bytes) - binario
+- your_files/armadura-universal-korvil-imagens-antigas/armadura-completa-asas.webp (429406 bytes) - binario
+- your_files/armadura-universal-korvil-imagens-antigas/armadura-completa.webp (235456 bytes) - binario
+- your_files/armadura-universal-korvil-imagens-antigas/armadura-recorte-asas.webp (345496 bytes) - binario
+- your_files/armadura-universal-korvil-imagens-antigas/armadura-recorte.webp (208678 bytes) - binario
+- your_files/armadura-girando-360/armadura-frame.png (542845 bytes) - binario
+- your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-895036a5-12bd-4f19-a07c-8f4d4e9b64c0.mp4 (7842743 bytes) - binario
+- your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-2f9c9519-3735-495e-b4c1-55d970cc0d98.mp4 (6602466 bytes) - binario
+- your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-c84a65df-4b8a-4b53-b6fb-eac1110e4264.mp4 (6786356 bytes) - binario
+- your_files/armadura-girando-360/armadura-korvil-360-loop-leve.gif (6703817 bytes) - binario
+- your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-895036a5-12bd-4f19-a07c-8f4d4e9b64c0.jpg (143142 bytes) - binario
+- your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-2f9c9519-3735-495e-b4c1-55d970cc0d98.jpg (126635 bytes) - binario
+- your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-c84a65df-4b8a-4b53-b6fb-eac1110e4264.jpg (126744 bytes) - binario
+- your_files/modelos-armadura/modelo-01-azul-preto-capacete.gif (231245 bytes) - binario
+- your_files/telinha-flutuante-korvil/build-android/build-v1/sem-dex.apk (4577 bytes) - binario
+- your_files/telinha-flutuante-korvil/build-android/build-v1/com-dex.apk (19031 bytes) - binario

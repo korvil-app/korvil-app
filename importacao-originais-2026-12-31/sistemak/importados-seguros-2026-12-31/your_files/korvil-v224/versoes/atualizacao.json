@@ -1,0 +1,140 @@
+{
+ "nome": "KORVIL - configuracao central de atualizacao e assinatura",
+ "atualizado_em": "2026-12-30",
+ "regra_do_dono": "Atualizar tudo em qualquer lugar onde o KORVIL estiver editando estes programas: acesso de atualizar em todas as contas dele, em todos os lugares e repositorios interligados, sem uma conta unica assinando. Todos os aplicativos e todas as versoes ja instaladas, em todos os dispositivos e nos celulares de qualquer pessoa, se atualizam sozinhos por cima, sem desinstalar/instalar a cada versao.",
+ "limite_do_dono": "So para atualizar, nao para mostrar as coisas que nao e para mostrar para eles: o canal publico de atualizacao leva somente a versao liberada para clientes, sem conteudo do dono, privado ou interno, sem chaves de API, sem senha/chave de assinatura e sem dados de alunos/clientes.",
+ "assinatura": {
+  "tipo": "assinatura universal KORVIL (RSA 4096), clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato",
+  "vale_para": "qualquer versao que formos usar, tanto o APK do celular quanto o computador",
+  "impressao_digital_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
+  "confirmacao_antes_de_publicar": "Toda conta que assinar confere a impressao digital; se nao bater, nao publica.",
+  "onde_fica_a_chave": "Fora de qualquer repositorio, local privado de cada conta dele. Publico so a impressao digital, nenhum segredo.",
+  "clone": "Mesma assinatura universal clonada com seguranca para todas as contas dele."
+ },
+ "celular": {
+  "versionCode": 221,
+  "versionName": "22.1-korvil",
+  "pacote": "br.com.korvil.kl.telinha",
+  "pagina": "https://korvil-app.github.io/korvil-app/versoes/apk/telinha/",
+  "versao_json": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/apk/telinha/versao.json",
+  "apk_b64": "korvil-v221.apk.b64",
+  "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
+  "sha256_apk": "151b40685905de2b14f0175cb855fa1b3b21eeb0abdd57c73da1963adc91312e",
+  "apk": "korvil-v221.apk.b64",
+  "conteudo_versionCode": 224,
+  "nativo_versionCode": 221,
+  "exige_apk_novo": false
+ },
+ "computador": {
+  "versionCode": 174,
+  "versionName": "17.4-korvil",
+  "pagina": "https://korvil-app.github.io/korvil-app/versoes/computador/",
+  "versao_json": "versao-computador.json",
+  "atualizacao": "Confere a versao ao iniciar, baixa e atualiza por cima preservando configuracoes/chaves locais.",
+  "zip": "korvil-kai-computador-v102.zip",
+  "sha256_zip": "51d9fb0a05e82539cba66383a6a664759cd09821a9b34d5e4eefda04f99ca042",
+  "configurado": "KORVIL V94 celular+PC: mesmo aplicativo/mascara, UM index unico versoes/index.html servindo os dois; atualiza por cima preservando config/cofre, sem apagar antigas.",
+  "instalador": "Setup-KORVIL.pyw (versoes/setup/) + Instalar-KORVIL.pyw",
+  "assinatura_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
+  "assinatura_universal": "Assinatura universal KORVIL: vale para qualquer versao que formos usar, tanto o APK do celular quanto o computador; mesma assinatura clonavel para todas as contas dele, nenhuma conta dona fixa, sem contrato. Chave privada/senha nunca em repo/chat/arquivo publico, so local privado de cada conta; publico so a impressao digital.",
+  "url_programa": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-kai-pc.pyw",
+  "arquivos": {
+   "korvil.ico.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.ico.b64",
+   "korvil.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil.png.b64",
+   "korvil-bola.png.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/korvil-bola.png.b64",
+   "Espelhar-Celular-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-KORVIL.pyw.b64",
+   "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
+   "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
+  },
+  "conteudo_versionCode": 224,
+  "exige_instalador_novo": false
+ },
+ "como_publicar_nova_versao": [
+  "1. Editar o programa em qualquer conta/repositorio dele.",
+  "2. Assinar o APK com o clone da assinatura universal KORVIL (celular e computador, qualquer versao) guardado fora do repositorio.",
+  "3. Conferir a impressao digital do certificado contra este arquivo; se nao bater, nao publicar.",
+  "4. Publicar o novo korvil-vNN.apk.b64 nesta pasta e apontar versao.json (celular) e versao-computador.json (computador) para a versao nova, sem apagar versoes antigas.",
+  "5. Os aplicativos instalados reconhecem sozinhos e atualizam por cima; a pessoa so confirma instalar quando o sistema exige.",
+  "6. Nunca incluir no canal publico conteudo do dono/privado/interno, chaves, senhas ou dados de alunos/clientes."
+ ],
+ "sincronizacao_automatica": {
+  "regra": "Atualizar uma versao atualiza a outra: celular e PC mesmo versionCode, cada um baixa so o arquivo da sua plataforma, por cima, sem reinstalar, preservando configuracoes/chaves no aparelho. PC confere os dois manifestos ao abrir e a cada 30min; celular confere versao.json ao abrir. Nunca downgrade nem arquivo da outra plataforma.",
+  "celular_versao_json": "versoes/apk/telinha/versao.json",
+  "computador_versao_json": "versoes/computador/versao-computador.json",
+  "versionCode_sincronizado": 221
+ },
+ "setup": {
+  "pasta": "versoes/setup/",
+  "setup_json": "versoes/setup/setup.json",
+  "link_navegador": "https://korvil-app.github.io/korvil-app/versoes/setup/",
+  "regra": "UM setup unico (versoes/setup/) e UM index unico (versoes/index.html), sempre os mesmos arquivos, nunca setup-vNN duplicado. Ja instalado reconhece automaticamente e so atualiza por cima direto no aplicativo, sem baixar e sem desinstalar."
+ },
+ "versionCode": 221,
+ "versionName": "22.1-korvil",
+ "notas": "v221 abre direto no menu 3D ao abrir o aplicativo (logo KORVIL fixa centro/topo abre o index do KORVIL; IA na parede abre index original dela dentro do app; lateral esquerda abre configuracoes internas; bordas azul neon; sem caixa de texto embaixo; camera so ao tocar). Mantem v219 menu lateral em segundo plano pela seta da borda azul e correcoes v218 Kai/fechar. Atualiza por cima, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
+ "traducoes": {
+  "pasta": "traducoes/",
+  "indice": "traducoes/idiomas.json",
+  "total_idiomas": 122
+ },
+ "conexoes": {
+  "pasta": "conexoes/",
+  "regras": "conexoes/redes.json"
+ },
+ "dez_poderes": {
+  "pasta": "poderes/",
+  "regras": "poderes/dez-poderes.json"
+ },
+ "guardiao_bateria": {
+  "pasta": "bateria/",
+  "regras": "bateria/guardiao-bateria.json",
+  "limite_real": "Nao cria energia nem carrega sem fonte fisica; reconhece automaticamente tomada/USB/sem fio/dock e solar via carregador conectado."
+ },
+ "ponte_armazenamento": {
+  "pasta": "ponte-armazenamento/",
+  "indice": "ponte-armazenamento/index.json",
+  "limite_real": "Nao aumenta memoria interna nem funde GitHub/Google como memoria interna/RAM; armazenamento extra sincronizado, baixar sob demanda."
+ },
+ "memoria": {
+  "pasta": "memoria/",
+  "indice": "memoria/indice-memoria.json"
+ },
+ "konversa": {
+  "pasta": "konversa/",
+  "fluxo": "konversa/fluxo.json",
+  "dicionario": "konversa/dicionario.json"
+ },
+ "prompt_mestre": {
+  "arquivo": "prompt-mestre.md",
+  "pastas_donas": [
+   "conversa",
+   "alfa",
+   "core",
+   "ktp",
+   "kbd",
+   "coreview",
+   "connector",
+   "genes",
+   "omega",
+   "kai"
+  ]
+ },
+ "conteudo_versionCode": 224,
+ "nativo_versionCode": 221,
+ "exige_apk_novo": false,
+ "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows.",
+ "tvbox": {
+  "nome": "Escrituário",
+  "aparelho": "TV Box Android 10",
+  "conteudo_versionCode": 224,
+  "nativo_versionCode": 221,
+  "exige_apk_novo": false,
+  "atualizacao": "Mesmo conteudo do index unico (versoes/index.html): ao abrir o app ja instalado na TV Box com internet, pega o conteudo 212 sozinho, por cima, sem pendrive, sem baixar/instalar versao separada e sem desinstalar. Com o app aberto nela, o agente do Escrituario puxa pedidos da fila remota, ativa envelope cifrado da chave e publica batimento de status, sem abrir tela nem pedir aceite. Se estava aberto/travado na copia velha, fechar e abrir de novo uma vez.",
+  "pagina": "https://korvil-app.github.io/korvil-app/versoes/",
+  "fila_remota": "versoes/escrituario/fila-remota.json (ler e publico; escrever exige token guardado so no aparelho de quem escreve; token nunca em claro nela)"
+ },
+ "atualizacao_automatica": true,
+ "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=224",
+ "notas_v222": "v222 conteudo por dentro do APK v221 ja instalado: widget ESCRITUARIO/bordas azuis so em segundo plano, atualiza por cima sem desinstalar, mesma assinatura, sem perder cofre.",
+ "notas_v223": "v223 leve somente icone flutuante das IAs + bordas neon + widget ESCRITUARIO tempo real; conteudo por dentro do APK v221 ja instalado, atualiza por cima sem baixar APK, sem desinstalar, mesma assinatura, sem perder cofre."
+}

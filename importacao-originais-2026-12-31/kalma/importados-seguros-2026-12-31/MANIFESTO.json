@@ -1,0 +1,32 @@
+[
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/K-ALMA/logo.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 27406,
+  "sha1_frente1": "36273d75b8009f911413ed16b59ee00589eb51ea",
+  "dona_provavel": "K-ALMA",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/k-alma-centro-korvil-v1.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1327274,
+  "sha1_frente1": "3d05c1cf21ab219cb6ebafddceeabd74be56df94",
+  "dona_provavel": "K-ALMA",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/k-alma-centro-nome-v2.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1334814,
+  "sha1_frente1": "db0e625e4fadbc351785d4deb240e398c8abffb4",
+  "dona_provavel": "K-ALMA",
+  "confianca": "clara",
+  "classe": "seguro"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/K-AFORTUNADO/logo.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 23754,
+  "sha1_frente1": "4e5a24b33eac78f59b47aad23a75fd453c527fe2",
+  "dona_provavel": "K-AFORTUNADO",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/k-afortunado-centro-korvil-v1.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1057388,
+  "sha1_frente1": "e301b971dd8c9407f96748f41e5d4fc47b9c00fb",
+  "dona_provavel": "K-AFORTUNADO",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logos-centro-igual-korvil/k-afortunado-centro-nome-v2.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 1081184,
+  "sha1_frente1": "f3a4813390c23e81821e1205b6fc576236d4948b",
+  "dona_provavel": "K-AFORTUNADO",
+  "confianca": "clara",
+  "classe": "seguro"
+ }
+]

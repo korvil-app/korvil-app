@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ALMA — Saúde e beleza, registro local (offline)</title>
+<link rel="stylesheet" href="saude-beleza/estilo.css"></head>
+<body>
+<header><h1>K<b>-</b>ALMA</h1><div class="sub">Registro pessoal de saúde e beleza · offline, neste aparelho · sem conta, sem API</div></header>
+<main>
+<p class="mut">Isto é um caderno de registro seu — não é diagnóstico, não promete resultado e não substitui profissional de saúde.</p>
+<section class="card"><h2>Medidas</h2><div class="grid">
+<div><label>Tipo</label><select id="tipo"><option>peso (kg)</option><option>cintura (cm)</option><option>peito (cm)</option><option>braço (cm)</option><option>coxa (cm)</option><option>água (copos)</option><option>sono (horas)</option></select></div>
+<div><label>Valor</label><input id="valor" inputmode="decimal" placeholder="ex.: 72,5"></div>
+<div><label>Data</label><input id="data" type="date"></div></div>
+<div class="linha"><button id="add-medida" class="primario">Registrar medida</button><span id="aviso"></span></div>
+<div id="medidas"></div></section>
+
+<section class="card"><h2>Hábitos de hoje</h2><div id="habitos"></div>
+<div class="linha"><input id="novo-habito" placeholder="novo hábito (ex.: skincare da noite)" style="flex:1;min-width:200px">
+<button id="add-habito">Adicionar hábito</button></div></section>
+
+<section class="card"><h2>Lembretes locais</h2><div class="grid">
+<div><label>Hora</label><input id="hora" type="time"></div>
+<div><label>Texto</label><input id="texto-lembrete" placeholder="ex.: passar protetor solar"></div></div>
+<div class="linha"><button id="add-lembrete" class="primario">Salvar lembrete</button>
+<button id="notificacao">Permitir notificação</button></div>
+<p class="mut">Avisa com esta página aberta. Com a página fechada, o navegador sem servidor não acorda o lembrete — limite dito, não prometido.</p>
+<div id="lembretes"></div></section>
+
+<section class="card"><h2>Backup (arquivo seu)</h2>
+<div class="linha"><button id="exportar">Exportar JSON</button>
+<label style="margin:0">Importar JSON <input id="importar" type="file" accept=".json,application/json" style="width:auto"></label></div></section>
+</main>
+<script src="saude-beleza/dados.js"></script>
+<script src="saude-beleza/app.js"></script>
+</body></html>

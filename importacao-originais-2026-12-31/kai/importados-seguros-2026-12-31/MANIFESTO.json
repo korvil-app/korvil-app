@@ -1,0 +1,472 @@
+[
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v1.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 457318,
+  "sha1_frente1": "b505665acaa7df63256467f07af311208e067fb6",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v2.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 512560,
+  "sha1_frente1": "b8e6a6384d30c25c2cd143705734a9d7854d9040",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v3.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 647060,
+  "sha1_frente1": "0aa1631f8f244b1876d7979bb143ad9913271fcb",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v4.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 623900,
+  "sha1_frente1": "d6e8080e29578f814a08559635253e17f8045f7a",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v5-base.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 2489342,
+  "sha1_frente1": "42e6d67133041244ca78fe1e3d5791e9728858df",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v5.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 2459950,
+  "sha1_frente1": "a02888a859cc1e570346ee027cc0ed9891c382d4",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v5.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 532234,
+  "sha1_frente1": "1e745de9ff86f94f0725a6cb40bd66e3a274d07e",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v6.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 613370,
+  "sha1_frente1": "1ceeb4cdf732b28a12da95d9e797d5b68cfea02b",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v7.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 628172,
+  "sha1_frente1": "7add9bb726ab8d47a301378b9f53a6d5053173ef",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v8.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 670582,
+  "sha1_frente1": "c44186bd65ee86b0f4f0420fd4e5b1d417755f59",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v9.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 723584,
+  "sha1_frente1": "c0f204d790f741d284028c1a319dd3f722af4ede",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-olhos-evolucao-octaedro-fixo.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 363902,
+  "sha1_frente1": "d7eaed37d4e74cae5a52b71ffa6f5d3567d54af5",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-olhos-evolucao-octaedro-fixo.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 398005,
+  "sha1_frente1": "221ae015fdc36dda96fe01bcf5ecf72a15e98ad5",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-olhos-ciclope-tomoe-octaedro-fixo.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 257424,
+  "sha1_frente1": "bccb1ab1f6dc3cd0ba3cab3f9a1e958d60c44ef4",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-olhos-ciclope-tomoe-octaedro-fixo.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 261326,
+  "sha1_frente1": "728bcdfcfd267afe93308aa97157e627afe7874e",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-animacao-tomoe-olhos.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 338913,
+  "sha1_frente1": "b9e3c4e343c67ba1559555ef3057fd0bef3aa7be",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/capacete-animacao-tomoe-olhos.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 372793,
+  "sha1_frente1": "94b0b86057cca43595d36367cba4e8849c15883a",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-kai-modelo-v10.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 828494,
+  "sha1_frente1": "1d28998c66b1264b6c44f05eec6d31f29b4855fb",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-inteira-animacao-visor-tomoe.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 299629,
+  "sha1_frente1": "86f3fb793269a3298f68efbd849b185dbd0f79fe",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-inteira-animacao-visor-tomoe.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 309893,
+  "sha1_frente1": "52b5bdf53dcfc0df46a51b77b87813231f196ad2",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-korvil-modelo-exemplo-tomoe.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 917046,
+  "sha1_frente1": "9f76a3052ab086a9d32486c0e18b6de06a84a265",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/logo-kai.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 45604,
+  "sha1_frente1": "f06342a31b1b1fc1ca3d4beb96428f29c1ef6921",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-181fd69e-afef-41b1-9e65-7f709f3a3754.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 332332,
+  "sha1_frente1": "1105b002082c17fe3b7721533929fb4077284849",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-8dd5b8cb-ea83-4f70-9828-a20b3d012808.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 335128,
+  "sha1_frente1": "96e5ab69983433941a5fc10c3ebf47d2a22861cd",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/media-generation-logo-korvil-nova-kai-correto-v-0-66d2d5ba-c6b4-45a1-8914-eb5973b17e14.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 342040,
+  "sha1_frente1": "a63c20276ffd148f1100ace529af74f10c9bc5de",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/media-generation-logo-korvil-k-centro-sem-kai-0-437e0162-5fe6-44ba-a2b0-a1f95fe9188b.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 297964,
+  "sha1_frente1": "ceb3a67b991ca06414b44640b2060672bfc1d022",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/media-generation-logo-korvil-k-centro-kai-atras-0-9673337a-1729-412c-9814-4d0caaeff41a.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 299428,
+  "sha1_frente1": "3a20a5e9941df3584e25031784958d1c12b2dbaf",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/logo-korvil-nova-versao/kai-correto/kai-frente.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 240977,
+  "sha1_frente1": "528aae6dbb725421da623249b24a9ff8d802b37b",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "clara",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-universal-korvil-imagens-antigas/armadura-asas-guardadas.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 910336,
+  "sha1_frente1": "bbbe6ceda43227ce5224fe2c7b79c09a213c438c",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-universal-korvil-imagens-antigas/armadura-completa-asas.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 429406,
+  "sha1_frente1": "6fe7fef13db1b92e6550419753dfba5fd64dcc18",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-universal-korvil-imagens-antigas/armadura-completa.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 235456,
+  "sha1_frente1": "23927b306d7562752c797140f17efaa8cdeb2b12",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-universal-korvil-imagens-antigas/armadura-recorte-asas.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 345496,
+  "sha1_frente1": "2ae66e0656935741e7d6821261f6ee5849f858b4",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-universal-korvil-imagens-antigas/armadura-recorte.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 208678,
+  "sha1_frente1": "d5db05e51964733ddb28061389c57adef1a34a42",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/armadura-korvil-girando-360.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 345320,
+  "sha1_frente1": "af44ff7d797c91c730dd2b63e65818409c1958ec",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/armadura-frame.png",
+  "conjunto": "binario",
+  "tipo": ".png",
+  "tamanho_bytes": 542845,
+  "sha1_frente1": "015da3ec4d2b53fbce287a4a863ce3c015d7aa01",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-895036a5-12bd-4f19-a07c-8f4d4e9b64c0.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 7842743,
+  "sha1_frente1": "d94818fe9f45da7d503be439cc3ee1a9eab21346",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-2f9c9519-3735-495e-b4c1-55d970cc0d98.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 6602466,
+  "sha1_frente1": "19328b1447ffb32800c6c9c9bfcdfe442bc93715",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/media-generation-armadura-korvil-girando-360-3d-0-c84a65df-4b8a-4b53-b6fb-eac1110e4264.mp4",
+  "conjunto": "binario",
+  "tipo": ".mp4",
+  "tamanho_bytes": 6786356,
+  "sha1_frente1": "a67587a2555a9a91660d4f7dee5b05139afa2290",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/armadura-korvil-360-loop-leve.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 6703817,
+  "sha1_frente1": "39be3945e91c7b5ce1fd5ccaa7e11cad940ab1d0",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-895036a5-12bd-4f19-a07c-8f4d4e9b64c0.jpg",
+  "conjunto": "binario",
+  "tipo": ".jpg",
+  "tamanho_bytes": 143142,
+  "sha1_frente1": "1405733c5de0e8614e1ecbf156d3c5ba05781fcc",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-2f9c9519-3735-495e-b4c1-55d970cc0d98.jpg",
+  "conjunto": "binario",
+  "tipo": ".jpg",
+  "tamanho_bytes": 126635,
+  "sha1_frente1": "04b5d520f4970b9412c4518dc2ca8385f1c6a9eb",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/armadura-girando-360/.thumbnails/media-generation-armadura-korvil-girando-360-3d-0-c84a65df-4b8a-4b53-b6fb-eac1110e4264.jpg",
+  "conjunto": "binario",
+  "tipo": ".jpg",
+  "tamanho_bytes": 126744,
+  "sha1_frente1": "3dae5d59dd6732609573ff4c9007d766f60eca6d",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/modelos-armadura/modelo-01-azul-preto-capacete.gif",
+  "conjunto": "binario",
+  "tipo": ".gif",
+  "tamanho_bytes": 231245,
+  "sha1_frente1": "85aaa1fd9f53e6d585fd36795606f1fc18533b83",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/telinha-flutuante-korvil/build-android/build-v1/sem-dex.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 4577,
+  "sha1_frente1": "834e05779d16d2680d030fe1fb5c0360b7a7c56f",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/telinha-flutuante-korvil/build-android/build-v1/fontes.txt",
+  "conjunto": "texto",
+  "tipo": ".txt",
+  "tamanho_bytes": 224,
+  "sha1_frente1": "13d2f534d2249997c4a1eb7d2c32948ff5e8ed27",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/telinha-flutuante-korvil/build-android/build-v1/com-dex.apk",
+  "conjunto": "binario",
+  "tipo": ".apk",
+  "tamanho_bytes": 19031,
+  "sha1_frente1": "51071d1ac1a356c83cd5e97c5f345d4e10d2aaaa",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/telinha-flutuante-korvil/build-android/build-v1/gen/br/com/korvil/kl/telinha/R.java",
+  "conjunto": "texto",
+  "tipo": ".java",
+  "tamanho_bytes": 648,
+  "sha1_frente1": "ea8da698e3021ee4cb5967918636f00f58e3a8bd",
+  "dona_provavel": "K-A.I/Kai",
+  "confianca": "provavel",
+  "classe": "seguro"
+ }
+]

@@ -1,0 +1,5 @@
+src/br/com/korvil/kl/telinha/Ui.java
+src/br/com/korvil/kl/telinha/MainActivity.java
+src/br/com/korvil/kl/telinha/OverlayService.java
+src/br/com/korvil/kl/telinha/PlayerActivity.java
+build/gen/br/com/korvil/kl/telinha/R.java

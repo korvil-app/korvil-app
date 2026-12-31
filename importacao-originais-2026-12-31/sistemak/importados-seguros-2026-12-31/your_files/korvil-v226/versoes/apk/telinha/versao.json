@@ -1,0 +1,18 @@
+{
+ "versionCode": 221,
+ "versionName": "22.1-korvil",
+ "apk": "korvil-v221.apk.b64",
+ "pacote": "br.com.korvil.kl.telinha",
+ "assinatura_sha256": "9F:71:F4:27:48:6F:C5:80:33:FA:16:2D:94:75:1A:00:5B:CA:7B:80:88:F5:2A:27:1F:05:32:F4:2D:0A:B1:DD",
+ "notas": "v221 casco instalado; conteudo v226 por cima sem baixar APK e sem desinstalar.",
+ "atualizacao_automatica": true,
+ "apk_b64": "korvil-v221.apk.b64",
+ "conteudo_versionCode": 226,
+ "nativo_versionCode": 221,
+ "exige_apk_novo": false,
+ "setup": "../../setup/setup.json",
+ "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
+ "sha256_apk": "151b40685905de2b14f0175cb855fa1b3b21eeb0abdd57c73da1963adc91312e",
+ "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=226",
+ "notas_v226": "v226: clicar uma vez na IA abre index/tela inicial dela; clicar e segurar abre CONFIGURACOES originais dela com logo dela e botao direto pra permissao nativa certa (Kai microfone/sobrepor, Sistema K teclado/tela de bloqueio, K-O.R camera), alem da logo KORVIL total; Ativar tudo mantido; primeiro teclado intocado. Logo dentro da tela nativa do Android exige casco assinado com clone da chave (fora desta conta)."
+}

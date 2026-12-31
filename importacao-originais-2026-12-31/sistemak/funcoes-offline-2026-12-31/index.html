@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISTEMA K — Acessibilidade e teclado (offline)</title>
+<link rel="stylesheet" href="acessibilidade-teclado/estilo.css">
+<style>
+:root{--fonte:20px}
+#texto{font-size:var(--fonte);min-height:110px}
+#teclado{display:grid;gap:6px}
+.fileira{display:flex;flex-wrap:wrap}
+.tecla{flex:1;min-width:44px;min-height:52px;font-size:var(--fonte);padding:6px}
+.tecla.larga{flex:2}.tecla.espaco{flex:4}
+body.contraste{background:#000;color:#fff}
+body.contraste .card,body.contraste input,body.contraste textarea{background:#000;border-color:#fff;color:#fff}
+body.contraste button{background:#000;border-color:#ffe600;color:#ffe600}
+</style></head>
+<body>
+<header><h1>SISTEMA <b>K</b></h1><div class="sub">Acessibilidade e teclado local · offline · conceito do teclado holográfico v7, aqui por toque/mouse (câmera/mão é do K-O.R)</div></header>
+<main>
+<section class="card"><label for="texto">Seu texto (salvo neste aparelho)</label>
+<textarea id="texto" placeholder="Toque nas teclas ou digite aqui..."></textarea>
+<div class="linha"><button id="copiar" class="primario">Copiar</button>
+<button id="falar">Ouvir (voz do aparelho)</button><button id="baixar">Baixar .txt</button>
+<button id="limpar" class="perigo">Limpar</button><span id="aviso" class="ok"></span></div></section>
+
+<section class="card"><div id="teclado" aria-label="Teclado na tela"></div></section>
+
+<section class="card"><h2>Ajustes de acessibilidade</h2><div class="grid">
+<div><label>Tamanho da letra/tecla</label><input id="fonte" type="range" min="14" max="40"></div>
+<div><label>Espaço entre teclas</label><input id="espacamento" type="range" min="2" max="16"></div>
+<div><label>Permanência (segurar na tecla para digitar)</label>
+<select id="permanencia"><option value="0">desligada — toque direto</option>
+<option value="600">0,6 segundo</option><option value="1000">1 segundo</option><option value="1800">1,8 segundo</option></select></div>
+<div><label>Alto contraste</label><input id="contraste" type="checkbox" style="width:auto;transform:scale(1.6)"></div>
+</div><p class="mut">Ajustes e texto ficam salvos neste aparelho (localStorage). Sem internet, sem conta, sem API.</p></section>
+</main>
+<script src="acessibilidade-teclado/teclado.js"></script>
+<script src="acessibilidade-teclado/app.js"></script>
+</body></html>

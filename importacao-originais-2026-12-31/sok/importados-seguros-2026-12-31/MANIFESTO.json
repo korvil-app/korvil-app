@@ -1,0 +1,272 @@
+[
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/logo-korvil.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 6634,
+  "sha1_frente1": "3a2bf9c55442a691d34945357ff51215099805f2",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 9480,
+  "sha1_frente1": "4ca735bd09c0e915cc0ff66d7ec6aac64acac62b",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/K-TP/dados.json",
+  "conjunto": "texto",
+  "tipo": ".json",
+  "tamanho_bytes": 1578,
+  "sha1_frente1": "10a8f2042b255b6079ab276017b55daa48f3c374",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/K-TP/logo.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 22664,
+  "sha1_frente1": "d24c3f3911d6c41c7e8cbade21703c05954048e2",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/K-TP/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 7873,
+  "sha1_frente1": "938f2c5813af196c89d7bee5f9c75bd247669483",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/SISTEMA K/dados.json",
+  "conjunto": "texto",
+  "tipo": ".json",
+  "tamanho_bytes": 1510,
+  "sha1_frente1": "64f40cc102403d9466d0e508d39a2518b621652e",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/SISTEMA K/logo.webp",
+  "conjunto": "binario",
+  "tipo": ".webp",
+  "tamanho_bytes": 22644,
+  "sha1_frente1": "05dcb67d85056a20b553a71a028dc0e33e1e1c4b",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/setores/SISTEMA K/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 7810,
+  "sha1_frente1": "fc6d58f9b107a37caf8dd9e64e2408c149ec7f14",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/SERVIÇOS/Desenvolvimento Humano/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 7166,
+  "sha1_frente1": "601c677cb759d4711c8589d9cf14792568c3c7b2",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/SERVIÇOS/Cursos/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 6908,
+  "sha1_frente1": "5a500fea4aeb332302b104671b5bf9455d7914d5",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v1/CENTRAL KORVIL/SERVIÇOS/Negócios/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 6919,
+  "sha1_frente1": "4a6d2f5d20eb293b61a45394d41439d519ef9f4c",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 18105,
+  "sha1_frente1": "e1d7b23dd3f6d8f0960912959ed12da688e33dc1",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/setores/K-TP/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 16673,
+  "sha1_frente1": "944d799f8ce2042c48841e1adc7e48119b58eeb0",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/setores/SISTEMA K/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 16610,
+  "sha1_frente1": "cdaac60378143e3fa3efff8a531b4e96d56c39ec",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/SERVIÇOS/Desenvolvimento Humano/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 15922,
+  "sha1_frente1": "2ab9c915355bb521a0f1a9989e7980ec16d6d0a4",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/SERVIÇOS/Cursos/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 15664,
+  "sha1_frente1": "058063822b38e934812c91b42f608f2cdd75ba2e",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v2/CENTRAL KORVIL/SERVIÇOS/Negócios/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 15675,
+  "sha1_frente1": "03933f904de12b92efd7df76155ca83588598b55",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 19799,
+  "sha1_frente1": "3e1e116f128dcc5bb4841faaf8f238a7d0c355f2",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/setores/K-TP/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 18379,
+  "sha1_frente1": "d765a03a5a59f2a1357b4e93a3272b4c1bea9a5e",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/setores/SISTEMA K/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 18316,
+  "sha1_frente1": "a6eac4a1502af8242ab2eda9be0c8e3384960d9e",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/SERVIÇOS/Desenvolvimento Humano/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 17628,
+  "sha1_frente1": "8bbf57baf51c8ab29c4acc0b42da26974e05b173",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/SERVIÇOS/Cursos/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 17370,
+  "sha1_frente1": "16cf3a8a5bf8066ed2eaa20d6a9c6152687de28c",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v3/CENTRAL KORVIL/SERVIÇOS/Negócios/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 17381,
+  "sha1_frente1": "7f6fd710c8946e7e0a21d2006098ab6d4126adf8",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v4/CENTRAL KORVIL/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 19849,
+  "sha1_frente1": "e55d862c58bc53fb93282e342a46215fa8262d2d",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/your_files/central-korvil-organizada-v5/CENTRAL KORVIL/index.html",
+  "conjunto": "texto",
+  "tipo": ".html",
+  "tamanho_bytes": 19839,
+  "sha1_frente1": "e66854c905ccabbfb91cb27d9a8546a3dd27e725",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/importacoes-korvil/2026-12-14/goals-originais/ia-apps-central-in-mega/GOAL.md",
+  "conjunto": "texto",
+  "tipo": ".md",
+  "tamanho_bytes": 433,
+  "sha1_frente1": "ab9faa35ba152fcbb433ca37652ce79af718da16",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ },
+ {
+  "caminho": "workspace/importacoes-korvil/2026-12-14/goals-originais/s-o-k-painel-jarvis-e-central-das-ias/GOAL.md",
+  "conjunto": "texto",
+  "tipo": ".md",
+  "tamanho_bytes": 511,
+  "sha1_frente1": "22005d82c8a720324ce37d3049f772ecd0d1c8ab",
+  "dona_provavel": "S.O.K.",
+  "confianca": "provavel",
+  "classe": "seguro"
+ }
+]

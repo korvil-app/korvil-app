@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.L / KORVIL Loja — CENTRAL KORVIL</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;height:64px;background:#000;border-bottom:1px solid rgba(39,39,42,.8);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+header .menu{background:none;border:0;color:#d4d4d8;font-size:22px;line-height:1;padding:8px}
+header .logo{position:absolute;left:50%;transform:translateX(-50%)}
+header .logo img{width:52px;height:52px;object-fit:contain;border-radius:50%;background:#000;display:block}
+main{padding:64px 0 40px;min-height:100vh;background:#000}
+.wrap{padding:16px;max-width:1024px;margin:0 auto}@media(min-width:640px){.wrap{padding:24px}}@media(min-width:1024px){.wrap{padding:32px}}
+h3.titulo{font-size:18px;font-weight:700;margin:0 0 12px}
+h3.secao{font-size:18px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h3.secao i{width:4px;height:20px;border-radius:999px;background:#8b5cf6;display:block}
+.bloco{margin:32px 0}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.card-setor{scroll-snap-align:start;flex:0 0 auto;width:160px;background:rgba(24,24,27,.6);border:1px solid #27272a;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.15s}
+@media(min-width:640px){.card-setor{width:180px}}
+.card-setor:hover{border-color:#52525b}
+.card-setor .foto{width:80px;height:80px;border-radius:50%;overflow:hidden;background:#f4f4f5;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.card-setor .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.card-setor b{font-size:12px;font-weight:600;text-align:center}
+.card-setor span{color:#71717a;font-size:10px;text-align:center;line-height:1.35}
+.card-largo{scroll-snap-align:start;flex:0 0 auto;width:280px;background:rgba(24,24,27,.6);border:1px solid #27272a;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;transition:.15s;text-align:left}
+@media(min-width:640px){.card-largo{width:340px}}
+.card-largo:hover{border-color:#52525b;background:rgba(39,39,42,.6)}
+.card-largo .foto{width:80px;height:80px;border-radius:50%;overflow:hidden;flex:0 0 auto;box-shadow:0 2px 12px rgba(168,85,247,.3)}
+.card-largo .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.card-largo h4{margin:0;font-size:14px;font-weight:600}
+.card-largo p{margin:2px 0 0;color:#a1a1aa;font-size:12px}
+.card-largo .seta{color:#52525b;margin-left:auto}
+.icone{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:800;font-size:16px}
+.voltar{display:inline-flex;align-items:center;gap:6px;color:#a1a1aa;font-size:14px;margin-bottom:16px;background:none;border:0;padding:0}
+.voltar:hover{color:#fff}
+.banner{position:relative;border-radius:24px;overflow:hidden;margin-bottom:24px;height:176px;background:#18181b}
+@media(min-width:640px){.banner{height:224px}}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner .veu{position:absolute;inset:0;background:linear-gradient(to top,#000,rgba(0,0,0,.7),rgba(0,0,0,.3))}
+.banner .info{position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:12px}
+.banner .info img{width:56px;height:56px;border-radius:50%;border:2px solid;object-fit:contain;padding:4px;background:#000}
+.banner h2{margin:0;font-size:20px;font-weight:700}@media(min-width:640px){.banner h2{font-size:24px}}
+.banner p{margin:0;color:#d4d4d8;font-size:14px}
+.desc{color:#a1a1aa;font-size:14px;margin:0 0 24px;max-width:672px;line-height:1.55}
+.entrar{display:block;text-align:center;max-width:420px;margin:0 0 32px;padding:15px 20px;border-radius:999px;color:#fff;font-weight:900;letter-spacing:.18em;font-size:15px}
+.item{scroll-snap-align:start;flex:0 0 auto;width:280px}@media(min-width:640px){.item{width:340px}}
+.item a,.item .caixa{background:rgba(24,24,27,.6);border:1px solid #27272a;border-radius:16px;padding:16px;display:flex;align-items:flex-start;gap:12px;width:100%;transition:.15s}
+.item a:hover{background:rgba(39,39,42,.6);border-color:#52525b}
+.item h4{margin:0;font-size:14px;font-weight:600}
+.item p{margin:2px 0 0;color:#a1a1aa;font-size:12px;line-height:1.45}
+.item .seta{color:#52525b;margin-left:auto;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu" aria-label="Menu">☰</button>
+  <div class="logo"><img src="../../logo-korvil.webp" alt="KORVIL"></div>
+  <span style="width:38px"></span>
+</header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function icone(nome,cor){return '<span class="icone" style="background:'+cor+'22;color:'+cor+'">'+esc((nome||'?').trim().charAt(0))+'</span>';}
+
+const RESERVA = {"id": "kloja", "grupo": "Extensões", "pasta": "K.L KORVIL Loja", "nome": "K.L / KORVIL Loja", "tagline": "", "descricao": "Marketplace oficial", "cor": "#a855f7", "logo": "logo.svg", "banner": null, "entrar": "https://korvil-app.github.io/kloja/index.html", "categorias": []};
+function render(d){
+  document.title = d.nome + ' — CENTRAL KORVIL';
+  let h = '<a class="voltar" href="../../">← Central</a>';
+  h += '<div class="banner">' + (d.banner ? '<img src="'+esc(d.banner)+'" alt="'+esc(d.nome)+'">' : '')
+     + '<div class="veu"></div><div class="info">'
+     + (d.logo ? '<img src="'+esc(d.logo)+'" alt="'+esc(d.nome)+'" style="border-color:'+d.cor+';box-shadow:0 0 16px '+d.cor+'88">' : icone(d.nome,d.cor))
+     + '<div><h2>'+esc(d.nome)+'</h2>' + (d.tagline ? '<p>'+esc(d.tagline)+'</p>' : '') + '</div></div></div>';
+  if(d.descricao) h += '<p class="desc">'+esc(d.descricao)+'</p>';
+  if(d.entrar) h += '<a class="entrar" style="background:linear-gradient(90deg,'+d.cor+',#7c3aed)" href="'+esc(d.entrar)+'">ENTRAR</a>';
+  (d.categorias||[]).forEach(c=>{
+    h += '<div class="bloco"><h3 class="secao"><i style="background:'+d.cor+'"></i>'+esc(c.titulo)+'</h3><div class="row">'
+       + c.itens.map(i=>{
+           const dentro = icone(i.nome,d.cor)+'<div><h4>'+esc(i.nome)+'</h4><p>'+esc(i.descricao)+'</p></div><span class="seta">›</span>';
+           return '<div class="item">'+(i.href?'<a href="'+esc(i.href)+'">'+dentro+'</a>':'<div class="caixa">'+dentro+'</div>')+'</div>';
+         }).join('')
+       + '</div></div>';
+  });
+  document.getElementById('app').innerHTML = h;
+}
+fetch('dados.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(render).catch(()=>render(RESERVA));
+
+</script>
+</body>
+</html>

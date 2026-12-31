@@ -1,0 +1,21 @@
+caminho,conjunto,tipo,tamanho_bytes,sha1_frente1,dona_provavel,confianca,classe
+workspace/your_files/korvil-v221.apk,binario,.apk,786715,41738dc01c391e89d6d0efe8359679e4e1fd9882,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v222.apk,binario,.apk,634891,b184b0f2f25e178f267341eb458c695c8608ece0,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v224.apk,binario,.apk,33464,eb8a1a41b40c2aa347b13e54b6baa39b6b01e689,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v225.apk,binario,.apk,37560,4dde3b215c47271557fee85880084f60a6113eda,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v226.apk,binario,.apk,41656,7e3f49629b01c38e02bb6160ab5eca425eea27c1,SISTEMA K,provavel,seguro
+workspace/your_files/logos-centro-igual-korvil/sistema-k-centro-korvil-v1.png,binario,.png,1193673,b4f468bf123f29f18ceb4889d59b66a49fe1609a,SISTEMA K,clara,seguro
+workspace/your_files/logos-centro-igual-korvil/sistema-k-centro-nome-v2.png,binario,.png,1205416,8d0c8f4a5a33d72f2b28d73832e4243fff3620a6,SISTEMA K,clara,seguro
+workspace/your_files/korvil-app-android/korvil.apk,binario,.apk,25339,0596246776707a24daf4f9a28925feb8574a9e35,SISTEMA K,provavel,seguro
+workspace/your_files/teclado-holografico-v5/tecnologia/acessibilidade/teclado-holografico/index.html,texto,.html,1498,8fa622d3d06a0c4c88a7f667d9dffe245e9aa9b7,SISTEMA K,provavel,seguro
+workspace/your_files/teclado-holografico-v5/tecnologia/acessibilidade/teclado-holografico/mouse/README.md,texto,.md,562,cd5dfd03b1a9020180d130adff573fa196aa66ea,SISTEMA K,provavel,seguro
+workspace/your_files/teclado-holografico-v6/tecnologia/acessibilidade/teclado-holografico/index.html,texto,.html,1561,dfe3024fa4ca63a131d443179965d78a3789429a,SISTEMA K,provavel,seguro
+workspace/your_files/teclado-holografico-v6/tecnologia/acessibilidade/teclado-holografico/mouse/README.md,texto,.md,435,89911a6a3ee1d976d6a2028bf9d7b918d92e080e,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v224/versoes/index.html,texto,.html,11838,4123fcb89f462acd9f0c0bbd91a1cecc0cfab0d0,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v224/versoes/atualizacao.json,texto,.json,9771,64758ee6abe213e59e1a73413fcfc1e6a3bb108a,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v224/versoes/apk/telinha/versao.json,texto,.json,1932,514aa76a9f507f555d9dad3779f8fc2a7a26be91,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v226/versoes/index.html,texto,.html,19467,1095f3b321b1451c8a348c48083e95b8c0246bd6,SISTEMA K,provavel,seguro
+workspace/your_files/korvil-v226/versoes/apk/telinha/versao.json,texto,.json,1223,9d177806e8c339eeb5de7fee286a1a1a1fedbaa5,SISTEMA K,provavel,seguro
+workspace/your_files/casca-korvil-exemplo/LEIA.txt,texto,.txt,286,681734971053b9207af71f1842402b4ad6ff74ed,SISTEMA K,provavel,seguro
+workspace/your_files/casca-korvil-exemplo/fluxo.html,texto,.html,594,0571a37dfd0b0b5e93d7a911b6f55a1a1106565d,SISTEMA K,provavel,seguro
+workspace/your_files/casca-korvil-exemplo/casca.html,texto,.html,395,ce2d3bc13547b51afaef0a29aeb93ed358e0d08e,SISTEMA K,provavel,seguro
