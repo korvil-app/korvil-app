@@ -1,0 +1,1 @@
+{"description":"Sistema híbrido KORVIL: cada agente mantém estrutura própria e todos se conectam ao orquestrador central (S.O.K.) para trocar aprendizados.","engines":{"node":">=18"},"main":"src/orchestrator.js","name":"korvil-sistema-hibrido","private":true,"scripts":{"example":"node example.js","start":"node server.js","test":"node --test"},"version":"1.0.0"}

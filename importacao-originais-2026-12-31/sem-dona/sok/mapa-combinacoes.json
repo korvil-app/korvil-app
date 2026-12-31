@@ -1,0 +1,27 @@
+{
+  "regra": "cada codigo individual no repo da IA dona; combinado so conecta por comandos; conteudo nao fica salvo inteiro no repo",
+  "ias": {
+    "kai": "pensamento, texto e assunto geral",
+    "kbd": "dados, pesquisa e fontes",
+    "kor": "imagem, câmera e visual",
+    "sistemak": "documentos e serviços profissionais",
+    "ktp": "treino e Projeto Transformação",
+    "kafortunado": "empreendedorismo e finanças",
+    "kalma": "saúde e beleza",
+    "sok": "automação, controle e integrações",
+    "alfa": "memória e guarda da fonte",
+    "omega": "entrega e painel do dono",
+    "forja": "construção de sites, apps e código",
+    "kloja": "loja e checkout",
+    "komfome": "comida e delivery",
+    "konversa": "voz e comunicação",
+    "keditor": "edição de imagem e vídeo",
+    "klone": "extração e recriação sem plágio"
+  },
+  "exemplo_kbd_klone": [
+    "kbd pesquisa",
+    "klone extrai",
+    "kai resume",
+    "konversa fala"
+  ]
+}

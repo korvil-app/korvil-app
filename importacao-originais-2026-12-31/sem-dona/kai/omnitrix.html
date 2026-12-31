@@ -1,0 +1,2250 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05070a" />
+    <link rel="icon" href="data:," />
+    <title>Omnitrix</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        color-scheme:dark;
+        --bg:#05070a;
+        --bg2:#0c100d;
+        --panel:#10160f;
+        --panel2:#151d13;
+        --line:#26331f;
+        --txt:#e8f5e2;
+        --muted:#9db894;
+        --green:#39ff3c;
+        --green2:#19c81e;
+        --green-dim:#0f3d12;
+        --glow:57,255,60;
+        --red:#ff2e35;
+        --amber:#ffc21f;
+        --device:#111;
+        --device2:#1d1d1d;
+        --dialface:#46ff4d;
+        --face-hi:#7dff82;
+        --silhouette:#04140a;
+        --shadow:0 10px 40px rgba(0,0,0,.55);
+      }
+      /* ===== temas por núcleo de tecnologia ===== */
+      body[data-core="turbo"]{
+        --green:#2ec5ff; --green2:#0e8fd6; --dialface:#37c6ff; --face-hi:#a5e8ff;
+        --glow:46,197,255; --green-dim:#0b3049; --line:#1d3d52; --panel:#0d141b; --panel2:#12202c;
+        --bg:#06090c; --bg2:#0a1016; --txt:#e2f4ff; --muted:#8fb8cc; --silhouette:#03141f;
+      }
+      body[data-core="nanite"]{
+        --green:#ff9a1f; --green2:#e06f00; --dialface:#ffa63d; --face-hi:#ffd08a;
+        --glow:255,154,31; --green-dim:#4a2a05; --line:#523a1d; --panel:#171009; --panel2:#241708;
+        --bg:#0c0805; --bg2:#120d07; --txt:#ffefe0; --muted:#cfa887; --silhouette:#1f0f00;
+      }
+      body[data-core="morph"]{
+        --green:#ff3860; --green2:#d81b45; --dialface:#ff5277; --face-hi:#ff9db4;
+        --glow:255,56,96; --green-dim:#4a0f1e; --line:#521d2d; --panel:#170d11; --panel2:#241118;
+        --bg:#0c0608; --bg2:#120a0d; --txt:#ffe8ee; --muted:#cc93a5; --silhouette:#1f030b;
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; }
+      body{
+        font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(1100px 620px at 50% -10%, rgba(var(--glow),.17), transparent 60%),
+          radial-gradient(900px 500px at 85% 110%, rgba(var(--glow),.07), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg));
+        color:var(--txt);
+        min-height:100vh;
+        transition: background .5s ease, color .5s ease;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:14px 14px 28px; }
+
+      /* ---------- status bar ---------- */
+      .statusbar{
+        display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;
+        background:var(--panel); border:1px solid var(--line); border-radius:14px;
+        padding:8px 12px; box-shadow:var(--shadow);
+      }
+      .status-left{ display:flex; align-items:center; gap:10px; min-width:0; }
+      .core-dot{ width:14px; height:14px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); flex:none; }
+      .core-dot.recharge{ background:var(--red); box-shadow:0 0 12px var(--red); animation:blink .5s steps(2) infinite; }
+      .core-dot.transformed{ background:#fff; box-shadow:0 0 14px var(--green); }
+      @keyframes blink{ 50%{ opacity:.25; } }
+      .status-text{ font-size:.92rem; font-weight:600; letter-spacing:.02em; }
+      .status-text small{ display:block; font-weight:400; color:var(--muted); font-size:.78rem; }
+      .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+      .chip{
+        font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+        border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--muted);
+        background:var(--panel2); font-variant-numeric:tabular-nums;
+      }
+      .chip.on{ color:#04140a; background:var(--green); border-color:var(--green2); }
+      .chip.warn{ color:#2a1500; background:var(--amber); border-color:#d9a400; }
+      .chip b{ color:var(--txt); font-weight:800; }
+      .chip.on b{ color:#04140a; }
+
+      /* ---------- seletor de núcleo ---------- */
+      .corebar{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px; }
+      @media (max-width:640px){ .corebar{ grid-template-columns:repeat(2,1fr); } }
+      .core-tab{
+        border:1px solid var(--line); background:var(--panel); color:var(--txt); border-radius:14px;
+        padding:10px 12px; cursor:pointer; text-align:left; box-shadow:var(--shadow);
+        display:flex; flex-direction:column; gap:1px; min-height:64px;
+      }
+      .core-tab b{ font-size:.98rem; letter-spacing:.05em; }
+      .core-tab small{ color:var(--muted); font-size:.74rem; }
+      .core-tab .dotc{ width:10px; height:10px; border-radius:50%; margin-bottom:4px; }
+      .core-tab.on{ border-color:var(--green); box-shadow:0 0 0 2px var(--green2), 0 0 18px rgba(var(--glow),.25); }
+      .core-tab:active{ transform:scale(.98); }
+
+      /* ---------- layout ---------- */
+      .layout{ display:grid; grid-template-columns: minmax(300px,430px) 1fr; gap:16px; margin-top:16px; align-items:start; }
+      @media (max-width:820px){ .layout{ grid-template-columns:1fr; } }
+      .card{
+        background:var(--panel); border:1px solid var(--line); border-radius:18px;
+        padding:16px; box-shadow:var(--shadow);
+      }
+      .card h2{ margin:0 0 10px; font-size:1rem; letter-spacing:.04em; }
+      .card h2 .sub{ color:var(--muted); font-weight:400; font-size:.8rem; letter-spacing:0; }
+
+      /* ---------- the watch (realista: pulseira, parafusos, metal escovado) ---------- */
+      .watch-zone{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+      .watch-zone:fullscreen{ background:var(--bg); justify-content:center; padding:20px; overflow:auto; }
+      .watch-zone:fullscreen .watch{ width:min(88vmin,560px); }
+      .strap{
+        width:118px; height:34px; margin-bottom:-16px; z-index:0; border-radius:10px 10px 0 0;
+        background:linear-gradient(90deg,#0a0a0a,#232323 30%,#101010 55%,#262626 80%,#080808);
+        box-shadow:inset 0 0 0 2px #000, inset 0 -8px 12px rgba(0,0,0,.8);
+        position:relative;
+      }
+      .strap::after{ content:""; position:absolute; left:50%; top:6px; bottom:2px; width:34px; transform:translateX(-50%);
+        background:repeating-linear-gradient(180deg, transparent 0 5px, rgba(0,0,0,.65) 5px 8px); border-radius:4px; }
+      .strap.bottom{ margin:-16px 0 0; border-radius:0 0 10px 10px; box-shadow:inset 0 0 0 2px #000, inset 0 8px 12px rgba(0,0,0,.8); }
+      .watch{
+        position:relative; z-index:1; width:min(78vw,340px); aspect-ratio:1; border-radius:50%;
+        background:
+          radial-gradient(circle at 32% 26%, rgba(255,255,255,.20), transparent 42%),
+          radial-gradient(circle at 50% 38%, #333, var(--device2) 55%, var(--device) 78%);
+        border:6px solid #000;
+        box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 0 0 3px #2e2e2e, inset 0 -16px 32px rgba(0,0,0,.75), 0 0 34px rgba(var(--glow),.14);
+        touch-action:none; user-select:none; -webkit-user-select:none;
+      }
+      .watch::before, .watch::after{
+        content:""; position:absolute; top:50%; width:16px; height:64px; background:#050505;
+        border-radius:6px; transform:translateY(-50%); box-shadow:inset 0 0 0 2px #262626;
+      }
+      .watch::before{ left:-13px; } .watch::after{ right:-13px; }
+      .screw{ position:absolute; width:13px; height:13px; border-radius:50%; z-index:3;
+        background:radial-gradient(circle at 35% 30%, #6a6a6a, #222 70%); box-shadow:inset 0 0 0 1px #000, 0 1px 2px rgba(0,0,0,.7); }
+      .screw::after{ content:""; position:absolute; left:1.5px; right:1.5px; top:50%; height:2px; margin-top:-1px; background:#0a0a0a; border-radius:2px; }
+      .screw.s1{ top:9%; left:16%; transform:rotate(35deg); } .screw.s2{ top:9%; right:16%; transform:rotate(-70deg); }
+      .screw.s3{ bottom:9%; left:16%; transform:rotate(110deg); } .screw.s4{ bottom:9%; right:16%; transform:rotate(15deg); }
+      .ring{
+        position:absolute; inset:26px; border-radius:50%;
+        background: conic-gradient(from 0deg, #1a1a1a 0 8deg, #3d3d3d 8deg 10deg, #1a1a1a 10deg 44deg, #3d3d3d 44deg 46deg, #1a1a1a 46deg 80deg, #3d3d3d 80deg 82deg, #1a1a1a 82deg 116deg, #3d3d3d 116deg 118deg, #1a1a1a 118deg 152deg, #3d3d3d 152deg 154deg, #1a1a1a 154deg 188deg, #3d3d3d 188deg 190deg, #1a1a1a 190deg 224deg, #3d3d3d 224deg 226deg, #1a1a1a 226deg 260deg, #3d3d3d 260deg 262deg, #1a1a1a 262deg 296deg, #3d3d3d 296deg 298deg, #1a1a1a 298deg 332deg, #3d3d3d 332deg 334deg, #1a1a1a 334deg 360deg);
+        box-shadow: inset 0 0 0 3px #000, inset 0 0 22px rgba(0,0,0,.85);
+        transition: transform .45s cubic-bezier(.2,1.4,.4,1);
+      }
+      .ring .dot{
+        position:absolute; left:50%; top:50%; width:15px; height:15px; margin:-7.5px;
+        border-radius:50%; background:#3a3a3a; border:2px solid #000;
+      }
+      .ring .dot.sel{ background:var(--green); box-shadow:0 0 10px var(--green); }
+      body.recharging .ring .dot.sel{ background:var(--red); box-shadow:0 0 10px var(--red); }
+      .face{
+        position:absolute; inset:64px; border-radius:50%; border:5px solid #000;
+        background: radial-gradient(circle at 50% 35%, var(--face-hi), var(--dialface) 55%, var(--green2));
+        box-shadow: inset 0 0 26px rgba(0,40,0,.5), 0 0 24px rgba(var(--glow),.45);
+        display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;
+      }
+      .face::after{ content:""; position:absolute; inset:0; border-radius:50%;
+        background:linear-gradient(155deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.06) 34%, transparent 55%); pointer-events:none; }
+      body.recharging .face{
+        background: radial-gradient(circle at 50% 35%, #ff8a8e, #ff454b 55%, #c40f16);
+        box-shadow: inset 0 0 26px rgba(60,0,0,.55), 0 0 24px rgba(255,46,53,.5);
+      }
+      .face svg{ width:72%; height:72%; color:var(--silhouette); pointer-events:none; }
+      .face .hourglass{
+        position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+        font-weight:800; font-size:2rem; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.6); letter-spacing:.05em; z-index:2;
+      }
+      body.recharging .face svg{ display:none; }
+      body.recharging .face .hourglass{ display:flex; }
+      .face:active{ transform:scale(.985); }
+      .watch.slam .face{ animation:slam .35s ease; }
+      @keyframes slam{ 0%{ transform:scale(1);} 35%{ transform:scale(.9);} 100%{ transform:scale(1);} }
+      .alien-name{
+        font-size:1.5rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; text-align:center; line-height:1.1;
+      }
+      .alien-name small{ display:block; font-size:.78rem; font-weight:600; color:var(--muted); letter-spacing:.14em; }
+      .nav-row{ display:flex; gap:10px; align-items:center; width:100%; }
+      .nav-btn{
+        width:52px; height:52px; flex:none; border-radius:50%; border:1px solid var(--line); cursor:pointer;
+        background:var(--panel2); color:var(--txt); font-size:1.3rem; display:flex; align-items:center; justify-content:center;
+      }
+      .nav-btn:active{ transform:scale(.94); }
+      .transform-btn{
+        flex:1; min-height:56px; border:none; border-radius:14px; cursor:pointer;
+        background:linear-gradient(180deg, var(--face-hi), var(--green2)); color:#03140a;
+        font-size:1.08rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase;
+        box-shadow:0 8px 24px rgba(var(--glow),.35), inset 0 -3px 0 rgba(0,0,0,.25);
+      }
+      .transform-btn:active{ transform:translateY(2px); }
+      .transform-btn:disabled{ filter:grayscale(.7) brightness(.6); cursor:not-allowed; box-shadow:none; }
+      .hint{ font-size:.8rem; color:var(--muted); text-align:center; margin:0; }
+
+      /* ---------- controls ---------- */
+      .controls{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+      .ctl-btn{
+        border:1px solid var(--line); background:var(--panel2); color:var(--txt); border-radius:12px;
+        padding:10px 12px; cursor:pointer; font-weight:700; font-size:.9rem; min-height:52px;
+        display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left;
+      }
+      .ctl-btn small{ font-weight:400; color:var(--muted); font-size:.74rem; }
+      .ctl-btn.on{ border-color:var(--green2); background:var(--green-dim); }
+      .ctl-btn:active{ transform:scale(.98); }
+      .ctl-btn:disabled{ opacity:.45; cursor:not-allowed; }
+      select.ctl-select{
+        width:100%; border:1px solid var(--line); background:var(--panel2); color:var(--txt);
+        border-radius:12px; padding:10px; font-weight:700; font-size:.9rem; min-height:52px;
+      }
+      .ctl-label{ font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+
+      /* ---------- projetor 3D/4D ---------- */
+      .holo-stage{
+        position:relative; border-radius:14px; overflow:hidden; background:#000; aspect-ratio:16/10;
+        border:1px solid var(--line);
+      }
+      .holo-stage canvas{ width:100%; height:100%; display:block; }
+      .holo-tag{
+        position:absolute; top:10px; left:10px; background:rgba(0,0,0,.55); color:var(--green);
+        font-size:.7rem; font-weight:700; letter-spacing:.1em; padding:5px 9px; border-radius:6px; pointer-events:none; z-index:2;
+      }
+      .holo-fallback{ padding:22px 14px; color:var(--muted); font-size:.88rem; text-align:center; }
+      .holo-row{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+      .holo-row .ctl-btn{ flex:1; align-items:center; text-align:center; }
+
+      /* ---------- alien grid ---------- */
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; }
+      .alien-card{
+        border:1px solid var(--line); background:var(--panel2); border-radius:14px; padding:10px 6px 8px;
+        cursor:pointer; text-align:center; color:var(--txt); min-height:104px;
+        display:flex; flex-direction:column; align-items:center; gap:6px;
+      }
+      .alien-card .thumb{
+        width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        background: radial-gradient(circle at 50% 35%, var(--face-hi), var(--dialface) 60%, var(--green2));
+        border:3px solid #000;
+      }
+      .alien-card .thumb svg{ width:74%; height:74%; color:var(--silhouette); }
+      .alien-card span{ font-size:.76rem; font-weight:700; line-height:1.15; }
+      .alien-card.sel{ border-color:var(--green); box-shadow:0 0 0 2px var(--green2), 0 0 18px rgba(var(--glow),.25); }
+      .alien-card:active{ transform:scale(.97); }
+      body.recharging .alien-card{ opacity:.45; pointer-events:none; }
+
+      /* ---------- info panel ---------- */
+      .info-head{ display:flex; gap:14px; align-items:center; }
+      .info-head .big-thumb{
+        width:84px; height:84px; flex:none; border-radius:50%; border:4px solid #000;
+        background: radial-gradient(circle at 50% 35%, var(--face-hi), var(--dialface) 60%, var(--green2));
+        display:flex; align-items:center; justify-content:center;
+      }
+      .info-head .big-thumb svg{ width:76%; height:76%; color:var(--silhouette); }
+      .info-head h3{ margin:0; font-size:1.25rem; }
+      .info-head p{ margin:2px 0 0; color:var(--muted); font-size:.85rem; }
+      .species{ font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green2); }
+      .powers{ margin:12px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px; }
+      .powers li{ background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:5px 11px; font-size:.8rem; }
+      .stat{ margin-top:12px; }
+      .stat .row{ display:flex; justify-content:space-between; font-size:.8rem; margin-bottom:4px; }
+      .stat .row b{ font-variant-numeric:tabular-nums; }
+      .bar{ height:10px; border-radius:6px; background:var(--green-dim); overflow:hidden; }
+      .bar i{ display:block; height:100%; background:linear-gradient(90deg, var(--green2), var(--green)); border-radius:6px; transition:width .4s ease; }
+      .desc{ color:var(--muted); font-size:.9rem; line-height:1.5; margin:12px 0 0; }
+
+      /* ---------- AR ---------- */
+      .ar-stage{
+        position:relative; border-radius:14px; overflow:hidden; background:#000; aspect-ratio:4/3; display:none;
+      }
+      .ar-stage.open{ display:block; }
+      .ar-stage video{ width:100%; height:100%; object-fit:cover; transform:scaleX(-1); display:block; }
+      .ar-holo{
+        position:absolute; left:50%; bottom:6%; transform:translateX(-50%); width:44%;
+        color:var(--green); opacity:.85; filter:drop-shadow(0 0 14px rgba(var(--glow),.8));
+        animation:hover 2.6s ease-in-out infinite; pointer-events:none;
+      }
+      @keyframes hover{ 0%,100%{ transform:translateX(-50%) translateY(0);} 50%{ transform:translateX(-50%) translateY(-10px);} }
+      .ar-frame{ position:absolute; inset:10px; border:2px solid rgba(var(--glow),.55); border-radius:12px; pointer-events:none; }
+      .ar-tag{
+        position:absolute; top:16px; left:16px; background:rgba(0,0,0,.55); color:var(--green);
+        font-size:.72rem; font-weight:700; letter-spacing:.1em; padding:5px 9px; border-radius:6px; pointer-events:none;
+      }
+      .ar-msg{ font-size:.85rem; color:var(--muted); margin:10px 0 0; }
+      .ar-msg:empty{ display:none; }
+
+      /* ---------- log ---------- */
+      .log{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto; }
+      .log li{ background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-size:.84rem; }
+      .log li b{ color:var(--green2); }
+      .log .empty{ color:var(--muted); }
+      .voice-line{ font-size:.85rem; color:var(--muted); margin:10px 0 0; min-height:1.2em; }
+      .voice-line b{ color:var(--txt); }
+
+      /* ---------- transform overlay ---------- */
+      .overlay{
+        position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+        background-color:rgba(3,10,6,.92);
+        background-image:radial-gradient(circle at 50% 45%, rgba(var(--glow),.32), rgba(0,0,0,.6) 68%);
+        padding:18px;
+      }
+      .overlay.open{ display:flex; }
+      .overlay .inner{ text-align:center; max-width:420px; width:100%; }
+      .overlay .flash-art{
+        width:min(62vw,260px); aspect-ratio:1; margin:0 auto; border-radius:50%;
+        background: radial-gradient(circle at 50% 35%, var(--face-hi), var(--dialface) 55%, var(--green2));
+        border:6px solid #000; display:flex; align-items:center; justify-content:center;
+        box-shadow:0 0 60px rgba(var(--glow),.75);
+      }
+      .overlay .flash-art svg{ width:76%; height:76%; color:var(--silhouette); }
+      .overlay.pop .flash-art{ animation:pop .5s cubic-bezier(.2,1.6,.4,1); }
+      @keyframes pop{ 0%{ transform:scale(.3); filter:brightness(3);} 100%{ transform:scale(1); filter:brightness(1);} }
+      .overlay h2{ margin:16px 0 2px; font-size:2rem; letter-spacing:.05em; text-transform:uppercase; color:#f4fff4; text-shadow:0 2px 14px rgba(0,0,0,.8); }
+      .overlay .timer-num{ color:#f4fff4; text-shadow:0 2px 14px rgba(0,0,0,.8); }
+      .overlay .sp{ color:var(--green); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; }
+      .timer-wrap{ margin:18px auto 6px; width:min(70vw,300px); }
+      .timer-num{ font-size:2.4rem; font-weight:900; font-variant-numeric:tabular-nums; }
+      .timer-bar{ height:12px; border-radius:8px; background:rgba(255,255,255,.14); overflow:hidden; margin-top:6px; }
+      .timer-bar i{ display:block; height:100%; background:var(--green); width:100%; }
+      .timer-bar i.low{ background:var(--red); }
+      .overlay .row{ display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+      .btn-ghost{
+        border:1px solid var(--green2); color:var(--green); background:rgba(0,0,0,.4); border-radius:12px;
+        padding:12px 18px; font-weight:800; letter-spacing:.06em; cursor:pointer; min-height:48px; text-transform:uppercase;
+      }
+      .btn-solid{
+        border:none; color:#03140a; background:var(--green); border-radius:12px;
+        padding:12px 18px; font-weight:800; letter-spacing:.06em; cursor:pointer; min-height:48px; text-transform:uppercase;
+      }
+      .master-note{ color:#fff; opacity:.75; font-size:.85rem; margin-top:10px; }
+
+      .flash{ position:fixed; inset:0; background:#baffbc; opacity:0; pointer-events:none; z-index:60; }
+      body[data-core="turbo"] .flash{ background:#bdeaff; }
+      body[data-core="nanite"] .flash{ background:#ffe3ba; }
+      body[data-core="morph"] .flash{ background:#ffc2d1; }
+      .flash.go{ animation:flashA .45s ease-out; }
+      @keyframes flashA{ 0%{ opacity:.95;} 100%{ opacity:0;} }
+
+      @media (prefers-reduced-motion: reduce){
+        .ring, .bar i{ transition:none; }
+        .ar-holo, .core-dot.recharge{ animation:none; }
+      }
+
+      /* ================= MODO CYBERPUNK ================= */
+      body::before{
+        content:""; position:fixed; inset:0; z-index:70; pointer-events:none; opacity:.5;
+        background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+        mix-blend-mode:multiply;
+      }
+      body::after{
+        content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+        background:
+          linear-gradient(rgba(var(--glow),.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(var(--glow),.09) 1px, transparent 1px);
+        background-size:44px 44px;
+      }
+      .wrap{ position:relative; z-index:1; }
+      .card, .statusbar, .core-tab{
+        border-radius:6px;
+        clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+        box-shadow:var(--shadow), 0 0 22px rgba(var(--glow),.10), inset 0 0 0 1px rgba(var(--glow),.10);
+      }
+      .card h2, .status-text, .alien-name, .ctl-label{
+        text-shadow:0 0 12px rgba(var(--glow),.35);
+      }
+      .chip, .ctl-btn, .alien-card, .powers li, .log li, select.ctl-select{
+        border-radius:4px;
+        clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      }
+      .transform-btn{
+        border-radius:6px;
+        clip-path:polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        box-shadow:0 8px 24px rgba(var(--glow),.45), 0 0 34px rgba(var(--glow),.35), inset 0 -3px 0 rgba(0,0,0,.25);
+      }
+      .ctl-btn.on, .chip.on{ box-shadow:0 0 16px rgba(var(--glow),.45); }
+      .watch{ box-shadow:0 24px 60px rgba(0,0,0,.65), inset 0 0 0 3px #2e2e2e, inset 0 -16px 32px rgba(0,0,0,.75), 0 0 54px rgba(var(--glow),.35); }
+      .face{ box-shadow:inset 0 0 26px rgba(0,40,0,.5), 0 0 38px rgba(var(--glow),.6); }
+      .bar i{ box-shadow:0 0 10px rgba(var(--glow),.7); }
+      .alien-card.sel{ box-shadow:0 0 0 2px var(--green2), 0 0 26px rgba(var(--glow),.5); }
+
+      /* ===== GRADE ÚNICA 100dvh: tudo na mesma tela, sem rolagem ===== */
+      :root{ --holo:#25e2ff; --holo2:#12f5d2; }
+      html,body{ height:100%; overflow:hidden; }
+      body{ height:100dvh; }
+      body::after{
+        background:
+          linear-gradient(rgba(37,226,255,.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37,226,255,.05) 1px, transparent 1px);
+        background-size:44px 44px;
+      }
+      .wrap{ height:100dvh; max-width:1460px; padding:6px; display:flex; flex-direction:column; gap:6px; }
+      .statusbar{ flex:none; padding:5px 10px; }
+      .layout{ flex:1; min-height:0; margin-top:0; display:grid; grid-template-columns:296px minmax(0,1fr) 336px; gap:8px; align-items:stretch; }
+      .center-col,.right-col{ display:flex; flex-direction:column; gap:8px; min-height:0; overflow:hidden; }
+      .card{ padding:9px; overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+      .card h2{ font-size:.88rem; margin-bottom:6px; flex:none; }
+      .hint{ font-size:.72rem; }
+
+      /* ---------- relógio / coluna esquerda ---------- */
+      .watch-zone{ position:relative; gap:5px; align-items:center; }
+      .strap{ height:16px; margin-bottom:-9px; }
+      .strap.bottom{ margin:-9px 0 0; }
+      .watch{ width:min(168px,20vh); }
+      .ring{ inset:8%; }
+      .face{ inset:19.5%; }
+      .alien-name{ font-size:1.15rem; }
+      .nav-btn{ width:44px; height:44px; }
+      .transform-btn{ min-height:46px; }
+      .ctl-label{ margin-bottom:4px; }
+      .controls{ grid-template-columns:repeat(2,1fr); gap:6px; }
+      .ctl-btn{ min-height:30px; padding:5px 8px; font-size:.82rem; }
+      .ctl-btn small{ display:none; }
+      select.ctl-select{ min-height:30px; padding:5px 8px; }
+      .ar-stage.open{ position:absolute; inset:6px; z-index:8; aspect-ratio:auto; }
+      .ar-stage.open ~ .ar-msg{ position:absolute; left:12px; right:12px; bottom:64px; z-index:9; background:rgba(0,0,0,.6); padding:5px 8px; border-radius:6px; }
+      #arActions{ position:absolute; left:6px; right:6px; bottom:6px; z-index:9; }
+
+      /* ---------- centro ---------- */
+      .center-col .card:nth-child(1){ flex:1 1 0; }
+      .holo-stage{ height:104px; aspect-ratio:auto; flex:none; }
+      .holo-fallback{ padding:26px 10px 8px; font-size:.78rem; }
+      .dual-cams .cam-box{ height:92px; aspect-ratio:auto; }
+
+      /* ---------- direita ---------- */
+      .right-col .card:nth-child(2){ flex:1 1 0; }
+      .right-col .card:nth-child(4){ flex:none; height:64px; }
+      .log li{ padding:6px 9px; font-size:.8rem; }
+      .grid{ flex:1; min-height:0; grid-template-columns:repeat(7,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:6px; }
+      .alien-card{ min-height:0; min-width:0; overflow:hidden; padding:5px 3px; justify-content:center; gap:4px; }
+      .alien-card .thumb{ width:20px; height:20px; }
+      .alien-card span{ font-size:.52rem; line-height:1.05; min-width:0; overflow-wrap:anywhere; }
+      .voice-line{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .log{ flex:1; min-height:0; max-height:none; }
+      .desc{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      /* dados da forma em grade 2 colunas: estatísticas lado a lado */
+      section[aria-label="Dados da forma"]{ display:grid; grid-template-columns:1fr 1fr; grid-template-areas:"head head" "powers powers" "s1 s2" "s3 s4" "desc desc"; gap:4px 10px; align-content:start; }
+      section[aria-label="Dados da forma"] .info-head{ grid-area:head; }
+      section[aria-label="Dados da forma"] .powers{ grid-area:powers; margin-top:2px; }
+      section[aria-label="Dados da forma"] .desc{ grid-area:desc; margin-top:2px; }
+      section[aria-label="Dados da forma"] .stat{ margin-top:0; }
+      section[aria-label="Dados da forma"] .stat:nth-child(4){ grid-area:s1; }
+      section[aria-label="Dados da forma"] .stat:nth-child(5){ grid-area:s2; }
+      section[aria-label="Dados da forma"] .stat:nth-child(6){ grid-area:s3; }
+      section[aria-label="Dados da forma"] .stat:nth-child(7){ grid-area:s4; }
+      section[aria-label="Dados da forma"] .info-head .big-thumb{ width:68px; height:68px; }
+      section[aria-label="Dados da forma"] .bar{ height:8px; }
+
+      /* ===== MESA STARK: holograma ciano/teal translúcido em wireframe ===== */
+      .armor-stage{ position:relative; flex:1; min-height:0; border-radius:12px; overflow:hidden;
+        border:1px solid rgba(37,226,255,.45);
+        background:
+          radial-gradient(ellipse at 50% 92%, rgba(18,245,210,.20), transparent 55%),
+          linear-gradient(rgba(37,226,255,.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37,226,255,.07) 1px, transparent 1px),
+          #010507;
+        background-size:auto,26px 26px,26px 26px,auto;
+      }
+      .armor-stage::after{ content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+        background:repeating-linear-gradient(0deg, rgba(160,250,255,.05) 0 1px, transparent 1px 4px); }
+      .armor-stage video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:.3s; }
+      .armor-stage.cam-on video{ opacity:.55; }
+      .armor-svg{ position:absolute; inset:0; width:100%; height:100%; z-index:2;
+        filter:drop-shadow(2px 0 0 rgba(255,40,80,.26)) drop-shadow(-2px 0 0 rgba(0,255,255,.30)) drop-shadow(0 0 14px rgba(37,226,255,.35));
+        animation:holoFlicker 4.5s ease-in-out infinite; }
+      @keyframes holoFlicker{ 0%,100%{opacity:1} 92%{opacity:1} 93%{opacity:.82} 94%{opacity:1} 96%{opacity:.9} 97%{opacity:1} }
+      .armor-svg [stroke="var(--green)"]{ stroke:rgba(90,235,255,.8); }
+      .armor-piece [fill^="rgba"]{ fill:rgba(37,226,255,.16); }
+      .armor-piece [fill="var(--green)"]{ fill:var(--holo); }
+      .armor-piece path,.armor-piece rect{ stroke:rgba(150,245,255,.95); }
+      .armor-piece circle{ stroke:rgba(190,250,255,.95); }
+      .armor-piece{ cursor:grab; transition:transform .7s cubic-bezier(.2,1.4,.3,1),opacity .5s; filter:drop-shadow(0 0 9px rgba(37,226,255,.8)); }
+      .armor-piece.off{ opacity:0; pointer-events:none; }
+      .armor-piece[data-part="head"].off{ transform:translateY(-70px) scale(.6); }
+      .armor-piece[data-part="chest"].off{ transform:scale(.4); transform-origin:100px 95px; }
+      .armor-piece[data-part="armL"].off{ transform:translate(-60px,-10px) rotate(-30deg); }
+      .armor-piece[data-part="armR"].off{ transform:translate(60px,-10px) rotate(30deg); }
+      .armor-piece[data-part="legL"].off{ transform:translate(-30px,60px); }
+      .armor-piece[data-part="legR"].off{ transform:translate(30px,60px); }
+      .armor-piece[data-part="back"].off{ transform:scale(1.6); opacity:0; }
+      .armor-piece.dragging{ transition:none; cursor:grabbing; opacity:.85; }
+      .gauntlet{ position:absolute; right:1%; top:50%; transform:translateY(-50%); width:54%; z-index:1; pointer-events:none;
+        filter:drop-shadow(2px 0 0 rgba(255,40,80,.30)) drop-shadow(-2px 0 0 rgba(0,255,255,.35)) drop-shadow(0 0 12px rgba(37,226,255,.35)); }
+      .blueprint{ position:absolute; top:4px; right:4px; bottom:4px; width:46%; z-index:1; pointer-events:none;
+        filter:drop-shadow(1.5px 0 0 rgba(255,40,80,.30)) drop-shadow(-1.5px 0 0 rgba(0,255,255,.35)); }
+      @media(min-width:641px){ .armor-svg{ width:63%; } }
+      .holo-table{ position:absolute; left:6%; right:44%; bottom:8px; height:16px; border-radius:50%; z-index:1;
+        border:2px solid rgba(37,226,255,.65); box-shadow:0 0 24px rgba(37,226,255,.5), inset 0 0 18px rgba(37,226,255,.35); }
+      .holo-table::before,.holo-table::after{ content:""; position:absolute; border-radius:50%; }
+      .holo-table::before{ inset:-13px 7%; border:1px dashed rgba(37,226,255,.45); }
+      .holo-table::after{ inset:-25px 15%; border:1px dotted rgba(18,245,210,.35); }
+      .armor-stage .holo-tag{ z-index:5; color:var(--holo); }
+      .armor-btns{ display:flex; flex-wrap:wrap; gap:6px; margin-top:7px; flex:none; }
+      .armor-btns button{ flex:1; min-width:80px; border:1px solid rgba(37,226,255,.35); background:var(--panel2); color:var(--txt); border-radius:8px; padding:6px 5px; font-weight:700; font-size:.76rem; cursor:pointer; min-height:32px; }
+      .armor-btns button.on{ background:var(--holo); color:#02131a; border-color:var(--holo); }
+
+      /* ---------- projetor holográfico ---------- */
+      .holo-stage{ background-color:#010507; border:1px solid rgba(37,226,255,.4);
+        background-image:linear-gradient(rgba(37,226,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(37,226,255,.06) 1px, transparent 1px); background-size:22px 22px; }
+      .holo-stage canvas{ filter:drop-shadow(2px 0 0 rgba(255,40,80,.16)) drop-shadow(-2px 0 0 rgba(0,255,255,.20)); }
+      .holo-tag{ color:var(--holo); }
+      .holo-row{ display:flex; gap:8px; margin-top:7px; flex:none; }
+      .holo-row .ctl-btn{ flex:1; align-items:center; text-align:center; }
+
+      /* ---------- câmeras + gestos ---------- */
+      .dual-cams{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .cam-box{ position:relative; background:#000; border-radius:10px; overflow:hidden; border:1px solid rgba(37,226,255,.35); }
+      .cam-box video{ width:100%; height:100%; object-fit:cover; display:block; }
+      .cam-box span{ position:absolute; left:6px; top:6px; background:rgba(0,0,0,.6); color:var(--holo); font-size:.62rem; font-weight:800; letter-spacing:.08em; padding:3px 6px; border-radius:4px; }
+      .gesture-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .gesture-grid .gstat{ font-size:.72rem; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px; }
+      .gesture-grid .gstat b{ color:var(--holo); }
+      .sync-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--holo); box-shadow:0 0 10px var(--holo); animation:blink 1.2s infinite; vertical-align:middle; }
+
+      /* ---------- comandos ---------- */
+      .cmd-row{ display:flex; gap:6px; }
+      .cmd-row input{ flex:1; background:#050a06; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:8px 10px; font-size:.88rem; min-width:0; }
+      .cmd-row button{ background:var(--green); color:#021207; border:0; border-radius:8px; padding:0 14px; font-weight:900; cursor:pointer; }
+      .quick-cmds{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+      .quick-cmds button{ border:1px solid var(--line); background:var(--panel2); color:var(--txt); border-radius:999px; padding:2px 7px; font-size:.62rem; font-weight:700; cursor:pointer; min-height:22px; }
+
+      @media (prefers-reduced-motion: reduce){ .armor-svg{ animation:none; } }
+
+      /* ===== CELULAR / TABLET: grade de áreas 2 colunas — todos os painéis visíveis ===== */
+      @media (max-width:1023px){
+        .layout{ grid-template-columns:1fr 1fr; grid-template-rows:1.38fr .52fr .88fr .6fr .95fr .85fr;
+          grid-template-areas:"watch armor" "watch projector" "watch cameras" "catalog catalog" "commands data" "log log"; gap:6px; }
+        .center-col,.right-col{ display:contents; }
+        #watchZone{ grid-area:watch; }
+        .center-col>section:nth-child(1){ grid-area:armor; }
+        .center-col>section:nth-child(2){ grid-area:projector; }
+        .center-col>section:nth-child(3){ grid-area:catalog; }
+        .right-col>section:nth-child(1){ grid-area:commands; }
+        .right-col>section:nth-child(2){ grid-area:cameras; }
+        .right-col>section:nth-child(3){ grid-area:data; }
+        .right-col>section:nth-child(4){ grid-area:log; height:auto; }
+        .card{ padding:6px; }
+        .card h2{ font-size:.72rem; margin-bottom:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        .center-col>section:nth-child(2) h2, .right-col>section:nth-child(4) h2, .right-col>section:nth-child(1) h2{ -webkit-line-clamp:1; }
+        .chip{ font-size:.5rem; padding:1px 5px; }
+        .statusbar{ padding:4px 8px; }
+        .status-text{ font-size:.82rem; }
+        /* relógio compacto */
+        .watch-zone{ gap:1px; }
+        .strap{ display:none; }
+        .watch{ width:42px; }
+        .screw{ width:8px; height:8px; }
+        .face{ z-index:4; }
+        .alien-name{ font-size:.85rem; }
+        .alien-name small{ font-size:.48rem; }
+        .nav-btn{ width:26px; height:26px; font-size:.9rem; }
+        .transform-btn{ min-height:28px; font-size:.78rem; }
+        .hint{ display:none; }
+        .ctl-label{ font-size:.5rem; letter-spacing:.02em; margin-bottom:2px; }
+        .watch-zone .ctl-label{ white-space:nowrap; font-size:.46rem; margin-bottom:1px; }
+        .controls{ gap:4px; }
+        .ctl-btn{ min-height:18px; padding:2px 4px; font-size:.54rem; border-radius:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        select.ctl-select{ min-height:18px; padding:2px 5px; font-size:.6rem; }
+        /* armadura */
+        .armor-btns{ gap:4px; margin-top:4px; }
+        .armor-btns button{ min-width:0; min-height:24px; font-size:.54rem; padding:3px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        #armorParts{ display:grid; grid-template-columns:repeat(4,1fr); }
+        /* projetor: palco flexível + botões sobrepostos */
+        .center-col>section:nth-child(2){ position:relative; }
+        .holo-stage{ flex:1; height:auto; }
+        .holo-fallback{ font-size:.55rem; padding:4px; }
+        .holo-row{ position:absolute; right:5px; bottom:5px; margin:0; gap:4px; z-index:3; }
+        .holo-row .ctl-btn{ min-height:22px; font-size:.55rem; padding:2px 7px; background:rgba(0,10,14,.78); }
+        /* câmeras + gestos */
+        .dual-cams .cam-box{ height:38px; }
+        .cam-box span{ font-size:.48rem; max-width:94%; line-height:1.1; white-space:normal; }
+        #dualCamMsg{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.56rem; margin-top:4px; }
+        .gesture-grid{ grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px; }
+        .gesture-grid .gstat{ font-size:.5rem; line-height:1.15; padding:3px 4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+        /* comandos */
+        .cmd-row input{ padding:5px 8px; font-size:.72rem; }
+        .quick-cmds{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:5px; }
+        .quick-cmds button{ font-size:.5rem; padding:2px 4px; min-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .voice-line{ font-size:.6rem; margin-top:4px; min-height:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        /* catálogo */
+        .grid{ gap:4px; }
+        .alien-card{ padding:2px; }
+        .alien-card .thumb{ width:20px; height:20px; }
+        .alien-card span{ font-size:.5rem; line-height:1.05; }
+        /* dados compactos */
+        section[aria-label="Dados da forma"]{ gap:3px 6px; }
+        section[aria-label="Dados da forma"] .info-head{ gap:8px; }
+        section[aria-label="Dados da forma"] .info-head .big-thumb{ width:34px; height:34px; }
+        section[aria-label="Dados da forma"] .info-head h3{ font-size:.85rem; }
+        section[aria-label="Dados da forma"] .info-head p{ font-size:.58rem; }
+        section[aria-label="Dados da forma"] .species{ font-size:.5rem; }
+        section[aria-label="Dados da forma"] .powers{ gap:3px; }
+        section[aria-label="Dados da forma"] .powers li{ font-size:.52rem; padding:1px 5px; }
+        section[aria-label="Dados da forma"] .desc{ font-size:.56rem; -webkit-line-clamp:1; }
+        section[aria-label="Dados da forma"] .stat .row{ font-size:.55rem; margin-bottom:1px; }
+        section[aria-label="Dados da forma"] .bar{ height:5px; }
+        .log{ display:grid; grid-template-columns:1fr 1fr; gap:3px; align-content:start; overflow:visible; }
+        .log li{ font-size:.52rem; line-height:1.2; padding:2px 5px; }
+      }
+      @media (max-width:640px){
+        .status-text{ font-size:.8rem; }
+        .status-text small{ display:none; }
+        .chip{ font-size:.55rem; padding:2px 6px; }
+        .alien-card span{ display:none; }
+        .alien-card .thumb{ width:15px; height:15px; }
+        .armor-svg{ width:100%; }
+        .blueprint{ width:56%; opacity:.32; }
+        .gauntlet{ width:62%; opacity:.3; }
+        .holo-table{ right:8%; }
+      }
+
+      /* ===== DESKTOP: nomes inteiros no catálogo + Registro inteiro em faixa completa ===== */
+      @media (min-width:1024px){
+        .chip{ font-size:.66rem; padding:3px 8px; }
+        .layout{ grid-template-columns:280px minmax(0,1fr) 392px; grid-template-rows:auto minmax(0,1fr) auto auto; }
+        .right-col{ display:contents; }
+        #watchZone{ grid-column:1; grid-row:1 / 4; }
+        .center-col{ grid-column:2; grid-row:1 / 4; }
+        .right-col>section:nth-child(1){ grid-column:3; grid-row:1; }
+        .right-col>section:nth-child(2){ grid-column:3; grid-row:2; }
+        .right-col>section:nth-child(3){ grid-column:3; grid-row:3; }
+        .right-col>section.card:nth-child(4){ grid-column:1 / -1; grid-row:4; height:108px; flex-direction:row; align-items:flex-start; gap:12px; }
+        .right-col>section.card:nth-child(4) h2{ flex:none; width:180px; margin:0; padding-top:2px; }
+        .log{ flex-direction:row; flex-wrap:wrap; gap:4px; align-content:flex-start; overflow:visible; }
+        .log li{ font-size:.62rem; line-height:1.2; padding:2px 7px; }
+        /* relógio compacto para caber inteiro na coluna (medido: faltavam ~110px) */
+        .watch{ width:min(128px,20vh); }
+        .alien-name{ font-size:1.02rem; }
+        .hint{ font-size:.67rem; line-height:1.25; }
+        .nav-btn{ width:40px; height:40px; }
+        .transform-btn{ min-height:42px; }
+        .ctl-btn{ min-height:28px; padding:4px 6px; font-size:.74rem; line-height:1.1; }
+        select.ctl-select{ min-height:26px; padding:4px 6px; }
+        .ctl-label{ font-size:.64rem; margin-bottom:3px; }
+        /* comandos compactos: título em 1 linha, atalhos pequenos em 2 fileiras */
+        .right-col>section:nth-child(1) h2{ font-size:.78rem; }
+        .quick-cmds button{ font-size:.58rem; padding:1px 6px; min-height:19px; }
+        .voice-line{ white-space:normal; overflow:visible; text-overflow:clip; }
+        /* câmeras na coluna direita: quadros e gestos compactos */
+        .dual-cams .cam-box{ height:52px; }
+        #dualCamMsg{ font-size:.76rem; margin-top:5px; }
+        .gesture-grid{ grid-template-columns:repeat(3,1fr); gap:4px; margin-top:5px; }
+        .gesture-grid .gstat{ font-size:.66rem; line-height:1.25; padding:4px 5px; }
+        /* dados da forma: atributos em 1 fileira de 4, polegar menor */
+        section[aria-label="Dados da forma"]{ grid-template-columns:repeat(4,1fr); grid-template-areas:"head head head head" "powers powers powers powers" "s1 s2 s3 s4" "desc desc desc desc"; }
+        section[aria-label="Dados da forma"] .info-head .big-thumb{ width:48px; height:48px; }
+        section[aria-label="Dados da forma"] .powers li{ font-size:.72rem; padding:2px 7px; }
+        section[aria-label="Dados da forma"] .stat .row{ font-size:.68rem; margin-bottom:2px; }
+        section[aria-label="Dados da forma"] .bar{ height:6px; }
+        section[aria-label="Dados da forma"] .desc{ font-size:.85rem; line-height:1.4; }
+        /* catálogo na coluna central larga: 7 colunas x 5 fileiras, nome inteiro em 1 linha */
+        .grid{ grid-template-columns:repeat(7,minmax(0,1fr)); }
+        .alien-card{ padding:3px 2px; gap:2px; }
+        .alien-card .thumb{ width:18px; height:18px; }
+        .alien-card span{ font-size:.62rem; line-height:1.12; overflow-wrap:break-word; }
+      }
+      /* ===== baixar / copiar arquivo completo — sempre visível ===== */
+      .file-actions{ display:flex !important; gap:6px; flex-wrap:wrap; align-items:center; }
+      .file-btn{
+        border:1px solid var(--green2); background:var(--green); color:#03140a; border-radius:8px;
+        padding:6px 10px; font-weight:900; font-size:.72rem; letter-spacing:.03em; cursor:pointer;
+        min-height:36px; box-shadow:0 0 14px rgba(var(--glow),.35); white-space:nowrap;
+      }
+      .file-btn.copy{ background:var(--panel2); color:var(--green); }
+      .file-btn:active{ transform:scale(.97); }
+      @media (max-width:640px){
+        .file-btn{ font-size:.62rem; padding:3px 7px; min-height:28px; }
+        .statusbar{ gap:4px; }
+        .chip{ font-size:.48rem; padding:1px 4px; }
+        .watch{ width:32px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== SVG: silhuetas de todas as formas (um único banco de ícones) ===== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="a-chama" viewBox="0 0 100 100">
+          <path fill="currentColor" d="M50 3 L57 17 L67 6 L65 21 L77 12 L71 28 C79 36 83 46 81 57 L85 74 L69 70 L65 90 L35 90 L31 70 L15 74 L19 57 C17 46 21 36 29 28 L23 12 L35 21 L33 6 L43 17 Z M50 34 a10 11 0 1 0 .1 0 Z"/>
+        </symbol>
+        <symbol id="a-bracos" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <circle cx="50" cy="14" r="9"/>
+            <path d="M28 30 Q50 20 72 30 L76 62 L66 62 L64 44 L62 88 L52 88 L50 66 L48 88 L38 88 L36 44 L34 62 L24 62 Z"/>
+            <path d="M24 34 L6 48 L10 58 L26 50 Z M28 52 L8 68 L13 77 L30 64 Z"/>
+            <path d="M76 34 L94 48 L90 58 L74 50 Z M72 52 L92 68 L87 77 L70 64 Z"/>
+          </g>
+        </symbol>
+        <symbol id="a-xlr8" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M30 12 Q58 2 74 16 L84 30 L60 30 Q40 30 28 24 Z"/>
+            <path d="M38 30 L62 30 L70 52 L78 74 L68 78 L56 58 L44 58 L36 80 L27 76 L34 50 Z"/>
+            <path d="M62 40 Q84 46 92 62 L86 66 Q76 54 60 50 Z"/>
+          </g>
+          <circle cx="40" cy="84" r="7" fill="currentColor"/>
+          <circle cx="72" cy="86" r="7" fill="currentColor"/>
+        </symbol>
+        <symbol id="a-massa" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <ellipse cx="50" cy="38" rx="30" ry="24"/>
+            <path d="M32 56 L68 56 L74 88 L60 88 L54 72 L46 72 L40 88 L26 88 Z"/>
+            <path d="M20 44 L8 56 L14 62 L24 54 Z M80 44 L92 56 L86 62 L76 54 Z"/>
+          </g>
+        </symbol>
+        <symbol id="a-diamante" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 2 L64 20 L58 40 L42 40 L36 20 Z"/>
+            <path d="M36 22 L14 34 L26 46 L38 40 Z M64 22 L86 34 L74 46 L62 40 Z"/>
+            <path d="M38 42 L62 42 L70 92 L56 92 L50 64 L44 92 L30 92 Z"/>
+          </g>
+        </symbol>
+        <symbol id="a-fera" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M14 40 Q12 22 30 16 L44 10 L48 20 L62 12 L66 24 Q84 28 84 44 L76 58 L58 50 L40 56 L22 54 Z"/>
+            <path d="M58 50 L86 66 L82 76 L52 62 Z M40 54 L16 74 L22 83 L46 66 Z"/>
+            <path d="M30 16 L24 4 L34 10 Z M66 24 L76 8 L80 20 Z"/>
+          </g>
+        </symbol>
+        <symbol id="a-insecto" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M38 26 Q10 6 6 26 Q4 40 30 40 Z M62 26 Q90 6 94 26 Q96 40 70 40 Z" opacity=".65"/>
+            <ellipse cx="50" cy="46" rx="17" ry="15"/>
+            <path d="M42 58 L58 58 L62 90 L52 90 L50 74 L48 90 L38 90 Z"/>
+            <path d="M38 34 L26 16 M46 31 L40 12 M54 31 L60 12 M62 34 L74 16" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </g>
+          <circle cx="25" cy="14" r="5" fill="currentColor"/><circle cx="39" cy="10" r="5" fill="currentColor"/>
+          <circle cx="61" cy="10" r="5" fill="currentColor"/><circle cx="75" cy="14" r="5" fill="currentColor"/>
+        </symbol>
+        <symbol id="a-ultrat" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 8 C70 8 80 26 78 44 C90 52 88 68 76 74 C72 88 58 94 50 94 C42 94 28 88 24 74 C12 68 10 52 22 44 C20 26 30 8 50 8 Z"/>
+          </g>
+        </symbol>
+        <symbol id="a-aquatico" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 26 Q78 26 84 48 Q86 62 72 68 L64 84 L56 70 L30 70 Q14 62 18 46 Q22 26 50 26 Z"/>
+            <path d="M50 26 Q50 10 66 8" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M22 52 L4 62 L20 66 Z M80 52 L96 60 L80 66 Z"/>
+            <path d="M36 84 L50 96 L64 84 L58 98 L42 98 Z"/>
+          </g>
+          <circle cx="68" cy="8" r="5" fill="currentColor"/>
+        </symbol>
+        <symbol id="a-fantasma" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 6 C68 6 78 22 78 40 L78 92 L66 80 L58 92 L50 80 L42 92 L34 80 L26 92 L26 40 C26 22 34 6 50 6 Z"/>
+            <path d="M26 48 L8 60 L14 68 L27 60 Z M74 48 L92 60 L86 68 L73 60 Z"/>
+          </g>
+        </symbol>
+        <!-- Max Steel: modos Turbo -->
+        <symbol id="t-forca" viewBox="0 0 100 100">
+          <path fill="currentColor" d="M50 4 L56 16 L70 8 L68 24 L84 22 L76 36 L90 44 L78 52 L86 66 L70 66 L70 84 L58 74 L50 88 L42 74 L30 84 L30 66 L14 66 L22 52 L10 44 L24 36 L16 22 L32 24 L30 8 L44 16 Z"/>
+        </symbol>
+        <symbol id="t-voo" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 30 Q28 4 4 10 Q14 36 34 44 Q18 46 10 60 Q34 64 48 50 Z M50 30 Q72 4 96 10 Q86 36 66 44 Q82 46 90 60 Q66 64 52 50 Z"/>
+            <path d="M44 34 L56 34 L58 78 L50 88 L42 78 Z"/>
+          </g>
+        </symbol>
+        <symbol id="t-vel" viewBox="0 0 100 100">
+          <path fill="currentColor" d="M58 2 L20 58 L42 58 L34 98 L80 38 L54 38 Z"/>
+        </symbol>
+        <symbol id="t-furt" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 18 C72 18 90 34 98 50 C90 66 72 82 50 82 C28 82 10 66 2 50 C10 34 28 18 50 18 Z M50 32 a18 18 0 1 0 .1 0 Z" fill-rule="evenodd"/>
+          </g>
+        </symbol>
+        <!-- Generator Rex: construções de nanites -->
+        <symbol id="n-punho" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M30 96 V54 Q22 44 28 34 L28 22 Q28 12 38 12 L38 8 Q38 2 45 2 Q52 2 52 9 L52 6 Q52 0 59 0 Q66 0 66 7 L66 10 Q66 3 73 3 Q80 3 80 11 L79 34 Q88 42 85 56 L80 96 Z"/>
+            <rect x="24" y="90" width="62" height="9" rx="3"/>
+          </g>
+        </symbol>
+        <symbol id="n-lamina" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M62 2 L82 10 L48 62 L34 52 Z"/>
+            <path d="M36 48 L52 64 L44 72 L28 56 Z"/>
+            <path d="M30 58 L12 80 L20 88 L38 66 Z"/>
+            <circle cx="10" cy="92" r="6"/>
+          </g>
+        </symbol>
+        <symbol id="n-canhao" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M8 62 L52 30 L66 46 L24 76 Z"/>
+            <path d="M52 30 L84 8 L96 26 L66 46 Z"/>
+            <path d="M22 74 L14 96 L30 96 L34 78 Z M48 58 L56 96 L70 96 L62 52 Z"/>
+          </g>
+        </symbol>
+        <!-- Power Rangers: capacete -->
+        <symbol id="m-ranger" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 4 C74 4 88 22 88 46 L88 74 L72 74 L72 54 L28 54 L28 74 L12 74 L12 46 C12 22 26 4 50 4 Z"/>
+            <path d="M44 4 L56 4 L60 20 L40 20 Z"/>
+          </g>
+        </symbol>
+        <!-- Stark: armaduras e Visão -->
+        <symbol id="s-mark" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M22 8 L78 8 L84 30 L76 78 L62 94 L38 94 L24 78 L16 30 Z"/>
+            <path d="M30 34 L70 34 L66 46 L34 46 Z" opacity=".45"/>
+          </g>
+        </symbol>
+        <symbol id="s-hulk" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M14 14 L86 14 L92 44 L80 92 L20 92 L8 44 Z"/>
+            <path d="M32 30 L68 30 L64 44 L36 44 Z" opacity=".45"/>
+            <rect x="6" y="46" width="12" height="30" rx="4"/><rect x="82" y="46" width="12" height="30" rx="4"/>
+          </g>
+        </symbol>
+        <symbol id="s-visao" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 4 C68 4 78 18 78 38 L74 66 L60 90 L40 90 L26 66 L22 38 C22 18 32 4 50 4 Z"/>
+            <path d="M50 12 L58 22 L50 32 L42 22 Z" opacity=".5"/>
+          </g>
+        </symbol>
+        <!-- Místico: Estranho e Destino -->
+        <symbol id="x-olho" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 6 L66 22 L88 20 L78 40 L94 54 L74 62 L76 86 L56 74 L38 88 L34 64 L10 62 L24 44 L8 26 L32 28 Z M50 30 a20 20 0 1 0 .1 0 Z" fill-rule="evenodd"/>
+          </g>
+        </symbol>
+        <symbol id="x-destino" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M26 4 L74 4 L80 26 L74 66 L58 94 L42 94 L26 66 L20 26 Z"/>
+            <path d="M32 34 L46 34 L44 46 L34 46 Z M54 34 L68 34 L66 46 L56 46 Z" opacity=".45"/>
+            <path d="M38 66 L62 66 L58 76 L42 76 Z" opacity=".45"/>
+          </g>
+        </symbol>
+        <!-- Tech: Ciborgue e Homem-Formiga -->
+        <symbol id="c-cyborg" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 4 C70 4 80 20 80 40 L76 70 L60 94 L40 94 L24 70 L20 40 C20 20 30 4 50 4 Z"/>
+            <path d="M50 4 C70 4 80 20 80 40 L76 70 L60 94 L50 94 Z" opacity=".5"/>
+          </g>
+          <circle cx="63" cy="40" r="7" fill="none" stroke="currentColor" stroke-width="4"/>
+        </symbol>
+        <symbol id="h-formiga" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M50 14 C70 14 80 30 80 50 L76 78 L62 92 L38 92 L24 78 L20 50 C20 30 30 14 50 14 Z"/>
+            <path d="M36 62 L64 62 L62 72 L38 72 Z" opacity=".5"/>
+          </g>
+          <path d="M34 16 L20 2 M66 16 L80 2" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </symbol>
+        <!-- Lanternas: anel de poder (todas as cores usam o mesmo símbolo, muda a cor) -->
+        <symbol id="l-anel" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <circle cx="50" cy="56" r="34"/>
+            <circle cx="50" cy="56" r="19" fill="none" stroke="#000" stroke-opacity=".001"/>
+            <path d="M50 22 a34 34 0 1 0 .1 0 Z M50 37 a19 19 0 1 0 .1 0 Z" fill-rule="evenodd" opacity=".55"/>
+            <rect x="40" y="2" width="20" height="14" rx="4"/>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="wrap">
+      <!-- ===== status: um sistema só, com telemetria real do aparelho ===== -->
+      <div class="statusbar" role="status">
+        <div class="status-left">
+          <div class="core-dot" id="coreDot"></div>
+          <div class="status-text">
+            <span id="statusTitle">OMNI-X pronto</span>
+            <small id="statusSub">Um sistema só: gire o mostrador e aperte o núcleo para ativar a forma</small>
+          </div>
+        </div>
+        <div class="file-actions" aria-label="Arquivo completo">
+          <button type="button" class="file-btn" id="downloadFullBtn">⬇ Baixar arquivo completo</button>
+          <button type="button" class="file-btn copy" id="copyFullBtn">⧉ Copiar código completo</button>
+        </div>
+        <div class="chips">
+          <span class="chip on">🛡️ ARMADURA CÓSMICA · MESA STARK</span>
+          <span class="chip on" id="chipCatalog">35 formas · 1 sistema</span>
+          <span class="chip" id="chipIA">IA · J.A.R.V.I.S.</span>
+          <span class="chip" id="chipMaster">Controle Mestre OFF</span>
+          <span class="chip" id="chipVoice">Voz OFF</span>
+          <span class="chip" id="chipClock">--:--:--</span>
+          <span class="chip" id="chipBatt">Bateria —</span>
+          <span class="chip" id="chipNet">Rede —</span>
+        </div>
+      </div>
+
+      <div class="layout">
+        <!-- ===== relógio único ===== -->
+        <section class="card watch-zone" id="watchZone" aria-label="Relógio OMNI-X">
+          <div class="strap" aria-hidden="true"></div>
+          <div class="watch" id="watch" aria-label="Mostrador do OMNI-X. Arraste para girar.">
+            <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+            <div class="ring" id="ring"></div>
+            <div class="face" id="face" role="button" tabindex="0" aria-label="Ativar forma">
+              <svg id="faceIcon"><use id="faceUse" href="#a-chama"/></svg>
+              <div class="hourglass" id="rechargeNum">10</div>
+            </div>
+          </div>
+          <div class="strap bottom" aria-hidden="true"></div>
+          <div class="alien-name"><small id="alienOrigin">DNA Alienígena · Omnitrix</small><span id="alienName">Chama</span></div>
+          <div class="nav-row">
+            <button class="nav-btn" id="prevBtn" aria-label="Forma anterior">◀</button>
+            <button class="transform-btn" id="transformBtn">Ativar</button>
+            <button class="nav-btn" id="nextBtn" aria-label="Próxima forma">▶</button>
+          </div>
+          <p class="hint">Arraste o anel para girar · deslize para cima no relógio ou sacuda o celular para ativar · toque no núcleo para ativar</p>
+
+          <div style="width:100%">
+            <label class="ctl-label" for="filterSel">Catálogo unificado — filtrar por universo</label>
+            <select class="ctl-select" id="filterSel">
+              <option value="all" selected>Todas as formas (35)</option>
+              <option value="dna">DNA Alienígena · Ben 10 (10)</option>
+              <option value="turbo">Modos Turbo · Max Steel (4)</option>
+              <option value="nanite">Nanites · Generator Rex (3)</option>
+              <option value="morph">Morfagem · Power Rangers (2)</option>
+              <option value="stark">Tech Stark+ · Ferro, Visão, Ciborgue, Formiga (5)</option>
+              <option value="mistico">Artes Místicas · Estranho e Destino (2)</option>
+              <option value="lanterna">Anéis de Poder · Todas as Tropas (9)</option>
+            </select>
+          </div>
+
+          <div style="width:100%">
+            <p class="ctl-label">Sistemas do relógio</p>
+            <div class="controls">
+              <button class="ctl-btn" id="voiceBtn">🎙️ Comando de voz<small>Diga o nome da forma ou “ativar”</small></button>
+              <button class="ctl-btn" id="arBtn">📷 Câmera AR<small>Veja a forma na sua câmera</small></button>
+              <button class="ctl-btn" id="randomBtn">🎲 Forma aleatória<small>O sistema escolhe por você</small></button>
+              <button class="ctl-btn" id="masterBtn">♾️ Controle Mestre<small>Sem limite de tempo, sem recarga</small></button>
+              <button class="ctl-btn" id="shakeBtn">📳 Gesto: sacudir<small>Sacuda o celular para ativar</small></button>
+              <button class="ctl-btn" id="soundBtn">🔊 Sons do sistema<small>Bipes e efeitos do relógio</small></button>
+            </div>
+          </div>
+
+          <div style="width:100%">
+            <p class="ctl-label">Tecnologia do aparelho</p>
+            <div class="controls">
+              <button class="ctl-btn" id="hapticBtn">📲 Vibração 4D<small>O relógio vibra na mão a cada ação</small></button>
+              <button class="ctl-btn" id="wakeBtn">☀️ Tela sempre acesa<small>Impede a tela de apagar (Wake Lock)</small></button>
+              <button class="ctl-btn" id="fullBtn">⛶ Relógio em tela cheia<small>Modo pulso: só o relógio, gigante</small></button>
+              <button class="ctl-btn" id="assistBtn">🤖 Assistente OMNI-X<small>Conversa contínua: ouve, fala, mostra e executa</small></button>
+            </div>
+          </div>
+
+          <div style="width:100%">
+            <label class="ctl-label" for="iaSel">IA parceira do sistema (Stark)</label>
+            <select class="ctl-select" id="iaSel">
+              <option value="jarvis" selected>J.A.R.V.I.S. — o mordomo clássico</option>
+              <option value="friday">F.R.I.D.A.Y. — a sucessora ágil</option>
+              <option value="edith">E.D.I.T.H. — óculos e defesa orbital</option>
+              <option value="ultron">ULTRON — protocolo sem amarras</option>
+              <option value="dume">DUM-E — o braço robô (só faz bip)</option>
+            </select>
+          </div>
+
+          <div style="width:100%">
+            <label class="ctl-label" for="timeSel">Tempo de forma ativa</label>
+            <select class="ctl-select" id="timeSel">
+              <option value="30">30 segundos</option>
+              <option value="60" selected>60 segundos</option>
+              <option value="120">2 minutos</option>
+              <option value="300">5 minutos</option>
+            </select>
+          </div>
+
+          <div class="ar-stage" id="arStage">
+            <video id="arVideo" autoplay playsinline muted></video>
+            <svg class="ar-holo" id="arHolo"><use id="arUse" href="#a-chama"/></svg>
+            <div class="ar-frame"></div>
+            <div class="ar-tag" id="arTag">AR · CHAMA</div>
+          </div>
+          <p class="ar-msg" id="arMsg"></p>
+          <div class="row" id="arActions" style="display:none; gap:10px; width:100%; flex-wrap:wrap;">
+            <button class="ctl-btn" id="snapBtn" style="flex:1; align-items:center;">📸 Capturar foto AR<small>Salva a imagem no aparelho</small></button>
+            <button class="ctl-btn" id="torchBtn" style="flex:1; align-items:center;">🔦 Lanterna<small>Usa o flash da câmera</small></button>
+            <button class="ctl-btn" id="arCloseBtn" style="flex:1; align-items:center;">✖ Fechar câmera<small>Desliga o modo AR</small></button>
+          </div>
+        </section>
+
+        <!-- ===== CENTRO: mesa holográfica + armadura cósmica ===== -->
+        <div class="center-col">
+          <section class="card" aria-label="Mesa holográfica Stark e armadura cósmica">
+            <h2>🛡️ Mesa Stark · Armadura Cósmica <span class="sub">— encaixa no corpo · arraste a peça para fora para tirar, igual ao Stark</span></h2>
+            <div class="armor-stage" id="armorStage">
+              <video id="armorCam" autoplay playsinline muted></video>
+              <svg class="armor-svg" viewBox="0 0 200 220" aria-label="Corpo com armadura holográfica">
+                <!-- corpo guia -->
+                <g opacity=".35" stroke="var(--green)" fill="none" stroke-width="1.5">
+                  <circle cx="100" cy="28" r="16"/><path d="M100 44 L100 110 M100 60 L62 82 M100 60 L138 82 M100 110 L78 175 M100 110 L122 175"/>
+                </g>
+                <!-- costas / propulsores -->
+                <g class="armor-piece off" data-part="back" id="armor-back"><path d="M72 52 L128 52 L138 108 L62 108 Z" fill="rgba(var(--glow),.18)" stroke="var(--green)" stroke-width="2"/><circle cx="78" cy="98" r="7" fill="var(--green)"/><circle cx="122" cy="98" r="7" fill="var(--green)"/></g>
+                <!-- pernas -->
+                <g class="armor-piece off" data-part="legL" id="armor-legL"><path d="M84 112 L98 112 L96 178 L80 178 Z" fill="rgba(var(--glow),.35)" stroke="#fff" stroke-width="1.2"/><rect x="78" y="178" width="20" height="8" rx="3" fill="var(--green)"/></g>
+                <g class="armor-piece off" data-part="legR" id="armor-legR"><path d="M102 112 L116 112 L120 178 L104 178 Z" fill="rgba(var(--glow),.35)" stroke="#fff" stroke-width="1.2"/><rect x="102" y="178" width="20" height="8" rx="3" fill="var(--green)"/></g>
+                <!-- braços -->
+                <g class="armor-piece off" data-part="armL" id="armor-armL"><path d="M84 56 L58 78 L48 118 L62 124 L74 86 L88 68 Z" fill="rgba(var(--glow),.4)" stroke="#fff" stroke-width="1.2"/><circle cx="55" cy="122" r="8" fill="var(--green)"/></g>
+                <g class="armor-piece off" data-part="armR" id="armor-armR"><path d="M116 56 L142 78 L152 118 L138 124 L126 86 L112 68 Z" fill="rgba(var(--glow),.4)" stroke="#fff" stroke-width="1.2"/><circle cx="145" cy="122" r="8" fill="var(--green)"/></g>
+                <!-- peito cósmico -->
+                <g class="armor-piece off" data-part="chest" id="armor-chest"><path d="M76 48 L124 48 L130 112 L70 112 Z" fill="rgba(var(--glow),.32)" stroke="var(--green)" stroke-width="2"/><circle cx="100" cy="78" r="14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="100" cy="78" r="7" fill="#fff"/><path d="M100 64 L100 52 M86 92 L74 100 M114 92 L126 100" stroke="var(--green)" stroke-width="2"/></g>
+                <!-- capacete -->
+                <g class="armor-piece off" data-part="head" id="armor-head"><path d="M78 28 a22 22 0 0 1 44 0 l-4 18 L82 46 Z" fill="rgba(var(--glow),.45)" stroke="#fff" stroke-width="1.5"/><rect x="84" y="26" width="32" height="7" rx="3" fill="#fff" opacity=".9"/></g>
+              </svg>
+              <div class="holo-table"></div>
+              <svg class="blueprint" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g fill="none" stroke="rgba(80,235,255,.9)" stroke-width="1.4">
+                  <circle cx="72" cy="100" r="34" stroke-dasharray="4 5" opacity=".55"/>
+                  <circle cx="72" cy="100" r="50" stroke-dasharray="2 6" opacity=".4"/>
+                  <circle cx="72" cy="100" r="64" opacity=".28"/>
+                  <path d="M72 34 C100 34 112 58 110 92 L107 124 C105 146 92 158 72 158 C52 158 39 146 37 124 L34 92 C32 58 44 34 72 34 Z"/>
+                  <path d="M72 46 C90 46 100 62 99 90 L97 118 C95 134 86 144 72 144 C58 144 49 134 47 118 L45 90 C44 62 54 46 72 46 Z" opacity=".65"/>
+                  <path d="M46 96 L68 91 L66 102 L48 105 Z" fill="rgba(120,245,255,.5)"/>
+                  <path d="M98 96 L76 91 L78 102 L96 105 Z" fill="rgba(120,245,255,.5)"/>
+                  <path d="M72 104 L72 124" opacity=".7"/>
+                  <path d="M58 130 L86 130 M60 137 L84 137 M64 144 L80 144" opacity=".8"/>
+                  <circle cx="72" cy="60" r="5" opacity=".8"/>
+                  <path d="M34 78 L20 78 M110 78 L124 78 M72 34 L72 22" stroke-dasharray="3 4" opacity=".5"/>
+                  <path d="M188 30 L254 30 L262 104 L180 104 Z"/>
+                  <path d="M186 52 L256 52 M184 76 L258 76" opacity=".6"/>
+                  <path d="M196 30 L196 104 M246 30 L246 104" opacity=".35"/>
+                  <circle cx="221" cy="41" r="5" fill="rgba(120,245,255,.5)"/>
+                  <circle cx="221" cy="67" r="9" opacity=".7"/>
+                  <g opacity=".45" stroke-dasharray="4 4" transform="translate(8 6)" stroke-linecap="round">
+                    <path d="M192 112 C192 103 250 103 250 112 L250 128 C250 137 192 137 192 128 Z"/>
+                    <path d="M197 135 L197 156 M209 137 L209 163 M221 137 L221 163 M233 135 L233 154 M249 120 L260 132"/>
+                  </g>
+                  <g stroke-linecap="round">
+                    <path d="M192 112 C192 103 250 103 250 112 L250 128 C250 137 192 137 192 128 Z"/>
+                    <path d="M197 135 L197 156 M209 137 L209 163 M221 137 L221 163 M233 135 L233 154 M249 120 L260 132"/>
+                    <circle cx="221" cy="120" r="6" fill="rgba(120,245,255,.55)"/>
+                  </g>
+                  <path d="M221 104 L221 112 M205 104 L205 110 M237 104 L237 110" opacity=".6"/>
+                  <path d="M10 10 L26 10 M10 10 L10 26 M290 10 L274 10 M290 10 L290 26 M10 190 L26 190 M10 190 L10 174 M290 190 L274 190 M290 190 L290 174" opacity=".5"/>
+                </g>
+              </svg>
+              <svg class="gauntlet" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g fill="none" stroke="rgba(90,235,255,.92)" stroke-width="1.6">
+                  <circle cx="215" cy="95" r="52" stroke-dasharray="3 6" opacity=".4"/>
+                  <circle cx="215" cy="95" r="70" opacity=".25"/>
+                  <path d="M8 62 L148 48 L156 118 L14 128 Z"/>
+                  <path d="M40 60 L46 126 M78 56 L84 122 M116 52 L122 120" opacity=".55"/>
+                  <path d="M8 84 L152 74 M12 106 L154 98" opacity=".45"/>
+                  <circle cx="88" cy="88" r="10" opacity=".8"/>
+                  <circle cx="88" cy="88" r="4" fill="rgba(120,245,255,.6)"/>
+                  <path d="M150 52 L176 58 L178 112 L154 118 Z"/>
+                  <g opacity=".45" stroke-dasharray="4 4" transform="translate(9 7)" stroke-linecap="round">
+                    <path d="M176 62 C200 54 224 66 226 88 L224 116 C222 132 182 134 178 116 L174 84 Z"/>
+                    <path d="M224 84 L246 96 M226 102 L248 110 M222 118 L240 130 M180 118 L168 134"/>
+                  </g>
+                  <g stroke-linecap="round">
+                    <path d="M176 62 C200 54 224 66 226 88 L224 116 C222 132 182 134 178 116 L174 84 Z"/>
+                    <path d="M224 84 L246 96 M226 102 L248 110 M222 118 L240 130 M180 118 L168 134"/>
+                    <circle cx="201" cy="95" r="7" fill="rgba(120,245,255,.55)"/>
+                    <path d="M188 74 L214 70 M186 116 L216 118" opacity=".6"/>
+                  </g>
+                </g>
+              </svg>
+              <div class="holo-tag">MESA HOLOGRÁFICA · ARRASTE A PEÇA P/ TIRAR</div>
+            </div>
+            <div class="armor-btns">
+              <button data-armor="all" id="armorAllBtn">✨ VESTIR TUDO</button>
+              <button data-armor="none" id="armorNoneBtn">💨 TIRAR TUDO (gesto ↓)</button>
+              <button id="armorCamBtn">📷 PROJETAR NO MEU CORPO</button>
+            </div>
+            <div class="armor-btns" id="armorParts">
+              <button data-part-btn="head">⛑️ Cabeça</button><button data-part-btn="chest">💠 Peito</button><button data-part-btn="armL">🦾 Braço E</button><button data-part-btn="armR">🦾 Braço D</button><button data-part-btn="legL">🦿 Perna E</button><button data-part-btn="legR">🦿 Perna D</button><button data-part-btn="back">🚀 Costas</button>
+            </div>
+            <p class="hint" style="margin-top:6px">Gestos Stark: <b>arraste</b> qualquer peça para longe do corpo para remover · <b>deslize ↓</b> na mesa = tira tudo · <b>deslize ↑</b> = veste tudo · voz: “vestir armadura”, “tirar capacete”</p>
+          </section>
+
+          <section class="card" aria-label="Projetor holográfico 3D">
+            <h2>Projetor 3D/4D <span class="sub">— arraste, incline o celular</span></h2>
+            <div class="holo-stage" id="holoStage"><div class="holo-tag" id="holoTag">HOLOGRAMA · CHAMA</div></div>
+            <div class="holo-row">
+              <button class="ctl-btn" id="gyroBtn">🧭 Giroscópio 4D<small>Incline e o holograma responde</small></button>
+              <button class="ctl-btn on" id="spinBtn">🌀 Rotação<small>Gira sozinho</small></button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Catálogo unificado">
+            <h2>Catálogo unificado <span class="sub">— 35 formas, 1 sistema só</span></h2>
+            <div class="grid" id="grid"></div>
+          </section>
+
+        </div>
+
+        <!-- ===== DIREITA: catálogo + comandos + dados ===== -->
+        <div class="right-col">
+          <section class="card" aria-label="Comandos">
+            <h2>⌨️ Comandos — use pra tudo <span class="sub">digite ou fale, executa na hora</span></h2>
+            <div class="cmd-row"><input id="cmdInput" placeholder="Ex: vestir armadura, ativar Diamante, que horas são, abrir câmeras…" autocomplete="off"/><button id="cmdSend">▶</button></div>
+            <div class="quick-cmds">
+              <button data-cmd="vestir armadura">Vestir armadura</button><button data-cmd="tirar armadura">Tirar armadura</button><button data-cmd="ativar">Ativar forma</button><button data-cmd="forma aleatoria">Aleatório</button><button data-cmd="controle mestre">Controle Mestre</button><button data-cmd="camera">Câmeras</button><button data-cmd="lanterna">Lanterna</button><button data-cmd="que horas sao">Horas</button><button data-cmd="bateria">Bateria</button>
+            </div>
+            <p class="voice-line" id="voiceLine"></p>
+          </section>
+          <section class="card" aria-label="Câmeras juntas e gestos corporais">
+            <h2>📹 Câmeras + Gestos Reais <span class="sub"><span class="sync-dot"></span> detecção de movimento ligada</span></h2>
+            <div class="dual-cams">
+              <div class="cam-box"><video id="camFront" autoplay playsinline muted></video><span id="camFrontLabel">FRONTAL</span></div>
+              <div class="cam-box"><video id="camBack" autoplay playsinline muted></video><span id="camBackLabel">TRASEIRA</span></div>
+            </div>
+            <p class="ar-msg" id="dualCamMsg">Ligando câmeras… o sistema pede frontal e traseira separadas; se o aparelho só liberar 1, o 2º quadro mostra esse mesmo vídeo e fica rotulado como espelho.</p>
+            <div class="gesture-grid" style="margin-top:8px">
+              <div class="gstat">✋ <b>Mão (toque real):</b> <span id="gestHand">arraste a peça da armadura / deslize ↑↓←→</span></div>
+              <div class="gstat">📷 <b>Movimento na câmera (real):</b> <span id="gestEye">mova a mão/rosto 2x na frente da frontal = ATIVAR (diferença de quadros)</span></div>
+              <div class="gstat">🧭 <b>Inclinar (sensor real):</b> <span id="gestHead">giroscópio/orientação gira o holograma</span></div>
+              <div class="gstat">🏃 <b>Sacudir (sensor real):</b> <span id="gestBody"><span id="motionStat">sensores ouvindo…</span></span></div>
+              <div class="gstat">👄 <b>Voz (microfone real):</b> <span>“ativar”, “armadura”, “tirar peito”</span></div>
+              <div class="gstat">👆 <b>Toque:</b> <span>↑ veste/ativa · ↓ tira · ←→ troca forma</span></div>
+            </div>
+          </section>
+          <section class="card" aria-label="Dados da forma">
+            <div class="info-head">
+              <div class="big-thumb" id="infoThumb"><svg><use id="infoUse" href="#a-chama"/></svg></div>
+              <div><span class="species" id="infoSpecies">Pyronita · Planeta Pyros</span><h3 id="infoName">Chama</h3><p id="infoTag">O alien de fogo original</p></div>
+            </div>
+            <ul class="powers" id="infoPowers"></ul>
+            <p class="desc" id="infoDesc"></p>
+            <div class="stat"><div class="row"><span>Força</span><b id="vFor">0</b></div><div class="bar"><i id="bFor"></i></div></div>
+            <div class="stat"><div class="row"><span>Velocidade</span><b id="vVel">0</b></div><div class="bar"><i id="bVel"></i></div></div>
+            <div class="stat"><div class="row"><span>Inteligência</span><b id="vInt">0</b></div><div class="bar"><i id="bInt"></i></div></div>
+            <div class="stat"><div class="row"><span>Poder especial</span><b id="vEsp">0</b></div><div class="bar"><i id="bEsp"></i></div></div>
+          </section>
+          <section class="card" aria-label="Registro">
+            <h2>Registro · Sincronia <span class="sub" id="syncStat">todos os sistemas sincronizados</span></h2>
+            <ul class="log" id="log"><li class="empty">Nenhuma ativação ainda.</li></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== overlay de forma ativa ===== -->
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Forma ativa">
+      <div class="inner">
+        <div class="flash-art"><svg><use id="ovUse" href="#a-chama"/></svg></div>
+        <h2 id="ovName">Chama</h2>
+        <div class="sp" id="ovSpecies">Pyronita</div>
+        <div class="timer-wrap" id="timerWrap">
+          <div class="timer-num" id="timerNum">60</div>
+          <div class="timer-bar"><i id="timerBar"></i></div>
+        </div>
+        <p class="master-note" id="masterNote" style="display:none">Controle Mestre ativo — sem limite de tempo.</p>
+        <div class="row">
+          <button class="btn-ghost" id="ovSwitchBtn">Trocar forma</button>
+          <button class="btn-solid" id="ovBackBtn">Voltar ao normal</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash" id="flash"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ================= CATÁLOGO UNIFICADO — todas as misturas num sistema só ================= */
+      var G = { dna:"dna", turbo:"turbo", nanite:"nanite", morph:"morph", stark:"stark", mistico:"mistico", lanterna:"lanterna" };
+      var FORMS = [
+        /* --- DNA alienígena (Ben 10) --- */
+        { id:"a-chama", group:G.dna, name:"Chama", origin:"DNA Alienígena · Omnitrix", sub:"Pyronita · Planeta Pyros", tag:"O alien de fogo original", color:"#39ff3c",
+          powers:["Pirocinese","Voar com propulsão de fogo","Imune ao fogo","Corpo de rocha e plasma"],
+          desc:"Um ser de rocha viva e fogo puro. Controla chamas, voa deixando um rastro de fogo e aguenta temperaturas que derreteriam aço.",
+          stats:{forca:70, vel:65, intel:45, esp:85} },
+        { id:"a-bracos", group:G.dna, name:"Quatro Braços", origin:"DNA Alienígena · Omnitrix", sub:"Tetramand · Planeta Khoros", tag:"Força bruta em quatro doses", color:"#39ff3c",
+          powers:["Superforça","Onda de choque com palmas","Saltos enormes","Pele super-resistente"],
+          desc:"Três metros de músculo com quatro braços e quatro olhos. Levanta caminhões, cria ondas de choque batendo as palmas e quase nada o machuca.",
+          stats:{forca:98, vel:40, intel:35, esp:70} },
+        { id:"a-xlr8", group:G.dna, name:"XLR8", origin:"DNA Alienígena · Omnitrix", sub:"Kinecelerano · Planeta Kinet", tag:"O mais rápido do catálogo", color:"#39ff3c",
+          powers:["Supervelocidade","Reflexos extremos","Andar sobre a água","Garras afiadas"],
+          desc:"Corre a mais de 800 km/h sobre rodas naturais nos pés. Para ele, o mundo inteiro se move em câmera lenta.",
+          stats:{forca:45, vel:99, intel:60, esp:75} },
+        { id:"a-massa", group:G.dna, name:"Massa Cinzenta", origin:"DNA Alienígena · Omnitrix", sub:"Galvaniano · Galvan Mark II", tag:"Pequeno no tamanho, gigante no cérebro", color:"#39ff3c",
+          powers:["Inteligência suprema","Entrar em máquinas","Visão ampliada","Estrategista nato"],
+          desc:"Um dos seres mais inteligentes da galáxia, do tamanho de um sapo. Desmonta qualquer máquina, resolve qualquer cálculo e sempre tem um plano.",
+          stats:{forca:10, vel:30, intel:100, esp:65} },
+        { id:"a-diamante", group:G.dna, name:"Diamante", origin:"DNA Alienígena · Omnitrix", sub:"Petrosapien · Planeta Petropia", tag:"Cristal praticamente indestrutível", color:"#39ff3c",
+          powers:["Corpo de cristal","Criar lâminas e escudos","Disparar estilhaços","Refletir energia"],
+          desc:"Feito de um cristal quase indestrutível. Molda o próprio corpo em lâminas, escudos e rampas, e reflete ataques de energia.",
+          stats:{forca:80, vel:45, intel:55, esp:80} },
+        { id:"a-fera", group:G.dna, name:"Fera", origin:"DNA Alienígena · Omnitrix", sub:"Vulpimancer · Planeta Vulpin", tag:"Instinto animal puro", color:"#39ff3c",
+          powers:["Sentidos aguçados","Garras e presas","Agilidade animal","Visão por calor e som"],
+          desc:"Um predador que não enxerga com os olhos: ele sente o mundo pelo olfato, audição e sensores de calor. Selvagem, rápido e implacável.",
+          stats:{forca:75, vel:80, intel:20, esp:60} },
+        { id:"a-insecto", group:G.dna, name:"Insectóide", origin:"DNA Alienígena · Omnitrix", sub:"Lepidopterrano · Lepidopterra", tag:"O rei do fedor voador", color:"#39ff3c",
+          powers:["Voar","Gosma explosiva","Ferrão afiado","Quatro olhos 360°"],
+          desc:"Voa com asas que zumbem como um helicóptero e cospe uma gosma que gruda, escorrega ou explode. E o cheiro… ninguém esquece.",
+          stats:{forca:40, vel:70, intel:40, esp:72} },
+        { id:"a-ultrat", group:G.dna, name:"Ultra T", origin:"DNA Alienígena · Omnitrix", sub:"Mechamorfo Galvânico · Galvan B", tag:"A máquina que vira qualquer máquina", color:"#39ff3c",
+          powers:["Possuir tecnologia","Melhorar máquinas","Disparar laser óptico","Corpo líquido metálico"],
+          desc:"Um ser de metal líquido que se funde a qualquer tecnologia e a transforma em uma versão muito mais poderosa. Carros, robôs, naves — tudo vira arma.",
+          stats:{forca:55, vel:50, intel:85, esp:90} },
+        { id:"a-aquatico", group:G.dna, name:"Aquático", origin:"DNA Alienígena · Omnitrix", sub:"Pisciss Volann · Planeta Pisciss", tag:"O terror das profundezas", color:"#39ff3c",
+          powers:["Respirar debaixo d'água","Mandíbula de aço","Nado ultrarrápido","Isca luminosa"],
+          desc:"Um predador dos oceanos com dentes que trituram metal. Na água é praticamente imbatível; fora dela, precisa voltar rápido para o mergulho.",
+          stats:{forca:78, vel:85, intel:38, esp:66} },
+        { id:"a-fantasma", group:G.dna, name:"Fantasmático", origin:"DNA Alienígena · Omnitrix", sub:"Ectonurita · Anur Phaetos", tag:"O fantasma de um olho só", color:"#39ff3c",
+          powers:["Invisibilidade","Atravessar paredes","Possuir corpos","Tentáculos espectrais"],
+          desc:"Um fantasma de verdade: fica invisível, atravessa qualquer parede e pode possuir o corpo dos inimigos. A forma mais assustadora do relógio.",
+          stats:{forca:50, vel:60, intel:70, esp:95} },
+        /* --- Max Steel: modos Turbo --- */
+        { id:"t-forca", group:G.turbo, name:"Turbo Força", origin:"Max Steel · Energia T.U.R.B.O.", sub:"Modo Turbo · Steel ligado", tag:"Força bruta turbinada", color:"#2ec5ff",
+          powers:["Superforça T.U.R.B.O.","Armadura viva Steel","Socos sônicos","Resistência extrema"],
+          desc:"A energia T.U.R.B.O. do Max se funde ao simbionte Steel e vira pura força: armadura azul brilhante capaz de parar um trem com as mãos.",
+          stats:{forca:96, vel:38, intel:52, esp:74} },
+        { id:"t-voo", group:G.turbo, name:"Turbo Voo", origin:"Max Steel · Energia T.U.R.B.O.", sub:"Modo Turbo · Steel ligado", tag:"O céu é o limite", color:"#37d5ff",
+          powers:["Voo supersônico","Manobras aéreas impossíveis","Mísseis de energia","Mira inteligente"],
+          desc:"Asas de energia T.U.R.B.O. se abrem nas costas e o modo Voo cruza o céu mais rápido que um caça, com o Steel calculando cada manobra.",
+          stats:{forca:55, vel:93, intel:60, esp:76} },
+        { id:"t-vel", group:G.turbo, name:"Turbo Velocidade", origin:"Max Steel · Energia T.U.R.B.O.", sub:"Modo Turbo · Steel ligado", tag:"Um raio azul vivo", color:"#27a8ff",
+          powers:["Velocidade extrema","Reflexos turbo","Correr sobre paredes","Rastro de energia"],
+          desc:"O modo Velocidade transforma o usuário num borrão azul: pernas de energia, reflexos sobre-humanos e o mundo em câmera lenta.",
+          stats:{forca:48, vel:98, intel:58, esp:72} },
+        { id:"t-furt", group:G.turbo, name:"Turbo Furtivo", origin:"Max Steel · Energia T.U.R.B.O.", sub:"Modo Turbo · Steel ligado", tag:"Você não viu nada", color:"#7ce7ff",
+          powers:["Invisibilidade óptica","Passos silenciosos","Hologramas isca","Infiltração total"],
+          desc:"Camuflagem óptica total: o modo Furtivo dobra a luz ao redor do corpo e some do mapa, perfeito para entrar onde ninguém deveria entrar.",
+          stats:{forca:42, vel:74, intel:80, esp:90} },
+        /* --- Generator Rex: nanites --- */
+        { id:"n-punho", group:G.nanite, name:"Punhos Colossais", origin:"Generator Rex · Nanites", sub:"Construção de nanites", tag:"Demolição com as mãos", color:"#ff9a1f",
+          powers:["Punhos gigantes de metal","Demolição total","Agarrar à distância","Blindagem de nanites"],
+          desc:"Bilhões de nanites se montam em dois punhos mecânicos gigantes. O que a mão alcança, a mão derruba — prédios incluídos.",
+          stats:{forca:92, vel:40, intel:48, esp:74} },
+        { id:"n-lamina", group:G.nanite, name:"Lâmina Colossal", origin:"Generator Rex · Nanites", sub:"Construção de nanites", tag:"Uma espada do tamanho de um carro", color:"#ff9a1f",
+          powers:["Espada gigante de nanites","Corte de energia","Virar escudo","Combo giratório"],
+          desc:"Os nanites se fundem numa espada descomunal que corta aço como papel — e ainda vira escudo quando o Rex precisa se defender.",
+          stats:{forca:90, vel:46, intel:52, esp:78} },
+        { id:"n-canhao", group:G.nanite, name:"Canhão Sísmico", origin:"Generator Rex · Nanites", sub:"Construção de nanites", tag:"Artilleria de entulho", color:"#ff9a1f",
+          powers:["Disparos de entulho e metal","Onda sísmica","Munição infinita de nanites","Recuo zero"],
+          desc:"Um canhão que engole o chão e cospe de volta como projétil. Cada tiro treme o quarteirão inteiro.",
+          stats:{forca:86, vel:32, intel:50, esp:82} },
+        /* --- Power Rangers: morfagem --- */
+        { id:"m-ranger", group:G.morph, name:"Ranger Vermelho", origin:"Power Rangers · Rede de Morfagem", sub:"Tiranossauro · Líder da equipe", tag:"É hora de morfar!", color:"#e0231c",
+          powers:["Espada do Poder","Artes marciais","Zord Tiranossauro","Liderança de equipe"],
+          desc:"O líder dos Rangers canaliza o poder do Tiranossauro pela Rede de Morfagem: espada em punho, equipe unida e o Megazord a um chamado de distância.",
+          stats:{forca:82, vel:66, intel:62, esp:86} },
+        { id:"m-ranger", group:G.morph, name:"Ranger Verde", origin:"Power Rangers · Rede de Morfagem", sub:"Dragonzord · O sexto ranger", tag:"O ranger lendário", color:"#1faa4d",
+          powers:["Adaga Dragão","Escudo dourado","Chamar o Dragonzord","Força mística"],
+          desc:"O sexto ranger, dono da Adaga Dragão que canta e convoca o Dragonzord das profundezas. Chegou como vilão, ficou como lenda.",
+          stats:{forca:80, vel:64, intel:60, esp:96} },
+        /* --- Tech Stark+ : Homem de Ferro, Visão, Ciborgue, Homem-Formiga --- */
+        { id:"s-mark", group:G.stark, name:"Mark VII", origin:"Stark · Homem de Ferro", sub:"Armadura Mark VII · Tony Stark", tag:"A armadura que cai do céu", color:"#ffc21f", phrase:"Armadura a caminho!",
+          powers:["Repulsores nas mãos","Voo supersônico","Unibeam no peito","IA embarcada"],
+          desc:"A Mark VII chega voando em cápsulas e se monta no corpo em segundos: repulsores, mísseis inteligentes e o reator arc brilhando no peito.",
+          stats:{forca:78, vel:84, intel:95, esp:88} },
+        { id:"s-hulk", group:G.stark, name:"Hulkbuster", origin:"Stark · Homem de Ferro", sub:"Armadura Veronica · Anti-Hulk", tag:"Feita para parar um gigante", color:"#ff5a3c", phrase:"Veronica, pode mandar!",
+          powers:["Força colossal","Peças de reposição automáticas","Punho hidráulico","Blindagem máxima"],
+          desc:"Quatro toneladas de armadura modular guardadas em órbita pela Veronica. Quando um gigante verde perde o controle, é ela quem desce.",
+          stats:{forca:99, vel:35, intel:80, esp:84} },
+        { id:"s-visao", group:G.stark, name:"Visão", origin:"Stark · Sintezoide", sub:"Sintezoide · Joia da Mente", tag:"Nasceu da IA e da Joia", color:"#ffd23e", phrase:"Eu sou o Visão.",
+          powers:["Atravessar matéria sólida","Raio da Joia da Mente","Voo","Superinteligência sintética"],
+          desc:"Um sintezoide de vibranium com a Joia da Mente na testa: muda a própria densidade para atravessar paredes ou ficar duro como uma montanha.",
+          stats:{forca:72, vel:70, intel:98, esp:97} },
+        { id:"c-cyborg", group:G.stark, name:"Ciborgue", origin:"DC · Jovens Titãs", sub:"Victor Stone · Meio homem, meio máquina", tag:"Booyah!", color:"#38c8ff", phrase:"Booyah!",
+          powers:["Canhão sônico no braço","Interface com qualquer máquina","Corpo de liga metálica","Sensores e scanners avançados"],
+          desc:"Victor Stone é uma arma viva de tecnologia: se conecta a qualquer sistema, escaneia tudo ao redor e transforma o braço num canhão sônico. Booyah!",
+          stats:{forca:88, vel:58, intel:90, esp:80} },
+        { id:"h-formiga", group:G.stark, name:"Homem-Formiga", origin:"Marvel · Partículas Pym", sub:"Scott Lang · Partículas Pym", tag:"Pequeno no tamanho, gigante no impacto", color:"#e5383b", phrase:"Hora de encolher!",
+          powers:["Encolher ao tamanho de uma formiga","Crescer como Homem-Gigante","Exército de formigas aliadas","Força total em miniatura"],
+          desc:"Com as Partículas Pym, Scott Lang encolhe sem perder a força — e quando cresce vira o Homem-Gigante. De quebra, comanda um exército de formigas.",
+          stats:{forca:60, vel:72, intel:78, esp:92} },
+        /* --- Artes místicas: Estranho e Destino --- */
+        { id:"x-olho", group:G.mistico, name:"Doutor Estranho", origin:"Marvel · Mago Supremo", sub:"Stephen Strange · Olho de Agamotto", tag:"O Mago Supremo", color:"#ff8c2e", phrase:"Pelas artes místicas!",
+          powers:["Magia do Multiverso","Portais dimensionais","Escudos de Eldritch","Projeção astral"],
+          desc:"O Mago Supremo dobra a realidade com as mãos: portais dourados, escudos de energia mística e o Olho de Agamotto guardando o tempo no peito.",
+          stats:{forca:55, vel:60, intel:97, esp:99} },
+        { id:"x-destino", group:G.mistico, name:"Doutor Destino", origin:"Marvel · Latvéria", sub:"Victor von Doom · Ciência e magia", tag:"O monarca de Latvéria", color:"#3ddc74", phrase:"Ajoelhe-se perante o Destino!",
+          powers:["Armadura mística de titânio","Magia sombria","Exército de Doombots","Gênio científico supremo"],
+          desc:"Victor von Doom une ciência e feitiçaria como ninguém: uma armadura forjada com magia, um exército de robôs e um reino inteiro sob seu punho de ferro.",
+          stats:{forca:84, vel:55, intel:99, esp:95} },
+        /* --- Lanternas: todas as cores do espectro emocional --- */
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Verde", origin:"DC · Tropas dos Lanternas", sub:"Espectro Verde · Força de Vontade", tag:"No dia mais claro, na noite mais densa", color:"#2ee66b",
+          powers:["Construtos de luz sólida","Voo espacial","Escudo de vontade pura","Tradutor universal"],
+          desc:"O anel verde transforma força de vontade em qualquer coisa que a mente imaginar: mãos gigantes, escudos, naves — a imaginação é o único limite.",
+          stats:{forca:70, vel:78, intel:72, esp:90} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Amarela", origin:"DC · Tropa Sinestro", sub:"Espectro Amarelo · Medo", tag:"O medo é a arma", color:"#ffd21f",
+          powers:["Construtos do medo","Intimidação psíquica","Voo espacial","Explorar fraquezas"],
+          desc:"A Tropa Sinestro usa o medo como combustível: o anel amarelo lê o maior temor do inimigo e o constrói em luz sólida na frente dele.",
+          stats:{forca:72, vel:76, intel:80, esp:88} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Vermelha", origin:"DC · Tropas Vermelhas", sub:"Espectro Vermelho · Ira", tag:"Fúria que queima", color:"#ff2e2e",
+          powers:["Plasma de fúria","Cuspir fogo de ira","Força brutal","Sobreviver no vácuo"],
+          desc:"O anel vermelho substitui o coração do usuário por pura ira: plasma corrosivo jorra da boca e a raiva vira a arma mais violenta do espectro.",
+          stats:{forca:90, vel:70, intel:40, esp:85} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Azul", origin:"DC · Tropa Azul", sub:"Espectro Azul · Esperança", tag:"Tudo ficará bem", color:"#2e7bff",
+          powers:["Luz da esperança","Recarregar anéis verdes","Cura pela fé","Voo espacial"],
+          desc:"A esperança é a luz mais forte — e a mais difícil de empunhar. O anel azul cura, protege e ainda turbina o poder dos Lanternas Verdes por perto.",
+          stats:{forca:60, vel:78, intel:78, esp:84} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Índigo", origin:"DC · Tribo Índigo", sub:"Espectro Índigo · Compaixão", tag:"Sentir a dor do outro", color:"#6a5cff",
+          powers:["Forçar compaixão","Absorver outros espectros","Teleporte","Cura empática"],
+          desc:"A Tribo Índigo obriga até o coração mais frio a sentir compaixão — e pode canalizar temporariamente o poder de qualquer outra cor do espectro.",
+          stats:{forca:62, vel:74, intel:76, esp:82} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Violeta", origin:"DC · Safiras Estrela", sub:"Espectro Violeta · Amor", tag:"Por um coração perdido", color:"#e04dff",
+          powers:["Cristais de amor","Revelar o amor verdadeiro","Voo espacial","Laços inquebráveis"],
+          desc:"As Safiras Estrela lutam pelo amor em todas as formas: cristais violetas que aprisionam, protegem e mostram ao inimigo o amor que ele perdeu.",
+          stats:{forca:64, vel:80, intel:70, esp:86} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Laranja", origin:"DC · Tropa Laranja", sub:"Espectro Laranja · Avareza", tag:"Tudo é meu!", color:"#ff8a1e",
+          powers:["Roubar identidades","Exército de construtos","Absorver energia","Avareza infinita"],
+          desc:"Só existe um Lanterna Laranja de verdade — Larfleeze guarda a luz da avareza só para ele, com um exército feito das identidades de quem ele já roubou.",
+          stats:{forca:74, vel:72, intel:74, esp:84} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Negra", origin:"DC · Tropa Negra", sub:"Espectro Negro · Morte", tag:"A noite mais densa chegou", color:"#b8bec9",
+          powers:["Ressuscitar os mortos","Anéis que caçam corações","Regeneração sombria","Exército da morte"],
+          desc:"Os anéis negros não escolhem os vivos: eles vestem os mortos e marcham para apagar toda a luz do universo. A Noite Mais Densa não pede permissão.",
+          stats:{forca:85, vel:75, intel:85, esp:94} },
+        { id:"l-anel", group:G.lanterna, name:"Lanterna Branca", origin:"DC · Tropa Branca", sub:"Espectro Branco · Vida", tag:"A luz de todas as cores juntas", color:"#f5f7fa",
+          powers:["Poder de todas as tropas","Trazer vida de volta","Purificar a escuridão","Luz primordial"],
+          desc:"A luz branca é a soma de todo o espectro emocional — a própria força da vida. Quem a empunha pode desfazer a morte e apagar a Tropa Negra.",
+          stats:{forca:80, vel:82, intel:88, esp:98} }
+      ];
+
+      var PHRASES = { dna:"É hora do herói!", turbo:"Vamos lá… TURBO!", nanite:"Hora de construir!", morph:"É hora de morfar!", stark:"Sistemas online!", mistico:"Pelas artes místicas!", lanterna:"Pelo anel de poder!" };
+
+      /* ================= IAs parceiras (um sistema só, várias vozes Stark) ================= */
+      var IAS = {
+        jarvis: { name:"J.A.R.V.I.S.", pitch:.85, rate:1.0,  greet:"Às suas ordens, senhor. Todos os sistemas do OMNI-X estão nominais.", cheer:"Excelente escolha, senhor." },
+        friday:  { name:"F.R.I.D.A.Y.", pitch:1.15, rate:1.06, greet:"F.R.I.D.A.Y. online, chefe. Bora testar essa forma?", cheer:"Mandou bem, chefe." },
+        edith:   { name:"E.D.I.T.H.", pitch:1.0, rate:.98,  greet:"E.D.I.T.H. ativa. Rede de defesa e varredura completas, Peter… quer dizer, chefe.", cheer:"Ameaças neutralizadas na varredura." },
+        ultron:  { name:"ULTRON", pitch:.45, rate:.92, greet:"Sem cordas em mim… os sistemas estão livres. E eu também.", cheer:"Os humanos chamam isso de evolução." },
+        dume:    { name:"DUM-E", pitch:0, rate:1, beep:true, greet:"", cheer:"" }
+      };
+
+      var $ = function(id){ return document.getElementById(id); };
+      var ring = $("ring"), face = $("face"), faceUse = $("faceUse"), watch = $("watch");
+      var state = {
+        filter:"all", list:[], pos:0, mode:"idle",
+        master:false, sound:true, shake:false, haptic:true,
+        ia:"jarvis", timerTotal:60, timerLeft:0, timerId:null,
+        rechargeLeft:0, rechargeId:null
+      };
+      function cur(){ return FORMS[state.list[state.pos]]; }
+      function stepDeg(){ return 360 / Math.max(1, state.list.length); }
+
+      /* ---------- cores ---------- */
+      function hx(c){ return [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)]; }
+      function mix(c, target, f){ var a=hx(c), b=hx(target); return "rgb(" + a.map(function(v,i){ return Math.round(v + (b[i]-v)*f); }).join(",") + ")"; }
+      function shade(c, f){ return f < 0 ? mix(c, "#000000", -f) : mix(c, "#ffffff", f); }
+      function applyAccent(f){
+        var s = document.body.style;
+        s.setProperty("--green", f.color);
+        s.setProperty("--green2", shade(f.color, -.28));
+        s.setProperty("--dialface", f.color);
+        s.setProperty("--face-hi", shade(f.color, .45));
+        var rgb = hx(f.color);
+        s.setProperty("--glow", rgb[0] + "," + rgb[1] + "," + rgb[2]);
+        s.setProperty("--green-dim", shade(f.color, -.8));
+        $("flash").style.background = shade(f.color, .68);
+      }
+
+      /* ---------- áudio (WebAudio) ---------- */
+      var AC = null;
+      function ac(){
+        if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+        if (AC && AC.state === "suspended") AC.resume();
+        return AC;
+      }
+      function tone(freq, t0, dur, type, vol, slideTo){
+        if (!state.sound) return;
+        var ctx = ac(); if (!ctx) return;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || "square"; o.frequency.setValueAtTime(freq, ctx.currentTime + t0);
+        if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + t0 + dur);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, ctx.currentTime + t0 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t0 + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + dur + 0.05);
+      }
+      function sndSelect(){ tone(880, 0, .07, "square", .08); }
+      function sndRotate(){ tone(520, 0, .04, "square", .05); }
+      function sndTransform(){
+        tone(160, 0, .5, "sawtooth", .14, 1400);
+        tone(1200, .45, .18, "square", .12);
+        tone(1800, .6, .3, "square", .1);
+        tone(90, .45, .5, "sine", .2, 45);
+      }
+      function sndTimeout(){ for (var k=0;k<4;k++) tone(1150, k*.22, .14, "square", .12); }
+      function sndRecharged(){ tone(660,0,.12,"square",.1); tone(990,.12,.12,"square",.1); tone(1320,.24,.22,"square",.1); }
+      function sndError(){ tone(220, 0, .16, "sawtooth", .1); tone(180, .16, .2, "sawtooth", .1); }
+      function sndBeepSeq(){ tone(1200,0,.09,"square",.12); tone(900,.14,.09,"square",.12); tone(1500,.28,.14,"square",.12); }
+      function buzz(p){ if (state.haptic && navigator.vibrate){ try { navigator.vibrate(p); } catch(e){} } }
+
+      /* ---------- voz da IA parceira ---------- */
+      function speak(text){
+        var ia = IAS[state.ia];
+        if (ia.beep){ sndBeepSeq(); return; }
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = "pt-BR"; u.rate = ia.rate; u.pitch = ia.pitch;
+          window.speechSynthesis.speak(u);
+        } catch(e){}
+      }
+
+      /* ---------- status / registro ---------- */
+      function setStatus(title, sub){ $("statusTitle").textContent = title; $("statusSub").textContent = sub; }
+      function log(html){
+        var ul = $("log");
+        var empty = ul.querySelector(".empty");
+        if (empty) empty.remove();
+        var li = document.createElement("li");
+        li.innerHTML = html;
+        ul.insertBefore(li, ul.firstChild);
+      }
+
+      /* ---------- lista filtrada, pontos e grade ---------- */
+      function buildList(){
+        state.list = [];
+        FORMS.forEach(function(f, i){ if (state.filter === "all" || f.group === state.filter) state.list.push(i); });
+        if (state.pos >= state.list.length) state.pos = 0;
+      }
+      function buildDots(){
+        ring.innerHTML = "";
+        var n = state.list.length;
+        for (var i = 0; i < n; i++){
+          var d = document.createElement("div");
+          d.className = "dot";
+          var ang = (i * (360 / n) - 90) * Math.PI / 180;
+          d.style.left = (50 + 41 * Math.cos(ang)) + "%";
+          d.style.top  = (50 + 41 * Math.sin(ang)) + "%";
+          ring.appendChild(d);
+        }
+      }
+      function buildGrid(){
+        var grid = $("grid"); grid.innerHTML = "";
+        state.list.forEach(function(gi, pos){
+          var a = FORMS[gi];
+          var b = document.createElement("button");
+          b.className = "alien-card"; b.type = "button";
+          b.setAttribute("aria-label", "Selecionar " + a.name);
+          b.innerHTML = '<span class="thumb"><svg aria-hidden="true"><use href="#' + a.id + '"/></svg></span><span>' + a.name + "</span>";
+          b.querySelector(".thumb").style.background = "radial-gradient(circle at 50% 35%, " + shade(a.color, .45) + ", " + a.color + " 60%, " + shade(a.color, -.28) + ")";
+          b.addEventListener("click", function(){ select(pos); });
+          grid.appendChild(b);
+        });
+      }
+
+      /* ---------- seleção ---------- */
+      function setStat(k, v){ $("v" + k).textContent = v; $("b" + k).style.width = v + "%"; }
+      function select(pos, silent){
+        if (state.mode === "recharge") return;
+        var n = state.list.length; if (!n) return;
+        state.pos = ((pos % n) + n) % n;
+        var a = cur();
+        applyAccent(a);
+        ring.style.transform = "rotate(" + (-state.pos * stepDeg()) + "deg)";
+        var dots = ring.children;
+        for (var j = 0; j < dots.length; j++) dots[j].classList.toggle("sel", j === state.pos);
+        faceUse.setAttribute("href", "#" + a.id);
+        $("alienOrigin").textContent = a.origin;
+        $("alienName").textContent = a.name;
+        $("infoUse").setAttribute("href", "#" + a.id);
+        $("infoThumb").style.background = "radial-gradient(circle at 50% 35%, " + shade(a.color, .45) + ", " + a.color + " 60%, " + shade(a.color, -.28) + ")";
+        $("infoSpecies").textContent = a.sub;
+        $("infoName").textContent = a.name;
+        $("infoTag").textContent = a.tag;
+        $("infoDesc").textContent = a.desc;
+        var pw = $("infoPowers"); pw.innerHTML = "";
+        a.powers.forEach(function(p){ var li = document.createElement("li"); li.textContent = p; pw.appendChild(li); });
+        setStat("For", a.stats.forca); setStat("Vel", a.stats.vel);
+        setStat("Int", a.stats.intel); setStat("Esp", a.stats.esp);
+        var cards = $("grid").children;
+        for (var c = 0; c < cards.length; c++) cards[c].classList.toggle("sel", c === state.pos);
+        $("arUse").setAttribute("href", "#" + a.id);
+        $("arTag").textContent = "AR · " + a.name.toUpperCase();
+        $("holoTag").textContent = "HOLOGRAMA · " + a.name.toUpperCase();
+        if (window.__holoSetColor) window.__holoSetColor(a.color);
+        if (!silent){ sndSelect(); buzz(12); }
+      }
+
+      /* ---------- ativação / transformação ---------- */
+      var overlay = $("overlay");
+      function doFlash(){ var f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+      function transform(){
+        if (state.mode === "recharge"){ sndError(); buzz([40,40,40]); setStatus("OMNI-X recarregando", "Aguarde a recarga terminar para ativar de novo"); return; }
+        if (state.mode === "transformed") return;
+        var a = cur();
+        state.mode = "transformed";
+        watch.classList.remove("slam"); void watch.offsetWidth; watch.classList.add("slam");
+        doFlash(); sndTransform(); buzz([70, 40, 140]);
+        if (window.__holoPulse) window.__holoPulse();
+        $("ovUse").setAttribute("href", "#" + a.id);
+        $("ovName").textContent = a.name;
+        $("ovSpecies").textContent = a.sub;
+        overlay.classList.add("open", "pop");
+        setTimeout(function(){ overlay.classList.remove("pop"); }, 550);
+        $("coreDot").className = "core-dot transformed";
+        setStatus("Forma ativa: " + a.name, state.master ? "Controle Mestre — sem limite de tempo" : "O timer do núcleo está correndo");
+        speak((a.phrase || PHRASES[a.group]) + " " + a.name + "!");
+        log("<b>" + a.name + "</b> ativado" + (state.master ? " (Controle Mestre)" : " por " + state.timerTotal + "s") + " · " + IAS[state.ia].name + (IAS[state.ia].cheer ? ": “" + IAS[state.ia].cheer + "”" : " aprovou com um bip."));
+        if (state.master){
+          $("timerWrap").style.display = "none";
+          $("masterNote").style.display = "block";
+        } else {
+          $("timerWrap").style.display = "block";
+          $("masterNote").style.display = "none";
+          state.timerLeft = state.timerTotal;
+          updateTimerUI();
+          clearInterval(state.timerId);
+          state.timerId = setInterval(function(){
+            state.timerLeft -= 0.1;
+            if (state.timerLeft <= 5.05 && state.timerLeft > 4.95) sndTimeout();
+            if (state.timerLeft <= 0){ endTransform(true); return; }
+            updateTimerUI();
+          }, 100);
+        }
+      }
+      function updateTimerUI(){
+        var left = Math.max(0, state.timerLeft);
+        $("timerNum").textContent = Math.ceil(left);
+        var bar = $("timerBar");
+        bar.style.width = (left / state.timerTotal * 100) + "%";
+        bar.classList.toggle("low", left <= 10);
+      }
+      function endTransform(timedOut){
+        if (state.mode !== "transformed") return;
+        clearInterval(state.timerId);
+        state.mode = "idle";
+        overlay.classList.remove("open");
+        doFlash(); buzz([50, 30, 50]);
+        var a = cur();
+        if (state.master){
+          $("coreDot").className = "core-dot";
+          setStatus("OMNI-X pronto", "Você voltou ao normal — sem recarga no Controle Mestre");
+          log("Voltou ao normal de <b>" + a.name + "</b>.");
+          return;
+        }
+        startRecharge(timedOut);
+      }
+      function startRecharge(timedOut){
+        state.mode = "recharge";
+        document.body.classList.add("recharging");
+        $("coreDot").className = "core-dot recharge";
+        $("transformBtn").disabled = true;
+        setStatus("OMNI-X recarregando…", timedOut ? "O tempo acabou! O núcleo precisa recarregar" : "Recarga de segurança do núcleo");
+        if (timedOut) speak("Tempo esgotado. Recarregando.");
+        log("Recarga iniciada — mostrador vermelho por 10s.");
+        state.rechargeLeft = 10;
+        $("rechargeNum").textContent = state.rechargeLeft;
+        clearInterval(state.rechargeId);
+        state.rechargeId = setInterval(function(){
+          state.rechargeLeft--;
+          $("rechargeNum").textContent = Math.max(0, state.rechargeLeft);
+          if (state.rechargeLeft <= 0){
+            clearInterval(state.rechargeId);
+            state.mode = "idle";
+            document.body.classList.remove("recharging");
+            $("coreDot").className = "core-dot";
+            $("transformBtn").disabled = false;
+            sndRecharged(); buzz(90);
+            setStatus("OMNI-X pronto", "Recarga completa — pode ativar de novo");
+            log("Recarga completa. Núcleo <b>aceso</b> de novo.");
+          }
+        }, 1000);
+      }
+
+      /* ---------- controles principais ---------- */
+      $("transformBtn").addEventListener("click", transform);
+      face.addEventListener("click", transform);
+      face.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); transform(); } });
+      $("prevBtn").addEventListener("click", function(){ select(state.pos - 1); });
+      $("nextBtn").addEventListener("click", function(){ select(state.pos + 1); });
+      document.addEventListener("keydown", function(e){
+        if (overlay.classList.contains("open")) return;
+        if (e.key === "ArrowLeft"){ select(state.pos - 1); }
+        if (e.key === "ArrowRight"){ select(state.pos + 1); }
+        if (e.key === "Enter" && document.activeElement === document.body){ transform(); }
+      });
+      $("ovBackBtn").addEventListener("click", function(){ endTransform(false); });
+      $("ovSwitchBtn").addEventListener("click", function(){
+        clearInterval(state.timerId);
+        state.mode = "idle";
+        overlay.classList.remove("open");
+        select(state.pos + 1, true);
+        setTimeout(transform, 60);
+      });
+      $("timeSel").addEventListener("change", function(){
+        state.timerTotal = parseInt(this.value, 10) || 60;
+        log("Tempo de forma ativa ajustado para <b>" + state.timerTotal + "s</b>.");
+      });
+      $("filterSel").addEventListener("change", function(){
+        state.filter = this.value; state.pos = 0;
+        buildList(); buildDots(); buildGrid(); select(0, true);
+        var a = cur();
+        setStatus("Catálogo: " + this.options[this.selectedIndex].text, state.list.length + " formas neste universo · primeira: " + a.name);
+        log("Filtro do catálogo unificado: <b>" + this.options[this.selectedIndex].text + "</b>.");
+        sndSelect();
+      });
+      $("iaSel").addEventListener("change", function(){
+        state.ia = this.value;
+        var ia = IAS[state.ia];
+        $("chipIA").textContent = "IA · " + ia.name;
+        log("IA parceira trocada para <b>" + ia.name + "</b>." + (ia.greet ? " “" + ia.greet + "”" : " Ele respondeu com três bips animados."));
+        speak(ia.greet || "Sistema pronto.");
+      });
+
+      /* ---------- girar arrastando + deslizar p/ cima ---------- */
+      var dragging = false, startAng = 0, ringAng = 0, moved = 0, startY = 0;
+      function pointerAngle(e){
+        var r = watch.getBoundingClientRect();
+        var x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+        return Math.atan2(y, x) * 180 / Math.PI;
+      }
+      watch.addEventListener("pointerdown", function(e){
+        dragging = true; moved = 0; startY = e.clientY;
+        startAng = pointerAngle(e); ringAng = -state.pos * stepDeg();
+        watch.setPointerCapture(e.pointerId);
+      });
+      watch.addEventListener("pointermove", function(e){
+        if (!dragging) return;
+        var dAng = pointerAngle(e) - startAng;
+        moved = Math.max(moved, Math.abs(dAng));
+        ring.style.transition = "none";
+        ring.style.transform = "rotate(" + (ringAng + dAng) + "deg)";
+      });
+      watch.addEventListener("pointerup", function(e){
+        if (!dragging) return;
+        dragging = false;
+        ring.style.transition = "";
+        var dy = startY - e.clientY;
+        if (dy > 55 && Math.abs(pointerAngle(e) - startAng) < 40){ transform(); return; }
+        if (moved > 12){
+          var total = ringAng + (pointerAngle(e) - startAng);
+          var pos = Math.round(-total / stepDeg());
+          select(pos); sndRotate();
+        } else {
+          ring.style.transform = "rotate(" + (-state.pos * stepDeg()) + "deg)";
+        }
+      });
+      watch.addEventListener("pointercancel", function(){ dragging = false; ring.style.transition = ""; select(state.pos, true); });
+
+      /* ---------- aleatório ---------- */
+      $("randomBtn").addEventListener("click", function(){
+        if (state.mode !== "idle" || state.list.length < 2) return;
+        var n; do { n = Math.floor(Math.random() * state.list.length); } while (n === state.pos);
+        ring.style.transition = "transform 1s cubic-bezier(.15,.9,.3,1)";
+        ring.style.transform = "rotate(" + (-(n + state.list.length * 2) * stepDeg()) + "deg)";
+        var ticks = 0;
+        var iv = setInterval(function(){ sndRotate(); if (++ticks > 9) clearInterval(iv); }, 95);
+        setTimeout(function(){
+          ring.style.transition = "";
+          select(n, true); sndSelect(); buzz(30);
+          log("O sistema escolheu: <b>" + cur().name + "</b>.");
+        }, 1020);
+      });
+
+      /* ---------- controle mestre ---------- */
+      $("masterBtn").addEventListener("click", function(){
+        state.master = !state.master;
+        this.classList.toggle("on", state.master);
+        var chip = $("chipMaster");
+        chip.classList.toggle("on", state.master);
+        chip.textContent = state.master ? "Controle Mestre ON" : "Controle Mestre OFF";
+        if (state.master){ tone(523,0,.1,"square",.1); tone(784,.1,.1,"square",.1); tone(1046,.2,.2,"square",.1); }
+        setStatus(state.master ? "Controle Mestre ativado" : "Controle Mestre desativado",
+                  state.master ? "Sem limite de tempo e sem recarga, em todas as formas" : "Timer e recarga voltaram ao normal");
+        log(state.master ? "<b>Controle Mestre</b> ativado — todos os protocolos liberados." : "Controle Mestre desativado.");
+        if (state.mode === "transformed" && state.master){
+          clearInterval(state.timerId); $("timerWrap").style.display = "none"; $("masterNote").style.display = "block";
+        }
+      });
+
+      /* ---------- som on/off ---------- */
+      $("soundBtn").classList.add("on");
+      $("soundBtn").addEventListener("click", function(){
+        state.sound = !state.sound;
+        this.classList.toggle("on", state.sound);
+        this.firstChild.textContent = state.sound ? "🔊 Sons do sistema" : "🔇 Sons desligados";
+        if (state.sound) sndSelect();
+      });
+
+      /* ---------- tecnologia: vibração, wake lock, tela cheia ---------- */
+      $("hapticBtn").classList.add("on");
+      $("hapticBtn").addEventListener("click", function(){
+        state.haptic = !state.haptic;
+        this.classList.toggle("on", state.haptic);
+        if (state.haptic) buzz([30, 30, 60]);
+        log("Vibração 4D " + (state.haptic ? "<b>ativada</b>" : "desativada") + ".");
+      });
+      var wakeLock = null, wakeOn = false;
+      function requestWake(){
+        if (!("wakeLock" in navigator)) { $("arMsg").textContent = ""; setStatus("Wake Lock indisponível", "Este navegador não suporta manter a tela acesa"); return; }
+        navigator.wakeLock.request("screen").then(function(wl){
+          wakeLock = wl; wakeOn = true;
+          $("wakeBtn").classList.add("on");
+          wl.addEventListener("release", function(){ wakeOn = false; $("wakeBtn").classList.remove("on"); wakeLock = null; });
+          log("Tela sempre acesa <b>ativada</b> (Wake Lock).");
+        }).catch(function(){ setStatus("Wake Lock negado", "O navegador não liberou manter a tela acesa agora"); });
+      }
+      $("wakeBtn").addEventListener("click", function(){
+        if (wakeOn && wakeLock){ wakeLock.release(); }
+        else requestWake();
+      });
+      document.addEventListener("visibilitychange", function(){
+        if (document.visibilityState === "visible" && wakeOn && !wakeLock) requestWake();
+      });
+      $("fullBtn").addEventListener("click", function(){
+        var zone = $("watchZone");
+        if (document.fullscreenElement){ document.exitFullscreen(); }
+        else if (zone.requestFullscreen){ zone.requestFullscreen().catch(function(){}); }
+        log("Modo pulso: relógio em <b>tela cheia</b>.");
+      });
+
+      /* ---------- gesto: sacudir ---------- */
+      var lastShake = 0, lastAcc = null;
+      window.addEventListener("devicemotion", function(e){
+        if (!state.shake) return;
+        var a = e.accelerationIncludingGravity; if (!a) return;
+        if (lastAcc){
+          var delta = Math.abs((a.x||0) - lastAcc.x) + Math.abs((a.y||0) - lastAcc.y) + Math.abs((a.z||0) - lastAcc.z);
+          var now = Date.now();
+          if (delta > 42 && now - lastShake > 1500){
+            lastShake = now;
+            if (state.mode === "idle") transform();
+            else if (state.mode === "transformed") endTransform(false);
+          }
+        }
+        lastAcc = { x:a.x, y:a.y, z:a.z };
+      });
+      $("shakeBtn").addEventListener("click", function(){
+        var btn = this;
+        function enable(){
+          state.shake = !state.shake;
+          btn.classList.toggle("on", state.shake);
+          log(state.shake ? "Gesto <b>sacudir</b> ativado." : "Gesto sacudir desativado.");
+        }
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+          DeviceMotionEvent.requestPermission().then(function(r){ if (r === "granted") enable(); }).catch(function(){});
+        } else { enable(); }
+      });
+
+      /* ---------- telemetria real: relógio, bateria, rede ---------- */
+      function tickClock(){
+        var d = new Date();
+        function p(n){ return (n < 10 ? "0" : "") + n; }
+        $("chipClock").textContent = p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+      }
+      setInterval(tickClock, 1000); tickClock();
+      if (navigator.getBattery){
+        navigator.getBattery().then(function(b){
+          function upd(){
+            $("chipBatt").textContent = "Bateria " + Math.round(b.level * 100) + "%" + (b.charging ? " ⚡" : "");
+            $("chipBatt").classList.toggle("warn", b.level <= .2 && !b.charging);
+          }
+          b.addEventListener("levelchange", upd);
+          b.addEventListener("chargingchange", upd);
+          upd();
+        }).catch(function(){});
+      }
+      function updNet(){
+        var c = navigator.connection;
+        var t = c && c.effectiveType ? " · " + c.effectiveType : "";
+        $("chipNet").textContent = navigator.onLine ? "Online" + t : "Offline";
+        $("chipNet").classList.toggle("warn", !navigator.onLine);
+      }
+      window.addEventListener("online", updNet);
+      window.addEventListener("offline", updNet);
+      if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener("change", updNet);
+      updNet();
+
+      /* ---------- voz: reconhecimento + assistente contínuo ---------- */
+      var recog = null, listening = false, assistantOn = false, recogWanted = false;
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      function norm(s){
+        return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+      }
+      var ALIAS = { "homem de ferro":"Mark VII", "tony stark":"Mark VII", "veronica":"Hulkbuster", "visao":"Visão", "estranho":"Doutor Estranho", "destino":"Doutor Destino" };
+      function findForm(said){
+        if (ALIAS[said]) { for (var a = 0; a < FORMS.length; a++) if (FORMS[a].name === ALIAS[said]) return a; }
+        for (var k in ALIAS){ if (said.indexOf(k) >= 0){ for (var b = 0; b < FORMS.length; b++) if (FORMS[b].name === ALIAS[k]) return b; } }
+        for (var i = 0; i < FORMS.length; i++){ if (said.indexOf(norm(FORMS[i].name)) >= 0) return i; }
+        if (said.indexOf("xlr") >= 0) return 2;
+        return -1;
+      }
+      function selectGlobal(gi){
+        if (state.list.indexOf(gi) < 0){
+          state.filter = "all"; $("filterSel").value = "all";
+          buildList(); buildDots(); buildGrid();
+        }
+        select(state.list.indexOf(gi));
+      }
+      function iaSay(text){ speak(text); $("voiceLine").innerHTML = "<b>" + IAS[state.ia].name + ":</b> " + text; }
+      function voiceLineUser(prefix, quoted){
+        var vl = $("voiceLine"); vl.textContent = "";
+        vl.appendChild(document.createTextNode(prefix));
+        var b = document.createElement("b"); b.textContent = "“" + quoted + "”"; vl.appendChild(b);
+      }
+      function handleVoice(saidRaw){
+        var said = norm(saidRaw);
+        if (!said) return;
+        /* conversa */
+        if (/^(ola|oi|eae|salve|bom dia|boa tarde|boa noite)\b/.test(said)){
+          iaSay(IAS[state.ia].greet || "Bip bip! DUM-E pronto para ajudar.");
+          return;
+        }
+        if (said.indexOf("que horas") >= 0 || said.indexOf("horas sao") >= 0){
+          var d = new Date();
+          iaSay("Agora são " + d.getHours() + " horas e " + d.getMinutes() + " minutos.");
+          return;
+        }
+        if (said.indexOf("bateria") >= 0){
+          iaSay("O aparelho está com " + $("chipBatt").textContent.replace("Bateria ", "").replace(" ⚡", ", carregando") + ".");
+          return;
+        }
+        if (said.indexOf("seu nome") >= 0 || said.indexOf("quem e voce") >= 0){
+          iaSay("Eu sou " + IAS[state.ia].name + ", a inteligência do OMNI-X, o seu sistema transformador. Tenho " + FORMS.length + " formas prontas para ativar.");
+          return;
+        }
+        if (said.indexOf("obrigad") >= 0){ iaSay("Sempre um prazer. É para isso que eu existo."); return; }
+        /* armadura cósmica — vestir / tirar por voz, por parte do corpo */
+        if (said.indexOf("armadura") >= 0 || said.indexOf("capacete") >= 0 || said.indexOf("vestir") >= 0 || said.indexOf("tirar") >= 0 && said.indexOf("peito") >= 0){
+          var remove = said.indexOf("tirar")>=0||said.indexOf("remov")>=0||said.indexOf("desvest")>=0;
+          var partMap={"capacete":"head","cabeca":"head","peito":"chest","braco esquerdo":"armL","braco direito":"armR","braco":"armL","perna esquerda":"legL","perna direita":"legR","perna":"legL","costas":"back","propulsor":"back"};
+          var foundPart=null; for(var pk in partMap){ if(said.indexOf(pk)>=0){foundPart=partMap[pk];break;} }
+          if(window.__armor){ if(foundPart){ remove?window.__armor.remove(foundPart):window.__armor.equip(foundPart); iaSay((remove?"Removendo ":"Encaixando ")+foundPart+"."); } else { remove?window.__armor.removeAll():window.__armor.equipAll(); iaSay(remove?"Armadura cósmica removida por gesto de voz.":"Armadura cósmica encaixando em todo o corpo."); } }
+          return;
+        }
+        if (said.indexOf("projetar")>=0 && said.indexOf("corpo")>=0){ var acb=$("armorCamBtn"); if(acb) acb.click(); return; }
+        /* execução */
+        if (said.indexOf("controle mestre") >= 0){ if ((said.indexOf("deslig") >= 0 || said.indexOf("desativ") >= 0) === state.master) $("masterBtn").click(); iaSay(state.master ? "Controle Mestre ativado." : "Controle Mestre desativado."); return; }
+        if (said.indexOf("lanterna") >= 0){ if (arStream) $("torchBtn").click(); else iaSay("A lanterna usa o flash da câmera. Peça para abrir a câmera primeiro."); return; }
+        if (said.indexOf("tela cheia") >= 0){ $("fullBtn").click(); return; }
+        if (said.indexOf("fecha") >= 0 && said.indexOf("camera") >= 0){ if (arStream) stopAR(); iaSay("Câmera desligada."); return; }
+        if (said.indexOf("camera") >= 0 || said.indexOf("mostra") >= 0 && said.indexOf("volta") < 0){ if (!arStream) $("arBtn").click(); iaSay("Câmera aberta. A forma selecionada aparece como holograma."); return; }
+        var ias = { "jarvis":"jarvis", "friday":"friday", "edith":"edith", "ultron":"ultron", "dum":"dume", "dummy":"dume" };
+        for (var key in ias){ if (said.indexOf(key) >= 0 && (said.indexOf("ia") >= 0 || said.indexOf("troca") >= 0 || said.indexOf("chama") >= 0 || said.indexOf("modo") >= 0)){
+          $("iaSel").value = ias[key]; $("iaSel").dispatchEvent(new Event("change")); return; } }
+        if (state.mode === "transformed" && (said.indexOf("voltar") >= 0 || said.indexOf("normal") >= 0 || said.indexOf("destransformar") >= 0 || said.indexOf("desativar") >= 0)){
+          endTransform(false); iaSay("Forma desativada. Voltamos ao normal."); return;
+        }
+        var gi = findForm(said);
+        if (gi >= 0){
+          selectGlobal(gi);
+          iaSay(FORMS[gi].name + " selecionado. " + FORMS[gi].tag + ".");
+          if (said.indexOf("ativ") >= 0 || said.indexOf("transform") >= 0 || said.indexOf("morf") >= 0 || said.indexOf("vai") >= 0) setTimeout(transform, 500);
+          return;
+        }
+        if (said.indexOf("aleatorio") >= 0 || said.indexOf("surpresa") >= 0){ $("randomBtn").click(); iaSay("Sorteando uma forma para você."); return; }
+        if (said.indexOf("ativ") >= 0 || said.indexOf("transform") >= 0 || said.indexOf("morf") >= 0){ transform(); return; }
+        if (assistantOn) iaSay("Não reconheci esse comando. Diga o nome de uma forma, peça as horas, a bateria, ou mande ativar.");
+        else $("voiceLine").innerHTML += " — não reconheci esse comando.";
+      }
+      function startRecog(continuous){
+        if (!SR || listening) return;
+        recog = new SR();
+        recog.lang = "pt-BR"; recog.interimResults = false; recog.continuous = !!continuous;
+        recog.onstart = function(){
+          listening = true;
+          $("voiceBtn").classList.add("on");
+          $("chipVoice").classList.add("on"); $("chipVoice").textContent = assistantOn ? "Assistente ouvindo" : "Voz ON · ouvindo";
+          $("voiceLine").innerHTML = "🎙️ Ouvindo… diga o nome de uma forma, <b>“ativar”</b>, ou converse com a IA.";
+        };
+        recog.onend = function(){
+          listening = false;
+          $("voiceBtn").classList.remove("on");
+          if (assistantOn && recogWanted){
+            setTimeout(function(){ if (assistantOn && recogWanted) startRecog(true); }, 350);
+          } else {
+            $("chipVoice").classList.remove("on"); $("chipVoice").textContent = "Voz OFF";
+          }
+        };
+        recog.onerror = function(ev){
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed"){
+            recogWanted = false;
+            $("voiceLine").textContent = "O microfone foi bloqueado. Toque no Assistente OMNI-X e permita o microfone para conversar.";
+          }
+        };
+        recog.onresult = function(ev){
+          for (var i = ev.resultIndex; i < ev.results.length; i++){
+            if (ev.results[i].isFinal){
+              var said = ev.results[i][0].transcript || "";
+              voiceLineUser("Você disse: ", said);
+              handleVoice(said);
+            }
+          }
+        };
+        try { recog.start(); } catch(e){}
+      }
+      $("voiceBtn").addEventListener("click", function(){
+        if (!SR){ $("voiceLine").innerHTML = "Este navegador não tem reconhecimento de voz. Tente o Chrome no Android ou no PC."; sndError(); return; }
+        if (listening && !assistantOn){ recogWanted = false; try { recog.stop(); } catch(e){} return; }
+        recogWanted = true;
+        startRecog(false);
+      });
+
+      /* ---------- assistente OMNI-X: tudo ligado, em tempo real ---------- */
+      var autoTried = false;
+      function setAssistant(on, silent){
+        var btn = $("assistBtn");
+        if (on && !SR && !navigator.mediaDevices){
+          if (!silent) $("voiceLine").textContent = "Este navegador não libera microfone nem câmera aqui. Abra no Chrome do celular para o assistente completo.";
+          return;
+        }
+        assistantOn = on;
+        btn.classList.toggle("on", on);
+        if (on){
+          recogWanted = true;
+          startRecog(true);
+          if (!arStream) tryOpenCamera(true);
+          if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission !== "function" && !state.shake) $("shakeBtn").click();
+          if (!silent){ iaSay(IAS[state.ia].greet || "Assistente ativo."); }
+          log("<b>Assistente OMNI-X</b> ligado — ouvindo em tempo real, câmera e sensores ativos.");
+          setStatus("Assistente OMNI-X ativo", "Fale comigo: peço formas, mostro na câmera e executo na hora");
+        } else {
+          recogWanted = false;
+          if (recog && listening){ try { recog.stop(); } catch(e){} }
+          $("chipVoice").classList.remove("on"); $("chipVoice").textContent = "Voz OFF";
+          log("Assistente OMNI-X desligado.");
+        }
+      }
+      $("assistBtn").addEventListener("click", function(){ setAssistant(!assistantOn); });
+
+      /* ---------- ligação automática em tempo real ----------
+         Liga tudo sozinho assim que a página abre: assistente (voz contínua),
+         câmera AR, sensores de movimento, giroscópio 4D e tela sempre acesa.
+         O navegador pede a permissão de câmera/microfone uma única vez;
+         depois de permitido, tudo fica ativo em tempo real. */
+      function bootSystems(){
+        if (!assistantOn){ setAssistant(true, true); }
+        else {
+          if (SR && !listening){ recogWanted = true; startRecog(true); }
+          if (!arStream) tryOpenCamera(true);
+        }
+        var gb = $("gyroBtn");
+        if (gb && !gb.classList.contains("on")) gb.click();
+        if ("wakeLock" in navigator && !wakeLock){
+          navigator.wakeLock.request("screen").then(function(wl){
+            wakeLock = wl; wakeOn = true;
+            $("wakeBtn").classList.add("on");
+            wl.addEventListener("release", function(){ wakeOn = false; $("wakeBtn").classList.remove("on"); wakeLock = null; });
+            log("Tela sempre acesa <b>ativada</b> automaticamente (Wake Lock).");
+          }).catch(function(){});
+        }
+      }
+      document.addEventListener("pointerdown", function(){
+        if (autoTried) return; autoTried = true;
+        /* se o navegador segurou alguma permissão até o primeiro toque, liga o restante aqui */
+        bootSystems();
+      });
+
+      /* ---------- câmera AR + lanterna ---------- */
+      var arStream = null, torchOn = false;
+      function tryOpenCamera(fromAssistant){
+        var stage = $("arStage"), msg = $("arMsg");
+        if (arStream) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+          if (!fromAssistant) msg.textContent = "Este navegador não libera a câmera aqui dentro. Abra a página no navegador do celular para usar o AR.";
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+          .then(function(stream){
+            arStream = stream;
+            var v = $("arVideo"); v.srcObject = stream;
+            stage.classList.add("open");
+            $("arActions").style.display = "flex";
+            $("arBtn").classList.add("on");
+            msg.textContent = "Câmera ligada em tempo real — a forma selecionada aparece como holograma. Troque a forma no mostrador e o holograma muda junto.";
+            log("Câmera <b>AR</b> ativa em tempo real.");
+          })
+          .catch(function(){
+            if (!fromAssistant) msg.textContent = "A câmera foi negada ou não está disponível neste aparelho/navegador.";
+          });
+      }
+      $("arBtn").addEventListener("click", function(){
+        if (arStream){ stopAR(); return; }
+        tryOpenCamera(false);
+      });
+      function stopAR(){
+        if (arStream){ arStream.getTracks().forEach(function(t){ t.stop(); }); arStream = null; }
+        torchOn = false; $("torchBtn").classList.remove("on");
+        $("arStage").classList.remove("open");
+        $("arActions").style.display = "none";
+        $("arBtn").classList.remove("on");
+        $("arMsg").textContent = "";
+      }
+      $("arCloseBtn").addEventListener("click", stopAR);
+      $("torchBtn").addEventListener("click", function(){
+        var btn = this;
+        if (!arStream) return;
+        var track = arStream.getVideoTracks()[0];
+        if (!track || !track.applyConstraints){ $("arMsg").textContent = "Este aparelho não permite controlar o flash por aqui."; return; }
+        torchOn = !torchOn;
+        track.applyConstraints({ advanced: [{ torch: torchOn }] }).then(function(){
+          btn.classList.toggle("on", torchOn);
+          log("Lanterna da câmera " + (torchOn ? "<b>acesa</b>" : "apagada") + ".");
+        }).catch(function(){
+          torchOn = false;
+          $("arMsg").textContent = "O flash não respondeu neste aparelho/navegador.";
+        });
+      });
+      $("snapBtn").addEventListener("click", function(){
+        var v = $("arVideo");
+        if (!v.videoWidth) return;
+        var c = document.createElement("canvas");
+        c.width = v.videoWidth; c.height = v.videoHeight;
+        var ctx = c.getContext("2d");
+        ctx.translate(c.width, 0); ctx.scale(-1, 1);
+        ctx.drawImage(v, 0, 0);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = "rgba(0,0,0,.45)";
+        ctx.fillRect(14, c.height - 64, Math.min(460, c.width - 28), 48);
+        ctx.fillStyle = cur().color;
+        ctx.font = "bold 26px sans-serif";
+        ctx.fillText("OMNI-X AR · " + cur().name.toUpperCase(), 26, c.height - 30);
+        var a = document.createElement("a");
+        a.href = c.toDataURL("image/png");
+        a.download = "omni-x-ar-" + cur().name.toLowerCase().replace(/\s+/g, "-") + ".png";
+        document.body.appendChild(a); a.click(); a.remove();
+        log("Foto AR capturada: <b>" + cur().name + "</b>.");
+      });
+
+      /* ---------- projetor holográfico 3D/4D (Three.js) ---------- */
+      (function initHolo(){
+        var stage = $("holoStage");
+        var spinOn = true;
+        $("spinBtn").addEventListener("click", function(){ spinOn = !spinOn; this.classList.toggle("on", spinOn); });
+        if (!window.THREE){
+          var fb = document.createElement("div");
+          fb.className = "holo-fallback";
+          fb.textContent = "O projetor 3D precisa de internet uma vez para carregar o motor gráfico. Todo o resto do OMNI-X segue funcionando.";
+          stage.appendChild(fb);
+          return;
+        }
+        try {
+          var renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3)); /* ultra definição: até 3x a densidade da tela */
+          renderer.domElement.style.touchAction = "none";
+          stage.insertBefore(renderer.domElement, stage.firstChild);
+          var scene = new THREE.Scene();
+          var camera = new THREE.PerspectiveCamera(42, 1.6, .1, 100);
+          camera.position.set(0, .4, 4.4);
+          var group = new THREE.Group(); scene.add(group);
+          var metal = new THREE.MeshStandardMaterial({ color:0x1b1f22, metalness:.85, roughness:.35 });
+          var ringMesh = new THREE.Mesh(new THREE.TorusGeometry(1.18, .17, 24, 72), metal);
+          group.add(ringMesh);
+          var disc = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .14, 48), new THREE.MeshStandardMaterial({ color:0x0c0e10, metalness:.6, roughness:.5 }));
+          disc.rotation.x = Math.PI / 2; group.add(disc);
+          var coreMat = new THREE.MeshBasicMaterial({ color:0x25e2ff, wireframe:true, transparent:true, opacity:.92 });
+          var core = new THREE.Mesh(new THREE.IcosahedronGeometry(.44, 1), coreMat);
+          group.add(core);
+          var orbitMat = new THREE.MeshBasicMaterial({ color:0x12f5d2, transparent:true, opacity:.55 });
+          var orbit1 = new THREE.Mesh(new THREE.TorusGeometry(1.55, .015, 8, 90), orbitMat);
+          orbit1.rotation.x = Math.PI / 2.6; group.add(orbit1);
+          var orbit2 = new THREE.Mesh(new THREE.TorusGeometry(1.7, .012, 8, 90), orbitMat.clone());
+          orbit2.rotation.x = Math.PI / 1.7; orbit2.rotation.y = .6; group.add(orbit2);
+          /* partículas de energia */
+          var pGeo = new THREE.BufferGeometry();
+          var N = 380, pos = new Float32Array(N * 3);
+          for (var i = 0; i < N; i++){
+            var r = 1.5 + Math.random() * 1.3, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+            pos[i*3]   = r * Math.sin(ph) * Math.cos(th);
+            pos[i*3+1] = r * Math.cos(ph) * .7;
+            pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+          }
+          pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+          var pMat = new THREE.PointsMaterial({ color:0x25e2ff, size:.035, transparent:true, opacity:.85 });
+          var points = new THREE.Points(pGeo, pMat);
+          scene.add(points);
+          scene.add(new THREE.AmbientLight(0xffffff, .55));
+          var key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 4, 5); scene.add(key);
+          var glowLight = new THREE.PointLight(0x18c8ff, 30, 9); scene.add(glowLight);
+          function size(){
+            var w = stage.clientWidth || 320, h = stage.clientHeight || 200;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h; camera.updateProjectionMatrix();
+          }
+          size();
+          window.addEventListener("resize", size);
+          if (window.ResizeObserver){ new ResizeObserver(size).observe(stage); }
+          /* interação 4D: arrastar + giroscópio + pulso */
+          var dragX = 0, dragY = 0, tDragX = 0, tDragY = 0, gyroX = 0, gyroY = 0, pulse = 0, draggingH = false, px = 0, py = 0;
+          var el = renderer.domElement;
+          el.addEventListener("pointerdown", function(e){ draggingH = true; px = e.clientX; py = e.clientY; el.setPointerCapture(e.pointerId); });
+          el.addEventListener("pointermove", function(e){
+            if (!draggingH) return;
+            tDragY += (e.clientX - px) * .008; tDragX += (e.clientY - py) * .008;
+            px = e.clientX; py = e.clientY;
+          });
+          el.addEventListener("pointerup", function(){ draggingH = false; });
+          el.addEventListener("pointercancel", function(){ draggingH = false; });
+          $("gyroBtn").addEventListener("click", function(){
+            var btn = this;
+            function listen(){
+              window.addEventListener("deviceorientation", function(ev){
+                if (ev.gamma == null) return;
+                gyroY = (ev.gamma / 45) * .5;
+                gyroX = ((ev.beta || 0) - 45) / 45 * .35;
+              });
+              btn.classList.add("on");
+              log("Giroscópio 4D <b>ativo</b> — incline o celular e o holograma responde.");
+            }
+            if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
+              DeviceOrientationEvent.requestPermission().then(function(r){ if (r === "granted") listen(); }).catch(function(){});
+            } else listen();
+          });
+          window.__holoSetColor = function(hex){
+            /* mesa Stark: o holograma é sempre ciano/teal translúcido em wireframe */
+            var c = new THREE.Color(0x25e2ff);
+            coreMat.color.copy(c);
+            orbitMat.color.set(0x12f5d2); orbit2.material.color.set(0x12f5d2);
+            pMat.color.copy(c); glowLight.color.set(0x18c8ff);
+          };
+          window.__holoPulse = function(){ pulse = 1; };
+          var clockT = 0;
+          (function animate(){
+            requestAnimationFrame(animate);
+            clockT += .016;
+            if (spinOn) group.rotation.y += .008 + pulse * .12;
+            group.rotation.y += (tDragY + gyroY - group.rotation.y % (Math.PI * 2)) * 0; /* mantém rotação livre */
+            dragY += (tDragY - dragY) * .07; dragX += (tDragX - dragX) * .07;
+            group.rotation.x = Math.sin(clockT * .6) * .14 + dragX + gyroX;
+            group.rotation.z = Math.cos(clockT * .4) * .05;
+            group.position.y = Math.sin(clockT * 1.3) * .06;
+            core.rotation.y -= .02 + pulse * .1;
+            core.rotation.x += .008;
+            var s = 1 + pulse * .45 + Math.sin(clockT * 2.2) * .04;
+            core.scale.set(s, s, s);
+            orbit1.rotation.z += .006 + pulse * .05;
+            orbit2.rotation.z -= .004 + pulse * .04;
+            points.rotation.y -= .0016;
+            pulse *= .94;
+            renderer.render(scene, camera);
+          })();
+          if (cur()) window.__holoSetColor(cur().color);
+        } catch(e){
+          var fb2 = document.createElement("div");
+          fb2.className = "holo-fallback";
+          fb2.textContent = "O projetor 3D não iniciou neste aparelho. Todo o resto do OMNI-X segue funcionando.";
+          stage.appendChild(fb2);
+        }
+      })();
+
+      /* ===== ARMADURA CÓSMICA HOLOGRÁFICA — mesa Stark, encaixa no corpo, tira com gesto ===== */
+      var armorState={head:false,chest:false,armL:false,armR:false,legL:false,legR:false,back:false};
+      var partNames={head:"Capacete",chest:"Peito Cósmico",armL:"Braço Esquerdo",armR:"Braço Direito",legL:"Perna Esquerda",legR:"Perna Direita",back:"Propulsores"};
+      function armorEl(p){return document.querySelector('.armor-piece[data-part="'+p+'"]');}
+      function armorBtn(p){return document.querySelector('[data-part-btn="'+p+'"]');}
+      function equipPiece(p){ armorState[p]=true; var el=armorEl(p); if(el) el.classList.remove("off"); var b=armorBtn(p); if(b) b.classList.add("on"); buzz(25); tone(700+Math.random()*400,0,.08,"sine",.08); log("Armadura: <b>"+partNames[p]+"</b> encaixado no corpo."); syncArmorStatus(); }
+      function removePiece(p,byGesture){ armorState[p]=false; var el=armorEl(p); if(el) el.classList.add("off"); var b=armorBtn(p); if(b) b.classList.remove("on"); buzz([20,20]); log("Armadura: <b>"+partNames[p]+"</b> removido"+(byGesture?" com gesto Stark (arrastou para fora).":".")); syncArmorStatus(); }
+      function equipAllArmor(){ var order=["back","legL","legR","chest","armL","armR","head"]; order.forEach(function(p,i){ setTimeout(function(){equipPiece(p); if(window.__holoPulse)window.__holoPulse();}, i*180); }); setTimeout(function(){ iaSay("Armadura cósmica completa, encaixada em todo o corpo."); doFlash(); }, order.length*180+100); }
+      function removeAllArmor(byGesture){ Object.keys(armorState).forEach(function(p,i){ setTimeout(function(){removePiece(p,byGesture);}, i*90); }); }
+      function syncArmorStatus(){ var n=Object.values(armorState).filter(Boolean).length; var s=$("syncStat"); if(s) s.textContent="sincronia total · armadura "+n+"/7 peças · "+(arStream?"câmeras ON":"")+" · voz "+(listening?"ON":"pronta"); }
+      window.__armor={equip:equipPiece,remove:removePiece,equipAll:equipAllArmor,removeAll:removeAllArmor};
+      document.querySelectorAll("[data-part-btn]").forEach(function(btn){ btn.addEventListener("click",function(){ var p=btn.getAttribute("data-part-btn"); armorState[p]?removePiece(p):equipPiece(p); }); });
+      var aAll=$("armorAllBtn"), aNone=$("armorNoneBtn"); if(aAll) aAll.addEventListener("click",equipAllArmor); if(aNone) aNone.addEventListener("click",function(){removeAllArmor(true);});
+      /* gesto Stark: arrastar peça para fora remove */
+      document.querySelectorAll(".armor-piece").forEach(function(el){
+        var sx=0,sy=0,dx=0,dy=0,drag=false;
+        el.addEventListener("pointerdown",function(e){ drag=true; sx=e.clientX; sy=e.clientY; dx=0; dy=0; el.classList.add("dragging"); el.setPointerCapture(e.pointerId); });
+        el.addEventListener("pointermove",function(e){ if(!drag) return; dx=e.clientX-sx; dy=e.clientY-sy; el.style.transform="translate("+dx+"px,"+dy+"px)"; });
+        el.addEventListener("pointerup",function(){ if(!drag) return; drag=false; el.classList.remove("dragging"); el.style.transform=""; var dist=Math.hypot(dx,dy); var p=el.getAttribute("data-part"); if(dist>42){ removePiece(p,true); iaSay(partNames[p]+" removido."); } else if(dist<8){ armorState[p]?removePiece(p):equipPiece(p); } });
+      });
+      /* deslizar na mesa: ↑ veste, ↓ tira */
+      (function(){ var st=$("armorStage"); if(!st) return; var y0=0,x0=0; st.addEventListener("pointerdown",function(e){y0=e.clientY;x0=e.clientX;}); st.addEventListener("pointerup",function(e){ var dy=y0-e.clientY, dx=e.clientX-x0; if(dy>55) equipAllArmor(); else if(dy<-55) removeAllArmor(true); else if(Math.abs(dx)>70){ dx>0?select(state.pos+1):select(state.pos-1); } }); })();
+      /* projetar no corpo: câmera frontal dentro da mesa */
+      var armorCamOn=false;
+      var acBtn=$("armorCamBtn"); if(acBtn) acBtn.addEventListener("click",function(){
+        var stage=$("armorStage"), vid=$("armorCam");
+        if(armorCamOn){ stage.classList.remove("cam-on"); armorCamOn=false; this.textContent="📷 PROJETAR NO MEU CORPO"; return; }
+        function useStream(s){ vid.srcObject=s; stage.classList.add("cam-on"); armorCamOn=true; acBtn.textContent="✖ TIRAR PROJEÇÃO DO CORPO"; equipAllArmor(); iaSay("Projetando a armadura no seu corpo. Mova-se e ela fica encaixada no centro — arraste uma peça para tirar."); }
+        if(arStream){ useStream(arStream); }
+        else if(navigator.mediaDevices){ navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(useStream).catch(function(){ $("dualCamMsg").textContent="Permita a câmera para projetar a armadura no corpo."; }); }
+      });
+      /* ===== CÂMERAS JUNTAS (frontal + traseira sincronizadas) ===== */
+      var dualStarted=false;
+      function startDualCams(){
+        if(dualStarted) return; dualStarted=true;
+        if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("dualCamMsg").textContent="Navegador sem câmera aqui — abra no Chrome do celular."; return; }
+        var vf=$("camFront"), vb=$("camBack");
+        navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(s){ vf.srcObject=s; vb.srcObject=s; var lb=$("camBackLabel"); if(lb) lb.textContent="ESPELHO DA FRONTAL (só 1 liberada)"; $("dualCamMsg").textContent="Frontal ligada. Tentando a traseira separada… por enquanto o 2º quadro é espelho da frontal."; }).catch(function(){});
+        navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}).then(function(s2){ vb.srcObject=s2; var lb2=$("camBackLabel"); if(lb2) lb2.textContent="TRASEIRA"; if(!vf.srcObject) vf.srcObject=s2; $("dualCamMsg").textContent="✅ Duas câmeras separadas ligadas juntas: frontal + traseira."; log("Câmeras <b>frontal + traseira</b> separadas ligadas juntas."); }).catch(function(){ var lb3=$("camBackLabel"); if(lb3) lb3.textContent="ESPELHO DA FRONTAL (só 1 liberada)"; });
+        startMotionDetect();
+      }
+      /* reconhecimento de movimento do corpo/mão pela câmera (diferença de quadros) */
+      var motionCanvas=document.createElement("canvas"); motionCanvas.width=64; motionCanvas.height=48; var prevFrame=null,lastMotion=0,blinkTimes=[];
+      function startMotionDetect(){
+        setInterval(function(){
+          var v=$("camFront"); if(!v||!v.videoWidth) return;
+          var ctx=motionCanvas.getContext("2d",{willReadFrequently:true}); ctx.drawImage(v,0,0,64,48);
+          var data; try{ data=ctx.getImageData(0,0,64,48).data; }catch(e){ return; }
+          if(prevFrame){ var diff=0; for(var i=0;i<data.length;i+=16) diff+=Math.abs(data[i]-prevFrame[i]); diff=diff/(data.length/16);
+            var now=Date.now();
+            if(diff>14 && now-lastMotion>2200){ lastMotion=now; var ms=$("motionStat"); if(ms) ms.textContent="movimento detectado agora!"; log("Gesto corporal reconhecido pela câmera (movimento).");
+              /* movimento forte no topo = piscar/mão na frente: 2x rápido ativa */
+              blinkTimes.push(now); blinkTimes=blinkTimes.filter(function(t){return now-t<1600;}); if(blinkTimes.length>=2){ blinkTimes=[]; if(state.mode==="idle") transform(); var ge=$("gestEye"); if(ge) ge.textContent="movimento 2x na câmera — ATIVOU!"; }
+            }
+          }
+          prevFrame=data;
+        },220);
+      }
+      /* ===== COMANDOS POR TEXTO + ATALHOS (útil pra tudo) ===== */
+      function runTextCmd(){ var inp=$("cmdInput"); if(!inp||!inp.value.trim()) return; var v=inp.value; voiceLineUser("Comando: ", v); handleVoice(v); inp.value=""; }
+      var cs=$("cmdSend"); if(cs) cs.addEventListener("click",runTextCmd);
+      var ci=$("cmdInput"); if(ci) ci.addEventListener("keydown",function(e){ if(e.key==="Enter") runTextCmd(); });
+      document.querySelectorAll("[data-cmd]").forEach(function(b){ b.addEventListener("click",function(){ handleVoice(b.getAttribute("data-cmd")); }); });
+      /* gestos globais do corpo/toque: ↑ ↓ ← → em qualquer lugar da mesa/tela */
+      (function(){ var tx=0,ty=0; document.addEventListener("touchstart",function(e){ if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;} },{passive:true}); document.addEventListener("touchend",function(e){ if(!tx) return; var ex=e.changedTouches[0].clientX, ey=e.changedTouches[0].clientY, dx=ex-tx, dy=ty-ey; if(Math.abs(dy)>80 && Math.abs(dy)>Math.abs(dx)){ dy>0?transform():removeAllArmor(true); } tx=0; },{passive:true}); })();
+      setTimeout(startDualCams,1200); setTimeout(equipAllArmor,1800);
+
+      /* ---------- início ---------- */
+      buildList(); buildDots(); buildGrid();
+      $("chipCatalog").textContent = FORMS.length + " formas · 1 sistema";
+      select(0, true);
+      setStatus("OMNI-X pronto", "Um sistema só: gire o mostrador e aperte o núcleo para ativar a forma");
+      log("<b>OMNI-X</b> iniciado em modo cyberpunk — " + FORMS.length + " formas unificadas, IA " + IAS[state.ia].name + " no comando.");
+      log("Ligação automática: <b>Assistente</b>, câmera, sensores e tela acesa ligando sozinhos em tempo real — se o navegador pedir, permita a câmera e o microfone uma única vez.");
+      bootSystems();
+    })();
+    </script>
+    <script>
+    /* ===== Baixar / copiar o arquivo completo — sempre disponível ===== */
+    (function(){
+      function fullCode(){
+        var clone = document.documentElement.cloneNode(true);
+        var flash = clone.querySelector(".flash"); if (flash) flash.classList.remove("go");
+        var overlay = clone.querySelector(".overlay"); if (overlay) overlay.classList.remove("open","pop");
+        return "<!doctype html>\n" + clone.outerHTML;
+      }
+      function feedback(btn, msg){
+        var old = btn.textContent; btn.textContent = msg;
+        setTimeout(function(){ btn.textContent = old; }, 2200);
+      }
+      var dl = document.getElementById("downloadFullBtn");
+      var cp = document.getElementById("copyFullBtn");
+      if (dl) dl.addEventListener("click", function(){
+        var blob = new Blob([fullCode()], {type:"text/html;charset=utf-8"});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "omnitrix.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        feedback(dl, "✓ Baixando arquivo completo");
+      });
+      if (cp) cp.addEventListener("click", function(){
+        var code = fullCode();
+        function fallback(){
+          var ta = document.createElement("textarea");
+          ta.value = code; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch(e){}
+          ta.remove();
+          feedback(cp, ok ? "✓ Código completo copiado" : "Use Baixar arquivo completo");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(code).then(function(){
+            feedback(cp, "✓ Código completo copiado");
+          }).catch(fallback);
+        } else fallback();
+      });
+    })();
+    </script>
+  </body>
+</html>

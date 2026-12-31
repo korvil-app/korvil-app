@@ -1,0 +1,153 @@
+IDEIAS DE FUNCIONAMENTO DO QWEN PARA AS IAs DO KORVIL
+Fonte: gravação de tela enviada pelo Criador em 2026-12-31 (app Qwen, versão 2.11.0)
+Regra dele: pegar todas as ideias e funcionamentos, menos a parte de apagar crédito. Este arquivo é só texto, para depois repassar às IAs do KORVIL.
+
+============================================================
+1. MODELOS — ESCOLHA POR FUNÇÃO, NÃO UM MODELO SÓ
+============================================================
+- Tela "Modelo" lista vários modelos, cada um abrindo em sanfona com: descrição do que ele faz melhor, contexto máximo, geração máxima, modalidade (texto/imagem/vídeo/áudio).
+- "Modelo padrão" separado: escolher qual modelo responde por padrão, com opção "Mais recente" (sempre o mais novo) ou um modelo fixo. Ao trocar, aviso na tela: "Modelo padrão atualizado".
+- Modelos vistos na gravação:
+  * Qwen3.7-Plus — texto + multimodal, invoca ferramentas sozinho na conversa, desenvolvimento web, artefatos, raciocínio complexo, interpretação de papéis, escrita criativa, raciocínio visual, OCR e compreensão espacial. Contexto 1.000.000 tokens, geração 65.536, texto/imagem/vídeo.
+  * Qwen4-Max — carro-chefe: especialista, raciocínio lógico complexo, matemática avançada, programação sofisticada, fluxos de trabalho agênticos (planeja e executa tarefas longas sozinho, com ferramentas), colabora iterando com feedback, projetos complexos do início ao fim, design front-end com UI pronta para produção. Contexto 1.000.000, geração 131.072, texto/imagem/vídeo.
+  * Qwen3.8-Max — linguagem + visão: imagem de alta precisão, raciocínio visual, OCR, análise de documentos e gráficos, ancoragem visual detalhada, experiência multimodal unificada. Contexto 1.000.000, geração 131.072, texto/imagem/vídeo.
+  * Qwen3.8-Omni-Flash — multimodal completo texto/imagens/áudio/audiovisual; janela de 1 milhão de tokens; processa num único turno até 3 horas de áudio ou 2 horas de conteúdo audiovisual; aplicações agênticas de áudio e vídeo: edição de vídeo, criação de videoclipes, produção e comentários de cinema e televisão, resumos ilustrados a partir de áudio/vídeo, diálogo audiovisual. Geração 131.076, texto/imagem/vídeo/áudio.
+  * Qwen3.7-Max — especialista em conhecimento, raciocínio lógico complexo, matemática avançada, codificação sofisticada; sem visão. Contexto 1.000.000, geração 65.536, pensamento 81.920, só texto.
+  * Qwen3.5-Omni-Plus — multimodal texto/imagens/áudio/audiovisual, raciocínio e tarefas interativas. Contexto 262.144, geração 65.536, texto/imagem/vídeo/áudio.
+- Ideia para o KORVIL: cada IA com modelos por função (cérebro forte de raciocínio/código, olho multimodal, ouvido/voz omni, rápido leve), tela igual mostrando contexto/geração/modalidade, e "modelo padrão: mais recente" ligando automático quando sair versão nova, sem o Criador trocar na mão.
+
+============================================================
+2. CONFIGURAÇÕES — TUDO NUM LUGAR SÓ, ORGANIZADO
+============================================================
+- Topo: perfil (foto, nome, "Editar perfil"), Conta, Assinatura (Free), Uso e cobrança, Atualização.
+- Depois: Tema (Sistema), Idioma do aplicativo (Portuguese), Som (voz escolhida), Modelo, Personalização, Feedback tátil (liga/desliga).
+- Embaixo: Central de ajuda, Comunidade no Discord, Gerenciamento de permissões, Sobre, Sair.
+- Ideia para o KORVIL: configurações de cada IA nesse padrão — perfil/logo da IA, conta, plano/uso, atualização, tema nas cores da IA, idioma, voz dela, modelo dela, personalização, vibração; ajuda, comunidade, permissões, sobre, sair. Um menu só, sem duplicar.
+
+============================================================
+3. PERSONALIZAÇÃO E MEMÓRIA
+============================================================
+- "Memórias guardadas" liga/desliga: salva e referencia memórias ao responder.
+- "Histórico de chat de referência" liga/desliga: referencia conversas recentes ao responder.
+- "Gerenciar": abre "Memória guardada" listando o que está guardado (na gravação: "Nenhuma memória guardada").
+- "Personalizar": como a IA deve chamar a pessoa (campo nome, 0/128); o que ela deve saber sobre a pessoa para adaptar respostas (0/500, com exemplo); como deve responder — Padrão (profissionalismo + simpatia), Conciso (curto, direto, ao ponto), Socrático (perguntas de investigação), Formal (acadêmico/profissional); instrução personalizada livre grande (0/40960) com regras, funções e formato de resposta; "Ativar numa nova conversa" liga/desliga; botões Cancelar/Salvar.
+- Ao sair sem salvar: aviso "Tem alterações não guardadas — sair mesmo assim? Alterações serão perdidas", com Cancelar/Saída.
+- Ideia para o KORVIL: cada IA com memória guardada visível e gerenciável pelo Criador (ver, apagar item), histórico de referência liga/desliga, nome de chamada, o que saber dele, estilo de resposta (padrão/conciso/socrático/formal), instrução personalizada grande por IA, ativar em conversa nova, e proteção contra sair sem salvar.
+
+============================================================
+4. CONFIGURAÇÕES DO PEDIDO — FERRAMENTAS LIGA/DESLIGA
+============================================================
+- Seção "Configurações do pedido" com modo "Avançado" liga/desliga mostrando as ferramentas, cada uma com nome, explicação curta do que faz e chave liga/desliga:
+  * Extração da página web — acessar links específicos e extrair/resumir/analisar conteúdo, ignorando irrelevante.
+  * Pesquisa por imagens — recursos de imagens por palavras-chave, com links de origem e descrição.
+  * Pesquisa na web — informações recentes (notícias, textos, dados, conhecimentos), com fontes exibidas na resposta.
+  * Geração de imagens — criar imagem nova do zero a partir da descrição (prompt).
+  * Interpretador de código — ambiente de programação integrado: executar código, cálculos complexos, análise de dados, gráficos, processamento de arquivos.
+  * Recuperar memórias históricas — localizar/revisar/extrair informações-chave, contexto ou instruções de conversas anteriores não atuais.
+  * Edição de imagens — modificar imagem existente: adicionar/remover objetos, alterar estilo, ajustar detalhes locais, síntese de imagens.
+  * Atualizar memória — registrar/atualizar/gerenciar preferências, fatos importantes e contexto de longo prazo, mantendo consistência nas conversas seguintes.
+  * Ampliação local da imagem — ampliar/focalizar com alta resolução uma área específica para ver detalhes e processar melhor depois.
+- Ideia para o KORVIL: painel de ferramentas por IA nesse padrão (cada função na dona: pesquisa web/imagens, extração de página, gerar/editar/ampliar imagem = K-EDITOR/K-O.R, código = Forja/S.O.K., memória = Alfa/K-B.D), tudo liga/desliga pelo Criador, explicação curta em cada uma, sem duplicar ferramenta entre IAs.
+
+============================================================
+5. SOM E VOZES
+============================================================
+- Tela "Som": "Língua falada" com lista de idiomas (English, Deutsch, Español, France, Italiano, japonês, coreano, Portugal, Russia, chinês, dialeto chinês, Indonesian...).
+- Abas: Feminino | Masculino | Minha.
+- Cada voz tem nome + descrição curta da personalidade/tom (ex.: Cherry jovem alegre amigável e natural; Serena jovem e suave; Jada mulher animada de Xangai; Elias rigor acadêmico e narrativa clara; Chelsie namorada virtual estilo anime; Bella jovem divertida; Vivian legal, fofa e ligeiramente rabogenta; Kiki doce melhor amiga de Hong Kong; Miar suave como água da primavera; Bellona poderosa e clara para narrativas épicas; Momo divertida e fofa; Sonrisa latina calorosa e alegre; Bunny jovem e fofa; Nini macia e pegajosa tipo mochi; Ebona sussurro profundo e sombrio; Seren unnie coreana gentil e alegre; Stella garota mágica ingênua e poderosa; Ono Anna amiga de infância peculiar e inteligente; Sohee unnie coreana gentil; Mochi jovem vibrante e sagaz; Maia inteligência e gentileza; Jennifer feminina premium cinematográfica em inglês americano; Katerina madura e rítmica; Sunny doce; Radio Gol narrador de futebol; Andre masculina magnética natural e calma; Li professora de yoga paciente; Roy jovem bem-humorado de Taiwan; Dylan adolescente dos hutongs de Pequim; Lenn racional alemão terno e pós-punk; Alek russo frio e caloroso; Ethan mandarim com sotaque do norte, brilhante e energético; Nofish designer sem consoantes retroflexas).
+- Tocar na voz seleciona (marca de certo) e toca a prévia falando, com ícone de som animado.
+- Aba "Minha": "Sem Vozes Personalizadas — toque no botão abaixo para criar a sua voz pessoal" + botão "+ Criar voz".
+- Criar voz abre duas opções: "Clonar voz — replicar uma voz a partir de uma curta amostra de áudio" e "Design de voz — gere uma voz única ajustando atributos".
+- Clonar voz mostra instruções antes: use a sua própria voz (autorização), encontre local tranquilo sem ruído, leia de forma natural o texto com clareza no seu tom e ritmo; botão "Seguinte".
+- Ideia para o KORVIL: central de vozes da K-ONVERSA nesse padrão — língua falada, abas feminino/masculino/minha, cada IA com voz nomeada e descrição de personalidade, prévia ao tocar, criar voz por clonagem de amostra curta (com instruções de autorização, silêncio e leitura natural) ou por design ajustando atributos; clone da voz do Criador levemente robótica no Kai.
+
+============================================================
+6. SOBRE, CONTRATO E REGRAS (IDEIAS, SEM COPIAR O TEXTO DELES)
+============================================================
+- "Sobre": o que o assistente é (trabalho e estudos, produtividade com suporte inteligente e fluido), versão do aplicativo, Contrato de Serviço, Política de Uso, Política de Privacidade.
+- Contrato com data de vigência e links de versões anteriores; regras de cadastro (idade mínima, dados exatos, não compartilhar credenciais, login por Google/Apple), disponibilidade (uso privado, sem garantia de sempre disponível, funções variam por jurisdição), regras de uso (proibido ilegal/abusivo, engenharia reversa, prejudicar integridade, contornar limites, sondar vulnerabilidades, usar para desenvolver concorrente treinando modelos, infringir direitos, induzir erro fingindo que IA é pessoa, decisão de alto impacto sem análise humana, aconselhamento profissional), conteúdo e propriedade intelectual (direitos do conteúdo inserido e do gerado, semelhança de resultados, uso do conteúdo para melhorar/treinar com opção de não participar pelo e-mail de privacidade), limitação (IA pode errar, verificar informações importantes; pesquisa em tempo real com fontes citadas), assinaturas/planos/tarifas (métodos de pagamento, planos com franquia de uso por período, renovação automática, troca de plano com crédito proporcional, ajuste de valores).
+- Ideia para o KORVIL: página "Sobre" de cada IA/app com versão, contrato, uso e privacidade próprios do KORVIL, versões anteriores guardadas, opção de não participar de treinamento, fontes citadas nas pesquisas e regras claras de plano/franquia/renovação — escrito do nosso jeito, sem copiar texto deles.
+
+============================================================
+7. FUNCIONAMENTO GERAL VISTO NA GRAVAÇÃO
+============================================================
+- Interface escura, cartões arredondados, sanfonas que abrem/fecham, chaves liga/desliga, marca de certo no escolhido, aviso curto de confirmação ("Modelo padrão atualizado"), voltar com seta, rolagem suave.
+- Trocar modelo padrão, voz e idioma reflete na hora nas configurações.
+- Ideia para o KORVIL: mesmo padrão visual limpo nas configurações de cada IA, nas cores/logo originais de cada uma, confirmação curta a cada mudança salva e nada duplicado na tela.
+
+FIM — aguardando as próximas gravações para acrescentar neste mesmo arquivo.
+
+============================================================
+8. CRIAR VOZ NA PRÁTICA (2ª gravação, 2026-12-31)
+============================================================
+- Aba "Minha" vazia mostra ícone, "Sem Vozes Personalizadas" e botão grande "+ Criar voz" embaixo.
+- Tocar abre folha de baixo para cima "Criar voz" com duas opções grandes: Clonar voz / Design de voz, e X para fechar.
+
+DESIGN DE VOZ (descrever e gerar):
+- Campo "Solicitação" (até 500 caracteres) com exemplo dentro: "Jovem britânica, alegre, enérgica e perfeita para anúncios comerciais."
+- Embaixo, fileira rolável de modelos prontos de personalidade para tocar e preencher: botão de embaralhar (sorteia outro conjunto), Idealista Fervoroso, Heroína Trágica, Comandante Severo, Locutor do Horário Nobre, O Decidido, Contador de Histórias, A Matriarca Cansada, A Donzela Injustiçada, Compartilhadora Energética, Detetive Rabugento...
+- Validação na hora: menos de 20 caracteres mostra erro vermelho "*O prompt deve ter pelo menos 20 caracteres" e contador fica vermelho (ex.: 2/500).
+- Campo "Texto de pré-visualização" (até 600) com exemplo "Olá! Sou a sua nova voz personalizada. Escreva algo para eu falar." e botão "Gerar Texto" que escreve sozinho uma frase combinando com a descrição (na gravação: "Respira fundo. Nem toda tempestade exige resposta; às vezes, o silêncio também é sabedoria."), editável depois.
+- Botão grande "Gerar" embaixo, apagado até preencher; ao gerar, aparece "Pré-visualização de Voz" com esqueleto carregando, depois o cartão da voz com nome automático (ex.: "K-AI design 1"), tempo 00:00/00:04, botão tocar/pausar, aviso "Voz criada com sucesso", e botões "Regenerar" e "Salvar Voz".
+- Salvar mostra "Salvar..." e volta para a aba Minha com aviso "Voz guardada com sucesso".
+
+CLONAR VOZ (ler texto gravando):
+- Tela "Por favor, leia o texto abaixo" com frase grande de leitura (com emoção no texto, ex.: raiva de internet lenta) e botão grande azul "Mantenha premido para gravar".
+- Segurar grava com onda sonora animada no botão; instrução "Solte para terminar, deslize para cima para cancelar".
+- Gravação curta demais: aviso vermelho "A gravação é muito curta. Por favor, grave durante pelo menos 3 segundos."
+- Ao soltar: "Verificando gravação..." e cria a voz clonada (na gravação: "K-AI_0"), com aviso "Voz criada com sucesso".
+
+LISTA "MINHA" E GERENCIAR:
+- Cada voz criada vira cartão com nome, cadeado "Privado", tipo (Voz = clonada / Design = descrita) e data (2026-12-31).
+- Tocar no cartão seleciona como voz atual (marca de certo) e toca prévia com ícone de som animado; nas Configurações, o item "Som" passa a mostrar o nome dela (ex.: K-AI_0).
+- Menu "..." de cada voz: Renomear (janela com campo, contador 13/50, Cancelar/Salvar) e Excluir (vermelho).
+- Botão "+ Criar voz" continua embaixo para criar outra sem apagar as anteriores.
+
+- Ideia para o KORVIL: central de vozes da K-ONVERSA com esse fluxo completo — design por descrição com modelos de personalidade roláveis + embaralhar, validação de mínimo, texto de prévia gerado/editável, regenerar antes de salvar; clone por leitura segurando o botão, mínimo 3 segundos, verificar gravação; vozes privadas por IA com nome/tipo/data, renomear/excluir, tocar para ouvir e selecionar, e a voz escolhida aparecendo nas configurações da IA dona. Voz do Kai: design "homem, de 31 anos, com voz sútil, sábio" e clone da voz do Criador, as duas guardadas sem apagar uma à outra.
+
+============================================================
+9. PERMISSÕES, NOTIFICAÇÕES E APP NO CELULAR (3ª gravação)
+============================================================
+- "Gerenciamento de permissões" dentro do app: Microfone, Câmera e Fotos, cada um mostrando "Ligado" e levando direto à tela nativa do Android daquela permissão.
+- Informações do app no Android: Arquivar / Desinstalar / Forçar parada; Notificações (cerca de 1 por dia); Permissões listadas (Câmera, Dispositivos por perto, Fotos e vídeos, Microfone, Música e áudio, Notificações; Agenda sem permissão), com último acesso de cada uma; Armazenamento e cache (221 MB); Uso de dados móveis; Tempo de uso; Uso da bateria; Abrir por padrão (links verificados abrem direto no app); Gerenciar app fora de uso liga/desliga (remove permissões/temporários e arquiva se ficar meses sem usar); Sobrepor a outros apps; Detalhes do app e versão.
+- Notificações por canal: canal principal + canal "Omni Service" (serviço de chat omni) separados, cada um liga/desliga; dentro do canal: Mostrar notificações, Padrão ou Silenciosa (som e vibração desativados), Minimizar (recolher numa linha), Tela de bloqueio (ver todo o conteúdo), Mostrar ponto de notificação, Ignorar o Não perturbe.
+- Ideia para o KORVIL: cada IA com permissões próprias listadas dentro dela levando direto à tela nativa certa (sem procurar), último acesso visível, canais de notificação separados por função (chat, omni/voz, tarefas), silenciosa/minimizar/tela de bloqueio/ponto/Não perturbe por canal, links do KORVIL abrindo direto no app, e aviso antes de o Android remover permissão por falta de uso.
+
+============================================================
+10. PLANOS, USO, TELA INICIAL E MODO AGENTE (3ª e 4ª gravações)
+============================================================
+- Planos em abas Lite / Plus / Pro: acesso aos modelos com limites ampliados; Agent & Code (tarefas com Agent Mode, Coder e Deep Research; código no terminal; limite compartilhado entre agente e código); geração de vídeos com créditos de bônus diários + créditos mensais; geração de imagens com limites ampliados. Preço mensal com desconto de lançamento, renovação automática até cancelar, restaurar assinatura.
+- "Uso e cobrança": plano atual + botão Atualização; abas "Uso do Agent" e "Créditos de vídeo"; limite semanal com barra e % restantes e quando redefine; limite compartilhado entre código/agente/pesquisa profunda (conversas normais fora); cartões de redefinição do limite (disponíveis/histórico, usar um cartão restaura antes da hora); créditos separados Assinatura x Bônus, com histórico (concessão diária, expiração natural) — registrado aqui só o funcionamento de mostrar uso/histórico, sem a parte de apagar crédito, como ele mandou.
+- Conta: e-mail, redefinir palavra-passe, excluir todas as conversas, excluir conta (botão vermelho separado embaixo).
+- Perfil: foto/avatar grande com botão + para trocar, nome até 15 caracteres (letras de vários idiomas, números, sublinhados e hífens), Cancelar/Confirmar apagado até mudar algo.
+- Tema: Sistema / Claro / Escuro com marca no escolhido.
+- Tela inicial "Como posso ajudar?": abas no topo Conversa | Agente; fileira rolável de atalhos de função: Vídeo, Imagem, Lição de casa, Chamada, Pesquisa na Web, Investigar a fundo, Desenvolvimento web, PPT, Traduzir, Ler arquivo.
+- Caixa de mensagem que alterna: "Aperte para falar" (segurar grava com onda, soltar envia, deslizar para cima cancela; fala curta demais avisa "O tempo de fala é muito curto") x "Pergunte ao Qwen" digitando, com modelo atual visível (4-Max Auto), câmera e + para anexar (Câmera, Fotos com grade de seleção, Arquivos, Chamada); aviso embaixo "Gerado por IA. Verifique, por favor."
+- Sugestões prontas ao abrir a pesquisa (ex.: melhores notebooks baratos, nomes fofos para cachorros, receitas rápidas e saudáveis) e sugestões por função (relatórios de tendências, análise comparativa de vantagens e desvantagens).
+- Chamada de voz: tela "Ligando" com tempo 00:00/00:00, esfera animada, botões desligar, ajustes, câmera e microfone; limite diário avisa "O limite de chat de hoje foi atingido — tente novamente amanhã" com Entendido.
+- Criar imagem/vídeo: abas Imagem | Vídeo, modelos de vídeos, recomendações em cartões com prévia (Um toque de magia de Natal, Sem amarras, Coração em movimento, Cidade à noite), campo "Descreva tema, ação e câmera", botão Enviar imagem de referência, seletores de modelo (HappyHorse 1.1), resolução/proporção/duração (720P | 9:16 | 5s), custo mostrado antes de gerar e aviso explicando créditos com Ver Assinatura e Créditos / Entendi.
+- Investigar a fundo: campo "Descreva os temas que deseja pesquisar", seletor de profundidade Normal, sugestões de relatório.
+- Resposta na conversa: balão do usuário, ações copiar/curtir/não curtir/compartilhar/mais, ouvir resposta (alto-falante), favoritar, nova conversa, botão parar enquanto gera.
+- Menu lateral: busca, Nova Conversa (no Agente vira Nova tarefa), Minha criação, Plugin, Comunidade, Projeto com Novo Projeto, Conversas com títulos automáticos, perfil embaixo.
+- Modo Agente "O que vamos fazer?": Padrão (tarefas do dia a dia com rapidez) x Avançado (mais ferramentas para tarefas complexas); seletores Projeto (Selecionar projeto, Novo projeto, "Ainda não há projetos"), Plugin e Skill.
+- Comunidade: abas Destaques / Imagens / Vídeos / Desenvolvimento web, grade de criações com o pedido que gerou cada uma.
+- Ideia para o KORVIL: tela inicial de cada IA com abas Conversa/Agente, atalhos roláveis só das funções da dona, falar segurando x digitar alternando num toque, modelo atual visível, anexos câmera/fotos/arquivos/chamada, sugestões prontas por função, chamada de voz com esfera na cor da IA, criar imagem/vídeo com modelo/resolução/proporção/duração e custo antes de gerar, investigar a fundo com profundidade, projetos/plugins/skills no modo agente, comunidade de criações por tipo, planos Lite/Plus/Pro e uso semanal com barra/%/redefinição visíveis para o Criador — tudo sem duplicar função entre IAs e nas cores/logo originais de cada uma.
+
+============================================================
+11. ENVIADO PARA OS REPOSITÓRIOS (2026-12-31, ordem do Criador)
+============================================================
+Recriação original, grátis e real no navegador, sem copiar código/texto do Qwen e sem a parte de apagar crédito. Só arquivos novos em pasta nova `funcionamento-recriado-v1/` de cada dona; nada apagado, nenhum index existente alterado, nenhuma função duplicada. Conferido por leitura de volta no GitHub.
+
+- K-ONVERSA (voz, chamada, comunidade): https://korvil-app.github.io/konversa/funcionamento-recriado-v1/ · commit 7cf78ef230ae423f326d759f6899ed6539a5f75b
+- K-O.R (câmera e visão): https://korvil-app.github.io/kor/funcionamento-recriado-v1/ · commit 5cd8f3a75f32e576674d4990e976e1b08ca4efdc
+- Alfa (memória, personalização, cérebro/molde): https://korvil-app.github.io/alfa/funcionamento-recriado-v1/ · commit 16e44e20b513d87935f0f5094462c907337f3c18
+- Alfa pesos (binário em camada em cascata, 1442 → 1016 bytes, 1 camada até parar de diminuir, sha256 conferido): estrutuário/escrituário/pesos-alfa/qwen-v1/ no repo korvil-app/alfa, mesmo commit do Alfa
+- S.O.K. (modelos, ferramentas liga/desliga, modo agente, configurações, sobre): https://korvil-app.github.io/sok/funcionamento-recriado-v1/ · commit ced3352f1147d84418beba6a662d7be6d731c18f
+- K-EDITOR (imagem e vídeo): https://korvil-app.github.io/keditor/funcionamento-recriado-v1/ · commit 9dcf2aec1a60d36dd2e58b1524341360f16d5714
+- K-AFORTUNADO (planos Lite/Plus/Pro e uso): https://korvil-app.github.io/kafortunado/funcionamento-recriado-v1/ · commit 10f7bccf73c6294eac7972bc4e96af6e2e99503d
+- SISTEMA K (conta, permissões, notificações por canal): https://korvil-app.github.io/sistemak/funcionamento-recriado-v1/ · commit b1c31ddf00b58304d24683e0fc5a9bd27f06a6a5
+- K-LONE (registro da recriação sem plágio): https://korvil-app.github.io/klone/funcionamento-recriado-v1/ · commit 98113bbbbc861a610922d12ffdfb5dece1661895
+
+Já existia e foi reaproveitado por ligação, sem duplicar: konversa/vozes, kor/camera+visao+olhos, alfa/cerebro+estrutuario/escrituario/pesos-alfa, sok/painel+fluxo, keditor/edicao, kafortunado/financas, sistemak/tecnologia, klone/clones.
+
+Limites reais (escritos no README de cada dona): timbre novo/clone que fala qualquer texto, OCR/visão completa, modelo externo respondendo, imagem/vídeo fotorrealista e cobrança de verdade exigem motor/API do dono ligados depois — nenhuma chave em código público. No navegador já funciona grátis: voz do aparelho, gravar/reproduzir clone, câmera/foto/código, memória/personalização no aparelho, ferramentas salvas, imagem procedural e vídeo WebM, planos/uso salvos, permissões e notificações reais.
