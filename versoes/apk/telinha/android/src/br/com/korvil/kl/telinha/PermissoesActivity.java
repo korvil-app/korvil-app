@@ -34,6 +34,13 @@ public class PermissoesActivity extends Activity {
     @Override
     protected void onCreate(Bundle estado) {
         super.onCreate(estado);
+        // V229 (ordem do Criador 31/12): segurar o botao de uma IA no
+        // painel superior (Quick Settings) abre as CONFIGURACOES dela,
+        // nao esta lista gigantona. Segurar SISTEMA K abre direto a
+        // configuracao do teclado holografico. O Android entrega o
+        // long press aqui (QS_TILE_PREFERENCES) com o componente do
+        // tile em EXTRA_COMPONENT_NAME; TileService nao tem onLongClick.
+        if (redirecionarTileSegurado()) { finish(); return; }
         ScrollView rolagem = new ScrollView(this);
         rolagem.setBackgroundColor(Ui.PRETO);
         lista = new LinearLayout(this);
@@ -42,6 +49,59 @@ public class PermissoesActivity extends Activity {
                 Ui.dp(this, 20), Ui.dp(this, 24));
         rolagem.addView(lista);
         setContentView(rolagem);
+    }
+
+    /** Segurar tile de IA no painel superior -> configuracoes dela.
+     *  Retorna true se redirecionou (esta tela nao deve montar). */
+    private boolean redirecionarTileSegurado() {
+        Intent intent = getIntent();
+        if (intent == null || !"android.service.quicksettings.action.QS_TILE_PREFERENCES"
+                .equals(intent.getAction())) return false;
+        ComponentName comp = null;
+        try {
+            comp = intent.getParcelableExtra(
+                    "android.service.quicksettings.extra.COMPONENT_NAME");
+        } catch (Exception ignorado) { }
+        if (comp == null) return false;
+        String classe = comp.getClassName();
+        String ia = null;
+        if (classe.endsWith("TileSistemaK")) ia = "SISTEMA K";
+        else if (classe.endsWith("TileKalma")) ia = "K-ALMA";
+        else if (classe.endsWith("TileKafortunado")) ia = "K-AFORTUNADO";
+        else if (classe.endsWith("TileKtp")) ia = "K-TP";
+        else if (classe.endsWith("TileGenesis")) ia = "GENESIS";
+        else if (classe.endsWith("TileKod")) ia = "K-O.D";
+        else if (classe.endsWith("TileKonector")) ia = "K-ONECTOR";
+        else if (classe.endsWith("TileEstrutuario")) ia = "ESTRUTUARIO";
+        else if (classe.endsWith("TileKuantus")) ia = "K-UANTUS";
+        else if (classe.endsWith("TileSok")) ia = "S.O.K";
+        else if (classe.endsWith("TileAlfa")) ia = "ALFA";
+        else if (classe.endsWith("TileKlone")) ia = "K-LONE";
+        else if (classe.endsWith("TileKor")) ia = "K-O.R";
+        else if (classe.endsWith("TileKbd")) ia = "K-B.D";
+        else if (classe.endsWith("TileKonversa")) ia = "K-ONVERSA";
+        else if (classe.endsWith("TileArmagedom")) ia = "ARMAGEDOM";
+        else if (classe.endsWith("TileForja")) ia = "FORJA";
+        else if (classe.endsWith("TileKomfome")) ia = "K-OMFOME";
+        else if (classe.endsWith("TileKai")) ia = "K-A.I";
+        else if (classe.endsWith("TileKeditor")) ia = "K-EDITOR";
+        else if (classe.endsWith("TileEscrituario")) ia = "ESCRITUARIO";
+        else if (classe.endsWith("TileApocalipse")) ia = "APOCALIPSE";
+        else if (classe.endsWith("TileOmega")) ia = "OMEGA";
+        else if (classe.endsWith("TileKl")) ia = "K.L";
+        else if (classe.endsWith("TileKara")) ia = "K-ARA";
+        // TileKorvil (corvo) e sem componente: fica nesta tela de
+        // permissoes totais, como antes.
+        if (ia == null) return false;
+        Intent abrir = new Intent(this, MainActivity.class);
+        abrir.setAction("br.com.korvil.kl.telinha.ABRIR_IA");
+        abrir.putExtra("ia", ia);
+        abrir.putExtra("abrir_config", true);
+        abrir.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(abrir);
+        return true;
     }
 
     @Override

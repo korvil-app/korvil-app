@@ -21,7 +21,7 @@
   "migracao_unica": "Se o instalado tem assinatura diferente: troca unica guiada no setup V97 (exportar cofre se tiver, desinstalar so o KORVIL instalado, instalar V97 pelo setup). Assinatura universal movel clonavel para todas as contas, nenhuma fixa. Da V97 em diante atualiza por cima, celular e PC.",
   "sha256_apk": "151b40685905de2b14f0175cb855fa1b3b21eeb0abdd57c73da1963adc91312e",
   "apk": "korvil-v221.apk.b64",
-  "conteudo_versionCode": 228,
+  "conteudo_versionCode": 229,
   "nativo_versionCode": 221,
   "exige_apk_novo": false
  },
@@ -46,7 +46,7 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 228,
+  "conteudo_versionCode": 229,
   "exige_instalador_novo": false
  },
  "como_publicar_nova_versao": [
@@ -119,14 +119,14 @@
    "kai"
   ]
  },
- "conteudo_versionCode": 228,
+ "conteudo_versionCode": 229,
  "nativo_versionCode": 221,
  "exige_apk_novo": false,
  "regra_molde": "Ja instalado (reconhecido automaticamente, celular e PC): so atualizar a versao por cima direto no aplicativo, sem baixar, sem instalar de novo, sem desinstalar. Nao instalado: instala so o aplicativo/molde, nunca versoes soltas APK/Windows.",
  "tvbox": {
   "nome": "Escrituário",
   "aparelho": "TV Box Android 10",
-  "conteudo_versionCode": 228,
+  "conteudo_versionCode": 229,
   "nativo_versionCode": 221,
   "exige_apk_novo": false,
   "atualizacao": "Mesmo conteudo do index unico (versoes/index.html): ao abrir o app ja instalado na TV Box com internet, pega o conteudo 212 sozinho, por cima, sem pendrive, sem baixar/instalar versao separada e sem desinstalar. Com o app aberto nela, o agente do Escrituario puxa pedidos da fila remota, ativa envelope cifrado da chave e publica batimento de status, sem abrir tela nem pedir aceite. Se estava aberto/travado na copia velha, fechar e abrir de novo uma vez.",
@@ -134,7 +134,7 @@
   "fila_remota": "versoes/escrituario/fila-remota.json (ler e publico; escrever exige token guardado so no aparelho de quem escreve; token nunca em claro nela)"
  },
  "atualizacao_automatica": true,
- "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=228",
+ "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=229",
  "notas_v222": "v222 conteudo por dentro do APK v221 ja instalado: widget ESCRITUARIO/bordas azuis so em segundo plano, atualiza por cima sem desinstalar, mesma assinatura, sem perder cofre.",
  "notas_v223": "v223 leve somente icone flutuante das IAs + bordas neon + widget ESCRITUARIO tempo real; conteudo por dentro do APK v221 ja instalado, atualiza por cima sem baixar APK, sem desinstalar, mesma assinatura, sem perder cofre."
 }

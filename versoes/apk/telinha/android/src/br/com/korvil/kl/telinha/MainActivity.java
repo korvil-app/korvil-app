@@ -652,6 +652,17 @@ public class MainActivity extends Activity {
             }
             if (ia != null) {
                 AlfaAprendizado.registrar(this, "abriu_ia", ia);
+                // V229: segurar botao da IA no painel superior abre as
+                // configuracoes dela no index; SISTEMA K = configuracao
+                // do teclado holografico (?config=teclado, conteudo v229).
+                if (intent.getBooleanExtra("abrir_config", false)) {
+                    String destino = "SISTEMA K".equals(ia)
+                            ? "teclado" : Uri.encode(ia);
+                    if (web != null) web.loadUrl(INDEX_URL
+                            + "?config=" + destino
+                            + "&t=" + System.currentTimeMillis());
+                    return;
+                }
                 // V159: botao nativo da IA abre o painel dela direto
                 // (renderizacao + criacoes dentro dela), mesma tela.
                 String slug = intent.getStringExtra("painel");

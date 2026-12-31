@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v228</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v229</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;font-weight:700;overflow:hidden}
 .borda{position:fixed;background:#00cfff;box-shadow:0 0 14px #00cfff;z-index:50;pointer-events:none}.bt{top:0;left:0;right:0;height:3px}.be{left:0;top:0;bottom:0;width:3px}.bd{right:0;top:0;bottom:0;width:3px}.bb{bottom:0;left:0;right:0;height:3px}
 .seta{position:fixed;z-index:80;width:44px;height:44px;border-radius:50%;border:2px solid #00cfff;background:#00121c;color:#fff;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #00cfff}
@@ -61,7 +61,7 @@ function desenha(){
  $("menu").innerHTML=IAS.map((n,i)=>'<div data-ia="'+n+'">'+n+" — "+pctIA(i)+"%</div>").join("")+'<button id="baixar">Baixar completo</button><button id="copiar">Copiar código completo</button>';
  const t=total();$("pct").textContent=t+"%";$("logo").style.setProperty("--p",t);
  document.querySelectorAll("[data-ia]").forEach(el=>el.onclick=()=>{if(el._abriuCfg){el._abriuCfg=false;return}sel=el.dataset.ia;$("bola").textContent=sel.slice(0,6);if(el.closest("#menu,#logos"))abrirIA(sel);else desenha()});
- $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v228.html";a.click()};
+ $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v229.html";a.click()};
  $("copiar").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);
 }
 $("sCima").onclick=()=>$("widget").classList.toggle("aberto");
@@ -178,5 +178,12 @@ document.addEventListener("click",e=>{
   const el=e.target.closest("[data-ia]");
   if(el&&el._abriuCfg){el._abriuCfg=false;e.stopPropagation();e.preventDefault()}
 },true);
-desenha();setInterval(()=>{if(document.querySelector("#menu.aberto,#widget.aberto,#cfg.aberto,#teclado.aberto,#iaTela.aberto"))return;desenha()},15000);
+desenha();
+// v229: casco nativo (segurar botao SISTEMA K no painel superior) abre
+// direto a configuracao do teclado: ?config=teclado. Segurar outra IA
+// no painel superior abre ?config=<IA> = configuracoes originais dela.
+try{const q=new URLSearchParams(location.search).get("config");
+ if(q==="teclado")abrirConfig("SISTEMA K");
+ else if(q&&IAS.includes(q))abrirConfig(q);}catch(e){}
+setInterval(()=>{if(document.querySelector("#menu.aberto,#widget.aberto,#cfg.aberto,#teclado.aberto,#iaTela.aberto"))return;desenha()},15000);
 </script></body></html>
