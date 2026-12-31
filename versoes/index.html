@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v223</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v224</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;font-weight:700;overflow:hidden}
 .borda{position:fixed;background:#00cfff;box-shadow:0 0 14px #00cfff;z-index:50;pointer-events:none}.bt{top:0;left:0;right:0;height:3px}.be{left:0;top:0;bottom:0;width:3px}.bd{right:0;top:0;bottom:0;width:3px}.bb{bottom:0;left:0;right:0;height:3px}
 .seta{position:fixed;z-index:80;width:44px;height:44px;border-radius:50%;border:2px solid #00cfff;background:#00121c;color:#fff;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #00cfff}
@@ -15,6 +15,7 @@
 #menu{position:fixed;left:-300px;top:0;bottom:0;width:272px;background:rgba(3,10,22,.98);border-right:2px solid #00cfff;z-index:65;transition:left .35s;padding:64px 16px 20px;overflow:auto}
 #menu.aberto{left:0}#menu div{padding:13px 4px;border-bottom:1px solid #12384a;cursor:pointer;color:#fff}
 #menu button{width:100%;margin-top:12px;background:#00121c;color:#fff;border:1px solid #00cfff;border-radius:10px;padding:11px;font-weight:700}
+#teclado{position:fixed;inset:0;background:#000;z-index:90;display:none}#teclado.aberto{display:block}#teclado iframe{width:100%;height:100%;border:0}#tecTopo{position:fixed;top:8px;right:8px;z-index:95;display:none;gap:8px}#tecTopo.aberto{display:flex}#tecTopo button{background:#00121c;color:#fff;border:2px solid #00cfff;border-radius:12px;padding:10px 14px;font-weight:700;box-shadow:0 0 12px #00cfff}#permMsg{position:fixed;left:10px;right:10px;bottom:12px;z-index:96;background:rgba(3,10,22,.97);border:2px solid #00cfff;border-radius:16px;padding:14px;display:none}#permMsg.aberto{display:block}#permMsg button{background:#00121c;color:#fff;border:1px solid #00cfff;border-radius:10px;padding:11px;margin:8px 6px 0 0;font-weight:700}
 #render{position:fixed;inset:0;background:#000;z-index:55;display:none}#render.aberto{display:block}#cv{width:100%;height:100%;display:block}
 </style></head><body>
 <div class="borda bt"></div><div class="borda be"></div><div class="borda bd"></div><div class="borda bb"></div>
@@ -28,6 +29,9 @@
 <div id="lista"></div><div class="logos" id="logos"></div></section>
 <nav id="menu"></nav>
 <main id="render"><canvas id="cv"></canvas></main>
+<main id="teclado"><iframe id="tecFrame" title="Teclado Holográfico KORVIL" allow="camera; microphone; display-capture; autoplay; clipboard-read; clipboard-write"></iframe></main>
+<div id="tecTopo"><button id="tecPerm">Permissões</button><button id="tecFechar">✕ Fechar</button></div>
+<div id="permMsg"></div>
 <script>
 "use strict";
 const IAS=["KORVIL","K-ALMA","K-AFORTUNADO","K-TP","SISTEMA K","GENESIS","K-O.D","K-ONECTOR","ESTRUTUARIO","K-UANTUS","S.O.K","ALFA","K-LONE","K-O.R","K-B.D","K-ONVERSA","ARMAGEDOM","FORJA","K-OMFOME","K-A.I","K-EDITOR","ESCRITUARIO","APOCALIPSE","OMEGA","K.L","K-ARA"];
@@ -46,7 +50,7 @@ function desenha(){
  $("menu").innerHTML=IAS.map((n,i)=>'<div data-ia="'+n+'">'+n+" — "+pctIA(i)+"%</div>").join("")+'<button id="baixar">Baixar completo</button><button id="copiar">Copiar código completo</button>';
  const t=total();$("pct").textContent=t+"%";$("logo").style.setProperty("--p",t);
  document.querySelectorAll("[data-ia]").forEach(el=>el.onclick=()=>{sel=el.dataset.ia;$("bola").textContent=sel.slice(0,6);desenha()});
- $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v223.html";a.click()};
+ $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v224.html";a.click()};
  $("copiar").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);
 }
 $("sCima").onclick=()=>$("widget").classList.toggle("aberto");
@@ -63,5 +67,49 @@ function renderiza(){const c=$("cv"),x=c.getContext("2d");c.width=innerWidth;c.h
   x.fillStyle="#fff";x.font="700 30px Arial";x.textAlign="center";x.fillText(sel,c.width/2,c.height/2-8);
   x.font="700 18px Arial";x.fillText("criando e executando em tempo real",c.width/2,c.height/2+28);
   requestAnimationFrame(f)})()}
+
+// Teclado holográfico v7 dentro do app instalado: segurar SISTEMA K abre; permissões de uma vez.
+let tecStream=null,tecWake=null;
+async function pedirPermissoes(){
+ const faltando=[];
+ try{ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){ tecStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true}); } else faltando.push("câmera/microfone"); }
+ catch(e){ faltando.push("câmera/microfone"); }
+ try{ if("Notification" in window && Notification.permission==="default"){ const r=await Notification.requestPermission(); if(r!=="granted")faltando.push("notificações"); } else if("Notification" in window && Notification.permission==="denied") faltando.push("notificações"); }catch(e){}
+ try{ if(navigator.wakeLock) tecWake=await navigator.wakeLock.request("screen"); }catch(e){}
+ const m=$("permMsg");
+ if(faltando.length){
+   m.innerHTML="<b>Falta só aceitar:</b> "+faltando.join(", ")+". Toque em Ativar de novo e aceite na tela que abrir — sem procurar nada."+
+   '<br><button id="permDeNovo">Ativar permissões</button><button id="permOk">Agora não</button>';
+   m.classList.add("aberto");
+   $("permDeNovo").onclick=()=>{m.classList.remove("aberto");pedirPermissoes()};
+   $("permOk").onclick=()=>m.classList.remove("aberto");
+ } else { m.classList.remove("aberto"); }
+}
+function abrirTeclado(){
+ const f=$("tecFrame");
+ if(!f.src) f.src="https://korvil-app.github.io/sistemak/tecnologia/acessibilidade/teclado-holografico/v7/";
+ $("teclado").classList.add("aberto");$("tecTopo").classList.add("aberto");
+ $("menu").classList.remove("aberto");$("widget").classList.remove("aberto");
+ pedirPermissoes();
+}
+function fecharTeclado(){
+ $("teclado").classList.remove("aberto");$("tecTopo").classList.remove("aberto");$("permMsg").classList.remove("aberto");
+ if(tecStream){tecStream.getTracks().forEach(t=>t.stop());tecStream=null}
+ if(tecWake){tecWake.release().catch(()=>{});tecWake=null}
+}
+$("tecFechar").onclick=fecharTeclado;
+$("tecPerm").onclick=pedirPermissoes;
+// Segurar (clique longo) no SISTEMA K — no menu e nas logos — abre o teclado. Toque normal continua igual.
+document.addEventListener("pointerdown",e=>{
+ const el=e.target.closest('[data-ia="SISTEMA K"]'); if(!el)return;
+ el._segurou=setTimeout(()=>{el._abriuTec=true;abrirTeclado()},550);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{
+ const el=e.target.closest&&e.target.closest('[data-ia="SISTEMA K"]'); if(el&&el._segurou)clearTimeout(el._segurou);
+},true));
+document.addEventListener("click",e=>{
+ const el=e.target.closest('[data-ia="SISTEMA K"]');
+ if(el&&el._abriuTec){el._abriuTec=false;e.stopPropagation();e.preventDefault()}
+},true);
 desenha();setInterval(desenha,15000);
 </script></body></html>
