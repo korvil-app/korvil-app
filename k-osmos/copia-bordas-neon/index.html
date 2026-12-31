@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>K-OSMOS Cópia Bordas Neon — Navegador KORVIL</title>
 <meta name="theme-color" content="#eafff5">
-<meta name="k-osmos-versao" content="2026-12-30.8-copia-neon">
+<meta name="k-osmos-versao" content="2026-12-30.9-copia-neon">
 <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22K-OSMOS%20C%C3%B3pia%20Bordas%20Neon%22%2C%20%22short_name%22%3A%20%22K-OSMOS%20C%C3%B3pia%22%2C%20%22start_url%22%3A%20%22https%3A//korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/%22%2C%20%22scope%22%3A%20%22https%3A//korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f4fffa%22%2C%20%22theme_color%22%3A%20%22%23eafff5%22%7D">
 <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22planeta%22%20cx%3D%2238%25%22%20cy%3D%2234%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ff5d2%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2300bfa5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300695c%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22anel%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e676%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22408%22%20cy%3D%2280%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22400%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2284%22%20cy%3D%22420%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22118%22%20fill%3D%22url%28%23planeta%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20stroke-dasharray%3D%22330%201000%22%20stroke-dashoffset%3D%22-120%22%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22428%22%20cy%3D%22168%22%20r%3D%2220%22%20fill%3D%22%2300e5ff%22/%3E%0A%3C/svg%3E%0A" type="image/svg+xml">
 <style>*{box-sizing:border-box}html,body{height:100%}
@@ -131,7 +131,7 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:640px){
 #guias-linha{flex-wrap:wrap}
 #guias{flex:1 1 auto;min-width:0}
-#arquivo-acoes{flex:1 1 100%;margin:2px 0 6px;justify-content:flex-start!important;gap:4px;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#arquivo-acoes{flex:1 1 100%;margin:2px 0 6px;justify-content:flex-start!important;gap:4px;flex-wrap:wrap!important;overflow:visible;padding-bottom:2px}
 #arquivo-acoes::-webkit-scrollbar{display:none}
 #arquivo-acoes button{padding:5px 9px!important;font-size:11px!important;min-height:30px!important;flex:none;white-space:nowrap}
 #casa{padding:14px 14px 44px}
@@ -169,7 +169,8 @@ button{font-family:inherit;cursor:pointer}
   <section id="casa">
     <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22planeta%22%20cx%3D%2238%25%22%20cy%3D%2234%25%22%20r%3D%2280%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%235ff5d2%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%2300bfa5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300695c%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22anel%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2300e5ff%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2300e676%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Ccircle%20cx%3D%22120%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22408%22%20cy%3D%2280%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%22440%22%20cy%3D%22400%22%20r%3D%227%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Ccircle%20cx%3D%2284%22%20cy%3D%22420%22%20r%3D%225%22%20fill%3D%22%2300bfa5%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22118%22%20fill%3D%22url%28%23planeta%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22256%22%20cy%3D%22256%22%20rx%3D%22205%22%20ry%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22url%28%23anel%29%22%20stroke-width%3D%2226%22%0A%20%20%20%20%20%20%20%20%20%20%20stroke-dasharray%3D%22330%201000%22%20stroke-dashoffset%3D%22-120%22%20transform%3D%22rotate%28-18%20256%20256%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22428%22%20cy%3D%22168%22%20r%3D%2220%22%20fill%3D%22%2300e5ff%22/%3E%0A%3C/svg%3E%0A" alt="">
     <h1>K-OSMOS</h1>
-    <p id="copia-marcador" style="margin:10px auto 4px;display:inline-block;background:linear-gradient(92deg,#00b8d4,#7c4dff);color:#fff;font-weight:900;letter-spacing:.14em;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 0 18px rgba(0,184,212,.55)">CÓPIA BORDAS NEON · Versão v2026-12-30.8</p>
+    <p id="copia-marcador" style="margin:10px auto 4px;display:inline-block;background:linear-gradient(92deg,#00b8d4,#7c4dff);color:#fff;font-weight:900;letter-spacing:.14em;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 0 18px rgba(0,184,212,.55)">CÓPIA BORDAS NEON · Versão v2026-12-30.9</p>
+    <div id="kn-status-unico" role="status" aria-live="polite" style="margin:12px auto 6px;max-width:640px;background:#0b1220;border:2px solid #00e5ff;border-radius:16px;padding:12px 16px;color:#e6f4ff;font-size:13.5px;line-height:1.65;text-align:left;font-weight:700">⏳ Ligando tudo sozinho ao abrir…</div>
     <p id="copia-link" style="margin:6px auto 18px;color:#00796b;font-size:12.5px;word-break:break-all;max-width:92vw">Link desta cópia: <strong>https://korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/</strong></p>
     <p id="sumario-onde" style="margin:0 auto 18px;max-width:640px;background:#f2fbf8;border:1.5px solid #b9f4e2;border-radius:16px;padding:12px 16px;color:#123c35;font-size:13.5px;line-height:1.6">📋 <strong>Sumário reorganizado — prioridades e funcionamento de todas as IAs</strong> (Lista viva de ordens): fica <strong>dentro desta cópia</strong>, no botão <strong>K-A.I → 📋 Lista de ordens</strong>. Ao postar, o arquivo vai pra <strong>korvil-app/korvil-app</strong>, pasta <strong>k-osmos/copia-bordas-neon/lista-ordens/</strong> (lista-v… .md), com internet + token do cofre.</p>
     <form id="casa-busca">
@@ -432,7 +433,7 @@ try{
    original, nem pra fora — versão nova só vira aviso nesta página.
    Configurações, guias e cofre ficam: nada é apagado.
    Sem rede ou já atualizado: segue normal, sem travar a abertura. */
-var VERSAO_ATUAL="2026-12-30.8-copia-neon"; /* copia separada: nunca sai pro index original */
+var VERSAO_ATUAL="2026-12-30.9-copia-neon"; /* copia separada: nunca sai pro index original */
 var FONTE_OFICIAL="https://korvil-app.github.io/korvil-app/k-osmos/copia-bordas-neon/"; /* a copia so se compara com ela mesma */
 window.KOSMOS_VERSAO=VERSAO_ATUAL;
 function sessao(chave,valor){
@@ -2661,7 +2662,7 @@ async function autoteste(){
     (document.getElementById("kn-chat-anexar")&&document.getElementById("kn-chat-camera")&&
      document.getElementById("kn-chat-tela")&&document.getElementById("kn-permissao-total")&&
      document.getElementById("kn-chat-lista")&&document.getElementById("kn-chat-offline")&&document.getElementById("kn-chat-cofre2"))?"amarelo":"vermelho",
-    "Botões PERMISSÃO TOTAL, 📎 Anexar, 📷 Câmera, 🖥️ Tela, 📋 Lista de ordens, 🔌 Offline e 🔑 Cofre fixos no topo do chat, em grade sem rolar de lado no celular, de todas as IAs, visíveis mesmo sem chave no cofre (conferido aqui). Versão da cópia v2026-12-30.8 visível na tela. Amarelo honesto: câmera/tela dependem da permissão do aparelho, e criar/postar depende da chave de IA + token do cofre + rede — prova final é você mandar no seu celular e ver o commit/link.");
+    "Botões PERMISSÃO TOTAL, 📎 Anexar, 📷 Câmera, 🖥️ Tela, 📋 Lista de ordens, 🔌 Offline e 🔑 Cofre fixos no topo do chat, em grade sem rolar de lado no celular, de todas as IAs, visíveis mesmo sem chave no cofre (conferido aqui). Versão da cópia v2026-12-30.9 visível na tela. Amarelo honesto: câmera/tela dependem da permissão do aparelho, e criar/postar depende da chave de IA + token do cofre + rede — prova final é você mandar no seu celular e ver o commit/link.");
   item("Cofre e publicar",cofreDados?"verde":"amarelo",cofreDados?"Cofre aberto neste aparelho.":"Cofre fechado: abrir/criar com sua senha é o passo único. Publicar só com seu token.");
   var onlineTeste=window.__kosmosOnlineTeste?window.__kosmosOnlineTeste():{estado:"amarelo",detalhe:"Servidor ainda não publicado/conectado. Passo único na aba 🌐 Online sem tela aberta."};
   item("Online sem tela aberta (servidor/Escrituário)",onlineTeste.estado,onlineTeste.detalhe);
@@ -3647,7 +3648,7 @@ window.__kosmosChavesNomes=function(){return chavesMemoria?Object.keys(chavesMem
 
 /* ---------- caixa única: cola todas com nomes de uma vez ---------- */
 var ALIAS={
-  "github":"github-token","token-github":"github-token","gh":"github-token",
+  "github":"github-token","token-github":"github-token","gh":"github-token","github-app":"github-app-chave","github-app-chave":"github-app-chave","app-id":"github-app-id","github-app-id":"github-app-id",
   "openai":"openai-api","chatgpt":"openai-api","anthropic":"anthropic-api","claude":"anthropic-api",
   "google":"google-api","gemini":"google-api","servidor":"servidor-url","servidor-url":"servidor-url",
   "kosmos":"kosmos-servidor-token","kosmos-token":"kosmos-servidor-token","token-servidor":"kosmos-servidor-token",
@@ -3659,6 +3660,7 @@ function nomeLimpo(nome){
   return ALIAS[n]||n;
 }
 function nomePeloValor(valor){
+  if(/-----BEGIN (RSA |EC )?PRIVATE KEY-----/.test(valor))return "github-app-chave";
   if(/^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/.test(valor))return "github-token";
   if(/^sk-ant-/.test(valor))return "anthropic-api";
   if(/^sk-/.test(valor))return "openai-api";
@@ -3669,6 +3671,11 @@ function nomePeloValor(valor){
 function lerCaixa(texto){
   var achadas={},semNome=0;
   var bruto=String(texto||"").trim();
+  var pemCfg=bruto.match(/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC )?PRIVATE KEY-----/);
+  if(pemCfg){achadas["github-app-chave"]=pemCfg[0].trim();bruto=bruto.replace(pemCfg[0]," ").trim()}
+  var appIdCfg=bruto.match(/(?:github[- ]?app[- ]?id|app[- ]?id)\s*[:=]?\s*(\d{3,})/i);
+  if(appIdCfg){achadas["github-app-id"]=appIdCfg[1];bruto=bruto.replace(appIdCfg[0]," ").trim()}
+  if(!bruto)return achadas;
   if(!bruto)return achadas;
   if(bruto.charAt(0)==="{"){
     try{var obj=JSON.parse(bruto);Object.keys(obj).forEach(function(k){
@@ -3745,6 +3752,13 @@ function desenharRede(){
 
 /* ---------- ativar todas as chaves juntas ---------- */
 async function testarChave(nome,valor){
+  if(nome==="github-app-chave"){
+    if(!/-----BEGIN (RSA |EC )?PRIVATE KEY-----/.test(valor))return "🟡 guardada, mas não parece chave .pem do aplicativo GitHub";
+    var temAppId=!!(chavesMemoria&&chavesMemoria["github-app-id"]);
+    return temAppId?"🟢 Chave do aplicativo GitHub ativa (BEGIN RSA/PRIVATE KEY reconhecida; posta nos repos pelo cofre)":
+      "🟢 Chave do aplicativo GitHub ativa · falta só o App ID no cofre pra postar";
+  }
+  if(nome==="github-app-id")return "🟢 App ID do aplicativo GitHub guardado no cofre";
   if(nome==="github-token"){
     var r=await fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+valor,Accept:"application/vnd.github+json"}});
     if(r.ok){var j=await r.json();return "🟢 verificada no GitHub"+(j.login?" ("+j.login+")":"")+" · ativa pra publicar/ler repositórios"}
@@ -3803,6 +3817,7 @@ async function ativarChaves(){
     }
   }
   desenharChaves();
+  if(window.__kosmosImportarCofres)window.__kosmosImportarCofres("caixa de configurações");
   saida.innerHTML="<b>✓ "+nomes.length+" chave(s) ativada(s) juntas e salva(s) para sempre neste aparelho.</b> Só nomes e status aparecem. Colar em qualquer lugar nosso vale: onde já está conectado, mantém; aqui ficou conectado também.";
 }
 
@@ -5136,12 +5151,13 @@ textarea.kn-campo{min-height:118px;resize:vertical}
 .kn-migalhas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:900}
 .kn-migalhas button{background:#04285c;color:#fff;border:1.5px solid var(--kn-neon);border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer;min-height:40px}
 @media(max-width:560px){.kn-jan-btn[data-a="avancar"]{display:none}.kn-jan-cab{gap:4px;padding-left:8px}#barra{flex-wrap:wrap}#endereco-caixa{order:-1;flex:1 1 100%}#destinos{grid-template-columns:repeat(2,1fr)!important}#casa-busca{display:none!important}#avancar,#inicio{display:none!important}#endereco{font-size:14px}#kn-widget h2{font-size:19px}.kn-log-linha{font-size:14.5px}#kn-logo-anel{width:62px;height:62px}}
-/* v2026-12-30.8: botoes do chat sempre visiveis no celular, sem rolagem lateral */
+/* v2026-12-30.9: botoes do chat sempre visiveis no celular, sem rolagem lateral */
 #kn-chat-acoes{grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible}
 #kn-chat-acoes .kn-acao-btn{min-width:0;width:100%;white-space:normal;word-break:break-word}
 #kn-versao-copia{display:inline-block;margin:4px 0 0;font-size:12.5px;padding:3px 10px}
 #kn-chat-cofre{width:auto;padding:0 10px;font-size:13px;font-weight:900;white-space:nowrap}
 @media(max-width:560px){#kn-chat{right:6px;left:6px;width:auto}#kn-chat-acoes{gap:5px;padding:7px}#kn-chat-acoes .kn-acao-btn{font-size:12px;min-height:44px;padding:7px 2px}#kn-chat-cab{padding:9px;gap:6px}#kn-chat-sub{font-size:11.5px}.kn-chat-icone{width:38px;height:38px}}
+.kn-html-render{border:2px solid #00e5ff;background:#fff;border-radius:16px;margin:10px 0;overflow:hidden;color:#111}.kn-html-render .cab{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:#0b1220;color:#fff;padding:9px 11px;font-weight:900;font-size:13px}.kn-html-render .cab span{flex:1;min-width:120px;word-break:break-all}.kn-html-render iframe{width:100%;height:min(48dvh,520px);min-height:260px;border:0;display:block;background:#fff}.kn-html-render:fullscreen iframe{height:calc(100dvh - 52px)}.kn-html-render button{background:rgba(255,255,255,.12);border:1.5px solid #7ddcff;color:#fff;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer;min-height:40px}
 @media(prefers-reduced-motion:reduce){.kn-sheet{transition:none}}
 </style>
 <div class="kn-borda" id="kn-b-topo"></div><div class="kn-borda" id="kn-b-baixo"></div>
@@ -5170,7 +5186,7 @@ textarea.kn-campo{min-height:118px;resize:vertical}
 </aside>
 
 <section class="kn-sheet" id="kn-dock" hidden aria-label="Painel de baixo">
-  <h2>K-OSMOS — CÓPIA BORDAS NEON <small>v2026-12-30.8</small></h2>
+  <h2>K-OSMOS — CÓPIA BORDAS NEON <small>v2026-12-30.9</small></h2>
   <div class="kn-dock-grid">
     <button class="kn-btn" id="kn-abrir-cofre" type="button">Cofre de chaves</button>
     <button class="kn-btn" id="kn-abrir-github" type="button">Conta GitHub e repos</button>
@@ -5189,7 +5205,7 @@ textarea.kn-campo{min-height:118px;resize:vertical}
 
 <section id="kn-chat" hidden aria-label="Chat flutuante">
   <div id="kn-chat-cab">
-    <div style="flex:1;min-width:0"><b id="kn-chat-nome">K-A.I</b><span id="kn-chat-sub">cole as chaves no cofre pra conversar de verdade</span><span id="kn-versao-copia">Versão v2026-12-30.8</span></div>
+    <div style="flex:1;min-width:0"><b id="kn-chat-nome">K-A.I</b><span id="kn-chat-sub">cole as chaves no cofre pra conversar de verdade</span><span id="kn-versao-copia">Versão v2026-12-30.9</span></div>
     <button class="kn-chat-icone" id="kn-chat-voz" type="button" aria-label="Ligar ou desligar voz da resposta">🔇</button>
     <button class="kn-chat-icone" id="kn-chat-cofre" type="button" aria-label="Abrir cofre">🔑 Cofre</button>
     <button class="kn-chat-icone" id="kn-chat-fechar" type="button" aria-label="Fechar chat">✕</button>
@@ -5203,6 +5219,7 @@ textarea.kn-campo{min-height:118px;resize:vertical}
     <button class="kn-acao-btn" id="kn-chat-offline" type="button">🔌 Offline / ciclo</button>
     <button class="kn-acao-btn" id="kn-chat-cofre2" type="button">🔑 Cofre</button>
   </div>
+  <div id="kn-status-chat" role="status" aria-live="polite" style="flex:none;margin:8px 10px 0;background:rgba(0,20,40,.65);border:1.5px solid #00e5ff;border-radius:14px;padding:9px 12px;font-size:12.5px;line-height:1.55;font-weight:700;color:#e6f4ff">⏳ Ligando tudo sozinho…</div>
   <div id="kn-chat-msgs"></div>
   <div id="kn-chat-previa" hidden>
     <video id="kn-chat-video" autoplay playsinline muted aria-label="Prévia ao vivo da câmera ou da tela"></video>
@@ -5604,6 +5621,7 @@ function lerCofre(){
   });
 }
 function provedorDe(v){
+  if(/-----BEGIN (RSA |EC )?PRIVATE KEY-----/.test(String(v||"")))return"GitHubApp";
   if(/^(ghp_|github_pat_|gho_|ghu_|ghs_|ghr_)/.test(v))return"GitHub";
   if(/^sk-ant-/.test(v))return"Anthropic";
   if(/^sk-or-/.test(v))return"OpenRouter";
@@ -5615,13 +5633,23 @@ function provedorDe(v){
   return"Outra";
 }
 function lerChavesColadas(texto){
-  var out=[];
-  String(texto||"").split(/\r?\n/).forEach(function(linha){
+  var out=[],bruto=String(texto||"");
+  var pems=bruto.match(/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC )?PRIVATE KEY-----/g)||[];
+  pems.forEach(function(pem){
+    out.push({name:"Chave do aplicativo GitHub",provider:"GitHubApp",value:pem.trim()});
+    bruto=bruto.replace(pem,"\n");
+  });
+  var mApp=bruto.match(/(?:github[- ]?app[- ]?id|app[- ]?id)\s*[:=]?\s*(\d{3,})/i);
+  if(mApp){out.push({name:"GitHub App ID",provider:"GitHubAppId",value:mApp[1]});
+    bruto=bruto.replace(mApp[0],"\n")}
+  bruto.split(/\r?\n/).forEach(function(linha){
     linha=linha.trim();if(!linha)return;
     var eq=linha.indexOf("=");
     if(eq>0&&eq<40&&!/^(ghp_|github_pat_|sk-|AIza|gsk_|xai-|hf_)/.test(linha)){
       var nome=linha.slice(0,eq).trim(),val=linha.slice(eq+1).trim().replace(/^["']|["',]$/g,"");
-      if(val.length>=12)out.push({name:nome||provedorDe(val),provider:provedorDe(val),value:val});
+      if(/app[- ]?id/i.test(nome)&&/^\d+$/.test(val)){
+        out.push({name:"GitHub App ID",provider:"GitHubAppId",value:val});return}
+      if(val.length>=8)out.push({name:nome||provedorDe(val),provider:provedorDe(val),value:val});
       return;
     }
     linha.split(/\s+/).forEach(function(tok){
@@ -5630,7 +5658,7 @@ function lerChavesColadas(texto){
     });
   });
   var vistos={};out.forEach(function(k){vistos[k.name]=(vistos[k.name]||0)+1;
-    if(vistos[k.name]>1)k.name=k.name+" "+vistos[k.name]});
+    if(vistos[k.name]>1&&k.provider!=="GitHubApp"&&k.provider!=="GitHubAppId")k.name=k.name+" "+vistos[k.name]});
   return out;
 }
 var MODELO_RESERVA={OpenAI:"gpt-4o-mini",Anthropic:"claude-3-5-haiku-latest",Gemini:"gemini-2.0-flash",
@@ -5652,6 +5680,16 @@ function testarChave(k){
       return r.json().then(function(j){k.model=escolherModelo(p,extrair(j));
         return{ok:true,msg:"ativa"+(k.model?" · "+k.model:"")}})});
   }
+  if(p==="GitHubAppId")return Promise.resolve({ok:true,msg:"App ID guardado no cofre"});
+  if(p==="GitHubApp"){
+    if(/BEGIN EC PRIVATE KEY/.test(v))return Promise.resolve({ok:true,
+      msg:"Chave do aplicativo GitHub ativa (EC reconhecida; pra postar o GitHub App usa chave RSA)"});
+    if(!appIdGitHub())return Promise.resolve({ok:true,
+      msg:"Chave do aplicativo GitHub ativa · falta só o App ID no cofre pra postar"});
+    return obterTokenInstalacao(true).then(function(){
+      return {ok:true,msg:"Chave do aplicativo GitHub ativa · token de instalação gerado, posta nos repos"};
+    }).catch(function(e){return {ok:false,msg:"chave reconhecida, mas o GitHub recusou: "+(e.message||e)}});
+  }
   if(p==="GitHub")return fetchT("https://api.github.com/user",
     {headers:{"Authorization":"Bearer "+v,"Accept":"application/vnd.github+json"}})
     .then(function(r){if(!r.ok)return{ok:false,msg:"erro HTTP "+r.status};
@@ -5672,8 +5710,185 @@ function testarChave(k){
       return r.json().then(function(u){return{ok:true,msg:"ativa · @"+(u.name||"")}})});
   return Promise.resolve({ok:null,msg:"guardada (sem teste automático)"});
 }
-function chaveGitHub(){for(var i=0;i<chaves.length;i++)if(chaves[i].provider==="GitHub")return chaves[i];return null}
-function chavesIA(){return chaves.filter(function(k){return k.provider!=="GitHub"&&k.provider!=="Outra"})}
+function chaveGitHubPAT(){for(var i=0;i<chaves.length;i++)if(chaves[i].provider==="GitHub")return chaves[i];return null}
+function chaveGitHubApp(){for(var i=0;i<chaves.length;i++)if(chaves[i].provider==="GitHubApp")return chaves[i];return null}
+function appIdGitHub(){for(var i=0;i<chaves.length;i++)if(chaves[i].provider==="GitHubAppId"&&/^\d+$/.test(String(chaves[i].value).trim()))return String(chaves[i].value).trim();return ""}
+function chaveGitHub(){return chaveGitHubPAT()||chaveGitHubApp()}
+function githubPronto(){return !!chaveGitHubPAT()||(!!chaveGitHubApp()&&!!appIdGitHub())}
+function faltaGitHubTexto(){
+  if(chaveGitHubApp()&&!appIdGitHub())return "Falta só o App ID do aplicativo GitHub no cofre (🔑) — a chave .pem já está ativa.";
+  return "Falta só colar a chave do aplicativo GitHub (.pem, BEGIN RSA) ou o token no cofre (🔑).";
+}
+function chavesIA(){return chaves.filter(function(k){return ["GitHub","GitHubApp","GitHubAppId","Outra"].indexOf(k.provider)<0})}
+/* --- chave do aplicativo GitHub (.pem): JWT RS256 no aparelho -> token de instalacao --- */
+var tokenInstalacao={valor:"",expira:0,instalacao:null,conta:null};
+function derLen(n){if(n<128)return [n];var b=[];while(n>0){b.unshift(n&255);n>>=8}return [128|b.length].concat(b)}
+function derTLV(tag,conteudo){var c=Array.prototype.slice.call(conteudo);
+  return new Uint8Array([tag].concat(derLen(c.length)).concat(c))}
+function pemBytes(pem){
+  var b64=String(pem).replace(/-----BEGIN [^-]+-----/,"").replace(/-----END [^-]+-----/,"").replace(/\s/g,"");
+  var bin=atob(b64),b=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;
+}
+function pkcs1ParaPkcs8(der){
+  var oid=new Uint8Array([6,9,42,134,72,134,247,13,1,1,1,5,0]);
+  var alg=derTLV(0x30,oid),versao=new Uint8Array([2,1,0]),octetos=derTLV(0x04,der);
+  var corpo=new Uint8Array(versao.length+alg.length+octetos.length);
+  corpo.set(versao,0);corpo.set(alg,versao.length);corpo.set(octetos,versao.length+alg.length);
+  return derTLV(0x30,corpo);
+}
+function importarChaveApp(pem){
+  var der=pemBytes(pem);
+  var pkcs8=/BEGIN RSA PRIVATE KEY/.test(pem)?pkcs1ParaPkcs8(der):der;
+  return crypto.subtle.importKey("pkcs8",pkcs8,
+    {name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["sign"]);
+}
+function b64url(bytes){
+  var b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),s="";
+  for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function jwtApp(){
+  var app=chaveGitHubApp(),id=appIdGitHub();
+  if(!app)throw new Error(faltaGitHubTexto());
+  if(!id)throw new Error(faltaGitHubTexto());
+  var agora=Math.floor(Date.now()/1000);
+  var cab=b64url(new TextEncoder().encode(JSON.stringify({alg:"RS256",typ:"JWT"})));
+  var corpo=b64url(new TextEncoder().encode(JSON.stringify({iat:agora-60,exp:agora+540,iss:id})));
+  var entrada=cab+"."+corpo;
+  return importarChaveApp(app.value).then(function(chave){
+    return crypto.subtle.sign({name:"RSASSA-PKCS1-v1_5"},chave,new TextEncoder().encode(entrada));
+  }).then(function(assinatura){return entrada+"."+b64url(new Uint8Array(assinatura))});
+}
+function ghComJwt(caminho,opt){
+  return jwtApp().then(function(jwt){
+    opt=opt||{};opt.headers=Object.assign({"Authorization":"Bearer "+jwt,
+      "Accept":"application/vnd.github+json"},opt.headers||{});
+    return fetchT("https://api.github.com"+caminho,opt,60000);
+  }).then(function(r){
+    if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){
+      throw new Error("GitHub App respondeu HTTP "+r.status+(j.message?": "+j.message:""))});
+    return r.json();
+  });
+}
+function obterTokenInstalacao(forcar){
+  if(!forcar&&tokenInstalacao.valor&&tokenInstalacao.expira>Date.now()+5*60*1000)
+    return Promise.resolve(tokenInstalacao.valor);
+  return ghComJwt("/app/installations?per_page=100").then(function(instalacoes){
+    if(!instalacoes||!instalacoes.length)
+      throw new Error("o aplicativo GitHub ainda não está instalado em nenhuma conta/repo");
+    var inst=instalacoes.filter(function(x){return x.account&&/korvil/i.test(x.account.login||"")})[0]||instalacoes[0];
+    tokenInstalacao.instalacao=inst.id;tokenInstalacao.conta=inst.account||null;
+    return ghComJwt("/app/installations/"+inst.id+"/access_tokens",{method:"POST"});
+  }).then(function(j){
+    if(!j||!j.token)throw new Error("GitHub não devolveu o token de instalação");
+    tokenInstalacao.valor=j.token;
+    tokenInstalacao.expira=j.expires_at?new Date(j.expires_at).getTime():Date.now()+50*60*1000;
+    return j.token;
+  });
+}
+function tokenGitHubAtual(){
+  var pat=chaveGitHubPAT();
+  if(pat)return Promise.resolve(pat.value);
+  if(chaveGitHubApp())return obterTokenInstalacao(false);
+  return Promise.reject(new Error(faltaGitHubTexto()));
+}
+function upsertChave(nova){
+  var i=chaves.findIndex(function(k){return k.provider===nova.provider&&
+    (nova.provider==="GitHubApp"||nova.provider==="GitHubAppId"||k.value===nova.value)});
+  if(i>=0)chaves[i]=Object.assign({},chaves[i],nova);else chaves.push(nova);
+}
+function salvarPemNoCofre(pem,origem){
+  upsertChave({name:"Chave do aplicativo GitHub",provider:"GitHubApp",value:String(pem).trim()});
+  tokenInstalacao={valor:"",expira:0,instalacao:null,conta:null};
+  registrar("Chave do aplicativo GitHub (.pem) reconhecida e guardada criptografada no cofre ("+origem+"). Valor nunca mostrado.");
+  return ligarTodas("chave do aplicativo GitHub");
+}
+function salvarAppId(id){
+  upsertChave({name:"GitHub App ID",provider:"GitHubAppId",value:String(id).trim()});
+  tokenInstalacao={valor:"",expira:0,instalacao:null,conta:null};
+  return ligarTodas("App ID");
+}
+/* --- status unico: abrir e ja usar, sem adivinhar --- */
+function linhasStatus(){
+  var ia=chavesIA(),iaOk=ia.filter(function(k){return k.status==="ok"}).length;
+  var linhas=[];
+  linhas.push(ia.length?"🟢 IA: "+ia.length+" chave(s) no cofre"+(iaOk?" ("+iaOk+" verificada(s))":"")+" — religa sozinha ao abrir"
+    :"🟡 IA: falta colar uma chave de IA no cofre (🔑) pra conversar/criar");
+  if(chaveGitHubPAT())linhas.push("🟢 GitHub: token ativo no cofre — posta nos repos");
+  else if(chaveGitHubApp()&&appIdGitHub())linhas.push("🟢 GitHub: Chave do aplicativo GitHub ativa (App ID guardado) — posta nos repos, renova sozinha");
+  else if(chaveGitHubApp())linhas.push("🟢 GitHub: Chave do aplicativo GitHub ativa · 🟡 falta só o App ID no cofre (🔑) pra postar");
+  else linhas.push("🟡 GitHub: falta colar a chave do aplicativo (.pem BEGIN RSA) ou token no cofre (🔑)");
+  linhas.push(navigator.onLine?"🟢 Internet: ligada":"🟡 Internet: desligada — trabalho local + fila, executa quando voltar");
+  var fila=0;try{fila=filaOffline().length}catch(e){}
+  linhas.push(fila?"🟡 Fila: "+fila+" ordem(ns) esperando executar":"🟢 Fila: vazia, nada esperando");
+  if(conta)linhas.push("🟢 Conta GitHub: @"+conta.login+(repos.length?" · "+repos.length+" repo(s) carregados":""));
+  return linhas;
+}
+function atualizarStatusUnico(){
+  var texto=linhasStatus().join("\n");
+  ["kn-status-unico","kn-status-chat"].forEach(function(id){
+    var el=$(id);if(el){el.textContent=texto;el.style.whiteSpace="pre-line"}});
+  return texto;
+}
+window.addEventListener("online",function(){atualizarStatusUnico()});
+window.addEventListener("offline",function(){atualizarStatusUnico()});
+/* --- renderizar HTML direto no chat --- */
+var ultimoHtmlChat=null;
+function extrairHtml(texto){
+  var t=String(texto||"");
+  var fence=t.match(/```(?:html?)?\s*\n([\s\S]*?)```/i);
+  if(fence&&/<[a-z][\s\S]*>/i.test(fence[1]))return fence[1].trim();
+  var doc=t.match(/<!doctype html[\s\S]*<\/html\s*>/i)||t.match(/<html[\s\S]*<\/html\s*>/i);
+  if(doc)return doc[0];
+  return "";
+}
+function querRenderizar(t){
+  return /\b(renderiza|renderizar|renderizado|mostra|mostrar|abre|abrir|exibe|exibir)\b[^.]{0,50}\b(html|arquivo|c[óo]digo|renderizado|na tela|no chat|aqui)\b/i.test(String(t||""))||
+    /\bmostra(r)?\b[^.]{0,30}\brenderizado\b/i.test(String(t||""));
+}
+function renderizarHtmlNoChat(nome,html){
+  nome=nome||"codigo.html";html=String(html||"");
+  if(!html)return null;
+  ultimoHtmlChat={nome:nome,html:html};
+  var card=document.createElement("div");card.className="kn-html-render";
+  card.setAttribute("data-render-html",nome);
+  var cab=document.createElement("div");cab.className="cab";
+  var tit=document.createElement("span");tit.textContent="▶ "+nome+" — renderizado aqui no chat";
+  cab.appendChild(tit);
+  function botao(rotulo,acao){var b=document.createElement("button");b.type="button";
+    b.textContent=rotulo;b.onclick=acao;cab.appendChild(b);return b}
+  var quadro=document.createElement("iframe");
+  quadro.title="HTML renderizado: "+nome;
+  quadro.setAttribute("sandbox","allow-scripts");
+  quadro.setAttribute("allow","fullscreen; gyroscope; accelerometer");
+  quadro.srcdoc=html;
+  botao("⛶ Tela cheia",function(){
+    var alvo=card.requestFullscreen?card:quadro;
+    if(alvo.requestFullscreen)alvo.requestFullscreen().catch(function(){});
+  });
+  botao("📷 Permitir câmera aqui",function(){
+    quadro.setAttribute("allow","fullscreen; camera; microphone; gyroscope; accelerometer");
+    quadro.srcdoc=html;this.textContent="📷 Câmera permitida neste HTML";this.disabled=true;
+  });
+  botao("⬇ Baixar",function(){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+    a.download=nome;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+  });
+  botao("⧉ Copiar código",function(){
+    var b=this;
+    function feito(){b.textContent="✓ Copiado";setTimeout(function(){b.textContent="⧉ Copiar código"},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(html).then(feito).catch(function(){});
+  });
+  card.appendChild(cab);card.appendChild(quadro);
+  var msgs=$("kn-chat-msgs");msgs.appendChild(card);
+  requestAnimationFrame(function(){msgs.scrollTop=Math.max(0,card.offsetTop-msgs.offsetTop-6)});
+  registrar("HTML renderizado direto no chat: "+nome+" ("+html.length+" caracteres), com tela cheia/baixar/copiar.");
+  return card;
+}
 function ligarTodas(origem){
   if(!chaves.length){atualizarPct();return Promise.resolve()}
   chaves.forEach(function(k){k.status="espera";k.statusMsg="testando…"});
@@ -5691,14 +5906,15 @@ function ligarTodas(origem){
     var ok=chaves.filter(function(k){return k.status==="ok"}).length;
     registrar("Cofre ligou todas juntas ("+origem+"): "+ok+" de "+chaves.length+
       " chaves ativas. Salvo criptografado neste aparelho: "+n+" conferidas lendo de volta.");
-    atualizarChatCab();
+    atualizarChatCab();atualizarStatusUnico();
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
-    if(chaveGitHub())return carregarGitHub();
+    if(githubPronto())return carregarGitHub().then(function(){atualizarStatusUnico()});
+    atualizarStatusUnico();
   }).catch(function(e){
     registrar("Não consegui salvar o cofre neste aparelho: "+(e&&e.message||e));
   });
 }
-function desenharListaChaves(){
+function desenharListaChaves(){atualizarStatusUnico();
   var el=$("kn-lista-chaves");if(!el)return;
   el.innerHTML=chaves.length?chaves.map(function(k){
     return '<li><span class="kn-ponto '+(k.status||"")+'"></span><b>'+esc(k.name)+'</b>'+
@@ -5718,20 +5934,41 @@ $("kn-painel-fechar").onclick=function(){$("kn-painel").hidden=true;
   registrar("K-RIADOR fechou o painel do cofre/GitHub.")};
 function abrirCofre(){
   abrirPainel("Cofre — todas as chaves juntas",
-   '<p>Cola <b>todas as chaves e o token de uma vez</b>, um por linha (pode ser <b>nome=valor</b>). '+
-   'Toca em ligar: testa todas juntas, salva <b>criptografado neste aparelho pra sempre</b> e religa '+
-   'sozinho toda vez que abrir. Nunca cola chave no chat de fora — só aqui dentro.</p>'+
+   '<p>Cola <b>todas as chaves de uma vez</b>, um por linha (pode ser <b>nome=valor</b>). '+
+   'A <b>chave do aplicativo do GitHub</b> é o arquivo <b>.pem</b> que começa com '+
+   '<b>-----BEGIN RSA PRIVATE KEY-----</b>: cola o bloco inteiro aqui ou anexa o .pem — '+
+   'reconheço sozinho, sem precisar começar com ghp_. Salva <b>criptografado neste aparelho</b>, '+
+   'ativa junto das outras e religa sozinho ao abrir. Valor nunca aparece na tela.</p>'+
    '<textarea class="kn-campo" id="kn-cofre-chaves" autocomplete="off" autocapitalize="off" spellcheck="false" '+
-   'placeholder="github=ghp_…&#10;gemini=AIza…&#10;openai=sk-…" aria-label="Todas as chaves"></textarea>'+
+   'placeholder="-----BEGIN RSA PRIVATE KEY-----&#10;…chave do aplicativo GitHub (.pem)…&#10;-----END RSA PRIVATE KEY-----&#10;gemini=AIza…&#10;openai=sk-…" aria-label="Todas as chaves"></textarea>'+
+   '<input class="kn-campo" id="kn-cofre-appid" inputmode="numeric" autocomplete="off" '+
+   'placeholder="App ID do aplicativo GitHub (só números, uma vez só)" aria-label="App ID do aplicativo GitHub" value="'+esc(appIdGitHub())+'">'+
+   '<input type="file" id="kn-cofre-pem-arquivo" accept=".pem,.key,text/plain" hidden aria-label="Anexar arquivo .pem">'+
    '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
    '<button type="button" class="kn-btn verde" id="kn-ligar-todas">⚡ Ligar todas juntas</button>'+
+   '<button type="button" class="kn-btn" id="kn-anexar-pem">📎 Anexar .pem do GitHub</button>'+
    '<button type="button" class="kn-btn sec" id="kn-ver-github">Conta GitHub e repos</button></div>'+
    '<p id="kn-cofre-nota"></p><ul class="kn-lista" id="kn-lista-chaves"></ul>');
   desenharListaChaves();
   $("kn-ver-github").onclick=abrirGitHub;
+  $("kn-anexar-pem").onclick=function(){$("kn-cofre-pem-arquivo").click()};
+  $("kn-cofre-pem-arquivo").onchange=function(){
+    var f=this.files&&this.files[0];this.value="";if(!f)return;
+    f.text().then(function(texto){
+      var m=texto.match(/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC )?PRIVATE KEY-----/);
+      if(!m){$("kn-cofre-nota").textContent="Esse arquivo não tem bloco BEGIN RSA/PRIVATE KEY. Anexa o .pem do aplicativo GitHub.";return}
+      var id=($("kn-cofre-appid").value||"").trim();
+      if(/^\d+$/.test(id))upsertChave({name:"GitHub App ID",provider:"GitHubAppId",value:id});
+      $("kn-cofre-nota").textContent="Chave do aplicativo GitHub reconhecida do arquivo .pem. Ativando junto das outras…";
+      salvarPemNoCofre(m[0],"arquivo .pem anexado no cofre").then(function(){desenharListaChaves()});
+    }).catch(function(e){$("kn-cofre-nota").textContent="Não li o arquivo .pem: "+(e.message||e)});
+  };
   $("kn-ligar-todas").onclick=function(){
     var campo=$("kn-cofre-chaves"),novas=lerChavesColadas(campo.value);
     campo.value="";
+    var idDigitado=($("kn-cofre-appid").value||"").trim();
+    if(/^\d+$/.test(idDigitado)&&!novas.some(function(n){return n.provider==="GitHubAppId"}))
+      novas.push({name:"GitHub App ID",provider:"GitHubAppId",value:idDigitado});
     if(!novas.length){
       $("kn-cofre-nota").textContent=chaves.length?
         "Nada novo colado — mantive o cofre salvo do jeito que estava (nunca apago com vazio).":
@@ -5739,10 +5976,8 @@ function abrirCofre(){
       if(chaves.length)ligarTodas("religar");
       return;
     }
-    novas.forEach(function(n){
-      var i=chaves.findIndex(function(k){return k.value===n.value});
-      if(i>=0)chaves[i]=n;else chaves.push(n);
-    });
+    novas.forEach(function(n){upsertChave(n)});
+    tokenInstalacao={valor:"",expira:0,instalacao:null,conta:null};
     registrar("K-RIADOR colou "+novas.length+" chave(s) no cofre. Ligando todas juntas…");
     ligarTodas("coladas agora");
   };
@@ -5753,23 +5988,32 @@ $("kn-chat-cofre").onclick=abrirCofre;
 
 /* ---------- GitHub real: conta, repos, arquivos ---------- */
 function gh(caminho,opt){
-  var k=chaveGitHub();opt=opt||{};
-  opt.headers=Object.assign({"Authorization":"Bearer "+(k?k.value:""),
-    "Accept":"application/vnd.github+json"},opt.headers||{});
-  return fetchT("https://api.github.com"+caminho,opt,60000).then(function(r){
-    if(r.status===401)throw new Error("token recusado pelo GitHub (401). Confira o token colado no cofre.");
-    if(r.status===403)throw new Error("GitHub limitou as consultas agora (403). Espere um pouco e tente de novo.");
-    if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){
-      var e=new Error("GitHub respondeu erro HTTP "+r.status+(j.message?": "+j.message:"")+".");
-      e.status=r.status;throw e});
-    return r.json();
-  });
+  opt=opt||{};
+  function tentar(jaTentou){
+    return tokenGitHubAtual().then(function(token){
+      var o=Object.assign({},opt);
+      o.headers=Object.assign({"Authorization":"Bearer "+token,
+        "Accept":"application/vnd.github+json"},opt.headers||{});
+      return fetchT("https://api.github.com"+caminho,o,60000);
+    }).then(function(r){
+      if(r.status===401&&chaveGitHubApp()&&!chaveGitHubPAT()&&!jaTentou){
+        tokenInstalacao.valor="";tokenInstalacao.expira=0;
+        return obterTokenInstalacao(true).then(function(){return tentar(true)});
+      }
+      if(r.status===401)throw new Error("GitHub recusou a credencial do cofre (401). Confere a chave .pem/App ID ou o token no cofre (🔑).");
+      if(r.status===403)throw new Error("GitHub limitou ou negou agora (403) — pode ser permissão do aplicativo nesse repo.");
+      if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){
+        var e=new Error("GitHub respondeu erro HTTP "+r.status+(j.message?": "+j.message:"")+".");
+        e.status=r.status;throw e});
+      return r.json();
+    });
+  }
+  return tentar(false);
 }
 function abrirGitHub(){
-  if(!chaveGitHub()){
+  if(!githubPronto()){
     abrirPainel("Conta GitHub real",
-     '<p>Sua conta real (foto, nome, @ e todos os repos) aparece aqui depois de colar o token '+
-     'do GitHub no cofre e tocar <b>⚡ Ligar todas juntas</b>. Nada de exemplo.</p>'+
+     '<p>'+esc(faltaGitHubTexto())+' Depois disso sua conta e seus repos reais aparecem aqui. Nada de exemplo.</p>'+
      '<button type="button" class="kn-btn verde" id="kn-ir-cofre">Colar minhas chaves</button>');
     $("kn-ir-cofre").onclick=abrirCofre;
     return;
@@ -5780,16 +6024,30 @@ function abrirGitHub(){
 }
 $("kn-abrir-github").onclick=abrirGitHub;
 function carregarGitHub(){
-  if(!chaveGitHub())return Promise.resolve();
-  return gh("/user").then(function(u){
-    conta=u;atualizarChatCab();
+  if(!githubPronto())return Promise.resolve();
+  var contaPronta;
+  if(chaveGitHubPAT()){
+    contaPronta=gh("/user");
+  }else{
+    contaPronta=obterTokenInstalacao(false).then(function(){
+      var a=tokenInstalacao.conta||{};
+      return {login:a.login||"aplicativo-github",avatar_url:a.avatar_url||"",
+        name:a.login||"Aplicativo GitHub",followers:0,following:0,public_repos:0,bio:""};
+    });
+  }
+  return contaPronta.then(function(u){
+    conta=u;atualizarChatCab();atualizarStatusUnico();
     var todos=[],pagina=1;
     function proxima(){
-      return gh("/user/repos?per_page=100&sort=updated&page="+pagina).then(function(lote){
-        todos=todos.concat(lote);
-        if(lote.length===100&&pagina<5){pagina++;return proxima()}
+      var caminho=chaveGitHubPAT()?"/user/repos?per_page=100&sort=updated&page="+pagina
+        :"/installation/repositories?per_page=100&page="+pagina;
+      return gh(caminho).then(function(lote){
+        var lista=Array.isArray(lote)?lote:(lote.repositories||[]);
+        todos=todos.concat(lista);
+        if(lista.length===100&&pagina<5){pagina++;return proxima()}
         repos=todos;
         registrar("GitHub real carregado: @"+u.login+" com "+repos.length+" repositórios pra escolher.");
+        atualizarStatusUnico();
       });
     }
     return proxima();
@@ -5797,15 +6055,16 @@ function carregarGitHub(){
     registrar("GitHub não carregou: "+(e.message||e));
     var c=$("kn-github-corpo");
     if(c)c.innerHTML='<p>⚠ '+esc(e.message||e)+'</p>';
+    atualizarStatusUnico();
   });
 }
 function desenharGitHub(){
   var c=$("kn-github-corpo");if(!c)return;
   if(!conta){c.innerHTML='<p>Buscando sua conta…</p>';return}
   var u=conta;
-  c.innerHTML='<div class="kn-conta"><img src="'+esc(u.avatar_url)+'" alt="Foto de '+esc(u.login)+'">'+
+  c.innerHTML='<div class="kn-conta">'+(u.avatar_url?'<img src="'+esc(u.avatar_url)+'" alt="Foto de '+esc(u.login)+'">':'')+
     '<div><h3>'+esc(u.name||u.login)+'</h3><span>@'+esc(u.login)+'</span>'+
-    '<div>'+u.followers+' seguidores · '+u.following+' seguindo · '+u.public_repos+' repos públicos</div></div></div>'+
+    '<div>'+(u.followers||0)+' seguidores · '+(u.following||0)+' seguindo · '+(u.public_repos||0)+' repos públicos</div></div></div>'+
     (u.bio?'<p>'+esc(u.bio)+'</p>':"")+
     '<input class="kn-campo" id="kn-busca-repo" placeholder="Buscar repositório…" aria-label="Buscar repositório">'+
     '<div id="kn-lista-repos"></div>';
@@ -5914,14 +6173,14 @@ function atualizarChatCab(){
   $("kn-chat-sub").textContent=
     (conta?"@"+conta.login+" · ":"")+
     (repoAtual?"repo: "+repoAtual.full_name+" · ":"")+
-    (chavesIA().length?chavesIA().length+" chave(s) de IA no cofre":"sem chave de IA no cofre ainda");
+    (chavesIA().length?chavesIA().length+" chave(s) de IA no cofre":"falta chave de IA no cofre")+
+    " · "+(githubPronto()?"GitHub ativo":chaveGitHubApp()?"chave GitHub ativa, falta App ID":"GitHub: falta chave no cofre");
+  atualizarStatusUnico();
 }
 function abrirChat(){
   $("kn-chat").hidden=false;
   if(!$("kn-chat-msgs").children.length){
-    bolha(iaAtiva.nome,chavesIA().length?
-      "Oi, KORVIL! Sou "+iaAtiva.nome+" ("+iaAtiva.funcao+"). ⚡ PERMISSÃO TOTAL ligada: você manda, eu executo — crio código e posto direto nos seus repos do GitHub com o token do cofre, mostrando ao vivo repo, caminho e commit. Também tenho 📎 Anexar arquivo, 📷 Câmera e 🖥️ Ver minha tela aqui embaixo. Se falar ‘faz um botão aqui nesta tela’, eu autoedito esta cópia e posto no lugar certo. Toda ordem passa pelo GENESIS comandando os prompts. Manda a ordem.":
-      "Oi, KORVIL! Sou "+iaAtiva.nome+", mas sem chave de IA no cofre eu não converso de verdade — não vou fingir. Cola as chaves no cofre (🔑 aqui em cima) e liga todas juntas.","ia");
+    bolha(iaAtiva.nome,"Oi, KORVIL! Sou "+iaAtiva.nome+" ("+iaAtiva.funcao+"). ⚡ PERMISSÃO TOTAL ligada, tudo religa sozinho ao abrir e o status tá aqui em cima — você só manda a ordem. Anexa .html que renderizo aqui no chat; anexa .pem que reconheço a chave do aplicativo GitHub e ativo no cofre.","ia");
   }
   registrar("K-RIADOR abriu o chat flutuante de "+iaAtiva.nome+".");
 }
@@ -5937,6 +6196,7 @@ $("kn-chat-voz").onclick=function(){
   if(!vozLigada&&window.speechSynthesis)speechSynthesis.cancel();
   registrar("K-RIADOR "+(vozLigada?"ligou":"desligou")+" a voz das respostas do chat.");
 };
+function abrirChatSeFechado(){if($("kn-chat").hidden)abrirChat()}
 function bolha(quem,texto,cls){
   var d=document.createElement("div");d.className="kn-bolha "+(cls||"ia");
   d.innerHTML='<div class="quem">'+esc(quem)+' · '+hora()+'</div>'+esc(texto);
@@ -6015,7 +6275,7 @@ function desenharAnexos(){
     chip.appendChild(x);caixa.appendChild(chip);
   });
 }
-var EXT_TEXTO=/\.(txt|md|markdown|html?|css|m?js|json|xml|csv|tsv|py|java|c|cpp|h|cs|php|rb|go|rs|sh|bat|ps1|yml|yaml|toml|ini|cfg|log|sql|svg)$/i;
+var EXT_TEXTO=/\.(txt|md|markdown|html?|css|m?js|json|xml|csv|tsv|py|java|c|cpp|h|cs|php|rb|go|rs|sh|bat|ps1|yml|yaml|toml|ini|cfg|log|sql|svg|pem|key)$/i;
 function imagemReduzida(file){
   return new Promise(function(resolve,reject){
     var url=URL.createObjectURL(file),img=new Image();
@@ -6046,12 +6306,28 @@ function processarArquivo(file){
     });
   }
   if(/^text\//.test(tipo)||tipo==="application/json"||EXT_TEXTO.test(nome)){
-    return file.slice(0,200000).text().then(function(texto){
-      var cortado=file.size>200000||texto.length>30000;
-      anexosChat.push({nome:nome,tipo:tipo,tamanho:file.size,kind:"texto",
-        texto:texto.slice(0,30000),cortado:cortado});
+    return file.slice(0,1000000).text().then(function(texto){
+      var pemAnexo=texto.match(/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC )?PRIVATE KEY-----/);
+      if(pemAnexo&&(/\.pem$/i.test(nome)||texto.trim().indexOf("-----BEGIN")===0)){
+        passo("Chave do aplicativo GitHub reconhecida no anexo "+nome+" (BEGIN RSA/PRIVATE KEY). Guardando criptografada no cofre e ativando junto das outras — valor nunca aparece.","ok");
+        return salvarPemNoCofre(pemAnexo[0],"anexo "+nome+" no chat").then(function(){
+          passo(appIdGitHub()?"Chave do aplicativo GitHub ativa e pronta pra postar nos repos.":
+            "Chave do aplicativo GitHub ativa · falta só o App ID no cofre (🔑) pra postar.","ok");
+          atualizarStatusUnico();
+        });
+      }
+      var cortado=file.size>1000000||texto.length>30000;
+      var anexo={nome:nome,tipo:tipo,tamanho:file.size,kind:"texto",
+        texto:texto.slice(0,30000),cortado:cortado};
+      if(/\.html?$/i.test(nome)||extrairHtml(texto))anexo.htmlCompleto=texto;
+      anexosChat.push(anexo);
       passo("Arquivo de texto/código anexado: "+nome+" ("+fmtTamanho(file.size)+")"+
         (cortado?" — mando os primeiros 30 mil caracteres pra IA.":". Conteúdo vai junto na próxima mensagem."),"ok");
+      if(anexo.htmlCompleto){
+        abrirChatSeFechado();
+        renderizarHtmlNoChat(nome,anexo.htmlCompleto);
+        passo("HTML renderizado direto aqui no chat: "+nome+". Tela cheia, baixar e copiar nos botões do cartão.","ok");
+      }
     }).catch(function(){
       anexosChat.push({nome:nome,tipo:tipo,tamanho:file.size,kind:"outro"});
       passo("Não consegui ler o conteúdo de "+nome+". Anexei só nome/tamanho.","erro");
@@ -6195,7 +6471,7 @@ function promptSistema(){
     "GENESIS comanda os prompts e o fluxo em cascata (ideia/fala/arquivo/imagem → prompt → IA dona+combinadas → K-O.D código → K-ONECTOR conecta → executa/postar no lugar certo → volta atualizando); "+
     "K-TP é o treinador de todas: cada ordem, resultado e correção vira treino, ele revisa os prompts do GENESIS e o entendimento, corrige o erro e melhora pra próxima; "+
     "regras: PERMISSÃO TOTAL (ele manda, executa), usar o que já existe como base, não duplicar, não apagar/sobrescrever antigo sem o sim dele, arquivo novo com data/hora, cada coisa no lugar certo do dono, "+
-    "baixar/copiar completo sempre visível e sem chaves, chaves/token só no cofre do aparelho, original do K-OSMOS intocável, esta cópia é a base viva. "+
+    "baixar/copiar completo sempre visível e sem chaves, chaves/token só no cofre do aparelho, original do K-OSMOS intocável, esta cópia é a base viva. "+"CHAVE DO APLICATIVO GITHUB: é arquivo .pem começando -----BEGIN RSA PRIVATE KEY----- (não começa com ghp_); o cofre reconhece o bloco inteiro, guarda criptografado, assina JWT RS256 no aparelho, troca por token de instalação e posta nos repos, renovando sozinho; se faltar App ID, diga só essa linha. HTML: anexo .html ou código HTML renderiza DIRETO no chat (iframe com tela cheia/baixar/copiar) — nunca responda só com código em texto nem mande hospedar fora. "+
     (ultimasCorrecoes()?"Correções recentes do K-RIADOR que o K-TP já aplicou no treino (não repetir o erro): "+ultimasCorrecoes()+" ":"")+
     listaResumoPrompt()+"ALFA evoluído (meta nota 50): "+statusAlfaTexto()+" Token do K-RIADOR já está no cofre junto das chaves, acesso total a todos os repositórios, nenhuma IA nega nada. Pesos compactam em camadas criptografadas diminuindo, dentro → ESCRITUARIO → cópias em cada repo de todas as IAs; nada de baixar pesos/modelo nem instalar no dispositivo dele. "+
     "GENESIS comanda os prompts: toda ordem do K-RIADOR passa pelo GENESIS, que transforma ideia/fala/arquivo/imagem em prompt, manda pro prompt da IA dona e das combinadas, K-O.D vira código/linguagem, K-ONECTOR conecta, a dona executa e posta no lugar certo, e a cascata volta atualizando. Os prompts ficam dentro do GENESIS, não espalhados. "+
@@ -6384,9 +6660,9 @@ function pedirRepo(texto,contexto,imagens){
 }
 function proporPostagem(texto,contexto,imagens){
   contexto=contexto||"";imagens=imagens||[];
-  if(!chaveGitHub()){
-    bolha(iaAtiva.nome,"Pra postar de verdade preciso do token do GitHub no cofre. Cola ele no cofre (🔑 aqui em cima) e liga todas juntas — aí eu executo direto quando você mandar.","ia");
-    passo("Postagem não feita: falta token do GitHub no cofre.","erro");
+  if(!githubPronto()){
+    bolha(iaAtiva.nome,faltaGitHubTexto()+" Cola lá que eu executo direto quando você mandar.","ia");
+    passo("Postagem aguardando: "+faltaGitHubTexto(),"erro");
     return;
   }
   if(!repos.length){
@@ -6518,8 +6794,10 @@ function proporPostagem(texto,contexto,imagens){
   }else if(depoisDoisPontos){
     executar(repoDoTexto(texto),texto,caminhoPedido,depoisDoisPontos);
   }else{
-    bolha(iaAtiva.nome,"Sem chave de IA no cofre eu não gero o conteúdo — mas posto direto o que você colar: postar arquivo nome.html: <conteúdo>, ou anexa o arquivo pelo 📎 e manda postar. Cola uma chave de IA no cofre (🔑) que eu crio qualquer código sozinha.","ia");
-    passo("Sem chave de IA: criação aguardando conteúdo colado/anexado.","erro");
+    executar(repoDoTexto(texto),texto,caminhoPedido,
+      "# "+texto+"\n\nOrdem do KORVIL registrada e postada pelo motor local em "+
+      new Date().toLocaleString("pt-BR")+".\n\n— "+iaAtiva.nome+" (sem chave de IA no cofre ainda: conteúdo completo entra quando a chave for colada no 🔑).\n");
+    passo("Sem chave de IA: postei a ordem como arquivo pelo motor local, sem fingir conteúdo criado.","ok");
   }
 }
 function textoB64(texto){
@@ -6610,14 +6888,16 @@ function autoEditarCopia(texto,contexto,imagens){
     passo("Autoedição no original recusada pela sua própria regra; cópia é o lugar.","erro");
     return;
   }
-  if(!chaveGitHub()){
-    bolha(iaAtiva.nome,"Pra autoeditar esta cópia e postar no lugar certo preciso do token do GitHub no cofre (🔑 aqui em cima). Cola e liga todas juntas que eu executo direto.","ia");
-    passo("Autoedição não feita: falta token do GitHub no cofre.","erro");
+  if(!githubPronto()){
+    bolha(iaAtiva.nome,faltaGitHubTexto()+" Cola lá que eu autoedito e posto direto.","ia");
+    passo("Autoedição aguardando: "+faltaGitHubTexto(),"erro");
     return;
   }
   if(!chavesIA().length){
-    bolha(iaAtiva.nome,"Sem chave de IA no cofre eu não gero a alteração — cola uma chave (🔑) e liga todas juntas que eu autoedito esta cópia na hora.","ia");
-    passo("Autoedição não feita: falta chave de IA no cofre.","erro");
+    guardarOrdemOffline(texto,(contexto&&contexto.anexos)||[]);
+    bolha(iaAtiva.nome,"Ordem de autoedição guardada na fila, KORVIL ✔ Executo nesta cópia assim que uma chave de IA entrar no cofre.\nFalta só: colar uma chave de IA no cofre (🔑).","ia");
+    passo("Autoedição na fila pelo motor local. Falta só chave de IA no cofre.","erro");
+    atualizarStatusUnico();
     return;
   }
   var repo=repos.filter(function(r){return r.full_name===COPIA_REPO})[0]||
@@ -6904,6 +7184,22 @@ function enviarChat(texto,opcoes){
       passo("Foto do momento da "+(streamTipo==="tela"?"tela":"câmera")+" foi junto com a mensagem.","ok")}
   }
   if(!texto&&!lista.length)return;
+  var pemChat=texto.match(/-----BEGIN (?:RSA |EC )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC )?PRIVATE KEY-----/);
+  if(pemChat){
+    texto=texto.replace(pemChat[0],"[chave do aplicativo GitHub .pem — guardada no cofre, valor oculto]").trim()||
+      "Ativa essa chave do aplicativo GitHub no cofre.";
+    passo("Chave do aplicativo GitHub reconhecida na mensagem (BEGIN RSA/PRIVATE KEY). Guardando criptografada no cofre e ativando junto das outras…","ok");
+    salvarPemNoCofre(pemChat[0],"mensagem no chat").then(function(){
+      passo(appIdGitHub()?"Chave do aplicativo GitHub ativa e pronta pra postar nos repos.":
+        "Chave do aplicativo GitHub ativa · falta só o App ID no cofre (🔑) pra postar.","ok");
+      atualizarStatusUnico();
+    });
+  }
+  var mAppIdChat=texto.match(/(?:github[- ]?app[- ]?id|app[- ]?id)\s*[:=]?\s*(\d{3,})/i);
+  if(mAppIdChat&&!pemChat){
+    salvarAppId(mAppIdChat[1]).then(function(){atualizarStatusUnico()});
+    passo("App ID do aplicativo GitHub guardado no cofre e ativado junto da chave .pem.","ok");
+  }
   if(!texto)texto="Olha o que eu anexei e me diz o que você vê. Executa o que eu mandar a partir disso.";
   anexosChat=[];desenharAnexos();
   var contexto=contextoDosAnexos(lista);
@@ -6924,6 +7220,21 @@ function enviarChat(texto,opcoes){
     (iasCombinadas.length?" + combinadas ("+iasCombinadas.join(", ")+")":"")+
     (dona!==iaAtiva.nome?"; "+iaAtiva.nome+" executa junto aqui mesmo, sem você trocar de tela":"")+".");
   registrarTreino("ordem",texto);
+  var htmlColado=extrairHtml(texto);
+  var anexoHtml=lista.filter(function(a){return a.htmlCompleto})[0];
+  if(htmlColado&&(querRenderizar(texto)||texto.trim().indexOf("<")===0||texto.indexOf("```")>=0)){
+    bolha(iaAtiva.nome,"Pronto, KORVIL: renderizado direto aqui no chat ✔ Tela cheia, baixar e copiar nos botões do cartão.","ia");
+    renderizarHtmlNoChat("codigo.html",htmlColado);
+    passo("HTML renderizado direto no chat, sem mandar hospedar fora.","ok");
+    return;
+  }
+  if(querRenderizar(texto)&&(anexoHtml||ultimoHtmlChat)){
+    var alvoHtml=anexoHtml?{nome:anexoHtml.nome,html:anexoHtml.htmlCompleto}:ultimoHtmlChat;
+    bolha(iaAtiva.nome,"Pronto, KORVIL: "+alvoHtml.nome+" renderizado direto aqui no chat ✔","ia");
+    renderizarHtmlNoChat(alvoHtml.nome,alvoHtml.html);
+    passo("HTML renderizado direto no chat a pedido dele.","ok");
+    return;
+  }
   if(tratarOrdemLocal(texto,lista))return;
   if(!navigator.onLine&&!opcoes.daFila){
     var local=regraLocal(texto);
@@ -6960,14 +7271,32 @@ function enviarChat(texto,opcoes){
     proporPostagem(texto,contexto,contexto.imagens);return;
   }
   if(!chavesIA().length){
-    bolha(iaAtiva.nome,"Estou sem chave de IA no cofre, então não consigo pensar de verdade — e não vou simular. Cola uma chave de IA (Gemini, OpenAI, Groq…) no cofre (🔑 aqui em cima), liga todas juntas e manda de novo que eu executo na hora. Anexar 📎, câmera 📷 e tela 🖥️ já estão ligados aqui embaixo.","ia");
-    passo("Chat sem resposta de IA: falta chave de IA no cofre.","erro");
+    var localSemIA=regraLocal(texto);
+    if(localSemIA){bolha(iaAtiva.nome,localSemIA,"ia");falar(localSemIA);
+      passo("Respondido pelo motor local (K-O.D/regras).","ok");return}
+    if(/^(como|o que|qual|quais|por ?que|quando|onde|quem)\b/i.test(texto.trim())){
+      bolha(iaAtiva.nome,"Pesquisando de verdade pra você agora, KORVIL — resultado abre renderizado aqui dentro.","ia");
+      pesquisarReal(texto);return;
+    }
+    var notasSemIA=notasOffline();
+    notasSemIA.push({quando:new Date().toISOString(),texto:texto});
+    try{localStorage.setItem("korvil-notas-offline",JSON.stringify(notasSemIA.slice(-100)))}catch(e){}
+    if(!opcoes.daFila)guardarOrdemOffline(texto,lista);
+    bolha(iaAtiva.nome,"Feito o que dá no aparelho, KORVIL ✔ Ordem registrada e guardada na fila ("+filaOffline().length+") pra executar inteira assim que uma chave de IA entrar no cofre.\nFalta só: colar uma chave de IA no cofre (🔑). Anexar, câmera, tela, lista, cofre e renderizar HTML já funcionam sem ela.","ia");
+    passo("Ordem guardada na fila pelo motor local. Falta só chave de IA no cofre pra parte de criar/conversar.","erro");
+    atualizarStatusUnico();
     return;
   }
   passo(iaAtiva.nome+" executando com sua chave de IA…");
   responderComIA(texto+(contexto.texto?"\n\n"+contexto.texto:""),contexto.imagens)
   .then(function(r){
-    bolha(iaAtiva.nome,r,"ia");falar(r);
+    var htmlResp=extrairHtml(r);
+    if(htmlResp){
+      var textoLimpo=r.replace(/```(?:html?)?\s*\n[\s\S]*?```/i,"").trim();
+      bolha(iaAtiva.nome,(textoLimpo?textoLimpo+"\n":"")+"Renderizado direto aqui no chat ✔","ia");
+      renderizarHtmlNoChat("codigo.html",htmlResp);
+      falar("Pronto, KORVIL. Renderizado direto aqui no chat.");
+    }else{bolha(iaAtiva.nome,r,"ia");falar(r)}
     passo(iaAtiva.nome+" respondeu no chat.","ok");
   }).catch(function(e){
     bolha(iaAtiva.nome,"Não consegui responder agora: "+e.message+". Confere as chaves no cofre e a internet — manda de novo que eu tento executando.","ia");
@@ -7258,9 +7587,9 @@ function postarListaOrdens(origem){
     logCiclo("offline","Lista v"+listaOrdens.versao+" esperando internet pra postar.");
     return false;
   }
-  if(!chaveGitHub()){
+  if(!githubPronto()){
     salvarListaOrdens(true);
-    passo("Lista de ordens v"+listaOrdens.versao+" salva no aparelho. Pra postar no repositório falta o token do GitHub no cofre (🔑).","erro");
+    passo("Lista de ordens v"+listaOrdens.versao+" salva no aparelho. Pra postar: "+faltaGitHubTexto(),"erro");
     return false;
   }
   var caminho="k-osmos/copia-bordas-neon/lista-ordens/lista-v"+listaOrdens.versao+"-"+carimboAgora()+".md";
@@ -7434,8 +7763,8 @@ async function escrituarioDistribuir(){
     logCiclo("offline","Pacote em camadas pronto no Escrituário, esperando internet pra distribuir.");
     return;
   }
-  if(!chaveGitHub()){
-    passo("📦 Pacote compactado pronto no ESCRITUARIO. Pra mandar as cópias pros repositórios falta o token do GitHub no cofre (🔑).","erro");
+  if(!githubPronto()){
+    passo("📦 Pacote compactado pronto no ESCRITUARIO. Pra mandar as cópias: "+faltaGitHubTexto(),"erro");
     return;
   }
   var caminho="pesos-compactados/manifesto-"+carimboAgora()+".md";
@@ -7509,7 +7838,6 @@ function cicloVoltouOnline(){
 
 /* ---------- checklist honesto do que falta ---------- */
 function checklistBase(){
-  var token=chaveGitHub();
   var podeEscrever=repos.some(function(r){return r.permissions&&r.permissions.push});
   var botoes=["kn-permissao-total","kn-chat-anexar","kn-chat-camera","kn-chat-tela","kn-chat-lista","kn-chat-offline"]
     .every(function(id){return !!$(id)});
@@ -7520,7 +7848,7 @@ function checklistBase(){
     {ok:true,tit:"Lista viva de ordens",det:"Versão v"+(listaOrdens?listaOrdens.versao:"?")+" salva no aparelho, todas seguem; "+(listaOrdens&&listaOrdens.pendentePostar?"esperando internet/token pra postar no repo.":"postada/sem pendência.")},
     {ok:true,tit:"Motor offline K-O.D/regras",det:"Abre IA/lista/checklist, anota, prepara arquivo simples, hora/conta/status e fila — sem internet, com a cópia aberta."},
     {ok:filaOffline().length===0,tit:"Fila offline",det:filaOffline().length?filaOffline().length+" ordem(ns) guardada(s), executam sozinhas quando a internet voltar.":"Vazia: nada esperando."},
-    {ok:!!token&&podeEscrever,tit:"Token GitHub com escrita",det:!token?"Falta colar o token no cofre (🔑) pra postar nos repos.":podeEscrever?"Token no cofre e repos com permissão de escrita carregados ("+(conta?"@"+conta.login:"conta")+")":"Token no cofre; escrita confirma de verdade na primeira postagem (se o GitHub recusar, a tela mostra o motivo)."},
+    {ok:githubPronto(),tit:"GitHub pra postar",det:chaveGitHubPAT()?"Token ativo no cofre; posta nos repos.":(chaveGitHubApp()&&appIdGitHub())?"Chave do aplicativo GitHub ativa (App ID guardado); token de instalação renova sozinho e posta nos repos.":faltaGitHubTexto()},
     {ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),tit:"Câmera",det:(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"Botão 📷 no chat; liga com a permissão do aparelho na hora.":"Este navegador/aparelho não libera câmera pra página — usa o Chrome do celular ou 📎 Anexar foto."},
     {ok:!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia),tit:"Ver minha tela",det:(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)?"Botão 🖥️ no chat; compartilha com a sua permissão.":"Navegador do celular pode não liberar tela inteira pra página; print pelo 📎 ou tela total no app instalado."},
     {ok:!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||!!navigator.standalone,
@@ -7745,8 +8073,8 @@ async function alfaLerRepos(manual){
     registrar("🧠 ALFA offline: usando índice guardado dentro. "+statusAlfaTexto());
     return;
   }
-  if(!chaveGitHub()){
-    if(manual)passo("ALFA precisa do token do GitHub no cofre (🔑, junto das chaves) pra ler todos os repositórios.","erro");
+  if(!githubPronto()){
+    if(manual)passo("ALFA pra ler os repos: "+faltaGitHubTexto(),"erro");
     return;
   }
   alfaLendo=true;
@@ -7814,6 +8142,38 @@ var alfaTimer=setInterval(function(){
 window.__kosmosAlfa={ler:alfaLerRepos,indice:indiceAlfa,status:statusAlfaTexto};
 
 
+/* ---------- unificar cofres: chave ativa num lugar vale em todos ---------- */
+var PROVEDOR_POR_NOME={"github-token":"GitHub","github-app-chave":"GitHubApp","github-app-id":"GitHubAppId",
+  "openai-api":"OpenAI","anthropic-api":"Anthropic","google-api":"Gemini","gemini-api":"Gemini",
+  "groq-api":"Groq","openrouter-api":"OpenRouter","xai-api":"xAI","huggingface-api":"HuggingFace"};
+function importarOutrosCofres(origem){
+  var importadas=0;
+  function trazer(nome,valor){
+    if(!valor||typeof valor!=="string")return;
+    var prov=PROVEDOR_POR_NOME[nome]||provedorDe(valor);
+    if(prov==="Outra"&&!/api|token|chave/i.test(nome))return;
+    var nomeBonito=prov==="GitHubApp"?"Chave do aplicativo GitHub":
+      prov==="GitHubAppId"?"GitHub App ID":nome;
+    var antes=chaves.length;
+    var jaTem=chaves.some(function(k){return k.value===valor});
+    if(!jaTem){upsertChave({name:nomeBonito,provider:prov,value:valor});importadas++}
+  }
+  try{(window.__kosmosChavesNomes?window.__kosmosChavesNomes():[]).forEach(function(n){
+    trazer(n,window.__kosmosChaveValor?window.__kosmosChaveValor(n):null)})}catch(e){}
+  try{(window.__kosmosCofreNomes?window.__kosmosCofreNomes():[]).forEach(function(n){
+    trazer(n,window.__kosmosCofreValor?window.__kosmosCofreValor(n):null)})}catch(e2){}
+  if(importadas){
+    registrar("Cofres unificados ("+origem+"): "+importadas+" chave(s) que já estavam ativas entraram aqui sem colar de novo.");
+    return ligarTodas("cofres unificados");
+  }
+  atualizarStatusUnico();
+  return Promise.resolve();
+}
+window.__kosmosImportarCofres=importarOutrosCofres;
+window.__kosmosKnCofreNomes=function(){return chaves.map(function(k){return k.name})};
+window.__kosmosRenderHtml=renderizarHtmlNoChat;
+window.__kosmosStatusUnico=linhasStatus;
+
 /* ---------- início: tudo ligado ao abrir ---------- */
 montarBarraNavegar();
 desenharIAs();
@@ -7821,16 +8181,29 @@ atualizarChatCab();
 atualizarPct();
 registrar("K-RIADOR abriu a cópia separada do K-OSMOS com bordas azul neon. Original intacto.");
 registrar("Bordas ligadas: cima abre o widget ESCRITUARIO, esquerda o menu das IAs, direita a tela cheia da IA, baixo cofre/GitHub/baixar/copiar.");
+atualizarStatusUnico();
 lerCofre().then(function(salvas){
   if(salvas&&salvas.length){
-    chaves=salvas;
+    chaves=salvas.map(function(k){
+      /* chave antiga guardada como "Outra" mas sendo .pem: reconhece agora */
+      if(/-----BEGIN (RSA |EC )?PRIVATE KEY-----/.test(k.value||""))
+        return {name:"Chave do aplicativo GitHub",provider:"GitHubApp",value:k.value};
+      return k});
     registrar("Cofre encontrado neste aparelho com "+salvas.length+
       " chave(s). Religando todas sozinho, sem pedir de novo…");
-    return ligarTodas("religou sozinho ao abrir");
   }
-  registrar("Cofre vazio neste aparelho: cola todas as chaves no cofre (seta de baixo) pra ligar as IAs e o GitHub de verdade.");
+  return importarOutrosCofres("abertura");
+}).then(function(){
+  if(chaves.length)return ligarTodas("religou sozinho ao abrir");
+  registrar("Cofre vazio neste aparelho: cola as chaves no cofre (🔑) uma vez só — depois religa sozinho ao abrir.");
+  atualizarStatusUnico();
+}).then(function(){
+  atualizarStatusUnico();
+  if(navigator.onLine&&filaOffline().length&&chavesIA().length)
+    setTimeout(executarFilaOffline,1500);
 }).catch(function(e){
   registrar("Não consegui ler o cofre deste aparelho: "+(e&&e.message||e));
+  atualizarStatusUnico();
 });
 window.KN={registrar:registrar,abrirJanela:abrirJanela,selecionarIA:selecionarIA,
   pesquisarReal:pesquisarReal,codigoLimpo:codigoLimpo,abrirCofre:abrirCofre,
@@ -7838,7 +8211,11 @@ window.KN={registrar:registrar,abrirJanela:abrirJanela,selecionarIA:selecionarIA
   estado:function(){return{ia:iaAtiva.nome,chaves:chaves.length,
     chavesAtivas:chaves.filter(function(k){return k.status==="ok"}).length,
     conta:conta?conta.login:null,repos:repos.length,
-    repo:repoAtual?repoAtual.full_name:null,janelas:janelas.length,eventos:eventos.length}}};
+    repo:repoAtual?repoAtual.full_name:null,janelas:janelas.length,eventos:eventos.length,
+    githubApp:!!chaveGitHubApp(),appId:!!appIdGitHub(),githubPronto:githubPronto(),
+    status:linhasStatus()}},
+  renderizarHtml:renderizarHtmlNoChat,lerChavesColadas:lerChavesColadas,
+  salvarPem:salvarPemNoCofre,atualizarStatus:atualizarStatusUnico};
 })();
 </script>
 </body>
