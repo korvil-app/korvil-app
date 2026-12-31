@@ -7,14 +7,15 @@
  "notas": "v221 abre direto no menu 3D ao abrir o aplicativo (logo KORVIL fixa centro/topo abre o index do KORVIL; IA na parede abre index original dela dentro do app; lateral esquerda abre configuracoes internas; bordas azul neon; sem caixa de texto embaixo; camera so ao tocar). Mantem v219 menu lateral em segundo plano pela seta da borda azul e correcoes v218 Kai/fechar. Atualiza por cima, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "atualizacao_automatica": true,
  "apk_b64": "korvil-v221.apk.b64",
- "conteudo_versionCode": 224,
+ "conteudo_versionCode": 225,
  "nativo_versionCode": 221,
  "exige_apk_novo": false,
  "setup": "../../setup/setup.json",
  "link_atualizar": "https://korvil-app.github.io/korvil-app/versoes/setup/",
  "sha256_apk": "151b40685905de2b14f0175cb855fa1b3b21eeb0abdd57c73da1963adc91312e",
- "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=224",
+ "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=225",
  "notas_v222": "v222 conteudo por dentro do APK v221 ja instalado: widget ESCRITUARIO/bordas azuis so em segundo plano, atualiza por cima sem desinstalar, mesma assinatura, sem perder cofre.",
  "notas_v223": "v223 leve somente icone flutuante das IAs + bordas neon + widget ESCRITUARIO tempo real; conteudo por dentro do APK v221 ja instalado, atualiza por cima sem baixar APK, sem desinstalar, mesma assinatura, sem perder cofre.",
- "notas_v224": "v224 conteudo por dentro do APK v221 ja instalado, sem baixar APK, sem desinstalar: segurar o botao SISTEMA K abre o teclado holografico v7 com configuracoes e pede de uma vez as permissoes que faltarem (camera/mao K-O.R, microfone, notificacoes, tela acesa); ponteiros so no outro dispositivo, primeiro teclado intocado."
+ "notas_v224": "v224 conteudo por dentro do APK v221 ja instalado, sem baixar APK, sem desinstalar: segurar o botao SISTEMA K abre o teclado holografico v7 com configuracoes e pede de uma vez as permissoes que faltarem (camera/mao K-O.R, microfone, notificacoes, tela acesa); ponteiros so no outro dispositivo, primeiro teclado intocado.",
+ "notas_v225": "v225 conteudo por dentro do APK v221 ja instalado, sem baixar APK, sem desinstalar: segurar SISTEMA K abre teclado v7 e direto a tela nativa Seguranca e privacidade/Bloqueio de tela pra escolher teclado so na tela de bloqueio; segurar K-O.R abre tela nativa dele; botao Ativar tudo ativa permissoes de uma vez pela cascata nativa. Casco novo exige clone da chave permanente (fora desta conta)."
 }

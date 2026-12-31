@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v224</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KORVIL v225</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;font-weight:700;overflow:hidden}
 .borda{position:fixed;background:#00cfff;box-shadow:0 0 14px #00cfff;z-index:50;pointer-events:none}.bt{top:0;left:0;right:0;height:3px}.be{left:0;top:0;bottom:0;width:3px}.bd{right:0;top:0;bottom:0;width:3px}.bb{bottom:0;left:0;right:0;height:3px}
 .seta{position:fixed;z-index:80;width:44px;height:44px;border-radius:50%;border:2px solid #00cfff;background:#00121c;color:#fff;font-size:26px;font-weight:700;cursor:pointer;box-shadow:0 0 14px #00cfff}
@@ -30,7 +30,7 @@
 <nav id="menu"></nav>
 <main id="render"><canvas id="cv"></canvas></main>
 <main id="teclado"><iframe id="tecFrame" title="Teclado Holográfico KORVIL" allow="camera; microphone; display-capture; autoplay; clipboard-read; clipboard-write"></iframe></main>
-<div id="tecTopo"><button id="tecPerm">Permissões</button><button id="tecFechar">✕ Fechar</button></div>
+<div id="tecTopo"><button id="tecBloqueio">🔒 Bloqueio de tela</button><button id="tecPerm">Ativar tudo</button><button id="tecFechar">✕ Fechar</button></div>
 <div id="permMsg"></div>
 <script>
 "use strict";
@@ -50,7 +50,7 @@ function desenha(){
  $("menu").innerHTML=IAS.map((n,i)=>'<div data-ia="'+n+'">'+n+" — "+pctIA(i)+"%</div>").join("")+'<button id="baixar">Baixar completo</button><button id="copiar">Copiar código completo</button>';
  const t=total();$("pct").textContent=t+"%";$("logo").style.setProperty("--p",t);
  document.querySelectorAll("[data-ia]").forEach(el=>el.onclick=()=>{sel=el.dataset.ia;$("bola").textContent=sel.slice(0,6);desenha()});
- $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v224.html";a.click()};
+ $("baixar").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>"+document.documentElement.outerHTML],{type:"text/html"}));a.download="korvil-v225.html";a.click()};
  $("copiar").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText("<!DOCTYPE html>"+document.documentElement.outerHTML);
 }
 $("sCima").onclick=()=>$("widget").classList.toggle("aberto");
@@ -98,17 +98,27 @@ function fecharTeclado(){
  if(tecWake){tecWake.release().catch(()=>{});tecWake=null}
 }
 $("tecFechar").onclick=fecharTeclado;
-$("tecPerm").onclick=pedirPermissoes;
+// v225: um botão só ativa tudo de uma vez (web + cascata nativa do casco).
+$("tecPerm").onclick=()=>{pedirPermissoes();try{window.KorvilApp&&KorvilApp.ativarTudoMestre&&KorvilApp.ativarTudoMestre()}catch(e){}};
+// v225: tela nativa Segurança e privacidade > Bloqueio de tela (moto g15),
+// pela ponte do casco já instalado; teclado só na tela de bloqueio,
+// sem mudar o teclado dos outros lugares.
+function abrirBloqueio(){try{if(window.KorvilApp&&KorvilApp.abrirAreaNativa){KorvilApp.abrirAreaNativa("K-ARA");return}}catch(e){}
+ const m=$("permMsg");m.innerHTML="<b>Bloqueio de tela:</b> Configurações &gt; Segurança e privacidade &gt; Bloqueio de tela. Escolhe lá a função do teclado só na tela de bloqueio."+'<br><button id="permOk">Entendi</button>';m.classList.add("aberto");$("permOk").onclick=()=>m.classList.remove("aberto")}
+$("tecBloqueio").onclick=abrirBloqueio;
 // Segurar (clique longo) no SISTEMA K — no menu e nas logos — abre o teclado. Toque normal continua igual.
 document.addEventListener("pointerdown",e=>{
- const el=e.target.closest('[data-ia="SISTEMA K"]'); if(!el)return;
- el._segurou=setTimeout(()=>{el._abriuTec=true;abrirTeclado()},550);
+ const el=e.target.closest('[data-ia="SISTEMA K"],[data-ia="K-O.R"]'); if(!el)return;
+ el._segurou=setTimeout(()=>{el._abriuTec=true;
+   if(el.dataset.ia==="SISTEMA K"){abrirTeclado();abrirBloqueio()}
+   else{try{window.KorvilApp&&KorvilApp.abrirAreaNativa&&KorvilApp.abrirAreaNativa("K-O.R")}catch(err){}}
+ },550);
 });
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,e=>{
- const el=e.target.closest&&e.target.closest('[data-ia="SISTEMA K"]'); if(el&&el._segurou)clearTimeout(el._segurou);
+ const el=e.target.closest&&e.target.closest('[data-ia="SISTEMA K"],[data-ia="K-O.R"]'); if(el&&el._segurou)clearTimeout(el._segurou);
 },true));
 document.addEventListener("click",e=>{
- const el=e.target.closest('[data-ia="SISTEMA K"]');
+ const el=e.target.closest('[data-ia="SISTEMA K"],[data-ia="K-O.R"]');
  if(el&&el._abriuTec){el._abriuTec=false;e.stopPropagation();e.preventDefault()}
 },true);
 desenha();setInterval(desenha,15000);
