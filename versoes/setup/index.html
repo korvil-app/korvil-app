@@ -43,7 +43,7 @@ p{color:#9fd8ff;line-height:1.5;margin:0 0 20px}
    var bin=atob(b64),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    var url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'}));
-   var a=document.createElement('a');a.href=url;a.download='korvil.apk';
+   var a=document.createElement('a');a.href=url;a.download='korvil.exe';
    document.body.appendChild(a);a.click();a.remove();
    mostrar('Baixou o KORVIL. Toca no arquivo baixado e confirma ATUALIZAR por cima do instalado — sem desinstalar, seus dados ficam.');
   }catch(e){
