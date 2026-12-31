@@ -9,7 +9,7 @@
   "sha256_apk": "151b40685905de2b14f0175cb855fa1b3b21eeb0abdd57c73da1963adc91312e",
   "versionName": "22.1-korvil",
   "exige_apk_novo": false,
-  "conteudo_versionCode": 223
+  "conteudo_versionCode": 227
  },
  "computador": {
   "versao_json": "../computador/versao-computador.json",
@@ -27,18 +27,18 @@
    "Espelhar-Celular-REAL-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Espelhar-Celular-REAL-KORVIL.pyw.b64",
    "Instalar-KORVIL.pyw.b64": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/computador/Instalar-KORVIL.pyw.b64"
   },
-  "conteudo_versionCode": 223
+  "conteudo_versionCode": 227
  },
  "nome": "KORVIL Setup",
  "regra": "Setup só com Celular e Computador. No computador, Computador baixa/atualiza só a versão Windows (nunca APK). No celular, Celular baixa/atualiza só o APK (nunca Windows). Botão do outro aparelho não baixa arquivo errado: mostra abrir o setup naquele aparelho ou usar o espelho no app. Abrir o setup confere atualizacao.json e, já instalado, atualiza por cima automaticamente (ponte do app; sem ponte, baixa só o arquivo certo deste aparelho). Sem desinstalar, preservando configurações. V97: setup nao marca instalado no clique, confere SHA-256 do download, mostra erro exato e passo certo (assinatura diferente da instalada=troca unica guiada, Play Protect, permissao, espaco).",
  "versionCode": 221,
  "versionName": "22.1-korvil",
- "conteudo_versionCode": 223,
+ "conteudo_versionCode": 227,
  "exige_apk_novo": false,
  "regra_molde": "UM setup unico e UM index unico, sempre os mesmos arquivos. Ja instalado reconhece automaticamente e so atualiza por cima, sem baixar. Primeira vez instala so o molde.",
  "notas": "v221 abre direto no menu 3D ao abrir o aplicativo (logo KORVIL fixa centro/topo abre o index do KORVIL; IA na parede abre index original dela dentro do app; lateral esquerda abre configuracoes internas; bordas azul neon; sem caixa de texto embaixo; camera so ao tocar). Mantem v219 menu lateral em segundo plano pela seta da borda azul e correcoes v218 Kai/fechar. Atualiza por cima, mesma assinatura, sem perder cofre/chaves/token, tres juntas.",
  "atualizacao_automatica": true,
- "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=223",
+ "conteudo_url": "https://raw.githubusercontent.com/korvil-app/korvil-app/main/versoes/index.html?v=227",
  "notas_v222": "v222 conteudo por dentro do APK v221 ja instalado: widget ESCRITUARIO/bordas azuis so em segundo plano, atualiza por cima sem desinstalar, mesma assinatura, sem perder cofre.",
  "notas_v223": "v223 leve somente icone flutuante das IAs + bordas neon + widget ESCRITUARIO tempo real; conteudo por dentro do APK v221 ja instalado, atualiza por cima sem baixar APK, sem desinstalar, mesma assinatura, sem perder cofre."
 }
