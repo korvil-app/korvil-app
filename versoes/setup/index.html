@@ -37,7 +37,7 @@ p{color:#9fd8ff;line-height:1.5;margin:0 0 20px}
   btn.disabled=true;
   mostrar('Baixando o KORVIL para instalar por cima do que já está no celular, sem desinstalar…');
   try{
-   var r=await fetch('../apk/telinha/korvil-v154.apk.b64?t='+Date.now(),{cache:'no-store'});
+   var r=await fetch('../apk/telinha/korvil-v221.apk.b64?t='+Date.now(),{cache:'no-store'});
    if(!r.ok)throw new Error(r.status);
    var b64=(await r.text()).replace(/\s/g,'');
    var bin=atob(b64),bytes=new Uint8Array(bin.length);
